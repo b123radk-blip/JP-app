@@ -17,8 +17,8 @@
       "fixMinutes": 15
     },
     "qwen4": {
-      "label": "Qwen 4 35B A3B",
-      "pi": "--provider FILL-ME --model FILL-ME --thinking medium",
+      "label": "Qwen 4 35B A3B (qwen4-local)",
+      "pi": "--provider qwen4-local --model qwen4-35b-a3b --thinking medium",
       "repairThinking": "xhigh",
       "minutes": 30,
       "fixMinutes": 15
