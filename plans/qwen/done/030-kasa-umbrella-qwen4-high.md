@@ -84,3 +84,59 @@ whole-loop float faults and the closed-canopy fly-off, keeping 9 of 9.
 The learner's-seat view at t+3.5 shows exactly the intended reading: a girl under a red umbrella, rain pouring down and
 bouncing off the canopy, she stays dry — a child would get 傘 = umbrella. `held.jpg` (t+0.4) shows the palm against the
 dark J-hook handle, not through the fist.
+## Round 2
+
+### What I changed (`src/effects/vignettes/q-umbrella.js` only)
+
+- **F1, the lean** — `umbrella.rotation.z = leanUp * up` → `= -leanUp * up`. The old sign tipped the shaft toward −x,
+  away from the girl and toward the kanji, so the canopy sat beside her head (measured before: canopy middle x 0.33,
+  head middle x 0.58-0.61). Now it leans in over her. `leanUp` went from 0.16 to **0.14**, not 0.16: at 0.16 the
+  canopy's middle came to x 0.51 (as Opus expected) but the whole-loop scan then reported a new fault,
+  `t+5 mesh shaft: SUNK INTO model gal2 (gap -0.21u)`, which 0.14 (and 0.12) do not give. Measured after the change at
+  t+2.5 and t+4: canopy centre **[0.51, 1.16, 0.06]**, head middle **[0.65, 0.78, -0.06]** at t+2.5 and
+  **[0.62, 0.79, -0.06]** at t+4, shaft centre [0.46-0.47, 0.92, 0.06] — so the canopy's middle x is 0.51, the plan's
+  "about 0.52", but still ~0.11-0.14u left of the measured head middle, not the 0.08u Opus asked for. The two are in
+  tension: closing that gap needs a much bigger lean (≈0.33 rad), which puts the shaft into her head and brings the
+  shaft/gal2 fault back. All 9 goals pass either way (`nothing passes through her` and `canopy covers her head` at
+  0.15u apart), so I kept the shaft clear of her. Opus to decide if the tighter x-match is worth the shaft fault.
+- **F2, the rain** — the loop no longer adds `B.maxX` and `u` a second time:
+  `dx = px - CC.x`, `dz = pz - CC.z`, `stopY = CC.y + 0.06 * u * (2.5 - 1.5 * open)`, `overCanopy = open > 0.6 &&
+  Math.hypot(dx, dz) < crOpen` (CC already holds B.maxX and the floor, and is in world units). Before this, `overCanopy`
+  was never true and every drop fell through the canopy onto her head.
+
+### Checks (round 2, real last lines)
+
+- `node --check src/effects/vignettes/q-umbrella.js` → `OK`
+- `npm test` → `tests 64 / pass 63 / fail 0 / skipped 1`, `content check ok: 855 cards (282 kanji, 573 words), 1 enabled deck(s), 1670 audio clips`,
+  `0 pair(s) at or above 0.72`, `recipe check ok`
+- `node scripts/check-piece-costs.mjs vignette "^q-umbrella$"` → `701 recipes, 0 cost mismatches`
+- `node scripts/orbit.mjs w1301940 --out plans/qwen/renders/030-kasa-umbrella-qwen4-high.jpg --times 1.4,3.5` → rendered
+- `node scripts/inspect.mjs w1301940 --goals plans/qwen/goals/030-kasa-umbrella-qwen4-high.json --loop 8 --times 0.4,1.4,3.5,7.6 --out plans/qwen/renders/030-kasa-umbrella-qwen4-high`
+
+### Goals (last inspect run)
+
+```
+## Goals: 9 of 9 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS her right hand holds the umbrella's handle at first (t+0 to t+1): 4 moments, e.g. t+0: 0.04u apart (needs ≤ 0.04)
+  PASS her right hand holds the handle while it is up (t+1.8 to t+7.5): 12 moments, e.g. t+2: 0.02u apart (needs ≤ 0.04)
+  PASS the open canopy is just above her head (t+2.5 to t+6.9): 9 moments, e.g. t+2.5: 0.15u apart (needs ≤ 0.25)
+  PASS the open canopy covers her head (t+2.5 to t+6.9): 9 moments, e.g. t+2.5: 0.15u apart (needs ≤ 0.2)
+  PASS nothing passes through her (shaft, canopy and handle outside her; her hand against the handle, not in it): 19 moments, e.g. t+0: nothing passes into it
+  PASS the learner sees her: 19 moments, e.g. t+0: 100% visible (needs ≥ 75)
+  PASS the learner sees the kanji: 19 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the open umbrella shows big (t+2.5 to t+6.9): 9 moments, e.g. t+2.5: shows 58% as big as the kanji (needs ≥ 25)
+  PASS rain falls (t+0.6 to t+6.4): 12 moments, e.g. t+1: 1 of 1 rain within 1.5u of gal2 (needs ≥ 1)
+```
+
+Whole-loop scan (every 0.5 s, t+0 to t+7.5), the only entry left:
+`- t+1.5 to t+7.5 (worst at t+2.5): mesh canopy (red #d03040): SUNK INTO mesh shaft (dark brown #303030) (gap -0.12u)`
+— the cone hugging the shaft (a folded umbrella look), a prop-to-prop join, same as round 1. The shaft/gal2 fault that
+`leanUp = 0.16` introduced is gone at 0.14.
+
+### What I see (t+3.5)
+
+Front view: the open red canopy is over her head, the shaft passes beside it down to her raised right hand, and no drop
+is on her face, hair or body — drops fall only beside her (outside the canopy's radius) and above it; two drops sit on
+the canopy's right rim, splashing there. The learner's seat at t+3.5 shows the same reading: girl dry under a red
+umbrella with rain pouring around her.
