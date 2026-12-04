@@ -11,8 +11,9 @@
 // against the hook's inside (grip, never a fist round it): the grip point is the crook's lowest point and the palm faces
 // the hook sideways, so the fist's paddle stays wholly outside the crook (its standoff is 0.02u, not the plan's 0.012u:
 // the hook is smaller than her fist, and a tighter standoff puts skin points inside the tube). The swing turns about x,
-// toward the learner, and the lean over her head is a separate small turn about z: about z alone the umbrella would flip
-// its hook to the far side of her hand halfway round, and the hand would lose it. The plan's down hand (0.42, 0.40)
+// its arc passing behind her (the other way round the closed canopy covers her face at t+1.4), and the lean over her head
+// is a separate small turn about z: about z alone the umbrella would flip its hook to the far side of her hand halfway
+// round, and the hand would lose it. The plan's down hand (0.42, 0.40)
 // cannot hold a 0.62u shaft with its tip off the floor (the tip would be 0.22u under the ground, and the closed canopy
 // still lower), so the closed umbrella hangs from a hand at 0.78 instead.
 import * as THREE from 'three';
@@ -53,7 +54,7 @@ function kasa(ctx, spec, stage) {
       const hunch = between(v, 0.5, 0.9) * (1 - between(v, 1.4, 1.8)), shade = between(v, 0.5, 0.8) * (1 - between(v, 1.0, 1.4));
       who.turn('Abdomen', 0.16 * hunch); who.turn('Torso', 0.1 * hunch);
       who.handTo('L', who.at('eyes', HP, 0.02, 0.09, 0.02), shade, { out: 0.7, down: 0.3 });
-      // the swing: hanging down (the tip near the floor) -> up over her head. It turns about x, toward the learner, so the
+      // the swing: hanging down (the tip near the floor) -> up over her head. It turns about x, so the
       // J hook keeps curling to the same side of her hand the whole way round (about z it would flip to the other side);
       // the lean over her head is a separate small turn about z
       const th = lerp(lerp(-Math.PI, 0, T.swing), -Math.PI, T.down);
