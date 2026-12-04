@@ -150,8 +150,9 @@ function verdict(env) {
   const meta = { session: j.session_id, cost: j.total_cost_usd, turns: j.num_turns, denials: (j.permission_denials ?? []).map((d) => d.tool_name ?? JSON.stringify(d)) };
   if (j.type !== 'result' || j.subtype !== 'success' || j.is_error) return { ...meta, error: `claude ended with ${j.subtype ?? j.type} (${j.terminal_reason ?? ''}${j.api_error_status ? `, API ${j.api_error_status}` : ''}): ${String(j.result ?? '').slice(0, 300)}` };
   const txt = String(j.result ?? '').trim().replace(/^```(?:json)?\s*/, '').replace(/\s*```$/, '');
-  let v; try { v = JSON.parse(txt); } catch { return { ...meta, bad: true, error: 'the verdict is not one JSON object' }; }
-  const fixes = Array.isArray(v.fixes) ? v.fixes : null, str = (x, n) => typeof x === 'string' && x.trim() && x.length <= n;
+  // Opus sometimes writes a line of prose before the JSON, or leaves "fixes" out of an approve: accept both
+  let v; try { v = JSON.parse(txt); } catch { try { v = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1)); } catch { return { ...meta, bad: true, error: 'the verdict is not one JSON object' }; } }
+  const fixes = Array.isArray(v.fixes) ? v.fixes : v.fixes == null && v.decision !== 'fix' ? [] : null, str = (x, n) => typeof x === 'string' && x.trim() && x.length <= n;
   const why = !['approve', 'fix', 'needs_opus'].includes(v.decision) ? 'decision must be approve, fix or needs_opus'
     : !str(v.summary, 2000) ? 'summary missing or too long' : !fixes ? 'fixes must be a list'
     : v.decision === 'approve' && fixes.length ? 'approve with fixes listed' : v.decision === 'fix' && !fixes.length ? 'fix with no fixes'
