@@ -9,6 +9,8 @@
 // 3.65-4.3 his hand carries it down and back; 3.4-5.2 he nods at the open doorway, the key in his hand; 5.4-6.4 the door
 // swings shut; 6.4-7.2 the key rides back up in front of him, so the loop ends where it started. The key is named
 // "gold key" and the disc "lock" for the goals; the door panel and its knob are one thing named "door".
+// Every point below is in the scene's own space (x from the kanji's right edge through X(), y up from the floor); the
+// man's grip is the one call that wants world points, so the bow is carried over with localToWorld there.
 import * as THREE from 'three';
 import { solidProp } from '../pieces/kit-rig.js';
 import { G } from '../pieces/shape-kit.js';
@@ -43,8 +45,9 @@ function scene(ctx, spec, stage) {
 
   // the door: a pivot group at the hinge on the man's side (the door's left edge), so the free end swings away from him
   // and into the house; the lock is by the hinge (within his reach), the knob at the far edge
+  const DOOR = new THREE.Vector3(X(0.95), floor, -0.1 * u);
   const doorG = new THREE.Group();
-  doorG.position.set(X(0.95), floor, -0.1 * u);
+  doorG.position.copy(DOOR);
   doorG.rotation.y = RY;
   const hinge = new THREE.Group();
   hinge.position.set(-0.21 * u, 0, 0);
@@ -58,12 +61,15 @@ function scene(ctx, spec, stage) {
   hinge.add(door, lock);
   g.add(doorG);
 
-  // the key: pivot at the blade's tip, the blade along +z to the bow's ring (in the y-z plane), two teeth near the tip
+  // the key: pivot at the blade's tip, the blade along +z (0.01 thick across, 0.022 tall, so its flat faces point along
+  // x), the bow's ring at the end of the blade lying in the y-z plane -- its flat side faces the learner -- and two teeth
+  // hanging under the blade. The ring is turned first and then moved out along the blade: turning a placed ring would
+  // carry it round the origin, out to the side of the tip.
   const key = solidProp([
-    [G.box(0.02 * u, 0.01 * u, 0.12 * u, 0, 0, 0.06 * u), GOLD],
-    [G.box(0.012 * u, 0.014 * u, 0.012 * u, 0.008 * u, -0.012 * u, 0.1 * u), GOLD],
-    [G.box(0.012 * u, 0.01 * u, 0.012 * u, 0.008 * u, -0.01 * u, 0.12 * u), GOLD],
-    [G.torus(0.045 * u, 0.012 * u, Math.PI * 2, 0, 0, 0.165 * u).rotateY(Math.PI / 2), GOLD]], 0.5);
+    [G.box(0.014 * u, 0.03 * u, 0.17 * u, 0, 0, 0.085 * u), GOLD],
+    [G.box(0.014 * u, 0.016 * u, 0.016 * u, 0, -0.022 * u, 0.135 * u), GOLD],
+    [G.box(0.014 * u, 0.014 * u, 0.016 * u, 0, -0.021 * u, 0.163 * u), GOLD],
+    [G.torus(0.062 * u, 0.017 * u, Math.PI * 2, 0, 0, 0).rotateY(Math.PI / 2).translate(0, 0, 0.235 * u), GOLD]], 0.5);
   key.name = 'gold key';
   g.add(key);
   const glint = burst(0.5 * u, { s: 0.08, n: 6, color: 0xffffff });
@@ -76,26 +82,31 @@ function scene(ctx, spec, stage) {
   g.add(who.group);
 
   // the beats: line up, slide in, quarter turn, swing open, draw out, carry down, shut, ride home
-  const qH = new THREE.Quaternion(), qRoll = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), ZA = new THREE.Vector3(0, 0, 1);
-  const nrm = new THREE.Vector3(), tip = new THREE.Vector3(), bow = new THREE.Vector3(), to = new THREE.Vector3(), tmp = new THREE.Vector3();
+  const qD = new THREE.Quaternion(), qRoll = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), ZA = new THREE.Vector3(0, 0, 1);
+  const nrm = new THREE.Vector3(), tip = new THREE.Vector3(), bow = new THREE.Vector3(), to = new THREE.Vector3(), side = new THREE.Vector3();
+  const WB = new THREE.Vector3(), WT = new THREE.Vector3();
   const PREST = new THREE.Vector3(), PAPP = new THREE.Vector3(), PLOCK = new THREE.Vector3(), POUT = new THREE.Vector3(), PHAND = new THREE.Vector3();
+  // where the lock sits, built the way the scene graph builds it: the hinge is a fixed offset in the door's own frame and
+  // only the lock's own offset turns with the hinge, so its offset from the door's middle is NOT one rotated vector
+  const LK = new THREE.Vector3(0.06 * u, 0.44 * u, 0.026 * u);
 
   function step(t) {
     const A = acts(ctx, t, spec.loop || 8), pre = A.u < 0, v = pre ? -1 : A.v;
     const T = timeline(v, {
       ins: [1.0, 0.6], slide: [1.6, 0.25], turn: [1.85, 0.45], open: [2.3, 0.8],
       out: [3.3, 0.35], carry: [3.65, 0.65], shut: [5.4, 1.0], back: [6.4, 0.8] });
-    // the hinge: open toward the man while the door is open, shut again after
-    hinge.rotation.y = OPEN * (T.open - T.open * T.shut);
-    doorG.updateWorldMatrix(true, true);
-    hinge.getWorldQuaternion(qH);
-    nrm.copy(ZA).applyQuaternion(qH);                       // the door's front normal (world)
+    // the hinge: open toward the man while the door is open, shut again after; the whole turn in one angle, so the key
+    // (a child of the scene, not of the door) can take the same one
+    const rot = RY + OPEN * (T.open - T.open * T.shut);
+    hinge.rotation.y = rot - RY;
+    qD.setFromAxisAngle(UP, rot);
+    nrm.copy(ZA).applyQuaternion(qD);                       // the door's front normal
     // where the tip is along the way: waiting, lining up, sliding in, in the lock, drawn out, carried, home
-    PREST.set(0.837 * u, 0.45 * u, 0.003 * u);
-    PLOCK.set(0.06 * u, 0.44 * u, 0.01 * u); hinge.localToWorld(PLOCK);
+    PREST.set(X(0.837), floor + 0.45 * u, 0.003 * u);
+    PLOCK.copy(LK).applyAxisAngle(UP, rot - RY).add(hinge.position).applyAxisAngle(UP, RY).add(DOOR);
     PAPP.copy(PLOCK).addScaledVector(nrm, 0.1 * u);
-    POUT.copy(PLOCK).addScaledVector(nrm, 0.1 * u);
-    PHAND.set(0.70 * u, 0.40 * u, 0.12 * u);
+    POUT.copy(PAPP);
+    PHAND.set(X(0.70), floor + 0.40 * u, 0.12 * u);
     if (pre) tip.copy(PREST);
     else if (v < 1.0) tip.copy(PREST);
     else if (v < 1.6) tip.copy(PREST).lerp(PAPP, T.ins);
@@ -109,9 +120,10 @@ function scene(ctx, spec, stage) {
     // the key's turn: a quarter turn about the blade while it is in the lock, back again on the ride home
     const roll = (Math.PI / 2) * T.turn * (1 - T.back);
     key.position.copy(tip);
-    key.quaternion.copy(qH).multiply(qRoll.setFromAxisAngle(ZA, roll));
-    // the bow's centre (where the hand grips) and the door's normal at the key
-    bow.set(0, 0, 0.165 * u).applyQuaternion(key.quaternion).add(tip);
+    key.quaternion.copy(qD).multiply(qRoll.setFromAxisAngle(ZA, roll));
+    // the bow's centre (where the hand grips), and the way out of its flat side (the ring's own axis: the key's x)
+    bow.set(0, 0, 0.235 * u).applyQuaternion(key.quaternion).add(tip);
+    side.set(1, 0, 0).applyQuaternion(key.quaternion);
     // the man: idle, a breath, a turn and a nod at the open door
     who.pose('Idle', t, true);
     who.group.position.y = floor + 0.004 * u * Math.sin(t * 1.6);
@@ -120,9 +132,12 @@ function scene(ctx, spec, stage) {
     const nodK = between(v, 3.4, 3.7) * (1 - between(v, 5.0, 5.3));
     who.turn('Head', 0, -0.3 * between(v, 3.3, 3.7) * (1 - between(v, 5.2, 5.6)), 0);
     who.nod(nodK, t);
-    // the hand on the bow: the palm against the ring's flat side (the ring's normal), recomputed every frame
-    to.copy(nrm).negate();                                 // from the hand (out front) toward the bow
-    who.grip('L', bow, to, 0.012 * u, k);                  // the hand reaches the bow; the key itself rides the tip path, not the hand
+    // the hand on the bow: the palm against the ring's flat side, recomputed every frame. grip() wants world points, the
+    // key sits in the scene's space, so the bow and a point out of it go over with localToWorld
+    WB.copy(bow); g.localToWorld(WB);
+    WT.copy(bow).addScaledVector(side, -0.1 * u); g.localToWorld(WT);
+    to.copy(WT).sub(WB).normalize();                       // from the hand (out at the bow's side) toward the bow
+    who.grip('L', WB, to, 0.017 * u, k);                   // the hand reaches the bow; the key itself rides the tip path, not the hand
     pop(glint, bump(v, 0.45, 0.4), bow.x, bow.y, bow.z);
     pop(click, bump(v, 2.25, 0.35), PLOCK.x, PLOCK.y + 0.05 * u, PLOCK.z);
   }
