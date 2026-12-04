@@ -1,0 +1,18 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 8.5 min
+
+Done — plan 032 is built, checked, rendered, reported and committed (not pushed).
+
+**What the scene is:** `src/effects/vignettes/q-glasses.js` — a grandpa beside the kanji holds black round glasses by their hinges at his chest while the kanji jiggles blurry, lifts them to his face with both hands, wears them (`onEyes` every frame), gets a small white glint on his left rim, nods, then takes them off and the kanji wobbles again (8 s loop).
+
+**Result: 13 of 13 goals PASS**, no measured faults anywhere in the loop.
+
+**Deviations from the plan (all to satisfy the plan's own goals, all in the report):**
+- frame `0.33 * e.apart` rings at ±`0.32 * e.apart`, `0.022 * hu` wire instead of `0.25` / `0.006` — I measured the plan's sizes and they give `shows 1% as big as the kanji` against the 3% goal (the rings are a couple of pixels from the seat).
+- the glint is small (`s: 0.06`) and sits on the rim above/outside the lens: dead-centre it hid 20% of the frame at t+3.2 and dropped the goal to 2% (a FAIL `check_goals`'s 0.5 s grid cannot see).
+- grips the middle of the hinge with a front-outside `toward`, and `onEyes` `out: 0.03` (thicker tube clears his face).
+- `src/effects/vcat-qw.js`: cost `pdc('grandpa') + 4` → `+ 3` (built 15 dc, catalog said 16).
+
+**Checks:** `node --check` clean, `npm test` 63 pass / 0 fail / 1 skipped (ffmpeg), content + recipe checks ok, `check-piece-costs` 0 mismatches, orbit + full inspect rendered to `plans/qwen/renders/032-megane-glasses-qwen4-high*`.
+
+**Nobody can test this in a headset from here.** Worth checking on the device: the wobble is subtle in stills, the man sits close to the right edge of the picture (90% visible), and up close the thick rims touch each other a little (a goggle-ish look).
