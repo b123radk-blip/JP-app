@@ -1,0 +1,16 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking xhigh --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 13.9 min
+
+Done. Plan 027 (`傘` umbrella, card `w1301940`, scene `q-umbrella`) is complete.
+
+**Commits** (on `claude/project-thread-qtx77d`, not pushed):
+- `56c9fc8 Qwen: 027-kasa-umbrella-qwen4 round 2` — `src/effects/vignettes/q-umbrella.js` (full scene), the cost line in `src/effects/vcat-qw.js` (`+6` → `+4`), and the renders under `plans/qwen/renders/027-kasa-umbrella-qwen4{.jpg,/}`.
+- `04fa37b Qwen report: 027-kasa-umbrella-qwen4.md` — the `## Round 2` section.
+
+**Checks** (all on the committed code): `node --check` silent on both files; `npm test` 63 pass / 0 fail / 1 skipped (ffmpeg) + content, recipe and similarity checks ok; `check-piece-costs` → `701 recipes, 0 cost mismatches`; orbit sheet and `inspect --goals --loop 8` → **exit 0**.
+
+**Goals: 9 of 9 PASS**, `no measured faults at any moment` over the whole 8 s loop (hand↔handle 0.01-0.03u, canopy 0.04u above and over her head, gal2 and the kanji 100% visible, canopy 57% of the kanji's size, rain near her).
+
+**Deviations explained in the report:** grip standoff `0.02u` at the crook's lowest point instead of `0.012u` (a tighter grip put fist skin points inside the handle tube); the swing turns about **x** with a separate `-LEAN` about z (a z-only swing flips the hook to the far side of her hand and loses the hold); the closed umbrella hangs from a hand at `0.78u` instead of the plan's `(0.42, 0.40)` (the 0.62u shaft would go 0.22u under the floor); `UP` 0.54u instead of 0.52u; the commit message follows this round's instruction rather than the plan's.
+
+**What a person must still check** (I cannot): the grip reading from the learner's seat, the 0.4 s of mid-swing where the canopy passes behind her head (56% visible at t+1.4), and whether the drops stopping on the cone's slope read as rain bouncing off cloth.
