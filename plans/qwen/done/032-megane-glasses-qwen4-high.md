@@ -119,3 +119,56 @@ moment`, and no moment's section lists one. What it does report, and why it is f
 - Bodies passing into things: `none` at every moment.
 - Learner's seat: grandpa 90-93% visible (the rest behind the lenses and the glint), the kanji 100% visible, nobody
   partly out of the picture.
+## Round 2
+
+Opus's one fix (F1): the head jumped at the loop wrap. In `src/effects/vignettes/q-glasses.js`, `megane()`'s `step()`, the
+squint stayed 0 from v 2.2 to the end of the loop, so at v 7.99 -> 0 the head snapped from straight ahead to `sq = 1`
+(`pre`): about 0.3 rad toward the kanji plus 0.1 rad forward in one frame. Exactly the suggested edit:
+
+```js
+const sq = pre ? 1 : Math.max(1 - between(v, 1.4, 2.2), between(v, 7.0, 7.8));
+```
+
+so while he holds the glasses at his chest and the kanji wobbles again (the plan's 7.0-8.0 beat) the squint eases back in,
+and at v -> 8 it equals `between(8, 7.0, 7.8) = 1`, the same as `pre`. I only reworded the comment above that line and the
+header's `7.0-8.0` line to say the squint comes back; no other number changed, and no other file changed
+(`git status`: only `src/effects/vignettes/q-glasses.js`; the renders came out byte-identical).
+
+Checked, in this order:
+
+- `node --check src/effects/vignettes/q-glasses.js` — printed nothing.
+- The head at the wrap, before and after: `measure w1577670 --t 0.05,7.95 --what "grandpa head"` now gives
+  `t+0.05  grandpa head (middle): [0.57, 0.74, -0.07]` and `t+7.95  grandpa head (middle): [0.57, 0.74, -0.07]` — the same
+  point. `inspect --look T1 --from top --t 0.05` and `--t 7.95` (`look-T1-top-t0.05.jpg`, `look-T1-top-t7.95.jpg`) show the
+  hat and head turned the same way in both, which is what Opus asked for.
+- `npm test`: `tests 64 / pass 63 / fail 0 / skipped 1` (ffmpeg not installed), `content check ok: 855 cards`,
+  `0 pair(s) at or above 0.72`, `recipe check ok`.
+- `node scripts/check-piece-costs.mjs vignette "^q-glasses$"`: `701 recipes, 0 cost mismatches`.
+- `node scripts/orbit.mjs w1577670 --out plans/qwen/renders/032-megane-glasses-qwen4-high.jpg` — rendered; the six views
+  are the same as round 1 (front: the frame in both hands at his chest, the head tipped toward the kanji; right side: the
+  frame edge-on; top: the frame and his hands from above; back-left: him from behind, the glasses on the far side of his
+  face; front-right: both hands, frame and 眼鏡 in one line; low front: the round frame at chest height). No fault.
+- `node scripts/inspect.mjs w1577670 --goals plans/qwen/goals/032-megane-glasses-qwen4-high.json --loop 8 --times
+  0.5,2.0,3.2,6.5 --out plans/qwen/renders/032-megane-glasses-qwen4-high` — exit 0, `no measured faults at any moment`,
+  `no fault close-ups: no measured faults`.
+
+Goals of that last run, real lines:
+
+## Goals: 13 of 13 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS he holds the glasses in front of his chest at first (t+0 to t+1.3): 3 moments, e.g. t+0: 0.22u apart (needs ≤ 0.3)
+  PASS both hands hold the glasses at first (t+0 to t+1.3): 3 moments, e.g. t+0: 0.01u apart (needs ≤ 0.05)
+  PASS his right hand holds them too (t+0 to t+1.3): 3 moments, e.g. t+0: 0.03u apart (needs ≤ 0.05)
+  PASS both hands bring the glasses up (t+1.5 to t+2.5): 3 moments, e.g. t+1.5: 0.01u apart (needs ≤ 0.05)
+  PASS his right hand brings them up too (t+1.5 to t+2.5): 3 moments, e.g. t+1.5: 0.03u apart (needs ≤ 0.05)
+  PASS the lenses sit right in front of his eyes (t+2.6 to t+5.5): 7 moments, e.g. t+3: 0.02u apart (needs ≤ 0.035)
+  PASS his hands are down while he wears them (t+3.2 to t+5): 5 moments, e.g. t+3.5: 0.35u apart (needs ≥ 0.15)
+  PASS his right hand is down too (t+3.2 to t+5): 5 moments, e.g. t+3.5: 0.35u apart (needs ≥ 0.15)
+  PASS both hands take the glasses off (t+6 to t+6.9): 2 moments, e.g. t+6: 0.01u apart (needs ≤ 0.05)
+  PASS nothing passes through him (lenses and arms outside his face and head, hands never inside the glasses): 17 moments, e.g. t+0: nothing passes into it
+  PASS the learner sees him: 17 moments, e.g. t+0: 90% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 17 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the glasses show big: 17 moments, e.g. t+0: shows 4% as big as the kanji (needs ≥ 3)
+
+13 of 13 PASS (was 13 of 13 in round 1 as well; `check_goals` with loop 8 after the edit agrees, and its whole-loop list
+says `no measured faults at any moment`).
