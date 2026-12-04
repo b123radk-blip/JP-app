@@ -107,6 +107,25 @@ The watcher runs it after `inspect --goals` and counts its goals and snaps; Qwen
 tb, k)` (ease from one clip into another instead of switching in a frame), `inOut(v, at, dur, until, back)` and
 `rand(i, k)` in timeline.js. Skill `animate-beats` explains them; the watcher points Qwen at it on every build.
 
+## Numbers instead of pictures (2026-12-04)
+
+The local models are strong at code and maths and weak at reading pictures, so every judgment a reviewer used to make
+from a picture now has a number:
+- `node scripts/seat.mjs <card> [--times 0.5,3] [--sees "grandpa eyes"] [--pools rain] [--goals g.json]`: what the
+  learner sees as text: where the kanji, the label, each person and named prop show on the picture (0-100), how big
+  against the kanji, overlaps, whether a face's eyes or a named thing are seen or what covers them (rays from the
+  seat), and how a many() pool (rain) is spread and whether it lines up. Seat goals: `sees`, `apart`, `spread`,
+  `under`; inspect's goals gained `offset` (where a thing sits from a body point, a window per axis).
+- `node scripts/scene-lint.mjs <card | file> [--goals g.json]`: the code slips from past reviews (randomness or state
+  between frames, beats past the loop, clips switched in one frame, u applied twice, a world point shifted by the kanji
+  edge again, home-made random numbers, goal names the code never gives). ERRORs fail like goals.
+- `node scripts/qtool.mjs review <card> <goals> --t <moments>` (pi tool `review_numbers`): all checks, the beat timeline
+  and the seat map in one text report, for the builder before it reports and for the local reviewer.
+Tested on old builds Opus had sent back: the glasses blob of plan 020 round 1 (eyes 11% seen; the fixed one 93%), the
+lined-up rain of 025 (lined up 0.71; good rain 0.1-0.2), the canopy leaning away in 030 round 1 (0.34u off her head,
+20 drops under it), and the code slips of 026 (u twice) and 030 (kanji edge twice); each now FAILs with numbers.
+The watcher runs seat goals and the code check after inspect and motion.
+
 ## A local reviewer instead of Opus
 
 `node scripts\qwen-watch.mjs --reviewer local` (or a plan line `Reviewer: local`) has a local model review the work

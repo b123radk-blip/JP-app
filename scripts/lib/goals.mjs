@@ -11,7 +11,11 @@
 //     % of the head and hair above its bottom that it covers, how far any hair sticks out of it, and how far its middle
 //     sits from the head's middle)
 //   { "goal": "the chicks gather round her", "count": "chick", "near": "gal2", "within": 0.4, "min": 5 }  ("max": at most)
+//   { "goal": "the canopy is over her head", "offset": "canopy", "from": "gal2 head (middle)", "x": [-0.12, 0.12],
+//     "y": [0.15, 0.5], "z": [-0.12, 0.12] }   (where a thing's middle (or a body point) sits from another point, per axis,
+//     in u: x + is the learner's right, y up, z toward the learner; leave out an axis to allow any value)
 // Motion goals ("moves", "turns", "still") go in the same file; scripts/motion.mjs checks them, not this one.
+// Seat goals ("sees", "apart", "spread", "under") too; scripts/seat.mjs checks them.
 // Seen from the learner's seat (a prop by the name its code gives it, or a group's name; also a person or animal):
 //   { "goal": "the cake shows big", "big": "cake", "min": 15 }      (its seen part, as % of the kanji's own size on screen)
 //   { "goal": "the pond's top shows", "faces": "stone", "min": 20 }  (its top turned at least 20° toward the learner; 0 =
@@ -59,6 +63,12 @@ function judge(g, m) {
     const d = r2(dist(a, b));
     return g.beyond != null ? { ok: d >= g.beyond, value: d, why: `${d}u apart (needs ≥ ${g.beyond})` } : { ok: d <= (g.within ?? 0.05), value: d, why: `${d}u apart (needs ≤ ${g.within ?? 0.05})` };
   }
+  if (g.offset) {
+    const a = where(m, g.offset), b = where(m, g.from);
+    if (!a || !b) return { ok: false, why: `${!a ? g.offset : g.from} is not in the scene` };
+    const d = a.p.map((v, i) => r2(v - b.p[i])), bad = ['x', 'y', 'z'].filter((k, i) => g[k] && (d[i] < g[k][0] || d[i] > g[k][1]));
+    return { ok: !bad.length, value: d, why: `at [${d.join(', ')}] from ${g.from}${bad.length ? ` (${bad.map((k) => `${k} needs ${g[k][0]} to ${g[k][1]}`).join('; ')})` : ''}` };
+  }
   if (g.visible) {
     const h = seat(m, g.visible);
     if (!h || h.pct == null) return { ok: false, why: `${g.visible} is not in the learner's view` };
@@ -100,17 +110,18 @@ function judge(g, m) {
     const tag = `${x.id} ${x.kind} ${x.name}`, hit = [...m.through, ...m.touching].filter((h) => h.text.includes(tag) && !(g.except ?? []).some((e) => lc(h.text).includes(lc(e))));
     return { ok: !hit.length, value: hit.length, why: hit.length ? hit[0].text.replace(/\bT\d+ /g, '') : 'nothing passes into it' };
   }
-  return { ok: false, why: 'unknown goal (needs point + near, visible, big, faces, rests, count, fits or clear)' };
+  return { ok: false, why: 'unknown goal (needs point + near, offset + from, visible, big, faces, rests, count, fits or clear)' };
 }
 
-// moves / turns / still goals are about motion over time: scripts/motion.mjs checks them (scripts/lib/motion.mjs)
-const motionGoal = (g) => g && (g.moves != null || g.turns != null || g.still != null);
+// moves / turns / still goals are about motion over time: scripts/motion.mjs checks them (scripts/lib/motion.mjs);
+// sees / apart / spread are checked by scripts/seat.mjs
+const motionGoal = (g) => g && (g.moves != null || g.turns != null || g.still != null || g.sees != null || g.apart != null || g.spread != null || g.under != null);
 export function goalChecker(all) {
   const goals = all.filter((g) => !motionGoal(g));
   const seen = goals.map(() => ({ n: 0, bad: [], worst: null }));
   // the names to measure from the learner's seat (props by name; people and the kanji are always measured)
   const isMark = (r) => typeof r === 'string' && / (top of the head|head \(middle\)|eyes|neck|right shoulder|left shoulder|chest|hips|right knee|left knee|right foot|left foot|right hand|left hand)$/i.test(r);
-  const names = [...new Map(goals.flatMap((g) => [g.visible, g.big, g.faces, g.point, g.near].filter((r) => typeof r === 'string' && !isMark(r)).map((r) => [lc(r), r]))).values()];
+  const names = [...new Map(goals.flatMap((g) => [g.visible, g.big, g.faces, g.point, g.near, g.offset, g.from].filter((r) => typeof r === 'string' && !isMark(r)).map((r) => [lc(r), r]))).values()];
   return {
     watch: () => names,
     // every measured moment (dt: seconds after the last stroke)

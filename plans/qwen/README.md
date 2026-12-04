@@ -47,7 +47,9 @@ plan is what you follow.
    - For any doubt, take your own close look: `node scripts/inspect.mjs <card id> --look T3 --from right --t 1.5
      --zoom 2 --out plans/qwen/renders/<plan name without .md>` (any thing id from the report, or a point x,y,z in u).
      Look at the thing in doubt from two sides before deciding.
-4. **Look at the render** (open the .jpg with your read tool) and the inspection pictures. Check what the plan says the scene must show, and these
+4. **Check how it reads with numbers first**: the `seat` tool (or `node scripts/seat.mjs <card id> --times <the plan's
+   times>`) gives what the learner sees as numbers (skill `read-from-the-seat`); trust it over your impression of a
+   picture. Then, if you still have a question no number answers, **look at the render** (open the .jpg with your read tool) and the inspection pictures. Check what the plan says the scene must show, and these
    faults in every view: people or props floating above the ground or sunk into it; things passing through each other
    (a body through a wall, a hand through a cup); something hidden that should be seen; pieces in the wrong place.
    After every change, run the inspection again: the next round starts from its new report.

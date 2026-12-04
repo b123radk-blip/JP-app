@@ -1,4 +1,4 @@
-// JP-app tools for Qwen in pi: check_goals, measure, try_value and motion. Each runs scripts/qtool.mjs and returns its short
+// JP-app tools for Qwen in pi: check_goals, measure, try_value, motion, seat and review_numbers. Each runs scripts/qtool.mjs and returns its short
 // report, so Qwen gets exact numbers instead of reading long reports or guessing. Load it with
 //   pi --extension scripts/pi/jp-tools.ts
 // (qwen-watch.mjs does this for every plan). Plain JavaScript in a .ts file and no imports from pi itself, so it works
@@ -7,7 +7,7 @@ import { spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const MAX = 12000;   // characters of a report the model sees (the reports are far shorter)
+const MAX = 24000;   // characters of a report the model sees (the reports are far shorter)
 
 function qtool(cwd, args, signal) {
   return new Promise((resolve, reject) => {
@@ -98,6 +98,37 @@ export default function (pi) {
     }, required: ["card"], additionalProperties: false },
     async execute(_id, p, signal, _onUpdate, ctx) {
       return qtool(ctx?.cwd ?? process.cwd(), ["motion", p.card, ...(p.what ? ["--what", p.what] : []), ...(p.loop ? ["--loop", String(p.loop)] : [])], signal);
+    },
+  });
+
+  pi.registerTool({
+    name: "seat",
+    label: "What the learner sees",
+    description: "The scene as the learner sees it from the seat, in numbers instead of a picture: for each moment, where the kanji, the meaning label, every person and every named prop sit on the picture (x and y 0-100 from the left and top), how big against the kanji, what overlaps what, whether a face's eyes or a named thing can be seen or what covers them, and how a pool of many things (rain) is spread and whether it lines up. About 4 seconds. Use it instead of opening pictures.",
+    promptSnippet: "seat: what the learner sees, in numbers (positions on the picture, sizes, overlaps, eyes covered or not, rain spread)",
+    parameters: { type: "object", properties: {
+      card: str("the card id"),
+      t: str("moments, comma-separated seconds after the last stroke (default 0.5 and the middle of the loop)"),
+      sees: str("comma-separated: faces or things to test for being seen, e.g. \"grandpa eyes,gal2 face,key\""),
+      pools: str("comma-separated names of many() pools to measure, e.g. \"rain\""),
+    }, required: ["card"], additionalProperties: false },
+    async execute(_id, p, signal, _onUpdate, ctx) {
+      return qtool(ctx?.cwd ?? process.cwd(), ["seat", p.card, ...(p.t ? ["--t", String(p.t)] : []), ...(p.sees ? ["--sees", p.sees] : []), ...(p.pools ? ["--pools", p.pools] : [])], signal);
+    },
+  });
+
+  pi.registerTool({
+    name: "review_numbers",
+    label: "Review in numbers",
+    description: "Everything a reviewer needs as text, no pictures: the plan's goals (incl. motion, seat and code checks) with measured numbers, whole-loop faults, snaps, the beat timeline, and the seat map at the moments asked for. About 30 seconds. Use it first when reviewing; open a picture only for what these numbers can't settle.",
+    promptSnippet: "review_numbers: all checks, beat timeline and seat map as text (for reviews)",
+    parameters: { type: "object", properties: {
+      card: str("the card id"),
+      goals: str("the goals file"),
+      t: str("moments for the seat map, comma-separated seconds after the last stroke"),
+    }, required: ["card"], additionalProperties: false },
+    async execute(_id, p, signal, _onUpdate, ctx) {
+      return qtool(ctx?.cwd ?? process.cwd(), ["review", p.card, ...(p.goals ? [p.goals] : []), ...(p.t ? ["--t", String(p.t)] : [])], signal);
     },
   });
 }

@@ -1,0 +1,64 @@
+// The numbers behind scripts/seat.mjs (no browser: tests feed it made-up moments). A moment: { dt, rows: [{ name, body,
+// box: [x0, y0, x1, y1] on the picture (0-100 from the left / top), centre (u), dist (u) }], seen: [{ want, pct, by }],
+// spots: [{ want, pts: [[x, y, z] u] }] }.
+const lc = (s) => String(s).toLowerCase();
+const r1 = (v) => Math.round(v * 10) / 10, r2 = (v) => Math.round(v * 100) / 100;
+export const SEAT_GOAL = (g) => g && (g.sees != null || g.apart != null || g.spread != null || g.under != null);
+const find = (rows, n) => rows.find((r) => lc(r.name) === lc(n)) ?? rows.find((r) => lc(r.name).includes(lc(n)));
+// the gap between two boxes on the picture, in % of its width/height: > 0 apart, < 0 overlapping by that much
+export function gap(a, b) {
+  const dx = Math.max(b[0] - a[2], a[0] - b[2]), dy = Math.max(b[1] - a[3], a[1] - b[3]);
+  return r1(Math.max(dx, dy));
+}
+const overlap = (a, b) => { const w = Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])), h = Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1])), A = (a[2] - a[0]) * (a[3] - a[1]); return A > 0 ? Math.round(100 * w * h / A) : 0; };
+const corr = (xs, ys) => { const n = xs.length, mx = xs.reduce((s, v) => s + v, 0) / n, my = ys.reduce((s, v) => s + v, 0) / n; let a = 0, b = 0, c = 0; for (let i = 0; i < n; i++) { a += (xs[i] - mx) * (ys[i] - my); b += (xs[i] - mx) ** 2; c += (ys[i] - my) ** 2; } return b && c ? a / Math.sqrt(b * c) : 0; };
+
+// one moment as text: where everything shows on the picture, and what overlaps what
+export function mapText(m) {
+  const k = find(m.rows, 'kanji'), out = [`## t+${m.dt} from the learner's seat (picture: x 0-100 from the left, y 0-100 from the top)`, ''];
+  const kw = k ? k.box[2] - k.box[0] : null;
+  for (const r of m.rows) {
+    const w = r1(r.box[2] - r.box[0]), h = r1(r.box[3] - r.box[1]), bits = [`x ${r1(r.box[0])}-${r1(r.box[2])}, y ${r1(r.box[1])}-${r1(r.box[3])} (${w} x ${h})`];
+    if (k && r !== k) {
+      bits.push(`${r1((w * h) / ((k.box[2] - k.box[0]) * (k.box[3] - k.box[1])) * 100)}% of the kanji's box`);
+      const g = gap(r.box, k.box); bits.push(g >= 0 ? `${r1(g)} from the kanji's box` : `overlaps the kanji's box by ${overlap(r.box, k.box)}% of its own`);
+      const side = (r.box[0] + r.box[2]) / 2 - (k.box[0] + k.box[2]) / 2; if (kw) bits.push(`${Math.abs(r2(side / kw))} kanji widths ${side > 0 ? 'right' : 'left'} of the kanji's middle`);
+    }
+    if (r.centre) bits.push(`middle at [${r.centre.join(', ')}]u, ${r.dist}u from the eye`);
+    const hits = m.rows.filter((o) => o !== r && o.body && overlap(r.box, o.box) > 0 && r.name !== 'kanji').map((o) => `${o.name} ${overlap(r.box, o.box)}%`);
+    if (hits.length && !r.body) bits.push(`overlaps on the picture: ${hits.join(', ')}`);
+    out.push(`  ${r.name}${r.body ? ' (person/animal)' : ''}: ${bits.join('; ')}`);
+  }
+  for (const s of m.seen ?? []) out.push(s.error ? `  ${s.want}: ${s.error}` : `  ${s.want}: ${s.pct}% seen from the seat${Object.keys(s.by).length ? ` (of ${s.spots ?? '?'} rays, covered by ${Object.entries(s.by).map(([n, c]) => `${n}: ${c}`).join(', ')})` : ''}`);
+  for (const p of m.spots ?? []) if (p.pts) { const st = spread(p.pts); out.push(`  ${p.want}: ${p.pts.length} shown; spread x ${st.x}u, y ${st.y}u, z ${st.z}u; lined up (|correlation|, 1 = one line) x-y ${st.xy}, x-z ${st.xz}`); }
+  return out.join('\n');
+}
+export function spread(pts) {
+  const ax = (i) => pts.map((p) => p[i]), rng = (a) => (a.length ? r2(Math.max(...a) - Math.min(...a)) : 0);
+  return { n: pts.length, x: rng(ax(0)), y: rng(ax(1)), z: rng(ax(2)), xy: pts.length > 2 ? r2(Math.abs(corr(ax(0), ax(1)))) : 0, xz: pts.length > 2 ? r2(Math.abs(corr(ax(0), ax(2)))) : 0 };
+}
+
+// seat goals over the moments in their windows
+export function judgeSeat(goals, moments) {
+  return goals.filter(SEAT_GOAL).map((g) => {
+    const label = `${g.goal ?? JSON.stringify(g)}${g.t ? ` (t+${g.t[0]} to t+${g.t[1]})` : ''}`;
+    const ms = moments.filter((m) => !g.t || (m.dt >= g.t[0] - 1e-6 && m.dt <= g.t[1] + 1e-6));
+    if (!ms.length) return [false, label, 'no moment measured in its time'];
+    const bad = [];
+    let ok1 = null;
+    for (const m of ms) {
+      let ok, why;
+      if (g.sees) { const s = m.seen.find((x) => lc(x.want) === lc(g.sees)); const min = g.min ?? 60; ok = s && !s.error && s.pct >= min; why = !s ? 'not measured' : s.error ?? `${s.pct}% seen (needs ≥ ${min})${Object.keys(s.by).length ? `; covered by ${Object.keys(s.by).join(', ')}` : ''}`; }
+      else if (g.apart) { const [a, b] = g.apart.map((n) => find(m.rows, n)); const min = g.min ?? 0; if (!a || !b) { ok = false; why = `${!a ? g.apart[0] : g.apart[1]} is not in the picture`; } else { const d = gap(a.box, b.box); ok = d >= min; why = d >= 0 ? `${d} apart on the picture (needs ≥ ${min})` : `they overlap on the picture by ${-d} (needs ≥ ${min} apart)`; } }
+      else if (g.under) {
+        // pieces of a pool inside a named thing's footprint (x and z) and below its bottom: rain under an umbrella
+        const p = m.spots.find((x) => lc(x.want) === lc(g.pool)), c = find(m.rows, g.under), max = g.max ?? 0;
+        if (!p || p.error || !c?.size) { ok = false; why = p?.error ?? `${!c ? g.under : g.pool} is not in the scene`; }
+        else { const lo = c.centre.map((v, i) => v - c.size[i] / 2), hi = c.centre.map((v, i) => v + c.size[i] / 2), n = p.pts.filter((q) => q[0] >= lo[0] && q[0] <= hi[0] && q[2] >= lo[2] && q[2] <= hi[2] && q[1] < lo[1]).length; ok = n <= max; why = `${n} of ${p.pts.length} ${g.pool} under the ${g.under} (needs ≤ ${max})`; }
+      }
+      else { const p = m.spots.find((x) => lc(x.want) === lc(g.spread)); if (!p || p.error) { ok = false; why = p?.error ?? 'not measured'; } else { const s = spread(p.pts), line = g.line ?? 0.6, bads = []; if (g.min && s.n < g.min) bads.push(`only ${s.n} shown (needs ≥ ${g.min})`); for (const k of ['x', 'y', 'z']) if (g[k] != null && s[k] < g[k]) bads.push(`spread ${k} ${s[k]}u (needs ≥ ${g[k]})`); if (s.n > 4 && Math.max(s.xy, s.xz) > line) bads.push(`lined up: correlation ${Math.max(s.xy, s.xz)} (needs ≤ ${line})`); ok = !bads.length; why = bads.length ? bads.join('; ') : `${s.n} spread x ${s.x}u, z ${s.z}u, not lined up (${Math.max(s.xy, s.xz)})`; } }
+      if (ok) ok1 ??= `t+${m.dt}: ${why}`; else bad.push(`t+${m.dt}: ${why}`);
+    }
+    return [!bad.length, label, bad.length ? `fails at ${bad.length} of ${ms.length} moments; ${bad.slice(0, 3).join('; ')}` : `${ms.length} moments, e.g. ${ok1}`];
+  });
+}

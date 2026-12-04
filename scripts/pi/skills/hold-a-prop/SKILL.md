@@ -25,5 +25,8 @@ The fist has no fingers. A held thing rests against the PALM side at the edge of
 
 ## Check it
 - A hand can't reach: `measure` shoulder to target. If it's too far, move the person closer. Never stretch the arm.
-- Open `held.jpg` (inspect without `--quick`): front and both sides. Fault: prop inside the fist, floating off the palm,
-  or through the body.
+- Prop inside the fist: `measure` the hand and the prop's middle: their distance must be about r (the grip radius),
+  never less. Floating off the palm: more than r + 0.02u. Through the body: inspect's "passing into" faults.
+- Where it is held (an umbrella over the head, a cup at the mouth): an `offset` goal from a body point gives the window
+  per axis; `measure` both points and compare with the plan's numbers.
+- `held.jpg` only if those numbers can't settle it.

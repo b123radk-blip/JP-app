@@ -19,6 +19,17 @@ So every plan's layout is measured first:
      stays in the lock while the door opens). Give each beat its seconds in a list, and make every change come back
      before the loop ends (the 眼鏡 head-lean snapped at the wrap, plan 032; the 鍵 plan pulled the key out at 2.4 while
      its goals needed it in until 3.3, plan 031).
+   - **every visual requirement as a number**, so a small builder and a local reviewer never need to judge a picture:
+     | The plan wants | Goal |
+     |---|---|
+     | X over / beside / in front of Y | `offset` from a body point, a window per axis |
+     | the face or eyes show (glasses, a rim, a fist near the face) | `sees: "<who> eyes"`, min 60 |
+     | two shapes, not one blob (two lenses, two cakes) | `apart` on their names, min 0.5 |
+     | rain or sparkles all over, not in a line | `spread` (x, z, line 0.6) |
+     | she stays dry / nothing falls through | `under` the thing, pool, max 0 |
+     | a beat happens (door opens, key goes in, stays) | `turns`, `moves` (with `dir`), `still` |
+     Name every prop the goals use in the plan's words (`mesh.name = 'lensL'`): the code check fails a goal name the code
+     never gives.
 3. **Run** `node scripts/plan-check.mjs <card> plans/haiku/layouts/<plan>.json --goals plans/haiku/goals/<plan>.json
    --times <key moments>` and read the whole report: the models' real sizes (facing and sideways), hips and shoulder
    heights, arm reach and clip lifts; the goals (BUILD lines are checked only once built); the faults; `seat.jpg`.

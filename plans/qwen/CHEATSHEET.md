@@ -3,7 +3,7 @@
 Read this with every plan. The finished example to copy from is `src/effects/vignettes/q-pour.js` (注: a girl pours a jug
 into a glass). It shows everything below in about 80 lines.
 
-## Your four tools (use them instead of guessing)
+## Your tools (use them instead of guessing, and instead of pictures)
 
 | Tool | Use it to | Time |
 |---|---|---|
@@ -11,12 +11,18 @@ into a glass). It shows everything below in about 80 lines.
 | `measure` | get exact numbers: where a hand, head, foot or prop is at a moment, how big a model really is | ~6 s |
 | `try_value` | try a change (exact old text -> new text) and see what it does to the goals, **without keeping it** | ~15 s |
 | `motion` | the beat timeline (what moves when, which way, how far) and snaps (a part that jumps in one frame) | ~4 s |
+| `seat` | what the learner sees, in numbers: where each thing shows on the picture, how big, overlaps, eyes covered, rain spread | ~4 s |
+| `review_numbers` | all of the above in one text report (goals, motion, seat map, code check): read it before you report | ~30 s |
 
 - Before changing a number to fix a FAIL, `measure` the two things the goal names at the failing moment. Then work out
   the change from the numbers. Don't guess.
 - If you're not sure a change helps, `try_value` it first. When it helps, make the same edit with your edit tool.
 - `try_value` only changes files under `src/` and `content/` and always puts the file back.
 - Numbers are in u (the kanji's height): x from the kanji's right edge, y above the ground, z toward the viewer.
+- Pictures are the last resort: every question about how the scene looks has a number in `seat` (skill
+  `read-from-the-seat`). Open a picture only for a question no tool answers, and say which.
+- `check_goals` also runs a code check of your scene (randomness, state between frames, beats past the loop, clips
+  switched in one frame, u applied twice, props the goals name but the code doesn't): its ERRORs fail like goals.
 - After building, run `motion` and hold its timeline against the plan's beat list, line by line. `check_goals` also
   fails on any snap ("moves smoothly"), and checks the plan's `moves` / `turns` / `still` goals.
 
@@ -89,4 +95,4 @@ comes up. Each is short.
 | `hold-a-prop` | a hand on a thing: hold, carry, pour, drink, hand over |
 | `wear-on-head-or-face` | a hat, cap, helmet, glasses or mask |
 | `pose-a-person` | clips, reaching, bending, sitting, gestures; a pose that looks wrong |
-| `read-from-the-seat` | judging overview.jpg; a `big` or `faces` goal fails |
+| `read-from-the-seat` | how the scene reads, in numbers (`seat`); a `big`, `faces`, `visible`, `sees`, `apart` or `spread` goal fails |

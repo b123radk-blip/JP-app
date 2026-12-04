@@ -24,6 +24,9 @@ Never size or place a worn thing by eye or by hand-typed numbers. The kit measur
 - Order matters: pose and every head move (`nod`, `bow`, `face`, head turns) first, THEN `onEyes` / `wear`, in the same
   frame. Called before a nod, the glasses stay where the head was and come off his face while he nods (027-029 did this).
 
-## Check it
-Run `inspect.mjs` without `--quick` and open `held.jpg`: front and both sides close up. Look for hair poking through,
-a hat floating above the hair, lenses over the nose, an end piece sticking out past the face.
+## Check it (numbers)
+- Hats: the `fits` goal (coverage, hair poking out, centring).
+- Glasses and masks: `seat` with `sees: "<who> eyes"`: the eyes must show 60%+ while worn (a thick rim or overlapping
+  rings read as a black mask: plan 020 round 1 measured 11%, the clean version 93%). Lenses apart on the picture: the
+  `apart` goal on the two lens names. End pieces: `measure` their x against the face's `e.half`.
+- `held.jpg` (inspect without `--quick`) only if a number above can't settle it.

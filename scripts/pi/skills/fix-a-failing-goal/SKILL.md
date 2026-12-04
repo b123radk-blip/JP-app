@@ -18,6 +18,12 @@ description: Fix a goal that says FAIL or a fault the whole-loop scan lists (flo
 - PASSING INTO a body: move one thing by the overlap + 0.02u.
 - Under 85% visible: move the blocker aside or the person forward (+z).
 - A hand short of its target: move the person closer. Never stretch the arm.
+- `offset` FAIL: it prints where the thing is from the point, per axis, and the window: move it by the difference.
+- `sees` FAIL: it names what covers the face or thing: move, thin or shrink that one.
+- `apart` FAIL: two boxes overlap on the picture by N: move them apart (or shrink them) until N is gone + 0.5.
+- `spread` FAIL "lined up": your random numbers aren't independent (use `rand(i, k)`, a different k each); "spread x":
+  widen the range. `under` FAIL: drops that should stop on the thing don't (check the units: world vs u).
+- `code check` FAIL: the line says what and where; warnings are worth a look before you report.
 - Kit stars, hearts and bursts are in the air on purpose.
 
 ## Goals you can't fix

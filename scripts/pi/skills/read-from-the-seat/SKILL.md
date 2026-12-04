@@ -1,23 +1,26 @@
 ---
 name: read-from-the-seat
-description: Judge whether a card scene reads clearly from the learner's seat (sizes, tilt of flat things, framing, hidden things). Use when looking at overview.jpg or the orbit render, or when a big or faces goal fails.
+description: Judge whether a card scene reads clearly from the learner's seat (sizes, tilt of flat things, framing, hidden or covered things, blobs, rain spread) using numbers, not pictures. Use after building, when a big, faces, visible, sees, apart or spread goal fails, or before you report.
 ---
 
-# Does it read from the learner's seat?
+# Does it read from the learner's seat? (numbers first)
 
-The test: a child sees the scene once, without being told, and gets the word. Judge from the learner's view
-(overview.jpg, and the orbit "front" tile), not the side or top views.
+The test: a child sees the scene once, without being told, and gets the word. Answer it with the `seat` tool, not by
+looking at pictures: it lists, for each moment, where the kanji, the label, each person and each named prop show on
+the picture (x, y from 0 to 100), how big against the kanji, what overlaps what, and what is seen or covered.
 
-## Common reasons a scene doesn't read
-- Flat things look edge-on. The learner looks almost level, so a table top, board, pond, map or ground is a thin line.
-  Tilt its top toward the viewer (often 25-35 degrees about x). A `faces` goal measures this.
-- The key thing is too small. The thing the word is about must be big and near the kanji. A `big` goal measures
-  it as % of the kanji's size on screen.
-- Too wide. Only about 1u of room shows right of a two-glyph word; things farther out leave the picture.
-- Hidden. A person under 85% visible, or the key thing behind a person, the label or another prop. Move the blocker
-  aside or the thing forward (+z).
-- Two things overlapping into one blob (two rings, two dots inside a cloud) read as one shape. Keep a gap.
+## The checks and their numbers
+- Key thing too small: its "% of the kanji's box" (seat) or the `big` goal. A held prop needs about 8%, the main
+  thing 15%+. Make it bigger or bring it nearer the kanji (x smaller) and the learner (z larger).
+- Flat top edge-on (table, board, pond, map): `faces` goal / "top turned N°". Tilt it toward the viewer (25-35° about x).
+- Too wide: only about 1u of room right of a two-glyph word. Seat x above ~95 is out of the picture.
+- Hidden: `visible` (people 85, key thing 70). Covered face or eyes: `seat` with `sees: "<who> eyes"` (60%+). Move the
+  blocker aside, or the thing forward (+z), or thin it (glasses: wire tube ~0.008 heights, lenses apart).
+- Two things read as one blob: their seat boxes overlap. Keep a gap (`apart` goal ≥ 0.5).
+- Rain, sparkles, crowds: `seat` with `pools: "rain"`: "lined up" must be under 0.6 and the spread as wide as the plan
+  asks. Lined up means the random numbers aren't independent: use `rand(i, k)` with a different k for each use.
 
 ## What you may do
 Fix numbers the plan gave you (a position, size, tilt) if the goals still pass. A change of design (new piece,
-different action) is Opus's: describe it in the report, with what you saw from the seat.
+different action) is the planner's: describe it in the report with the seat numbers that show the problem.
+Open a picture only when no number here answers your question, and say which question that was.

@@ -110,19 +110,25 @@ async function check(name, plan) {
   const g = await run(process.execPath, ['scripts/inspect.mjs', card, '--goals', goals, '--quick', ...extra, '--out', `.cache/qwen-check/${bare(name)}`], { ms: 10 * 60000 });
   // and how it moves (scripts/motion.mjs: snaps, the loop's seam, the plan's moves / turns / still goals)
   const mo = await run(process.execPath, ['scripts/motion.mjs', card, '--goals', goals, ...extra.filter((a, i) => a === '--loop' || extra[i - 1] === '--loop')], { ms: 5 * 60000 });
-  const ih = g.out.match(/## Goals: (\d+) of (\d+) PASS/), mh = mo.out.match(/## Motion goals: (\d+) of (\d+) PASS/);
-  const lines = [...g.out.split(/\r?\n/), ...mo.out.split(/\r?\n/)].filter((l) => /^\s+(PASS|FAIL) /.test(l));
+  // what the learner sees (seat goals) and the code check (scripts/seat.mjs, scripts/scene-lint.mjs): numbers, no pictures
+  let gl = []; try { gl = JSON.parse(readFileSync(goals, 'utf8')); } catch {}
+  const se = gl.some((x) => x.sees != null || x.apart != null || x.spread != null || x.under != null) ? await run(process.execPath, ['scripts/seat.mjs', card, '--goals', goals, '--times', '0'], { ms: 5 * 60000 }) : null;
+  const li = await run(process.execPath, ['scripts/scene-lint.mjs', card, '--goals', goals], { ms: 60000 });
+  const ih = g.out.match(/## Goals: (\d+) of (\d+) PASS/), mh = mo.out.match(/## Motion goals: (\d+) of (\d+) PASS/), sh = se?.out.match(/## Seat goals: (\d+) of (\d+) PASS/);
+  const codeErr = li.out.split(/\r?\n/).filter((l) => /^ {2}ERROR /.test(l)).map((l) => `  FAIL code check: ${l.trim().slice(6)}`);
+  const lines = [...g.out.split(/\r?\n/), ...mo.out.split(/\r?\n/), ...(se?.out.split(/\r?\n/) ?? [])].filter((l) => /^\s+(PASS|FAIL) /.test(l)).concat(codeErr);
   const snaps = mo.out.split(/\r?\n/).filter((l) => /^ {2}- t\+/.test(l));
-  const head = ih && [`## Goals: ${Number(ih[1]) + Number(mh?.[1] ?? 0)} of ${Number(ih[2]) + Number(mh?.[2] ?? 0)} PASS`, Number(ih[1]) + Number(mh?.[1] ?? 0), Number(ih[2]) + Number(mh?.[2] ?? 0)];
-  const goalsOk = !!head && head[1] === head[2] && g.code === 0 && !!mh && mo.code === 0;
+  const pass = Number(ih?.[1] ?? 0) + Number(mh?.[1] ?? 0) + Number(sh?.[1] ?? 0), total = Number(ih?.[2] ?? 0) + Number(mh?.[2] ?? 0) + Number(sh?.[2] ?? 0) + codeErr.length;
+  const head = ih && [`## Goals: ${pass} of ${total} PASS`, pass, total];
+  const goalsOk = !!head && head[1] === head[2] && g.code === 0 && !!mh && mo.code === 0 && (!se || (!!sh && se.code === 0));
   return { ...res, goalsOk, ok: testOk && goalsOk, goalsLine: head ? head[0] : `inspect gave no Goals result (exit ${g.code}${g.timedOut ? ', timed out' : ''})`, goalLines: [...lines, ...snaps.map((l) => `  SNAP ${l.trim().slice(2)}`)],
-    inspectTail: !ih ? tail(g.out, 20) : !mh ? `motion.mjs gave no result (exit ${mo.code}${mo.timedOut ? ', timed out' : ''}):\n${tail(mo.out, 10)}` : '' };
+    inspectTail: !ih ? tail(g.out, 20) : !mh ? `motion.mjs gave no result (exit ${mo.code}${mo.timedOut ? ', timed out' : ''}):\n${tail(mo.out, 10)}` : se && !sh ? `seat.mjs gave no result (exit ${se.code}):\n${tail(se.out, 10)}` : '' };
 }
 const checkText = (c) => [c.testOk ? 'npm test: passed' : `npm test FAILED:\n\`\`\`\n${c.test}\n\`\`\``,
   c.goalsOk == null ? '' : `${c.goalsLine}\n${c.goalLines.join('\n')}${c.inspectTail ? `\n\`\`\`\n${c.inspectTail}\n\`\`\`` : ''}`].filter(Boolean).join('\n\n');
 
 // files neither agent may change: the plan, its goals, and the measuring code
-const PROTECTED = (name) => [`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts'];
+const PROTECTED = (name) => [`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts'];
 function guard(name, base) {
   const changed = PROTECTED(name).filter((f) => { try { return git(`diff --name-only ${base} -- "${f}"`) !== ''; } catch { return false; } });
   if (!changed.length) return '';
@@ -174,9 +180,9 @@ function verdict(env) {
 async function review(name, base, c, round, retry) {
   mkdirSync('.cache/review', { recursive: true });
   writeFileSync(SETTINGS, JSON.stringify({ permissions: {
-    allow: ['Read', 'Glob', 'Grep', 'Bash(node scripts/orbit.mjs:*)', 'Bash(node scripts/inspect.mjs:*)', 'Bash(node scripts/motion.mjs:*)', 'Bash(git diff:*)', 'Bash(git log:*)', 'Bash(git show:*)', 'Bash(npm test)',
+    allow: ['Read', 'Glob', 'Grep', 'Bash(node scripts/orbit.mjs:*)', 'Bash(node scripts/inspect.mjs:*)', 'Bash(node scripts/motion.mjs:*)', 'Bash(node scripts/seat.mjs:*)', 'Bash(node scripts/scene-lint.mjs:*)', 'Bash(git diff:*)', 'Bash(git log:*)', 'Bash(git show:*)', 'Bash(npm test)',
       // Claude Code on Windows runs commands through its PowerShell tool, which has its own rules
-      'PowerShell(node scripts/orbit.mjs:*)', 'PowerShell(node scripts/inspect.mjs:*)', 'PowerShell(node scripts/motion.mjs:*)', 'PowerShell(git diff:*)', 'PowerShell(git log:*)', 'PowerShell(git show:*)', 'PowerShell(npm test)'],
+      'PowerShell(node scripts/orbit.mjs:*)', 'PowerShell(node scripts/inspect.mjs:*)', 'PowerShell(node scripts/motion.mjs:*)', 'PowerShell(node scripts/seat.mjs:*)', 'PowerShell(node scripts/scene-lint.mjs:*)', 'PowerShell(git diff:*)', 'PowerShell(git log:*)', 'PowerShell(git show:*)', 'PowerShell(npm test)'],
     deny: ['Edit', 'Write', 'NotebookEdit', 'WebFetch', 'WebSearch'] } }, null, 1));
   const args = retry ? ['-p', '--resume', retry, '--model', MODEL, '--output-format', 'json', '--permission-mode', 'dontAsk', '--settings', SETTINGS]
     : ['-p', '--model', MODEL, '--effort', EFFORT, '--output-format', 'json', '--permission-mode', 'dontAsk', '--settings', SETTINGS];
@@ -194,7 +200,7 @@ async function review(name, base, c, round, retry) {
 // a local model reviews (no Claude): pi with the review model, read-only by rule (a review that changes the repo is put
 // back and doesn't count), the rubric file, and the same JSON verdict as Opus's
 function localPrompt(name, base, c, round) {
-  return `You are the reviewer of a kanji card scene that a builder model (${c.model}) built from a plan. You review; you do not change any file in the repo (scratch files only under .cache/review/). Follow plans/qwen/REVIEW-RUBRIC.md step by step: read it first.
+  return `You are the reviewer of a kanji card scene that a builder model (${c.model}) built from a plan. You review; you do not change any file in the repo (scratch files only under .cache/review/). Follow plans/qwen/REVIEW-RUBRIC.md step by step: read it first. Work from numbers: your review_numbers tool gives every check, the beat timeline and the seat map as text; open at most one picture, and only for a question no number answers.
 
 The plan: plans/qwen/queue/${name}. The builder's report: plans/qwen/done/${name}. Its changes: run \`git diff ${base}..HEAD\` (round ${round}). Card: ${c.card ?? '(see the plan)'}.${c.goalsFile ? ` Goals file: ${c.goalsFile}.` : ''}
 

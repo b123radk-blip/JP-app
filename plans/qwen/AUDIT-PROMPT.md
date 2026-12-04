@@ -17,10 +17,14 @@ as how it looks. Work in this repo on the branch `claude/project-thread-qtx77d`.
 - Never make a check easier to pass: don't loosen thresholds, edit an old plan's goals, or add opt-outs
   (`userData.snaps`) to hide a real fault. A check that is wrong gets fixed with a test that shows why.
 - Every change you keep must be proven by a blind rerun (step 5) or by a test that fails without it.
+- The builders are strong at code and maths and weak at reading pictures. Every judgment that needs a picture today is
+  a target: turn it into a number a tool measures (`scripts/seat.mjs`, `scripts/motion.mjs`, `scripts/lib/goals.mjs`)
+  or a rule the code check reads (`scripts/lib/scene-lint.mjs`). Count the pictures each run opened (the "reading
+  pictures" line of `plans/qwen/logs/<plan>.times.md`): it should go down from audit to audit.
 - Prefer, in this order: (1) a measured check that turns the fault into a FAIL with numbers, (2) a kit helper that makes
   the right thing one call, (3) a line in a skill (the skill whose job it is; at most 3 lines; name the plan it came
   from), (4) a line in the review rubric, (5) a rule for plan writers (`plans/haiku/PLANNING.md`). One lesson lives in
-  one place. Skills stay under 2 KB: a lesson that applies only to some cards goes in a skill, not the cheat sheet.
+  one place. Skills stay under about 3 KB: a lesson that applies only to some cards goes in a skill, not the cheat sheet.
 - Small, separate commits, each saying what it changes and which runs it came from. `npm test` must pass before each.
   Don't push: brad pushes (or the watcher does with its own work).
 - Don't touch cards on the working branch `claude/kanji-3d-galaxy-xr-uoi522`; list live-card faults instead.
@@ -35,7 +39,7 @@ as how it looks. Work in this repo on the branch `claude/project-thread-qtx77d`.
 
 ## 2. Sort every problem
 Make one table row per problem a check, a reviewer or brad found: run, what went wrong (with the numbers), and its kind:
-beat timing (wrong time, missing beat, wrong direction) · loop seam or snap · clip change · units (`u` or `B.maxX`
+beat timing (wrong time, missing beat, wrong direction) · judged from a picture with no number for it · loop seam or snap · clip change · units (`u` or `B.maxX`
 twice) · random numbers · held or worn thing · readability from the seat (too small, edge-on, hidden, blob) · plan
 conflict (the plan can't pass its own goals) · tool or watcher bug. Then for each row answer:
 - Which check caught it: watcher goals, motion, reviewer, brad, nobody?
