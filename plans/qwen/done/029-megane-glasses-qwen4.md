@@ -106,3 +106,63 @@ are `on T1 model grandpa (worn or held)` while he wears them and in his hands wh
 hands are 0u from `lenses` at t+0.5 / t+6.5 (on the hinges) and 0.37u away at t+3.5 (down by his sides).
 The close look I took of the fit (`--look 0.57,0.63,0.05 --from right --t 3.2 --zoom 3`) shows the ring in front of
 his eye and the temple box running back along the side of his head to his ear, clear of his face.
+
+## Round 3
+
+The watcher's round 3 still had one FAIL: "the glasses show big" at 1% (needs ≥ 3). Round 2's table missed one
+combination: the deep rims only collide with the head because `out: 0.02` parks them almost on the face, so pushing
+them forward first makes the thick rims safe. **13 of 13 PASS, no measured fault over the loop.**
+
+### What I changed (all in `src/effects/vignettes/q-glasses.js`, three numbers)
+
+- **The rim wire `0.006 * hu` -> `0.024 * hu`** (the two `G.torus` tubes): the ring's seen area is about 4πRr, so a
+  4x-deeper wire is about 4x the pixels — 1% became 3%+. Round 2 tried 0.017-0.02 and it broke "nothing passes
+  through him", but that was the face, not the size (next line). The glasses now read as chunky black round frames —
+  still clearly glasses in `held.jpg` and from the seat, just thick-rimmed instead of wire.
+- **`th = 0.008 * hu` -> `0.014 * hu`** so the bridge and hinges match the deeper rims.
+- **`who.onEyes(worn, group, { out: 0.02 })` -> `{ out: 0.038 }`**: with the plan's 0.02 the ring tube's back edge sat
+  exactly on the face plane and the head passed into the rims (5-19 skin points near the Head bone at t+2.5-6). At
+  0.038 the rims stand ~0.013u clear of the face; "the lenses sit right in front of his eyes" still measures 0.02u
+  (needs ≤ 0.035) and nothing passes through him at any moment.
+- With `out` fixed, the only remaining miss was t+6 (2%): both fists are on the hinges there and hide 11% of the
+  lens pixels behind grandpa, which the 0.024 wire covers with margin.
+
+### Checks (real last lines)
+
+- `node --check src/effects/vignettes/q-glasses.js`: clean.
+- `npm test`: `content check ok: 855 cards (282 kanji, 573 words), 1 enabled deck(s), 1670 audio clips`,
+  `0 pair(s) at or above 0.72`, `recipe check ok`.
+- `node scripts/check-piece-costs.mjs vignette "^q-glasses$"`: `701 recipes, 0 cost mismatches`.
+- `node scripts/orbit.mjs w1577670 --out plans/qwen/renders/029-megane-glasses-qwen4.jpg`: written.
+- `node scripts/inspect.mjs w1577670 --goals plans/qwen/goals/029-megane-glasses-qwen4.json --loop 8 --times
+  0.5,2.0,3.2,6.5 --out plans/qwen/renders/029-megane-glasses-qwen4`:
+
+```
+## Goals: 13 of 13 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS he holds the glasses in front of his chest at first (t+0 to t+1.3): 3 moments, e.g. t+0: 0.22u apart (needs ≤ 0.3)
+  PASS both hands hold the glasses at first (t+0 to t+1.3): 3 moments, e.g. t+0: 0u apart (needs ≤ 0.05)
+  PASS his right hand holds them too (t+0 to t+1.3): 3 moments, e.g. t+0: 0u apart (needs ≤ 0.05)
+  PASS both hands bring the glasses up (t+1.5 to t+2.5): 3 moments, e.g. t+1.5: 0u apart (needs ≤ 0.05)
+  PASS his right hand brings them up too (t+1.5 to t+2.5): 3 moments, e.g. t+1.5: 0u apart (needs ≤ 0.05)
+  PASS the lenses sit right in front of his eyes (t+2.6 to t+5.5): 7 moments, e.g. t+3: 0.02u apart (needs ≤ 0.035)
+  PASS his hands are down while he wears them (t+3.2 to t+5): 5 moments, e.g. t+3.5: 0.36u apart (needs ≥ 0.15)
+  PASS his right hand is down too (t+3.2 to t+5): 5 moments, e.g. t+3.5: 0.36u apart (needs ≥ 0.15)
+  PASS both hands take the glasses off (t+6 to t+6.9): 2 moments, e.g. t+6: 0u apart (needs ≤ 0.05)
+  PASS nothing passes through him (lenses and arms outside his face and head, hands never inside the glasses): 17 moments, e.g. t+0: nothing passes into it
+  PASS the learner sees him: 17 moments, e.g. t+0: 92% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 17 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the glasses show big: 17 moments, e.g. t+0: shows 3% as big as the kanji (needs ≥ 3)
+```
+
+### What I see in the render and the inspection
+
+- The orbit sheet (six angles): the old man stands beside the kanji holding the chunky black glasses at his chest in
+  every view; nothing floats, nothing sinks, the temple arms point back from the hinges.
+- `held.jpg`: at t+0.5 the glasses rest against both palms at their end pieces, rings clear of the fists; from the
+  sides the temples run straight back. They read as thick round glasses rather than wire — the one look change, paid
+  for by the `big` goal.
+- `overview.jpg` t+0.5 / t+2 / t+3.2 / t+6.5: he squints at the kanji holding them, lifts them to his face, wears
+  them (the glint flashes on his left lens at t+3.2), then takes them off again; from the learner's seat the man and
+  the glasses are small but the whole beat reads. `no measured faults at any moment` over the loop; at each measured
+  moment `No measured faults.`
