@@ -11,7 +11,7 @@
 //   5.2-6.0  both hands come back up to the hinges.
 //   6.0-7.0  he takes them off: the blend back from his eyes to the chest place, both hands with them; the kanji wobbles
 //            again from 6.4.
-//   7.0-8.0  Idle, holding them at his chest, so the loop ends where it started.
+//   7.0-8.0  Idle, holding them at his chest with the squint back on, so the loop ends where it started.
 // The glasses are sized from his measured face, never by eye (a.shape().eyes): rings of 0.33 * e.apart at +-0.32 * e.apart,
 // hinges out to e.half, arms back to (e.z - mid.z); the wire is 0.022 * hu, thicker than a wire frame, because at his face's
 // size two thin rings show as a few pixels from the learner's seat (the `big` goal: 4% of the kanji, not 2%). While worn onEyes puts the group on his
@@ -54,8 +54,9 @@ function megane(ctx, spec, stage) {
       const r = 0.01 * u * group.getWorldScale(W2).y;
       who.pose('Idle', t);
       who.group.position.set(X(0.55), floor, 0); who.group.rotation.y = 0;      // faces the learner
-      // the squint: his head tips toward the kanji (to its -x) and forward, easing out as the glasses come up
-      const sq = pre ? 1 : 1 - between(v, 1.4, 2.2);
+      // the squint: his head tips toward the kanji (to its -x) and forward, easing out as the glasses come up and easing
+      // back in while he holds them at his chest again, so the head at the end of the loop is the head at its start
+      const sq = pre ? 1 : Math.max(1 - between(v, 1.4, 2.2), between(v, 7.0, 7.8));
       who.turn('Head', 0.1 * sq, -0.3 * sq, 0);
       who.nod(pre ? 0 : between(v, 3.4, 3.7) * (1 - between(v, 4.9, 5.2)), t);
       // where they are worn (onEyes, every frame) and where he holds them; f: 0 at the chest, 1 on his eyes
