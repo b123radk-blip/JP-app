@@ -24,7 +24,7 @@ for the rest. Qwen's standing rules: `plans/qwen/README.md`.
    `--provider ninfer-quasar --model qwen3.8-27b-quasar --thinking medium` (repair rounds switch to `--thinking xhigh`) plus the JP-app tools.
 3. Tell Opus when it says a plan is done (or just ask Opus to check).
 
-## Choosing the model (27B or Flash)
+## Choosing the model (27B, Flash or Qwen 4)
 
 The models the watcher knows are in `scripts/qwen-models.json`: each has its pi flags, the thinking level for repair
 rounds and the minutes per round. `27b` is the default. To run another one, start the watcher with its name:
@@ -32,6 +32,8 @@ rounds and the minutes per round. `27b` is the default. To run another one, star
 model with a line `Model: flash`, which wins over `--model`; that is how Opus queues the same card for both models to
 compare them. Every round's log, the loop record and Opus's review prompt name the model, and each finished plan adds a
 row to `plans/qwen/results.md` (date, plan, model, outcome, goals passed, rounds, minutes, Opus calls).
+`qwen4` is Qwen 4 35B A3B (a mixture-of-experts model, 3B active), added 2026-12-04; its first runs are plans 027-029
+(傘, 鍵, 眼鏡, the same plans the 27B built as 021, 022 and 020).
 `PI_ARGS` still replaces a model's pi flags (logged as model `custom`); `REPAIR_THINKING`, `--minutes` and
 `--fix-minutes` override its other settings.
 

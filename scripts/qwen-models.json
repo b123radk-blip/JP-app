@@ -15,6 +15,13 @@
       "repairThinking": "xhigh",
       "minutes": 30,
       "fixMinutes": 15
+    },
+    "qwen4": {
+      "label": "Qwen 4 35B A3B",
+      "pi": "--provider FILL-ME --model FILL-ME --thinking medium",
+      "repairThinking": "xhigh",
+      "minutes": 30,
+      "fixMinutes": 15
     }
   }
 }
