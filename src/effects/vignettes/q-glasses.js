@@ -26,10 +26,10 @@ function megane(ctx, spec, stage) {
   // the glasses, sized from his face: two rings, a bridge between them, a hinge each side out to the face's edge, and
   // two arms running straight back to his ears
   const e = who.shape().eyes, h = who.shape();
-  const R = 0.25 * e.apart * hu, cx = 0.27 * e.apart * hu, th = 0.008 * hu, hx = e.half * hu, arm = (e.z - h.mid.z + 0.02) * hu;
+  const R = 0.25 * e.apart * hu, cx = 0.27 * e.apart * hu, th = 0.014 * hu, hx = e.half * hu, arm = (e.z - h.mid.z + 0.02) * hu;
   const hinge = (s) => { const lo = Math.min(s * (cx + R), s * hx), hi = Math.max(s * (cx + R), s * hx); return G.box(Math.max(th, hi - lo), th, th, (lo + hi) / 2, 0, 0); };
   const lens = solidProp([
-    [G.torus(R, 0.006 * hu, Math.PI * 2, cx, 0, 0), BLACK], [G.torus(R, 0.006 * hu, Math.PI * 2, -cx, 0, 0), BLACK],
+    [G.torus(R, 0.024 * hu, Math.PI * 2, cx, 0, 0), BLACK], [G.torus(R, 0.024 * hu, Math.PI * 2, -cx, 0, 0), BLACK],
     [G.box(2 * (cx - R) + th, th, th, 0, 0, 0), BLACK], [hinge(1), BLACK], [hinge(-1), BLACK],
   ], 0.2);
   lens.name = 'lenses';
@@ -55,7 +55,7 @@ function megane(ctx, spec, stage) {
       const wob = A.u < 0 ? 0 : (1 - between(v, 2.4, 2.6)) + between(v, 6.4, 6.9), j = 0.015 * u * wob;
       for (let si = 0; si < ctx.strokes.length; si++) stage.offset(si, j * Math.sin(t * 31 + si * 1.7), j * Math.cos(t * 27 + si * 2.3), 0);
       // the glasses: at his chest -> up to his eyes (settled at 2.4) -> on them until 6.0 -> back down to the chest
-      who.onEyes(worn, group, { out: 0.02 });
+      who.onEyes(worn, group, { out: 0.038 });
       const B0 = timeline(v, { up: [1.4, 1.0], off: [6.0, 1.0] });
       if (v < 2.4) { glasses.position.lerpVectors(chest, worn.position, B0.up); glasses.quaternion.slerpQuaternions(QI, worn.quaternion, B0.up); }
       else if (v < 6.0) { glasses.position.copy(worn.position); glasses.quaternion.copy(worn.quaternion); }
