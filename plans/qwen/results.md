@@ -28,3 +28,11 @@ Flash 52 / 56. Comparison sheets: project files qwen-loop/qwen4/.
 | 2026-12-04 07:02 | 030-kasa-umbrella-qwen4-high | qwen4 | APPROVED by Opus | 9/9 | 2 | 11.7 | 2 |
 | 2026-12-04 07:54 | 031-kagi-key-qwen4-high | qwen4 | NEEDS OPUS | 10/10 | 3 | 51.1 | 1 |
 | 2026-12-04 08:07 | 032-megane-glasses-qwen4-high | qwen4 | APPROVED by Opus | 13/13 | 2 | 13.1 | 2 |
+
+Cloud Opus review of the Qwen 4 high reruns 030-032 (2026-12-04, blind to 027-029): 傘 11.7 min, reads like the 27B
+and xhigh runs. 鍵 51 min (round 1 and 2 hit their time limits on high); to meet the goals it hinged the door at the
+lock's edge and swung it toward him 41°, with the light panel beside the door: reads worse than xhigh's (30 min,
+approved). Its review found a real plan flaw: the plan takes the key out at 2.4 but its goals need it in until 3.3.
+眼鏡 13.1 min, approved after one loop-snap fix; rims still thick to pass "big ≥ 3%" but the eyes show (better than
+xhigh's black mask; the 27B's still cleanest). Verdict: high is as good and a bit faster on easy cards, worse on the
+hard one. Videos: project files qwen-loop/qwen4/*-27b-xhigh-high.mp4.
