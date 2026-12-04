@@ -13,3 +13,4 @@ reads weaker than the 27B's (021: 8.5 min, approved first time; Flash 11 min): t
 and the rain falls beside her rather than visibly bouncing off the canopy. Neither replaces the live 27B cards.
 | 2026-11-18 08:16 | 025-kasa-umbrella-flash | flash | NOT DONE | 9/9 | 2 | 52.2 | 2 |
 | 2026-11-18 09:12 | 026-kagi-key-flash | flash | NEEDS OPUS | 10/10 | 3 | 56.1 | 2 |
+| 2026-12-04 05:18 | 027-kasa-umbrella-qwen4 | undefined | NOT DONE | - | 0 | 0.0 | 0 |
