@@ -1,0 +1,4 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking medium --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 1 after 0.0 min
+
+400: {"code":400,"message":"reasoning_effort \"medium\" is not supported by the chat template, supported levels: low, high, xhigh","type":"invalid_request_error"}
