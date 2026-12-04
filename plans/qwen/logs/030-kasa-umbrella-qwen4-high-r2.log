@@ -1,0 +1,12 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.7 min
+
+Round 2 done.
+
+**F1 (lean):** `umbrella.rotation.z = -leanUp * up` — the shaft now leans in over her head (canopy middle x 0.51 at t+2.5/t+4, was 0.33). I kept `leanUp = 0.14`, not 0.16: at 0.16 the whole-loop scan reported a new fault `t+5 mesh shaft: SUNK INTO model gal2 (gap -0.21u)`, which 0.14 removes. The canopy's middle is still ~0.11–0.14u left of the *measured* head middle (0.65 at t+2.5, 0.62 at t+4), not the 0.08u asked for — closing that needs a ~0.33 rad lean, which puts the shaft into her head; noted in the report for Opus.
+
+**F2 (rain):** the loop now uses CC directly (`dx = px - CC.x`, `dz = pz - CC.z`, `stopY = CC.y + 0.06*u*(2.5 - 1.5*open)`), so `overCanopy` is true and drops over the canopy stop and splash instead of falling on her. Verified in `t3.5-scene-front.jpg`: no drop on her face or body, drops beside and above, two splashes at the canopy's rim.
+
+Checks: `node --check` OK; `npm test` 63 pass / 0 fail, recipe check ok; `check-piece-costs vignette "^q-umbrella$"` 701 recipes, 0 mismatches; orbit re-rendered; inspect with goals → **9 of 9 PASS**, one whole-loop entry left (canopy sunk into shaft, the prop join, same as round 1).
+
+Committed `Qwen: 030-kasa-umbrella-qwen4-high round 2` (code + renders) and `Qwen report: 030-kasa-umbrella-qwen4-high`. Not pushed.
