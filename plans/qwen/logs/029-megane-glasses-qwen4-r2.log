@@ -1,0 +1,17 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking xhigh --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 8.3 min
+
+Round 2 is done and committed (not pushed, same branch).
+
+**State: 12 of 13 goals PASS, no fault anywhere in the loop.**
+
+What I did this round:
+- **`src/effects/vignettes/q-glasses.js`** — the scene (round 1 wrote nothing, the file was still the stub): grandpa at x 0.55/z 0, glasses sized from `who.shape().eyes` exactly as the plan gives them, `lenses`/`arms` solidProps in a group named `glasses`, worn with `onEyes` every frame and blended chest ↔ eyes, per-stroke `stage.offset` wobble, glint at 3.0, two nods.
+- **Hands:** `grip()` (the plan's call) put both hands 0.09–0.12u off the frame because its palm/fist offsets push the hand past the thing; `handTo(hinge) + twist` fixed the two failing hold/bring-up goals (0–0.01u).
+- **`src/effects/vcat-qw.js`** — cost `pdc('grandpa') + 4` → `+ 3` (built = 15 dc); description and models untouched.
+
+Checks (all run): `node --check` clean, `npm test` → `recipe check ok` / 0 pairs ≥ 0.72, `check-piece-costs` → `0 cost mismatches`, orbit sheet + full inspect written to `plans/qwen/renders/029-megane-glasses-qwen4*`, inspected `held.jpg` and a right-side close-up of the fit (ring over the eye, temple back to the ear).
+
+**The one FAIL, honestly:** "the glasses show big" wants ≥3% of the kanji and shows 1% at every moment. The plan's own sizes cause it (glasses 0.26 × 0.08u on a 0.94u man beside a two-glyph 眼鏡; grandpa himself shows only 33–36%). I measured six variants: wire 0.014 → 2%; wire 0.017/0.02 → 2% but breaks "nothing passes through him"; whole group ×1.4 → 2% and breaks the same goal at t+2/6; two pane meshes named `lenses` → 2% with nothing broken (a new piece, so I did **not** keep it); man 0.22u nearer → still 1%. So 3% needs panes *and* a wider frame, and the wider frame is what puts his fists inside the rings. Left failing and documented with the table in the report; the goals file and the plan were not touched.
+
+Commits: `88cc416 Qwen: 029-megane-glasses-qwen4 round 2` (code + renders), `28958ab Qwen: 029-megane-glasses-qwen4 round 2 report`.
