@@ -1,0 +1,21 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.5 min
+
+Round 2 done — F1 fixed, nothing else touched, nothing pushed.
+
+**Change** (`src/effects/vignettes/q-glasses.js`, `megane()` `step()`): the squint now eases back in while he holds the glasses at his chest, so the loop ends where it started:
+
+```js
+const sq = pre ? 1 : Math.max(1 - between(v, 1.4, 2.2), between(v, 7.0, 7.8));
+```
+
+(plus a reworded comment above it and the header's `7.0-8.0` line; no other number changed).
+
+**Verification**
+- `measure w1577670 --t 0.05,7.95`: grandpa head middle `[0.57, 0.74, -0.07]` at both — identical, and `inspect --look T1 --from top` at t+0.05 and t+7.95 shows the same head orientation.
+- `node --check`: silent. `npm test`: `pass 63 / fail 0 / skipped 1`, `recipe check ok`. `check-piece-costs`: `701 recipes, 0 cost mismatches`. orbit rendered, six views unchanged from round 1.
+- Full `inspect --goals ... --loop 8 --times 0.5,2.0,3.2,6.5`: exit 0, `## Goals: 13 of 13 PASS`, `no measured faults at any moment`.
+
+Commits: `dad981a Qwen: 032-megane-glasses-qwen4-high round 2` (code) and `f0e51ea Qwen report: 032-megane-glasses-qwen4-high round 2` (report, new `## Round 2` section with the real Goals lines).
+
+What the user must check in a headset (I can't): that the head no longer snaps as the loop restarts when the card is left playing.
