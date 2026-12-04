@@ -29,9 +29,10 @@ const ROUNDS = Number(arg('--rounds', '4')), REVIEWS = Number(arg('--reviews', '
 // as good as xhigh at building from numbers but weaker at judging faults. PI_ARGS / REPAIR_THINKING / --minutes /
 // --fix-minutes override the model's own settings.
 const MODELS = JSON.parse(readFileSync('scripts/qwen-models.json', 'utf8')), DEFAULT_MODEL = arg('--model', MODELS.default);
-function modelFor(name) {
-  const m = MODELS.models[name];
-  if (!m) return { error: `no model "${name}" in scripts/qwen-models.json (there: ${Object.keys(MODELS.models).join(', ')})` };
+function modelFor(name) {   // re-read each time: a model added after the watcher started (and pulled) is found
+  let all = MODELS; try { all = JSON.parse(readFileSync('scripts/qwen-models.json', 'utf8')); } catch {}
+  const m = all.models[name];
+  if (!m) return { error: `no model "${name}" in scripts/qwen-models.json (there: ${Object.keys(all.models).join(', ')})` };
   if (!process.env.PI_ARGS && /FILL-ME/.test(m.pi)) return { error: `model "${name}" has no pi flags yet (FILL-ME in scripts/qwen-models.json)` };
   const n = (k, d) => Number(arg(k, d));
   return { name: process.env.PI_ARGS ? 'custom' : name, label: process.env.PI_ARGS ? `custom (PI_ARGS)` : m.label ?? name, pi: process.env.PI_ARGS ?? m.pi,
@@ -228,7 +229,7 @@ async function doPlan(name) {
   // one row per finished plan, so the models can be compared side by side
   const R = 'plans/qwen/results.md', goals = lastCheck?.goalsLine?.match(/(\d+) of (\d+)/);
   if (!existsSync(R)) writeFileSync(R, '# Qwen watcher results\n\nOne row per plan the watcher finished (written by qwen-watch.mjs). Details: plans/qwen/loop/<plan>.md.\n\n| Date | Plan | Model | Outcome | Goals | Rounds | Minutes | Opus calls |\n|---|---|---|---|---|---|---|---|\n');
-  writeFileSync(R, `${readFileSync(R, 'utf8')}| ${new Date().toISOString().slice(0, 16).replace('T', ' ')} | ${bare(name)} | ${M.name} | ${outcome.replace(/\s*[:(].*$/, '')} | ${goals ? `${goals[1]}/${goals[2]}` : '-'} | ${ran} | ${mins(Date.now() - t0)} | ${reviews} |\n`);
+  writeFileSync(R, `${readFileSync(R, 'utf8')}| ${new Date().toISOString().slice(0, 16).replace('T', ' ')} | ${bare(name)} | ${M.name ?? planModel(plan)} | ${outcome.replace(/\s*[:(].*$/, '')} | ${goals ? `${goals[1]}/${goals[2]}` : '-'} | ${ran} | ${mins(Date.now() - t0)} | ${reviews} |\n`);
   push(name, rec);
   return outcome;
 }
