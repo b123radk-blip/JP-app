@@ -21,6 +21,8 @@ Never size or place a worn thing by eye or by hand-typed numbers. The kit measur
 - Lenses: centres about +-0.06 heights, radius about 0.045, thin wire (tube 0.008). They must not overlap: each eye
   shows through its own ring. End pieces stop at `e.half`; temples run back to the ears.
 - Every frame: `a.onEyes(glasses, group, { out: 0.01 })` (pivot = middle between the lenses).
+- Order matters: pose and every head move (`nod`, `bow`, `face`, head turns) first, THEN `onEyes` / `wear`, in the same
+  frame. Called before a nod, the glasses stay where the head was and come off his face while he nods (027-029 did this).
 
 ## Check it
 Run `inspect.mjs` without `--quick` and open `held.jpg`: front and both sides close up. Look for hair poking through,
