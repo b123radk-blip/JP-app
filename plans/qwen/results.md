@@ -16,3 +16,12 @@ and the rain falls beside her rather than visibly bouncing off the canopy. Neith
 | 2026-12-04 05:35 | 027-kasa-umbrella-qwen4 | qwen4 | APPROVED by Opus | 9/9 | 2 | 15.5 | 1 |
 | 2026-12-04 06:06 | 028-kagi-key-qwen4 | qwen4 | NOT DONE | 10/10 | 3 | 30.2 | 2 |
 | 2026-12-04 06:19 | 029-megane-glasses-qwen4 | qwen4 | NEEDS OPUS | 13/13 | 3 | 13.3 | 2 |
+
+Cloud Opus review of the Qwen 4 35B A3B runs (2026-12-04): round 1 of every plan failed at once (its chat template has
+no "medium" thinking: low, high, xhigh), so each card was built entirely in xhigh repair rounds; qwen4 now builds on
+high. 傘 (027) reads as well as the 27B's: umbrella open right over her head, rain on the canopy (Flash's was tilted
+aside). 鍵 (028) was in fact approved by Opus twice; the watcher rejected the verdict because it had no "fixes" list
+(fixed). It reads like the 27B's, with the same too-small key the plan causes. 眼鏡 (029): built to plan, but to pass
+"glasses show big ≥ 3%" Qwen thickened the rims 4x and they read as a black mask; the plan's goal and its wire size
+conflict (needs a plan change: thin rims + pale glass lenses). Speed: 15.5 / 30.2 / 13.3 min vs 27B 8.5 / 48 / 13 and
+Flash 52 / 56. Comparison sheets: project files qwen-loop/qwen4/.
