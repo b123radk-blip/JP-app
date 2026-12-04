@@ -1,13 +1,16 @@
 // 鍵 (plans/qwen/queue/028-kagi-key-qwen4.md, card w1260490): a man at his locked front door at night. Loop 8 s:
 // 0-1.0 Idle, he holds the golden key up by its bow (palm against the ring's flat side, never round it), the blade
-//   pointing at the door; it glints once (a small white star at 0.5); 1.0-1.6 he brings the key to the lock; 1.6-1.85
+//   pointing at the door; it glints once (a small white star at 0.5); 1.0-1.6 he brings the key to the lock, the bow
+//   arcing out toward the learner (a bump in z and x, his elbow dropping with it) so his chest and forearm never cover
+//   it; 1.6-1.85
 //   the last 0.1u slide straight in along the door's back direction, the tip in the lock by 1.85; 1.85-2.3 he turns it a
 //   quarter turn about the blade, his hand turning with it (the grip re-solved every frame); at 2.3 *click*, a small
 //   yellow star at the lock; 3.0-3.4 the door swings open 75° about its hinge (inward, away from the learner) and the
 //   warm room light shows; 3.0-3.2 he draws the key back 0.1u along the blade, 3.2-3.6 his hand lowers to (0.70, 0.40,
 //   0.12); 3.6-5.3 he looks at the open door, pleased, and nods; 5.4-6.4 the door swings shut; 6.4-7.3 the key rides
 //   back up to its hold place and untwists; 7.3-8.0 Idle, so the loop ends where it started. The door is turned 45°
-//   toward the learner and the kanji, its leaf hinged at its right edge (a pivot at the hinge, so it swings about that
+//   toward the learner and the kanji (the man stands square to the learner, rotation 0.15, so the reaching arm stays
+//   on the camera side of his body), its leaf hinged at its right edge (a pivot at the hinge, so it swings about that
 //   edge), with the lock disc on its front face swinging with it. The key's pivot is its blade's tip; in the lock the
 //   blade points along the door's back direction, the tip 0.01u inside the door's face. The goals' moments fix the beat
 //   times: the key must still be in the lock at t+3.0 (the last scanned moment of that goal) and the door must be open
@@ -71,7 +74,7 @@ function keyDoor(ctx, spec, stage) {
   // lock along the door's back normal D, and 0.1u further out short of it; the tip then lands 0.014u inside the face.
   asm.updateMatrix();
   const lockAt = new THREE.Vector3(-0.15 * u, 0.44 * u, 0.024 * u).applyMatrix4(asm.matrix);
-  const inBow = lockAt.clone().addScaledVector(D, -0.151), preBow = inBow.clone().addScaledVector(D, -0.1);
+  const inBow = lockAt.clone().addScaledVector(D, -0.151 * u), preBow = inBow.clone().addScaledVector(D, -0.1 * u);
   const bow = new THREE.Vector3();
   const loop = 8;
   return {
@@ -80,18 +83,18 @@ function keyDoor(ctx, spec, stage) {
       const A = acts(ctx, t, loop), v = A.u < 0 ? -1 : A.v;
       const T = timeline(v, { bring: [1.0, 0.6], slide: [1.6, 0.25], turn: [1.85, 0.45], open: [3.0, 0.4], draw: [3.0, 0.2], down: [3.2, 0.4], shut: [5.4, 1.0], back: [6.4, 0.9], untwist: [6.4, 0.9] });
       man.pose('Idle', t);
-      man.group.position.set(X(0.56), floor, 0.02 * u); man.group.rotation.y = 0.6;      // turned 34° toward the door
+      man.group.position.set(X(0.56), floor, 0.02 * u); man.group.rotation.y = 0.15;      // turned 34° toward the door
       // the key's quarter turn about its blade (1.85-2.3, back 6.4-7.3) and its bow's path
       const th = (Math.PI / 2) * (T.turn - T.untwist);
       QA.copy(YAW).multiply(QB.setFromAxisAngle(XA, th));
       bow.copy(hold).lerp(preBow, T.bring).lerp(inBow, T.slide).lerp(preBow, T.draw).lerp(low, T.down).lerp(hold, T.back);
+      bow.z += (bump(v, 1.0, 0.7) + bump(v, 3.15, 0.5)) * 0.12 * u; bow.x += bump(v, 1.0, 0.7) * 0.05 * u;   // the carry and the draw-back bow out toward the learner (z and a little x), so his chest and forearm never cover the key mid-move
       // the key placed from the grip: its tip (the pivot) 0.165u past the bow along the blade; the ring's flat side faces his hand
       key.position.copy(bow).addScaledVector(W.copy(XA).applyQuaternion(QA), 0.165 * u);
       key.quaternion.copy(QA);
-      if (typeof console !== 'undefined' && console.log && t > 1.5) console.log('DBG2 t', t.toFixed(3), 'v', v.toFixed(3), 'bow', bow.toArray().map((n) => n.toFixed(3)), 'W', W.toArray().map((n) => n.toFixed(3)), 'keypos', key.position.toArray().map((n) => n.toFixed(3)));
       NW.copy(W.set(0, 0, 1)).applyQuaternion(QA);                                        // the ring's normal: from his hand toward the bow
       const k = A.u < 0 ? A.setup : 1;
-      man.grip('L', group.localToWorld(W.copy(bow)), NW, 0.012 * u, k, { out: 0.5, down: 0.6 });
+      man.grip('L', group.localToWorld(W.copy(bow)), NW, 0.03 * u, k, { out: 0.5, down: 0.6 + bump(v, 1.0, 0.7) });
       // the door: shut, swinging open 3.0-3.4 about its hinge, shut again 5.4-6.4
       pivot.rotation.y = SWING * (T.open - T.shut);
       // he looks at the open door and nods; the glint at 0.5, the click's star at the lock at 2.3
