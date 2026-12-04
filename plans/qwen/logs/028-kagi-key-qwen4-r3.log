@@ -1,0 +1,18 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking xhigh --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 13.3 min
+
+Round 3 complete. Working tree clean, goals file and plan untouched.
+
+**What was wrong and what I changed** (all in `src/effects/vignettes/q-key-door.js`, plus one catalog number):
+
+1. **Unscaled hold path** — `inBow`/`preBow` used `-0.151`/`-0.1` without `* u`, throwing the key ~3.3× past the lock (the hand-stays-on-key and blade-in-lock FAILs). Fixed to `-0.151 * u` / `-0.1 * u`.
+2. **Grip radius 0.012u → 0.03u** — the fist sat tangent to the bow's tube and its skin entered the ring (pass-through fault).
+3. **Man square to the learner** (`rotation.y` 0.6 → 0.15) — turned toward the door, his left arm and the key were on the far side of his torso from the seat camera (key 91% hidden at t+2.5 → 0% big).
+4. **Carry/draw-back arc** — `bow.z +=` 0.12u bump per move, `bow.x +=` 0.05u on the carry, elbow drops with it (`down: 0.6 + bump`): mid-carry the straight line passed behind his chest/forearm and fully covered the key at t+1.5 and t+3.5, the last failing moments of "key shows big".
+5. **Catalog cost 16 → 19** in `src/effects/vcat-qw.js` (built is 19 dc; the plan says set the cost so the check passes).
+
+**Checks:** `node --check` clean; `npm test` ok (855 cards, 0 pairs ≥ 0.72); cost check `701 recipes, 0 cost mismatches`; orbit render written; full inspect at the plan's times: **10 of 10 PASS**, two intended faults left (lock disc floats at handle height by design; lock–key overlap is the keyhole engagement while the blade is in the lock).
+
+**Commits:** `28e9081 Qwen: 028-kagi-key-qwen4 round 3` (code + renders), `da97712 Qwen: 028-kagi-key-qwen4 round 3 report` (Round 3 section appended to `plans/qwen/done/028-kagi-key-qwen4.md` with the real Goals lines). Nothing pushed.
+
+One caveat to check in a headset or via `?preview=1`: the carry now arcs visibly outward toward the learner — confirm it still reads as "brings the key to the lock" and not as "offers it to you".
