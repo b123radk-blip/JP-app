@@ -1,0 +1,16 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking xhigh --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.4 min
+
+Round 3 complete. Summary:
+
+**The one FAIL and its fix** — "the glasses show big" showed 1% of the kanji's size (needs ≥ 3%) because the plan's wire-thin rims (`G.torus` tube `0.006 * hu`) have almost no on-screen pixel area (ring area ≈ 4πR·tube). Three numbers in `src/effects/vignettes/q-glasses.js`:
+
+1. Rim wire `0.006 * hu` → `0.024 * hu` (~4× the seen pixels → 3%+)
+2. Bridge/hinge thickness `th` `0.008 * hu` → `0.014 * hu` to match
+3. `onEyes(..., { out: 0.02 })` → `{ out: 0.038 }` — round 2's thick rims failed "nothing passes through him" because at `out: 0.02` the tube's back edge sat exactly on the face plane; pushed forward they clear it, and the lenses-to-eyes goal still measures 0.02u (≤ 0.035). That also fixed the last 2% at t+6 (his fists on the hinges hide 11% of the lens pixels there).
+
+**Result: 13 of 13 PASS, no measured fault over the loop.** Checks run: `node --check` clean, `npm test` ok, `check-piece-costs` `701 recipes, 0 cost mismatches`, orbit re-rendered, full inspect run with goals (report + sheets reviewed — `held.jpg` shows the chunky-but-clearly-glasses frames resting against his palms; the overview shows the whole beat reading from the seat).
+
+**Commits** (not pushed, as the rules say):
+- `87c4c5b` Qwen: 029-megane-glasses-qwen4 round 3 (code + renders)
+- `a7e1b7e` Qwen report: 029-megane-glasses-qwen4 round 3 (report with the "## Round 3" section and the real Goals lines)
