@@ -25,3 +25,4 @@ aside). 鍵 (028) was in fact approved by Opus twice; the watcher rejected the v
 "glasses show big ≥ 3%" Qwen thickened the rims 4x and they read as a black mask; the plan's goal and its wire size
 conflict (needs a plan change: thin rims + pale glass lenses). Speed: 15.5 / 30.2 / 13.3 min vs 27B 8.5 / 48 / 13 and
 Flash 52 / 56. Comparison sheets: project files qwen-loop/qwen4/.
+| 2026-12-04 07:02 | 030-kasa-umbrella-qwen4-high | qwen4 | APPROVED by Opus | 9/9 | 2 | 11.7 | 2 |
