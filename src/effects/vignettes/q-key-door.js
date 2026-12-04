@@ -77,7 +77,7 @@ function scene(ctx, spec, stage) {
   g.add(glint, click);
 
   const who = actor('guy3', ADULT * u);
-  who.group.position.set(X(0.56), floor, 0.02 * u);
+  who.group.position.set(X(0.48), floor, 0.02 * u);   // a little left of the plan's 0.56: at 0.56 the man's body hides the key from the seat (big goal)
   who.group.rotation.y = 0.6;
   g.add(who.group);
 
@@ -104,7 +104,7 @@ function scene(ctx, spec, stage) {
     // where the tip is along the way: waiting, lining up, sliding in, in the lock, drawn out, carried, home
     PREST.set(X(0.837), floor + 0.45 * u, 0.003 * u);
     PLOCK.copy(LK).applyAxisAngle(UP, rot - RY).add(hinge.position).applyAxisAngle(UP, RY).add(DOOR);
-    PAPP.copy(PLOCK).addScaledVector(nrm, 0.1 * u);
+    PAPP.copy(PLOCK).addScaledVector(nrm, 0.1 * u); PAPP.z += 0.1 * u;   // the approach point also rides toward the viewer, so the key is not behind the man's arm while it lines up
     POUT.copy(PAPP);
     PHAND.set(X(0.70), floor + 0.40 * u, 0.12 * u);
     if (pre) tip.copy(PREST);
