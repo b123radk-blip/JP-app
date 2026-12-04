@@ -44,7 +44,7 @@ function umbrellaScene(ctx, spec, stage) {
   const loop = 8;
   // the grip: down (closed, by her side) and up (canopy over her head); hand point and the shaft's lean (rotation z)
   const handDown = new THREE.Vector3(X(0.42), floor + 0.40 * u, 0.06 * u), handUp = new THREE.Vector3(X(0.42), floor + 0.58 * u, 0.06 * u);
-  const leanUp = 0.16;                                        // radians: the shaft leans in so the canopy sits over the head
+  const leanUp = 0.14;                                        // radians: the shaft leans in so the canopy sits over the head
   return {
     group,
     step(t) {
@@ -59,7 +59,7 @@ function umbrellaScene(ctx, spec, stage) {
       const open = T.open * (1 - T.close);                   // canopy radius scale: 0.12 closed, 1 open
       const hand = W.copy(handDown).lerp(handUp, up);
       umbrella.position.copy(hand);
-      umbrella.rotation.z = leanUp * up;                     // lean in as it comes up
+      umbrella.rotation.z = -leanUp * up;                    // lean in over her head (toward +x) as it comes up
       const rs = 0.12 + 0.88 * open;                         // canopy radius scale: 0.12 closed, 1 open
       canopy.scale.set(rs, 2.5 - 1.5 * open, rs);            // closed: narrow, 2.5x taller; open: full
       // grip the handle: the palm against it, the shaft's up direction is `toward` the shaft from the handle
@@ -81,9 +81,9 @@ function umbrellaScene(ctx, spec, stage) {
         const px = X(d.x), pz = d.z * u;
         const topY = floor + 1.5 * u, botY = floor + 0.02 * u;
         let y = topY - fall * (topY - botY);                 // falls from 1.5u to near the floor
-        const dx = px - (B.maxX + CC.x * u), dz = pz - CC.z;
+        const dx = px - CC.x, dz = pz - CC.z;                // CC is already in this space (B.maxX and floor are in it)
         const overCanopy = open > 0.6 && Math.hypot(dx, dz) < crOpen;
-        const stopY = floor + CC.y * u + 0.07 * u;           // the canopy's top surface
+        const stopY = CC.y + 0.06 * u * (2.5 - 1.5 * open);  // the canopy's top surface
         let k = rainOn;
         if (overCanopy) {
           if (y <= stopY) {                                  // hit the canopy: splash (scale up then gone)

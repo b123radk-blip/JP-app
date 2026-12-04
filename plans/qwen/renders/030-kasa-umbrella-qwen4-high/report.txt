@@ -4,12 +4,12 @@
 
   PASS her right hand holds the umbrella's handle at first (t+0 to t+1): 4 moments, e.g. t+0: 0.04u apart (needs ≤ 0.04)
   PASS her right hand holds the handle while it is up (t+1.8 to t+7.5): 12 moments, e.g. t+2: 0.02u apart (needs ≤ 0.04)
-  PASS the open canopy is just above her head (t+2.5 to t+6.9): 9 moments, e.g. t+2.5: 0.13u apart (needs ≤ 0.25)
-  PASS the open canopy covers her head (t+2.5 to t+6.9): 9 moments, e.g. t+2.5: 0.13u apart (needs ≤ 0.2)
+  PASS the open canopy is just above her head (t+2.5 to t+6.9): 9 moments, e.g. t+2.5: 0.15u apart (needs ≤ 0.25)
+  PASS the open canopy covers her head (t+2.5 to t+6.9): 9 moments, e.g. t+2.5: 0.15u apart (needs ≤ 0.2)
   PASS nothing passes through her (shaft, canopy and handle outside her; her hand against the handle, not in it): 19 moments, e.g. t+0: nothing passes into it
   PASS the learner sees her: 19 moments, e.g. t+0: 100% visible (needs ≥ 75)
   PASS the learner sees the kanji: 19 moments, e.g. t+0: 100% visible (needs ≥ 95)
-  PASS the open umbrella shows big (t+2.5 to t+6.9): 9 moments, e.g. t+2.5: shows 49% as big as the kanji (needs ≥ 25)
+  PASS the open umbrella shows big (t+2.5 to t+6.9): 9 moments, e.g. t+2.5: shows 58% as big as the kanji (needs ≥ 25)
   PASS rain falls (t+0.6 to t+6.4): 12 moments, e.g. t+1: 1 of 1 rain within 1.5u of gal2 (needs ≥ 1)
 
 ## The whole loop, every 0.5 s from t+0 to t+7.5 (numbers only; the T ids differ from moment to moment)
@@ -50,45 +50,45 @@ No measured faults. Still look at the pictures: the numbers cannot see everythin
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
   T1 model gal2: size 0.52 x 0.94 x 0.42, centre [0.59, 0.47, -0.08], bottom 0, top 0.94
   T2 mesh handle (dark brown #4a2a18): size 0.09 x 0.09 x 0.02, centre [0.42, 0.49, 0.06], bottom 0.44, top 0.54
-  T3 mesh shaft (dark brown #303030): size 0.07 x 0.62 x 0.02, centre [0.39, 0.83, 0.06], bottom 0.52, top 1.14
-  T4 mesh canopy (red #d03040): size 0.09 x 0.3 x 0.09, centre [0.38, 1.11, 0.06], bottom 0.95, top 1.26
+  T3 mesh shaft (dark brown #303030): size 0.06 x 0.62 x 0.02, centre [0.44, 0.83, 0.06], bottom 0.52, top 1.14
+  T4 mesh canopy (red #d03040): size 0.09 x 0.3 x 0.09, centre [0.45, 1.11, 0.06], bottom 0.96, top 1.26
   T5 pool rain (blue #7fd0ff): size 1.11 x 1.52 x 0.53, centre [0.6, 0.78, 0.05], bottom 0.02, top 1.54
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
   T1 model gal2: touches the ground line (bottom of the kanji)
   T2 mesh handle (dark brown #4a2a18): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
   T3 mesh shaft (dark brown #303030): touches T2 mesh handle (dark brown #4a2a18)
-  T4 mesh canopy (red #d03040): SUNK INTO T3 mesh shaft (dark brown #303030) (gap -0.13u)
+  T4 mesh canopy (red #d03040): SUNK INTO T3 mesh shaft (dark brown #303030) (gap -0.14u)
 
 Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
   none
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
   T1 model gal2 right hand at [0.39,0.45,0.02]: nearest own body part right shoulder 0.21u away; nearest other thing T2 mesh handle (dark brown #4a2a18) 0.03u away
-  T1 model gal2 left hand at [0.8,0.28,-0.06]: nearest own body part left knee 0.14u away; nearest other thing T2 mesh handle (dark brown #4a2a18) 0.4u away
+  T1 model gal2 left hand at [0.8,0.28,-0.06]: nearest own body part left knee 0.14u away; nearest other thing T2 mesh handle (dark brown #4a2a18) 0.39u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
   T1 model gal2: 96% visible (4% behind other things (props, labels), 0% behind the handle); shows 100% as big as the kanji
-  the handle (1 piece): 57% visible (43% behind T1 model gal2); shows 1% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
-  the canopy (1 piece): 100% visible; shows 6% as big as the kanji; its top turned -14° toward you (0 = edge-on, 90 = facing you)
+  the handle (1 piece): 57% visible (43% behind T1 model gal2); shows 1% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the canopy (1 piece): 96% visible (4% behind other things (props, labels)); shows 6% as big as the kanji; its top turned -16° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
 POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
-  - T4 mesh canopy (red #d03040): SUNK INTO T3 mesh shaft (dark brown #303030) (gap -0.13u)
+  - T4 mesh canopy (red #d03040): SUNK INTO T3 mesh shaft (dark brown #303030) (gap -0.14u)
 
 ## t+3.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
   T1 model gal2: size 0.55 x 0.93 x 0.42, centre [0.61, 0.46, -0.06], bottom 0, top 0.93
-  T2 mesh handle (dark brown #4a2a18): size 0.08 x 0.09 x 0.02, centre [0.42, 0.58, 0.06], bottom 0.53, top 0.63
-  T3 mesh shaft (dark brown #303030): size 0.12 x 0.62 x 0.02, centre [0.37, 0.92, 0.06], bottom 0.61, top 1.23
-  T4 mesh canopy (red #d03040): size 0.74 x 0.18 x 0.76, centre [0.33, 1.16, 0.06], bottom 1.07, top 1.25
-  T5 pool rain (blue #7fd0ff): size 1.11 x 1.45 x 0.53, centre [0.6, 0.81, 0.05], bottom 0.09, top 1.54
+  T2 mesh handle (dark brown #4a2a18): size 0.09 x 0.09 x 0.02, centre [0.42, 0.58, 0.06], bottom 0.53, top 0.63
+  T3 mesh shaft (dark brown #303030): size 0.11 x 0.62 x 0.02, centre [0.47, 0.92, 0.06], bottom 0.61, top 1.23
+  T4 mesh canopy (red #d03040): size 0.74 x 0.17 x 0.76, centre [0.5, 1.17, 0.06], bottom 1.08, top 1.25
+  T5 pool rain (blue #7fd0ff): size 1.11 x 1.52 x 0.51, centre [0.6, 0.78, 0.05], bottom 0.02, top 1.54
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
   T1 model gal2: touches the ground line (bottom of the kanji)
   T2 mesh handle (dark brown #4a2a18): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
-  T3 mesh shaft (dark brown #303030): touches T1 model gal2
+  T3 mesh shaft (dark brown #303030): is high in the air above the ground line (bottom of the kanji) (gap 0.61u)
   T4 mesh canopy (red #d03040): SUNK INTO T3 mesh shaft (dark brown #303030) (gap -0.12u)
 
 Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
@@ -96,12 +96,12 @@ Bodies passing into things (a hand resting ON a thing may show a few points; a h
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
   T1 model gal2 right hand at [0.4,0.53,0.04]: nearest own body part right shoulder 0.22u away; nearest other thing T2 mesh handle (dark brown #4a2a18) 0.01u away
-  T1 model gal2 left hand at [0.84,0.26,-0.04]: nearest own body part left knee 0.14u away; nearest other thing T2 mesh handle (dark brown #4a2a18) 0.48u away
+  T1 model gal2 left hand at [0.84,0.26,-0.04]: nearest own body part left knee 0.14u away; nearest other thing T2 mesh handle (dark brown #4a2a18) 0.47u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
-  T1 model gal2: 96% visible (4% behind other things (props, labels), 0% behind the handle); shows 103% as big as the kanji
-  the handle (1 piece): 33% visible (50% behind T1 model gal2, 17% behind other things (props, labels)); shows 0% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
-  the canopy (1 piece): 94% visible (6% behind other things (props, labels)); shows 47% as big as the kanji; its top turned -14° toward you (0 = edge-on, 90 = facing you)
+  T1 model gal2: 100% visible (0% behind the handle); shows 107% as big as the kanji
+  the handle (1 piece): 57% visible (43% behind T1 model gal2); shows 1% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the canopy (1 piece): 98% visible (2% behind other things (props, labels)); shows 57% as big as the kanji; its top turned -17° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
 POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
@@ -112,30 +112,30 @@ POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
   T1 model gal2: size 0.52 x 0.93 x 0.42, centre [0.58, 0.46, -0.06], bottom 0, top 0.93
   T2 mesh handle (dark brown #4a2a18): size 0.09 x 0.09 x 0.02, centre [0.42, 0.53, 0.06], bottom 0.49, top 0.58
-  T3 mesh shaft (dark brown #303030): size 0.09 x 0.62 x 0.02, centre [0.38, 0.88, 0.06], bottom 0.57, top 1.18
-  T4 mesh canopy (red #d03040): size 0.09 x 0.3 x 0.09, centre [0.36, 1.15, 0.06], bottom 0.99, top 1.3
+  T3 mesh shaft (dark brown #303030): size 0.08 x 0.62 x 0.02, centre [0.46, 0.88, 0.06], bottom 0.57, top 1.19
+  T4 mesh canopy (red #d03040): size 0.09 x 0.3 x 0.09, centre [0.47, 1.15, 0.06], bottom 1, top 1.3
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
   T1 model gal2: touches the ground line (bottom of the kanji)
   T2 mesh handle (dark brown #4a2a18): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
-  T3 mesh shaft (dark brown #303030): touches T1 model gal2
-  T4 mesh canopy (red #d03040): SUNK INTO T3 mesh shaft (dark brown #303030) (gap -0.09u)
+  T3 mesh shaft (dark brown #303030): touches T2 mesh handle (dark brown #4a2a18)
+  T4 mesh canopy (red #d03040): SUNK INTO T3 mesh shaft (dark brown #303030) (gap -0.1u)
 
 Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
   none
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
   T1 model gal2 right hand at [0.39,0.48,0.03]: nearest own body part right shoulder 0.2u away; nearest other thing T2 mesh handle (dark brown #4a2a18) 0.01u away
-  T1 model gal2 left hand at [0.8,0.26,-0.04]: nearest own body part left knee 0.14u away; nearest other thing T2 mesh handle (dark brown #4a2a18) 0.42u away
+  T1 model gal2 left hand at [0.8,0.26,-0.04]: nearest own body part left knee 0.14u away; nearest other thing T2 mesh handle (dark brown #4a2a18) 0.41u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
   T1 model gal2: 100% visible (0% behind the handle); shows 108% as big as the kanji
-  the handle (1 piece): 50% visible (50% behind T1 model gal2); shows 1% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
-  the canopy (1 piece): 100% visible; shows 6% as big as the kanji; its top turned -14° toward you (0 = edge-on, 90 = facing you)
+  the handle (1 piece): 57% visible (43% behind T1 model gal2); shows 1% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the canopy (1 piece): 100% visible; shows 6% as big as the kanji; its top turned -16° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
 POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
-  - T4 mesh canopy (red #d03040): SUNK INTO T3 mesh shaft (dark brown #303030) (gap -0.09u)
+  - T4 mesh canopy (red #d03040): SUNK INTO T3 mesh shaft (dark brown #303030) (gap -0.1u)
 
 Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
   plans/qwen/renders/030-kasa-umbrella-qwen4-high/overview.jpg
@@ -152,8 +152,8 @@ Pictures: open these sheets with your read tool (tiles are numbered; each tile's
     11. the whole scene from right, t+7.6 (t7.6-scene-right.jpg)
     12. what the learner sees, t+7.6 (t7.6-learner.jpg)
   plans/qwen/renders/030-kasa-umbrella-qwen4-high/faults.jpg
-    1. fault 1 from front (t+1.4): T4 mesh canopy (red #d03040): SUNK INTO T3 mesh shaft (dark brown #303030) (gap -0.13u) (fault1-front-t1.4.jpg)
-    2. fault 1 from right (t+1.4): T4 mesh canopy (red #d03040): SUNK INTO T3 mesh shaft (dark brown #303030) (gap -0.13u) (fault1-right-t1.4.jpg)
+    1. fault 1 from front (t+1.4): T4 mesh canopy (red #d03040): SUNK INTO T3 mesh shaft (dark brown #303030) (gap -0.14u) (fault1-front-t1.4.jpg)
+    2. fault 1 from right (t+1.4): T4 mesh canopy (red #d03040): SUNK INTO T3 mesh shaft (dark brown #303030) (gap -0.14u) (fault1-right-t1.4.jpg)
   plans/qwen/renders/030-kasa-umbrella-qwen4-high/held.jpg
     1. mesh handle (dark brown #4a2a18): is on model gal2 (worn or held: check it sits right in the close-ups) (from front, t+0.4) (held-1-front-t0.4.jpg)
     2. mesh handle (dark brown #4a2a18): is on model gal2 (worn or held: check it sits right in the close-ups) (from left, t+0.4) (held-2-left-t0.4.jpg)
