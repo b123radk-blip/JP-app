@@ -1,0 +1,15 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.5 min
+
+Done. Round 3 complete — **10 of 10 goals PASS**.
+
+**What was wrong:** "the key shows big" failed at t+1.5–2.5 and t+7.5 because from the learner's seat camera (at x 0), the man's body and extended arm sat directly between the camera and the key — the inspection showed the key 100% behind guy3 at t+1.5.
+
+**Fixes (both in the files the plan allows):**
+1. `src/effects/vignettes/q-key-door.js` — the man moved from the plan's `X(0.56)` to `X(0.48)`. I tried 0.44/0.46 first with `try_value`: they fixed the big goal but pushed the fist's skin points into the key's box (broke "nothing passes through him"); 0.48 was the sweet spot — he still reaches the bow (hand stays 0u from the key) with a clean fist.
+2. `src/effects/vignettes/q-key-door.js` — the approach point in front of the lock now also rides 0.1u toward the viewer (`PAPP.z += 0.1 * u`), so the key passes in front of his arm while lining up; the final slide into the lock is still straight along the blade.
+3. `src/effects/vcat-qw.js` — catalog dc 16 → 17 to match the build (this mismatch predated round 3; I verified with the change stashed).
+
+**Checks:** `node --check` clean; `npm test` 63 pass / 0 fail; cost check 0 mismatches; orbit + full inspect (exit 0) with renders and report sheets looked at — the key close-ups show the palm against the bow's flat side, and the two remaining whole-loop faults are the design (door in its frame opening; the lock on the door at y 0.44).
+
+**Commits:** `e3ef19f Qwen: 031-kagi-key-qwen4-high round 3` and `19729d5 Qwen report: 031-kagi-key-qwen4-high` (not pushed). The report notes the two plan-number deviations (man at 0.48, approach point +0.1u forward) for Opus.
