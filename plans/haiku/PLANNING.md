@@ -14,6 +14,11 @@ So every plan's layout is measured first:
    - `visible` on each person (85) and on the key prop (70).
    - `fits` on anything worn on a head (a hat, a cap, a helmet): it must cover the head and hair (no hair through it)
      and sit centred; a point goal ("hat near top of the head") can pass while hair pokes through the hat.
+   - **motion goals** for the beats that carry the meaning (checked by `scripts/motion.mjs`, which also fails any snap):
+     `turns` (a door swings ≥ 60° over its beat), `moves` (the key goes in ≥ 0.1u, `"dir": "left"`), `still` (the key
+     stays in the lock while the door opens). Give each beat its seconds in a list, and make every change come back
+     before the loop ends (the 眼鏡 head-lean snapped at the wrap, plan 032; the 鍵 plan pulled the key out at 2.4 while
+     its goals needed it in until 3.3, plan 031).
 3. **Run** `node scripts/plan-check.mjs <card> plans/haiku/layouts/<plan>.json --goals plans/haiku/goals/<plan>.json
    --times <key moments>` and read the whole report: the models' real sizes (facing and sideways), hips and shoulder
    heights, arm reach and clip lifts; the goals (BUILD lines are checked only once built); the faults; `seat.jpg`.

@@ -11,6 +11,7 @@
 //     % of the head and hair above its bottom that it covers, how far any hair sticks out of it, and how far its middle
 //     sits from the head's middle)
 //   { "goal": "the chicks gather round her", "count": "chick", "near": "gal2", "within": 0.4, "min": 5 }  ("max": at most)
+// Motion goals ("moves", "turns", "still") go in the same file; scripts/motion.mjs checks them, not this one.
 // Seen from the learner's seat (a prop by the name its code gives it, or a group's name; also a person or animal):
 //   { "goal": "the cake shows big", "big": "cake", "min": 15 }      (its seen part, as % of the kanji's own size on screen)
 //   { "goal": "the pond's top shows", "faces": "stone", "min": 20 }  (its top turned at least 20° toward the learner; 0 =
@@ -102,7 +103,10 @@ function judge(g, m) {
   return { ok: false, why: 'unknown goal (needs point + near, visible, big, faces, rests, count, fits or clear)' };
 }
 
-export function goalChecker(goals) {
+// moves / turns / still goals are about motion over time: scripts/motion.mjs checks them (scripts/lib/motion.mjs)
+const motionGoal = (g) => g && (g.moves != null || g.turns != null || g.still != null);
+export function goalChecker(all) {
+  const goals = all.filter((g) => !motionGoal(g));
   const seen = goals.map(() => ({ n: 0, bad: [], worst: null }));
   // the names to measure from the learner's seat (props by name; people and the kanji are always measured)
   const isMark = (r) => typeof r === 'string' && / (top of the head|head \(middle\)|eyes|neck|right shoulder|left shoulder|chest|hips|right knee|left knee|right foot|left foot|right hand|left hand)$/i.test(r);

@@ -90,6 +90,41 @@ skill when it needs it, so they cost almost nothing until used. The watcher load
 scripts/pi/skills`, then type `/skill:hold-a-prop` (any name) to load one by hand. Lessons that apply only to some
 cards go in a skill, not the cheat sheet.
 
+## Motion: snaps, the loop's seam, beats (2026-12-04)
+
+Pictures and inspect's 0.5 s scan miss motion faults: the 眼鏡 head-lean that snapped back at the loop's wrap was found
+only by Opus's eye (plan 032). `node scripts/motion.mjs <card> [--goals g.json] [--what door]` follows every person,
+hand, head and named prop 30 times a second over the loop (about 2-4 s a card) and reports:
+- **Snaps**: a part that jumps in one frame when the frames around it barely move, labelled "at the loop's wrap", "as
+  the strokes finish" or "in the middle of the action". `mesh.userData.snaps = true` opts a part out (a raindrop that
+  jumps back up on purpose); faded or off-picture parts are skipped.
+- **The loop**: the scene's own (what it passes to `acts()`; inspect now uses it too instead of 7 s).
+- **A beat timeline**: for each part, when it moves, which way, how far, how far it turns, when it appears.
+- **Motion goals** in the plan's goals file: `moves`, `turns`, `still` (format at the top of the script), plus an
+  automatic "moves smoothly" goal whenever a goals file is given.
+The watcher runs it after `inspect --goals` and counts its goals and snaps; Qwen has it as the `motion` tool, and
+`check_goals` includes the snaps and motion goals. Kit helpers that prevent the usual causes: `a.poseBlend(a, ta, b,
+tb, k)` (ease from one clip into another instead of switching in a frame), `inOut(v, at, dur, until, back)` and
+`rand(i, k)` in timeline.js. Skill `animate-beats` explains them; the watcher points Qwen at it on every build.
+
+## A local reviewer instead of Opus
+
+`node scripts\qwen-watch.mjs --reviewer local` (or a plan line `Reviewer: local`) has a local model review the work
+instead of Opus: pi with the plan's model (or `--review-model qwen4`), following `plans/qwen/REVIEW-RUBRIC.md` (the
+checks Opus's reviews actually caught), answering with the same JSON verdict. A review that changes a file doesn't
+count. Use a model that can see images (Qwen 4 can). Compare its verdicts with Opus's on a few plans before trusting it.
+
+## Measuring a kit change: blind reruns
+
+`node scripts/qwen-bench.mjs 020 --model qwen4 --tag motion` queues the same plan and goals under the next number, with
+the scene file back to its stub and a note not to look at earlier runs, and commits it (no push). Compare the runs in
+`plans/qwen/results.md`. Only plans that built a new scene can rerun this way.
+
+## Auditing and improving the builders
+
+`plans/qwen/AUDIT-PROMPT.md` is a prompt for a model (Claude Code, or Qwen in pi) to audit how the local builders do
+on animation, change the kit where it helps most, and prove it with blind reruns. Findings go to `plans/qwen/audits/`.
+
 ## Where the time goes
 
 The watcher keeps pi's full session for each plan in `.cache/pi-sessions/<plan>/` (not committed: it holds the
@@ -106,7 +141,8 @@ and any extra `orbit.mjs` flags. Add a line `Skills: hold-a-prop, wear-on-head-o
 tells Qwen to read those before it starts. A plan runs once: the watcher writes a `NOT DONE` report when pi ends without one;
 delete that report to run the plan again.
 
-Give every plan a goals file, `plans/qwen/goals/<plan>.json` (format at the top of `scripts/lib/goals.mjs`): each
+Give every plan a goals file, `plans/qwen/goals/<plan>.json` (format at the top of `scripts/lib/goals.mjs`; motion goals
+`moves` / `turns` / `still` at the top of `scripts/motion.mjs`): each
 must-have of the plan that can be measured (hands at a body part or a thing, how much of a person the learner sees, what
 a thing rests on, nothing through a person), with the moments it applies to. `inspect.mjs --goals` prints PASS or FAIL
 for each, so Qwen knows when it is done and can't report a goal met that isn't. Name the props the goals refer to in the

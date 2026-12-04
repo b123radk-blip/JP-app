@@ -1,0 +1,70 @@
+// Runs inside the app page (Playwright sends the function's source, so it imports nothing at the top): samples a card's
+// scene many times a second for scripts/motion.mjs. Returns, for every moving part it can follow (each person's or
+// animal's whole body and key bones, every named group, every mesh), where it is (in u, from the kanji's right edge,
+// above the ground line, toward the viewer), how it is turned (a quaternion), its size and whether it shows.
+export async function track({ times }) {
+  const THREE = await import('three');
+  const app = window.__app, { kit } = app.app, V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion();
+  const BONES = { head: ['Head', 'head'], 'right hand': ['FistR', 'handR'], 'left hand': ['FistL', 'handL'], 'right foot': ['FootR', 'footR'], 'left foot': ['FootL', 'footL'], hips: ['Hips', 'body'], chest: ['Torso', 'body'] };
+  const tracks = new Map(), samples = [];
+  const shown = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+  const hexName = (o) => { const c = [o.material].flat()[0]?.color; return c ? `#${c.getHexString()}` : o.type.toLowerCase(); };
+  // the parts to follow, found again at every moment (a scene may add or swap things); keyed by the object itself
+  function parts(holder) {
+    const out = [];
+    const add = (o, name, kind, flies) => out.push({ o, name, kind, flies });
+    const walk = (o, path) => {
+      for (const c of o.children) {
+        if (c.isBone || c.isLight || c.isCamera) continue;
+        if (c.userData.model || c.userData.kitPerson) {
+          let skinned = !!c.userData.kitPerson; if (!skinned) c.traverse((m) => { if (m.isSkinnedMesh) skinned = true; });
+          const who = c.userData.model ?? 'kit person';
+          add(c, who, skinned ? 'body' : 'model', false);
+          if (skinned) {
+            const bone = {}; c.traverse((b) => { if (b.name) bone[b.name] ??= b; });
+            for (const [mark, names] of Object.entries(BONES)) { const b = names.map((n) => bone[n]).find(Boolean); if (b) add(b, `${who} ${mark}`, 'bone', false); }
+          }
+          // props hung on a person (a cup on a hand bone) are followed on their own
+          walk({ children: c.userData.model ? c.children.slice(1) : [c.children[0], ...c.children.slice(3)].filter(Boolean) }, path);
+          c.userData.kitPerson && c.children[0]?.traverse((g) => { if (g !== c.children[0] && !g.isBone && (g.isMesh || g.userData.prop) && g.name && !/^(hand|fore|arm|head|body|shin|foot|thigh)/.test(g.name)) add(g, g.name, 'thing', !!g.userData.flies); });
+          continue;
+        }
+        if (c.isPoints || c.isInstancedMesh || c.userData.label != null && !c.name) { continue; }
+        const nm = c.name || (path ? `${path}/` : '') + (c.isMesh ? hexName(c) : '');
+        if (c.name || c.isMesh) add(c, c.name ? c.name : nm, c.isMesh ? 'mesh' : 'group', !!(c.userData.flies || c.parent?.userData.flies));
+        walk(c, c.name || path);
+      }
+    };
+    walk(holder, '');
+    return out;
+  }
+  const p = V(), q = Q(), s = V(), ndc = V();
+  // hidden in practice: faded out (every material of it nearly transparent) or outside the learner's picture
+  const faded = (o) => { let any = false, all = true; o.traverse((m) => { if (!m.isMesh || !m.visible) return; any = true; for (const mt of [m.material].flat()) if (!(mt.transparent && mt.opacity < 0.08)) all = false; }); return any && all; };
+  const offscreen = (o) => { o.getWorldPosition(ndc).project(kit.camera); return Math.abs(ndc.x) > 1.05 || Math.abs(ndc.y) > 1.05 || ndc.z > 1; };
+  // seek() replays the card from 0 every call (slow for hundreds of moments): seek once, then step the player forward
+  const player = app.app.screen?.player, stepper = player?.advance;
+  let now = null;
+  for (const t of times) {
+    if (now == null || !stepper || t < now) app.seek(t); else stepper(t - now);
+    now = t; kit.scene.updateMatrixWorld(true);
+    const holder = kit.scene.getObjectByName('vignette');
+    if (!holder) return { error: 'this card has no scene (vignette): nothing to follow' };
+    const info = holder.userData.inspect, k = holder.getWorldScale(V()).y, u = info.u * k;
+    const origin = holder.parent.localToWorld(new THREE.Vector3(info.right, info.floor, 0));
+    const row = [];
+    const fade = new Map();
+    for (const x of parts(holder)) {
+      // a bone shows when its body shows
+      if (x.kind === 'body' || x.kind === 'model' || x.kind === 'thing' || x.kind === 'mesh' || x.kind === 'group') fade.set(x.name, faded(x.kind === 'body' || x.kind === 'model' ? x.o.children[0] ?? x.o : x.o));
+      let id = tracks.get(x.o);
+      if (id == null) { id = tracks.size; tracks.set(x.o, id); x.o.userData.__trackId = id; tracks[id] = { name: x.name, kind: x.kind, flies: x.flies, snaps: !!x.o.userData.snaps }; }
+      x.o.matrixWorld.decompose(p, q, s);
+      row.push([id, +((p.x - origin.x) / u).toFixed(4), +((p.y - origin.y) / u).toFixed(4), +((p.z - origin.z) / u).toFixed(4), +q.x.toFixed(5), +q.y.toFixed(5), +q.z.toFixed(5), +q.w.toFixed(5), +(s.y / k).toFixed(4), shown(x.o) && !offscreen(x.o) && !(x.kind === 'bone' ? fade.get(x.name.replace(/ (head|right hand|left hand|right foot|left foot|hips|chest)$/, '')) : fade.get(x.name)) ? 1 : 0]);
+    }
+    samples.push({ t, row });
+  }
+  const info = [...Array(tracks.size).keys()].map((i) => tracks[i]);
+  const loop = kit.scene.getObjectByName('vignette')?.userData.inspect?.loop ?? null;   // what the scene passed to acts()
+  return { tracks: info, samples, loop };
+}

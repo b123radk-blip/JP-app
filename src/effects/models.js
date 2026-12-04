@@ -41,12 +41,12 @@ export const loadModelsFor = (effect) => Promise.all(modelsOf(effect).map(loadMo
 export const hasModel = (name) => ready.has(name);
 
 // A copy of a loaded model, `height` tall (or `width` wide), standing on y = 0, centred on x and z, facing +z (the viewer).
-// tint: { materialName: colour } recolours a part. Returns { group, pose(clip, time, loop = true), node(name), materials, dc }. A model that is not loaded gives an empty
+// tint: { materialName: colour } recolours a part. Returns { group, pose(clip, time, loop = true), poseBlend(a, ta, b, tb, k, loop), node(name), materials, dc }. A model that is not loaded gives an empty
 // group (the cost check then reports it).
 export function createModel(name, { height = null, width = null, glow = CFG.glow, ownMaterials = false, tint = null } = {}) {
   const group = new THREE.Group(), m = ready.get(name);
   group.userData.model = name;                         // scripts/inspect.mjs names actors by it
-  if (!m) return { group, pose() {}, node: () => null, materials: [], dc: 0 };
+  if (!m) return { group, pose() {}, poseBlend() {}, node: () => null, materials: [], dc: 0 };
   const inner = m.animations.length || hasSkin(m.scene) ? cloneSkinned(m.scene) : m.scene.clone(true), size = m.box.getSize(new THREE.Vector3());
   const k = height ? height / size.y : width ? width / size.x : 1;
   inner.scale.multiplyScalar(k);
@@ -66,32 +66,39 @@ export function createModel(name, { height = null, width = null, glow = CFG.glow
   inner.traverse((o) => { if (o !== inner) rest.push([o, o.position.clone(), o.quaternion.clone(), o.scale.clone()]); });
   // The mixer skips writing a value it wrote last frame, so a scene's tweak of a node would stay: each pose first puts back
   // what the mixer wrote last time (post), then the rest pose of everything the clip does not drive.
-  let cur = null, action = null, driven = new Set(), post = [];
+  let cur = null, acts = [], driven = new Set(), post = [];
+  function blend(a, ta, b, tb, k, loop) {
+    if (!b || k <= 0) { b = null; k = 0; } else if (k >= 1) { a = b; ta = tb; b = null; k = 0; }
+    for (const [o, key, val] of post) o[key].copy(val);
+    const want = b ? `${a}|${b}` : a;
+    if (mixer && want !== cur) {
+      const cs = [a, b].filter(Boolean).map((n) => THREE.AnimationClip.findByName(m.animations, n));
+      if (cs.every(Boolean)) {
+        mixer.stopAllAction(); acts = cs.map((c) => { const x = mixer.clipAction(c); x.play(); return x; }); cur = want;
+        driven = new Set(cs.flatMap((c) => c.tracks.map((tr) => { const p = THREE.PropertyBinding.parseTrackName(tr.name); return `${p.nodeName}.${p.propertyName}`; })));
+      }
+    }
+    for (const [o, p, q, s] of rest) {
+      if (!driven.has(`${o.name}.position`)) o.position.copy(p);
+      if (!driven.has(`${o.name}.quaternion`)) o.quaternion.copy(q);
+      if (!driven.has(`${o.name}.scale`)) o.scale.copy(s);
+    }
+    if (!acts.length) return;
+    const at = (x, time) => { const d = x.getClip().duration; x.time = loop ? ((time % d) + d) % d : Math.min(Math.max(time, 0), d - 1e-4); };
+    at(acts[0], ta); acts[0].setEffectiveWeight(acts.length > 1 ? 1 - k : 1);
+    if (acts[1]) { at(acts[1], tb); acts[1].setEffectiveWeight(k); }
+    mixer.update(0);
+    post = rest.flatMap(([o]) => ['position', 'quaternion', 'scale'].filter((key) => driven.has(`${o.name}.${key}`)).map((key) => [o, key, o[key].clone()]));
+  }
   return {
     group, materials, dc,
     node: (n) => inner.getObjectByName(n),
     // the pose of animation `clip` at `time` seconds (looped, or held at its last frame); call it every frame before any
     // tweak of a node (node(name).rotation ...): it starts from the rest pose
-    pose(clip, time, loop = true) {
-      for (const [o, key, val] of post) o[key].copy(val);
-      if (mixer && clip !== cur) {
-        const c = THREE.AnimationClip.findByName(m.animations, clip);
-        if (c) {
-          mixer.stopAllAction(); action = mixer.clipAction(c); action.play(); cur = clip;
-          driven = new Set(c.tracks.map((tr) => { const p = THREE.PropertyBinding.parseTrackName(tr.name); return `${p.nodeName}.${p.propertyName}`; }));
-        }
-      }
-      for (const [o, p, q, s] of rest) {
-        if (!driven.has(`${o.name}.position`)) o.position.copy(p);
-        if (!driven.has(`${o.name}.quaternion`)) o.quaternion.copy(q);
-        if (!driven.has(`${o.name}.scale`)) o.scale.copy(s);
-      }
-      if (!action) return;
-      const d = action.getClip().duration;
-      action.time = loop ? ((time % d) + d) % d : Math.min(Math.max(time, 0), d - 1e-4);
-      mixer.update(0);
-      post = rest.flatMap(([o]) => ['position', 'quaternion', 'scale'].filter((key) => driven.has(`${o.name}.${key}`)).map((key) => [o, key, o[key].clone()]));
-    },
+    pose(clip, time, loop = true) { blend(clip, time, null, 0, 0, loop); },
+    // two clips mixed: k = 0 is clip a at ta, 1 is clip b at tb (a walk easing into an idle, so the feet don't jump
+    // when the clip changes); same rules as pose()
+    poseBlend: (a, ta, b, tb, k, loop = true) => blend(a, ta, b, tb, k, loop),
   };
 }
 

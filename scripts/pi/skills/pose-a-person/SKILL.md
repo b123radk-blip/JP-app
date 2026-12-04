@@ -12,6 +12,11 @@ description: Pose a person or animal model (clips, turning, reaching, bending, s
 3. Then bends and reaches: `a.turn('Abdomen'|'Torso'|'Head', ax, ay, az)` (+ax tips forward), `a.handTo`, `a.grip`,
    gestures (`toMouth sip toEar cupEar shadeEyes wave point holdOut bow nod shake write`, k 0..1).
 
+## Changing clips
+`pose('Walk')` one frame and `pose('Idle')` the next makes the feet and hands jump (the motion check lists it as a snap).
+Blend across the change: `a.poseBlend('Idle', t, 'Walk', v - 4, k)` with k easing 0 -> 1 over about 0.25 s (skill
+animate-beats).
+
 ## Limits of these chibi models
 - Arms are short: a hand reaches only about 0.3 heights above the shoulder. No overhead lifts; hold to the chest.
 - The fist has no fingers: "pointing up" or "finger raised" reads badly. Keep the hand beside the head, never over

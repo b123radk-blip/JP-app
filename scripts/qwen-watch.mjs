@@ -15,6 +15,9 @@
 //   REPAIR_THINKING: pi's --thinking for repair rounds (default: the model's repairThinking; empty: same as its pi flags);
 //   PI_ARGS: pi's model flags (replaces the model's; its name in the logs becomes "custom"); PI_CMD: the pi command (default pi); CLAUDE_CMD (default
 //   claude); REVIEW_MODEL (default opus); REVIEW_EFFORT (default high).
+//   --reviewer local: a local model reviews instead of Opus (no Claude at all): pi with the model --review-model names in
+//   scripts/qwen-models.json (default: the plan's own model), the rubric plans/qwen/REVIEW-RUBRIC.md, the same tools and
+//   the same JSON verdict. A plan line "Reviewer: local" or "Reviewer: opus" wins for that plan.
 // A plan names its card on a line "Card: <id>" (or "(card <id>)" in its title) and may add inspect flags on a line
 // "Inspect: --loop 9". Without a card or goals file the watcher can't check goals and goes straight to the review.
 import { execSync, spawn } from 'node:child_process';
@@ -39,6 +42,8 @@ function modelFor(name) {   // re-read each time: a model added after the watche
     repair: process.env.REPAIR_THINKING ?? m.repairThinking ?? 'xhigh', first: n('--minutes', m.minutes ?? 30) * 60000, later: n('--fix-minutes', m.fixMinutes ?? 15) * 60000 };
 }
 const planModel = (plan) => plan.match(/^Model:\s*(\S+)/m)?.[1] ?? DEFAULT_MODEL;
+const REVIEWER = arg('--reviewer', process.env.REVIEWER || 'opus'), REVIEW_LOCAL_MODEL = arg('--review-model', null);
+const planReviewer = (plan) => (plan.match(/^Reviewer:\s*(\S+)/m)?.[1] ?? REVIEWER).toLowerCase() === 'local' ? 'local' : 'opus';
 const WIN = process.platform === 'win32', CLAUDE = process.env.CLAUDE_CMD || findClaude(), MODEL = process.env.REVIEW_MODEL || 'opus', EFFORT = process.env.REVIEW_EFFORT || 'high';
 const git = (c) => execSync(`git ${c}`, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const log = (m) => console.log(`[${new Date().toLocaleTimeString()}] ${m}`);
@@ -92,8 +97,8 @@ function runPi(name, round, prompt, ms, M) {
   return run(process.env.PI_CMD || 'pi', args, { ms }).then((r) => ({ ...r, sd, args: args.slice(0, -5) }));
 }
 const skillsFor = (plan) => { const m = plan.match(/^Skills:\s*(.+)$/m); return m ? ` Before you start, read the SKILL.md of each skill the plan names (${m[1].trim()}); read any other listed skill when its job comes up.` : ' Read a listed skill (scripts/pi/skills) when its job comes up.'; };
-const firstPrompt = (name, plan = '') => `Read plans/qwen/README.md (your standing rules), plans/qwen/CHEATSHEET.md (how to build a scene and use your tools check_goals, measure and try_value) and then the plan plans/qwen/queue/${name}, and do exactly what the plan says.${skillsFor(plan)} Finish with your report in plans/qwen/done/${name}, committed, as the rules say. Do not push.\n`;
-const fixPrompt = (name, round, why, plan = '') => `Read plans/qwen/README.md (your standing rules), plans/qwen/CHEATSHEET.md (your tools: measure the things a FAIL names before changing a number), your skill fix-a-failing-goal, and the plan plans/qwen/queue/${name}.${skillsFor(plan)} You already worked on this plan (your commits and your report plans/qwen/done/${name}, if it is there). This is round ${round}. The watcher checked your work, and this is what is still wrong:\n\n${why}\n\nFix exactly these, in the files the plan lets you change, in the plan's style. Run the checks again as the rules say (with the goals file when the plan has one). Commit the code as "Qwen: ${bare(name)} round ${round}". Then add a section "## Round ${round}" at the end of your report (create the report as the rules say if it is missing): what you changed, and the real Goals lines of your last inspect run. Commit the report. Do not push, and never edit the goals file or the plan.\n`;
+const firstPrompt = (name, plan = '') => `Read plans/qwen/README.md (your standing rules), plans/qwen/CHEATSHEET.md (how to build a scene and use your tools check_goals, measure, try_value and motion), your skill animate-beats (every scene moves: it says how to turn the plan's beats into code and keep the loop smooth) and then the plan plans/qwen/queue/${name}, and do exactly what the plan says.${skillsFor(plan)} Before your report, run the motion tool and check every beat of the plan against its timeline. Finish with your report in plans/qwen/done/${name}, committed, as the rules say. Do not push.\n`;
+const fixPrompt = (name, round, why, plan = '') => `Read plans/qwen/README.md (your standing rules), plans/qwen/CHEATSHEET.md (your tools: measure the things a FAIL names before changing a number), your skill fix-a-failing-goal${/SNAP|moves smoothly|FAIL .*\b(moves|turns|still)\b/.test(why) ? ', your skill animate-beats (a snap or a motion goal failed)' : ''}, and the plan plans/qwen/queue/${name}.${skillsFor(plan)} You already worked on this plan (your commits and your report plans/qwen/done/${name}, if it is there). This is round ${round}. The watcher checked your work, and this is what is still wrong:\n\n${why}\n\nFix exactly these, in the files the plan lets you change, in the plan's style. Run the checks again as the rules say (with the goals file when the plan has one). Commit the code as "Qwen: ${bare(name)} round ${round}". Then add a section "## Round ${round}" at the end of your report (create the report as the rules say if it is missing): what you changed, and the real Goals lines of your last inspect run. Commit the report. Do not push, and never edit the goals file or the plan.\n`;
 
 // the watcher's own checks, after Qwen stops: npm test, then the goals (numbers only)
 async function check(name, plan) {
@@ -103,15 +108,21 @@ async function check(name, plan) {
   const res = { testOk, test: tail(t.out, 15), goalsFile: existsSync(goals) ? goals : null, card };
   if (!res.goalsFile || !card) return { ...res, goalsOk: null, ok: testOk };
   const g = await run(process.execPath, ['scripts/inspect.mjs', card, '--goals', goals, '--quick', ...extra, '--out', `.cache/qwen-check/${bare(name)}`], { ms: 10 * 60000 });
-  const head = g.out.match(/## Goals: (\d+) of (\d+) PASS/), lines = g.out.split(/\r?\n/).filter((l) => /^\s+(PASS|FAIL) /.test(l));
-  const goalsOk = !!head && head[1] === head[2] && g.code === 0;
-  return { ...res, goalsOk, ok: testOk && goalsOk, goalsLine: head ? head[0] : `inspect gave no Goals result (exit ${g.code}${g.timedOut ? ', timed out' : ''})`, goalLines: lines, inspectTail: head ? '' : tail(g.out, 20) };
+  // and how it moves (scripts/motion.mjs: snaps, the loop's seam, the plan's moves / turns / still goals)
+  const mo = await run(process.execPath, ['scripts/motion.mjs', card, '--goals', goals, ...extra.filter((a, i) => a === '--loop' || extra[i - 1] === '--loop')], { ms: 5 * 60000 });
+  const ih = g.out.match(/## Goals: (\d+) of (\d+) PASS/), mh = mo.out.match(/## Motion goals: (\d+) of (\d+) PASS/);
+  const lines = [...g.out.split(/\r?\n/), ...mo.out.split(/\r?\n/)].filter((l) => /^\s+(PASS|FAIL) /.test(l));
+  const snaps = mo.out.split(/\r?\n/).filter((l) => /^ {2}- t\+/.test(l));
+  const head = ih && [`## Goals: ${Number(ih[1]) + Number(mh?.[1] ?? 0)} of ${Number(ih[2]) + Number(mh?.[2] ?? 0)} PASS`, Number(ih[1]) + Number(mh?.[1] ?? 0), Number(ih[2]) + Number(mh?.[2] ?? 0)];
+  const goalsOk = !!head && head[1] === head[2] && g.code === 0 && !!mh && mo.code === 0;
+  return { ...res, goalsOk, ok: testOk && goalsOk, goalsLine: head ? head[0] : `inspect gave no Goals result (exit ${g.code}${g.timedOut ? ', timed out' : ''})`, goalLines: [...lines, ...snaps.map((l) => `  SNAP ${l.trim().slice(2)}`)],
+    inspectTail: !ih ? tail(g.out, 20) : !mh ? `motion.mjs gave no result (exit ${mo.code}${mo.timedOut ? ', timed out' : ''}):\n${tail(mo.out, 10)}` : '' };
 }
 const checkText = (c) => [c.testOk ? 'npm test: passed' : `npm test FAILED:\n\`\`\`\n${c.test}\n\`\`\``,
   c.goalsOk == null ? '' : `${c.goalsLine}\n${c.goalLines.join('\n')}${c.inspectTail ? `\n\`\`\`\n${c.inspectTail}\n\`\`\`` : ''}`].filter(Boolean).join('\n\n');
 
 // files neither agent may change: the plan, its goals, and the measuring code
-const PROTECTED = (name) => [`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts'];
+const PROTECTED = (name) => [`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts'];
 function guard(name, base) {
   const changed = PROTECTED(name).filter((f) => { try { return git(`diff --name-only ${base} -- "${f}"`) !== ''; } catch { return false; } });
   if (!changed.length) return '';
@@ -134,9 +145,10 @@ ${checkText(c)}
 Do this:
 1. Read the plan and the diff (the whole changed scene code, not only the diff lines).
 2. Render the card from six angles: \`node scripts/orbit.mjs ${c.card ?? '<card id from the plan>'} --out .cache/review/${bare(name)}.jpg\` (add the plan's orbit flags if it gives any) and Read the picture.
-3. Inspect it: \`node scripts/inspect.mjs ${c.card ?? '<card id>'}${c.goalsFile ? ` --goals ${c.goalsFile}` : ''} --out .cache/review/${bare(name)}\`, read its report and Read faults.jpg and overview.jpg.
+3. Check how it moves: \`node scripts/motion.mjs ${c.card ?? '<card id>'}\` (snaps, the loop's seam, and a beat timeline to hold against the plan's beats).
+4. Inspect it: \`node scripts/inspect.mjs ${c.card ?? '<card id>'}${c.goalsFile ? ` --goals ${c.goalsFile}` : ''} --out .cache/review/${bare(name)}\`, read its report and Read faults.jpg and overview.jpg.
 Run each command on its own: only these commands are allowed, so a chain (&&, |, mkdir first) or "git -C <dir>" is refused (you are already in the repo). .cache/review/ already exists.
-4. Judge: does it do what the plan says, does it read to a child from the learner's seat, and is there any fault the plan doesn't want (floating, sunk, things through people, hidden key thing)?
+5. Judge: does it do what the plan says, do its beats come when the plan says, does it read to a child from the learner's seat, and is there any fault the plan doesn't want (floating, sunk, things through people, hidden key thing)?
 
 Only ask for fixes that matter for the card (no style preferences, no new ideas beyond the plan). Each fix must be concrete enough for Qwen: the file and function, what is wrong as you measured or saw it, and the change (numbers when you can). If the problem is the plan's design itself (the scene can't read well even when built exactly), answer needs_opus instead of asking Qwen to redesign.
 
@@ -162,9 +174,9 @@ function verdict(env) {
 async function review(name, base, c, round, retry) {
   mkdirSync('.cache/review', { recursive: true });
   writeFileSync(SETTINGS, JSON.stringify({ permissions: {
-    allow: ['Read', 'Glob', 'Grep', 'Bash(node scripts/orbit.mjs:*)', 'Bash(node scripts/inspect.mjs:*)', 'Bash(git diff:*)', 'Bash(git log:*)', 'Bash(git show:*)', 'Bash(npm test)',
+    allow: ['Read', 'Glob', 'Grep', 'Bash(node scripts/orbit.mjs:*)', 'Bash(node scripts/inspect.mjs:*)', 'Bash(node scripts/motion.mjs:*)', 'Bash(git diff:*)', 'Bash(git log:*)', 'Bash(git show:*)', 'Bash(npm test)',
       // Claude Code on Windows runs commands through its PowerShell tool, which has its own rules
-      'PowerShell(node scripts/orbit.mjs:*)', 'PowerShell(node scripts/inspect.mjs:*)', 'PowerShell(git diff:*)', 'PowerShell(git log:*)', 'PowerShell(git show:*)', 'PowerShell(npm test)'],
+      'PowerShell(node scripts/orbit.mjs:*)', 'PowerShell(node scripts/inspect.mjs:*)', 'PowerShell(node scripts/motion.mjs:*)', 'PowerShell(git diff:*)', 'PowerShell(git log:*)', 'PowerShell(git show:*)', 'PowerShell(npm test)'],
     deny: ['Edit', 'Write', 'NotebookEdit', 'WebFetch', 'WebSearch'] } }, null, 1));
   const args = retry ? ['-p', '--resume', retry, '--model', MODEL, '--output-format', 'json', '--permission-mode', 'dontAsk', '--settings', SETTINGS]
     : ['-p', '--model', MODEL, '--effort', EFFORT, '--output-format', 'json', '--permission-mode', 'dontAsk', '--settings', SETTINGS];
@@ -179,6 +191,36 @@ async function review(name, base, c, round, retry) {
   }
   return v;
 }
+// a local model reviews (no Claude): pi with the review model, read-only by rule (a review that changes the repo is put
+// back and doesn't count), the rubric file, and the same JSON verdict as Opus's
+function localPrompt(name, base, c, round) {
+  return `You are the reviewer of a kanji card scene that a builder model (${c.model}) built from a plan. You review; you do not change any file in the repo (scratch files only under .cache/review/). Follow plans/qwen/REVIEW-RUBRIC.md step by step: read it first.
+
+The plan: plans/qwen/queue/${name}. The builder's report: plans/qwen/done/${name}. Its changes: run \`git diff ${base}..HEAD\` (round ${round}). Card: ${c.card ?? '(see the plan)'}.${c.goalsFile ? ` Goals file: ${c.goalsFile}.` : ''}
+
+The watcher's own checks on this version (it ran them itself; trust them over the builder's report):
+${checkText(c)}
+
+Answer at the very end with ONLY one JSON object, no other text after it:
+{"decision": "approve" | "fix" | "needs_opus", "summary": "<one or two sentences>", "fixes": [{"id": "F1", "where": "<file and function>", "problem": "<what is wrong, measured or seen>", "change": "<what to do>"}]}
+"fixes" is empty for approve and has at least one item for fix. "needs_opus" means the plan's own design can't read well even when built exactly.
+`;
+}
+async function localReview(name, base, c, round, plan) {
+  mkdirSync('.cache/review', { recursive: true });
+  const M = modelFor(REVIEW_LOCAL_MODEL ?? planModel(plan));
+  if (M.error) return { error: M.error };
+  const head = git('rev-parse HEAD'), r = await runPi(`${bare(name)}-review.md`, round, localPrompt(name, base, c, round), 20 * 60000, { ...M, repair: M.repair });
+  writeFileSync(`${L}/${bare(name)}.review-${round}-local.log`, `model ${M.name} (${M.label})\n\n${r.out}`);
+  if (git('rev-parse HEAD') !== head || git('status --porcelain --untracked-files=no')) { git(`reset -q --hard ${head}`); return { error: 'the reviewer changed files in the repo (put back); this review does not count' }; }
+  if (r.timedOut) return { error: 'the local review took longer than 20 min' };
+  const txt = r.out, i = txt.lastIndexOf('"decision"'), from = i < 0 ? -1 : txt.lastIndexOf('{', i), to = txt.lastIndexOf('}');
+  if (from < 0 || to < from) return { bad: true, error: 'the local review gave no JSON verdict' };
+  // the same checks as Opus's verdict (an envelope that says success around the reviewer's text)
+  const v = verdict(JSON.stringify({ type: 'result', subtype: 'success', result: txt.slice(from, to + 1) }));
+  return { ...v, who: `local ${M.name}` };
+}
+
 let reviewOff = has('--no-review') ? 'turned off (--no-review)' : null;
 
 async function doPlan(name) {
@@ -211,20 +253,21 @@ async function doPlan(name) {
     if (lastCheck.goalLines?.length) rec.push('```', ...lastCheck.goalLines, '```');
     if (lastCheck.inspectTail) rec.push('```', lastCheck.inspectTail, '```');
     if (!lastCheck.ok) { why = checkText(lastCheck) + (g ? `\n\nAlso: the watcher ${g}.` : ''); push(name, rec); continue; }
-    if (reviewOff) { outcome = `CHECKS PASS, NOT REVIEWED (review ${reviewOff})`; break; }
+    const who = planReviewer(plan) === 'local' ? 'local reviewer' : 'Opus';
+    if (reviewOff && who === 'Opus') { outcome = `CHECKS PASS, NOT REVIEWED (review ${reviewOff})`; break; }
     let v = null;
     for (let tries = 0; tries < 2 && (tries || reviews < REVIEWS); tries++) {   // a retry for a malformed answer is always allowed
-      reviews++; say(`Opus reviews (call ${reviews} of ${REVIEWS})`);
-      v = await review(name, base, lastCheck, round, tries ? v?.session : null);
-      rec.push(`Opus: ${v.error ?? v.decision}${v.cost != null ? ` (list-price estimate $${v.cost.toFixed(2)}: on a subscription it is not billed per call)` : ''}${v.denials?.length ? `; denied: ${v.denials.join(', ')}` : ''}`);
-      if (!v.bad || !v.session) break;
+      reviews++; say(`${who} reviews (call ${reviews} of ${REVIEWS})`);
+      v = who === 'Opus' ? await review(name, base, lastCheck, round, tries ? v?.session : null) : await localReview(name, base, lastCheck, round, plan);
+      rec.push(`${v.who ?? who}: ${v.error ?? v.decision}${v.cost != null ? ` (list-price estimate $${v.cost.toFixed(2)}: on a subscription it is not billed per call)` : ''}${v.denials?.length ? `; denied: ${v.denials.join(', ')}` : ''}`);
+      if (!v.bad || (who === 'Opus' && !v.session)) break;
     }
-    if (!v) { outcome = `NOT DONE: checks pass but the ${REVIEWS} Opus calls are used`; break; }
+    if (!v) { outcome = `NOT DONE: checks pass but the ${REVIEWS} review calls are used`; break; }
     if (v.error) { outcome = `NOT DONE: the review failed: ${v.error}`; break; }
     rec.push('', `> ${v.summary}`, ...(v.fixes ?? []).map((f, i) => `- ${f.id ?? `F${i + 1}`} (${f.where}): ${f.problem} -> ${f.change}`), '');
-    if (v.decision === 'approve') outcome = 'APPROVED by Opus';
-    else if (v.decision === 'needs_opus') outcome = 'NEEDS OPUS: the plan itself needs work (see the summary)';
-    else { why = `Opus reviewed round ${round} and asks for these fixes:\n\n${v.fixes.map((f, i) => `${f.id ?? `F${i + 1}`}. In ${f.where}: ${f.problem}\n   Change: ${f.change}`).join('\n')}`; push(name, rec); }
+    if (v.decision === 'approve') outcome = `APPROVED by ${v.who ?? who}`;
+    else if (v.decision === 'needs_opus') outcome = 'NEEDS OPUS: the plan itself needs work (see the summary)';   // (or a new plan from whoever plans)
+    else { why = `The ${who === 'Opus' ? 'Opus' : 'local'} reviewer looked at round ${round} and asks for these fixes:\n\n${v.fixes.map((f, i) => `${f.id ?? `F${i + 1}`}. In ${f.where}: ${f.problem}\n   Change: ${f.change}`).join('\n')}`; push(name, rec); }
   }
   say(`## Outcome: ${outcome} (${mins(Date.now() - t0)} min, ${reviews} Opus call${reviews === 1 ? '' : 's'})`);
   // one row per finished plan, so the models can be compared side by side

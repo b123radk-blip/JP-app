@@ -3,7 +3,10 @@
 // [x from the kanji's right edge, y above the ground line, z toward the viewer], t in seconds after the last stroke.
 // Usage:
 //   node scripts/qtool.mjs goals <card id> <goals.json> [--loop 9]
-//       the goals (PASS / FAIL with the measured numbers) and the faults over the whole loop; nothing else
+//       the goals (PASS / FAIL with the measured numbers), the faults over the whole loop, and the motion check (snaps,
+//       the loop's seam, moves / turns / still goals: scripts/motion.mjs); nothing else
+//   node scripts/qtool.mjs motion <card id> [--what door,hand] [--loop 9]
+//       the beat timeline (what moves when, by how much) and any snaps: to hold the scene against the plan's beats
 //   node scripts/qtool.mjs measure <card id> [--t 1,3] [--what "gal2 right hand,rowboat"]
 //       each thing's size and place, and each person's body points (head, hands, feet ...), at those moments;
 //       --what keeps the lines that mention any of the words
@@ -30,7 +33,7 @@ function restoreLeftover() {
   if (existsSync(b.file) && readFileSync(b.file, 'utf8') === b.tried) { writeFileSync(b.file, b.text); console.log(`(put ${b.file} back as it was before an earlier try that did not finish)\n`); }
 }
 
-// inspect.mjs --quick, cut to the goals and the whole-loop faults
+// inspect.mjs --quick, cut to the goals and the whole-loop faults, plus motion.mjs (snaps, loop seam, motion goals)
 function check(goals, loop) {
   const args = ['scripts/inspect.mjs', id, '--quick', '--times', '0', '--out', `.cache/qtool/${id}`, ...(goals ? ['--goals', goals] : []), ...(loop ? ['--loop', loop] : [])];
   const r = spawnSync(process.execPath, args, { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 5 * 60000 });
@@ -38,14 +41,21 @@ function check(goals, loop) {
   const start = lines.findIndex((l) => l.startsWith('## Goals') || l.startsWith('## The whole loop'));
   const stop = lines.findIndex((l, i) => i > start && l.startsWith('## t+'));
   if (start < 0) return { error: `inspect did not measure the scene (exit ${r.status}${r.signal ? `, ${r.signal}` : ''}):\n${lines.filter(Boolean).slice(-15).join('\n')}` };
-  const text = lines.slice(start, stop < 0 ? undefined : stop).join('\n').trim();
-  const goalsMap = new Map(lines.filter((l) => /^ {2}(PASS|FAIL) /.test(l)).map((l) => { const [, s, rest] = l.match(/^ {2}(PASS|FAIL) (.*)$/); return [rest.split(': ')[0], { s, line: l.trim() }]; }));
-  const faults = lines.slice(start, stop < 0 ? undefined : stop).filter((l) => /^ {2}- /.test(l)).map((l) => l.trim());
-  return { text, goals: goalsMap, head: text.match(/## Goals: \d+ of \d+ PASS/)?.[0] ?? null, faults };
+  const mo = spawnSync(process.execPath, ['scripts/motion.mjs', id, ...(goals ? ['--goals', goals] : []), ...(loop ? ['--loop', loop] : [])], { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 3 * 60000 });
+  const mlines = `${mo.stdout ?? ''}`.split(/\r?\n/), ms = mlines.findIndex((l) => l.startsWith('## Snaps')), mt = mlines.findIndex((l) => l.startsWith('## Beat timeline')), mg = mlines.findIndex((l) => l.startsWith('## Motion goals'));
+  // the snaps and the motion goals (the timeline is long: the motion tool shows it)
+  const motion = ms < 0 ? [`(motion check failed: ${`${mo.stdout ?? ''}${mo.stderr ?? ''}`.trim().split('\n').slice(-3).join(' ')})`] : [...mlines.slice(ms, mt < 0 ? undefined : mt), ...(mg >= 0 ? mlines.slice(mg) : [])];
+  const all = [...lines.slice(start, stop < 0 ? undefined : stop), ...motion];
+  const text = all.join('\n').trim();
+  const goalsMap = new Map(all.filter((l) => /^ {2}(PASS|FAIL) /.test(l)).map((l) => { const [, s, rest] = l.match(/^ {2}(PASS|FAIL) (.*)$/); return [rest.split(': ')[0], { s, line: l.trim() }]; }));
+  const faults = all.filter((l) => /^ {2}- /.test(l)).map((l) => l.trim());
+  const heads = [text.match(/## Goals: (\d+) of (\d+) PASS/), text.match(/## Motion goals: (\d+) of (\d+) PASS/)].filter(Boolean);
+  const head = heads.length ? `## Goals: ${heads.reduce((a, h) => a + Number(h[1]), 0)} of ${heads.reduce((a, h) => a + Number(h[2]), 0)} PASS (with motion)` : null;
+  return { text, goals: goalsMap, head, faults };
 }
 
 if (cmd === 'restore') { restoreLeftover(); process.exit(0); }   // for qwen-watch.mjs, after pi stops
-if (!cmd || !['goals', 'measure', 'try'].includes(cmd) || !id) {
+if (!cmd || !['goals', 'measure', 'try', 'motion'].includes(cmd) || !id) {
   console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n'));
   process.exit(cmd ? 2 : 0);
 }
@@ -58,6 +68,12 @@ if (cmd === 'goals') {
   const c = check(goals, arg('--loop'));
   console.log(c.error ? `ERROR: ${c.error}` : c.text);
   process.exit(c.error ? 2 : c.head && !/(\d+) of \1 PASS/.test(c.head) ? 1 : 0);
+}
+
+if (cmd === 'motion') {
+  const r = spawnSync(process.execPath, ['scripts/motion.mjs', id, ...(arg('--what') ? ['--what', arg('--what')] : []), ...(arg('--loop') ? ['--loop', arg('--loop')] : [])], { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 3 * 60000 });
+  console.log(`${r.stdout ?? ''}${r.stderr ?? ''}`.trim());
+  process.exit(r.status === 2 ? 2 : 0);
 }
 
 if (cmd === 'measure') {

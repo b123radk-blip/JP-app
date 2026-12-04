@@ -20,6 +20,8 @@ plan is what you follow.
    - `npm test` (must end without `FAILED`)
    - `node scripts/check-piece-costs.mjs vignette "^<scene type>$"` (must say `0 cost mismatches`; the scene type is in
      the plan, e.g. `q-tunnel`)
+   - `node scripts/motion.mjs <card id> --goals <the plan's goals file>` (or your `motion` tool): its Snaps must say
+     `none`, and its beat timeline must match the plan's beats (thing, time ±0.2 s, direction). Skill `animate-beats`.
    - `node scripts/orbit.mjs <card id> --out plans/qwen/renders/<plan name>.jpg` (the plan may give extra flags such as
      `--times`). It renders the card from six angles (front, right side, top, back-left, front-right, low front), two
      moments each.

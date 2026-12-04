@@ -7,7 +7,7 @@
 //        node scripts/inspect.mjs <card id> --look T3 [--from right] [--t 1.5] [--zoom 2] [--out ...]
 //   --times: seconds after the last stroke (the full numbers and the overview); --scan: first measure the whole loop every
 //   0.5 s (numbers only) and list each fault with when it shows; a fault the --times miss gets its worst moment in full
-//   (--scan 0: off; --loop 9: a scene with a longer loop than 7 s); --people: close-ups of every person or animal; --strict: exit code 1 when a fault is found;
+//   (--scan 0: off; --loop 9: another loop than the scene's own); --people: close-ups of every person or animal; --strict: exit code 1 when a fault is found;
 //   --recipe try.json: the card with that recipe (a JSON effect) instead of its own; --look: a thing's id from the report (T1, T2 ...) or a point x,y,z in u (as in the report); --from: front right left
 //   back top low front-right front-left; --zoom: 2 = twice as close.
 //   --goals g.json: a plan's goals (scripts/lib/goals.mjs), PASS or FAIL at every moment measured, first in the report;
@@ -19,7 +19,8 @@ import { goalChecker } from './lib/goals.mjs';
 
 const T0 = Date.now(), arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const id = process.argv[2], look = arg('--look'), OUT = arg('--out', `.cache/inspect/${id}`), recipe = arg('--recipe') ? readFileSync(arg('--recipe'), 'utf8') : null;
-const times = look ? [Number(arg('--t', '1.5'))] : arg('--times', '1,2.5').split(',').map(Number), scan = Number(arg('--scan', '0.5')), LOOP = Number(arg('--loop', '7'));
+const times = look ? [Number(arg('--t', '1.5'))] : arg('--times', '1,2.5').split(',').map(Number), scan = Number(arg('--scan', '0.5'));
+let LOOP = Number(arg('--loop', '7'));
 const goalList = arg('--goals') ? JSON.parse(readFileSync(arg('--goals'), 'utf8')) : [], goals = arg('--goals') ? goalChecker(goalList) : null, quick = process.argv.includes('--quick');
 const watch = goals?.watch() ?? [];   // props the goals measure from the learner's seat (visible, big, faces)
 const VIEWS = { front: [0, 0.05], right: [90, 0.1], left: [-90, 0.1], back: [180, 0.1], top: [0, 1.45], low: [0, -0.25], 'front-right': [40, 0.3], 'front-left': [-40, 0.3] };
@@ -32,6 +33,8 @@ await page.waitForFunction((i) => window.__app?.ready === true && window.__app.i
   .catch((e) => { console.log(why(`card ${id} never got ready at ${BASE}: ${e.message}`)); process.exit(1); });
 await page.addStyleTag({ content: '#ui, #footer { display: none !important; } #cap { position: fixed; left: 8px; top: 6px; font: 18px monospace; color: #fff; background: #000b; padding: 2px 6px; z-index: 9 }' });
 const end = await page.evaluate(() => window.__app.info().player.strokesEnd);
+// the scene's own loop (what it passes to acts()), unless --loop says otherwise
+if (!arg('--loop')) LOOP = await page.evaluate((t) => { window.__app.seek(t); return window.__app.app.kit.scene.getObjectByName('vignette')?.userData.inspect?.loop; }, end + 0.1) || LOOP;
 // the learner's seat: where the app's camera starts
 const seat = await page.evaluate(() => { const { kit } = window.__app.app; return { pos: kit.camera.position.toArray(), target: kit.controls.target.toArray() }; });
 mkdirSync(OUT, { recursive: true });

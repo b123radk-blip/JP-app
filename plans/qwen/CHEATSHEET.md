@@ -3,26 +3,29 @@
 Read this with every plan. The finished example to copy from is `src/effects/vignettes/q-pour.js` (注: a girl pours a jug
 into a glass). It shows everything below in about 80 lines.
 
-## Your three tools (use them instead of guessing)
+## Your four tools (use them instead of guessing)
 
 | Tool | Use it to | Time |
 |---|---|---|
 | `check_goals` | see which goals FAIL, with the measured numbers, plus faults over the whole loop | ~8 s |
 | `measure` | get exact numbers: where a hand, head, foot or prop is at a moment, how big a model really is | ~6 s |
 | `try_value` | try a change (exact old text -> new text) and see what it does to the goals, **without keeping it** | ~15 s |
+| `motion` | the beat timeline (what moves when, which way, how far) and snaps (a part that jumps in one frame) | ~4 s |
 
 - Before changing a number to fix a FAIL, `measure` the two things the goal names at the failing moment. Then work out
   the change from the numbers. Don't guess.
 - If you're not sure a change helps, `try_value` it first. When it helps, make the same edit with your edit tool.
 - `try_value` only changes files under `src/` and `content/` and always puts the file back.
 - Numbers are in u (the kanji's height): x from the kanji's right edge, y above the ground, z toward the viewer.
+- After building, run `motion` and hold its timeline against the plan's beat list, line by line. `check_goals` also
+  fails on any snap ("moves smoothly"), and checks the plan's `moves` / `turns` / `still` goals.
 
 ## A scene file
 
 ```js
 // <what the scene shows, one line per beat with its seconds>
 import * as THREE from 'three';
-import { acts, timeline, bump } from './timeline.js';
+import { acts, timeline, bump, inOut, rand } from './timeline.js';
 import { actor } from './model-kit.js';
 import { between } from './helpers.js';
 function myScene(ctx, spec, stage) {
@@ -70,7 +73,9 @@ Register the scene in `vignettes/index.js` and its catalog entry where the plan 
 ## Timing helpers
 
 `between(v, a, b)`: 0 before a, rising to 1 at b. `bump(v, at, dur)`: 0, then up to 1 and back down. `timeline(v,
-{ beat: [at, dur, 'out'] })` for eased beats (`smooth`, `in`, `out`, `back`, `bounce`).
+{ beat: [at, dur, 'out'] })` for eased beats (`smooth`, `in`, `out`, `back`, `bounce`). From timeline.js too:
+`inOut(v, at, dur, until, back)` (up, hold, back down before the loop ends) and `rand(i, k)` (a fixed random number per
+thing i and use k). Switching clips: `a.poseBlend('Idle', t, 'Walk', tw, k)`, never a hard switch. Skill `animate-beats`.
 
 ## Skills (load one when its job comes up)
 
@@ -79,6 +84,7 @@ comes up. Each is short.
 
 | Skill | When |
 |---|---|
+| `animate-beats` | every scene: beats -> timeline, the loop closing, clip changes, snaps, random-looking things |
 | `fix-a-failing-goal` | any FAIL or whole-loop fault, every repair round |
 | `hold-a-prop` | a hand on a thing: hold, carry, pour, drink, hand over |
 | `wear-on-head-or-face` | a hat, cap, helmet, glasses or mask |
