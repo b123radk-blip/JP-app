@@ -1,0 +1,22 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 6.7 min
+
+Done. Both commits are in place (not pushed, per the rules).
+
+## Summary
+
+I built the `q-umbrella` scene for card 傘 (w1301940) from the plan alone and got **9 of 9 goals PASS**.
+
+**What I did:**
+- Replaced the stub `src/effects/vignettes/q-umbrella.js` with the full scene: a girl holds an umbrella by its handle (palm against the J-hook, never through it), swings it up, the red canopy opens over her head, rain pours and bounces off the canopy while she stays dry, then it closes. Rain is `many(DROP)` — one draw call, each drop a pure function of its index and t, and drops over the open canopy stop and splash.
+- Fixed the catalog cost in `vcat-qw.js` from `+6` to `+4` to match what the scene builds.
+
+**Rounds:** first working build was 8/9 (shaft clipped her fist); tuning the grip `toward` vector to `(1, 0.05, 0.3)` reached 9/9. Then I raised the shaft off the handle and centred the canopy cone at its own origin (it was flying to y 7.6 when closed) — this cleared the whole-loop float faults and kept 9/9.
+
+**One gap for Opus:** the plan wants the closed umbrella to *hang down* by her side. I couldn't do that without breaking goals — pointing it down sank the shaft/canopy through the ground and made her fist clip the handle. I left it pointing up (narrow closed cone). Full details and the numbers are in the report.
+
+**Checks:** `node --check` both files OK; `npm test` 63 pass / 0 fail; cost check `0 cost mismatches`; orbit + full inspect (all 9 goals PASS, only the inherent canopy-wraps-shaft overlap remains, which is how a folded umbrella looks).
+
+Committed as `傘: a girl opens her umbrella in the rain (plan 021)` and `Qwen report: 030-kasa-umbrella-qwen4-high`. Not pushed.
+
+**What you must check in a headset:** nobody can test the headset from here — please confirm the umbrella grip and the rain-bounce read well at real scale and the closed-umbrella orientation is acceptable.
