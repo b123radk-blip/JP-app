@@ -8,7 +8,8 @@
 // at the kanji, pleased, and nods twice; 5.2-6.0 both hands come back up to the hinges; 6.0-7.0 he takes the glasses
 // off, his hands with them, and the kanji starts wobbling again from 6.4; 7.0-8.0 Idle holding them at his chest, so
 // the loop ends where it began. The glasses are sized from his measured eyes (who.shape().eyes) and worn with
-// who.onEyes every frame they are on his face, after every head move; held, a hinge rests against each palm (grip),
+// who.onEyes every frame they are on his face, after every head move; each ring holds a pale transparent glass disc
+// (lenses-glass, opacity 0.22) so his eyes stay visible through them; held, a hinge rests against each palm (grip),
 // never inside a fist.
 import * as THREE from 'three';
 import { acts, inOut, bump, rand } from './timeline.js';
@@ -28,21 +29,24 @@ function glasses(ctx, spec, stage) {
   group.add(who.group);
   // the glasses, sized from his face: two rings 0.27 · e.apart apart, a bridge, a hinge piece out to the side of his
   // face (e.half), and an arm running straight back from each hinge to his ear. Pivot: the middle between the lenses.
-  const lr = 0.25 * e.apart * hu, lx = 0.27 * e.apart * hu, hx = e.half * hu, wr = 0.008 * hu, arm = (e.z - who.shape().mid.z + 0.02) * hu;
+  const lr = 0.25 * e.apart * hu, lx = 0.27 * e.apart * hu, hx = e.half * hu, wr = 0.02 * hu, arm = (e.z - who.shape().mid.z + 0.02) * hu;
   const lenses = solidProp([
-    [G.torus(lr, 0.006 * hu, Math.PI * 2, lx, 0, 0), 0x202020],
-    [G.torus(lr, 0.006 * hu, Math.PI * 2, -lx, 0, 0), 0x202020],
+    [G.torus(lr, 0.014 * hu, Math.PI * 2, lx, 0, 0), 0x202020],
+    [G.torus(lr, 0.014 * hu, Math.PI * 2, -lx, 0, 0), 0x202020],
     [G.box(2 * (lx - lr) + wr, wr, wr, 0, 0.6 * lr, 0), 0x202020],
     [G.box(hx - lx - lr, wr, wr, (hx + lx + lr) / 2, 0, 0), 0x202020],
     [G.box(hx - lx - lr, wr, wr, -(hx + lx + lr) / 2, 0, 0), 0x202020],
   ], 0.4);
   lenses.name = 'lenses';
+  // the glass in the rings: a pale transparent disc each (opacity under 0.3, so it never reads as covering the eyes)
+  const glass = solidProp([[G.cyl(lr + 0.006 * hu, lr + 0.006 * hu, 0.002 * hu, lx, 0, 0, Math.PI / 2), 0xcfe4f2], [G.cyl(lr + 0.006 * hu, lr + 0.006 * hu, 0.002 * hu, -lx, 0, 0, Math.PI / 2), 0xcfe4f2]], 0.3);
+  glass.name = 'lenses-glass'; glass.material.transparent = true; glass.material.opacity = 0.22; glass.material.depthWrite = false;
   const arms = solidProp([
     [G.box(wr, wr, arm, hx, 0, -arm / 2), 0x202020],
     [G.box(wr, wr, arm, -hx, 0, -arm / 2), 0x202020],
   ], 0.4);
   arms.name = 'arms';
-  const gl = new THREE.Group(); gl.name = 'glasses'; gl.add(lenses, arms);
+  const gl = new THREE.Group(); gl.name = 'glasses'; gl.add(lenses, glass, arms);
   const onEye = new THREE.Object3D(), glint = burst(u, { n: 4, s: 0.07, color: 0xffffff });
   group.add(gl, onEye, glint);
   const HP = new THREE.Vector3(X(0.56), floor + 0.465 * u, 0.16 * u), r = 0.01 * u, loop = 8;
@@ -58,7 +62,7 @@ function glasses(ctx, spec, stage) {
       who.nod(between(v, 3.4, 3.6) * (1 - between(v, 5.0, 5.2)), t);
       // the glasses: onEyes puts their pivot in front of the middle of his eyes and turns them with his head (after every
       // head move); inOut carries them from the chest place up to his face (1.4-2.5) and back down again (6.0-7.0)
-      who.onEyes(onEye, group, { out: 0.02 });
+      who.onEyes(onEye, group, { out: 0.024 });
       const k = inOut(v, 1.4, 1.1, 6.0, 1.0);
       gl.position.lerpVectors(HP, onEye.position, k);
       gl.quaternion.slerpQuaternions(Q0, onEye.quaternion, k);
