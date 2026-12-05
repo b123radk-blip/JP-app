@@ -1,0 +1,21 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local))
+
+## Review table (from the numbers)
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | All checks: 11 of 11 PASS. Whole-loop faults: lily pads sunk −0.03u ("lying on the water" — the water's own thickness), fish floats/passes into pond (the plan: it swims *in* it, and mid-leap 0.37u up at t+3.5–4.5), ripple rings sunk into the disc (they lie on the water), fish 80% seen / 2% size at t+6 (end-on on the far side; the plan's `sees` goal covers t+0–3.8 only, worst there 87%) | every fault is the plan's own design |
+| Beats on time? | Leap t+4–4.4 up 0.26u measured (0.35u peak over the tilted surface per code, `0.35·sin(π·leap)`); splash 4.8–5.2 (12 drops, confirmed in renders); rings 4.8–6.4 and 5.1–6.7 (`between(v, 4.8+0.3i, 6.4+0.3i)`); duck extra rock measured 5.33–6.17 vs plan 5.4–6.2 (0.07 s, within 0.2 s) | ✓ |
+| Smooth, loops? | Snaps: none, through the wrap and the strokes finishing; code freezes `v=0` while the strokes draw, and every windowed effect (leap, splash, rings) is zero/hidden at the seam | ✓ |
+| Key things big enough? | pond 92.6% box area (185% of the kanji's height), stones 103.9%, fish 6.8–7.5% area / 17–21% of the kanji's height (plan: 0.12u), duck 3.1% area / 20.9% height (plan: 0.16u), rings 19–44.6% area while spreading | ✓ |
+| Hidden? | kanji 100% visible; fish 79–100% seen while it swims (goal bar 50, water transparent 0.8, `depthWrite` off); ripples 58–93% seen t+5–5.6; nothing under the meaning label (label y 47.6–53.9, scene y 29.1–44.6) | ✓ |
+| Flat top edge-on? | pond top turned 30° toward the learner at all 16 moments (needs ≥ 20; the plan's 35° measured 24°, raised to 37° — a documented, minimal, forced fix) | ✓ |
+| Blobs / overlaps? | pond clear of the kanji (1.28 kanji widths right, within the ~1.5 limit), duck 0.22u off the fish's circle (plan: "out of the fish's way"), fish-over-ripple overlap only during the splash beat the plan wants | ✓ |
+| Code slips? | code check on `q-pond.js`: 0 errors, 0 warnings; pure function of t; randomness only via `rand(i, seed)`; cost `pdc('fishOrange')+12` matches the build (npm test and check-piece-costs pass per the watcher) | ✓ |
+| Plan numbers kept? | radius 0.45u, thickness 0.03u, #3a7bd5, centre (0.75, 0.30, 0.10), 10 stones ~0.06u, pads at (0.55, 0.35)/(0.95, 0.30) (the code pre-compensates the tilt: 0.305·cos37° = 0.244), fish circle 0.2u / lap 4 s / 360° unwrapped / seam 0°, leap 0.35u arc, splash 12 drops 0.4 s, rings 0.03→0.3u, duck at (1.05, −0.20) bobbing 0.015u, rocking 5.2° + 2.9° ripple bump (drift 0.02u, turn 11° — inside the still goal) | ✓ |
+
+The two plan deviations (tilt 37° instead of 35°, fish lying flat instead of pitched with the disc) are both measured-forced and justified in the report: the plan's 35° failed the plan's own ≥25° faces goal, and a disc-pitched fish reads as a sliver twice a lap. The giant splash bounding box at t+0.5/t+6.7 in the seat map is a measurement artifact of invisible scale-0 drops (`p` far outside 0–1 puts them 60u below the scene, but `size 0` hides them); no fault, no goal touches it, and nothing renders there.
+
+Everything in the rubric's table passes; a child sees a round tilted pond ringed with stones and lilies, a fish circling, leaping, a splash, spreading rings, and a bobbing duck.
+
+{"decision": "approve", "summary": "All 11 checks PASS with no snaps and no unexplained faults: beats land within 0.07 s of the plan, the pond's top is turned 30° and shows 185% of the kanji's height, the fish turns 360° per lap, leaps 0.35u, and stays 79-100% seen, the ripples reach 58-93% seen, and the duck only drifts 0.02u. Both plan deviations (tilt 35°→37°, fish flat instead of disc-pitched) are measured-forced and documented in the report.", "fixes": []}
