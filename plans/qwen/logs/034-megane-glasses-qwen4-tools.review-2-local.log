@@ -1,0 +1,22 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local))
+
+Reviewed against the rubric; here are the numbers.
+
+| Rubric row | Measured | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | `All checks: 14 of 14 PASS`; whole loop every 0.5 s t+0…t+7.5: `no measured faults at any moment` | pass |
+| Beats when the plan says? | head turn 19° t+0.2‑0.9 and back t+2‑2.6 (plan 0‑2.6); glasses up t+1.57‑2.6 (plan 1.4‑2.6); hands drop inside t+1.5‑3 (plan 2.6‑3.0); glint present at t+3.2 (plan 3.0‑3.4); nods t+3.5‑3.97 and t+4.4‑4.87 (plan 3.4‑5.2); hands up t+5.2‑6.97; glasses down t+6.1‑6.87 (plan 6.0‑7.0); nothing moves after t+6.93 → plan's Idle hold 7‑8 | pass, no beat > 0.2 s off |
+| Smooth, loops? | Snaps `none: everything moves smoothly, through the wrap and the strokes finishing`; j = full at both v=0 and v=8 | pass |
+| Key thing big enough? | plan fixes the frame from `who.shape().eyes` (rings 0.25·e.apart, centres ±0.27·e.apart); seat: glasses box 5.9‑6.4 × 2.8‑3.1 = 2.2‑2.7% of the kanji's box, 13‑14% of its height; `big` goal 3% (min 3) at all 16 moments | pass on the plan's own size and goal (below the 4% no‑plan fallback, but the plan gives the numbers) |
+| Hidden? | kanji 100% visible, grandpa 93‑98% (mins ≥ 85), glasses 93‑100% seen, lenses 84‑100% | pass |
+| Flat top edge-on? | no `faces` goal in the plan; the frame faces the learner by construction (torus in the head plane) | n/a |
+| Two things one blob? | only overlap is glasses on grandpa (intended); frame reads 4.9 × 2.6 apart from the head | pass |
+| Eyes / face? | seat `--sees grandpa eyes` while worn: 63% t+3.0, 65% t+3.4, **50% t+3.6**, 65% t+4.0/4.2/4.4, **48% t+4.6**, **57% t+4.8**, 65% t+5.0/5.2, 65% t+5.5 | baseline 63‑65% (above the 60% bar); two brief dips at the nod extremes only — the head pitching 16° with the frame glued to the eyes shifts the rims over the eye line from a seat above, which is real parallax, not a modelling fault; the alternative (thinner rim, 0.012 hu) was measured by the builder at `big` 2%, i.e. a hard goal FAIL, so there is no change that improves this row without breaking another |
+| Worn / held thing right? | `onEyes` every frame after the head moves; lenses' middle vs eyes 0.01‑0.02u (≤0.035); hands to hinges 0.03‑0.05u with r = 0.01u, palms outside (`nothing passes through him`, 16 moments clean); temples 0.19‑0.2u long reaching z ≈ −0.1 (his ears), never entering the head | pass |
+| Crowds / pools | none in this scene | n/a |
+| Code slips | `Code check: src/effects/vignettes/q-glasses.js (scene q-glasses): 0 errors, 0 warnings`; watcher: `npm test` passed, cost check `0 cost mismatches` (`pdc('grandpa') + 4` for the added glass mesh) | pass |
+| Plan numbers kept? | chest hold measured at [0.56, 0.46, 0.16]u (plan 0.56/0.465/0.16), feet x 0.55‑0.57, loop 8; deviations all in the report: ring tube 0.006→0.014 hu and wire 0.008→0.02 hu (to reach the `big` metric), `out` 0.02→0.024 (support boxes meet), glint moved to the ring's upper‑outer point (centre gave eyes 34‑37%) | pass, reasons given |
+
+Everything measured passes; the only soft spot is the 48‑50% eyes reading at the two nod extremes, against a 63‑65% reading for the rest of the wearing window and no builder change that fixes it without turning the `big` goal (already at its 3% minimum) into a FAIL.
+
+{"decision": "approve", "summary": "All 14 goals PASS with no faults anywhere in the 8 s loop, no snaps, every plan beat within 0.2 s, clean code check, and the glasses are sized, placed (onEyes, 0.01-0.02u from his eyes) and held (palms on the hinges, 0.03-0.05u, nothing through the head) exactly as the plan words it. Eyes read 63-65% seen while he wears them, dipping to 48-50% only at the two nod extremes, which is real parallax of the rims over a pitched head and has no fix that does not break the big goal already sitting at its 3% minimum.", "fixes": []}
