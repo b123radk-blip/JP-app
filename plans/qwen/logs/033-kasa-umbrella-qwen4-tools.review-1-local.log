@@ -1,0 +1,23 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local))
+
+I read the rubric, plan, builder report, the full scene file, and got the numbers. Working through the rubric table:
+
+| Check | Numbers | Verdict |
+|---|---|---|
+| Any FAIL / unwanted fault | All checks 10 of 10 PASS; the 3 whole-loop faults (shaft floats 0.11u over ground, canopy sunk into shaft −0.13u, shaft floats 0.07u above gal2) are exactly the plan's own design: held umbrella with "tip a little off the floor", shaft through the canopy's top, "shaft beside her head, never through it" | pass |
+| Beats on time | still to t+0.47; rain in 0.5 (fade 0.5–0.8); hunch 0.53–1.67; left hand up 0.47–0.9, down 1.2–1.8; lift 1.03–1.77; open 1.8–2.4; sway window 2.4–6.4 (chest 0.01u at 5.67–5.87, the plan's "small, slow"); rain out 6.4–6.9; close 6.9–7.4; lower 7.43–8.0 | pass |
+| Smooth, loops | Snaps: none, loop ends where it starts (up 127° / down 128° mirror) | pass |
+| Key thing big enough | open umbrella box area 70–73% of the kanji; `big` goal 83% (needs ≥ 25) | pass |
+| Hidden | gal2 96–100% visible (needs ≥ 75), kanji 100% | pass |
+| Face / eyes | eyes 100% seen at t+0.4/3.5/7.6 even with the canopy up; face 94% (2 rays by own hair) | pass |
+| Blob | canopy over head overlaps gal2 7–9% on the picture (the plan wants it there); handle overlaps gal2 100% — it is in her hand | pass |
+| Held thing | hand–handle 0.02–0.04u ≤ 0.04 all loop; grip point at the hook's bottom (pivot −0.035·dir), r = 0.012u = the tube radius, palm against the inside, goal "hand against the handle, not in it" PASS | pass |
+| Rain | spread 1.1 × 1.42 × 0.5u = the plan's own x 0.05–1.15, fall 1.5→0, z −0.2–0.3; lined up max 0.4 ≤ 0.6; `rain falls` PASS; splash logic stops drops within R of the canopy centre when open | pass |
+| Code slips | 0 errors, 0 warnings; rain drops a pure function of t with seeded rand, 13 falls per loop so the seam closes | pass |
+| Plan numbers | hand up (0.42, 0.56, 0.06) vs plan (0.42, 0.58, 0.06); hand down (0.42, 0.41, 0.04) vs (0.42, 0.40, 0.06); canopy middle (0.46, 1.11, −0.03) vs (0.52, 1.07, 0.0) — the report's reason is measured and sound: the plan's canopy middle put the shaft through the head (round-1 fault, 4 skin points inside), and the steeper lean keeps the rim 0.08u above the head ("about 0.09u") while the `clear: gal2` goal passes. The down-lean is forced by the plan's own hand height + 0.62u shaft vs "tip a little off the floor" | pass, deviations justified |
+
+The one leftover the builder flags (closed bundle crossing the meaning label's right edge on screen at t+0–1 / t+7.4–8) does not show in the seat numbers: at t+0.4 the umbrella box is y 34.1–44.5 and the label starts at y 47.6 — no overlap, kanji 100% visible, no label fault in inspect. `npm test` passed per the watcher; costs 0 mismatches per the report's pasted run.
+
+Everything in the rubric passes with measured numbers; the beats land within 0.05 s of the plan; no snaps; no fixes needed.
+
+{"decision": "approve", "summary": "All 10 checks pass with the plan's beats on time (lift 1.03–1.77, open 1.8–2.4, sway 2.4–6.4, close 6.9–7.4, lower 7.43–8.0), no snaps, eyes 100% seen under the canopy, hand-to-handle 0.02–0.04u all loop, rain spread exactly the plan's area and lined up ≤ 0.4. The three whole-loop faults and the two pose deviations (steeper up-lean, tilted down-lean) are forced by the plan's own constraints and are documented with measurements.", "fixes": []}
