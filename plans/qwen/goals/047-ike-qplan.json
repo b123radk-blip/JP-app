@@ -1,0 +1,15 @@
+[
+ {"goal": "the pond shows big", "big": "pond", "min": 40},
+ {"goal": "the pond's water faces the learner", "faces": "pond", "min": 20},
+ {"goal": "the duck floats on the water, never in it", "rests": "duck", "on": "pond", "t": [0, 6]},
+ {"goal": "the duck stays on the pond the whole loop", "point": "duck", "near": "pond", "within": 0.05},
+ {"goal": "the duck sits at the back left of the water", "point": "duck", "near": [0.45, 0.37, -0.12], "within": 0.12},
+ {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95},
+ {"goal": "the learner sees the whole pond", "visible": "pond", "min": 70},
+ {"goal": "the fish is above the water at the top of its leap", "point": "fishOrange", "near": [0.62, 0.28, 0], "beyond": 0.15, "t": [1.15, 1.4]},
+ {"goal": "the reeds stand at the water's edge, in the picture", "point": "reeds", "near": [1.14, 0.15, 0.02], "within": 0.12},
+ {"goal": "the rings spread over the water", "big": "ripple2", "min": 4, "t": [2.4, 3.2]},
+ {"goal": "the fish leaps up out of the water", "moves": "fishOrange", "min": 0.2, "dir": "up", "t": [0.7, 1.1]},
+ {"goal": "the fish arcs across the pond", "moves": "fishOrange", "min": 0.25, "dir": "left", "t": [1.0, 1.7]},
+ {"goal": "the fish dives back into the water", "moves": "fishOrange", "min": 0.15, "dir": "down", "t": [1.45, 1.8]}
+]

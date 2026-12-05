@@ -1,0 +1,29 @@
+{
+ "title": "Built from Qwen 4's own plans (plan test 042-046)",
+ "note": "Scenes Qwen 4 built from plans Qwen 4 wrote itself (blind, then one or two Opus plan reviews). Open with ?preview=1&trial=qwen-plans; Old / New flips to the scene built from Opus's plan.",
+ "cards": {
+  "w1421700": {
+   "material": "ivory",
+   "backdrop": "sky:forest",
+   "vignette": {
+    "type": "q-pond-qp"
+   }
+  },
+  "w1577670": {
+   "material": "ivory",
+   "reveal": "draw",
+   "backdrop": "sky:day",
+   "vignette": {
+    "type": "q-glasses-qp"
+   }
+  },
+  "w1260490": {
+   "material": "ivory",
+   "reveal": "draw",
+   "backdrop": "sky:night",
+   "vignette": {
+    "type": "q-key-door-qp"
+   }
+  }
+ }
+}

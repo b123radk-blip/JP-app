@@ -10,5 +10,8 @@ import { SCENES as KEYDOOR } from './q-key-door.js';
 import { SCENES as POND } from './q-pond.js';
 import { SCENES as SWEEP } from './q-sweep.js';
 import { SCENES as BORROW } from './q-borrow.js';
+import { SCENES as PONDQP } from './q-pond-qp.js';
+import { SCENES as GLASSESQP } from './q-glasses-qp.js';
+import { SCENES as KEYDOORQP } from './q-key-door-qp.js';
 
-export const SCENES = { ...POWER, ...PART, ...PONDER, ...HATS, ...HATWIND, ...GLASSES, ...UMBRELLA, ...KEYDOOR, ...POND, ...SWEEP, ...BORROW };
+export const SCENES = { ...POWER, ...PART, ...PONDER, ...HATS, ...HATWIND, ...GLASSES, ...UMBRELLA, ...KEYDOOR, ...POND, ...SWEEP, ...BORROW, ...PONDQP, ...GLASSESQP, ...KEYDOORQP };

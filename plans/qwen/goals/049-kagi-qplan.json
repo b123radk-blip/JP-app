@@ -1,0 +1,18 @@
+[
+ {"goal": "the key shows big when he holds it up", "big": "key", "min": 7, "t": [0, 0.9]},
+ {"goal": "the learner sees the key in his hand", "visible": "key", "min": 70, "t": [0, 0.9]},
+ {"goal": "his right hand holds the key the whole time", "touches": "key", "by": "guy3 right hand", "within": 0.03, "t": [0, 8]},
+ {"goal": "his right hand is at the lock while the key is in it", "point": "guy3 right hand", "near": "lock", "within": 0.3, "t": [1.7, 2.7]},
+ {"goal": "the key goes into the keyhole", "moves": "key", "min": 0.08, "dir": "away", "t": [0.9, 1.8]},
+ {"goal": "the key turns a quarter turn in the lock", "turns": "key", "min": 60, "t": [1.8, 2.6]},
+ {"goal": "the key stays in the lock while it turns", "still": "key", "t": [1.9, 2.5], "max": 0.02, "maxTurn": 90},
+ {"goal": "the key is out of the lock before the door moves", "point": "key", "near": "lock", "beyond": 0.1, "t": [3.4, 3.6]},
+ {"goal": "the door swings open", "turns": "door", "min": 60, "t": [3.6, 4.6]},
+ {"goal": "the door swings shut again before the loop ends", "turns": "door", "min": 60, "t": [5.6, 6.6]},
+ {"goal": "nothing passes into the man (the key in his hand is his, not a fault)", "clear": "guy3", "except": ["key"]},
+ {"goal": "nothing passes into the key", "clear": "key", "except": ["guy3", "lock"]},
+ {"goal": "the learner sees the man", "visible": "guy3", "min": 85},
+ {"goal": "the warm doorway shows behind the open door", "visible": "doorway", "min": 30, "t": [4.6, 5.6]},
+ {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95},
+ {"goal": "the door shows big", "big": "door", "min": 12}
+]

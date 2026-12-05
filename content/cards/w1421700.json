@@ -19,7 +19,7 @@
   "material": "ivory",
   "backdrop": "sky:forest",
   "vignette": {
-   "type": "q-pond"
+   "type": "q-pond-qp"
   }
  },
  "sentences": [

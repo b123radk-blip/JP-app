@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:night", "vignette": { "type": "q-key-door" } },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:night", "vignette": { "type": "q-key-door-qp" } },
   "sentences": [
     {
       "segments": [ { "text": "こちらがあなたの" }, { "text": "鍵", "reading": "かぎ" }, { "text": "だ。" } ],
