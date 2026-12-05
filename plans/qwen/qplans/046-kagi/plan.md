@@ -64,7 +64,7 @@ Verb: none — no template in `plans/qwen/verbs/` fits "insert, turn, open"; the
 
 - 0 to 0.9: **idle.** `who.pose('Idle', t)` first every frame. The door is shut, the key is held up in his right hand,
   **the key's middle at (0.86, 0.70, 0.34)**, the bow up and the shaft hanging down, the fist just below the bow.
-- 0.9 to 1.8: **the key into the lock** (`T.insert`). The key travels to **its middle at (0.81, 0.55, 0.22)**: the shaft
+- 0.9 to 1.8: **the key into the lock** (`T.insert`). The key travels to **its middle at (0.81, 0.55, 0.25)**: the shaft
   points away from the learner (−z), level, at the lock's height, its tip at the lock's face (at most 0.02 inside — do not
   run it through the door or the inspection calls it passing into the door). He leans a little toward the door the whole
   time (`a.bow(0.15)` from 1.2 to 3.2, back to 0 by 3.4) so his chest works with the hand.
@@ -82,7 +82,7 @@ Verb: none — no template in `plans/qwen/verbs/` fits "insert, turn, open"; the
   what `userData.moves` says).
 - 5.6 to 6.4: his hand brings the key back down to its start, **(0.86, 0.70, 0.34)**, and 6.4 to 8 is idle, so the last
   frame is the first frame.
-- The key's whole path (its middle): (0.86, 0.70, 0.34) → (0.81, 0.55, 0.22) → same → (0.88, 0.55, 0.34) →
+- The key's whole path (its middle): (0.86, 0.70, 0.34) → (0.81, 0.55, 0.25) → same → (0.88, 0.55, 0.34) →
   (0.86, 0.68, 0.34) → same → (0.86, 0.70, 0.34). The blockout uses those points; the fist is on the shaft, about 0.06
   from the key's middle toward the bow; measured at the key's middle the fist is 0.17–0.19u from his shoulder (the arm is
   0.31u), so with the fist a little further out the reach is still comfortable and nothing is stretched.
