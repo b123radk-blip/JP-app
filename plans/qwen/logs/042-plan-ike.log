@@ -1,0 +1,15 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 7.1 min
+
+Done. Nothing pushed.
+
+**What the task was:** plan task 042 — I was the *planner* for 池 "pond" (card w1421700), blind (no earlier plans, no `q-pond.js`, no git history), writing no scene code.
+
+**Files written** (in `plans/qwen/qplans/042-ike/`):
+- `plan.md` — the scene `q-pond`: one tilted pond (r 0.42, 30° toward the learner, water-surface formula given), a duck floating on it (0.22u, feet at (0.45, 0.365, −0.12)), an orange fish that leaps out at 0.7 s, arcs through the apex (0.70, 0.63) at 1.25 s and slaps back in at 1.8 s, a 12-drop splash, five ripple rings on a schedule that fills the 6 s loop, and a clump of reeds at the pond's right edge; every beat with its seconds, all coming back before the loop ends; `Skills:` and the catalog line.
+- `goals.json` — 12 goals (seat `big`/`faces`/`visible`, `rests`, `point/near`, one `big ripple2`, three `moves`).
+- `layout.json` — the blockout, iterated four times against plan-check (tilt 18°→30° for `faces`, the pond raised so it touches the ground line, one merged pond mesh instead of a pond sunk in a bank, the fish resized, the reeds moved clear of the pond and of the kanji).
+
+**Final plan-check:** `## Goals the layout can check: 9 of 12 PASS (1 more only once built)` — the 1 BUILD is the ripple goal (the blockout has no rings) and the 3 blanks are the motion goals, which `plan-check` prints as empty rows because it indexes inspect's lines over the whole goals list (a tool quirk, noted in the report). The two remaining faults are both the fish, and `blockout.js` cannot set `flies` on a model, so the plan explains them.
+
+Report committed at `plans/qwen/done/042-plan-ike.md`, including what I think could still look unnatural (the 30° lean reading as a plate, the fish's nose direction, the ring fade/snap and the unmeasured `big ripple2` number).
