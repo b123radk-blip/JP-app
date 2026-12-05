@@ -1,0 +1,16 @@
+[
+ {"goal": "the learner sees grandpa", "visible": "grandpa", "min": 80},
+ {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95},
+ {"goal": "he holds the glasses in front of his chest at the start", "offset": "glasses", "from": "grandpa chest", "x": [-0.15, 0.15], "y": [-0.06, 0.16], "z": [0.05, 0.4], "t": [0, 1.3]},
+ {"goal": "the glasses show big while he holds them in front of his face", "big": "glasses", "min": 3, "t": [2.2, 3]},
+ {"goal": "the glasses are right over his eyes while he wears them", "point": "glasses", "near": "grandpa eyes", "within": 0.09, "t": [3, 4.5]},
+ {"goal": "nothing passes into grandpa (the glasses on his face are his)", "clear": "grandpa", "except": ["glasses"]},
+ {"goal": "his right hand holds the glasses' end while he lifts them and puts them on", "touches": "glasses", "by": "grandpa right hand", "within": 0.02, "t": [0.2, 2.9]},
+ {"goal": "his left hand holds the other end too", "touches": "glasses", "by": "grandpa left hand", "within": 0.02, "t": [0.2, 2.9]},
+ {"goal": "his right hand holds them again while they come off", "touches": "glasses", "by": "grandpa right hand", "within": 0.02, "t": [5.1, 6.2]},
+ {"goal": "his eyes show through the two lenses", "sees": "grandpa eyes", "min": 60, "t": [3, 3.7]},
+ {"goal": "two separate lenses, not one blob", "apart": ["lensL", "lensR"], "min": 2, "t": [2.2, 3.7]},
+ {"goal": "the glasses come up from his chest to his face", "moves": "glasses", "dir": "up", "min": 0.15, "t": [1.4, 2.2]},
+ {"goal": "the glasses stay on his face while he looks at the learner", "still": "glasses", "max": 0.05, "t": [3, 3.6]},
+ {"goal": "the glasses go back down to his hands", "moves": "glasses", "dir": "down", "min": 0.15, "t": [5.4, 6.2]}
+]
