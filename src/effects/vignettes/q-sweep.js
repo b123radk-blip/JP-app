@@ -1,13 +1,14 @@
 // 掃除 (plan 041, card w1399790): a man sweeps a little heap of dust into a dustpan with a broom in BOTH hands, like a
 // real person. Loop 8 s: 0-1.0 Idle, the broom at rest (handle 55° off the floor, leaning away from the learner and a
 // little toward him), the bristles' front edge just right of the heap; 1.0-5.0 four strokes, one a second: 0.55 s pushing
-// the bristles 0.16u left along the floor (centres 0.56→0.40, 0.52→0.36, 0.48→0.32, 0.44→0.28), then 0.45 s lifting them
-// 0.03u and bringing them 0.12u right to start the next one; with each push he leans into it and turns his chest toward
+// the bristles 0.18u left along the floor (centres 0.58→0.40, 0.54→0.36, 0.50→0.32, 0.46→0.28), then 0.45 s lifting them
+// 0.03u and bringing them 0.14u right to start the next one; with each push he leans into it and turns his chest toward
 // it, easing back on the return and stepping a little. The dust moves only when the bristles' front edge reaches it: each
 // lump lies still until the edge gets to it, is pushed just ahead of the edge, and stays put when the bristles lift and
 // come back; a lump pushed past the pan's open edge (x 0.31) rides up onto the pan, and after the fourth push most lumps
-// are on it. 5.3-5.6 the lumps on the pan sink into it; 5.4-7.0 he stands the broom up beside him and nods pleased, a
-// small sparkle over the clean floor at 5.6; 7.0-8.0 the broom comes back to its start pose (lifted, not dragging) and
+// are on it. 5.3-5.6 the lumps on the pan sink into it; 5.4-7.0 he stands the broom up beside him, turning his whole body
+// a little with the lift (the body works with the hands) and nodding pleased, a small sparkle over the clean floor at
+// 5.6; 7.0-8.0 the broom comes back to its start pose (lifted, not dragging) and
 // the heap grows back in place (7.2-7.8), so the loop ends where it started.
 import * as THREE from 'three';
 import { acts, bump, rand } from './timeline.js';
@@ -22,8 +23,10 @@ import { pop, ADULT } from './q-common.js';
 const UPV = new THREE.Vector3(0, 1, 0);
 const HD = new THREE.Vector2(0.35, -0.94).normalize();   // the handle's lean: mostly away from the learner (-z), a little toward the man (+x)
 const YAW = -1.05, BX = 0.62;                            // the man: three-quarters to the learner, feet about x 0.62 (the plan allows 0.6-0.7)
-const FRAME = new THREE.Quaternion().setFromAxisAngle(UPV, YAW).invert();   // the man's frame: the broom hangs on him, so it reads as held
-                                            // (and the scan then counts only his hands against it) while it is placed in world x, y, z
+const FQ = new THREE.Quaternion().setFromAxisAngle(UPV, YAW).invert();     // the man's frame: the broom hangs on him, so it
+                                            // reads as held (and the scan then counts only his hands against it) while it is
+                                            // placed in world x, y, z; it is set again every frame, turned with him when he
+                                            // turns his body while he stands the broom up
 const W = new THREE.Vector3(), W2 = new THREE.Vector3(), W3 = new THREE.Vector3(), OFF = new THREE.Vector3();
 const CZ = 0.25;                                          // the bristles, the dust and the pan all play along z 0.25
 
@@ -69,15 +72,15 @@ function sweepScene(ctx, spec, stage) {
       // the broom's pose: four strokes 1.0-5.0 (push 0.55 s, lift and come back 0.45 s), held 5.0-5.4, stood up beside
       // him 5.4-7.0, and back to its start 7.0-8.0, lifted so it does not drag; with each push the man leans in (lean)
       // and steps a little (stepS), easing back on the return and standing back up with the broom
-      let cx = 0.56, e = 55, lift = 0, lean = 0, stepS = 0;
+      let cx = 0.56, e = 55, lift = 0, lean = 0, carry = 0, stepS = 0;
       if (v >= 1 && v < 5) {
-        const k = Math.min(3, Math.floor(v - 1)), ph = v - 1 - k, S = 0.56 - 0.04 * k;
-        if (ph < 0.55) { const p = smooth(ph / 0.55); cx = S - 0.16 * p; lean = p; stepS = k; }
-        else { const r = smooth((ph - 0.55) / 0.45); cx = S - 0.16 + 0.12 * r; lift = 0.03 * Math.sin(Math.PI * (ph - 0.55) / 0.45); lean = 1 - r; stepS = k + r; }
+        const k = Math.min(3, Math.floor(v - 1)), ph = v - 1 - k, S = 0.58 - 0.04 * k;
+        if (ph < 0.55) { const p = smooth(ph / 0.55); cx = S - 0.18 * p; lean = p; stepS = k; }
+        else { const r = smooth((ph - 0.55) / 0.45); cx = S - 0.18 + 0.14 * r; lift = 0.03 * Math.sin(Math.PI * (ph - 0.55) / 0.45); lean = 1 - r; stepS = k + r; }
       } else if (v >= 5) {
         cx = 0.4;
-        if (v >= 5.4 && v < 7) { const s = smooth(between(v, 5.4, 7)); cx = 0.4 + 0.3 * s; e = 55 + 21 * s; lift = 0.03 * Math.sin(Math.PI * s); }
-        else if (v >= 7) { const s = smooth(between(v, 7, 8)); cx = 0.7 - 0.14 * s; e = 76 - 21 * s; lift = 0.03 * Math.sin(Math.PI * s); }
+        if (v >= 5.4 && v < 7) { const s = smooth(between(v, 5.4, 7)); cx = 0.4 + 0.34 * s; e = 55 + 13 * s; lift = 0.03 * Math.sin(Math.PI * s); carry = s; }
+        else if (v >= 7) { const s = smooth(between(v, 7, 8)); cx = 0.74 - 0.18 * s; e = 68 - 13 * s; lift = 0.03 * Math.sin(Math.PI * s); carry = 1 - s; }
       }
       const E = e * Math.PI / 180, dx = Math.cos(E) * HD.x, dy = Math.sin(E), dz = Math.cos(E) * HD.y;
       // the man: Idle, feet planted (a step with each stroke), a slight hunch of his own so his short arms reach the
@@ -86,7 +89,8 @@ function sweepScene(ctx, spec, stage) {
       let bx = BX - 0.01 * stepS;
       if (v >= 5.4) bx += 0.048 * (v < 7 ? smooth(between(v, 5.4, 7)) : 1 - smooth(between(v, 7, 8)));
       man.group.position.set(X(bx), floor, Z(0.05));
-      man.group.rotation.y = YAW;
+      man.group.rotation.y = YAW + 0.26 * carry;         // he turns his whole body a little while he lifts the broom, so the
+      FQ.setFromAxisAngle(UPV, YAW + 0.26 * carry).invert();   // body works with the hands (the broom keeps its world place)
       man.bow(0.35 + 0.4 * lean);
       man.turn('Torso', 0, -0.3 * lean, 0);
       man.nod(bump(v, 6.1, 0.8), t);
@@ -96,8 +100,8 @@ function sweepScene(ctx, spec, stage) {
       // round it, never inside); one grip() call leaves the fist's middle a centimetre or two off the handle (the twist
       // turns it about its own forearm), so the aim is repeated and the palm settles against it (plan 037: the gap then
       // stays under 0.015u at every moment)
-      broom.quaternion.copy(FRAME);
-      broom.position.copy(OFF.set(X(cx) - X(bx), lift * u, Z(CZ - 0.05)).applyQuaternion(FRAME));
+      broom.quaternion.copy(FQ);
+      broom.position.copy(OFF.set(X(cx) - X(bx), lift * u, Z(CZ - 0.05)).applyQuaternion(FQ));
       handle.quaternion.setFromUnitVectors(UPV, W.set(dx, dy, dz));
       const hy = floor + (0.07 + lift) * u, chest = man.at('chest', W2);
       const hold = (side, s) => {
@@ -122,7 +126,9 @@ function sweepScene(ctx, spec, stage) {
         const s = v < 5.3 ? 1 : v < 7 ? 1 - between(v, 5.3, 5.6) : between(v, 7.2, 7.8);
         lumps.set(i, X(px), floor + py * u, Z(z0[i]), s, 0, rand(i, 2) * 6);
       }
-      lumps.commit();
+      // (a many() pool keeps its instanced bounding box from the first frame it is measured in: keep it fresh, or the seat
+      // check looks for the heap where it lay at the start, not where it is)
+      lumps.commit(); lumps.boundingBox = null;
       pop(spark, bump(v, 5.6, 0.9), X(0.38), floor + 0.12 * u, Z(CZ));
     },
   };
