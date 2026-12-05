@@ -2,12 +2,13 @@
 // { level: 'ERROR' | 'WARN', line, text }. Text-based on purpose: quick, and the rules are the ones a reviewer applies
 // by reading the code.
 const MARK = /\b(top of the head|head \(middle\)|eyes|face|neck|shoulder|chest|hips|knee|foot|hand)$/i;
-const PEOPLE = /^(guy\d?|gal\d?|grandpa|grandma|kimono(Man)?|doctor(Woman)?|chef|suit(Man|Woman)|worker|kit person|kanji|meaning label|man|woman|kid|boy|girl)$/i;
+const PEOPLE = /^(ground|floor|guy\d?|gal\d?|grandpa|grandma|kimono(Man)?|doctor(Woman)?|chef|suit(Man|Woman)|worker|kit person|kanji|meaning label|man|woman|kid|boy|girl)$/i;
 const GESTURES = 'grip|hold|handTo|turn|toMouth|sip|toEar|cupEar|shadeEyes|wave|point|holdOut|bow|nod|shake|write|wear|onEyes|carry|face';
 
-// the body of the first `step(` function after `from`, by matching braces
+// the body of the first step function after `from` (step(t) {, step(t, dt) {, step: (t) => {, step = function (t) {),
+// by matching braces (the text it gets has its strings blanked, so a brace inside a string doesn't count)
 function stepBody(src, from = 0) {
-  const m = /\bstep\s*\(\s*t?\s*\)\s*\{/g; m.lastIndex = from;
+  const m = /\bstep\s*(?:[:=]\s*(?:function\s*)?)?\(\s*[\w$,\s]*\)\s*(?:=>\s*)?\{/g; m.lastIndex = from;
   const s = m.exec(src); if (!s) return null;
   let depth = 0, i = s.index + s[0].length - 1;
   for (; i < src.length; i++) { if (src[i] === '{') depth++; else if (src[i] === '}' && --depth === 0) break; }
@@ -40,6 +41,9 @@ export function lintScene(src, { goals = [], type = null } = {}) {
   const reg = type && sceneRegion(code, type);
   const firstFn = code.search(/\bfunction\s/);
   if (reg) code = [...code].map((c, i) => (c === '\n' || (i >= reg[0] && i < reg[1]) || (firstFn > 0 && i < firstFn) ? c : ' ')).join('');
+  // strings and templates blanked too (offsets kept) for the brace counting and the code rules; `full` keeps them for names
+  const full = code;
+  code = code.replace(/'(?:[^'\\\n]|\\.)*'|"(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`/g, (q) => q[0] + q.slice(1, -1).replace(/[^\n]/g, ' ') + q[0]);
   const each = (re, f) => { re.lastIndex = 0; let m; while ((m = re.exec(code))) f(m); };
 
   // 1. the same frame every time
@@ -53,7 +57,9 @@ export function lintScene(src, { goals = [], type = null } = {}) {
     for (const n of outer) if (!inner.has(n)) { const r = new RegExp(`(^|[^.\\w$])${n.replace('$', '\\$')}\\s*(\\+\\+|--|[-+*/]?=(?!=))`, 'g'); let m; while ((m = r.exec(body))) add('ERROR', b.start + m.index, `step() changes \`${n}\`, declared outside it: the scene then depends on the frames before (seek(t) must give the same frame every time)`); }
     // 3. clips switched in one frame
     const clips = {};
-    for (const m of body.matchAll(/\b([A-Za-z_$][\w$]*)\.pose\(\s*([^,)]+)/g)) { (clips[m[1]] ??= { at: b.start + m.index, set: new Set() }).set.add(m[2].trim()); }
+    // (clip names are inside strings, blanked in `code`: read them from `full`, same offsets)
+    const fbody = full.slice(b.start, b.end);
+    for (const m of fbody.matchAll(/\b([A-Za-z_$][\w$]*)\.pose(Blend)?\(\s*([^,)]+)/g)) { const c = (clips[m[1]] ??= { at: b.start + m.index, set: new Set() }); if (!m[2]) c.set.add(m[3].trim()); }
     for (const [who, c] of Object.entries(clips)) {
       const ternary = [...c.set].some((x) => /\?/.test(x));
       if ((c.set.size > 1 || ternary) && !new RegExp(`\\b${who}\\.poseBlend\\(`).test(body)) add('WARN', c.at, `${who} switches clips (${[...c.set].join(' / ')}) with no poseBlend: the feet and hands jump in one frame. Blend over ~0.25 s: ${who}.poseBlend(a, ta, b, tb, k)`);
@@ -73,7 +79,14 @@ export function lintScene(src, { goals = [], type = null } = {}) {
   }));
   const loop = loops.size === 1 && !Number.isNaN([...loops][0]) ? [...loops][0] : null;
   if (loop) {
-    each(/\b(\w+)\s*:\s*\[\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*'(\w+)')?\s*\]/g, (m) => { const end = Number(m[2]) + Number(m[3]); if (end > loop + 1e-9 && /timeline/.test(code)) add('ERROR', m.index, `beat ${m[1]} ends at ${Math.round(end * 100) / 100} s, after the loop's ${loop} s: it is cut off and snaps back at the wrap`); });
+    // (only inside a timeline(...) call's beats, so a position like pos: [5, 4] elsewhere doesn't count)
+    each(/\btimeline\s*\(/g, (t0) => {
+      let i = t0.index + t0[0].length, depth = 1; const from = i;
+      for (; i < code.length && depth; i++) { if (code[i] === '(') depth++; else if (code[i] === ')') depth--; }
+      const args = code.slice(from, i - 1);
+      for (const m of args.matchAll(/\b(\w+)\s*:\s*\[\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*'?\s*\w*\s*'?)?\s*\]/g)) { const end = Number(m[2]) + Number(m[3]); if (end > loop + 1e-9) add('ERROR', from + m.index, `beat ${m[1]} ends at ${Math.round(end * 100) / 100} s, after the loop's ${loop} s: it is cut off and snaps back at the wrap`); }
+    });
+    each(/\binOut\(\s*v\w*\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)/g, (m) => { const end = Number(m[3]) + Number(m[4] ?? m[2]); if (end > loop + 1e-9) add('ERROR', m.index, `inOut(v, ${m[1]}, ${m[2]}, ${m[3]}${m[4] ? `, ${m[4]}` : ''}) is back at 0 only at ${Math.round(end * 100) / 100} s, after the loop's ${loop} s: it snaps at the wrap`); else if (Number(m[3]) < Number(m[1]) + Number(m[2]) - 1e-9) add('WARN', m.index, `inOut(v, ${m[1]}, ${m[2]}, ${m[3]}): it starts going back (${m[3]}) before it is all the way up (${Math.round((Number(m[1]) + Number(m[2])) * 100) / 100})`); });
     each(/\bbetween\(\s*v\w*\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*\)/g, (m) => { if (Number(m[2]) > loop + 1e-9) add('ERROR', m.index, `between(v, ${m[1]}, ${m[2]}) ends after the loop's ${loop} s: it never reaches 1 and snaps back at the wrap`); });
   }
   // 6. u twice
@@ -99,7 +112,12 @@ export function lintScene(src, { goals = [], type = null } = {}) {
   // 7. home-made random numbers
   each(/\b(?:const|let|function)\s+(rnd|rand|random|hash|noise|prng|seeded)\w*\b\s*(?:=|\()/gi, (m) => add('WARN', m.index, `a home-made random number (${m[1]}): use rand(i, k) from timeline.js with a different k for x, z and the phase (plan 025: the rain lined up)`));
   // 8. props the goals name that the code never names
-  const named = new Set([...code.matchAll(/\.name\s*=\s*['"`]([^'"`]+)['"`]|\bname\s*:\s*['"`]([^'"`]+)['"`]/g)].map((m) => (m[1] ?? m[2]).toLowerCase()));
+  // (the whole file, helpers included; a name set from an expression (i ? 'lensR' : 'lensL', `lens${i}`) counts by any
+  // string in the file, and then a missing one is only a warning: the goals check itself will say if it is really missing)
+  const named = new Set([...src.matchAll(/\.name\s*=\s*['"`]([^'"`]+)['"`]|\bname\s*:\s*['"`]([^'"`]+)['"`]/g)].map((m) => (m[1] ?? m[2]).toLowerCase()));
+  const strings = new Set([...src.matchAll(/'([^'\n]+)'|"([^"\n]+)"|`([^`$]+)`/g)].map((m) => (m[1] ?? m[2] ?? m[3]).toLowerCase()));
+  const literal = (x) => /^\s*(['"])[^'"]*\1\s*$/.test(x);
+  const dynamic = [...src.matchAll(/\.name\s*=(?!=)\s*([^;\n]+)/g)].some((m) => !literal(m[1])) || [...src.matchAll(/\bname\s*:\s*([^,}\n]+)/g)].some((m) => !literal(m[1]));
   const refs = new Set();
   for (const g of goals) for (const k of ['point', 'near', 'offset', 'from', 'visible', 'big', 'faces', 'rests', 'fits', 'clear', 'count', 'moves', 'turns', 'still', 'sees', 'spread', 'under', 'pool']) {
     const v = g[k]; if (typeof v === 'string') refs.add(v);
@@ -108,7 +126,9 @@ export function lintScene(src, { goals = [], type = null } = {}) {
   for (const r of refs) {
     const n = r.toLowerCase().trim(); if (MARK.test(n) || PEOPLE.test(n) || /^[\w ]+ (eyes|face)$/.test(n)) continue;
     if (/^[a-z]+\d?$/i.test(n) && new RegExp(`(actor|person|createModel)\\(\\s*['"\`]${n}['"\`]`, 'i').test(code)) continue;
-    if (![...named].some((x) => x === n || x.includes(n))) add('ERROR', 0, `the goals name "${r}" but no prop is named that in this file (mesh.name = '${r}'): goals and the measuring tools find things by name`);
+    if ([...named].some((x) => x === n || x.includes(n))) continue;
+    if (dynamic && [...strings].some((x) => x === n || x.includes(n))) continue;
+    add(dynamic ? 'WARN' : 'ERROR', 0, `the goals name "${r}" but no prop is named that in this file (mesh.name = '${r}'): goals and the measuring tools find things by name`);
   }
   return out.sort((a, b) => a.line - b.line);
 }

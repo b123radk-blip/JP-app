@@ -26,6 +26,8 @@ export async function track({ times }) {
           }
           // props hung on a person (a cup on a hand bone) are followed on their own
           walk({ children: c.userData.model ? c.children.slice(1) : [c.children[0], ...c.children.slice(3)].filter(Boolean) }, path);
+          // (and props a scene hung straight on one of a model's bones: anything on a bone that is not the model's own)
+          c.userData.model && c.children[0]?.traverse((g) => { if (g.parent?.isBone && !g.isBone && !g.isSkinnedMesh && g.name) { add(g, g.name, g.isMesh ? 'mesh' : 'group', !!g.userData.flies); walk(g, g.name); } });
           c.userData.kitPerson && c.children[0]?.traverse((g) => { if (g !== c.children[0] && !g.isBone && (g.isMesh || g.userData.prop) && g.name && !/^(hand|fore|arm|head|body|shin|foot|thigh)/.test(g.name)) add(g, g.name, 'thing', !!g.userData.flies); });
           continue;
         }

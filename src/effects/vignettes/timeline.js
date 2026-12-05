@@ -37,7 +37,7 @@ export function timeline(v, beats) {
 // back before the loop ends (put glasses on, take them off), so the loop's end meets its start
 export const inOut = (v, at, dur, until, back = dur) => {
   const up = clamp01((v - at) / Math.max(1e-3, dur)), down = clamp01((v - until) / Math.max(1e-3, back));
-  return v < until ? smooth(up) : 1 - smooth(down);
+  return Math.min(smooth(up), 1 - smooth(down));    // (no jump even when `until` comes before it is all the way up)
 };
 // a fixed "random" number in [0, 1) for thing i and use k (x, z, phase ...): the same every frame, and independent
 // for each k (never derive x, z and the phase from one number: the drops then line up)

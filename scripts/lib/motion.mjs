@@ -28,9 +28,13 @@ function findLoop(r, S, step, maxLoop) {
     const from = at(0), to = Math.min(at(Math.min(n * step, maxLoop + 0.5 - n * step)), dts.length - 1 - n);
     if (to - from < Math.round(1 / step)) break;   // less than a second to compare: can't tell
     let err = 0;
-    for (let i = from; i <= to; i += 2) S.forEach((x, k) => { if (!keep[k] || !x[i] || !x[i + n]) return; err = Math.max(err, dist(x[i], x[i + n]), angle(x[i], x[i + n]) / 200); });
+    // (shown at t and hidden at t + P, or the other way: not the same scene)
+    for (let i = from; i <= to; i += 2) S.forEach((x, k) => { if (!keep[k] || (!x[i] && !x[i + n])) return; if (!x[i] !== !x[i + n]) { err = Math.max(err, 1); return; } err = Math.max(err, dist(x[i], x[i + n]), angle(x[i], x[i + n]) / 200); });
     errs.set(n, err);
   }
+  // nothing it compares moves at all (only bones move, or everything stands still): any P "repeats", so there is no answer
+  const moving = S.some((x, k) => keep[k] && (x.some((v, i) => v && x[i - 1] && (dist(v, x[i - 1]) > 1e-3 || angle(v, x[i - 1]) > 0.2 || Math.abs(v[7] - x[i - 1][7]) > 1e-3)) || x.some((v, i) => i && !v !== !x[i - 1])));
+  if (!moving) return null;
   let best = null;
   for (const [n, err] of errs) if (!best || err < best.err) best = { n, err };
   if (!best || best.err > 0.08) return null;
@@ -38,6 +42,19 @@ function findLoop(r, S, step, maxLoop) {
   return Math.round(best.n * step * 10) / 10;
 }
 
+// one frame's turn from a to b as an axis (unit) and an angle in degrees
+function turnOf(a, b) {
+  const [ax, ay, az, aw] = [-a[3], -a[4], -a[5], a[6]], [bx, by, bz, bw] = [b[3], b[4], b[5], b[6]];
+  let x = bw * ax + bx * aw + by * az - bz * ay, y = bw * ay - bx * az + by * aw + bz * ax, z = bw * az + bx * ay - by * ax + bz * aw, w = bw * aw - bx * ax - by * ay - bz * az;
+  if (w < 0) { x = -x; y = -y; z = -z; w = -w; }
+  const sn = Math.hypot(x, y, z); return sn < 1e-9 ? { n: [0, 0, 0], deg: 0 } : { n: [x / sn, y / sn, z / sn], deg: 2 * Math.atan2(sn, w) * 180 / Math.PI };
+}
+export function unwrapped(x, i0, i1) {
+  const steps = []; for (let i = i0 + 1; i <= i1; i++) if (x[i] && x[i - 1]) steps.push(turnOf(x[i - 1], x[i]));
+  const ref = [0, 1, 2].map((j) => steps.reduce((s, t) => s + t.n[j] * t.deg, 0)), L = Math.hypot(...ref);
+  if (L < 1e-9) return 0;
+  return steps.reduce((s, t) => s + t.deg * (t.n[0] * ref[0] + t.n[1] * ref[1] + t.n[2] * ref[2]) / L, 0);
+}
 const DIRS = { up: [1, 1], down: [1, -1], left: [0, -1], right: [0, 1], toward: [2, 1], away: [2, -1] };
 function words(d) {
   const parts = [[d[0], 'right', 'left (toward the kanji)'], [d[1], 'up', 'down'], [d[2], 'toward you', 'away']].filter(([v]) => Math.abs(v) >= 0.02)
@@ -66,17 +83,22 @@ export function analyse(r, { loop = null, maxLoop = 12, goals = [], step = 1 / 3
     const da = x.map((v, i) => (i && v && x[i - 1] && v[7] > 0.05 && x[i - 1][7] > 0.05 ? angle(v, x[i - 1]) : null));
     // (a hand's or foot's own twist is left out: the fists are round, and a walk clip's feet are the model's, not the scene's)
     const twist = T[k].kind === 'bone' && !/ head$/.test(T[k].name);
-    for (const [d, floor, unit] of [[dp, 0.05, 'u'], ...(twist ? [] : [[da, 10, '°']])]) d.forEach((v, i) => {
+    // (a sudden size change of something shown on both frames: it pops in or out instead of growing)
+    const ds = x.map((v, i) => (i && v && x[i - 1] && Math.max(v[7], x[i - 1][7]) > 0.05 ? Math.abs(v[7] - x[i - 1][7]) / Math.max(v[7], x[i - 1][7]) : null));
+    for (const [d, floor, unit] of [[dp, 0.05, 'u'], [ds, 0.3, 'x'], ...(twist ? [] : [[da, 10, '°']])]) d.forEach((v, i) => {
       if (v == null || v < floor) return;
-      const near = [i - 2, i - 1, i + 1, i + 2].map((j) => d[j]).filter((w) => w != null);
-      if (near.length >= 2 && v > 3 * Math.max(...near)) snaps.push({ k, i, v, unit, near: Math.max(...near) });
+      // against the second biggest of the 4 frames around it, so a snap spread over 2 frames (or 2 snaps side by side)
+      // doesn't hide itself behind its own neighbour
+      const near = [i - 2, i - 1, i + 1, i + 2].map((j) => d[j]).filter((w) => w != null).sort((a, b) => b - a);
+      const ref = near.length >= 3 ? near[1] : near[0];
+      if (near.length >= 2 && v > 3 * ref) snaps.push({ k, i, v, unit, near: ref });
     });
   });
   // one line per person / thing per moment (its worst part)
-  const lines = new Map();
+  const lines = new Map(), w = (x) => (x.unit === '°' ? x.v / 30 : x.unit === 'x' ? x.v / 0.5 : x.v / 0.1);
   for (const s of snaps) {
     const key = `${owner(s.k)}@${s.i}`, e = lines.get(key);
-    if (!e || (s.unit === '°' ? s.v / 30 : s.v / 0.1) > (e.unit === '°' ? e.v / 30 : e.v / 0.1)) lines.set(key, s);
+    if (!e || w(s) > w(e)) lines.set(key, s);
   }
   const why = (i) => {
     const a = dts[i - 1], b = dts[i];
@@ -84,9 +106,22 @@ export function analyse(r, { loop = null, maxLoop = 12, goals = [], step = 1 / 3
     if (L) for (let n = 1; n * L <= b + step; n++) if (a < n * L + step / 2 && b >= n * L - step / 2) return `at the loop's wrap (t+${r2(L)} -> t+0): the loop's end does not match its start`;
     return 'in the middle of the action';
   };
-  const snapLines = [...lines.values()].sort((a, b) => a.i - b.i).map((s) => `  - t+${r2(dts[s.i - 1])} -> t+${r2(dts[s.i])}: ${T[s.k].name} ${s.unit === 'u' ? `jumps ${r2(s.v)}u` : `turns ${r1(s.v)}°`} in one frame (frames around it: ${s.unit === 'u' ? `${r2(s.near)}u` : `${r1(s.near)}°`}), ${why(s.i)}`);
-  // the same snap shows once per loop: keep the first of each
-  const seenSnap = new Set(), uniqueSnaps = snapLines.filter((l) => { const k = l.replace(/^ {2}- t\+[\d.-]+ -> t\+[\d.-]+: /, '').replace(/[\d.]+/g, '#'); if (seenSnap.has(k)) return false; seenSnap.add(k); return true; });
+  const said = (s) => (s.unit === 'u' ? `jumps ${r2(s.v)}u` : s.unit === 'x' ? `changes size by ${Math.round(s.v * 100)}%` : `turns ${r1(s.v)}°`), near = (s) => (s.unit === 'u' ? `${r2(s.near)}u` : s.unit === 'x' ? `${Math.round(s.near * 100)}%` : `${r1(s.near)}°`);
+  // one line per part and kind of jump: a jump spread over 2 frames is one event, the same jump in the next loop (same
+  // place in the loop, give or take 2 frames) is left out, and other times it happens are listed on the same line
+  const phase = (i) => (L && dts[i] >= 0 ? (((dts[i] % L) + L) % L) : null), groups = new Map();
+  for (const s of [...lines.values()].sort((a, b) => a.i - b.i)) {
+    const key = `${owner(s.k)}|${s.unit}`, g = groups.get(key) ?? []; groups.set(key, g);
+    const prev = g[g.length - 1];
+    if (prev && s.i - prev.last <= 1) { prev.last = s.i; prev.frames++; if (w(s) > w(prev.s)) prev.s = { ...s, i: prev.s.i }; continue; }
+    const p = phase(s.i);
+    if (p != null && g.some((e) => e.p != null && Math.min(Math.abs(e.p - p), L - Math.abs(e.p - p)) <= 2.5 * step)) continue;
+    g.push({ s, last: s.i, frames: 1, p });
+  }
+  const uniqueSnaps = [...groups.values()].filter((g) => g.length).sort((a, b) => a[0].s.i - b[0].s.i).map((g) => {
+    const e = g[0], s = e.s, more = g.slice(1).map((x) => `t+${r2(dts[x.s.i])}`);
+    return `  - t+${r2(dts[s.i - 1])} -> t+${r2(dts[s.i])}: ${T[s.k].name} ${said(s)} in one frame${e.frames > 1 ? ` (and again the next: ${e.frames} frames in a row)` : ''} (frames around it: ${near(s)}), ${why(s.i)}${more.length ? `; again at ${more.slice(0, 6).join(', ')}${more.length > 6 ? ` and ${more.length - 6} more` : ''}` : ''}`;
+  });
   out.push(`## Loop: ${L ? `${r2(L)} s (${how})` : `no repeat found within ${maxLoop} s (give --loop)`}`, '');
   out.push(`## Snaps (a part that jumps in one frame; checked every ${r2(step * 1000) / 1000} s from t-0.5 past the loop's wrap)`, '');
   out.push(...(uniqueSnaps.length ? uniqueSnaps : ['  none: everything moves smoothly, through the wrap and the strokes finishing']), '');
@@ -146,8 +181,10 @@ export function analyse(r, { loop = null, maxLoop = 12, goals = [], step = 1 / 3
       const v = r2(dir ? d[dir[0]] * dir[1] : Math.hypot(...d)), min = g.min ?? 0.05;
       res.push([v >= min && (g.max == null || v <= g.max), label, `${T[k].name} moves ${g.dir ? `${g.dir} ` : ''}${v}u (needs ≥ ${min}${g.max != null ? ` and ≤ ${g.max}` : ''}; all of it: ${words(d)})`]);
     } else if (g.turns != null) {
-      const v = Math.round(angle(a, b)), min = g.min ?? 20;
-      res.push([v >= min && (g.max == null || v <= g.max), label, `${T[k].name} turns ${v}° (needs ≥ ${min}${g.max != null ? ` and ≤ ${g.max}` : ''})`]);
+      // the turn unwrapped: each frame's turn added up with its sign about the main axis, so a whole spin is 360° (not 0°)
+      // while a turn there and back, or an Idle's sway, still adds up to about nothing
+      const v = Math.round(Math.abs(unwrapped(S[k], i0, i1))), net = Math.round(angle(a, b)), min = g.min ?? 20;
+      res.push([v >= min && (g.max == null || v <= g.max), label, `${T[k].name} turns ${v}°${v !== net ? ` (unwrapped; ${net}° between where it began and ended)` : ''} (needs ≥ ${min}${g.max != null ? ` and ≤ ${g.max}` : ''})`]);
     } else {
       let dm = 0, am = 0, worst = g.t[0];
       for (let i = i0; i <= i1; i++) { const c = S[k][i]; if (!c) continue; const d = dist(a, c), an = angle(a, c); if (d > dm || an > am) worst = dts[i]; dm = Math.max(dm, d); am = Math.max(am, an); }

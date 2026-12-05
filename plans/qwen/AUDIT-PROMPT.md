@@ -9,7 +9,7 @@ watcher first (Ctrl+C in its window) and run `git pull` on the Qwen branch. Run 
 You are auditing the local "builder" models (Qwen in pi on this PC) that turn written plans into animated 3D scenes
 for JP-app's kanji cards, and improving their kit so they need Opus less: ideally not at all. A card's scene must show
 its meaning so clearly that a child gets it without being told, and it loops forever, so how it MOVES matters as much
-as how it looks. Work in this repo on the branch `claude/project-thread-qtx77d`. Read `CLAUDE.md`, `docs/QWEN.md`,
+as how it looks. Work in this repo on the branch you are on now (`git branch --show-current`; on brad's PC that is the Qwen branch the watcher pulls); don't switch branches. Read `CLAUDE.md`, `docs/QWEN.md`,
 `plans/qwen/README.md`, `plans/qwen/CHEATSHEET.md`, every `scripts/pi/skills/*/SKILL.md` and
 `plans/qwen/REVIEW-RUBRIC.md` before anything else.
 

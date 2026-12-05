@@ -34,3 +34,20 @@ test('moves / turns / still goals', () => {
   assert.deepEqual(r.goals.map((g) => g[0]), [true, true, true, false]);
   assert.match(r.text, /Motion goals: 3 of 4 PASS/);
 });
+
+// review fixes (2026-12-05): 2-frame snaps, pops in size, whole spins, and a loop where nothing it compares moves
+test('a jump spread over 2 frames, a pop in size, and a whole spin', () => {
+  const samples = [];
+  for (let i = 0; i * step <= 7.5 + 1e-9; i++) {
+    const dt = Math.round((-0.5 + i * step) * 1000) / 1000, v = dt < 0 ? 0 : dt % 7;
+    const x = v >= 3 && v < 3 + step * 0.5 ? 0.15 : v >= 3 + step * 0.5 ? 0.3 : 0;           // 0.15u, then 0.15u again
+    const sc = v >= 4 && v < 6 ? 1 : 0.1;                                                     // pops from 0.1 to 1 at t+4
+    const a = Math.min(1, Math.max(0, (v - 1) / 2)) * 2 * Math.PI;                           // one whole turn over 1-3 s
+    samples.push({ dt, row: [[0, x, 0, 0, 0, 0, 0, 1, 1, 1], [1, 2, 0, 0, 0, 0, 0, 1, sc, 1], [2, 3, 0, 0, 0, Math.sin(a / 2), 0, Math.cos(a / 2), 1, 1]] });
+  }
+  const r = analyse({ tracks: [{ name: 'cart', kind: 'group' }, { name: 'star', kind: 'mesh' }, { name: 'wheel', kind: 'group' }], samples, loop: 7 },
+    { step, goals: [{ goal: 'wheel spins', turns: 'wheel', min: 300, t: [0.9, 3.1] }] });
+  assert.ok(r.snaps.some((s) => /cart jumps 0\.15u in one frame \(and again the next/.test(s)), r.text);
+  assert.ok(r.snaps.some((s) => /star changes size by 90%/.test(s)), r.text);
+  assert.match(r.text, /PASS wheel spins.*wheel turns 360°/);
+});

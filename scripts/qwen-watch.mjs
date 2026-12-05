@@ -97,8 +97,8 @@ function runPi(name, round, prompt, ms, M) {
   return run(process.env.PI_CMD || 'pi', args, { ms }).then((r) => ({ ...r, sd, args: args.slice(0, -5) }));
 }
 const skillsFor = (plan) => { const m = plan.match(/^Skills:\s*(.+)$/m); return m ? ` Before you start, read the SKILL.md of each skill the plan names (${m[1].trim()}); read any other listed skill when its job comes up.` : ' Read a listed skill (scripts/pi/skills) when its job comes up.'; };
-const firstPrompt = (name, plan = '') => `Read plans/qwen/README.md (your standing rules), plans/qwen/CHEATSHEET.md (how to build a scene and use your tools check_goals, measure, try_value and motion), your skill animate-beats (every scene moves: it says how to turn the plan's beats into code and keep the loop smooth) and then the plan plans/qwen/queue/${name}, and do exactly what the plan says.${skillsFor(plan)} Before your report, run the motion tool and check every beat of the plan against its timeline. Finish with your report in plans/qwen/done/${name}, committed, as the rules say. Do not push.\n`;
-const fixPrompt = (name, round, why, plan = '') => `Read plans/qwen/README.md (your standing rules), plans/qwen/CHEATSHEET.md (your tools: measure the things a FAIL names before changing a number), your skill fix-a-failing-goal${/SNAP|moves smoothly|FAIL .*\b(moves|turns|still)\b/.test(why) ? ', your skill animate-beats (a snap or a motion goal failed)' : ''}, and the plan plans/qwen/queue/${name}.${skillsFor(plan)} You already worked on this plan (your commits and your report plans/qwen/done/${name}, if it is there). This is round ${round}. The watcher checked your work, and this is what is still wrong:\n\n${why}\n\nFix exactly these, in the files the plan lets you change, in the plan's style. Run the checks again as the rules say (with the goals file when the plan has one). Commit the code as "Qwen: ${bare(name)} round ${round}". Then add a section "## Round ${round}" at the end of your report (create the report as the rules say if it is missing): what you changed, and the real Goals lines of your last inspect run. Commit the report. Do not push, and never edit the goals file or the plan.\n`;
+const firstPrompt = (name, plan = '') => `Read plans/qwen/README.md (your standing rules), plans/qwen/CHEATSHEET.md (how to build a scene and use your tools check_goals, measure, try_value, motion, seat and review_numbers: numbers instead of pictures), your skill animate-beats (every scene moves: it says how to turn the plan's beats into code and keep the loop smooth) and then the plan plans/qwen/queue/${name}, and do exactly what the plan says.${skillsFor(plan)} Before your report, run the motion tool and check every beat of the plan against its timeline, and the seat tool for what the learner sees (skill read-from-the-seat). Finish with your report in plans/qwen/done/${name}, committed, as the rules say. Do not push.\n`;
+const fixPrompt = (name, round, why, plan = '') => `Read plans/qwen/README.md (your standing rules), plans/qwen/CHEATSHEET.md (your tools: measure the things a FAIL names before changing a number), your skill fix-a-failing-goal${/SNAP|moves smoothly|FAIL .*\b(moves|turns|still)\b/.test(why) ? ', your skill animate-beats (a snap or a motion goal failed)' : ''}${/FAIL .*(% seen|apart on the picture|overlap on the picture|under the|lined up|spread [xyz]|flat sheet)/.test(why) ? ', your skill read-from-the-seat (a seat goal failed: use the seat tool)' : ''}, and the plan plans/qwen/queue/${name}.${skillsFor(plan)} You already worked on this plan (your commits and your report plans/qwen/done/${name}, if it is there). This is round ${round}. The watcher checked your work, and this is what is still wrong:\n\n${why}\n\nFix exactly these, in the files the plan lets you change, in the plan's style. Run the checks again as the rules say (with the goals file when the plan has one). Commit the code as "Qwen: ${bare(name)} round ${round}". Then add a section "## Round ${round}" at the end of your report (create the report as the rules say if it is missing): what you changed, and the real Goals lines of your last inspect run. Commit the report. Do not push, and never edit the goals file or the plan.\n`;
 
 // the watcher's own checks, after Qwen stops: npm test, then the goals (numbers only)
 async function check(name, plan) {
@@ -120,9 +120,11 @@ async function check(name, plan) {
   const snaps = mo.out.split(/\r?\n/).filter((l) => /^ {2}- t\+/.test(l));
   const pass = Number(ih?.[1] ?? 0) + Number(mh?.[1] ?? 0) + Number(sh?.[1] ?? 0), total = Number(ih?.[2] ?? 0) + Number(mh?.[2] ?? 0) + Number(sh?.[2] ?? 0) + codeErr.length;
   const head = ih && [`## Goals: ${pass} of ${total} PASS`, pass, total];
-  const goalsOk = !!head && head[1] === head[2] && g.code === 0 && !!mh && mo.code === 0 && (!se || (!!sh && se.code === 0));
+  // (a code check error makes pass < total; a code check that could not run at all (exit 2) fails too)
+  const lintOk = li.code !== 2 && /^## Code check/m.test(li.out);
+  const goalsOk = !!head && head[1] === head[2] && g.code === 0 && !!mh && mo.code === 0 && (!se || (!!sh && se.code === 0)) && lintOk && codeErr.length === 0;
   return { ...res, goalsOk, ok: testOk && goalsOk, goalsLine: head ? head[0] : `inspect gave no Goals result (exit ${g.code}${g.timedOut ? ', timed out' : ''})`, goalLines: [...lines, ...snaps.map((l) => `  SNAP ${l.trim().slice(2)}`)],
-    inspectTail: !ih ? tail(g.out, 20) : !mh ? `motion.mjs gave no result (exit ${mo.code}${mo.timedOut ? ', timed out' : ''}):\n${tail(mo.out, 10)}` : se && !sh ? `seat.mjs gave no result (exit ${se.code}):\n${tail(se.out, 10)}` : '' };
+    inspectTail: !ih ? tail(g.out, 20) : !mh ? `motion.mjs gave no result (exit ${mo.code}${mo.timedOut ? ', timed out' : ''}):\n${tail(mo.out, 10)}` : se && !sh ? `seat.mjs gave no result (exit ${se.code}):\n${tail(se.out, 10)}` : !lintOk ? `scene-lint.mjs could not check the code (exit ${li.code}):\n${tail(li.out, 10)}` : '' };
 }
 const checkText = (c) => [c.testOk ? 'npm test: passed' : `npm test FAILED:\n\`\`\`\n${c.test}\n\`\`\``,
   c.goalsOk == null ? '' : `${c.goalsLine}\n${c.goalLines.join('\n')}${c.inspectTail ? `\n\`\`\`\n${c.inspectTail}\n\`\`\`` : ''}`].filter(Boolean).join('\n\n');
@@ -163,13 +165,30 @@ Answer with ONLY one JSON object, no other text:
 "fixes" is empty for approve and has at least one item for fix.
 `;
 }
+// the last whole {...} object in a text that has a "decision" key (braces inside strings skipped), so prose, a table or
+// a code block before it, a "fixes" list ahead of "decision", or a stray brace after it don't break the reading
+function lastVerdict(txt) {
+  let found = null;
+  for (let i = 0; i < txt.length; i++) {
+    if (txt[i] !== '{') continue;
+    let depth = 0, str = false, j = i;
+    for (; j < txt.length; j++) {
+      const c = txt[j];
+      if (str) { if (c === '\\') j++; else if (c === '"') str = false; continue; }
+      if (c === '"') str = true; else if (c === '{') depth++; else if (c === '}' && --depth === 0) break;
+    }
+    if (depth !== 0) continue;
+    try { const v = JSON.parse(txt.slice(i, j + 1)); if (v && typeof v === 'object' && 'decision' in v) found = txt.slice(i, j + 1); i = j; } catch {}
+  }
+  return found;
+}
 function verdict(env) {
   let j; try { j = JSON.parse(env); } catch { return { error: `claude's output is not one JSON result: ${tail(env, 5)}` }; }
   const meta = { session: j.session_id, cost: j.total_cost_usd, turns: j.num_turns, denials: (j.permission_denials ?? []).map((d) => d.tool_name ?? JSON.stringify(d)) };
   if (j.type !== 'result' || j.subtype !== 'success' || j.is_error) return { ...meta, error: `claude ended with ${j.subtype ?? j.type} (${j.terminal_reason ?? ''}${j.api_error_status ? `, API ${j.api_error_status}` : ''}): ${String(j.result ?? '').slice(0, 300)}` };
   const txt = String(j.result ?? '').trim().replace(/^```(?:json)?\s*/, '').replace(/\s*```$/, '');
   // Opus sometimes writes a line of prose before the JSON, or leaves "fixes" out of an approve: accept both
-  let v; try { v = JSON.parse(txt); } catch { try { v = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1)); } catch { return { ...meta, bad: true, error: 'the verdict is not one JSON object' }; } }
+  let v; try { v = JSON.parse(txt); } catch { const f = lastVerdict(txt); try { v = JSON.parse(f); } catch { return { ...meta, bad: true, error: 'the verdict is not one JSON object' }; } }
   const fixes = Array.isArray(v.fixes) ? v.fixes : v.fixes == null && v.decision !== 'fix' ? [] : null, str = (x, n) => typeof x === 'string' && x.trim() && x.length <= n;
   const why = !['approve', 'fix', 'needs_opus'].includes(v.decision) ? 'decision must be approve, fix or needs_opus'
     : !str(v.summary, 2000) ? 'summary missing or too long' : !fixes ? 'fixes must be a list'
@@ -220,10 +239,10 @@ async function localReview(name, base, c, round, plan) {
   writeFileSync(`${L}/${bare(name)}.review-${round}-local.log`, `model ${M.name} (${M.label})\n\n${r.out}`);
   if (git('rev-parse HEAD') !== head || git('status --porcelain --untracked-files=no')) { git(`reset -q --hard ${head}`); return { error: 'the reviewer changed files in the repo (put back); this review does not count' }; }
   if (r.timedOut) return { error: 'the local review took longer than 20 min' };
-  const txt = r.out, i = txt.lastIndexOf('"decision"'), from = i < 0 ? -1 : txt.lastIndexOf('{', i), to = txt.lastIndexOf('}');
-  if (from < 0 || to < from) return { bad: true, error: 'the local review gave no JSON verdict' };
+  const found = lastVerdict(r.out);
+  if (!found) return { bad: true, error: 'the local review gave no JSON verdict' };
   // the same checks as Opus's verdict (an envelope that says success around the reviewer's text)
-  const v = verdict(JSON.stringify({ type: 'result', subtype: 'success', result: txt.slice(from, to + 1) }));
+  const v = verdict(JSON.stringify({ type: 'result', subtype: 'success', result: found }));
   return { ...v, who: `local ${M.name}` };
 }
 

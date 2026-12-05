@@ -26,7 +26,7 @@ So every plan's layout is measured first:
      | the face or eyes show (glasses, a rim, a fist near the face) | `sees: "<who> eyes"`, min 60 |
      | two shapes, not one blob (two lenses, two cakes) | `apart` on their names, min 0.5 |
      | rain or sparkles all over, not in a line | `spread` (x, z, line 0.6) |
-     | she stays dry / nothing falls through | `under` the thing, pool, max 0 |
+     | she stays dry / nothing falls through | `under` the thing, pool, max 0 (measured inside the thing's round footprint and below its middle) |
      | a beat happens (door opens, key goes in, stays) | `turns`, `moves` (with `dir`), `still` |
      Name every prop the goals use in the plan's words (`mesh.name = 'lensL'`): the code check fails a goal name the code
      never gives.

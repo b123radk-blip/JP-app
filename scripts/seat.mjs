@@ -2,18 +2,18 @@
 // person or animal and every named prop sit on the picture (0-100 from the left and from the top), how big against the
 // kanji, what overlaps what, whether a face's eyes or a named thing can be seen from the seat (rays), and how a pool of
 // many things (rain) is spread. Plus seat goals from a plan's goals file. About 3-8 s; no pictures.
-// Usage: node scripts/seat.mjs <card id> [--times 1,3.5] [--goals g.json] [--sees "grandpa eyes,lenses"] [--pools rain]
+// Usage: node scripts/seat.mjs <card id> [--times 1,3.5 (or --t)] [--goals g.json] [--sees "grandpa eyes,lenses"] [--pools rain]
 //   --times: the moments to print (seconds after the last stroke; default 0.5 and the middle of the loop);
-//   --goals: checks its sees / apart / spread goals every 0.25 s in their windows (exit 1 on a FAIL)
+//   --goals: checks its sees / apart / spread / under goals every 0.25 s and at each window's ends and middle (exit 1 on a FAIL)
 // Seat goals (in the plan's goals file, next to inspect's and motion's):
 //   { "goal": "his eyes show through the lenses", "sees": "grandpa eyes", "min": 60, "t": [3, 5] }
 //      (% of rays from the seat to spots on his eyes (or "<who> face", or a named thing) that nothing blocks)
 //   { "goal": "two separate rings", "apart": ["lensL", "lensR"], "min": 0.5 }
-//      (their boxes on the picture are at least this far apart, in % of the picture; negative = overlapping)
+//      (their boxes on the picture are at least this far apart, in % of the picture's height; negative = overlapping)
 //   { "goal": "rain all over, not in a line", "spread": "rain", "x": 0.6, "z": 0.25, "line": 0.8, "min": 20, "t": [1, 2] }
 //      (the shown pieces of a many() pool cover at least x / y / z u, and don't line up: |correlation| ≤ line, default 0.6)
 //   { "goal": "she stays dry", "under": "canopy", "pool": "rain", "max": 0, "t": [2.6, 6] }
-//      (pieces of the pool inside the named thing's footprint and below its bottom)
+//      (pieces of the pool inside the named thing's round footprint seen from above and below its middle)
 import { readFileSync } from 'node:fs';
 import { launch, serve, watchPage } from './lib/browser.mjs';
 import { seatMap } from './lib/seat-page.mjs';
@@ -38,12 +38,12 @@ try {
   const end = await page.evaluate(() => window.__app.info().player.strokesEnd);
   const cam = await page.evaluate(() => { const { kit } = window.__app.app; return { pos: kit.camera.position.toArray(), target: kit.controls.target.toArray() }; });
   const loop = await page.evaluate((t) => { window.__app.seek(t); return window.__app.app.kit.scene.getObjectByName('vignette')?.userData.inspect?.loop ?? 7; }, end + 0.1);
-  const show = arg('--times') ? list(arg('--times')).map(Number) : [0.5, Math.round(loop * 5) / 10];
-  const check = []; if (goals.length) for (let dt = 0; dt < loop - 1e-9; dt += 0.25) check.push(Math.round(dt * 100) / 100);
+  const times = arg('--times') ?? arg('--t'), show = times ? list(times).map(Number) : [0.5, Math.round(loop * 5) / 10];
+  const check = []; if (goals.length) { for (let dt = 0; dt < loop - 1e-9; dt += 0.25) check.push(Math.round(dt * 100) / 100); for (const g of goals) if (g.t) check.push(g.t[0], Math.round((g.t[0] + g.t[1]) * 50) / 100, g.t[1]); }
   const all = [...new Set([...show, ...check])].sort((a, b) => a - b);
   const r = await page.evaluate(seatMap, { times: all.map((d) => end + d), cam, sees, pools });
   if (r.error) { console.log(`ERROR: ${r.error}`); process.exit(2); }
-  r.moments.forEach((m, i) => { m.dt = all[i]; });
+  r.moments.forEach((m, i) => { m.dt = all[i]; m.aspect = 900 / 720; });
   const out = [`# Seat: card ${id} (loop ${loop} s)`, ''];
   for (const m of r.moments.filter((x) => show.includes(x.dt))) out.push(mapText(m), '');
   if (goals.length) {

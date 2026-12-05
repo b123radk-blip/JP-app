@@ -67,12 +67,16 @@ export function createModel(name, { height = null, width = null, glow = CFG.glow
   // The mixer skips writing a value it wrote last frame, so a scene's tweak of a node would stay: each pose first puts back
   // what the mixer wrote last time (post), then the rest pose of everything the clip does not drive.
   let cur = null, acts = [], driven = new Set(), post = [];
+  const twin = {};
   function blend(a, ta, b, tb, k, loop) {
-    if (!b || k <= 0) { b = null; k = 0; } else if (k >= 1) { a = b; ta = tb; b = null; k = 0; }
+    // loop: true / false for both clips, or [loopA, loopB] (a looping Idle blending into a clip held at its end)
+    let [la, lb] = Array.isArray(loop) ? loop : [loop, loop];
+    if (!b || k <= 0) { b = null; k = 0; } else if (k >= 1) { a = b; ta = tb; la = lb; b = null; k = 0; }
     for (const [o, key, val] of post) o[key].copy(val);
     const want = b ? `${a}|${b}` : a;
     if (mixer && want !== cur) {
-      const cs = [a, b].filter(Boolean).map((n) => THREE.AnimationClip.findByName(m.animations, n));
+      // (the same clip twice, at two times: the second plays a copy, since the mixer gives one action per clip)
+      const cs = [a, b].filter(Boolean).map((n, i) => { const c = THREE.AnimationClip.findByName(m.animations, n); return c && i && n === a ? (twin[n] ??= c.clone()) : c; });
       if (cs.every(Boolean)) {
         mixer.stopAllAction(); acts = cs.map((c) => { const x = mixer.clipAction(c); x.play(); return x; }); cur = want;
         driven = new Set(cs.flatMap((c) => c.tracks.map((tr) => { const p = THREE.PropertyBinding.parseTrackName(tr.name); return `${p.nodeName}.${p.propertyName}`; })));
@@ -84,9 +88,9 @@ export function createModel(name, { height = null, width = null, glow = CFG.glow
       if (!driven.has(`${o.name}.scale`)) o.scale.copy(s);
     }
     if (!acts.length) return;
-    const at = (x, time) => { const d = x.getClip().duration; x.time = loop ? ((time % d) + d) % d : Math.min(Math.max(time, 0), d - 1e-4); };
-    at(acts[0], ta); acts[0].setEffectiveWeight(acts.length > 1 ? 1 - k : 1);
-    if (acts[1]) { at(acts[1], tb); acts[1].setEffectiveWeight(k); }
+    const at = (x, time, lp) => { const d = x.getClip().duration; x.time = lp ? ((time % d) + d) % d : Math.min(Math.max(time, 0), d - 1e-4); };
+    at(acts[0], ta, la); acts[0].setEffectiveWeight(acts.length > 1 ? 1 - k : 1);
+    if (acts[1]) { at(acts[1], tb, lb); acts[1].setEffectiveWeight(k); }
     mixer.update(0);
     post = rest.flatMap(([o]) => ['position', 'quaternion', 'scale'].filter((key) => driven.has(`${o.name}.${key}`)).map((key) => [o, key, o[key].clone()]));
   }
@@ -97,7 +101,7 @@ export function createModel(name, { height = null, width = null, glow = CFG.glow
     // tweak of a node (node(name).rotation ...): it starts from the rest pose
     pose(clip, time, loop = true) { blend(clip, time, null, 0, 0, loop); },
     // two clips mixed: k = 0 is clip a at ta, 1 is clip b at tb (a walk easing into an idle, so the feet don't jump
-    // when the clip changes); same rules as pose()
+    // when the clip changes); same rules as pose(); loop may be [loopA, loopB]
     poseBlend: (a, ta, b, tb, k, loop = true) => blend(a, ta, b, tb, k, loop),
   };
 }

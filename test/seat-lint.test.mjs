@@ -49,3 +49,34 @@ export const SCENES = { 'q-key-door': keyDoor };`;
   for (const re of [/ERROR Math\.random/, /ERROR step\(\) changes `last`/, /ERROR beat open ends at 8\.5 s/, /WARN who switches clips/, /WARN `R` is already scaled/, /WARN `CC` is a point in the scene already/, /WARN a home-made random number \(rnd\)/, /ERROR the goals name "key"/]) assert.match(text, re);
   assert.doesNotMatch(text, /"lid"/);
 });
+
+// review fixes (2026-12-05)
+test('under counts a round footprint; small pools need a stronger line to fail; flat sheets fail', () => {
+  const corner = [0.28, 0.5, 0.28], mid = [0.1, 0.5, 0];                 // inside the 0.6 x 0.6 box, only `mid` inside its circle
+  const m = { dt: 1, rows: [{ name: 'canopy', box: [0, 0, 1, 1], centre: [0, 1, 0], size: [0.6, 0.2, 0.6] }], seen: [], spots: [{ want: 'rain', pts: [corner, mid] }] };
+  assert.match(judgeSeat([{ under: 'canopy', pool: 'rain', max: 0 }], [m])[0][2], /1 of 2 rain under/);
+  const five = Array.from({ length: 5 }, (_, i) => [i * 0.2, 0.3 + rand(i, 1) * 0.6 + i * 0.05, rand(i, 2)]);
+  const s5 = spread(five), mm = (pts) => ({ dt: 1, rows: [], seen: [], spots: [{ want: 'rain', pts }] });
+  if (Math.max(s5.xy, s5.xz, s5.yz) < 0.9) assert.equal(judgeSeat([{ spread: 'rain' }], [mm(five)])[0][0], true);
+  const sheet = Array.from({ length: 20 }, (_, i) => [rand(i, 0), rand(i, 1), 0.5]);
+  assert.match(judgeSeat([{ spread: 'rain' }], [mm(sheet)])[0][2], /all at one z/);
+});
+
+test('code check: step(t, dt), beats only inside timeline(), inOut past the loop, names set from expressions', () => {
+  const src = `
+function lens(ctx, spec, stage) {
+  const pos = { at: [5, 4] }, m = new THREE.Mesh(); m.name = spec.left ? 'lensL' : 'lensR';
+  let k = 0;
+  return { group, step: (t, dt) => {
+    const A = acts(ctx, t, 6), v = A.v, T = timeline(v, { on: [1, 0.5] }), s = '{';
+    const g = inOut(v, 1, 0.5, 5.5, 1);
+    k = t;
+  } };
+}
+export const SCENES = { 'q-lens': lens };`;
+  const f = lintScene(src, { type: 'q-lens', goals: [{ point: 'lensL' }, { point: 'lensR' }] }), text = f.map((x) => `${x.level} ${x.text}`).join('\n');
+  assert.match(text, /ERROR step\(\) changes `k`/);
+  assert.match(text, /ERROR inOut\(v, 1, 0\.5, 5\.5, 1\) is back at 0 only at 6\.5 s/);
+  assert.doesNotMatch(text, /beat at ends/);
+  assert.doesNotMatch(text, /goals name/);
+});

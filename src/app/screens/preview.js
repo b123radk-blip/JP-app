@@ -162,7 +162,8 @@ export function create(app, { ids, index = 0, recipe = null, trial = null, old =
       group: g, card, effect, glyphKinds: assets.word?.glyphs.map((x) => x.kind) ?? ['kanji'], furigana: furigana.length,
       get t() { return t; },
       update(dt) { if (paused) return; t += dt; if (t > effect.strokesEnd + LOOP_AFTER) { this.seek(start()); return; } effect.step(t, dt); },
-      advance(dt) { t += dt; effect.step(t, dt); },          // test hook: forward from the last seek, paused or not (scripts/motion.mjs)
+      // test hook: forward from the last seek, paused or not (scripts/motion.mjs), in the same 1/60 s steps as seek()
+      advance(dt) { const end = t + dt, h = 1 / 60; while (t + h < end - 1e-9) { t += h; effect.step(t, h); } effect.step(end, end - t); t = end; },
       seek(target) { effect.reset(); const h = 1 / 60; for (let tau = h; tau < target; tau += h) effect.step(tau, h); t = target; effect.step(t, 0); },
       dispose() { effect.dispose(); texts.forEach((x) => x.dispose()); g.removeFromParent(); },
     };

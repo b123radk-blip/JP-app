@@ -10,8 +10,8 @@ looking at pictures: it lists, for each moment, where the kanji, the label, each
 the picture (x, y from 0 to 100), how big against the kanji, what overlaps what, and what is seen or covered.
 
 ## The checks and their numbers
-- Key thing too small: its "% of the kanji's box" (seat) or the `big` goal. A held prop needs about 8%, the main
-  thing 15%+. Make it bigger or bring it nearer the kanji (x smaller) and the learner (z larger).
+- Key thing too small: the seat map's "N% of the kanji's height" and "box area N%", or the `big` goal (an area, like
+  box area). With no plan number: a held prop about 20%+ of the kanji's height (4%+ box area), the main thing 15%+ box area. Make it bigger or bring it nearer the kanji (x smaller) and the learner (z larger).
 - Flat top edge-on (table, board, pond, map): `faces` goal / "top turned N°". Tilt it toward the viewer (25-35° about x).
 - Too wide: only about 1u of room right of a two-glyph word. Seat x above ~95 is out of the picture.
 - Hidden: `visible` (people 85, key thing 70). Covered face or eyes: `seat` with `sees: "<who> eyes"` (60%+). Move the
