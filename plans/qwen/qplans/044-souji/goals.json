@@ -1,0 +1,13 @@
+[
+ { "goal": "the learner sees the man sweeping", "visible": "guy2", "min": 85 },
+ { "goal": "the learner sees the word", "visible": "kanji", "min": 95 },
+ { "goal": "the learner sees the dustpan", "visible": "dustpan", "min": 70 },
+ { "goal": "the dustpan is big enough to read", "big": "dustpan", "min": 5 },
+ { "goal": "the dustpan's open top shows to the learner", "faces": "dustpan", "min": 17 },
+ { "goal": "the broom head shows", "big": "bristles", "min": 3 },
+ { "goal": "the man's right hand is on the broom's handle", "point": "guy2 right hand", "near": "handle", "within": 0.12 },
+ { "goal": "his left hand is on the handle too", "point": "guy2 left hand", "near": "handle", "within": 0.12 },
+ { "goal": "the dustpan sits just past the sweep, within his reach", "offset": "dustpan", "from": "guy2 hips", "x": [0.35, 0.8], "z": [-0.1, 0.25] },
+ { "goal": "sweep: the broom handle leans at a sweeping slant (35-60° off the floor), not upright", "tilt": "handle", "min": 35, "max": 60, "t": [0.8, 4.2] },
+ { "goal": "sweep: the broom head makes at least 3 strokes out and back along the floor, each 0.12-0.35u", "strokes": "bristles", "min": 3, "len": [0.12, 0.35], "t": [0.8, 4.2] }
+]
