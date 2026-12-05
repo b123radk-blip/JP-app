@@ -76,3 +76,46 @@ back and bows: the book leaves its owner, is his for a moment, and comes back to
    built, and `plans/qwen/done/` holds `038-kariru-borrow.md` and `040-kariru-borrow-qwen4-touches.md` (I saw only those
    file names in an `ls`, I did not open them). Plan 043 therefore looks like a third plan for a card that has had two, and
    the task's "the stub file" is not a stub. If 038/040 already deliver this scene, 043 is redundant.
+
+## Round 2
+
+The Opus reviewer's two fixes, both applied (committed as `Qwen: 043-plan-kariru round 2`):
+
+- **F1, plan.md Timing now matches the layout.** The ask beat no longer says both hands drop by 3.0: `inOut(v, 1.0,
+  0.8, 2.6, 0.4)` brings **only his right hand** back to his side over 2.6–3.0, and his left hand stays forward, `lerp`
+  ing from the ask point [0.86, 0.44, 0.18] to the book's right face [0.86, 0.47, 0.10] over 2.6–3.0 with its grip
+  `0 → 1` over 2.7–3.1, so it never drops between the ask and the take. The take beat is now 2.6–3.1 with
+  `k = between(v, 2.7, 3.1)`, the hold-still beat 3.1–3.9, and the "Grip amounts" line for his left reads
+  `0 → 1` over 2.7–3.1. The goal "his left palm takes the book's right face" keeps its window t [3.3, 4.3] (it passes:
+  0u apart at every moment).
+- **F2, both `clear` goals now cover the whole loop**: `"t": [0, 8]` on "nothing passes into the girl" and "nothing
+  passes into the boy", so the stretches when each of them holds the book (her 0–4.3, his 3.0–6.8) are checked too.
+  No palm point had to move: plan-check reports no fault anywhere with the full windows.
+
+Last run, `node scripts/plan-check.mjs w1323560 plans/qwen/qplans/043-kariru/layout.json
+--goals plans/qwen/qplans/043-kariru/goals.json --times 1,2.4,3.6,5.1,6.3,7.6` — `## Goals the layout can check: 18 of
+26 PASS`, `## Faults measured over the whole loop: no measured faults at any moment`. The Goals lines:
+
+```
+  PASS the girl holds the book in her right hand from the start (t+0 to t+1.9): 8 moments, e.g. t+0: 0u apart (needs ≤ 0.06)
+  PASS she holds it out to the middle while he takes it (t+2.7 to t+3.9): 6 moments, e.g. t+2.75: 0u apart (needs ≤ 0.06)
+  PASS his left palm takes the book's right face at the middle (t+3.3 to t+4.3): 5 moments, e.g. t+3.5: 0u apart (needs ≤ 0.06)
+  PASS his right palm joins its left face at his chest (t+4.9 to t+5.4): 3 moments, e.g. t+5: 0.05u apart (needs ≤ 0.06)
+  PASS his left palm is on its right face while he reads it (t+4.9 to t+5.5): 4 moments, e.g. t+5: 0u apart (needs ≤ 0.06)
+  PASS he brings it back with his left hand still on it (t+6.1 to t+6.5): 3 moments, e.g. t+6.25: 0u apart (needs ≤ 0.06)
+  PASS he asks with both palms forward (t+1.8 to t+2.6): 4 moments, e.g. t+2: 0.03u apart (needs ≤ 0.06)
+  PASS and the other palm too (t+1.8 to t+2.6): 4 moments, e.g. t+2: 0.02u apart (needs ≤ 0.06)
+  PASS her right palm is on it again when she takes it back (t+6.1 to t+6.9): 4 moments, e.g. t+6.25: 0u apart (needs ≤ 0.06)
+  PASS the book ends in her hand where it began (t+7.6 to t+8): 2 moments, e.g. t+7.75: 0u apart (needs ≤ 0.06)
+  PASS the book shows big: 37 moments, e.g. t+0: shows 18% as big as the kanji (needs ≥ 12)
+  PASS the learner sees the red book: 37 moments, e.g. t+0: 100% visible (needs ≥ 70)
+  PASS the book's cover faces the learner: 37 moments, e.g. t+0: its top is turned 30° toward you (needs ≥ 20)
+  PASS the learner sees the girl: 37 moments, e.g. t+0: 96% visible (needs ≥ 85)
+  PASS the learner sees the boy: 37 moments, e.g. t+0: 100% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 37 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS nothing passes into the girl (t+0 to t+8): 37 moments, e.g. t+0: nothing passes into it
+  PASS nothing passes into the boy (t+0 to t+8): 37 moments, e.g. t+0: nothing passes into it
+```
+
+(The seat.jpg of this run shows the same exchange as round 1: she holds the red book at t+1.0, both palms on it at
+ t+3.6, it at his chest at t+5.1, back in her hand at t+7.6.)
