@@ -1,0 +1,23 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 7.5 min
+
+Built, checked, committed (not pushed).
+
+## What I did
+
+**`src/effects/vignettes/q-glasses-qp.js`** — the stub is now the plan's scene, beat for beat: grandpa at `0.45u` holding two `G.torus` rings (named `lensL`/`lensR`, no panes) plus one merged `frame` mesh (bridge + two temples to the ears); the glasses placed by `onEyes` copied into a scratch pose `F`, lerped from the chest pivot on the way up/down and driven by `out = 0.22 * (1 - T.on + T.off)` while on; the hands only ever `grip` the frame's outer ends (never `hold`); the glyph wobble, the two rim flashes and the loop-closing `look`/`hk`/`clear` exactly as written.
+
+**`src/effects/vcat-qw.js`** — description rewritten, cost `pdc('grandpa') + 4` → `+ 5` (it builds 17 dc).
+
+## Checks
+
+- `node --check` clean; `npm test` → `fail 0`, `recipe check ok`; cost check → `0 cost mismatches`.
+- `motion`/`check_goals`: **Snaps: none**; every beat in the plan appears in the timeline at its seconds and direction.
+- `inspect --goals --loop 8`: **12 of 14 goals PASS, no measured faults anywhere in the loop**, no bodies passing into each other, grandpa 93% visible, kanji 100%, eyes 76% through the rings, hands touching the frame's ends.
+
+## Left failing (explained in the report, not "fixed")
+
+- **`big` ≥ 5%**: the glasses show 3%. On this *word* card the kanji's box is two glyphs wide, so the same prop scores about half what it would on a kanji card; bigger rings only got 4% while making `apart` worse, at the price of sunglasses on a 0.26u face.
+- **`apart` ≥ 2**: 0.2. The rings' inner edges are 0.028u apart by the plan's own arithmetic, and widening that gap needs the lens centres off his eyes: at ±0.105u `try_value` gave `apart` 1.8 but `sees` collapsed 76% → 16% and `clear` started failing ("grandpa PASSES INTO lensR near Head"). The three goals cannot all pass; I kept the two the plan and the skill call decisive. (`read-from-the-seat`'s own default gap is 0.5, which this passes.) I did not edit the goals file.
+
+Report: `plans/qwen/done/048-megane-qplan.md`; renders in `plans/qwen/renders/045-megane*`. Nobody has tested this in a headset from here — the two things to check on device are whether the ±3° kanji wobble reads and whether the 0.035u lens flashes read at all.
