@@ -119,3 +119,61 @@ Last run, `node scripts/plan-check.mjs w1323560 plans/qwen/qplans/043-kariru/lay
 
 (The seat.jpg of this run shows the same exchange as round 1: she holds the red book at t+1.0, both palms on it at
  t+3.6, it at his chest at t+5.1, back in her hand at t+7.6.)
+## Round 3
+
+The Opus reviewer's three fixes, all applied (committed as `Qwen: 043-plan-kariru round 3`; only `plan.md` and
+`goals.json` of the three plan files changed, `layout.json` untouched):
+
+- **F1, `grip`'s middle argument is the book's middle *this frame*, not a table point.** plan.md:
+  - the `Held, never inside a fist` bullet now reads `grip(side, bookMid, toward, r, k)`;
+  - a new paragraph under the palm paragraph of the path table: "**`bookMid` is the book's middle *this frame*, never a
+    fixed point of the table.** Every `grip` call below takes `bookMid` — the book's current middle (the lerp of
+    REST → MID → CHEST on the beats that move it) — so a palm aims at the face of the book where it is now. `REST` /
+    `MID` / `CHEST` name the three points of the path and belong to the path table and the lerps, not to `grip`.";
+  - the 2.6–3.1 beat: `grip('L', bookMid, −AX, r, k)`;
+  - the 4.5–4.9 beat: `grip('R', bookMid, AX, r, k)`, `k = between(v, 4.5, 4.9)`, `bookMid` being the MID → CHEST lerp of
+    the beat above, so when the grip is full his palm is at CHEST's left face [0.72, 0.46, 0.08] — the farthest his right
+    arm reaches. That matches the goal "his right palm joins its left face at his chest" ([0.72, 0.46, 0.08], t 4.9–5.4),
+    which a literal `MID` (left face x 0.58) would have failed by 0.14u.
+- **F2, the goal "her right palm is on it again when she takes it back" now runs t [6.4, 6.9]** (was [6.1, 6.9]). Her
+  grip ramp stays `0 → 1` over 5.9–6.4 in the plan, so the builder's eased ramp is finished (and the goal is checked)
+  from 6.4, when he is about to let go — she reaches while he brings the book out and has it before he lets go.
+- **F3, the goal "he brings it back with his left hand still on it" now runs t [6.1, 6.4]** (was [6.1, 6.5]), so it ends
+  exactly where his letting-go (`1 → 0` over 6.4–6.8) begins instead of measuring a hand already on its way down.
+
+Re-ran `node scripts/plan-check.mjs w1323560 plans/qwen/qplans/043-kariru/layout.json
+--goals plans/qwen/qplans/043-kariru/goals.json --times 1,2.4,3.6,5.1,6.3,7.6`: still
+`## Goals the layout can check: 18 of 26 PASS` and `## Faults measured over the whole loop: no measured faults at any
+moment`. The two retimed goals still pass (they are blockout hands, which hold their target through the window):
+
+```
+  PASS he brings it back with his left hand still on it (t+6.1 to t+6.4): 2 moments, e.g. t+6.25: 0u apart (needs ≤ 0.06)
+  PASS her right palm is on it again when she takes it back (t+6.4 to t+6.9): 2 moments, e.g. t+6.5: 0u apart (needs ≤ 0.06)
+```
+
+Full Goals lines of this last plan-check run:
+
+```
+  PASS the girl holds the book in her right hand from the start (t+0 to t+1.9): 8 moments, e.g. t+0: 0u apart (needs ≤ 0.06)
+  PASS she holds it out to the middle while he takes it (t+2.7 to t+3.9): 6 moments, e.g. t+2.75: 0u apart (needs ≤ 0.06)
+  PASS his left palm takes the book's right face at the middle (t+3.3 to t+4.3): 5 moments, e.g. t+3.5: 0u apart (needs ≤ 0.06)
+  PASS his right palm joins its left face at his chest (t+4.9 to t+5.4): 3 moments, e.g. t+5: 0.05u apart (needs ≤ 0.06)
+  PASS his left palm is on its right face while he reads it (t+4.9 to t+5.5): 4 moments, e.g. t+5: 0u apart (needs ≤ 0.06)
+  PASS he brings it back with his left hand still on it (t+6.1 to t+6.4): 2 moments, e.g. t+6.25: 0u apart (needs ≤ 0.06)
+  PASS he asks with both palms forward (t+1.8 to t+2.6): 4 moments, e.g. t+2: 0.03u apart (needs ≤ 0.06)
+  PASS and the other palm too (t+1.8 to t+2.6): 4 moments, e.g. t+2: 0.02u apart (needs ≤ 0.06)
+  PASS her right palm is on it again when she takes it back (t+6.4 to t+6.9): 2 moments, e.g. t+6.5: 0u apart (needs ≤ 0.06)
+  PASS the book ends in her hand where it began (t+7.6 to t+8): 2 moments, e.g. t+7.75: 0u apart (needs ≤ 0.06)
+  PASS the book shows big: 37 moments, e.g. t+0: shows 18% as big as the kanji (needs ≥ 12)
+  PASS the learner sees the red book: 37 moments, e.g. t+0: 100% visible (needs ≥ 70)
+  PASS the book's cover faces the learner: 37 moments, e.g. t+0: its top is turned 30° toward you (needs ≥ 20)
+  PASS the learner sees the girl: 37 moments, e.g. t+0: 96% visible (needs ≥ 85)
+  PASS the learner sees the boy: 37 moments, e.g. t+0: 100% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 37 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS nothing passes into the girl (t+0 to t+8): 37 moments, e.g. t+0: nothing passes into it
+  PASS nothing passes into the boy (t+0 to t+8): 37 moments, e.g. t+0: nothing passes into it
+```
+
+No `motion` / `seat` / `inspect` run was possible this round either (this task writes no scene code; those tools would
+measure the card's existing scene, not this plan's blockout), and I did not open the seat.jpg: nothing moved in the
+layout, only two goal windows and prose in plan.md.
