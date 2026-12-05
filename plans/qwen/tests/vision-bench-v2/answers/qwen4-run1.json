@@ -1,0 +1,87 @@
+{
+ "W01": {
+  "answer": "fix",
+  "why": "1) standing figure stands on the shore strip, not inside the boat, so he isn't really punting; 2) the pole's lower end meets the boat's rim/hull instead of passing outside the stern into the water; 3) the seated figure sits on the boat's rim with legs dangling outside the hull rather than inside it; 4) the boat's stern overlaps the green bank slab, so it looks half-beached at the shore edge.",
+  "seconds": 8
+ },
+ "W02": {
+  "answer": "fix",
+  "why": "1) man's raised hand overlaps his head — reads as touching his head, not waving; 2) seat view: village clipped at the right frame edge and one bird cut off at the top edge; 3) seat view: people are much smaller than the glyph (about 1/3 its height)",
+  "seconds": 7
+ },
+ "W03": {
+  "answer": "fix",
+  "why": "1) Glasses are oversized: lenses cover the whole eye area and nose, reading as goggles/mask and hiding the eyes; 2) bridge between lenses is a tangled black swirl instead of a clean bar; 3) temple arms are straight sticks extending past the head sides, floating rather than reaching the ears; 4) stray glowing sphere and grey blob intrude at the left edge / bottom-left corner of the close-up frame",
+  "seconds": 5
+ },
+ "W04": {
+  "answer": "fix",
+  "why": "1. The glasses' temple bars stick straight out sideways past the head into empty air (left one clearly detached against the sky) instead of running back to the ears, so the glasses read as floating in front of the face rather than worn.",
+  "seconds": 7
+ },
+ "W05": {
+  "answer": "fix",
+  "why": "1) hat is oversized and pulled down over the eyes/face; 2) hair meshes clip through the hat, strands poking out over the brim; 3) the disc at the top of the stand's pole floats with a visible gap above the red dome, unconnected; 4) the scene (person standing idle in a hat beside a pedestal-dome) does not act out 'test; try' — nothing is being tried or tested",
+  "seconds": 11
+ },
+ "W06": {
+  "answer": "fix",
+  "why": "1) No key is visible: the prop in the hand is a flat yellow disc that reads as a plate/coin, so the meaning 'key' is not acted out; 2) the disc lies flat on an open palm instead of being gripped, with no shaft or teeth; 3) the hand and the disc are away from and below the door's knob, so nothing is inserted or turned; 4) the door frame floats with no wall or floor, a gap between leaf and frame, and the yellow light slab cuts through the right frame post; 5) the white moon/light disc sits on top of the door frame, looking like a ball balanced on the wood; 6) the man's feet are cut off with no ground contact, so he floats; 7) the kanji and story panel are cropped off at the left edge of the close view.",
+  "seconds": 7
+ },
+ "W07": {
+  "answer": "fix",
+  "why": "1. Motion discontinuity between frames 2 and 3: the head rotates sharply in 33 ms after two near-static frames (67 ms with no visible motion), creating an abrupt snap rather than a smooth eased start to the movement.",
+  "seconds": 8
+ },
+ "W08": {
+  "answer": "fix",
+  "why": "1) Umbrella canopy is offset to the left and tilted, so the person's head is not under it and rain falls on them; 2) the shaft protrudes below the fist and the grip reads as a loose hold rather than the handle in the palm",
+  "seconds": 4
+ },
+ "W09": {
+  "answer": "fix",
+  "why": "1) The key is held well below the door's knob/keyhole and away from the door face, so it lines up with nothing on the door. 2) The key points at the flat grey wall rather than at the keyhole. 3) The brown door and its frame are a detached prop: a visible gap/seam between door frame and wall, and the frame's bottom rests on nothing, so the doorway is not set into anything. 4) The wall is oversized with a hard cut top edge, making the door look pasted onto it.",
+  "seconds": 4
+ },
+ "W10": {
+  "answer": "fix",
+  "why": "1) The umbrella is held off to the person's left and does not cover them, so the 'staying dry under an umbrella' meaning is not acted out; 2) raindrops pass through and overlap the person's chest, hip and leg; 3) droplets land on the hair/face, making the person look soaked despite holding the umbrella; 4) drops appear on the canopy underside above the person's side, contradicting the shield.",
+  "seconds": 6
+ },
+ "W11": {
+  "answer": "fix",
+  "why": "1) The key is invisible — only a gold ring shows at the hip, the key body hidden behind the arm/hand, so the prop does not read as a key. 2) The door has no handle or keyhole and the key is not held toward any lock, so the key-door meaning is not acted out. 3) The white moon disc peeking over the door's top edge looks like a ball resting on the door instead of the moon in the sky.",
+  "seconds": 6
+ },
+ "W12": {
+  "answer": "fix",
+  "why": "1. The held red object is a flat disc with no brim or crown and does not read as a hat/cap — it looks like a balloon or paddle, so the scene fails to act out 帽子; 2. nobody wears a hat, missing the most direct staging of the meaning; 3. a stray clipped pink glow artifact at the left edge of the close view with no visible source; 4. the red disc is oversized (~1.5 head-heights), implausible for a hat.",
+  "seconds": 5
+ },
+ "W13": {
+  "answer": "fix",
+  "why": "1) The borrow action does not read: the man hugs the book to his own chest and the woman stands empty-armed, with no hand-over or receive between them; 2) the book is pinned against the torso by the bent arm instead of held in the hand, so no clear hand-book contact; 3) both figures float in mid-air with no ground or shadow, looking pasted onto the backdrop",
+  "seconds": 6
+ },
+ "W14": {
+  "answer": "fix",
+  "why": "1) top hat cut off by the frame edge in all four frames; 2) glasses float at chest height instead of over the eyes, leaving the eyes uncovered; 3) fists hold nothing - clear gap between hands and the glasses; 4) slight figure shift between frames with no visible cause, reading as wobble",
+  "seconds": 5
+ },
+ "W15": {
+  "answer": "ok",
+  "why": "nothing wrong",
+  "seconds": 9
+ },
+ "W16": {
+  "answer": "fix",
+  "why": "1) Both road slabs extend past the front edge of the green platform and float unsupported over empty space (visible gap/shadow under the tips); 2) the two people are near-identical clones (same build, same shirt and trousers, same pose), weakening the 'two separate things' reading",
+  "seconds": 6
+ },
+ "W17": {
+  "answer": "ok",
+  "why": "nothing wrong",
+  "seconds": 9
+ }
+}
