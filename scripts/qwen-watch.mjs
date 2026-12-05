@@ -248,6 +248,7 @@ async function localReview(name, base, c, round, plan) {
 
 let reviewOff = has('--no-review') ? 'turned off (--no-review)' : null;
 
+const SERVER_DOWN = 'waiting: the model server is not running';
 async function doPlan(name) {
   const t0 = Date.now(), base = git('rev-parse HEAD'), plan = readFileSync(`${Q}/${name}`, 'utf8'), M = modelFor(planModel(plan));
   const rec = [`# Loop: ${name}`, '', `Model: ${M.name} (${M.label}): pi ${M.pi}${M.repair ? `; repair rounds --thinking ${M.repair}` : ''}.`, '', `Started ${new Date().toISOString()} at ${base.slice(0, 7)}.`, ''];
@@ -262,6 +263,13 @@ async function doPlan(name) {
     if (Date.now() - t0 > PLAN) { outcome = `NOT DONE: the plan's ${mins(PLAN)} min are used`; break; }
     say(`## Round ${round}: Qwen ${round === 1 ? 'builds' : 'fixes'}`);
     ran++; const r = await runPi(name, round, round === 1 ? firstPrompt(name, plan) : fixPrompt(name, round, why, plan), Math.min(round === 1 ? M.first : M.later, PLAN - (Date.now() - t0)), M);
+    // the model's server isn't running (pi can't connect): no round, no report; the plan stays queued for the next pass
+    if (r.code !== 0 && r.ms < 3 * 60000 && /ECONNREFUSED|ECONNRESET|Connection error|fetch failed|ENOTFOUND/i.test(r.out)) {
+      const m = r.out.match(/[^\n]*(ECONNREFUSED|ECONNRESET|Connection error|fetch failed|ENOTFOUND)[^\n]*/i)?.[0].trim();
+      log(`${name}: pi can't reach the ${M.name} model server (${m}). Start the model's server; the plan stays queued and the watcher tries again in a minute.`);
+      try { git(`reset -q --hard ${base}`); } catch {}
+      return SERVER_DOWN;
+    }
     mkdirSync(L, { recursive: true }); mkdirSync(D, { recursive: true }); mkdirSync(LOOP, { recursive: true });
     const sfx = round > 1 ? `-r${round}` : '', status = r.timedOut ? 'timed out' : r.code ?? r.signal ?? r.error;
     writeFileSync(`${L}/${bare(name)}${sfx}.log`, `model ${M.name} (${M.label}): pi ${r.args.join(' ')}\npi exit ${status} after ${mins(r.ms)} min\n\n${r.out.trim()}\n`);
@@ -313,7 +321,7 @@ async function pass() {
   if (git('rev-parse --abbrev-ref HEAD') !== BRANCH) { git(`fetch origin ${BRANCH}`); git(`checkout ${BRANCH}`); }
   git(`pull --ff-only origin ${BRANCH}`);
   const todo = existsSync(Q) ? readdirSync(Q).filter((f) => f.endsWith('.md') && !existsSync(`${D}/${f}`)).sort() : [];
-  for (const name of todo) { log(`Qwen (${planModel(readFileSync(`${Q}/${name}`, 'utf8'))}) starts ${name}`); log(`${name}: ${await doPlan(name)}`); }
+  for (const name of todo) { log(`Qwen (${planModel(readFileSync(`${Q}/${name}`, 'utf8'))}) starts ${name}`); const o = await doPlan(name); if (o === SERVER_DOWN) return; log(`${name}: ${o}`); }
 }
 
 // Opus runs on your Claude Code login unless ANTHROPIC_API_KEY is set, which would bill the API instead
