@@ -1,0 +1,23 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 7.8 min
+
+Plan 034 is built, checked, rendered and reported. Both commits are local — **nothing pushed**.
+
+## What was built
+
+`src/effects/vignettes/q-glasses.js` (stub replaced, 68 lines): grandpa `ADULT*u` at x 0.55; one group `glasses` (pivot between the lenses) sized from `who.shape().eyes`, holding named `lenses` (two `G.torus(0.25*e.apart*hu, 0.006*hu)` at ±0.27·apart, bridge, hinges out to `e.half`) and `arms` (temples back to his ears). Worn with `onEyes(…, { out: 0.02 })` after every head move; held with `grip(side, hinge, inward, 0.01u)` so the palm rests against the hinge from outside; the group lerps/slerps between the chest hold and `onEyes`. All ten beats of the plan, loop 8. `src/effects/vcat-qw.js` untouched — its cost already matched (`701 recipes, 0 cost mismatches`).
+
+## Results
+
+- `check_goals` / inspect: **12 of 13 PASS**, **0 faults** over the whole loop, **no snaps**, code check 0 errors.
+- `npm test`: 71 pass / 0 fail, recipe check ok.
+- Every beat within 0.2 s of the plan (head lean 0.2–0.9, lift 1.57–2.6, let-go 3.0, nods 3.5–4.0 & 4.4–4.9 with the glasses following, hands back 5.2, off 6.1–6.87, still after 6.93).
+- Two rounds of fixes: the glint star (dead-centre on the lens left his eyes **34–37% seen**; moved to the ring's upper-outer edge, now **76%**).
+
+## The one FAIL, left failing on purpose
+
+`the glasses show big` (needs ≥ 3, measures 1%). The plan fixes the frame at 0.26u × 0.08u, and the metric counts **rays the thing's own pixels hit**, not its box — a wire frame hits few rays however wide it is. Proof: a `try_value` experiment with 1.6× bug-eye goggles still measured 1–2%. The plan's blockout got 4% only because its glasses are a *solid box*; passing here would need opaque lenses, which would hide his eyes. That is a plan decision, so I changed nothing and documented it.
+
+Also noted in the report: the plan's inspect command names the 032 renders dir (leftover), and the catalog line's description still mentions a little table.
+
+**Needs a human/headset:** whether the frame reads as glasses at 4.8 × 2.0 of the learner's picture, whether the temples and hand contacts look right on a moving head, and whether the 0.015u / 5–6 Hz wobble reads as "blurry" rather than sickening.
