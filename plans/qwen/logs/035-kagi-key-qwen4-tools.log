@@ -1,0 +1,23 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 27.4 min
+
+Done. Both commits are in on `claude/project-thread-qtx77d`, nothing pushed.
+
+**`8f56edb` 鍵: a man unlocks his door with a key (plan 022)**
+- `src/effects/vignettes/q-key-door.js` (115 lines, stub replaced): `hinge` → `leaf` (door + lock) so the goals' "door" is the swinging leaf; wall/frame/room-light static behind and proud of the leaf; `gold key` with its origin at the blade's tip, gripped by the **top of the bow's ring** every frame; beats `align/insert/turn/pull/lower/raise`, door `inOut(v, 2.6, 1.0, 5.4, 1.0)`, glint + click bursts.
+- `src/effects/vcat-qw.js`: cost `pdc('guy3') + 8` (built 18 dc) → `0 cost mismatches`.
+- Renders: `plans/qwen/renders/035-kagi-key-qwen4-tools{.jpg,/}`. (The plan's `--out` line names `031-kagi-key-qwen4-high`, the earlier run's folder — I used this plan's name per the README and touched nothing of that run.)
+
+**`542a240` Qwen report: 035-kagi-key-qwen4-tools**
+
+Checks (real last lines, all in the report):
+- `node --check` both files: nothing.
+- `npm test`: 71 pass / 0 fail, `content check ok`, `recipe check ok`.
+- `check-piece-costs vignette "^q-key-door$"`: `701 recipes, 0 cost mismatches`.
+- `motion` (loop 8): **Snaps: none**; door opens 2.63–3.57 / shuts 5.43–6.37, head + nod 3.6–5.4, key moves from 1.03 — every plan beat within ±0.2 s.
+- `inspect --goals … --loop 8`: **Goals 10 of 10 PASS** (hand on the key 0u, blade in the lock 0u, door swings 0.13u / 75°, nothing passes through him, 100% visible, key 2%, door 131%).
+- `seat`: kanji clear, door 92% of the kanji's height to its right, key 72–76% seen, nothing under the meaning label.
+
+Two things worth your eye:
+1. **Two deviations, both forced and re-verified with `try_value`.** The man's feet at x **0.36u** instead of 0.56u — at 0.56u `the key shows big` is 0% (his body covers it) and `nothing passes through him` FAILs at t+3.5 (his fist inside the key). The wall's right panel **0.62u** instead of 0.45u — at 0.45u the scan lists `wall SUNK INTO door (gap -0.85u)` from t+3.5 to 5.5.
+2. **Two faults left, both the lock.** `SUNK INTO gold key` at t+2 is the blade in the lock (the plan's own goal). `FLOATS ABOVE the ground line` is the support check's ray-down finding nothing under a disc fixed to a *vertical* door at y 0.44u — flush in the door it becomes `SUNK INTO mesh door (gap -0.43u)` instead, and the only fix would be moving the lock off the door, which the plan forbids. Not marked `flies`: it isn't meant to fly.
