@@ -18,10 +18,12 @@
 //   --reviewer local: a local model reviews instead of Opus (no Claude at all): pi with the model --review-model names in
 //   scripts/qwen-models.json (default: the plan's own model), the rubric plans/qwen/REVIEW-RUBRIC.md, the same tools and
 //   the same JSON verdict. A plan line "Reviewer: local" or "Reviewer: opus" wins for that plan.
+//   A queue file with a line "Task: plan" is a planning task: Qwen writes the files its "Out:" line names (a plan, goals
+//   and a layout), plan-check runs on them, and a "Blind:" line lists patterns of files Qwen may not open (logged).
 //   --calibrate plans/qwen/calibrate.json [--review-model qwen4]: test the local reviewer on old builds Opus judged, then exit.
 // A plan names its card on a line "Card: <id>" (or "(card <id>)" in its title) and may add inspect flags on a line
 // "Inspect: --loop 9". Without a card or goals file the watcher can't check goals and goes straight to the review.
-import { execSync, spawn } from 'node:child_process';
+import { execSync, spawn, spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, unlinkSync } from 'node:fs';
 import { resolve as resolvePath } from 'node:path';
 
@@ -47,6 +49,7 @@ const planModel = (plan) => plan.match(/^Model:\s*(\S+)/m)?.[1] ?? DEFAULT_MODEL
 const REVIEWER = arg('--reviewer', process.env.REVIEWER || 'opus'), REVIEW_LOCAL_MODEL = arg('--review-model', null);
 const planReviewer = (plan) => (plan.match(/^Reviewer:\s*(\S+)/m)?.[1] ?? REVIEWER).toLowerCase() === 'local' ? 'local' : 'opus';
 const WIN = process.platform === 'win32', CLAUDE = process.env.CLAUDE_CMD || findClaude(), MODEL = process.env.REVIEW_MODEL || 'opus', EFFORT = process.env.REVIEW_EFFORT || 'high';
+const SELF = new URL(import.meta.url), SELF_TEXT = readFileSync(SELF, 'utf8');
 const git = (c) => execSync(`git ${c}`, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 const log = (m) => console.log(`[${new Date().toLocaleTimeString()}] ${m}`);
 const tail = (s, n) => s.split(/\r?\n/).slice(-n).join('\n'), mins = (ms) => (ms / 60000).toFixed(1), bare = (n) => n.replace(/\.md$/, '');
@@ -103,6 +106,47 @@ const firstPrompt = (name, plan = '') => `Read plans/qwen/README.md (your standi
 const fixPrompt = (name, round, why, plan = '') => `Read plans/qwen/README.md (your standing rules), plans/qwen/CHEATSHEET.md (your tools: measure the things a FAIL names before changing a number), your skill fix-a-failing-goal${/SNAP|moves smoothly|FAIL .*\b(moves|turns|still)\b/.test(why) ? ', your skill animate-beats (a snap or a motion goal failed)' : ''}${/FAIL (nothing slides|the body works|tools go and come back)|FAIL .*(above the floor \(lowest|back-and-forth stroke|over the [a-z]+ at worst)/.test(why) ? ', your skill act-it-out (a realism check failed: it says how things are pushed, how the body joins in and how strokes come back)' : ''}${/FAIL .*(% seen|apart on the picture|overlap on the picture|under the|lined up|spread [xyz]|flat sheet)/.test(why) ? ', your skill read-from-the-seat (a seat goal failed: use the seat tool)' : ''}, and the plan plans/qwen/queue/${name}.${skillsFor(plan)} You already worked on this plan (your commits and your report plans/qwen/done/${name}, if it is there). This is round ${round}. The watcher checked your work, and this is what is still wrong:\n\n${why}\n\nFix exactly these, in the files the plan lets you change, in the plan's style. Run the checks again as the rules say (with the goals file when the plan has one). Commit the code as "Qwen: ${bare(name)} round ${round}". Then add a section "## Round ${round}" at the end of your report (create the report as the rules say if it is missing): what you changed, and the real Goals lines of your last inspect run. Commit the report. Do not push, and never edit the goals file or the plan.\n`;
 
 // the watcher's own checks, after Qwen stops: npm test, then the goals (numbers only)
+// A planning task (a queue file with "Task: plan"): Qwen writes a plan, goals and a layout for a card, as Opus does
+// (plans/haiku/PLANNING.md), and checks them with plan-check; nobody builds anything. Output: the files the task names.
+const planTaskPrompt = (name) => `Read plans/qwen/README.md (your standing rules) and then the task plans/qwen/queue/${name}, and do exactly what it says: you are the planner this time, not the builder. Write no scene code. Finish with the files the task asks for, committed. Do not push.\n`;
+// files a blind task may not open: each "Blind:" pattern (a regular expression) against every path or command Qwen used
+function peeks(sd, plan) {
+  const pats = (plan.match(/^Blind:\s*(.+)$/m)?.[1] ?? '').split(/\s*,\s*/).filter(Boolean).map((x) => new RegExp(x));
+  if (!pats.length || !existsSync(sd)) return [];
+  const hits = new Set();
+  for (const f of readdirSync(sd).filter((x) => x.endsWith('.jsonl'))) for (const l of readFileSync(`${sd}/${f}`, 'utf8').split(/\r?\n/)) {
+    let r; try { r = JSON.parse(l); } catch { continue; }
+    for (const c of r?.message?.content ?? []) if (c?.type === 'toolCall') { const a = JSON.stringify(c.arguments ?? {}); for (const p of pats) { const m = a.match(p); if (m) hits.add(m[0]); } }
+  }
+  return [...hits];
+}
+async function planTask(name, plan, M, t0, base, rec, say) {
+  say('## Qwen plans');
+  const r = await runPi(name, 1, planTaskPrompt(name), M.first, M);
+  if (r.code !== 0 && r.ms < 3 * 60000 && /ECONNREFUSED|ECONNRESET|Connection error|fetch failed|ENOTFOUND/i.test(r.out)) { try { git(`reset -q --hard ${base}`); } catch {} return SERVER_DOWN; }
+  mkdirSync(L, { recursive: true }); mkdirSync(D, { recursive: true }); mkdirSync(LOOP, { recursive: true });
+  const status = r.timedOut ? 'timed out' : r.code ?? r.signal ?? r.error;
+  writeFileSync(`${L}/${bare(name)}.log`, `model ${M.name} (${M.label}): pi ${r.args.join(' ')}\npi exit ${status} after ${mins(r.ms)} min\n\n${r.out.trim()}\n`);
+  const ss = existsSync(r.sd) ? readdirSync(r.sd).filter((f) => f.endsWith('.jsonl')).sort() : [];
+  if (ss.length) { const tm = await run(process.execPath, ['scripts/qwen-times.mjs', `${r.sd}/${ss.at(-1)}`], { ms: 60000 }); if (tm.code === 0) writeFileSync(`${L}/${bare(name)}.times.md`, `Model: ${M.name} (${M.label})\n\n${tm.out}`); }
+  rec.push(`pi (${M.name}): ${status} after ${mins(r.ms)} min.`);
+  if (!existsSync(`${D}/${name}`)) writeFileSync(`${D}/${name}`, `# NOT DONE (written by qwen-watch)\n\npi ended (${status}) after ${mins(r.ms)} min without a report. Last lines of its output:\n\n\`\`\`\n${tail(r.out, 40)}\n\`\`\`\n`);
+  commitLeftovers(`Qwen (${M.name}): ${name}: planning pi log and anything left uncommitted`);
+  const g = guard(name, base); if (g) say(`Watcher: ${g}.`);
+  const seen = peeks(r.sd, plan); say(seen.length ? `Watcher: BLIND BROKEN: Qwen opened ${seen.join(', ')}` : 'Watcher: blind kept (no forbidden file opened)');
+  // the outputs: each "Out:" path must exist (and parse, for .json); then plan-check on the layout with the goals
+  const outs = (plan.match(/^Out:\s*(.+)$/m)?.[1] ?? '').split(/\s*,\s*/).filter(Boolean), missing = [];
+  for (const f of outs) { if (!existsSync(f)) { missing.push(`${f} (missing)`); continue; } if (f.endsWith('.json')) { try { JSON.parse(readFileSync(f, 'utf8')); } catch (e) { missing.push(`${f} (not JSON: ${e.message})`); } } }
+  say(missing.length ? `Watcher: outputs wrong: ${missing.join('; ')}` : `Watcher: outputs there: ${outs.join(', ')}`);
+  const card = plan.match(/^Card:\s*(\S+)/m)?.[1], lay = outs.find((f) => /layout/.test(f) && f.endsWith('.json')), gl = outs.find((f) => /goals/.test(f) && f.endsWith('.json'));
+  if (card && lay && gl && existsSync(lay) && existsSync(gl)) {
+    const pc = await run(process.execPath, ['scripts/plan-check.mjs', card, lay, '--goals', gl], { ms: 5 * 60000 });
+    const lines = pc.out.split(/\r?\n/).filter((l) => /^\s*(PASS|FAIL|BUILD)\b|^## Goals|^\s*- t\+/.test(l)).slice(0, 60);
+    say(`plan-check (exit ${pc.code}): ${lines.filter((l) => /^\s*PASS/.test(l)).length} PASS, ${lines.filter((l) => /^\s*FAIL/.test(l)).length} FAIL, ${lines.filter((l) => /^\s*BUILD/.test(l)).length} BUILD`);
+    rec.push('```', ...lines, '```');
+  }
+  return missing.length ? `NOT DONE: ${missing.length} output${missing.length > 1 ? 's' : ''} missing or broken` : `PLANNED${seen.length ? ' (blind broken)' : ''}`;
+}
 async function check(name, plan) {
   const goals = `plans/qwen/goals/${bare(name)}.json`, card = plan.match(/^Card:\s*(\S+)/m)?.[1] ?? plan.match(/\(card (\w+)\)/)?.[1];
   const extra = (plan.match(/^Inspect:\s*(.+)$/m)?.[1] ?? '').split(/\s+/).filter(Boolean);
@@ -272,6 +316,11 @@ async function doPlan(name) {
     mkdirSync(D, { recursive: true }); writeFileSync(`${D}/${name}`, `# NOT DONE (written by qwen-watch)\n\nThe plan's model can't run: ${M.error}.\n`);
     rec[2] = `Model: ${planModel(plan)}: ${M.error}.`; outcome = `NOT DONE: ${M.error}`;
   }
+  if (!outcome && /^Task:\s*plan\b/m.test(plan)) {
+    outcome = await planTask(name, plan, M, t0, base, rec, say);
+    if (outcome === SERVER_DOWN) return SERVER_DOWN;
+    ran = 1;
+  }
   for (round = 1; !outcome; round++) {
     if (round > ROUNDS) { outcome = `NOT DONE: ${ROUNDS} Qwen rounds used`; break; }
     if (Date.now() - t0 > PLAN) { outcome = `NOT DONE: the plan's ${mins(PLAN)} min are used`; break; }
@@ -336,6 +385,12 @@ async function pass() {
   if (git('status --porcelain --untracked-files=no')) { log('the repo has uncommitted changes: skipping (commit or undo them first)'); return; }
   if (git('rev-parse --abbrev-ref HEAD') !== BRANCH) { git(`fetch origin ${BRANCH}`); git(`checkout ${BRANCH}`); }
   git(`pull --ff-only origin ${BRANCH}`);
+  // the pull brought a new watcher: run the new one in this window instead (no Ctrl+C and restart needed)
+  if (readFileSync(SELF, 'utf8') !== SELF_TEXT) {
+    log('the watcher itself was updated by the pull: restarting with the new version');
+    const r = spawnSync(process.execPath, process.argv.slice(1), { stdio: 'inherit' });
+    process.exit(r.status ?? 0);
+  }
   const todo = existsSync(Q) ? readdirSync(Q).filter((f) => f.endsWith('.md') && !existsSync(`${D}/${f}`)).sort() : [];
   for (const name of todo) { log(`Qwen (${planModel(readFileSync(`${Q}/${name}`, 'utf8'))}) starts ${name}`); const o = await doPlan(name); if (o === SERVER_DOWN) return; log(`${name}: ${o}`); }
 }
