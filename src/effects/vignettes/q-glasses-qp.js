@@ -29,10 +29,11 @@ function glassesQp(ctx, spec, stage) {
   const at = (x, y, z) => new THREE.Vector3(B.maxX + x * u, floor + y * u, z * u);
   // two round rings (no panes: a disc would dim his eyes) at the outer edges of his eyes, and ONE dark wire frame: a
   // bridge over the nose and two temples from the rings' outer edges back to his ears
-  // (the rims are as fat and as big as grandpa's own face lets them be: a thicker tube or a wider ring than this sinks
-  // into his head when they are worn or his head turns, and a rim over his eyes costs the eyes their own pixels)
-  const cx = (e.apart / 2) * gu, ro = 0.072 * gu, ex = cx + ro, half = e.half * gu, wire = 0.016 * gu, inner = cx - ro;
-  const ring = (x) => mesh(G.torus(0.055 * gu, 0.017 * gu, Math.PI * 2, x, 0, 0), solid(WIRE, 0.25));
+  // (the plan's rings: centres ±e.apart/2, radius 0.05, tube 0.013 — their inner edges are ±0.014u from the pivot, so
+  // 0.028u of air keeps them two separate lenses on the picture; fatter or wider rings sink into his head when worn,
+  // cross his eyes and cost the eyes their own pixels — the `sees` and `clear` goals measured that)
+  const cx = (e.apart / 2) * gu, ro = 0.063 * gu, ex = cx + ro, half = e.half * gu, wire = 0.016 * gu, inner = cx - ro;
+  const ring = (x) => mesh(G.torus(0.05 * gu, 0.013 * gu, Math.PI * 2, x, 0, 0), solid(WIRE, 0.25));
   const lensL = ring(-cx), lensR = ring(cx);
   lensL.name = 'lensL'; lensR.name = 'lensR';
   const frame = mesh(merge([
