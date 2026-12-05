@@ -19,6 +19,7 @@ export const EASE = {
 //   action; = u while negative), n (which loop), s (seconds since the first stroke started).
 export function acts(ctx, t, loop) {
   const start = ctx.rv.items[0]?.start ?? 0, end = ctx.rv.end, u = t - end;
+  ctx.loopSeen = loop;                                          // for scripts/motion.mjs (the seam check)
   return { setup: clamp01((t - start) / Math.max(0.01, end - start)), u, v: u < 0 ? u : u % loop, n: u < 0 ? -1 : Math.floor(u / loop), s: t - start };
 }
 
@@ -32,6 +33,15 @@ export function timeline(v, beats) {
   return out;
 }
 
+// 0 until `at`, eases up to 1 by at + dur, holds 1 until `until`, eases back to 0 by until + back: a change that comes
+// back before the loop ends (put glasses on, take them off), so the loop's end meets its start
+export const inOut = (v, at, dur, until, back = dur) => {
+  const up = clamp01((v - at) / Math.max(1e-3, dur)), down = clamp01((v - until) / Math.max(1e-3, back));
+  return Math.min(smooth(up), 1 - smooth(down));    // (no jump even when `until` comes before it is all the way up)
+};
+// a fixed "random" number in [0, 1) for thing i and use k (x, z, phase ...): the same every frame, and independent
+// for each k (never derive x, z and the phase from one number: the drops then line up)
+export const rand = (i, k = 0) => { const s = Math.sin(i * 12.9898 + k * 78.233 + 0.5) * 43758.5453; return s - Math.floor(s); };
 // 0 -> 1 -> 0 over [at, at + dur] (a squash, a flash, a jump)
 export const bump = (v, at, dur) => { const x = (v - at) / dur; return x <= 0 || x >= 1 ? 0 : Math.sin(Math.PI * x); };
 // a damped wobble that starts at `at` (an impact): amplitude 1 decaying over `dur` seconds, `hz` swings a second

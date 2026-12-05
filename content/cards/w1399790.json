@@ -8,14 +8,7 @@
   "pos": ["n", "vs", "vt"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "particles": ["dust"],
-    "emblem": "hand",
-    "backdrop": "sky:indoor",
-    "scene": ["room"]
-  },
+  "effect": {"material": "ivory", "backdrop": "sky:indoor", "vignette": {"type": "q-sweep"}},
   "sentences": [
     {
       "segments": [ { "text": "あなたの" }, { "text": "部屋", "reading": "へや" }, { "text": "を" }, { "text": "掃除", "reading": "そうじ" }, { "text": "しましたか。" } ],
