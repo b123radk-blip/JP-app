@@ -25,3 +25,7 @@ Opus: fix (list-price estimate $0.53: on a subscription it is not billed per cal
 - F2 (plans/qwen/qplans/043-kariru/goals.json, the goal 'her right palm is on it again when she takes it back', and plan.md's 5.9–6.4 beat): Her grip amount ramps 0 → 1 over 5.9–6.4, but the goal wants her palm within 0.06 of [0.58, 0.48, 0.10] from t 6.1. At 6.1 the ramp is at about 0.35 (eased), so her hand is still roughly 0.2u short and the goal fails once built. The blockout passes only because its hands jump straight to their targets. -> Set that goal's "t" to [6.4, 6.9]. Leave her ramp at 5.9–6.4, so she reaches while he brings the book out and has it before he lets go at 6.4.
 - F3 (plans/qwen/qplans/043-kariru/goals.json, the goal 'he brings it back with his left hand still on it'): Its window is t [6.1, 6.5], but the plan has his left grip go 1 → 0 over 6.4–6.8. At 6.5 his hand is already about 0.05u or more on its way to his side, right at the 0.06 limit. -> Set that goal's "t" to [6.1, 6.4], so it ends when his letting go begins. Then re-run plan-check and put the new Goals line in the report.
 
+## Round 3: Qwen fixes
+pi (qwen4, --thinking high): 0 after 0.8 min.
+Watcher's checks: npm test passed; no goals to check
+## Outcome: NOT DONE: checks pass but the 2 review calls are used (14.8 min, 2 Opus calls)

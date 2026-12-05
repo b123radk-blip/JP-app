@@ -45,3 +45,4 @@ hard one. Videos: project files qwen-loop/qwen4/*-27b-xhigh-high.mp4.
 | 2026-12-05 08:52 | 040-kariru-borrow-qwen4-touches | qwen4 | APPROVED by local qwen4 | 18/18 | 1 | 25.7 | 0 |
 | 2026-12-05 16:12 | 041-souji-sweep-real | qwen4 | APPROVED by local qwen4 | 17/17 | 2 | 46.5 | 0 |
 | 2026-12-05 17:15 | 042-plan-ike | qwen4 | APPROVED by Opus | - | 2 | 11.5 | 2 |
+| 2026-12-05 17:30 | 043-plan-kariru | qwen4 | NOT DONE | - | 3 | 14.8 | 2 |
