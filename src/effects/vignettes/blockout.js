@@ -14,9 +14,12 @@
 // degrees (a top tilted toward the learner: positive x). `h`: a model's height in u, or ADULT / TEEN / KID. A box's
 // mesh is named `name` (a model goes by its model name), so the plan's goals find it.
 // A model's `hands`: [{ "side": "R", "to": [x, y, z] or "<a thing's name>", "t": [from, to] }]: the hand reaches there
-// (two-bone IK, as the built scene would), so a reach that the arm can't make shows in the numbers.
+// (two-bone IK, as the built scene would), so a reach that the arm can't make shows in the numbers. A reach eases in over
+// the layout's `ramp` seconds (default 0.4; 0 = jump there), from the hand's last reach when one ends where it starts,
+// and eases out after its window: goals on a hand should start once it has arrived (from + ramp).
 // `clips` entries may end with "hold" ([1.5, "SitDown", "hold"]): the clip plays once and keeps its last pose.
 // `bows`: [{ "k": 0.6, "t": [from, to] }]: bends forward from the waist (model-kit bow), before the hands reach.
+// `hidden`: [[from, to], ...]: a thing out of sight then (a fish under the water, scale 0 in the built scene).
 import * as THREE from 'three';
 import { acts } from './timeline.js';
 import { actor } from './model-kit.js';
@@ -24,7 +27,8 @@ import { solidProp } from '../pieces/kit-rig.js';
 import { G } from '../pieces/shape-kit.js';
 import { ADULT, TEEN, KID } from './q-common.js';
 
-const SIZES = { ADULT, TEEN, KID }, D = Math.PI / 180, w = new THREE.Vector3();
+const SIZES = { ADULT, TEEN, KID }, D = Math.PI / 180, w = new THREE.Vector3(), w2 = new THREE.Vector3();
+const ease = (f) => (f <= 0 ? 0 : f >= 1 ? 1 : f * f * (3 - 2 * f));
 const colour = (c) => (typeof c === 'string' ? parseInt(c.replace('#', ''), 16) : c ?? 0x9aa4b0);
 
 // [x, y, z, turn] at time v from keys (held before the first and after the last)
@@ -43,7 +47,7 @@ function clipAt(th, v) {
 }
 
 function blockout(ctx, spec, stage) {
-  const u = stage.u, B = stage.box, group = new THREE.Group(), loop = spec.loop ?? 7;
+  const u = stage.u, B = stage.box, group = new THREE.Group(), loop = spec.loop ?? 7, ramp = spec.ramp ?? 0.4;
   const list = (spec.things ?? []).map((th) => {
     if (th.model) {
       const a = actor(th.model, (SIZES[th.h] ?? th.h ?? ADULT) * u);
@@ -69,17 +73,35 @@ function blockout(ctx, spec, stage) {
       for (const { th, a, obj } of list) {
         const [x, y, z, turn] = at(th, v);
         obj.position.set(B.maxX + x * u, B.minY + y * u, z * u); obj.rotation.y = (turn ?? 0) * D;
+        if (th.hidden) obj.visible = !th.hidden.some(([a, b]) => v >= a && v <= b);
       }
       group.updateWorldMatrix(true, true);
+      const target = (to, out) => {
+        const o = typeof to === 'string' && group.getObjectByName(to);
+        if (o) { o.updateWorldMatrix(true, true); new THREE.Box3().setFromObject(o).getCenter(out); return true; }
+        if (Array.isArray(to)) { group.localToWorld(out.set(B.maxX + to[0] * u, B.minY + to[1] * u, to[2] * u)); return true; }
+        return false;
+      };
       for (const { th, a } of list) {
         if (!a) continue;
         const [clip, s, hold] = clipAt(th, v); a.pose(clip, s, !hold);
         for (const b of th.bows ?? []) if (!b.t || (v >= b.t[0] && v <= b.t[1])) a.bow(b.k ?? 1);
-        for (const hd of th.hands ?? []) {
-          if (hd.t && (v < hd.t[0] || v > hd.t[1])) continue;
-          const o = typeof hd.to === 'string' && group.getObjectByName(hd.to);
-          if (o) { o.updateWorldMatrix(true, true); new THREE.Box3().setFromObject(o).getCenter(w); } else if (Array.isArray(hd.to)) group.localToWorld(w.set(B.maxX + hd.to[0] * u, B.minY + hd.to[1] * u, hd.to[2] * u)); else continue;
-          a.handTo(hd.side ?? 'R', w, 1, { out: 0.4, down: 0.6 });
+        const hs = th.hands ?? [], side = (h) => h.side ?? 'R';
+        for (const hd of hs) {
+          // a reach eases in over `ramp` seconds from the hand's last place (or the clip's pose) and eases back out
+          // after its window unless the next reach of that hand starts there: as a built scene's grip ramps do
+          const near = (x, y) => Math.abs(x - y) < 0.05 || (near0(x, loop) && near0(y, 0)) || (near0(x, 0) && near0(y, loop));
+          const near0 = (x, y) => Math.abs(x - y) < 0.05, t0 = hd.t?.[0], t1 = hd.t?.[1];
+          const others = hs.filter((h) => h !== hd && side(h) === side(hd) && h.t);
+          const whole = hd.t && near0(t0, 0) && near0(t1, loop);
+          const prev = hd.t && !whole && others.find((h) => near(h.t[1], t0));
+          const next = hd.t && !whole && others.find((h) => near(h.t[0], t1));
+          if (hd.t && (v < t0 || v > t1 + (next ? 0 : ramp))) continue;
+          const fin = hd.t && !whole && ramp > 0 ? ease(Math.min(1, (v - t0) / ramp)) : 1;
+          const k = hd.t && !whole && v > t1 ? 1 - ease((v - t1) / ramp) : prev ? 1 : fin;
+          if (!target(hd.to, w)) continue;
+          if (prev && fin < 1 && target(prev.to, w2)) w.lerpVectors(w2, w, fin);
+          a.handTo(side(hd), w, k, { out: 0.4, down: 0.6 });
         }
       }
     },

@@ -12,3 +12,5 @@ builder how to meet them. Add a verb when a card needs one and brad flags someth
 | verb | file | what it pins down |
 |---|---|---|
 | sweep | sweep.json | broom 35-60° off the floor; 3+ strokes of 0.12-0.35u out and back; dust pushed from behind, ending on the pan |
+
+`index.json` lists each verb's words (in the card's meaning or a prop's name): plan-lint then asks for the `Verb:` line and every goal of the template.

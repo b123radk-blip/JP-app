@@ -1,0 +1,189 @@
+// A plan checked against itself and against what makes a card read, before anyone builds it (scripts/plan-lint.mjs).
+// plan-check measures the layout on the real models; this reads the plan's words, goals and layout together and
+// finds what Opus kept sending back on Qwen's plans (task 042-046): goal windows that start before a hand has
+// arrived, a held thing moving with no hand on it, a loop that does not close, half the loop idle, a verb's goals
+// left out, a flat tile for a container, kit calls that do something else than the plan thinks (nod, burst, hold
+// with two hands, a.local), names the goals use that the plan never gives. Pure: lint(plan, goals, layout, opts).
+const POINTS = ['top of the head', 'head (middle)', 'eyes', 'neck', 'right shoulder', 'left shoulder', 'chest', 'hips',
+  'right knee', 'left knee', 'right foot', 'left foot', 'right hand', 'left hand'];
+const NAME_KEYS = ['visible', 'big', 'faces', 'point', 'near', 'offset', 'from', 'touches', 'by', 'moves', 'still', 'turns',
+  'tilt', 'strokes', 'in', 'of', 'clear', 'rests', 'on', 'sees', 'fits', 'count', 'under', 'spread'];
+const CONTAINER = /pan|bucket|bowl|cup|basket|tray|pot\b|bin\b|dish|vase|glass\b|box/i;
+const HELPERS = ['smooth', 'clamp01', 'inOut', 'between', 'bump', 'timeline', 'lerp', 'rand', 'pop', 'merge', 'mesh',
+  'solid', 'burst', 'many', 'wobble', 'tremble', 'flies', 'solidProp', 'poseBlend'];
+const r2 = (v) => Math.round(v * 100) / 100;
+
+// [x, y, z, turn] of a layout thing at time v (straight moves between keys, held outside them), as blockout.js does
+export function at(th, v) {
+  const k = th.keys ?? [[0, ...(th.at ?? [0.9, 0, 0]), th.turn ?? 0]];
+  if (v <= k[0][0]) return k[0].slice(1);
+  for (let i = 1; i < k.length; i++) if (v <= k[i][0]) { const f = (v - k[i - 1][0]) / Math.max(1e-6, k[i][0] - k[i - 1][0]); return k[i].slice(1).map((x, j) => k[i - 1][j + 1] + (x - k[i - 1][j + 1]) * f); }
+  return k.at(-1).slice(1);
+}
+// a layout thing's rough size [w, h, d] (box, ball, cyl)
+const size = (th) => th.box ?? (th.ball ? [2 * th.ball, 2 * th.ball, 2 * th.ball] : th.cyl ? [2 * th.cyl[0], th.cyl[1], 2 * th.cyl[0]] : [0.1, 0.1, 0.1]);
+const D = Math.PI / 180;
+const middle = (th, v) => {                       // the middle of its shape, tilted as blockout.js tilts it (about x, then z)
+  const [x, y, z] = at(th, v), h = size(th)[1] / 2, [tx, tz] = (th.tilt ?? [0, 0]).map((a) => a * D);
+  return [x - Math.sin(tz) * h, y + Math.cos(tz) * Math.cos(tx) * h, z + Math.cos(tz) * Math.sin(tx) * h];
+};
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+const span = (g, loop) => g.t ?? [0, loop];
+
+// "guy2 right hand" -> { who: 'guy2', point: 'right hand' }; a plain name -> { name }
+function split(s, models) {
+  if (typeof s !== 'string') return null;
+  const p = POINTS.find((q) => s.endsWith(` ${q}`));
+  const who = p ? s.slice(0, -p.length - 1) : s;
+  return models.includes(who) ? { who, point: p ?? null } : { name: s };
+}
+
+export function lint(plan, goals, layout, { loop: loopIn, meaning = '', verbs = {}, verbGoals = {} } = {}) {
+  const out = [], say = (level, rule, msg, fix) => out.push({ level, rule, msg, fix });
+  const things = layout?.things ?? [], models = things.filter((t) => t.model).map((t) => t.model);
+  const props = things.filter((t) => !t.model);
+  const loop = layout?.loop ?? loopIn ?? 8, ramp = layout?.ramp ?? 0.4;
+  const text = plan ?? '';
+  // the plan's code: fenced blocks, then `inline` spans line by line (a fence would shift the pairs otherwise)
+  const fenced = [...text.matchAll(/```[^\n]*\n([\s\S]*?)```/g)].map((m) => m[1]);
+  const code = [...fenced, ...text.replace(/```[\s\S]*?```/g, '').split('\n').flatMap((l) => [...l.matchAll(/`([^`]+)`/g)].map((m) => m[1]))].join('\n');
+
+  // ---- names: every name a goal uses must be given in the plan's words ----
+  const named = new Set();
+  for (const g of goals) for (const k of NAME_KEYS) {
+    for (const s of [g[k]].flat()) { const n = split(s, models); if (n?.name && !['kanji', 'ground'].includes(n.name)) named.add(n.name); }
+  }
+  for (const g of goals) for (const s of [g.apart, g.except].flat()) if (typeof s === 'string' && !models.includes(s)) named.add(s);
+  for (const n of named) {
+    if (!new RegExp(`['"\`]${n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}['"\`]`).test(text)) say('error', 'names', `the goals use "${n}" but the plan never tells the builder to name a mesh '${n}'`, `write it in the plan, e.g. \`x.name = '${n}'\``);
+  }
+
+  // ---- times: inside the loop; the loop closes ----
+  for (const g of goals) if (g.t && (g.t[1] > loop + 0.01 || g.t[0] < 0)) say('error', 'times', `goal "${g.goal}" has t ${g.t} outside the ${loop} s loop`, 'move its window inside the loop');
+  for (const th of things) {
+    const nm = th.name ?? th.model, k = th.keys;
+    if (!k) continue;
+    if (k.at(-1)[0] > loop + 0.01) say('error', 'times', `${nm} has a key at ${k.at(-1)[0]} s, past the ${loop} s loop`, 'end its keys at the loop length');
+    const a = at(th, 0), b = at(th, loop), hid = (v) => (th.hidden ?? []).some(([x, y]) => v >= x - 0.01 && v <= y + 0.01);
+    if (!(hid(0) && hid(loop)) && (dist(a, b) > 0.01 || Math.abs((a[3] ?? 0) - (b[3] ?? 0)) > 2)) say(th.model ? 'error' : 'warn', 'loop', `${nm} ends the loop at ${b.map(r2)} but starts at ${a.map(r2)}: it jumps when the loop wraps`, 'bring it back to its start before the loop ends (or, if it is out of sight at the wrap, give it `"hidden": [[from, to]]` in the layout)');
+    const c = th.clips; if (c && c.length > 1 && c[0][1] !== c.at(-1)[1]) say('warn', 'loop', `${nm} starts with clip ${c[0][1]} and ends with ${c.at(-1)[1]}: the pose snaps at the wrap`, 'end on the first clip, or blend with a.poseBlend');
+  }
+
+  // ---- clear goals over the whole loop ----
+  for (const g of goals) if (g.clear && g.t && (g.t[0] > 0.1 || g.t[1] < loop - 0.1)) say('warn', 'clear', `"${g.goal}" only covers t ${g.t}: a fist inside a held thing shows up exactly while it is held`, `use "t": [0, ${loop}] (or leave t out)`);
+
+  // ---- hands: touches, not near; goal windows after the reach has arrived ----
+  const handOf = (s) => { const n = split(s, models); return n?.who && /hand$/.test(n.point ?? '') ? { who: n.who, side: n.point.startsWith('right') ? 'R' : 'L' } : null; };
+  for (const g of goals) {
+    const thing = (s) => typeof s === 'string' && !split(s, models)?.who;
+    if ((handOf(g.point) && thing(g.near)) || (handOf(g.near) && thing(g.point)) || (handOf(g.from) && thing(g.offset))) {
+      say('error', 'grip', `"${g.goal}" checks a fist's centre near a thing: it passes while the hand misses a slanted handle or a thin edge`, `{ "touches": "${handOf(g.point) ? g.near : g.point ?? g.offset}", "by": "${g.point && handOf(g.point) ? g.point : g.near ?? g.from}", "within": 0.015 }`);
+    }
+  }
+  for (const g of goals) {
+    const h = handOf(g.by) ?? handOf(g.point) ?? handOf(g.near);
+    if (!h || !g.t) continue;
+    const m = things.find((t) => t.model === h.who), hs = (m?.hands ?? []).filter((x) => (x.side ?? 'R') === h.side);
+    if (!hs.length || hs.some((x) => !x.t)) continue;
+    const there = hs.map((x) => {
+      const prev = x.t[0] < 0.05 || hs.some((y) => y !== x && Math.abs(y.t[1] - x.t[0]) < 0.05);
+      return [x.t[0] + (prev ? 0 : ramp), x.t[1]];
+    });
+    const covered = (v) => there.some(([a, b]) => v >= a - 0.01 && v <= b + 0.01);
+    const bad = []; for (let v = g.t[0]; v <= g.t[1] + 1e-6; v += 0.05) if (!covered(v)) bad.push(r2(v));
+    if (bad.length) say('error', 'reach', `"${g.goal}" (t ${g.t}) needs ${h.who}'s ${h.side === 'R' ? 'right' : 'left'} hand there at ${bad[0]}${bad.length > 1 ? `-${bad.at(-1)}` : ''} s, but the layout's reach is not there yet (a grip eases in over about ${ramp} s) or has let go`, `start the goal ${ramp} s after the reach starts, end it when the reach ends, or move the reach`);
+  }
+
+  // ---- a held thing moves only with a hand on it ----
+  const reaches = things.filter((t) => t.model).flatMap((m) => (m.hands ?? []).map((h) => ({ ...h, who: m.model, side: h.side ?? 'R' })));
+  const chained = (h) => !h.t || h.t[0] < 0.05 || reaches.some((y) => y !== h && y.who === h.who && y.side === h.side && y.t && Math.abs(y.t[1] - h.t[0]) < 0.05);
+  const arrived = (h) => (h.t ? [h.t[0] + (chained(h) ? 0 : ramp), h.t[1]] : [0, loop]);
+  const prevOf = (h) => h.t && reaches.find((y) => y !== h && y.who === h.who && y.side === h.side && y.t && Math.abs(y.t[1] - h.t[0]) < 0.05);
+  const aim = (h, v) => {                         // where the hand aims at v: eased from the last reach as blockout.js does
+    const p = prevOf(h), f = h.t ? Math.min(1, Math.max(0, (v - h.t[0]) / ramp)) : 1, e = f * f * (3 - 2 * f);
+    return p && Array.isArray(p.to) && Array.isArray(h.to) && f < 1 ? p.to.map((x, i) => x + (h.to[i] - x) * e) : h.to;
+  };
+  const onIt = (h, th, v) => {
+    const [a, b] = arrived(h); if (v < a - 0.01 || v > b + 0.01) return false;
+    const to = aim(h, v); return to === th.name || (Array.isArray(to) && dist(to, middle(th, v)) < Math.max(...size(th)) / 2 + 0.12);
+  };
+  for (const th of props) {
+    if (th.flies || !th.keys) continue;
+    const ever = reaches.some((h) => [0, 0.25, 0.5, 0.75, 1].some((f) => { const v = h.t ? h.t[0] + f * (h.t[1] - h.t[0]) : f * loop; return h.to === th.name || (Array.isArray(h.to) && dist(h.to, middle(th, v)) < Math.max(...size(th)) / 2 + 0.12); }));
+    if (!ever) continue;
+    const free = [];
+    for (let v = 0; v < loop - 0.05; v += 0.05) if (!(th.hidden ?? []).some(([x, y]) => v + 0.025 >= x && v + 0.025 <= y) && dist(middle(th, v), middle(th, v + 0.05)) > 0.002 && !reaches.some((h) => onIt(h, th, v + 0.025))) free.push(v);
+    const spans = [];
+    for (const v of free) { const l = spans.at(-1); if (l && v - l[1] < 0.06) l[1] = v + 0.05; else spans.push([v, v + 0.05]); }
+    const why = (v) => {
+      const near = reaches.filter((h) => { const [a, b] = arrived(h); return v >= a - 0.01 && v <= b + 0.01 && Array.isArray(aim(h, v)); })
+        .map((h) => `${h.who} ${h.side === 'R' ? 'right' : 'left'} hand ${r2(dist(aim(h, v), middle(th, v)))}u away`);
+      return near.length ? near.join(', ') : 'no hand reach is on yet';
+    };
+    if (spans.length) say('error', 'unheld', `${th.name} moves with no hand on it: ${spans.slice(0, 3).map(([a, b]) => `${r2(a)}-${r2(b)} s (${why(a + 0.025)})`).join('; ')}`, `a reach's \`to\` is where the hand stays for its whole window (easing there over its first ${ramp} s, unless the hand's last reach ends where it starts), not where it ends up: key the hand to follow the thing (\`to\`: '${th.name}'), or start the move after the grip is on`);
+  }
+
+  // ---- story: something happens most of the time ----
+  const busy = [];
+  for (let v = 0; v < loop - 0.05; v += 0.05) {
+    const moving = things.some((th) => { const a = at(th, v), b = at(th, v + 0.05); return dist(a, b) > 0.001 || Math.abs(a[3] - b[3]) > 0.2; })
+      || reaches.some((h) => h.t && [h.t[0], h.t[1]].some((e) => e >= v && e < v + 0.05 + ramp && e > 0.05 && e < loop - 0.05))
+      || things.some((th) => (th.clips ?? []).slice(1).some((c) => c[0] >= v && c[0] < v + 0.05));
+    busy.push(moving);
+  }
+  let run = 0, longest = 0, from = 0, best = 0;
+  for (let i = 0; i < 2 * busy.length; i++) { if (!busy[i % busy.length]) { run++; if (run > longest) { longest = run; best = from; } } else { run = 0; from = i + 1; } }
+  longest = Math.min(longest, busy.length);
+  if (longest * 0.05 > 0.35 * loop) say('warn', 'idle', `nothing in the layout moves for ${r2(longest * 0.05)} s of the ${loop} s loop (from ${r2((best * 0.05) % loop)} s): a learner who looks then sees no meaning`, 'spread the action over the loop (slower or more beats), keep the rest to about 1-1.5 s');
+
+  // ---- verbs: an action's template goals ----
+  for (const [verb, { words }] of Object.entries(verbs)) {
+    const line = text.match(/^Verb:\s*(.+)$/m)?.[1] ?? '';
+    const uses = new RegExp(`\\b${verb}\\b`, 'i').test(line) || words.some((w) => meaning.toLowerCase().includes(w.toLowerCase()) || new RegExp(w, 'i').test(props.map((p) => p.name).join(' ')));
+    if (!uses) continue;
+    if (!new RegExp(`\\b${verb}\\b`, 'i').test(line)) say('error', 'verb', `this card ${verb}s but the plan has no \`Verb: ${verb}\` line`, `add the line and copy plans/qwen/verbs/${verb}.json into the goals`);
+    for (const vg of verbGoals[verb] ?? []) {
+      const kind = ['tilt', 'strokes', 'in', 'moves', 'turns', 'still'].find((k) => vg[k]);
+      if (kind && !goals.some((g) => g[kind])) say('error', 'verb', `the ${verb} template's goal "${vg.goal}" (${kind}) is missing`, 'copy it with your names and beats; if the scene cannot meet it, the scene is not yet doing the verb');
+    }
+  }
+
+  // ---- seen from the seat ----
+  if (!goals.some((g) => g.big)) say('error', 'big', 'no `big` goal: nothing makes sure the thing that carries the meaning shows big enough', 'add { "big": "<the key thing>", "min": 8 } (15+ for the main object)');
+  for (const g of goals) if (g.big && (g.min ?? 0) < 5) say('warn', 'big', `"${g.goal}" asks only ${g.min}% of the kanji's size: a couple of pixels from the seat`, 'use at least 5 (a held prop about 8, the main thing 15+)');
+  for (const m of models) if (!goals.some((g) => g.visible === m)) say('warn', 'visible', `no \`visible\` goal for ${m}`, `{ "visible": "${m}", "min": 85 }`);
+  if (/\.onEyes\(|glasses|spectacles|goggles/i.test(text) && !goals.some((g) => g.sees && /eyes/.test(g.sees))) say('error', 'worn', 'something sits over the eyes but no `sees: "<who> eyes"` goal', '{ "sees": "<who> eyes", "min": 60 } while it is worn');
+  if (/\.wear\(|\bhat\b|\bcap\b|helmet/i.test(text) && !goals.some((g) => g.fits)) say('error', 'worn', 'something is worn on a head but there is no `fits` goal', '{ "fits": "<hat>", "on": "<who>", "min": 90 }');
+  for (const th of props) {
+    const [w, h, d] = size(th);
+    if (CONTAINER.test(th.name ?? '') && (h < 0.04 || h < 0.15 * Math.min(w, d))) say('warn', 'container', `${th.name} is ${r2(w)} x ${h} x ${r2(d)}: a flat tile, not a ${th.name}, from the seat`, 'give it walls (a floor plate, a back and two low sides, a handle) and say so in the plan');
+  }
+  for (const m of code.matchAll(/G\.torus\(\s*([\d.]+)\s*\*\s*(gu|u)\s*,\s*([\d.]+)\s*\*\s*(gu|u)/g)) {
+    if (+m[3] < 0.01) say('warn', 'thin', `G.torus tube ${m[3]} * ${m[4]} is under 0.01u thick: about 2 px from the seat`, 'make wire 0.011-0.015u thick');
+  }
+  for (const m of text.matchAll(/radius\s+`?([\d.]+)\s*\*\s*(gu|u)`?/g)) if (+m[1] < 0.01) say('warn', 'thin', `a tube of radius ${m[1]} * ${m[2]} is under 0.01u: about 2 px from the seat`, 'use 0.011u or more');
+
+  // ---- kit calls that do something else than they seem ----
+  if (/\.nod\(/.test(code)) say('warn', 'kit', 'a.nod(k, t) is turn(Head, 0.28 k max(0, sin 7t)): with t = v the nod depends on the seconds and can be ~0', "nod your own way: a.turn('Head', 0.25 * inOut(v, a, 0.15, b, 0.15)) — try it with kit-try");
+  for (const m of code.matchAll(/burst\(\s*([\d.]+)\s*\*\s*u/g)) say('error', 'kit', `burst(${m[1]} * u) passes ${m[1]} as u, and its size s (0.2) multiplies that: a ${r2(0.2 * m[1] * 1000) / 1000}u speck`, 'burst(u, { s: 0.035 }) is 0.035u wide');
+  const holds = [...code.matchAll(/hold\(\s*(\w+)\s*,\s*['"]?(\w+)/g)];
+  const twoHands = holds.some((m) => holds.some((n) => n[1] === m[1] && n[2] !== m[2])) || (holds.length && /hold\([^)]*\bside\b/.test(code) && /both hands|each hand|both 'R' and 'L'/i.test(text));
+  if (twoHands) say('error', 'kit', 'hold(prop, side, ...) puts the prop\'s middle against that palm: called for both hands, the second call wins and the prop jumps into one hand', 'place a two-hand prop yourself (its position and turn every frame) and use grip for both hands');
+  if (/\.local\([^)]*\*\s*u\b/.test(code)) say('error', 'kit', 'a.local(x, y, z) is in the person\'s own heights (1 = their height), not u', 'write a.local(0, 0.55, 0.2) for chest height, not 0.55 * u');
+  if (((code.match(/G\.poly\(/g) ?? []).length >= 2 || /G\.poly`? tubes/.test(text)) && !/merge\(/.test(text)) say('warn', 'kit', 'several G.poly tubes but the plan never says to merge them: each is a draw call and a separate name', "mesh(merge([a, b, c]), solid(color)) from shape-kit.js");
+  const lines = text.split('\n'), imports = lines.flatMap((l, i) => {
+    if (!/import/i.test(l)) return [];
+    const out = [l]; for (let j = i + 1; j < lines.length && lines[j].trim() && !/^\s*[-*#|]/.test(lines[j]); j++) out.push(lines[j]);
+    return out;
+  }).join(' ');
+  if (imports) for (const h of HELPERS) if (new RegExp(`(^|[^.\\w])${h}\\(`).test(code) && !new RegExp(`\\b${h}\\b`).test(imports)) say('warn', 'imports', `the plan uses ${h}() but its imports never name it`, `add ${h} to the imports line (and where it comes from)`);
+  if (/flies/.test(text)) {
+    for (const th of props.filter((t) => t.flies)) for (const o of props.filter((t) => !t.flies && t !== th)) {
+      for (let v = 0; v <= loop; v += 0.1) {
+        const a = middle(th, v), b = middle(o, v), sa = size(th), sb = size(o);
+        if ([0, 1, 2].every((i) => Math.abs(a[i] - b[i]) < (sa[i] + sb[i]) / 2 - 0.03)) { say('warn', 'flies', `${th.name} (flies) is inside ${o.name}'s box at ${r2(v)} s: flies only skips the floating check, PASSES INTO still counts`, `keep it 0.02u clear of ${o.name}, or say in the plan why it is not inside`); break; }
+      }
+    }
+  }
+  return out;
+}

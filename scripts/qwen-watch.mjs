@@ -108,7 +108,8 @@ const fixPrompt = (name, round, why, plan = '') => `Read plans/qwen/README.md (y
 // the watcher's own checks, after Qwen stops: npm test, then the goals (numbers only)
 // A planning task (a queue file with "Task: plan"): Qwen writes a plan, goals and a layout for a card, as Opus does
 // (plans/haiku/PLANNING.md), and checks them with plan-check; nobody builds anything. Output: the files the task names.
-const planTaskPrompt = (name) => `Read plans/qwen/README.md (your standing rules) and then the task plans/qwen/queue/${name}, and do exactly what it says: you are the planner this time, not the builder. Write no scene code. Finish with the files the task asks for, committed. Do not push.\n`;
+const planTaskPrompt = (name) => `Read plans/qwen/README.md (your standing rules), then the skill plan-a-card (how to plan, the checks, and the kit facts plans got wrong before), then the task plans/qwen/queue/${name}, and do exactly what it says: you are the planner this time, not the builder. Write no scene code. Try any kit call you are unsure of with scripts/kit-try.mjs (tool kit_try). Before you commit, \`node scripts/plan-lint.mjs <your plan.md>\` (tool plan_lint) must show 0 errors and plan-check no FAIL. Finish with the files the task asks for, committed. Do not push.\n`;
+const planFixPrompt = (name, why) => `Round 2 of the planning task plans/qwen/queue/${name} (read it again; the skill plan-a-card too). The watcher checked your files and found these problems:\n\n${why}\n\nFix the plan, goals and layout (all three must keep agreeing), run plan-lint and plan-check again until plan-lint shows 0 errors and plan-check no FAIL, update your report, and commit. Write no scene code. Do not push.\n`;
 // files a blind task may not open: each "Blind:" pattern (a regular expression) against every path or command Qwen used
 function peeks(sd, plan) {
   const pats = (plan.match(/^Blind:\s*(.+)$/m)?.[1] ?? '').split(/\s*,\s*/).filter(Boolean).map((x) => new RegExp(x));
@@ -122,7 +123,7 @@ function peeks(sd, plan) {
 }
 async function planTask(name, plan, M, t0, base, rec, say) {
   say('## Qwen plans');
-  const r = await runPi(name, 1, planTaskPrompt(name), M.first, M);
+  let r = await runPi(name, 1, planTaskPrompt(name), M.first, M);
   if (r.code !== 0 && r.ms < 3 * 60000 && /ECONNREFUSED|ECONNRESET|Connection error|fetch failed|ENOTFOUND/i.test(r.out)) { try { git(`reset -q --hard ${base}`); } catch {} return SERVER_DOWN; }
   mkdirSync(L, { recursive: true }); mkdirSync(D, { recursive: true }); mkdirSync(LOOP, { recursive: true });
   const status = r.timedOut ? 'timed out' : r.code ?? r.signal ?? r.error;
@@ -139,12 +140,37 @@ async function planTask(name, plan, M, t0, base, rec, say) {
   for (const f of outs) { if (!existsSync(f)) { missing.push(`${f} (missing)`); continue; } if (f.endsWith('.json')) { try { JSON.parse(readFileSync(f, 'utf8')); } catch (e) { missing.push(`${f} (not JSON: ${e.message})`); } } }
   say(missing.length ? `Watcher: outputs wrong: ${missing.join('; ')}` : `Watcher: outputs there: ${outs.join(', ')}`);
   const card = plan.match(/^Card:\s*(\S+)/m)?.[1], lay = outs.find((f) => /layout/.test(f) && f.endsWith('.json')), gl = outs.find((f) => /goals/.test(f) && f.endsWith('.json'));
-  if (card && lay && gl && existsSync(lay) && existsSync(gl)) {
-    const pc = await run(process.execPath, ['scripts/plan-check.mjs', card, lay, '--goals', gl], { ms: 5 * 60000 });
-    const lines = pc.out.split(/\r?\n/).filter((l) => /^\s*(PASS|FAIL|BUILD)\b|^## Goals|^\s*- t\+/.test(l)).slice(0, 60);
-    say(`plan-check (exit ${pc.code}): ${lines.filter((l) => /^\s*PASS/.test(l)).length} PASS, ${lines.filter((l) => /^\s*FAIL/.test(l)).length} FAIL, ${lines.filter((l) => /^\s*BUILD/.test(l)).length} BUILD`);
-    rec.push('```', ...lines, '```');
+  const md = outs.find((f) => f.endsWith('.md'));
+  // plan-check (the layout on the real models) and plan-lint (the plan against itself); one fix round if either complains
+  const verify = async () => {
+    const probs = [];
+    if (card && lay && gl && existsSync(lay) && existsSync(gl)) {
+      const pc = await run(process.execPath, ['scripts/plan-check.mjs', card, lay, '--goals', gl], { ms: 5 * 60000 });
+      const lines = pc.out.split(/\r?\n/).filter((l) => /^\s*(PASS|FAIL|BUILD)\b|^## Goals|^\s*- t\+/.test(l)).slice(0, 60);
+      say(`plan-check (exit ${pc.code}): ${lines.filter((l) => /^\s*PASS/.test(l)).length} PASS, ${lines.filter((l) => /^\s*FAIL/.test(l)).length} FAIL, ${lines.filter((l) => /^\s*BUILD/.test(l)).length} BUILD`);
+      rec.push('```', ...lines, '```');
+      probs.push(...lines.filter((l) => /^\s*FAIL/.test(l)).map((l) => `plan-check ${l.trim()}`));
+    }
+    if (md && existsSync(md)) {
+      const pl = await run(process.execPath, ['scripts/plan-lint.mjs', md, ...(gl ? ['--goals', gl] : []), ...(lay ? ['--layout', lay] : [])], { ms: 60000 });
+      const ls = pl.out.split(/\r?\n/).filter((l) => /^(ERROR|WARN) |^ {4}-> |^plan-lint:/.test(l));
+      say(`plan-lint: ${ls.at(-1)?.replace(/^plan-lint:\s*/, '') ?? `exit ${pl.code}`}`);
+      rec.push('```', ...ls, '```');
+      ls.forEach((l, i) => { if (/^ERROR /.test(l)) probs.push(`plan-lint ${l}${/^ {4}->/.test(ls[i + 1] ?? '') ? `\n${ls[i + 1]}` : ''}`); });
+    }
+    return probs;
+  };
+  let probs = await verify();
+  if (probs.length && !missing.length && !process.env.QWEN_PLAN_ONE_ROUND) {
+    say(`## Round 2: Qwen fixes ${probs.length} problem${probs.length > 1 ? 's' : ''}`);
+    r = await runPi(name, 2, planFixPrompt(name, probs.join("\n")), M.first, M);
+    rec.push(`pi round 2 (${M.name}): ${r.timedOut ? 'timed out' : r.code ?? r.signal ?? r.error} after ${mins(r.ms)} min.`);
+    commitLeftovers(`Qwen (${M.name}): ${name}: planning round 2 and anything left uncommitted`);
+    const g2 = guard(name, base); if (g2) say(`Watcher: ${g2}.`);
+    const seen2 = peeks(r.sd, plan); if (seen2.length) { seen.push(...seen2); say(`Watcher: BLIND BROKEN in round 2: ${seen2.join(', ')}`); }
+    probs = await verify();
   }
+  if (probs.length) return `NEEDS OPUS: ${probs.length} problem${probs.length > 1 ? 's' : ''} left (plan-check / plan-lint)`;
   return missing.length ? `NOT DONE: ${missing.length} output${missing.length > 1 ? 's' : ''} missing or broken` : `PLANNED${seen.length ? ' (blind broken)' : ''}`;
 }
 async function check(name, plan) {
@@ -176,7 +202,7 @@ const checkText = (c) => [c.testOk ? 'npm test: passed' : `npm test FAILED:\n\`\
   c.goalsOk == null ? '' : `${c.goalsLine}\n${c.goalLines.join('\n')}${c.inspectTail ? `\n\`\`\`\n${c.inspectTail}\n\`\`\`` : ''}`].filter(Boolean).join('\n\n');
 
 // files neither agent may change: the plan, its goals, and the measuring code
-const PROTECTED = (name) => [`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/lib/realism.mjs', 'plans/qwen/verbs/sweep.json', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts'];
+const PROTECTED = (name) => [`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/lib/realism.mjs', 'plans/qwen/verbs/sweep.json', 'plans/qwen/verbs/index.json', 'scripts/plan-lint.mjs', 'scripts/lib/plan-lint.mjs', 'scripts/plan-check.mjs', 'scripts/kit-try.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts'];
 function guard(name, base) {
   const changed = PROTECTED(name).filter((f) => { try { return git(`diff --name-only ${base} -- "${f}"`) !== ''; } catch { return false; } });
   if (!changed.length) return '';

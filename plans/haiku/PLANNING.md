@@ -39,6 +39,9 @@ So every plan's layout is measured first:
    the layout fails is a plan mistake: never hand it to a builder.
 5. Copy the checked numbers into the plan's words, and name the layout file in the plan, so the builder starts from
    numbers that are known to work.
+6. **Run** `node scripts/plan-lint.mjs <plan.md> --goals <goals> --layout <layout>` until it shows 0 errors (the plan's
+   words, goals and layout agree; reaches ease in over 0.4 s, so hand goals start then; the kit calls do what the words
+   say: try any you are unsure of with `scripts/kit-try.mjs`). The skill `scripts/pi/skills/plan-a-card` sums it up.
 
 Layouts from batch 1, as examples: `h8-hosoi-v1.json` (the gap too narrow: the man passes into both walls),
 `h4-kimeru-v1.json` (the girl hidden behind the table, the cakes seen from below) and `h4-kimeru-v2.json` (lower table,
