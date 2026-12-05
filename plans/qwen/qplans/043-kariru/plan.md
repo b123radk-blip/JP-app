@@ -44,7 +44,7 @@ give-back are what make it borrowing and not a hand-over: the book ends where it
   red spine at its left edge, and a thin gold bar #d8a838 across the front cover. It shows 18% as big as the kanji.
 - Both people are 0.93u tall (measured: hips 0.28, chest 0.46, shoulders 0.55, top 0.93, one arm 0.28 so a hand reaches up
   to about 0.83). They stand 0.5 apart, which is more than their two widths (0.37 each): no body passes into the other.
-- **Held, never inside a fist.** The book is held against a palm with `grip(side, MID, toward, r, k)`, `r = 0.09 * u` (half
+- **Held, never inside a fist.** The book is held against a palm with `grip(side, bookMid, toward, r, k)`, `r = 0.09 * u` (half
   its width) and `toward` pointing from the hand into the book: her right palm against its **left** face (`toward` = the
   book's +x), his left palm against its **right** face (`toward` = its −x), his right palm against its left face. Get the
   book's own +x each frame from its position (`AX`), never from a world axis you wrote once.
@@ -65,6 +65,11 @@ the book's middle height; the goals allow 0.06u. While the book moves, its palm 
 book from the hand, or move the hand and keep the grip): never a fist inside the book, and never the book sliding in the air
 while the hand stays.
 
+**`bookMid` is the book's middle *this frame*, never a fixed point of the table.** Every `grip` call below takes
+`bookMid` — the book's current middle (the lerp of REST → MID → CHEST on the beats that move it) — so a palm aims at the
+face of the book where it is now. `REST` / `MID` / `CHEST` name the three points of the path and belong to the path table
+and the lerps, not to `grip`.
+
 ## Timing (loop 8 s; nothing moves while the strokes draw: `const v = A.u < 0 ? 0 : A.v`)
 
 Both stand `Idle` (`who.pose('Idle', t)` first, every frame, before any gesture).
@@ -76,13 +81,15 @@ Both stand `Idle` (`who.pose('Idle', t)` first, every frame, before any gesture)
 - 1.9–2.7 **she holds it out**: the book moves REST → MID (`lerp` on a `timeline` beat `offer: [1.9, 0.8]`), her palm still
   on its left face.
 - 2.6–3.1 **his left palm takes its right face**: his left hand stays forward and `lerp`s from the ask point
-  [0.86, 0.44, 0.18] to the book's right face [0.86, 0.47, 0.10] over 2.6–3.0, `grip('L', MID, −AX, r, k)` with
+  [0.86, 0.44, 0.18] to the book's right face [0.86, 0.47, 0.10] over 2.6–3.0, `grip('L', bookMid, −AX, r, k)` with
   `k = between(v, 2.7, 3.1)`: it never drops to his side between the ask and the take. Both hold it.
 - 3.1–3.9 they both hold it still in the middle (the moment a child reads as "she gives it to him").
 - 3.9–4.3 **she lets go**: her grip amount `1 → 0` over 3.9–4.3; her hand then falls back to her side (Idle takes over).
 - 4.3–4.9 **he draws it in to his chest**: MID → CHEST, with his chest turning a little into it
   (`turn('Torso', -0.12 * k)`: the effort rule wants the body in a long carry of a held thing).
-- 4.5–4.9 his right palm joins its left face (`grip('R', MID, AX, r, k)`, `k = between(v, 4.5, 4.9)`).
+- 4.5–4.9 his right palm joins its left face (`grip('R', bookMid, AX, r, k)`, `k = between(v, 4.5, 4.9)`), `bookMid` being
+  the MID → CHEST lerp of the beat above, so when the grip is full his palm is at CHEST's left face [0.72, 0.46, 0.08] —
+  the farthest his right arm reaches.
 - 4.9–5.5 **he reads it**: the book holds still at CHEST while his head tips down to it
   (`inOut(v, 4.9, 0.3, 5.4, 0.3)`, `turn('Head', 0.3 * k)`).
 - 5.5–6.1 **he brings it back out**: CHEST → MID, with his left hand; his right hand lets go (its grip 1 → 0 over 5.4–5.7)
