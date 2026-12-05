@@ -1,0 +1,204 @@
+# Inspection of card w1399790
+
+## Goals: 6 of 6 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the broom's head is on the floor while it pushes (t+1.1 to t+1.5): 1 moments, e.g. t+1.5: at [0.49, 0.03, 0.24] from 0,0,0
+  PASS the broom's head is on the floor in the last push (t+4.1 to t+4.5): 1 moments, e.g. t+4.5: at [0.41, 0.03, 0.24] from 0,0,0
+  PASS nothing passes through him (broom outside his body; his hands against the handle, not in it): 17 moments, e.g. t+0: nothing passes into it
+  PASS the learner sees him: 17 moments, e.g. t+0: 98% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 17 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the dust ends in the pan (t+5 to t+5.2): 1 moments, e.g. t+5: at [0, 0, 0] from dustpan
+
+## The whole loop, every 0.5 s from t+0 to t+7.5 (numbers only; the T ids differ from moment to moment)
+
+  no measured faults at any moment
+
+## t+0.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model guy2: size 0.36 x 0.93 x 0.32, centre [0.61, 0.46, 0.08], bottom 0, top 0.92
+  T2 mesh handle (beige #c8a070): size 0.03 x 0.59 x 0.23, centre [0.58, 0.33, 0.14], bottom 0.04, top 0.63
+  T3 mesh bristles (yellow #d8b040): size 0.07 x 0.07 x 0.22, centre [0.57, 0.03, 0.24], bottom 0, top 0.07
+  T4 mesh dustpan (blue/blue #2a5aa0/#3070c0): size 0.29 x 0.14 x 0.2, centre [0.22, 0.07, 0.28], bottom 0, top 0.14
+  T5 pool grey #8a8070: size 0.37 x 0.06 x 0.33, centre [0.47, 0.03, 0.25], bottom 0, top 0.06
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model guy2: touches the ground line (bottom of the kanji)
+  T2 mesh handle (beige #c8a070): carried or worn by T1 model guy2 (it moves with them: check it sits right in the close-ups)
+  T3 mesh bristles (yellow #d8b040): carried or worn by T1 model guy2 (it moves with them: check it sits right in the close-ups)
+  T4 mesh dustpan (blue/blue #2a5aa0/#3070c0): touches the ground line (bottom of the kanji)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model guy2 right hand at [0.59,0.43,0.09]: nearest own body part chest 0.11u away; nearest other thing T2 mesh handle (beige #c8a070) 0u away (inside its box: touching or passing through)
+  T1 model guy2 left hand at [0.63,0.35,0.18]: nearest own body part hips 0.18u away; nearest other thing T2 mesh handle (beige #c8a070) 0.04u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model guy2: 98% visible (2% behind the dust); shows 45% as big as the kanji
+  the bristles (1 piece): 65% visible (35% behind the dust); shows 2% as big as the kanji; its top turned -3° toward you (0 = edge-on, 90 = facing you)
+  the dustpan (1 piece): 90% visible (10% behind the dust); shows 4% as big as the kanji; its top turned 16° toward you (0 = edge-on, 90 = facing you)
+  the dust (2 pieces): 91% visible (9% behind T1 model guy2); shows 6% as big as the kanji; its top turned -3° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+1.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model guy2: size 0.49 x 0.88 x 0.39, centre [0.55, 0.43, 0.11], bottom 0, top 0.87
+  T2 mesh handle (beige #c8a070): size 0.03 x 0.59 x 0.23, centre [0.5, 0.33, 0.14], bottom 0.04, top 0.63
+  T3 mesh bristles (yellow #d8b040): size 0.07 x 0.07 x 0.22, centre [0.49, 0.03, 0.24], bottom 0, top 0.07
+  T4 mesh dustpan (blue/blue #2a5aa0/#3070c0): size 0.29 x 0.14 x 0.2, centre [0.22, 0.07, 0.28], bottom 0, top 0.14
+  T5 pool grey #8a8070: size 0.37 x 0.06 x 0.33, centre [0.39, 0.03, 0.25], bottom 0, top 0.06
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model guy2: touches the ground line (bottom of the kanji)
+  T2 mesh handle (beige #c8a070): carried or worn by T1 model guy2 (it moves with them: check it sits right in the close-ups)
+  T3 mesh bristles (yellow #d8b040): carried or worn by T1 model guy2 (it moves with them: check it sits right in the close-ups)
+  T4 mesh dustpan (blue/blue #2a5aa0/#3070c0): is on T1 model guy2 (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model guy2 right hand at [0.52,0.43,0.09]: nearest own body part neck 0.15u away; nearest other thing T2 mesh handle (beige #c8a070) 0u away
+  T1 model guy2 left hand at [0.55,0.34,0.19]: nearest own body part left shoulder 0.22u away; nearest other thing T2 mesh handle (beige #c8a070) 0.04u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model guy2: 98% visible (2% behind the dust); shows 47% as big as the kanji
+  the bristles (1 piece): 59% visible (41% behind the dust); shows 1% as big as the kanji; its top turned -3° toward you (0 = edge-on, 90 = facing you)
+  the dustpan (1 piece): 73% visible (27% behind the dust); shows 3% as big as the kanji; its top turned 16° toward you (0 = edge-on, 90 = facing you)
+  the dust (2 pieces): 90% visible (10% behind T1 model guy2); shows 6% as big as the kanji; its top turned -3° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+3 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model guy2: size 0.39 x 0.92 x 0.32, centre [0.59, 0.46, 0.09], bottom 0, top 0.92
+  T2 mesh handle (beige #c8a070): size 0.03 x 0.59 x 0.23, centre [0.46, 0.33, 0.14], bottom 0.04, top 0.63
+  T3 mesh bristles (yellow #d8b040): size 0.07 x 0.07 x 0.22, centre [0.45, 0.03, 0.24], bottom 0, top 0.07
+  T4 mesh dustpan (blue/blue #2a5aa0/#3070c0): size 0.29 x 0.14 x 0.2, centre [0.22, 0.07, 0.28], bottom 0, top 0.14
+  T5 pool grey #8a8070: size 0.37 x 0.06 x 0.33, centre [0.35, 0.03, 0.25], bottom 0, top 0.06
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model guy2: touches the ground line (bottom of the kanji)
+  T2 mesh handle (beige #c8a070): carried or worn by T1 model guy2 (it moves with them: check it sits right in the close-ups)
+  T3 mesh bristles (yellow #d8b040): carried or worn by T1 model guy2 (it moves with them: check it sits right in the close-ups)
+  T4 mesh dustpan (blue/blue #2a5aa0/#3070c0): touches the ground line (bottom of the kanji)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model guy2 right hand at [0.48,0.44,0.09]: nearest own body part right shoulder 0.19u away; nearest other thing T2 mesh handle (beige #c8a070) 0.01u away
+  T1 model guy2 left hand at [0.51,0.35,0.18]: nearest own body part chest 0.23u away; nearest other thing T2 mesh handle (beige #c8a070) 0.04u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model guy2: 98% visible (2% behind the dust, 0% behind the dustpan); shows 49% as big as the kanji
+  the bristles (1 piece): 59% visible (32% behind the dust, 9% behind the dustpan); shows 1% as big as the kanji; its top turned -3° toward you (0 = edge-on, 90 = facing you)
+  the dustpan (1 piece): 76% visible (24% behind the dust); shows 3% as big as the kanji; its top turned 16° toward you (0 = edge-on, 90 = facing you)
+  the dust (2 pieces): 89% visible (11% behind T1 model guy2); shows 5% as big as the kanji; its top turned -3° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+5.8 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model guy2: size 0.38 x 0.93 x 0.33, centre [0.61, 0.46, 0.08], bottom 0, top 0.92
+  T2 mesh handle (beige #c8a070): size 0.03 x 0.61 x 0.14, centre [0.51, 0.37, 0.15], bottom 0.07, top 0.68
+  T3 mesh bristles (yellow #d8b040): size 0.07 x 0.07 x 0.22, centre [0.5, 0.06, 0.22], bottom 0.03, top 0.1
+  T4 mesh dustpan (blue/blue #2a5aa0/#3070c0): size 0.29 x 0.14 x 0.2, centre [0.22, 0.07, 0.28], bottom 0, top 0.14
+  T5 pool grey #8a8070: size 0.31 x 0.01 x 0.27, centre [0.25, 0.03, 0.25], bottom 0.02, top 0.03
+  T6 mesh yellow #ffe060: size 0.11 x 0.13 x 0.02, centre [0.28, 0.14, 0.27], bottom 0.07, top 0.21
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model guy2: touches the ground line (bottom of the kanji)
+  T2 mesh handle (beige #c8a070): carried or worn by T1 model guy2 (it moves with them: check it sits right in the close-ups)
+  T3 mesh bristles (yellow #d8b040): carried or worn by T1 model guy2 (it moves with them: check it sits right in the close-ups)
+  T4 mesh dustpan (blue/blue #2a5aa0/#3070c0): touches the ground line (bottom of the kanji)
+  T6 mesh yellow #ffe060: in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model guy2 right hand at [0.53,0.48,0.13]: nearest own body part neck 0.17u away; nearest other thing T2 mesh handle (beige #c8a070) 0.01u away
+  T1 model guy2 left hand at [0.56,0.38,0.2]: nearest own body part chest 0.22u away; nearest other thing T2 mesh handle (beige #c8a070) 0.04u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model guy2: 100% visible; shows 48% as big as the kanji
+  the bristles (1 piece): 100% visible; shows 2% as big as the kanji; its top turned -3° toward you (0 = edge-on, 90 = facing you)
+  the dustpan (1 piece): 100% visible; shows 4% as big as the kanji; its top turned 16° toward you (0 = edge-on, 90 = facing you)
+  the dust (2 pieces): 100% visible; shows 4% as big as the kanji; its top turned -3° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+7.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model guy2: size 0.37 x 0.92 x 0.32, centre [0.6, 0.46, 0.09], bottom 0, top 0.92
+  T2 mesh handle (beige #c8a070): size 0.03 x 0.59 x 0.23, centre [0.58, 0.33, 0.14], bottom 0.04, top 0.63
+  T3 mesh bristles (yellow #d8b040): size 0.07 x 0.07 x 0.22, centre [0.57, 0.03, 0.24], bottom 0, top 0.07
+  T4 mesh dustpan (blue/blue #2a5aa0/#3070c0): size 0.29 x 0.14 x 0.2, centre [0.22, 0.07, 0.28], bottom 0, top 0.14
+  T5 pool grey #8a8070: size 0.34 x 0.03 x 0.3, centre [0.47, 0.03, 0.25], bottom 0.01, top 0.05
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model guy2: touches the ground line (bottom of the kanji)
+  T2 mesh handle (beige #c8a070): carried or worn by T1 model guy2 (it moves with them: check it sits right in the close-ups)
+  T3 mesh bristles (yellow #d8b040): carried or worn by T1 model guy2 (it moves with them: check it sits right in the close-ups)
+  T4 mesh dustpan (blue/blue #2a5aa0/#3070c0): touches the ground line (bottom of the kanji)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model guy2 right hand at [0.59,0.43,0.09]: nearest own body part chest 0.1u away; nearest other thing T2 mesh handle (beige #c8a070) 0u away (inside its box: touching or passing through)
+  T1 model guy2 left hand at [0.63,0.35,0.19]: nearest own body part hips 0.18u away; nearest other thing T2 mesh handle (beige #c8a070) 0.03u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model guy2: 100% visible (0% behind the dust); shows 46% as big as the kanji
+  the bristles (1 piece): 91% visible (9% behind the dust); shows 2% as big as the kanji; its top turned -3° toward you (0 = edge-on, 90 = facing you)
+  the dustpan (1 piece): 100% visible; shows 4% as big as the kanji; its top turned 16° toward you (0 = edge-on, 90 = facing you)
+  the dust (2 pieces): 92% visible (8% behind T1 model guy2); shows 5% as big as the kanji; its top turned -3° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/039-souji-sweep-qwen4-touches/overview.jpg
+    1. the whole scene from front, t+0.5 (t0.5-scene-front.jpg)
+    2. the whole scene from right, t+0.5 (t0.5-scene-right.jpg)
+    3. what the learner sees, t+0.5 (t0.5-learner.jpg)
+    4. the whole scene from front, t+1.5 (t1.5-scene-front.jpg)
+    5. the whole scene from right, t+1.5 (t1.5-scene-right.jpg)
+    6. what the learner sees, t+1.5 (t1.5-learner.jpg)
+    7. the whole scene from front, t+3 (t3-scene-front.jpg)
+    8. the whole scene from right, t+3 (t3-scene-right.jpg)
+    9. what the learner sees, t+3 (t3-learner.jpg)
+    10. the whole scene from front, t+5.8 (t5.8-scene-front.jpg)
+    11. the whole scene from right, t+5.8 (t5.8-scene-right.jpg)
+    12. what the learner sees, t+5.8 (t5.8-learner.jpg)
+  plans/qwen/renders/039-souji-sweep-qwen4-touches/overview-2.jpg
+    13. the whole scene from front, t+7.5 (t7.5-scene-front.jpg)
+    14. the whole scene from right, t+7.5 (t7.5-scene-right.jpg)
+    15. what the learner sees, t+7.5 (t7.5-learner.jpg)
+  plans/qwen/renders/039-souji-sweep-qwen4-touches/held.jpg
+    1. mesh handle (beige #c8a070): carried or worn by model guy2 (it moves with them: check it sits right in the close-ups) (from front, t+0.5) (held-1-front-t0.5.jpg)
+    2. mesh handle (beige #c8a070): carried or worn by model guy2 (it moves with them: check it sits right in the close-ups) (from left, t+0.5) (held-2-left-t0.5.jpg)
+    3. mesh handle (beige #c8a070): carried or worn by model guy2 (it moves with them: check it sits right in the close-ups) (from right, t+0.5) (held-3-right-t0.5.jpg)
+    4. mesh bristles (yellow #d8b040): carried or worn by model guy2 (it moves with them: check it sits right in the close-ups) (from front, t+0.5) (held-4-front-t0.5.jpg)
+    5. mesh bristles (yellow #d8b040): carried or worn by model guy2 (it moves with them: check it sits right in the close-ups) (from left, t+0.5) (held-5-left-t0.5.jpg)
+    6. mesh bristles (yellow #d8b040): carried or worn by model guy2 (it moves with them: check it sits right in the close-ups) (from right, t+0.5) (held-6-right-t0.5.jpg)
+    7. mesh dustpan (blue/blue #2a5aa0/#3070c0): is on model guy2 (worn or held: check it sits right in the close-ups) (from front, t+1.5) (held-7-front-t1.5.jpg)
+    8. mesh dustpan (blue/blue #2a5aa0/#3070c0): is on model guy2 (worn or held: check it sits right in the close-ups) (from left, t+1.5) (held-8-left-t1.5.jpg)
+    9. mesh dustpan (blue/blue #2a5aa0/#3070c0): is on model guy2 (worn or held: check it sits right in the close-ups) (from right, t+1.5) (held-9-right-t1.5.jpg)
+  (no fault close-ups: no measured faults)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1399790 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
