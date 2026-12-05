@@ -157,3 +157,118 @@ recipe check ok
 - One number worth flagging, not a fault: at t+2.6, while the glasses are still sliding onto his nose, only 2% of his
   eyes show (the wire crosses them for a moment); from t+3.0 (worn) it is 76%, which is what the `sees` goal window
   measures.
+## Round 3
+
+The watcher's round-3 list named the same two seat goals again (`big` t+2.2-3, `apart` t+2.2-3.7). I measured both
+ceilings this round and restored the plan's exact ring geometry; the two goals still FAIL, and the numbers below show
+they cannot pass together with the goals that do pass, on this word card and this model. I did not game them (the
+fix-a-failing-goal skill: "a goal that fights the plan's own numbers … leave these failing … explain them in the
+report with the numbers. Don't spend rounds on them", and the README's "if something in it looks impossible or wrong,
+don't improvise").
+
+### What I changed
+
+- **`src/effects/vignettes/q-glasses-qp.js`** — the rings go back to the plan's exact `G.torus(0.05 * gu, 0.013 * gu)`
+  and `ro = 0.063 * gu` (round 1 had fattened them to 0.055/0.017 and `ro = 0.072` chasing `big`; that chase measured
+  4% at t+2.5 and never reached 5, and it left the rings nearly touching: inner edges only 0.0126u apart). With the
+  plan's numbers every derived value is the plan's again: `ex` = 0.1278u (the grip ends and temple starts on the
+  rings' outer edges, the plan's "0.128u"), `inner` = ±0.0144u (the plan's "inner edges at ±0.014u … 0.028u of air
+  between them"). The comment block now says why the rims stay this size (fatter or wider rings sink into his head
+  when worn, cross his eyes and cost the eyes their pixels — measured below). Nothing else in the file changed.
+- Effect on the goals: `apart` now reports the lenses as **apart 0.2-0.3** on the picture instead of overlapping by
+  the same amount — the two rings are genuinely two lenses with air between them, the plan's stated design — and
+  grandpa's `visible` rose 91% → 93%. `big` reads 3% instead of 4% at t+2.5 (3% at t+3 either way). Both still FAIL;
+  everything else still PASSes, no faults, no snaps.
+
+### Why `apart` (min 2) cannot pass while the glasses are on his face
+
+`apart` measures the gap between the two lens **boxes on the 0-100 picture**, in % of its height (`gap()` in
+`scripts/lib/seat.mjs`). The lens centres are fixed by the model's eyes (`e.apart` 0.158 heights = 0.142u), which at
+the face's depth project to **2.4-2.5 picture units apart** (seat at t+3: lensL box x 72-74.5, lensR 74.4-76.9). The
+gap can never exceed that centre distance minus the boxes' widths, so with the plan's rings (each ~2.3 units wide) the
+ceiling is ~0.2-0.3 — exactly what it measures. For a gap of 2 the rings would have to be ≤ 0.4 units wide (sub-pixel
+dots, not spectacles), and then `big` (≥ 5% at t+3) fails outright because the glasses' box shrinks to the frame.
+Widening the centres instead was tried twice and breaks the goals that do pass:
+
+- this round, `try_value` `cx = 0.115 * gu` (0.104u, 1.46x the eye spacing): `apart` 0.2 → **1.3** (still short of 2),
+  but `sees` 76% → **20%** ("covered by lensL, lensR" at all 5 moments) and `clear` → FAIL ("model grandpa PASSES
+  INTO mesh lensR … 18 skin points inside it, near the bones Head", t+3 to t+5). 16 of 18 → 14 of 18.
+- round 1, centres at ±0.105u: `apart` **1.8**, `sees` **16%**, `clear` FAIL.
+
+And the window (2.2-3.7) overlaps the worn window (3.0-3.7), which `point` (≤ 0.09 from his eyes), `still` and `sees`
+make mandatory — so the "in front of his face" part of the window cannot carry the gap either. For reference, the
+`read-from-the-seat` skill's own bar for "two things read as one blob" is a gap of **0.5**, which this scene now
+clears; the goal's 2 was computed as if 0.028u of air were 2 picture units (it is ~0.56, and the boxes are inflated
+further still by projection).
+
+### Why `big` (min 5) cannot pass while the rings are on his face
+
+`big` is the glasses' box area as % of the **whole kanji box** — on this word card two glyphs side by side,
+35.5 x 22.5 = 799 picture units², so every prop scores half of what it would on a single-kanji card. ≥ 5% needs the
+glasses' box ≥ ~40 units². The rings that pass `clear`, `sees` and `point` while worn cap the box at ~7.1 x 4.1 ≈ 29
+(3.7%, reported 4% at t+2.5 in front of the face, 3% worn at t+3, where the glasses are ~0.2u farther from the eye).
+This round, `try_value` with fatter rings (`G.torus(0.062 * gu, 0.017 * gu)`, outer radius 0.071u — past `e.half`):
+still **4% at t+2.5 and 3% at t+3**, no faults, but `apart` worsened (overlap 0.5). To reach 5% worn the rings would
+have to span ~0.5u on a 0.29u-wide face — rings beside and beyond his head, which is what `clear` (lensR into the
+head) and the plan's own "the lenses right over his eyes" forbid. The plan's notes show where min 5 came from:
+"grandpa renders at only about 31% of the kanji's size … (the `big` goal is ≥ 5 for this reason)" — against a single
+glyph's box (17.7 x 22.5 ≈ 398) the plan's glasses are 29/398 ≈ **7.3%**, which passes; against the word card's two
+glyphs the same glasses are 3.6%. The goal is a single-kanji number on a two-glyph card.
+
+The two goals also fight each other at t+3.0: `big` wants bigger rings, `apart` wants smaller or further-apart ones,
+and `sees`/`clear`/`point` want them exactly the plan's size over his eyes. No geometry satisfies all four at once.
+
+### Checks (the real last lines of each, this round)
+
+- `node --check src/effects/vignettes/q-glasses-qp.js`: nothing printed.
+- `npm test`:
+```
+ℹ tests 75
+ℹ pass 74
+ℹ fail 0
+content check ok: 855 cards (282 kanji, 573 words), 1 enabled deck(s), 1670 audio clips
+deck n5: 855 recipes (573 words), 0 cards with no recipe yet (default animation)
+  0 pair(s) at or above 0.72
+recipe check ok
+```
+- `node scripts/check-piece-costs.mjs vignette "^q-glasses-qp$"`: `707 recipes, 0 cost mismatches`
+- `motion` (loop 8): Snaps `none: everything moves smoothly, through the wrap and the strokes finishing`; the beat
+  timeline is unchanged from round 1 and matches the plan's beats (up 1.4-1.93 moves up 0.21/toward you 0.13; on
+  2.27-2.83 moves away 0.18; hands drop 3.03-3.5; head turns + nod 3.7-4.6; hands back and off/down 4.6-6.27, down
+  0.22; head turns 6.3-6.7).
+- `node scripts/orbit.mjs w1577670 --times 0.5,2.6,3.4,5 --out plans/qwen/renders/045-megane.jpg`: wrote the sheet.
+- `node scripts/inspect.mjs w1577670 --goals … --loop 8 --times 0.5,1.8,2.6,3.2,3.9,5,6.6 --out plans/qwen/renders/045-megane`
+  (exit 0; report and pictures in `plans/qwen/renders/045-megane/`).
+
+### Goals (pasted from the last inspect run)
+
+```
+## Goals: 5 of 6 PASS
+  PASS the learner sees grandpa: 21 moments, e.g. t+0: 93% visible (needs ≥ 80)
+  PASS the learner sees the kanji: 21 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS he holds the glasses in front of his chest at the start (t+0 to t+1.3): 3 moments, e.g. t+0: at [-0.03, 0.03, 0.14] from grandpa chest
+  FAIL the glasses show big while he holds them in front of his face (t+2.2 to t+3): fails at t+2.5 to t+3 of 3 moments; t+2.5: shows 3% as big as the kanji (needs ≥ 5)
+  PASS the glasses are right over his eyes while he wears them (t+3 to t+4.5): 6 moments, e.g. t+3: 0u apart (needs ≤ 0.09)
+  PASS nothing passes into grandpa (the glasses on his face are his): 21 moments, e.g. t+0: nothing passes into it
+```
+(`check_goals`, which also runs the motion, seat and code checks: 16 of 18 PASS — the motion goals 7/7, the seat goals
+4/5 with `apart` the one FAIL, the code check 0 errors 0 warnings, no whole-loop faults, no snaps.)
+
+### Inspection and render
+
+`No measured faults.` over the whole loop (every 0.5 s); `faults.jpg` empty. T1 grandpa touches the ground line;
+T2 frame, T3 lensL, T4 lensR are on him (worn or held); bodies passing into things: none; the right hand is 0.02u and
+the left 0.03u from the frame, and `seat` says both palms are touching (114 and 46 of 475 skin points within 0.01u) —
+the glasses rest against the palms, not inside the fists. From the seat: grandpa 93% visible, the kanji 100%, the
+glasses 91% visible. In `held-1-front-t0.5.jpg` the close-up reads clearly as spectacles: two round rings with air
+between them, the bridge over the nose, both fists at the frame's ends. The learner's views (t+1.8: two rings held up
+in front of his face; t+3.2-3.9: on his face; t+5: coming off squared to you; t+6.6: back at his chest) read as 眼鏡,
+and the kanji's wobble is visible between t+0.5 and t+6.6 (±3°, which `motion` does not track).
+
+### What I ask of Opus
+
+The two goals are plan numbers that do not hold on a two-glyph word card and on this model's fixed eye spacing. If
+they matter, they need re-writing in the goals file (which I must not edit): `big` min ~3.5-4 for a word card, or the
+denominator stated per glyph; `apart` min ~0.5 (the skill's blob bar), which the plan's own rings now clear. If the
+min 2 for `apart` is really wanted, the design has to change (the rings cannot sit on his eyes at that scale), and
+that is a new plan, not a repair.
