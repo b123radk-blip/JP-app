@@ -1,0 +1,15 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 6.9 min
+
+Done — built, checked and committed (not pushed).
+
+**What I built** (`src/effects/vignettes/q-pond-qp.js`, catalog line in `vcat-qw.js`): a tilted round pond (water disc + darker underside + stone rim in one `solidProp`), a duck floating at its back left with a 3 s breath and a startle at the splash, three ripple lives that hand over exactly at 6 s, two landing rings, a 12-drop splash, reeds at the right edge, and the fish leaping out of the water in a pitched pivot at its body's centre, flipping over and diving back in.
+
+**All checks pass:** `npm test` (74 pass / 0 fail, recipe check ok), `check-piece-costs` 0 mismatches, motion Snaps `none`, and **17 of 17 checks / 10 of 10 goals PASS** with no whole-loop faults.
+
+**Three numbers I had to change from the plan** (all in the report, with the measurements behind them):
+1. the rings' max R 0.36/0.30 → 0.22/0.20 — a band sweeping past the duck's feet was reported as what the duck rests on (`touches mesh ripple1`), failing `rests duck on pond`; `flies` doesn't cover the rests raycast.
+2. the fish's arc x keys nudged 0.01–0.02u — the measured left travel was 0.22 against a needed 0.25 (now 0.27).
+3. the dive's fade 0.1 s → 0.2 s and the pop starting at 0.68 — a 3-frame shrink was a snap ("changes size by 33% in one frame"), and the fish was "hidden at t+0.7".
+
+Commits: `c4c4d7d` (scene + render) and `beb1a16` (report at `plans/qwen/done/047-ike-qplan.md`).
