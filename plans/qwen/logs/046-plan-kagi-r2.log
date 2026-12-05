@@ -1,0 +1,13 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.7 min
+
+Round 2 is done. Summary of what I did for F1:
+
+**Changes (exactly the reviewer's fix list):**
+- `plans/qwen/qplans/046-kagi/plan.md` — the insert beat and the "key's whole path" line: (0.81, 0.55, 0.22) → **(0.81, 0.55, 0.25)**, so the key's tip sits at z 0.025 (on the door's front face, 0.02 inside the plate — within the plan's own "at most 0.02 inside" limit).
+- `plans/qwen/qplans/046-kagi/layout.json` — the key keys at t 1.8 and t 2.6 now end in **0.25** instead of 0.22.
+- `plans/qwen/qplans/046-kagi/goals.json` — `nothing passes into the key` now excepts `["guy3", "lock"]`; `the key goes into the keyhole` min lowered to **0.08** (the key now moves only 0.09 away).
+
+**Check:** `plan-check.mjs w1260490 ... --loop 8` → exit 0, **10 of 16 PASS**, including `nothing passes into the key` (33 moments, clean). `his right hand is at the lock` measures 0.22u — under 0.3, so `within` stayed at 0.3 as the reviewer allowed. The whole-loop faults are only the three documented blockout artifacts (fist inside key = blockout reach, floating lock and mid-swing lock-in-door = the loose lock box).
+
+**Commits:** `ba2cc7c Qwen: 046-plan-kagi round 2` (the three plan files) and `6e5fbc2 Qwen report: 046-plan-kagi round 2` (report with a `## Round 2` section pasting the real Goals lines and noting plan.md's summary still quotes round 1's 0.19u, now 0.22u). Not pushed.
