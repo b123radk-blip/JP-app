@@ -18,7 +18,8 @@
 // the layout's `ramp` seconds (default 0.4; 0 = jump there), from the hand's last reach when one ends where it starts,
 // and eases out after its window: goals on a hand should start once it has arrived (from + ramp).
 // `clips` entries may end with "hold" ([1.5, "SitDown", "hold"]): the clip plays once and keeps its last pose.
-// `bows`: [{ "k": 0.6, "t": [from, to] }]: bends forward from the waist (model-kit bow), before the hands reach.
+// `bows`: [{ "k": 0.6, "t": [from, to] }]: bends forward from the waist (model-kit bow), before the hands reach; it
+// eases in and out over the ramp inside its window.
 // `hidden`: [[from, to], ...]: a thing out of sight then (a fish under the water, scale 0 in the built scene).
 // Real shapes: `"make": "<code>"` builds a thing from kit code (THREE, G, solidProp, merge, mesh, solid, many, K = ready
 // props, u, D) and returns it, e.g. a key lying along z: "return solidProp([[G.box(0.03*u, 0.03*u, 0.36*u, 0, 0, -0.18*u),
@@ -47,9 +48,10 @@ const colour = (c) => (typeof c === 'string' ? parseInt(c.replace('#', ''), 16) 
 // [x, y, z, turn] at time v from keys (held before the first and after the last)
 function at(th, v) {
   const k = th.keys ?? [[0, ...(th.at ?? [0.9, 0, 0]), th.turn ?? 0]];
-  if (v <= k[0][0]) return k[0].slice(1);
-  for (let i = 1; i < k.length; i++) if (v <= k[i][0]) { const f = (v - k[i - 1][0]) / Math.max(1e-6, k[i][0] - k[i - 1][0]); return k[i].slice(1).map((x, j) => k[i - 1][j + 1] + (x - k[i - 1][j + 1]) * f); }
-  return k.at(-1).slice(1);
+  const pad = (r) => [r[1] ?? 0, r[2] ?? 0, r[3] ?? 0, r[4] ?? 0, r[5] ?? 0, r[6] ?? 0];   // keys may leave out turn, pitch, roll
+  if (v <= k[0][0]) return pad(k[0]);
+  for (let i = 1; i < k.length; i++) if (v <= k[i][0]) { const f = (v - k[i - 1][0]) / Math.max(1e-6, k[i][0] - k[i - 1][0]), a = pad(k[i - 1]), b = pad(k[i]); return b.map((x, j) => a[j] + (x - a[j]) * f); }
+  return pad(k.at(-1));
 }
 // a model's clip at time v: [name, seconds into it, hold (play once, keep the last pose)]
 function clipAt(th, v) {
@@ -100,7 +102,15 @@ function blockout(ctx, spec, stage) {
     group.add(holder);
     return { th, a, obj, holder };
   });
-  group.userData.blockout = list;   // for scripts/plan-check.mjs (model sizes)
+  // a reach's target in world space: a thing's middle (by name) or a point in u
+  const target = (to, out) => {
+    const o = typeof to === 'string' && group.getObjectByName(to);
+    if (o) { o.updateWorldMatrix(true, true); new THREE.Box3().setFromObject(o).getCenter(out); return true; }
+    if (Array.isArray(to)) { group.localToWorld(out.set(B.maxX + to[0] * u, B.minY + to[1] * u, to[2] * u)); return true; }
+    return false;
+  };
+  group.userData.blockout = list;   // for scripts/plan-check.mjs (model sizes, reaches)
+  group.userData.target = target;
   return {
     group,
     step(t) {
@@ -113,29 +123,29 @@ function blockout(ctx, spec, stage) {
         if (th.hidden) obj.visible = !th.hidden.some(([a, b]) => v >= a && v <= b);
       }
       group.updateWorldMatrix(true, true);
-      const target = (to, out) => {
-        const o = typeof to === 'string' && group.getObjectByName(to);
-        if (o) { o.updateWorldMatrix(true, true); new THREE.Box3().setFromObject(o).getCenter(out); return true; }
-        if (Array.isArray(to)) { group.localToWorld(out.set(B.maxX + to[0] * u, B.minY + to[1] * u, to[2] * u)); return true; }
-        return false;
-      };
       for (const { th, a } of list) {
         if (!a) continue;
         const [clip, s, hold] = clipAt(th, v); a.pose(clip, s, !hold);
-        for (const b of th.bows ?? []) if (!b.t || (v >= b.t[0] && v <= b.t[1])) a.bow(b.k ?? 1);
+        for (const b of th.bows ?? []) {                 // a bow eases in and out over the ramp, like a built one
+          if (b.t && (v < b.t[0] || v > b.t[1])) continue;
+          const whole = !b.t || (b.t[0] < 0.05 && b.t[1] > loop - 0.05), f = whole || ramp <= 0 ? 1 : Math.min(ease((v - b.t[0]) / ramp), ease((b.t[1] - v) / ramp));
+          a.bow((b.k ?? 1) * f);
+        }
         const hs = th.hands ?? [], side = (h) => h.side ?? 'R';
         for (const hd of hs) {
           // a reach eases in over `ramp` seconds from the hand's last place (or the clip's pose) and eases back out
           // after its window unless the next reach of that hand starts there: as a built scene's grip ramps do
-          const near = (x, y) => Math.abs(x - y) < 0.05 || (near0(x, loop) && near0(y, 0)) || (near0(x, 0) && near0(y, loop));
           const near0 = (x, y) => Math.abs(x - y) < 0.05, t0 = hd.t?.[0], t1 = hd.t?.[1];
+          const near = (x, y) => near0(x, y) || (near0(x, loop) && near0(y, 0)) || (near0(x, 0) && near0(y, loop));
           const others = hs.filter((h) => h !== hd && side(h) === side(hd) && h.t);
           const whole = hd.t && near0(t0, 0) && near0(t1, loop);
           const prev = hd.t && !whole && others.find((h) => near(h.t[1], t0));
           const next = hd.t && !whole && others.find((h) => near(h.t[0], t1));
-          if (hd.t && (v < t0 || v > t1 + (next ? 0 : ramp))) continue;
-          const fin = hd.t && !whole && ramp > 0 ? ease(Math.min(1, (v - t0) / ramp)) : 1;
-          const k = hd.t && !whole && v > t1 ? 1 - ease((v - t1) / ramp) : prev ? 1 : fin;
+          // a reach from the loop's start is there from the start; one chained to the next lasts until the next begins
+          const atStart = hd.t && near0(t0, 0) && !prev, end = next ? Math.max(t1, next.t[0]) : t1 + ramp;
+          if (hd.t && (v < t0 || v > end)) continue;
+          const fin = hd.t && !whole && !atStart && ramp > 0 ? ease(Math.min(1, (v - t0) / ramp)) : 1;
+          const k = hd.t && !whole && !next && v > t1 ? 1 - ease((v - t1) / ramp) : prev || atStart ? 1 : fin;
           if (!target(hd.to, w)) continue;
           if (prev && fin < 1 && target(prev.to, w2)) w.lerpVectors(w2, w, fin);
           a.handTo(side(hd), w, k, { out: 0.4, down: 0.6 });

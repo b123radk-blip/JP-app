@@ -3,6 +3,7 @@
 // and turned, where each prop ended up, how big it is, and how far it is from each hand. For planners (Opus or Qwen):
 // check a gesture, a grip or a prop size before writing it into a plan. ~3 s.
 // Usage: node scripts/kit-try.mjs --who grandpa --step "a.pose('Idle', t); a.nod(1, v);" --times 4,4.2
+//        node scripts/kit-try.mjs --file try.json [--times 1,2] [--snap 5.4]  (--snap: what jumps in one frame at a beat change)
 //        node scripts/kit-try.mjs --file try.json [--times 1,2]       (try.json: { who, h, at, turn, setup, step, base })
 //   --setup: code run once (make props: p.cup = solidProp([[G.cyl(0.04*u, 0.04*u, 0.1*u), 0xffffff]]); p.cup.name = 'cup';
 //            group.add(p.cup);), --step: code run every frame (v: seconds into the loop, t: the card's clock),
@@ -23,8 +24,9 @@ const f = arg('--file') ? JSON.parse(readFileSync(arg('--file'), 'utf8')) : {};
 const spec = { type: 'kit-try', loop: Number(arg('--loop', f.loop ?? 8)), who: arg('--who', f.who ?? null), h: arg('--h', f.h ?? 'ADULT'),
   at: arg('--at') ? arg('--at').split(',').map(Number) : f.at ?? [0.7, 0, 0], turn: Number(arg('--turn', f.turn ?? 0)), setup: arg('--setup', f.setup ?? ''), step: arg('--step', f.step ?? '') };
 if (!isNaN(Number(spec.h))) spec.h = Number(spec.h);
-const base = arg('--base', f.base ?? (spec.step.match(/a\.pose\([^;]*\);?/)?.[0] ?? "a.pose('Idle', t);"));
-const times = arg('--times', f.times ?? '1').split(',').map(Number), card = arg('--card', 'w1577670');
+const base = spec.who ? arg('--base', f.base ?? (spec.step.match(/a\.pose\([^;]*\);?/)?.[0] ?? "a.pose('Idle', t);")) : '';
+const snapAt = arg('--snap') ? arg('--snap').split(',').map(Number) : [];
+const times = [...arg('--times', f.times ?? (snapAt.length ? '' : '1')).split(',').filter(Boolean).map(Number), ...snapAt.flatMap((x) => [x - 1 / 60, x + 1 / 60])], card = arg('--card', 'w1577670');
 const r2 = (v) => Math.round(v * 1000) / 1000, deg = (a, b) => Math.round(2 * Math.acos(Math.min(1, Math.abs(a[3] * b[3] + a[4] * b[4] + a[5] * b[5] + a[6] * b[6]))) * 180 / Math.PI);
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
@@ -43,7 +45,7 @@ async function run(step) {
   return { ...r, errs: kitError ? [`your ${kitError}`, ...errs] : errs };
 }
 try {
-  const [W, Bs] = [await run(spec.step), await run(base)];
+  const [W, Bs] = [await run(spec.step), base ? await run(base) : { samples: [], tracks: [] }];
   if (W.error) { console.log(`ERROR in your code: ${W.error}`); process.exit(1); }
   if (W.errs.length) console.log(`ERROR: ${W.errs[0]} (the numbers below run without the broken part)\n`);
   console.log(`# kit-try: ${spec.who ?? '(no person)'} at ${spec.at.join(', ')}, turned ${spec.turn}°; compared with: ${base}\n`);
@@ -69,6 +71,12 @@ try {
       }
     }
     console.log('');
+  });
+  // --snap: what jumps between one frame and the next at a beat's hand-over (more than 0.01u or 3° in 1/30 s)
+  snapAt.forEach((x, k) => {
+    const i = times.length - 2 * snapAt.length + 2 * k, a = W.samples[i]?.row ?? [], b = new Map((W.samples[i + 1]?.row ?? []).map((r) => [r[0], r]));
+    const jumps = a.map((r) => { const q = b.get(r[0]); if (!q || !r[9] || !q[9]) return null; const d = dist(r.slice(1), q.slice(1)), g = deg(r.slice(1), q.slice(1)); return d > 0.01 || g > 3 ? `  SNAP ${T0[r[0]].name}: jumps ${r2(d)}u and ${g}° in one frame across t+${x}` : null; }).filter(Boolean);
+    console.log(jumps.length ? `## Snaps across t+${x}\n${jumps.join('\n')}\n` : `## Snaps across t+${x}: none (nothing moves more than 0.01u or 3° in one frame)\n`);
   });
   if (W.errs.length) console.log(`Page errors: ${W.errs.slice(0, 3).join(' | ')}`);
 } finally { await browser.close(); server?.close(); }

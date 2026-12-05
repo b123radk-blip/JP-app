@@ -1,0 +1,7 @@
+[
+ { "goal": "eat-drink: a palm holds the cup or bowl", "touches": "<thing>", "by": "<who> right hand", "within": 0.015, "t": [1, 3] },
+ { "goal": "eat-drink: it comes up to the mouth", "moves": "<thing>", "dir": "up", "min": 0.1, "t": [1, 1.8] },
+ { "goal": "eat-drink: the rim reaches the mouth", "offset": "<thing>", "from": "<who> head (middle)", "y": [-0.12, 0], "z": [0, 0.15], "t": [1.8, 2.6] },
+ { "goal": "eat-drink: it tips toward the mouth to drink (its top at most 75° above the floor, upright is 90)", "tilt": "<thing>", "max": 75, "t": [2, 2.4] },
+ { "goal": "eat-drink: it shows big", "big": "<thing>", "min": 8 }
+]

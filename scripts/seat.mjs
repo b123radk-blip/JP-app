@@ -38,7 +38,8 @@ const { base, server } = await serve(), browser = await launch();
 let code = 0;
 try {
   const page = await browser.newPage({ viewport: { width: 900, height: 720 } }), why = watchPage(page);
-  await page.goto(`${base}?preview=1&cards=${id}&card=${id}&t=0`);
+  const recipe = arg('--recipe') ? readFileSync(arg('--recipe'), 'utf8') : null;   // a JSON effect instead of the card's own (plan-check: the layout)
+  await page.goto(`${base}?preview=1&cards=${id}&card=${id}&t=0${recipe ? `&recipe=${encodeURIComponent(JSON.stringify(JSON.parse(recipe)))}` : ''}`);
   await page.waitForFunction((i) => window.__app?.ready === true && window.__app.info().player?.id === i, id, { timeout: 90000 })
     .catch((e) => { console.log(why(`card ${id} never got ready: ${e.message}`)); process.exit(2); });
   await page.evaluate(() => { window.__app.app.screen.update = () => {}; });

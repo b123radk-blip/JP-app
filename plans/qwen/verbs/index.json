@@ -1,3 +1,9 @@
 {
- "sweep": { "file": "sweep.json", "words": ["sweep", "broom", "掃"] }
+ "sweep": { "file": "sweep.json", "words": ["sweep", "broom", "掃"] },
+ "hand-over": { "file": "hand-over.json", "words": ["borrow", "lend", "give", "receive", "hand over", "pass to", "借", "貸", "渡"] },
+ "wear-face": { "file": "wear-face.json", "words": ["glasses", "spectacles", "goggles", "mask", "眼鏡"] },
+ "wear-head": { "file": "wear-head.json", "words": ["hat", "cap", "helmet", "帽"] },
+ "unlock-open": { "file": "unlock-open.json", "words": ["key", "lock", "unlock", "鍵"] },
+ "leap": { "file": "leap.json", "words": ["leap", "jump", "hop", "跳"] },
+ "eat-drink": { "file": "eat-drink.json", "words": ["eat", "drink", "sip", "食", "飲"] }
 }

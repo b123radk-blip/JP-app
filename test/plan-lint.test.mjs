@@ -20,7 +20,7 @@ test('plan-lint: goal names the plan never gives, near instead of touches, kit t
 test('plan-lint: a loop that does not close, a verb left out, a flat container', () => {
   const lay = { loop: 6, things: [{ name: 'dustpan', box: [0.3, 0.01, 0.2], at: [1, 0, 0] }, { model: 'guy', keys: [[0, 0.2, 0, 0, 0], [6, 0.5, 0, 0, 0]] }] };
   const r = rules("Verb: sweep\n'dustpan'", [{ big: 'dustpan', min: 8 }, { visible: 'guy' }], lay, { meaning: 'cleaning; sweeping', verbs: { sweep: { words: ['sweep'] } }, verbGoals: { sweep: [{ goal: 'dust in', in: 'dust', of: 'dustpan' }] } });
-  for (const want of ['error loop', 'error verb', 'warn container']) assert.ok(r.includes(want), `${want} in ${r}`);
+  for (const want of ['error loop', 'error verb', 'error container']) assert.ok(r.includes(want), `${want} in ${r}`);
 });
 
 test('plan-lint: a key as a plain box, a leaping fish that never tilts', () => {

@@ -1,0 +1,6 @@
+[
+ { "goal": "leap: it rises well out of the water or off the ground", "moves": "<animal>", "dir": "up", "min": 0.2, "t": [0.7, 1.2] },
+ { "goal": "leap: it comes back down", "moves": "<animal>", "dir": "down", "min": 0.2, "t": [1.2, 1.9] },
+ { "goal": "leap: the learner sees it in the air", "visible": "<animal>", "min": 70, "t": [0.9, 1.5] },
+ { "goal": "leap: it shows big", "big": "<animal>", "min": 8, "t": [0.9, 1.5] }
+]

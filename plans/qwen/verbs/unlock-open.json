@@ -1,0 +1,9 @@
+[
+ { "goal": "unlock-open: the key goes into the lock", "moves": "<key>", "dir": "away", "min": 0.08, "t": [1, 1.8] },
+ { "goal": "unlock-open: the key turns in the lock", "turns": "<key>", "min": 60, "t": [1.8, 2.6] },
+ { "goal": "unlock-open: the key stays in the lock while it turns", "still": "<key>", "max": 0.02, "maxTurn": 120, "t": [1.9, 2.5] },
+ { "goal": "unlock-open: the door swings open", "turns": "<door>", "min": 60, "t": [3.6, 4.6] },
+ { "goal": "unlock-open: a hand is on the key the whole time", "touches": "<key>", "by": "<who> right hand", "within": 0.02 },
+ { "goal": "unlock-open: the key's tip in the lock, not through the door", "clear": "<key>", "except": ["<who>", "<lock>"] },
+ { "goal": "unlock-open: the key shows big", "big": "<key>", "min": 8 }
+]
