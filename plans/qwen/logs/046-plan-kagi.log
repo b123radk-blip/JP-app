@@ -1,0 +1,16 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 11.9 min
+
+Done. Both commits are in, nothing pushed.
+
+**What I did** (task 046 asked me to be the *planner* for 鍵 "key", card w1260490, blind — no scene code):
+
+- `plans/qwen/qplans/046-kagi/plan.md` — the scene `q-key-door`: a man (`guy3`, ADULT, feet at (1.16, 0, 0.18), turned −20°) at a door in a wall; a 0.45u brass key goes into the lock, turns 90° about its shaft, comes out, is held up while the door swings open 70° on a warm doorway light, then swings shut and the loop closes. Every prop named, sized, coloured and placed in u; the beats with their seconds; `Skills:` and `Verb:` lines; the commit line.
+- `plans/qwen/qplans/046-kagi/goals.json` — 16 goals (seat `big`/`visible`, `touches`, `clear`, plus motion `moves`/`turns`/`still`).
+- `plans/qwen/qplans/046-kagi/layout.json` — the blockout, with the door/lock arc computed for the hinge.
+
+**plan-check, last run:** `## Goals the layout can check: 10 of 16 PASS` — the other 6 are the grip and motion goals a blockout cannot measure (they are the builder's list). The whole-loop faults are three blockout artifacts, all explained in the plan: the fist inside the key (the blockout's hand reaches the key's centre), the lock floating, and the lock/door disagreeing mid-swing.
+
+Two findings the plan now warns the builder about: a goal named `key` was matching the `keyhole` first (substring match), so the lock plate is named `lock`; and the man's reach and body clearance only work if he stands at z 0.18 and leans 0.15 — measured, not guessed (he is 1.01u tall here, shoulder 0.60, arm 0.31u).
+
+Report: `plans/qwen/done/046-plan-kagi.md`, including what may still look unnatural (the key seen end-on in the lock, the door closing by itself, the small lock plate). I did not run `npm test`, inspect, orbit, `motion` or `seat` — there is no scene code, and those tools would measure the card's current scene.
