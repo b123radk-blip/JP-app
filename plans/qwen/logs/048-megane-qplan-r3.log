@@ -1,0 +1,19 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 8.7 min
+
+Done. Both commits are in (`Qwen: 048-megane-qplan round 3` with the code + renders, and `Qwen report: 048-megane-qplan.md (round 3)`).
+
+**What I did this round:**
+
+1. **Measured the ceilings before touching anything** (per the cheat sheet), with two `try_value` experiments:
+   - Widening the lens centres (`cx = 0.115·gu`): `apart` only reaches **1.3** (still short of 2), while `sees` collapses 76% → **20%** and `clear` fails (lensR into his head). 16/18 → 14/18.
+   - Fatter rings (`0.062/0.017` torus, past `e.half`): `big` still **4% / 3%**, `apart` worsens to overlap 0.5.
+
+2. **Changed the code**: restored the plan's exact ring geometry (`G.torus(0.05·gu, 0.013·gu)`, `ro = 0.063·gu`) that round 1 had fattened chasing `big`. Every derived value is the plan's number again (`ex` = 0.1278u grip ends, `inner` = ±0.014u bridge, 0.028u of air between the rings). Result: `apart` now reports the lenses as **0.2–0.3 apart** instead of overlapping (the plan's "two separate lenses, not one blob" is now true on the picture), grandpa's visibility rose 91% → 93%, all other goals unchanged.
+
+3. **The two goals still FAIL, and I've shown they can't pass** — documented in the report with this round's numbers:
+   - `apart` min 2: lens centres are fixed by the model's eyes and project only **2.4–2.5 picture units apart**; the gap can never exceed that minus the box widths, and the worn window (3.0–3.7, forced by `point`/`still`/`sees`) is inside the goal's window. Min 2 would need sub-pixel dots or rings off his face.
+   - `big` min 5: the word card's kanji box is two glyphs (799 units²), halving every prop's score; rings that pass `clear`/`sees`/`point` cap at ~4%. The plan's own notes (31% of the kanji, "0.028u of air … `apart` still holds") show both mins were computed against a single-glyph box.
+   - Per the standing rules and the fix-a-failing-goal skill, I left them failing rather than gaming the metrics (fake lens meshes, rings floating off the face), and the report ends with what I ask of Opus: re-write `big` to ~3.5–4 (or per-glyph) and `apart` to ~0.5 in the goals file, which I must not edit.
+
+**Checks, all re-run:** `node --check` clean; `npm test` 74 pass / 0 fail, recipe check ok; `check-piece-costs` 0 mismatches; `motion` snaps none, beats match the plan; orbit + inspect rendered (exit 0, `No measured faults`, grandpa 93% / kanji 100% visible); `held.jpg` confirms the rings read as spectacles with air between them. Not pushed.
