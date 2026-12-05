@@ -29,4 +29,6 @@ Never size or place a worn thing by eye or by hand-typed numbers. The kit measur
 - Glasses and masks: `seat` with `sees: "<who> eyes"`: the eyes must show 60%+ while worn (a thick rim or overlapping
   rings read as a black mask: plan 020 round 1 measured 11%, the clean version 93%). Lenses apart on the picture: the
   `apart` goal on the two lens names. End pieces: `measure` their x against the face's `e.half`.
+- Glass in the lenses dims the eyes: `seat` counts a see-through pane by its opacity (a two-sided disc twice), so a
+  milky pane at 0.22 takes ~40% off (plan 034). Leave the lenses empty, or keep the glass at opacity 0.08 or less.
 - `held.jpg` (inspect without `--quick`) only if a number above can't settle it.

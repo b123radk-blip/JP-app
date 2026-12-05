@@ -41,7 +41,10 @@ export async function seatMap({ times, cam, sees = [], pools = [] }) {
     // rays from the seat through a grid over a target's box on the picture: a ray whose first hit is the target sees it;
     // a ray that meets something else first is covered; rays that miss the target don't count
     const mats = (m) => [m.material].flat().filter(Boolean);
-    const meshes = []; kit.scene.traverse((m) => { if ((m.isMesh || m.isSkinnedMesh) && shown(m) && !mats(m).every((mt) => mt.transparent && mt.opacity < 0.3)) meshes.push(m); });
+    // (see-through things, glass panes, count as a veil: a ray through one sees the target dimmed by the pane's opacity,
+    // so a milky pane over the eyes counts against them; things nearly invisible (opacity under 0.05) are left out)
+    const meshes = []; kit.scene.traverse((m) => { if ((m.isMesh || m.isSkinnedMesh) && shown(m) && !mats(m).every((mt) => mt.transparent && mt.opacity < 0.05)) meshes.push(m); });
+    const veil = (m) => { const ms = mats(m); return ms.every((mt) => mt.transparent && mt.opacity < 0.6) ? Math.max(...ms.map((mt) => mt.opacity)) : 1; };
     // (posed skins and moved instances need fresh bounds, or the rays miss them)
     for (const m of meshes) { if (m.isSkinnedMesh) { m.computeBoundingBox(); m.computeBoundingSphere(); } if (m.isInstancedMesh) { m.boundingBox = null; m.boundingSphere = null; } }
     const rc = new THREE.Raycaster();
@@ -51,16 +54,20 @@ export async function seatMap({ times, cam, sees = [], pools = [] }) {
     // isTarget(hit) says a hit is on the target; keep(hit) says it lies on the part asked for; mine(hit, targetHit) says a
     // hit in front of it is the target's own surface (not a cover)
     const grid = (sb, nx, ny, isTarget, keep = () => true, mine = () => false) => {
-      let seenN = 0, n = 0; const by = {};
+      let seenN = 0, n = 0, veiled = 0; const by = {};
       if (sb) for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
         rc.setFromCamera(new THREE.Vector2(sb[0] + (i + 0.5) / nx * (sb[2] - sb[0]), sb[1] + (j + 0.5) / ny * (sb[3] - sb[1])), kit.camera); rc.far = Infinity;
         const hits = rc.intersectObjects(meshes, false), fi = hits.findIndex(isTarget);
         if (fi < 0 || !keep(hits[fi])) continue;
         n++;
-        const first = hits.slice(0, fi).find((h) => !mine(h, hits[fi]));
-        if (!first) seenN++; else { const nm = nameOf(first.object); by[nm] = (by[nm] ?? 0) + 1; }
+        // in front of it: panes dim the ray (each by its opacity), anything solid covers it
+        let k = 1, cover = null, pane = null;
+        for (const h of hits.slice(0, fi)) { if (mine(h, hits[fi])) continue; const a = veil(h.object); if (a >= 1) { cover = h; break; } k *= 1 - a; pane ??= h; }
+        if (cover) { const nm = nameOf(cover.object); by[nm] = (by[nm] ?? 0) + 1; }
+        else { seenN += k; if (pane) { veiled++; if (k < 1) { const nm = `${nameOf(pane.object)} (see-through, dims by ${Math.round(100 * (1 - k))}%)`; by[nm] = (by[nm] ?? 0) + 1 - k; } } }
       }
-      return { pct: n ? Math.round(100 * seenN / n) : 0, by, spots: n };
+      for (const key of Object.keys(by)) by[key] = Math.round(by[key] * 10) / 10;
+      return { pct: n ? Math.round(100 * seenN / n) : 0, by, spots: n, veiled };
     };
     const seen = [];
     for (const want of sees) {

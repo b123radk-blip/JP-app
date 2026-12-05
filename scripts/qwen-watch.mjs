@@ -302,11 +302,12 @@ async function doPlan(name) {
     else if (v.decision === 'needs_opus') outcome = 'NEEDS OPUS: the plan itself needs work (see the summary)';   // (or a new plan from whoever plans)
     else { why = `The ${who === 'Opus' ? 'Opus' : 'local'} reviewer looked at round ${round} and asks for these fixes:\n\n${v.fixes.map((f, i) => `${f.id ?? `F${i + 1}`}. In ${f.where}: ${f.problem}\n   Change: ${f.change}`).join('\n')}`; push(name, rec); }
   }
-  say(`## Outcome: ${outcome} (${mins(Date.now() - t0)} min, ${reviews} Opus call${reviews === 1 ? '' : 's'})`);
+  const local = planReviewer(plan) === 'local', opusCalls = local ? 0 : reviews;
+  say(`## Outcome: ${outcome} (${mins(Date.now() - t0)} min, ${reviews} ${local ? 'local review' : 'Opus'} call${reviews === 1 ? '' : 's'})`);
   // one row per finished plan, so the models can be compared side by side
   const R = 'plans/qwen/results.md', goals = lastCheck?.goalsLine?.match(/(\d+) of (\d+)/);
   if (!existsSync(R)) writeFileSync(R, '# Qwen watcher results\n\nOne row per plan the watcher finished (written by qwen-watch.mjs). Details: plans/qwen/loop/<plan>.md.\n\n| Date | Plan | Model | Outcome | Goals | Rounds | Minutes | Opus calls |\n|---|---|---|---|---|---|---|---|\n');
-  writeFileSync(R, `${readFileSync(R, 'utf8')}| ${new Date().toISOString().slice(0, 16).replace('T', ' ')} | ${bare(name)} | ${M.name ?? planModel(plan)} | ${outcome.replace(/\s*[:(].*$/, '')} | ${goals ? `${goals[1]}/${goals[2]}` : '-'} | ${ran} | ${mins(Date.now() - t0)} | ${reviews} |\n`);
+  writeFileSync(R, `${readFileSync(R, 'utf8')}| ${new Date().toISOString().slice(0, 16).replace('T', ' ')} | ${bare(name)} | ${M.name ?? planModel(plan)} | ${outcome.replace(/\s*[:(].*$/, '')} | ${goals ? `${goals[1]}/${goals[2]}` : '-'} | ${ran} | ${mins(Date.now() - t0)} | ${opusCalls} |\n`);
   push(name, rec);
   return outcome;
 }
