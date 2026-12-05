@@ -1,0 +1,14 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.9 min
+
+All three reviewer fixes are in, committed (not pushed).
+
+**What changed** (`plans/qwen/qplans/045-megane/`):
+
+- **F1** — `plan.md` Timing: `off: [5.0, 0.6]`, `down: [5.6, 0.7]`, `clear = inOut(v, 2.9, 0.4, 6.3, 0.4)`, `look`'s last term `between(v, 6.3, 6.7)`; beats rewritten as *hands back 4.6–5.0 → off 5.0–5.6 → down 5.6–6.3 → back to the start 6.3–8*; three-places table rows now "t 2.2 and t 5.6" / "t 2.9 to t 5.0"; *His hands* says 2.2–5.6. `goals.json`: `goes back down` t [5.6, 6.3], right-hand `touches` t [5.1, 6.3]. `layout.json`: glasses keys 5.0 / 5.6 / 6.3 and both hands' ranges [5.0,5.6], [5.6,6.3], [6.3,8].
+- **F2** — `nod = inOut(v, 4.0, 0.15, 4.15, 0.15)` with `grandpa.turn('Head', 0.25 * nod)` after the look turn and before the glasses are placed; the beat now says explicitly *do not use `grandpa.nod`* and why (7v past 28 rad ⇒ invisible dip).
+- **F3** — flash is `burst(u, { s: 0.035, color: 0xffffff })` popped at each ring's upper-outer rim via `group.worldToLocal(glasses.localToWorld(v.set(±0.10*u, 0.035*u, 0.015*u)))`; the frame is one merged mesh `mesh(merge([bridge, templeL, templeR]), solid(0x20242c, 0.25))`; imports gained `smooth` and `merge`, with the note that `G.poly` takes `[x, y, z]` points.
+
+**Checks:** `npm test` 74 pass / 0 fail, `content check ok`, `recipe check ok`; `check-piece-costs vignette "^q-glasses$"` → `704 recipes, 0 cost mismatches`; plan-check → **5 of 14 PASS**, with one new FAIL I did not paper over: `the learner sees grandpa: fails at t+5.75: 79% visible (needs ≥ 80)` — the blockout's solid 0.26×0.12 box still in front of his face during the new off beat. I recorded it in the report and added two sentences to the plan's *Known blockout faults* section saying it is the blockout's box and the builder must measure the real wires.
+
+**What you must check:** the built scene (round 4 onward) — whether the real thin wires cost grandpa more than 20% at t≈5.75, and the kanji's wobble, which no tool tracks.
