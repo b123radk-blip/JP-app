@@ -1,0 +1,98 @@
+[
+ {
+  "goal": "the pond's top faces the learner",
+  "faces": "pond",
+  "min": 25
+ },
+ {
+  "goal": "the pond shows big",
+  "big": "pond",
+  "min": 40
+ },
+ {
+  "goal": "the learner sees the kanji",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "the learner sees the fish while it swims",
+  "sees": "fishorange",
+  "min": 50,
+  "t": [
+   0,
+   3.8
+  ]
+ },
+ {
+  "goal": "the fish swims round the pond",
+  "turns": "fishorange",
+  "min": 300,
+  "t": [
+   0,
+   4
+  ]
+ },
+ {
+  "goal": "the fish leaps up out of the water",
+  "moves": "fishorange",
+  "dir": "up",
+  "min": 0.25,
+  "t": [
+   4.0,
+   4.4
+  ]
+ },
+ {
+  "goal": "the fish is over the pond all the time",
+  "offset": "fishorange",
+  "from": [
+   0.75,
+   0.3,
+   0.1
+  ],
+  "x": [
+   -0.4,
+   0.4
+  ],
+  "z": [
+   -0.4,
+   0.4
+  ]
+ },
+ {
+  "goal": "the duck floats on the pond",
+  "offset": "duck",
+  "from": [
+   0.75,
+   0.3,
+   0.1
+  ],
+  "x": [
+   -0.4,
+   0.4
+  ],
+  "z": [
+   -0.4,
+   0.4
+  ]
+ },
+ {
+  "goal": "the duck only bobs (no drifting off)",
+  "still": "duck",
+  "max": 0.05,
+  "maxTurn": 12,
+  "t": [
+   0,
+   8
+  ]
+ },
+ {
+  "goal": "the ripples show after the splash",
+  "sees": "ripple",
+  "min": 50,
+  "t": [
+   5.0,
+   5.6
+  ]
+ }
+]

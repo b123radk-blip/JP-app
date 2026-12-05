@@ -1,0 +1,119 @@
+[
+ {
+  "goal": "his right hand holds the broom's handle",
+  "point": "guy2 right hand",
+  "near": "handle",
+  "within": 0.04
+ },
+ {
+  "goal": "his left hand holds the handle lower down while he sweeps",
+  "point": "guy2 left hand",
+  "near": "handle",
+  "within": 0.04,
+  "t": [
+   0.8,
+   5.2
+  ]
+ },
+ {
+  "goal": "the broom's head is on the floor while it pushes",
+  "offset": "bristles",
+  "from": [
+   0,
+   0,
+   0
+  ],
+  "y": [
+   0,
+   0.06
+  ],
+  "t": [
+   1.1,
+   1.5
+  ]
+ },
+ {
+  "goal": "the broom's head is on the floor in the last push",
+  "offset": "bristles",
+  "from": [
+   0,
+   0,
+   0
+  ],
+  "y": [
+   0,
+   0.06
+  ],
+  "t": [
+   4.1,
+   4.5
+  ]
+ },
+ {
+  "goal": "nothing passes through him (broom outside his body; his hands against the handle, not in it)",
+  "clear": "guy2"
+ },
+ {
+  "goal": "the learner sees him",
+  "visible": "guy2",
+  "min": 85
+ },
+ {
+  "goal": "the learner sees the kanji",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "the dust shows",
+  "sees": "dust",
+  "min": 50,
+  "t": [
+   0.5,
+   4.8
+  ]
+ },
+ {
+  "goal": "the dust is swept left toward the pan",
+  "moves": "dust",
+  "dir": "left",
+  "min": 0.2,
+  "t": [
+   0.9,
+   5.0
+  ]
+ },
+ {
+  "goal": "the broom sweeps (its head moves back and forth)",
+  "moves": "bristles",
+  "min": 0.1,
+  "t": [
+   1.0,
+   1.6
+  ]
+ },
+ {
+  "goal": "the dustpan stays put",
+  "still": "dustpan",
+  "t": [
+   0,
+   8
+  ]
+ },
+ {
+  "goal": "the dust ends in the pan",
+  "offset": "dust",
+  "from": "dustpan",
+  "x": [
+   -0.08,
+   0.08
+  ],
+  "z": [
+   -0.08,
+   0.08
+  ],
+  "t": [
+   5.0,
+   5.2
+  ]
+ }
+]
