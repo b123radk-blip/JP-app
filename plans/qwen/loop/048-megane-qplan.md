@@ -96,3 +96,4 @@ Watcher's checks: npm test passed; ## Goals: 16 of 18 PASS
   PASS his eyes show through the two lenses (t+3 to t+3.7): 5 moments, e.g. t+3: 76% shows in the picture (needs ≥ 60)
   FAIL two separate lenses, not one blob (t+2.2 to t+3.7): fails at 11 of 11 moments; t+2.2: 0.2 apart on the picture (needs ≥ 2); t+2.25: 0.2 apart on the picture (needs ≥ 2); t+2.5: 0.3 apart on the picture (needs ≥ 2)
 ```
+## Outcome: NOT DONE: 4 Qwen rounds used (41.9 min, 0 local review calls)
