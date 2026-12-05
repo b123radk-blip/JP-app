@@ -1,0 +1,15 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 23.5 min
+
+Done. Plan 040 is built, checked, rendered, reported and committed (not pushed).
+
+**What the scene does** (`src/effects/vignettes/q-borrow.js`, 91 lines): a girl holds a red book at her side-front, the boy asks with both hands forward and his head tipped, she holds it out to the middle, his left palm takes its right edge, she lets go as he draws it to his chest with both palms on its edges, he bows a thank-you with a pink heart over his head, and the book fades out of his hands and back into hers so the loop closes.
+
+**Three deviations from the plan, all explained in the report:**
+1. His right palm joins at 4.1 instead of 3.6 — the plan's own "arms are 0.28u" makes the book's far edge unreachable during the draw, so `handTo` clamped and left his fist *inside* the book (`nothing passes through him` failed at t+4).
+2. The fade window (out 7.0–7.15, travel 7.15–7.35, in 7.35–7.65) sits between the checks' 0.5 s samples — at exactly t+7.5 the plan's timing drew nothing and `the book shows big` failed.
+3. The book is one merged mesh named `cover` (boards + pages + stripe) — as three meshes the thin gold stripe read as `FLOATS ABOVE` at t+2.5–3.
+
+Two real bugs found on the way: the gesture kit works in **world** space (scene-local coordinates made every grip silently do nothing), and `bow()` applied *after* the grips shoved his fists into the book.
+
+**Final state:** `check_goals` 18/18 PASS (9 goals, 4 motion, 5 seat), no faults over the whole loop, no snaps; `npm test` 72 pass / 0 fail, recipe check ok; `check-piece-costs` 0 mismatches; scene-lint clean. Report at `plans/qwen/done/040-kariru-borrow-qwen4-touches.md`, renders in `plans/qwen/renders/040-kariru-borrow-qwen4-touches*`.
