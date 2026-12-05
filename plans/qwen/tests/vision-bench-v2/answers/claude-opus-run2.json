@@ -1,0 +1,87 @@
+{
+ "W01": {
+  "answer": "fix",
+  "why": "1. The ferryman stands on the far bank behind the boat, not in it, while poling it. 2. The pole's lower end stops at the boat's rim instead of reaching the water. 3. The passenger sits on or over the boat's front rim instead of inside it; the inside of the boat is empty. 4. The boat is too small to carry two people across.",
+  "seconds": 21
+ },
+ "W02": {
+  "answer": "fix",
+  "why": "1. Both children's waving hands are pressed against or into their own heads (girl's fist sunk into the top of her hair, boy's hand clamped to the side of his head), so it reads as a salute or headache, not a bye-bye wave; 2. The two stand side by side facing the learner instead of facing each other or turning to go home, so the バイバイ parting isn't acted out",
+  "seconds": 24
+ },
+ "W03": {
+  "answer": "fix",
+  "why": "1. The two lenses overlap and link in the middle of the face like a pretzel instead of sitting apart; 2. the lenses are not over the eyes: they are bunched over the nose and mid-face, and their dark centres hide the eyes; 3. the rims are fat black donuts, not thin frames, so they don't look like glasses; 4. instead of arms to the ears, one straight black bar crosses the face and sticks out far past both sides of the head, floating in the air; 5. from the seat the glasses (the meaning) are a tiny dark smudge on a small figure and read as a mask or sunglasses, not eyeglasses",
+  "seconds": 16
+ },
+ "W04": {
+  "answer": "fix",
+  "why": "1. The glasses' arms stick straight out sideways past both sides of the head and end in mid-air instead of running back along the head to the ears, so the glasses look pasted on the face rather than worn.",
+  "seconds": 15
+ },
+ "W05": {
+  "answer": "fix",
+  "why": "1. top hat sits too low and too big, covering the kid's eyes and upper face (also hidden from the seat view); 2. hair clips through the hat: it sticks out of the crown, over the right brim and below the left brim; 3. red cap is stuck partway down the stand's pole under the top disc, as if the pole runs through it, instead of resting on top; 4. the kid stands still with arms down and does nothing with either hat, so 'try/test' does not come across, made worse by the small figures in the seat view",
+  "seconds": 13
+ },
+ "W06": {
+  "answer": "fix",
+  "why": "1) the 'key' is just a plain gold ring with no blade, so it doesn't read as a key; 2) the fist sits on and partly inside the ring instead of the palm holding it; 3) the ring is held below and beside the knob/keyhole and nothing goes into the lock; 4) the door fills its frame (looks shut) while the lit doorway panel stands outside the frame to its right; 5) the door is shorter than the person (head above the frame)",
+  "seconds": 18
+ },
+ "W07": {
+  "answer": "fix",
+  "why": "1) Between 0.100 s and 0.133 s the head snaps in one frame: the face drops and turns while the body, hands and glasses stay still; 2) the hair changes shape in that same frame, from a short spiky cap to a wider, puffier mop over the sides; 3) the top hat jumps lower and tilts in that frame, so its fit on the head changes abruptly; 4) (minor) the fists sit beside the glasses rather than clearly holding them, so the glasses look like they hang between the hands",
+  "seconds": 20
+ },
+ "W08": {
+  "answer": "fix",
+  "why": "1. Rain falls through the umbrella: drops appear under the canopy beside the head, in front of the face and on the shirt, so the umbrella shelters nothing. 2. The canopy is a flat red disc with no dome or ribs, so from the seat it reads more as a red disc on a stick than an umbrella. 3. In the seat view the canopy touches the top edge of the frame, crammed against or slightly clipped by it.",
+  "seconds": 17
+ },
+ "W09": {
+  "answer": "fix",
+  "why": "1. The door and frame face the camera flat while the wall behind them is angled, and the frame sticks out past the wall's left edge, so the door is not set into the wall. 2. From the seat the key is a tiny gold speck that blends with the doorknob, so the meaning 'key' barely reads. 3. The key tip ends on the door frame, short of and left of the keyhole, so it is not in the lock. 4. A white shape pokes out behind the person's head in the seat view, partly hidden.",
+  "seconds": 26
+ },
+ "W10": {
+  "answer": "fix",
+  "why": "1. The canopy is held off to the left and tipped steeply, not over the person's head. 2. Rain falls through the umbrella: drops between canopy and person, two embedded in the canopy, and drops landing on the head (one on the forehead), body and feet. 3. So the umbrella keeps nobody dry and the scene doesn't show what an umbrella does: centre the canopy over the head, hold it more upright, and keep the space under it free of rain.",
+  "seconds": 15
+ },
+ "W11": {
+  "answer": "fix",
+  "why": "1. The key (the meaning) is far too small to see from the seat and mostly hidden by the hand even close up. 2. The door is about as tall as the person (his head reaches its top), so it reads as a cupboard rather than a doorway.",
+  "seconds": 16
+ },
+ "W12": {
+  "answer": "fix",
+  "why": "1. The red object reads as a flat disc or paddle (a flask with a nub from the seat), not a hat: no crown or brim, so the meaning doesn't come across. 2. The hat is held high off to the side, not worn and not over anyone's head, so the scene has no clear story. 3. The child stands right in front of and against the adult; the child's head covers the adult's chest, so from the seat they look like one figure with two stacked heads, possibly overlapping bodies. 4. The adult's hand meets the disc at its bottom edge, with fingers going behind or into it, not a believable hold on a cap.",
+  "seconds": 17
+ },
+ "W13": {
+  "answer": "fix",
+  "why": "1. The book floats flat against the boy's chest without being held: one fist sits beside its corner and the other arm hangs away at his side, so it looks stuck to his shirt rather than carried or about to be handed over.",
+  "seconds": 21
+ },
+ "W14": {
+  "answer": "fix",
+  "why": "1. The glasses float in front of his chest instead of being on his eyes, so his eyes are uncovered. 2. His hands are closed fists beside the rings and don't hold the frame, so the glasses hang in the air. 3. The glasses are far too big, about as wide as his whole head. 4. They are two thick black rings with no lenses, so they read as tyres or an 8 rather than glasses.",
+  "seconds": 14
+ },
+ "W15": {
+  "answer": "ok",
+  "why": "nothing wrong",
+  "seconds": 29
+ },
+ "W16": {
+  "answer": "fix",
+  "why": "1) the two people stand together side by side on the shared path; nothing in the frame shows them separating or taking different branches; 2) in the learner's view the scene is small and pushed off to the right, with people only about a third of the kanji's height, so it hardly reads; 3) both path branches stick out past the edges of the grass and hang in the air; 4) the branches meet the shared start with a visible notch, so the path looks like three separate slabs",
+  "seconds": 30
+ },
+ "W17": {
+  "answer": "fix",
+  "why": "1. the broom stick passes through/behind the closed fists instead of resting against the palms, so the hands don't really grip it; 2. the boy's feet hang with toes pointing down, so he looks like he's floating instead of standing on the floor; 3. the dust lumps sit on top of the yellow broom head instead of on the floor or in the dustpan",
+  "seconds": 24
+ }
+}
