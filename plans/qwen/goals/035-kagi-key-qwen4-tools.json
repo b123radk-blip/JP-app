@@ -1,12 +1,15 @@
 [
  {"goal": "he holds the key by its bow at first", "point": "guy3 left hand", "near": "gold key", "within": 0.04, "t": [0, 1.0]},
- {"goal": "his hand stays on the key while it goes in and turns", "point": "guy3 left hand", "near": "gold key", "within": 0.04, "t": [1.0, 3.4]},
- {"goal": "the key's blade is in the lock", "point": "gold key", "near": "lock", "within": 0.01, "t": [1.85, 3.3]},
- {"goal": "the door swings open", "point": [0.95, 0.42, -0.1], "near": "door", "beyond": 0.06, "t": [3.1, 5.4]},
- {"goal": "the door is shut at first", "point": [0.95, 0.42, -0.1], "near": "door", "within": 0.03, "t": [0, 2.2]},
+ {"goal": "his hand stays on the key while it goes in and turns", "point": "guy3 left hand", "near": "gold key", "within": 0.04, "t": [1.0, 2.6]},
+ {"goal": "the key's blade is in the lock", "point": "gold key", "near": "lock", "within": 0.01, "t": [1.85, 2.25]},
+ {"goal": "the door swings open", "point": [0.95, 0.42, -0.1], "near": "door", "beyond": 0.06, "t": [3.6, 5.4]},
+ {"goal": "the door is shut at first", "point": [0.95, 0.42, -0.1], "near": "door", "within": 0.03, "t": [0, 2.5]},
  {"goal": "nothing passes through him (his hand against the key's bow, never through the door)", "clear": "guy3"},
  {"goal": "the learner sees him", "visible": "guy3", "min": 85},
  {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95},
  {"goal": "the key shows big", "big": "gold key", "min": 1},
- {"goal": "the door shows big", "big": "door", "min": 40, "t": [0, 2.2]}
+ {"goal": "the door shows big", "big": "door", "min": 40, "t": [0, 2.2]},
+ {"goal": "he draws the key back out before the door opens", "moves": "gold key", "min": 0.06, "t": [2.25, 2.6]},
+ {"goal": "the door turns open", "turns": "door", "min": 60, "t": [2.5, 3.7]},
+ {"goal": "the door stays shut while the key turns", "still": "door", "maxTurn": 3, "t": [0, 2.5]}
 ]

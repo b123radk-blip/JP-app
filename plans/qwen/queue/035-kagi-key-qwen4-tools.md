@@ -32,7 +32,11 @@ turns it, *click*, and the door swings open onto a warm, lit room. A key opens d
 - **The door** is turned 45° toward the learner and the kanji (`rotation.y = -π/4`, so its front faces left and toward
   you), standing on the floor with its middle at x 0.95, z −0.1:
   - a frame (`door frame`, dark wood #4a2e1a): two posts and a lintel round a 0.42 × 0.85 opening;
-  - behind the opening a warm light panel (`room light`, #ffd27a, glow high) that you see when the door opens;
+  - a dark wall (`wall`, #262a35) round the frame, in the door's plane: from 0.08u left of the opening (keep it clear of the man) to 0.45u right
+    of it and up to 1.15u, 0.04u thick, with a hole exactly the opening's size (build it as four boxes round the hole);
+    the wall hides everything behind the door that is not seen through the opening;
+  - behind the opening a warm light panel (`room light`, #ffd27a, glow high), the opening's size (0.42 × 0.85) and
+    0.06u behind the wall: you see it only through the doorway, and only once the door opens;
   - the door itself (`door`, wood #7a4a2a): a box 0.42 wide, 0.85 tall, 0.04 thick, hinged at its right edge (put it in
     a pivot group at the hinge, so it swings about that edge, inward, away from the learner), with a round knob
     (#e0b030) 0.06 in from its left edge at y 0.5;
@@ -54,10 +58,10 @@ turns it, *click*, and the door swings open onto a warm, lit room. A key opens d
   the move along the door's back direction), the tip in the lock by 1.85.
 - 1.85 to 2.3: he turns it a quarter turn (the key rotates 90° about its blade; his hand turns with it, the grip on the
   bow every frame). At 2.3 *click*: a small yellow star flash at the lock.
-- 2.3 to 3.3: the door swings open 75° about its hinge (smooth), the key coming out of the lock at 2.4 (he draws it
-  back 0.1u along the blade, then lowers his hand to about (0.70, 0.40, 0.12) by 3.0). The warm light shows through
-  the doorway.
-- 3.3 to 5.4: he looks at the open door, pleased, and nods (`nod`), the key in his hand.
+- 2.3 to 2.6: he draws the key straight back out of the lock, 0.1u along the blade, while the door is still shut.
+- 2.6 to 3.6: the door swings open 75° about its right-edge hinge, away from the learner (smooth), while he lowers his
+  hand to about (0.70, 0.40, 0.12). The warm light shows through the doorway, and only there.
+- 3.6 to 5.4: he looks at the open door, pleased, and nods (`nod`), the key in his hand.
 - 5.4 to 6.4: the door swings shut.
 - 6.4 to 8.0: `Idle`, the key back up in front of him, so the loop ends where it started.
 
