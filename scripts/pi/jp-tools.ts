@@ -1,4 +1,5 @@
-// JP-app tools for Qwen in pi: check_goals, measure, try_value, motion, seat and review_numbers. Each runs scripts/qtool.mjs and returns its short
+// JP-app tools for Qwen in pi: check_goals, measure, try_value, motion, seat, review_numbers, and for planning plan_lint,
+// kit_try and plan_check. Each runs scripts/qtool.mjs and returns its short
 // report, so Qwen gets exact numbers instead of reading long reports or guessing. Load it with
 //   pi --extension scripts/pi/jp-tools.ts
 // (qwen-watch.mjs does this for every plan). Plain JavaScript in a .ts file and no imports from pi itself, so it works
@@ -9,9 +10,9 @@ import { join } from "node:path";
 
 const MAX = 24000;   // characters of a report the model sees (the reports are far shorter)
 
-function qtool(cwd, args, signal) {
+function qtool(cwd, args, signal, script = "scripts/qtool.mjs") {
   return new Promise((resolve, reject) => {
-    const p = spawn("node", ["scripts/qtool.mjs", ...args], { cwd, shell: false, stdio: ["ignore", "pipe", "pipe"] });
+    const p = spawn("node", [script, ...args], { cwd, shell: false, stdio: ["ignore", "pipe", "pipe"] });
     const out = [];
     let killed = false;
     const stop = () => { killed = true; p.kill(); };
@@ -19,7 +20,7 @@ function qtool(cwd, args, signal) {
     signal?.addEventListener?.("abort", stop, { once: true });
     p.stdout.on("data", (d) => out.push(d));
     p.stderr.on("data", (d) => out.push(d));
-    p.on("error", (e) => { clearTimeout(timer); reject(new Error(`could not run node scripts/qtool.mjs: ${e.message}`)); });
+    p.on("error", (e) => { clearTimeout(timer); reject(new Error(`could not run node ${script}: ${e.message}`)); });
     p.on("close", (code) => {
       clearTimeout(timer); signal?.removeEventListener?.("abort", stop);
       let text = Buffer.concat(out).toString("utf8").trim();
@@ -130,6 +131,56 @@ export default function (pi) {
     }, required: ["card"], additionalProperties: false },
     async execute(_id, p, signal, _onUpdate, ctx) {
       return qtool(ctx?.cwd ?? process.cwd(), ["review", p.card, ...(p.goals ? [p.goals] : []), ...(p.t ? ["--t", String(p.t)] : [])], signal);
+    },
+  });
+  pi.registerTool({
+    name: "plan_lint",
+    label: "Plan lint",
+    description: "Check a plan before anyone builds it: the plan's words, goals.json and layout.json against each other and against what makes a card read. Finds goal names the plan never gives, goal windows that start before a hand has arrived (a reach eases in over 0.4 s), a held thing moving with no hand on it, a loop that does not close, half the loop idle, a verb template's goals left out, a missing or tiny `big` goal, a flat tile as a container, thin wire, and kit calls that do something else than the plan thinks (nod, burst, hold with two hands, a.local in u, unmerged G.poly, helpers missing from the imports). Each line is ERROR or WARN with a fix. Milliseconds. Run it after every change to a plan, with plan-check.",
+    promptSnippet: "plan_lint: a plan's words, goals and layout checked against each other and the card rules (errors with fixes)",
+    parameters: { type: "object", properties: {
+      plan: str("the plan's .md file (goals.json and layout.json beside it are found by themselves)"),
+      goals: str("the goals file, if not beside the plan"),
+      layout: str("the layout file, if not beside the plan"),
+    }, required: ["plan"], additionalProperties: false },
+    async execute(_id, p, signal, _onUpdate, ctx) {
+      return qtool(ctx?.cwd ?? process.cwd(), [p.plan, ...(p.goals ? ["--goals", p.goals] : []), ...(p.layout ? ["--layout", p.layout] : [])], signal, "scripts/plan-lint.mjs");
+    },
+  });
+
+  pi.registerTool({
+    name: "kit_try",
+    label: "Try kit calls",
+    description: "Run kit code on the real person model and report what it really did, before you write it into a plan: for each time, every bone (head, hands, feet, hips, chest) with how far it moved and turned against the plain clip, every prop you made (give it a name) with its middle, size and gap from each hand, and any error. Code sees a (the actor), p (your props), group, u, v (seconds into the loop), t, W(x, y, z) (u -> world), THREE, G, solidProp, many, burst, timeline, inOut, between, bump, lerp, rand, pop, K (ready props: K.teacup(u) ...), mark(name, worldPoint) (a dot to measure a reach against). About 20 seconds.",
+    promptSnippet: "kit_try: run kit calls (grip, hold, nod, handTo, burst ...) on the real model and get what they really did",
+    parameters: { type: "object", properties: {
+      who: str("the person model, e.g. grandpa, guy2, gal2 (leave out for props only)"),
+      setup: str("code run once, e.g. \"p.cup = K.teacup(u); p.cup.name = 'cup'; group.add(p.cup);\""),
+      step: str("code run every frame, e.g. \"a.pose('Idle', t); a.grip('R', W(0.7, 0.45, 0.2), new THREE.Vector3(0, 0, -1), 0.05 * u, 1);\""),
+      times: str("comma-separated seconds into the loop to report (default 1)"),
+      at: str("where the person stands, \"x,y,z\" in u (default 0.7,0,0)"),
+      turn: { type: "number", description: "the person's turn in degrees (0 faces the learner, 90 faces +x)" },
+      base: str("the code to compare bones against (default: the step's first a.pose call)"),
+      snap: str("comma-separated seconds of beat changes: reports anything that jumps more than 0.01u or 3° in one frame there"),
+    }, required: ["step"], additionalProperties: false },
+    async execute(_id, p, signal, _onUpdate, ctx) {
+      const a = [...(p.who ? ["--who", p.who] : []), ...(p.setup ? ["--setup", p.setup] : []), "--step", p.step, ...(p.times ? ["--times", String(p.times)] : []), ...(p.at ? ["--at", p.at] : []), ...(p.turn != null ? ["--turn", String(p.turn)] : []), ...(p.base ? ["--base", p.base] : []), ...(p.snap ? ["--snap", String(p.snap)] : [])];
+      return qtool(ctx?.cwd ?? process.cwd(), a, signal, "scripts/kit-try.mjs");
+    },
+  });
+  pi.registerTool({
+    name: "plan_check",
+    label: "Plan check",
+    description: "Measure a plan's layout (the blockout: real models, boxes or made shapes, keys, reaches) before anything is built: each model's real sizes and arm, every reach (target distance from the shoulder against the arm: OK, TOO FAR, or the fist stops short), every goal PASS / FAIL / BUILD (inspect, motion and seat goals and the realism rules all run on the layout), snaps, and the faults over the whole loop (PASSES INTO, SUNK INTO, FLOATS ABOVE). About 1-2 minutes. Run it after every layout change; fix every FAIL, TOO FAR, snap and fault before writing goals and code notes.",
+    promptSnippet: "plan_check: the layout measured on the real models (sizes, reaches, goals, snaps, faults)",
+    parameters: { type: "object", properties: {
+      card: str("the card id"),
+      layout: str("the layout.json file"),
+      goals: str("the goals.json file"),
+      times: str("extra moments to look at, comma-separated seconds"),
+    }, required: ["card", "layout"], additionalProperties: false },
+    async execute(_id, p, signal, _onUpdate, ctx) {
+      return qtool(ctx?.cwd ?? process.cwd(), [p.card, p.layout, ...(p.goals ? ["--goals", p.goals] : []), ...(p.times ? ["--times", String(p.times)] : [])], signal, "scripts/plan-check.mjs");
     },
   });
 }

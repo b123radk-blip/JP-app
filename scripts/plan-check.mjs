@@ -37,9 +37,12 @@ const sizes = await page.evaluate(async () => {
   const holder = kit.scene.getObjectByName('vignette'), list = holder.children.find((c) => c.userData.blockout)?.userData.blockout ?? [];
   const u = holder.userData.inspect.u * holder.getWorldScale(new THREE.Vector3()).y, r = (v) => Math.round(v / u * 100) / 100, V = () => new THREE.Vector3();
   const rows = [];
-  for (const { th, a } of list) {
+  for (const { th, a, holder: hd } of list) {
     if (!a) continue;
-    const g = a.group, keep = g.rotation.y, body = g.children[0], box = () => { g.updateWorldMatrix(true, true); kit.renderer.render(kit.scene, kit.camera); return new THREE.Box3().setFromObject(body, true); };   // (a render brings the skin's bones up to date)
+    // measured upright and facing you, whatever the layout's turn, pitch or hidden window at this moment
+    const keepR = hd?.rotation.clone(), keepV = a.group.visible;
+    hd?.rotation.set(0, 0, 0); a.group.visible = true;
+    const g = a.group, keep = g.rotation.y, body = g.children[0], box = () => { (hd ?? g).updateWorldMatrix(true, true); kit.renderer.render(kit.scene, kit.camera); return new THREE.Box3().setFromObject(body, true); };   // (a render brings the skin's bones up to date)
     const at = (n) => a.node(n)?.getWorldPosition(V());
     g.rotation.y = 0; a.pose('Idle', 0); const front = box();
     const foot = front.min.y, h = (n) => (at(n) ? r(at(n).y - foot) : null);
@@ -52,33 +55,63 @@ const sizes = await page.evaluate(async () => {
       for (let s = 0; s <= 3; s += 0.1) { a.pose(c, s); const b = box(); lo = Math.min(lo, b.min.y - foot); hi = Math.max(hi, b.min.y - foot); wide = Math.max(wide, b.max.z - b.min.z); }
       return `${c}: soles ${r(lo)} to ${r(hi)} above the ground, up to ${r(wide)} deep facing you`;
     });
-    g.rotation.y = keep;
+    g.rotation.y = keep; if (keepR) hd.rotation.copy(keepR); a.group.visible = keepV;
     const s = (b) => b.getSize(V()).toArray().map(r).join(' x ');
     rows.push(`  ${th.model} (h ${th.h ?? 'ADULT'}): facing you ${s(front)} (w x h x d); sideways ${s(side)}; hips ${h('Hips')}, chest ${h('Torso')}, shoulders ${h('UpperArmR')}, head bone ${h('Head')}, top ${r(front.max.y - foot)}; arm ${arm ? r(arm) : '?'} (hand reaches up to about ${arm && at('UpperArmR') ? r(at('UpperArmR').y - foot + arm) : '?'})`, ...clips.map((c) => `      ${c}`));
   }
+  // each reach in the middle of its window: how far the target is from the shoulder against the arm, and where the fist got
+  const bo = holder.children.find((c) => c.userData.blockout), reach = [];
+  for (const { th, a } of list) for (const hd of (a && th.hands) || []) {
+    const side = hd.side ?? 'R', mid = hd.t ? (hd.t[0] + hd.t[1]) / 2 : 1;
+    window.__app.seek(end + mid); bo.updateWorldMatrix(true, true);
+    const tgt = V(); if (!bo.userData.target(hd.to, tgt)) continue;
+    const sh = a.node(`UpperArm${side}`)?.getWorldPosition(V()), lo = a.node(`LowerArm${side}`)?.getWorldPosition(V()), fi = a.node(`Fist${side}`)?.getWorldPosition(V());
+    if (!sh || !lo || !fi) continue;
+    const arm = sh.distanceTo(lo) + lo.distanceTo(fi), far = sh.distanceTo(tgt), gap = fi.distanceTo(tgt);
+    const verdict = far > arm * 1.02 ? `TOO FAR by ${r(far - arm)}u` : gap > 0.04 * u ? `the fist stops ${r(gap)}u short` : 'OK';
+    reach.push(`  ${th.model} ${side === 'R' ? 'right' : 'left'} hand -> ${typeof hd.to === 'string' ? hd.to : `[${hd.to.join(', ')}]`} (t ${hd.t ? hd.t.join('-') : 'always'}, at t+${Math.round(mid * 100) / 100}): ${r(far)}u from the shoulder, arm ${r(arm)}u; ${verdict}`);
+  }
   window.__app.seek(end);
-  return rows;
+  return { rows, reach };
 });
 await browser.close(); server?.close();
-out.push('## The models (sizes in u; a gap or door must be bigger than the size it lets through)', '', ...(sizes.length ? sizes : ['  (no models in the layout)']), '');
+out.push('## The models (sizes in u; a gap or door must be bigger than the size it lets through)', '', ...(sizes.rows.length ? sizes.rows : ['  (no models in the layout)']), '');
+if (sizes.reach.length) out.push('## The reaches (in the middle of each window: a hand reaches about its arm\'s length from the shoulder)', '', ...sizes.reach, '');
 
 // 2. and 3. the goals and faults over the whole loop (inspect.mjs on the layout)
-const names = things.flatMap((t) => [t.name, t.model].filter(Boolean).map((n) => n.toLowerCase()));
+// names the layout has: things, models and the parts a made thing names (x.name = '...')
+const madeNames = (code) => (typeof code === 'string' ? [...code.matchAll(/\.name\s*=\s*['"`]([^'"`]+)['"`]/g)].map((m) => m[1]) : []);
+const names = things.flatMap((t) => [t.name, t.model, ...madeNames(t.make)].filter(Boolean).map((n) => n.toLowerCase()));
 const ins = spawnSync('node', ['scripts/inspect.mjs', id, '--recipe', recipeFile, '--scan', '0.25', '--loop', LOOP, '--times', times, '--quick', '--out', `${OUT}/inspect`, ...(goalsFile ? ['--goals', goalsFile] : [])], { encoding: 'utf8', maxBuffer: 64 << 20 });
 const report = ins.stdout ?? '', lines = report.split('\n');
 if (goalsFile) {
   const goals = JSON.parse(readFileSync(goalsFile, 'utf8'));
-  const refs = (g) => [g.point, g.near, g.visible, g.big, g.faces, g.rests, g.clear, g.count].filter((x) => typeof x === 'string' && x.toLowerCase() !== 'kanji').map((x) => x.toLowerCase().split(' ')[0]);
-  const build = (g) => refs(g).some((n) => !names.some((m) => m === n || m.includes(n) || n.includes(m)));
-  const res = lines.filter((l) => /^ {2}(PASS|FAIL) /.test(l));
+  // the blockout moves (keys, pitch / roll, reaches easing in), so motion goals and the realism rules are checked on it
+  // too (scripts/motion.mjs), and seat goals (sees, apart, touches ...) on its real shapes (scripts/seat.mjs)
+  const MOTION = (g) => g.moves != null || g.turns != null || g.still != null || g.tilt != null || g.strokes != null || g.in != null;
+  const SEAT = (g) => g.sees != null || g.apart != null || g.spread != null || g.under != null || g.touches != null;
+  const mo = spawnSync('node', ['scripts/motion.mjs', id, '--recipe', recipeFile, '--goals', goalsFile, '--loop', LOOP], { encoding: 'utf8', maxBuffer: 64 << 20 });
+  const se = goals.some(SEAT) ? spawnSync('node', ['scripts/seat.mjs', id, '--recipe', recipeFile, '--goals', goalsFile, '--times', '0'], { encoding: 'utf8', maxBuffer: 64 << 20 }) : null;
+  const all = [...lines, ...(mo.stdout ?? '').split('\n'), ...(se?.stdout ?? '').split('\n')].filter((l) => /^ {2}(PASS|FAIL) /.test(l));
+  const lineOf = (g) => all.find((l) => l.slice(7).startsWith(`${g.goal}:`) || l.slice(7).startsWith(`${g.goal} (t+`));
+  const refs = (g) => [g.point, g.near, g.offset, g.from, g.visible, g.big, g.faces, g.rests, g.on, g.fits, g.clear, g.count, g.moves, g.turns, g.still, g.tilt, g.strokes, g.in, g.of, g.sees, g.touches, g.by, ...[g.apart ?? []].flat()]
+    .filter((x) => typeof x === 'string' && !['kanji', 'ground'].includes(x.toLowerCase())).map((x) => x.toLowerCase().split(' ')[0]);
+  const missing = (g) => refs(g).filter((n) => !names.some((m) => m === n || m.includes(n) || n.includes(m)));
   let pass = 0, fail = 0, later = 0;
-  const rows = goals.map((g, i) => {
-    const l = res[i] ?? '';
-    if (build(g)) { later++; return `  BUILD ${g.goal}: names something the blockout doesn't have (${refs(g).filter((n) => !names.some((m) => m === n || m.includes(n) || n.includes(m))).join(', ')}); checked once built`; }
+  const rows = goals.map((g) => {
+    if (missing(g).length) { later++; return `  BUILD ${g.goal}: names something the blockout doesn't have (${missing(g).join(', ')}); checked once built`; }
+    const l = lineOf(g);
+    if (!l) { later++; return `  BUILD ${g.goal}: no measurement on the layout (${MOTION(g) ? 'motion' : SEAT(g) ? 'seat' : 'inspect'} check gave no line); checked once built`; }
     if (l.startsWith('  PASS')) pass++; else fail++;
     return l;
   });
-  out.push(`## Goals the layout can check: ${pass} of ${pass + fail} PASS${later ? ` (${later} more only once built)` : ''}`, '', ...rows, '');
+  // the motion check's own rules on the layout (no snaps, nothing slides by itself, the body works, tools come back)
+  const auto = (mo.stdout ?? '').split('\n').filter((l) => /^ {2}(PASS|FAIL) /.test(l) && !goals.some((g) => l.slice(7).startsWith(`${g.goal}`)));
+  for (const l of auto) if (l.startsWith('  PASS')) pass++; else fail++;
+  out.push(`## Goals the layout can check: ${pass} of ${pass + fail} PASS${later ? ` (${later} more only once built)` : ''}`, '', ...rows, ...auto, '');
+  const snaps = (mo.stdout ?? '').split('\n').filter((l) => /^ {2}- t\+.*in one frame/.test(l));
+  if (snaps.length) out.push('## Snaps in the layout (a part that jumps in one frame: fix the keys or reaches)', '', ...snaps, '');
+  if (mo.status && !/## Motion goals/.test(mo.stdout ?? '')) out.push('motion.mjs failed on the layout:', (mo.stdout ?? '').slice(-1500), (mo.stderr ?? '').slice(-1500));
 }
 const loopAt = lines.findIndex((l) => l.startsWith('## The whole loop'));
 if (loopAt >= 0) out.push('## Faults measured over the whole loop', '', ...lines.slice(loopAt + 2, lines.findIndex((l, i) => i > loopAt + 1 && l === '')), '');

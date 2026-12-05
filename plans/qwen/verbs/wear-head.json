@@ -1,0 +1,7 @@
+[
+ { "goal": "wear-head: it fits the head (covers head and hair, centred)", "fits": "<thing>", "on": "<who>", "min": 90, "t": [3, 4] },
+ { "goal": "wear-head: a hand is on it while it goes on", "touches": "<thing>", "by": "<who> right hand", "within": 0.02, "t": [1.5, 2.8] },
+ { "goal": "wear-head: it comes down onto the head", "moves": "<thing>", "dir": "down", "min": 0.08, "t": [1.5, 2.8] },
+ { "goal": "wear-head: it stays on the head while worn", "still": "<thing>", "max": 0.03, "t": [3, 4] },
+ { "goal": "wear-head: it shows big", "big": "<thing>", "min": 8 }
+]

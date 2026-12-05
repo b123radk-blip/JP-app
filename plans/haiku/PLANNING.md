@@ -6,7 +6,8 @@ and from scenes whose key thing was small or seen edge-on from the learner's sea
 So every plan's layout is measured first:
 
 1. **Write the layout** as `plans/haiku/layouts/<plan>.json`: a blockout scene (`src/effects/vignettes/blockout.js`)
-   with the plan's props as boxes, cylinders or balls at their real sizes and positions, the real models with their
+   with the plan's props as boxes, cylinders or balls at their real sizes and positions (anything that goes into, onto
+   or through something as its real shape: `"make"` with kit code, tilted with pitch / roll in its keys; see blockout.js), the real models with their
    moves (`keys`), clips (`clips`) and hand reaches (`hands`). The key moments only; no labels, stars or bubbles.
 2. **Write the goals** (`plans/haiku/goals/<plan>.json`), always including, for the thing that carries the meaning:
    - `big`: it shows at least N% as big as the kanji (about 8 for a held prop, 15+ for the main object);
@@ -39,6 +40,9 @@ So every plan's layout is measured first:
    the layout fails is a plan mistake: never hand it to a builder.
 5. Copy the checked numbers into the plan's words, and name the layout file in the plan, so the builder starts from
    numbers that are known to work.
+6. **Run** `node scripts/plan-lint.mjs <plan.md> --goals <goals> --layout <layout>` until it shows 0 errors (the plan's
+   words, goals and layout agree; reaches ease in over 0.4 s, so hand goals start then; the kit calls do what the words
+   say: try any you are unsure of with `scripts/kit-try.mjs`). The skill `scripts/pi/skills/plan-a-card` sums it up.
 
 Layouts from batch 1, as examples: `h8-hosoi-v1.json` (the gap too narrow: the man passes into both walls),
 `h4-kimeru-v1.json` (the girl hidden behind the table, the cakes seen from below) and `h4-kimeru-v2.json` (lower table,

@@ -107,7 +107,7 @@ function judge(g, m) {
   if (g.clear) {
     const x = thing(m, g.clear);
     if (!x) return { ok: false, why: `${g.clear} is not in the scene` };
-    const tag = `${x.id} ${x.kind} ${x.name}`, hit = [...m.through, ...m.touching].filter((h) => h.text.includes(tag) && !(g.except ?? []).some((e) => lc(h.text).includes(lc(e))));
+    const tag = `${x.id} ${x.kind} ${x.name}`, hit = [...m.through, ...m.touching, ...(m.support ?? []).filter((y) => /SUNK INTO/.test(y.text))].filter((h) => h.text.includes(tag) && !(g.except ?? []).some((e) => lc(h.text).includes(lc(e))));
     return { ok: !hit.length, value: hit.length, why: hit.length ? hit[0].text.replace(/\bT\d+ /g, '') : 'nothing passes into it' };
   }
   return { ok: false, why: 'unknown goal (needs point + near, offset + from, visible, big, faces, rests, count, fits or clear)' };

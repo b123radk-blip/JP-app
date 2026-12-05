@@ -1,0 +1,9 @@
+[
+ { "goal": "hand-over: the giver's palm is on the thing while it travels out", "touches": "<thing>", "by": "<giver> right hand", "within": 0.015, "t": [1, 2] },
+ { "goal": "hand-over: the taker's palm is on it before the giver lets go (both hold it 0.3 s or more)", "touches": "<thing>", "by": "<taker> left hand", "within": 0.015, "t": [2, 2.4] },
+ { "goal": "hand-over: it waits still while it changes hands", "still": "<thing>", "max": 0.02, "t": [2, 2.4] },
+ { "goal": "hand-over: it goes from the giver to the taker", "moves": "<thing>", "dir": "right", "min": 0.15, "t": [1, 3] },
+ { "goal": "hand-over: no fist inside the thing, giver", "clear": "<giver>" },
+ { "goal": "hand-over: no fist inside the thing, taker", "clear": "<taker>" },
+ { "goal": "hand-over: the thing shows big", "big": "<thing>", "min": 8 }
+]

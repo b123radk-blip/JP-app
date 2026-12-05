@@ -1,0 +1,65 @@
+---
+name: plan-a-card
+description: Plan a card's scene for a builder (plan.md, goals.json, layout.json) in four checked stages so it builds right the first time. Use whenever the task is to write or fix a plan, not scene code.
+---
+
+# Planning a card
+
+A plan is done when a builder who reads only it builds a scene that reads at a glance and passes every goal.
+Work in 4 stages. Finish each stage's check before you start the next.
+
+## Stage 1: story and beats (plan.md)
+- **Child test, one sentence:** what is on screen *is* the meaning (glasses on his face, dust onto the pan).
+- **Verb:** read `plans/qwen/verbs/index.json`. If the card matches a verb (sweep, hand-over, wear-face, wear-head,
+  unlock-open, leap, eat-drink), write `Verb: <verb>` (several: `Verb: a, b`) and plan to meet **every** goal of its
+  template. If the scene can't meet one, change the scene.
+- **Beat table:** seconds, who does what, where each moving thing is at the end of each beat.
+  - Rest at most 1-1.5 s; the action fills the rest of the loop.
+  - Every moved or turned thing is back at its t = 0 place and pose by the loop's end. A thing that cannot come back
+    (pushed dust, a diving fish) shrinks to nothing and grows back during the rest.
+
+## Stage 2: layout (layout.json), then plan_check
+Run `plan_check` (card, layout, goals) after every change. Fix every FAIL, TOO FAR reach, snap and fault
+(PASSES INTO, SUNK INTO, FLOATS ABOVE) before Stage 3.
+- **Real shapes:** anything that goes into, onto or through something (key, fish, broom, cup, glasses, dustpan) is
+  `"make": "return solidProp([[G.box(...), color], ...])"`, not a box. Examples: `plans/qwen/layouts/examples/`.
+  - Keys: `[t, x, y, z, turn, pitch, roll]` in degrees. Roll spins about the thing's own z, so build a key along z.
+  - `"pivot": "middle"` for things that pitch about their body (a leaping fish: nose up, then nose down).
+  - `"hidden": [[from, to]]` while it is out of sight (scale 0, under the water).
+- **Containers** have walls (floor, back, two low sides, a handle), never a flat tile; tops tilt 20° or more to you.
+- **Reaches** `{ "side": "R", "to": ..., "t": [a, b] }`: the hand stays at `to` for the window. It eases in over
+  0.4 s (from its last reach if that one ends at `a`, else from the clip), and out after `b`. Start a reach 0.4 s
+  before the hand must be there. A carried thing: chain reaches end to start, or use `"to": "<its name>"`.
+- **Bows** ease in and out over 0.4 s inside their window too.
+
+## Stage 3: goals (goals.json), from the checked layout's numbers
+| Requirement | Goal |
+|---|---|
+| The key thing shows | `{ "big": "<thing>", "min": 8 }` (main thing 15+, never under 5) |
+| People and the kanji in view | `{ "visible": "<who>", "min": 85 }`, `{ "visible": "kanji", "min": 95 }` |
+| A hand holds a thing | `{ "touches": "<thing>", "by": "<who> right hand", "within": 0.015 }`, never `point ... near` |
+| Timing of a hand goal | from the reach's start + 0.4 s to the reach's end |
+| No fist inside a thing | `{ "clear": "<who>" }` over the whole loop (no `t`) |
+| Over the eyes / on the head | `{ "sees": "<who> eyes", "min": 60 }` / `{ "fits": "<hat>", "on": "<who>", "min": 90 }` |
+| Two parts, not one blob | `{ "apart": ["lensL", "lensR"], "min": 0.5 }` |
+| A top that must show | `{ "faces": "<thing>", "min": 20 }` |
+| Something rests on a surface | `rests` allows 0.02u: start it 0.01u into the surface, keep all bobbing under 0.025u |
+Copy the verb template's goals with your names and beats. Every name a goal uses appears in plan.md as the mesh's
+name (`lensL.name = 'lensL'`). Then run `plan_check` again with the goals.
+
+## Stage 4: code notes, kit_try, plan_lint
+Write the kit calls into plan.md with the **same seconds and positions** as the layout. Try any call you are unsure of
+with `kit_try` (`mark('aim', point)` shows how far a reach falls short; `snap` at a beat change shows what jumps).
+- `a.local(x, y, z)` is in the person's own heights (y 0.55 = chest), not u.
+- `a.hold(prop, side, ...)` is for one hand. A two-hand prop: set its position and turn yourself every frame and
+  `a.grip` both hands.
+- `a.grip(side, centre, ...)`: pass the prop's live middle every frame, never a fixed point while the prop moves.
+- `a.nod(k, t)` can come out ~0: use `a.turn('Head', 0.25 * inOut(v, a, 0.15, b, 0.15))`.
+- `burst(u, { s: 0.035 })` is s·u wide; `burst(0.04 * u)` is a speck. No burst over the eyes during a `sees` window.
+- `userData.flies` (or `flies()`) skips FLOATS ABOVE only, not PASSES INTO. Put it on drops, puffs and rings on water.
+- Several `G.poly` tubes: `mesh(merge([a, b, c]), solid(color))`. Wire 0.011u or thicker.
+- Name every helper in plan.md's Imports line with its file (`smooth`, `clamp01` from `../pieces/util.js`).
+
+## Before you commit
+`plan_lint` (`node scripts/plan-lint.mjs <plan.md>`): 0 errors; fix each warning or say in plan.md why it is fine.
+`plan_check`: no FAIL, no TOO FAR, no snap, no fault you have not explained. Copy its Goals line into the report.
