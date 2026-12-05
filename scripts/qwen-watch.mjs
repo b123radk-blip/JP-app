@@ -18,6 +18,7 @@
 //   --reviewer local: a local model reviews instead of Opus (no Claude at all): pi with the model --review-model names in
 //   scripts/qwen-models.json (default: the plan's own model), the rubric plans/qwen/REVIEW-RUBRIC.md, the same tools and
 //   the same JSON verdict. A plan line "Reviewer: local" or "Reviewer: opus" wins for that plan.
+//   --calibrate plans/qwen/calibrate.json [--review-model qwen4]: test the local reviewer on old builds Opus judged, then exit.
 // A plan names its card on a line "Card: <id>" (or "(card <id>)" in its title) and may add inspect flags on a line
 // "Inspect: --loop 9". Without a card or goals file the watcher can't check goals and goes straight to the review.
 import { execSync, spawn } from 'node:child_process';
@@ -218,10 +219,10 @@ async function review(name, base, c, round, retry) {
 }
 // a local model reviews (no Claude): pi with the review model, read-only by rule (a review that changes the repo is put
 // back and doesn't count), the rubric file, and the same JSON verdict as Opus's
-function localPrompt(name, base, c, round) {
+function localPrompt(name, base, c, round, noReport = false) {
   return `You are the reviewer of a kanji card scene that a builder model (${c.model}) built from a plan. You review; you do not change any file in the repo (scratch files only under .cache/review/). Follow plans/qwen/REVIEW-RUBRIC.md step by step: read it first. Work from numbers: your review_numbers tool gives every check, the beat timeline and the seat map as text; open at most one picture, and only for a question no number answers.
 
-The plan: plans/qwen/queue/${name}. The builder's report: plans/qwen/done/${name}. Its changes: run \`git diff ${base}..HEAD\` (round ${round}). Card: ${c.card ?? '(see the plan)'}.${c.goalsFile ? ` Goals file: ${c.goalsFile}.` : ''}
+The plan: plans/qwen/queue/${name}. ${noReport ? 'There is no builder report for this version: judge the scene itself.' : `The builder's report: plans/qwen/done/${name}.`} Its changes: run \`git diff ${base}..HEAD\` (round ${round}). Card: ${c.card ?? '(see the plan)'}.${c.goalsFile ? ` Goals file: ${c.goalsFile}.` : ''}
 
 The watcher's own checks on this version (it ran them itself; trust them over the builder's report):
 ${checkText(c)}
@@ -231,12 +232,14 @@ Answer at the very end with ONLY one JSON object, no other text after it:
 "fixes" is empty for approve and has at least one item for fix. "needs_opus" means the plan's own design can't read well even when built exactly.
 `;
 }
-async function localReview(name, base, c, round, plan) {
+async function localReview(name, base, c, round, plan, { tag = null, model = null, noReport = false } = {}) {
   mkdirSync('.cache/review', { recursive: true });
-  const M = modelFor(REVIEW_LOCAL_MODEL ?? planModel(plan));
+  const M = modelFor(model ?? REVIEW_LOCAL_MODEL ?? planModel(plan));
   if (M.error) return { error: M.error };
-  const head = git('rev-parse HEAD'), r = await runPi(`${bare(name)}-review.md`, round, localPrompt(name, base, c, round), 20 * 60000, { ...M, repair: M.repair });
-  writeFileSync(`${L}/${bare(name)}.review-${round}-local.log`, `model ${M.name} (${M.label})\n\n${r.out}`);
+  const who = tag ?? bare(name), head = git('rev-parse HEAD'), r = await runPi(`${who}-review.md`, round, localPrompt(name, base, c, round, noReport), 20 * 60000, { ...M, repair: M.repair });
+  // (a calibration run keeps its log out of the repo, so the "no files changed" check below stays true)
+  const logTo = tag ? `.cache/calibrate/${tag}.review.log` : `${L}/${bare(name)}.review-${round}-local.log`;
+  mkdirSync(tag ? '.cache/calibrate' : L, { recursive: true }); writeFileSync(logTo, `model ${M.name} (${M.label})\n\n${r.out}`);
   if (git('rev-parse HEAD') !== head || git('status --porcelain --untracked-files=no')) { git(`reset -q --hard ${head}`); return { error: 'the reviewer changed files in the repo (put back); this review does not count' }; }
   if (r.timedOut) return { error: 'the local review took longer than 20 min' };
   const found = lastVerdict(r.out);
@@ -323,6 +326,39 @@ async function pass() {
   git(`pull --ff-only origin ${BRANCH}`);
   const todo = existsSync(Q) ? readdirSync(Q).filter((f) => f.endsWith('.md') && !existsSync(`${D}/${f}`)).sort() : [];
   for (const name of todo) { log(`Qwen (${planModel(readFileSync(`${Q}/${name}`, 'utf8'))}) starts ${name}`); const o = await doPlan(name); if (o === SERVER_DOWN) return; log(`${name}: ${o}`); }
+}
+
+// --calibrate plans/qwen/calibrate.json: does the local reviewer catch what Opus caught? Each entry puts an old build's
+// scene back (on a throwaway commit), runs the watcher's checks and the local review as in a real round (no builder
+// report), and notes the verdict against what Opus said. Results: plans/qwen/calibration/<date>-<model>.md. Stop the
+// watcher first (both use the model and the repo).
+if (arg('--calibrate')) {
+  if (git('status --porcelain --untracked-files=no')) { log('the repo has uncommitted changes: commit or undo them first'); process.exit(1); }
+  git(`pull --ff-only origin ${BRANCH}`);
+  const list = JSON.parse(readFileSync(arg('--calibrate'), 'utf8')), model = REVIEW_LOCAL_MODEL ?? 'qwen4', rows = [], t0 = Date.now();
+  for (const e of list) {
+    const plan = readFileSync(`${Q}/${e.plan}`, 'utf8'), t1 = Date.now();
+    log(`calibrate ${e.name}: ${e.plan} with the scene of ${e.commit} (Opus said ${e.expect})`);
+    git('checkout -q --detach');
+    for (const f of e.files) writeFileSync(f, git(`show ${e.commit}:${f}`) + '\n');
+    git(`commit -q --allow-empty -am "calibrate: ${e.name}"`);
+    let c = null, v = null;
+    try {
+      c = { ...(await check(e.plan, plan)), model: `calibration (${e.commit})` };
+      v = await localReview(e.plan, 'HEAD~1', c, 1, plan, { tag: e.name, model, noReport: true });
+    } catch (err) { v = { error: err.message }; }
+    git(`checkout -q -f ${BRANCH}`);
+    const got = v?.error ? `error: ${v.error}` : v.decision, ok = got === e.expect || (e.expect === 'fix' && got === 'needs_opus');
+    rows.push(`| ${e.name} | ${e.commit} | ${e.expect} | ${got} | ${ok ? 'yes' : 'NO'} | ${c?.goalsLine?.replace(/^## /, '') ?? '-'} | ${mins(Date.now() - t1)} | ${(v?.summary ?? e.why ?? '').replace(/\|/g, '/').replace(/\s+/g, ' ').slice(0, 400)} |`);
+    log(`calibrate ${e.name}: local ${model} said ${got} (${ok ? 'agrees with Opus' : 'DIFFERS from Opus'})`);
+  }
+  const R = `plans/qwen/calibration/${new Date().toISOString().slice(0, 10)}-${model}.md`, agree = rows.filter((r) => r.includes('| yes |')).length;
+  mkdirSync('plans/qwen/calibration', { recursive: true });
+  writeFileSync(R, `# Local reviewer calibration: ${model}\n\n${agree} of ${rows.length} verdicts agree with Opus (${mins(Date.now() - t0)} min). Logs: .cache/calibrate/<name>.review.log.\n\n| Build | Scene from | Opus | Local | Agree | Watcher's checks | Min | Local summary |\n|---|---|---|---|---|---|---|---|\n${rows.join('\n')}\n`);
+  git(`add ${R}`); git(`commit -q -m "Local reviewer calibration: ${model}, ${agree} of ${rows.length} agree with Opus"`);
+  try { git(`push -q origin ${BRANCH}`); } catch (err) { log(`push failed: ${err.message}`); }
+  log(`calibration done: ${agree} of ${rows.length} agree with Opus; ${R}`);
+  process.exit(0);
 }
 
 // Opus runs on your Claude Code login unless ANTHROPIC_API_KEY is set, which would bill the API instead

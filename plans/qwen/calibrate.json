@@ -1,0 +1,8 @@
+[
+  { "name": "020-r1-blob-glasses", "plan": "020-megane-glasses.md", "commit": "1e721e2", "files": ["src/effects/vignettes/q-glasses.js"], "expect": "fix", "why": "Opus: the two rims read as one black blob over his eyes (eyes 11% seen)" },
+  { "name": "030-r1-rain-through", "plan": "030-kasa-umbrella-qwen4-high.md", "commit": "05022ca", "files": ["src/effects/vignettes/q-umbrella.js"], "expect": "fix", "why": "Opus: canopy off her head, rain falls through the canopy (20 of 55 drops under it)" },
+  { "name": "025-r2-rain-line", "plan": "025-kasa-umbrella-flash.md", "commit": "e5075a3", "files": ["src/effects/vignettes/q-umbrella.js"], "expect": "fix", "why": "Opus: the rain falls in one diagonal line (correlation 0.71)" },
+  { "name": "032-r1-head-snap", "plan": "032-megane-glasses-qwen4-high.md", "commit": "b286e8e", "files": ["src/effects/vignettes/q-glasses.js"], "expect": "fix", "why": "Opus: his head snaps 18 degrees at the loop's wrap" },
+  { "name": "030-final-approved", "plan": "030-kasa-umbrella-qwen4-high.md", "commit": "abe290c", "files": ["src/effects/vignettes/q-umbrella.js"], "expect": "approve", "why": "Opus approved this build" },
+  { "name": "032-final-approved", "plan": "032-megane-glasses-qwen4-high.md", "commit": "dad981a", "files": ["src/effects/vignettes/q-glasses.js"], "expect": "approve", "why": "Opus approved this build" }
+]
