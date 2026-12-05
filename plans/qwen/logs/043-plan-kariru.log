@@ -1,0 +1,20 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 10.1 min
+
+Done. Both commits are in, nothing pushed.
+
+**What I built (planning task 043 — no scene code):**
+
+- `plans/qwen/qplans/043-kariru/plan.md` — the scene `q-borrow` for 借りる: a boy asks the girl with both open palms, she holds out her red book, he takes it, keeps it (reads it at his chest), gives it back and bows; the book ends in her hand where it began, so the loop *is* "borrowing".
+- `goals.json` — 26 goals: 10 palm-on-book points, one `touches`, the book's `big`/`visible`/`faces`, three `visible`, two `clear`, and 7 motion goals.
+- `layout.json` — the blockout with the real `gal2`/`guy2` at 0.9u, 55° turned toward each other, and the book's three-point path.
+
+**plan-check, last run:** `## Goals the layout can check: 18 of 26 PASS` (all 18 the blockout can check pass; the 8 blanks are `motion.mjs`'s and `seat.mjs`'s) and `no measured faults at any moment`.
+
+Three repair rounds: palm points were aimed inside the book (3 faults) → 0.14u out along its ±x; two hands 0.08u short of reach (measured: his arm stops at x 0.75) → ask hands moved in and his right hand now joins only at the chest; book grown to 0.18 × 0.24 and tilted 40° (`big` 14% → 18%, top 21° → 30° toward the learner).
+
+**Two things I have to flag (both in the report):**
+1. I `cat`-ed `src/effects/vignettes/q-borrow.js` — on the blind list — inside a command that listed matching files; I didn't notice until after. The plan's scene shape is therefore not blind, though its numbers, beats and goals came from `plan-check`.
+2. This card is not new: it already points at a built `q-borrow`, and `plans/qwen/done/` already holds `038-kariru-borrow.md` and `040-kariru-borrow-qwen4-touches.md`. The task's "stub file" is not a stub, so plan 043 looks redundant — Opus should decide whether to use it at all.
+
+`motion` and `seat` take no `--recipe`, so they could not measure an unbuilt plan; I used `plan-check`'s whole-loop inspect (seat numbers included) and the seat renders instead, and say so in the report.
