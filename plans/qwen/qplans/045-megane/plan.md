@@ -32,8 +32,8 @@ everyone cares about is the glasses: the two rings on his face.
 - Imports you will need (all exist): `THREE`; `{ acts, timeline, bump, inOut }` from `./timeline.js`; `{ between }` from
   `./helpers.js`; `{ clamp01 }` from `../pieces/util.js`; `{ actor }` from `./model-kit.js`; `{ ADULT, pop }` from
   `./q-common.js`; `{ G, mesh, solid }` from `../pieces/shape-kit.js`; `{ burst }` from `../pieces/kit-things.js`.
-- Examples: `src/effects/vignettes/q-pour.js` (`grip` + `hold`), `src/effects/vignettes/q-try-hats.js` (a thing fitted to
-  the head's measured shape, worn every frame).
+- Examples: `src/effects/vignettes/q-pour.js` (`grip` + `hold`; **this plan uses `grip` only** — see *His hands* below),
+  `src/effects/vignettes/q-try-hats.js` (a thing fitted to the head's measured shape, worn every frame).
 
 Skills: wear-on-head-or-face, hold-a-prop, animate-beats. (No `Verb:` line: this is not one of the verb templates.)
 
@@ -54,13 +54,15 @@ eyes is at **(0.468, 0.632, 0.102)**; `grandpa.shape().eyes` in heights is `apar
 ### The glasses (size them from his eyes, never by eye)
 
 - `const gu = ADULT * u, e = grandpa.shape().eyes;` heights × `gu` are world units.
-- **Two lens rings**, each `G.torus(0.045 * gu, 0.007 * gu)`, standing in the x-y plane (no rotation: they face the
-  learner), centres at **x ±0.071u** from the pivot (`e.apart / 2 * gu` = 0.079 heights), y 0, z 0. The two rings must
-  not touch: their inner edges are at ±0.026u, so there is 0.05u of air between them.
+- **Two lens rings**, each `G.torus(0.05 * gu, 0.013 * gu)`, standing in the x-y plane (no rotation: they face the
+  learner), centres at **x ±0.071u** from the pivot (`e.apart / 2 * gu` = 0.079 heights), y 0, z 0. The wire is fat on
+  purpose: grandpa renders at only about 31% of the kanji's size on the learner's picture, where a `0.007 * gu` tube
+  would be about 2 px and the rings would not read as spectacles (the `big` goal is ≥ 5 for this reason). The two rings
+  must not touch: their inner edges are at ±0.014u, so there is 0.028u of air between them and `apart` still holds.
 - Name the two rings **`lensL`** (the one at −x, over his right eye, the side toward the kanji) and **`lensR`** (+x).
   They are separate meshes, not one merged prop, so the `apart` goal can find them.
 - **No panes.** Leave the lenses empty: a see-through disc dims his eyes and the `sees` goal (plan 034 lost 40% to a pane).
-- **Frame**: one more mesh named `frame`, colour `#20242c`, made of `G.poly` tubes of radius `0.007 * gu`: a bridge
+- **Frame**: one more mesh named `frame`, colour `#20242c`, made of `G.poly` tubes of radius `0.011 * gu`: a bridge
   across the nose joining the two rings' inner edges, and two temples from the rings' outer edges at **x ±0.128u**
   (`e.half * gu`) running back and slightly up to about **(±0.15u, +0.015u, −0.13u)** in the glasses' own frame — that is
   at his ears (`grandpa.at('earR')` / `at('earL')`); check with `measure` that the temple ends land near the ears and
@@ -72,7 +74,7 @@ eyes is at **(0.468, 0.632, 0.102)**; `grandpa.shape().eyes` in heights is `apar
 
 | where | how it is placed | pivot (x, y, z) |
 |---|---|---|
-| at his chest, in his hands (t 0 and t 8) | `grip` + `hold`, both hands | **(0.441, 0.42, 0.17)** |
+| at his chest, in his hands (t 0 and t 8) | placed directly: the lerp's chest end, identity quaternion | **(0.441, 0.42, 0.17)** |
 | just in front of his face (t 2.2 and t 5.4) | `grandpa.onEyes(glasses, group, { out: 0.22 })` | (0.441, 0.627, 0.318) |
 | worn, on his nose (t 2.9 to t 4.6) | `grandpa.onEyes(glasses, group, { out: 0 })` | (0.441, 0.627, 0.12) |
 
@@ -82,11 +84,19 @@ of the face). Its `out` is what carries the last half of the motion, so the whol
 
 ### His hands
 
-The glasses are held by their two ends, the frame's outer edges, **0.128u from the pivot on either side**: while he holds
-them, each frame `grandpa.grip(side, end, toward, r, k)` with `end = glasses.localToWorld(v.set(±0.128 * u, 0, 0))`
-(the glasses' own matrix, so the hands follow the glasses), `toward` from the hand to the frame, `r = 0.01 * u` (the wire),
-then `grandpa.hold(glasses, side, group, 0.01 * u)` — the glasses rest **against the palm, never inside the fist**
-(skill `hold-a-prop`). Both hands: `'R'` on the −x end, `'L'` on the +x end.
+The glasses are held by their two ends, the frame's outer edges, **0.128u from the pivot on either side** (with the rings
+above, that is exactly each ring's outer edge: 0.071 + 0.05·`gu` + 0.013·`gu` ≈ 0.128u). **Never `grandpa.hold` in this
+scene**: `hold` copies the palm point into `prop.position`, so calling it for a second hand drags the glasses' pivot
+(their middle) into that hand, overwrites the lerp and jumps them off-centre. **The hands follow the glasses, never the
+other way round.** Every frame, after `pose` and the head moves: place the glasses with
+`grandpa.onEyes(glasses, group, { out: 0.22 })` and copy the result — position and quaternion — into a scratch pose
+**F**; then set `glasses.position` / `glasses.quaternion` yourself, to the lerp / slerp of the chest pivot — (0.441,
+0.42, 0.17), identity quaternion — and `F` by `T.up` on the way up and by `1 - T.down` on the way down (between 2.2 and
+5.4 the `onEyes` call with `out`, below, drives them instead). Only after the glasses are placed, while `hk > 0`, bring
+the hands: `grandpa.grip(side, end, toward, 0.01 * u, hk)` on each end, `end = glasses.localToWorld(v.set(±0.128 * u,
+0, 0))` (the glasses' own matrix, so the hands follow the glasses), `toward` from the hand to the frame. Both hands:
+`'R'` on the −x end, `'L'` on the +x end. The glasses rest **against the palm, never inside the fist** (skill
+`hold-a-prop`).
 
 ## Timing (loop 8 s; nothing moves while the strokes draw: `const v = A.u < 0 ? 0 : A.v`)
 
@@ -97,17 +107,25 @@ const T = timeline(v, { up: [1.4, 0.8, 'out'], on: [2.2, 0.7], off: [4.6, 0.8], 
 const out = 0.22 * (1 - T.on + T.off);                          // onEyes' out: 0.22 at his chest, 0 on his nose
 const clear = inOut(v, 2.9, 0.4, 6.2, 0.4);                     // 1 while the glasses are on: the kanji is steady
 const hk = smooth(clamp01(1 - between(v, 3.0, 3.5) + between(v, 4.6, 5.0)));   // his grip: 1, off 3.0-3.5, back 4.6-5.0
-const look = clamp01(1 - between(v, 1.5, 1.8) + between(v, 4.0, 4.3));          // 1 = looking at the kanji, 0 = at you
+const look = clamp01(1 - between(v, 1.5, 1.8) + between(v, 3.7, 4.0) - between(v, 4.45, 4.6) + between(v, 6.2, 6.6));
+const nod = 0.5 * inOut(v, 4.0, 0.12, 4.3, 0.12);                               // one nod, while he faces the kanji
 ```
+
+`look` is 1 = looking at the kanji, 0 = at you: 1 at t 0, down to 0 by 1.8 (he faces you for the lift), up to 1 by 4.0
+(he turns to the kanji and nods **while wearing the glasses**, so `onEyes` carries them with the head), back to 0 by
+4.6 (**before** his hands come back at 4.6–5.0, so the glasses come off squared to you), and up to 1 again by 6.6 — 1 at
+t 8 as at t 0, so the loop closes. `onEyes` follows the head: with the old `look` (still 1 through the whole off beat)
+the glasses would come off turned about 17° away from the learner.
 
 - **0 to 1.4 — he cannot see it.** Both `Idle`. He holds the glasses at his chest, lenses toward you, and turns his head
   toward the kanji: `grandpa.turn('Head', 0.12 * look, -0.3 * look, 0)` (−y turns his face toward −x, where the kanji
   is; +x tips it forward, so he leans in a little to peer). The kanji wobbles:
   `stage.glyph.rotation.z = 0.055 * (1 - clear) * Math.sin(Math.PI * v / 2)` (two slow swings per loop; it is 0 at both
   ends of the loop, so nothing snaps at the wrap; keep the recipe's motion `none`).
-- **1.4 to 2.2 — up.** He raises them: while `hk` is 1, place the glasses with `grip` + `hold` at
-  `lerp(chest, onEyes(0.22), T.up)`, i.e. from (0.441, 0.42, 0.17) to (0.441, 0.627, 0.318). His head comes back to face
-  you (`look` eases to 0 over 1.5–1.8). This is the moment the learner sees two round rings: keep them turned to you.
+- **1.4 to 2.2 — up.** He raises them: while `hk` is 1, place the glasses **directly** at `lerp(chest, F, T.up)` — from
+  the chest pivot (0.441, 0.42, 0.17), identity quaternion, to `F`, the `onEyes(0.22)` pose (0.441, 0.627, 0.318) —
+  slerping the quaternion by the same `T.up`; the hands only `grip` the ends and follow the glasses. His head comes back
+  to face you (`look` eases to 0 over 1.5–1.8). This is the moment the learner sees two round rings: keep them turned to you.
 - **2.2 to 2.9 — on.** From here the glasses are placed by `grandpa.onEyes(glasses, group, { out })`, every frame,
   **after** `pose` and after any head move. `out` eases 0.22 → 0, so they slide from in front of his face onto his nose
   and the arms go back to his ears. Both hands stay on the ends and follow them (`hk` is still 1).
@@ -115,17 +133,21 @@ const look = clamp01(1 - between(v, 1.5, 1.8) + between(v, 4.0, 4.3));          
   on his face (`onEyes` every frame). The kanji stops wobbling (`clear` rises 2.9–3.3).
 - **3.0 to 3.6 — the flash.** Two small `burst(0.04 * u)` (kit-things, `flies`, so not a fault) popped with
   `pop(b, bump(v, 3.1, 0.5), x, 0.627, z)` at the two lens centres (the glasses' position ± 0.071u in x).
-- **3.6 to 4.5 — he sees it.** He turns his head back to the kanji (`look` rises 4.0–4.3) and nods once, pleased:
-  `grandpa.nod(0.5 * inOut(v, 4.3, 0.15, 4.75, 0.15), v)`. The kanji stands still.
+- **3.6 to 4.5 — he sees it.** He turns his head back to the kanji (`look` rises 3.7–4.0) and nods once, pleased,
+  **while still facing the kanji**: `grandpa.nod(nod, v)` (`nod` rises 4.0–4.12, back down by 4.42 — done before his
+  hands move at 4.6, so nothing overlaps). He turns back to the learner before the off beat: `look` falls 4.45–4.6, so
+  the glasses are worn and squared to you through 4.6–5.4. The kanji stands still.
 - **4.6 to 5.4 — off.** His hands come back to the ends (`hk` rises 4.6–5.0) and `out` eases 0 → 0.22: the glasses come
   off his face and stand in front of it, turned to you.
-- **5.4 to 6.2 — down.** `grip` + `hold` again, at `lerp(onEyes(0.22), chest, T.down)`: from (0.441, 0.627, 0.318) down
-  to (0.441, 0.42, 0.17). The kanji starts to wobble again (`clear` falls 6.2–6.6).
+- **5.4 to 6.2 — down.** The glasses go back down, placed **directly** at `lerp(F, chest, T.down)` — the up beat's lerp
+  read backwards: from (0.441, 0.627, 0.318) to (0.441, 0.42, 0.17), quaternion slerped the same way; the hands only
+  `grip` the ends. The kanji starts to wobble again (`clear` falls 6.2–6.6).
 - **6.2 to 8 — back to the start.** `Idle`, the glasses in both hands at his chest, his head turned to the kanji
   (`look` is 1 at 8 as it is at 0), the kanji wobbling. The loop ends where it began.
 
 Order inside `step` every frame: `grandpa.pose('Idle', t)` **first**, then `turn('Head', ...)`, then `nod`, then the
-grips / `onEyes` (they read the head's new pose), then the glyph's wobble.
+glasses — `onEyes(0.22)` copied into `F`, then the lerp or the `onEyes(out)` drive, which read the head's new pose —
+then the grips (they read the glasses' new matrix, so the hands follow the glasses), and last the glyph's wobble.
 
 ## Goals and checks
 
@@ -133,14 +155,16 @@ grips / `onEyes` (they read the head's new pose), then the glyph's wobble.
 
 - `visible` grandpa 80 and the kanji 95: the word and the man both stay in the learner's picture.
 - `offset` glasses from `grandpa chest` at t 0–1.3: he really holds them out in front of his chest at the start.
-- `big` glasses ≥ 3 while he holds them in front of his face (the blockout measured 5%): the glasses are not a speck.
+- `big` glasses ≥ 5 while he holds them in front of his face (grandpa renders at about 31% of the kanji, so the fatter
+  rings of the glasses section are what makes them read): the glasses are not a speck.
 - `point` glasses `near` `grandpa eyes` ≤ 0.09 while worn: the lenses are over his eyes. It measures the whole prop's box
   centre, and the temples reach back toward his ears, so it is a coarse check — the exact one is the `sees` goal.
 - `clear` grandpa (the glasses on his face are excepted): no hand sinks into his body.
 - `touches` glasses by his right hand at 0.2–2.9 and 5.1–6.2, and by his left hand at 0.2–2.9, within 0.02: the hands
   really hold them (skin to surface, not the fist near the box).
 - `sees` `grandpa eyes` ≥ 60 at 3.0–3.7 (a bare face shows about 80%): his eyes really show **through** the two rings.
-  If it FAILs the rings overlap or are too thick — move the centres out to ±0.071u or thin the wire; never shrink the head.
+  It is also the check that the fatter rings of the glasses section do not hide his eyes: if it FAILs the rings overlap
+  or are too thick — move the centres out to ±0.071u or thin the wire; never shrink the head.
 - `apart` `lensL` `lensR` ≥ 2: two lenses, not one black blob over his face.
 - motion: `moves` glasses up ≥ 0.15 (1.4–2.2) and down ≥ 0.15 (5.4–6.2), and `still` glasses ≤ 0.05 (3.0–3.6): the
   glasses travel, and then sit on his face without drifting while he looks at you.
