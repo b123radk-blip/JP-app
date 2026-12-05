@@ -1,0 +1,15 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.0 min
+
+Both fixes done and committed.
+
+**F1 — `plans/qwen/qplans/043-kariru/plan.md` (Timing):**
+- The ask beat now says `inOut(v, 1.0, 0.8, 2.6, 0.4)` brings **only his right hand** back to his side over 2.6–3.0.
+- The take beat is rewritten: his left hand stays forward, `lerp`s from the ask point [0.86, 0.44, 0.18] to the book's right face [0.86, 0.47, 0.10] over 2.6–3.0, `grip('L', MID, −AX, r, k)` with `k = between(v, 2.7, 3.1)` — it never drops between the ask and the take. The hold-still beat became 3.1–3.9.
+- "Grip amounts": his left is now `0 → 1` over 2.7–3.1. The goal "his left palm takes the book's right face" keeps t [3.3, 4.3] (passes at 0u apart).
+
+**F2 — `goals.json`:** both `clear` goals now `"t": [0, 8]`, covering the whole time each holds the book. No palm point needed moving.
+
+**Check** (`plan-check.mjs w1323560 ... --goals ... --times 1,2.4,3.6,5.1,6.3,7.6`): `## Goals the layout can check: 18 of 26 PASS`, `no measured faults at any moment` — both clear goals PASS over t+0..t+8 with 37 moments. The seat.jpg shows the same exchange as round 1.
+
+Commits: `990205a Qwen: 043-plan-kariru round 2` and `6606f0b Qwen report: 043-plan-kariru round 2` (with a `## Round 2` section containing the real Goals lines). Not pushed.
