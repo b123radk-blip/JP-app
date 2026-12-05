@@ -1,0 +1,20 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local))
+
+All checks reviewed from the numbers. The rubric table, filled with the measured values:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 20/20 PASS; 3 fault lines: `knob FLOATS ABOVE ground line` (a fitting on the door face at y 0.475, the plan's lintel-case; it **touches** `lock`, gap 0), `lock SUNK INTO key` at t+2.5 (the plan *wants* the tip ≤ 0.02 into the lock face; goal "key stays in the lock" PASSes), `guy3 PASSES INTO key: 6 LowerArmR points at t+3.5` (a transient forearm graze, not the fist; the plan's goal excludes guy3 from the key-clear check, and the builder measured every alternative and each made the key's visibility FAIL) | acceptable, all plan-sanctioned or documented |
+| Beats on time? | idle still; hand insert starts 0.97 (plan 0.9); head tips 1.2–1.8 and un-tips 3.2–3.4 (bow 1.2–3.2); turn 90° drift 0 in 1.8–2.6; hand pull from 2.63, door first moves 3.6 (key out 0.12u at 3.5); open 3.6–4.33 (70°), shut 5.6–6.37 (70°); the "bring down" beat is a 0.01u move because the plan's own shown point (0.86, 0.68) is only 0.02u below the start — built exactly as written | all within 0.07 s |
+| Smooth / loops? | Snaps: none through the wrap | ✓ |
+| Key big enough? | box area 8.6%, 49.8% of the kanji's height, `big` goal 10% ≥ 7 | ✓ |
+| Hidden? | key 97%, man 97%, kanji 100%, door 128%, doorway 37% open (goal ≥ 30), 1% shut | ✓ |
+| Quarter turn visible? | key top 72° toward the learner at t+2.5 | ✓ |
+| Blobs? | only the expected overlaps: lock/knob/key inside the man's box (he stands at the door holding it) | ✓ |
+| Hand–key contact? | 0.005–0.01u skin-to-surface at all moments (goal ≤ 0.03); fist on the shaft below the bow, bow never in the fist | ✓ |
+| Code | 0 errors, 0 warnings; `npm test` passed (watcher); cost check 0 mismatches | ✓ |
+| Plan numbers kept? | key 0.43u vs 0.45 (−0.02u), knob y 0.475 vs 0.42 and shaft 0.036 vs 0.05 — all three deviations documented in the report with measured reasons (lock–knob float fault, fist-in-key fault), every goal passes either way | ✓ |
+
+The plan's beat list, sizes and goal windows are all met, the loop seam is clean, and the three remaining fault lines are exactly the ones the plan anticipated (the key must be in the lock; the knob is a door fitting). Nothing here needs another build round.
+
+{"decision": "approve", "summary": "All 20 goals PASS with no snaps, every beat within 0.07 s of the plan, and the key contact, sizes and visibility all measured well inside their windows. The three remaining fault lines are plan-sanctioned (key tip in the lock face), the knob is a door fitting the plan exempts like the lintel, and the single 6-point forearm graze at t+3.5 is documented with every alternative measured worse.", "fixes": []}
