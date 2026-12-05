@@ -1,0 +1,20 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.8 min
+
+Round 3 done — the three reviewer fixes, committed as two commits (nothing pushed).
+
+**F1 — `plans/qwen/qplans/043-kariru/plan.md`**
+- `Held, never inside a fist` bullet: signature is now `grip(side, bookMid, toward, r, k)`.
+- New paragraph under the path table: `bookMid` is the book's middle *this frame* (the REST → MID → CHEST lerp), never a fixed table point; `REST`/`MID`/`CHEST` belong to the path table and the lerps only.
+- 2.6–3.1 beat: `grip('L', bookMid, −AX, r, k)`; 4.5–4.9 beat: `grip('R', bookMid, AX, r, k)` with a note that at full grip his palm is at CHEST's left face [0.72, 0.46, 0.08] — the arm's limit, and what the goal checks.
+
+**F2 / F3 — `plans/qwen/qplans/043-kariru/goals.json`** (her ramp 5.9–6.4 left as the plan has it)
+- "her right palm is on it again when she takes it back": `"t": [6.1, 6.9]` → `[6.4, 6.9]`.
+- "he brings it back with his left hand still on it": `"t": [6.1, 6.5]` → `[6.1, 6.4]`.
+
+`layout.json` untouched. `node --check` does not apply to .md/.json (goals.json parses — plan-check read it).
+
+**Last plan-check run** (`plan-check.mjs w1323560 …/layout.json --goals …/goals.json --times 1,2.4,3.6,5.1,6.3,7.6`):
+`## Goals the layout can check: 18 of 26 PASS`, `## Faults measured over the whole loop: no measured faults at any moment`, with the two retimed goals still passing (e.g. `t+6.25: 0u apart`, `t+6.5: 0u apart`). Full 18 Goals lines are pasted in the report.
+
+Report: `plans/qwen/done/043-plan-kariru.md`, new `## Round 3` section (what changed, the real Goals lines, and an honest note that `motion`/`seat`/`inspect` cannot measure a plan with no scene code, so none was run this round).
