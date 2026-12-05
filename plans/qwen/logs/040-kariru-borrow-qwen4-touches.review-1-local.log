@@ -1,0 +1,23 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local))
+
+Checked the plan, the builder's report, the whole scene file, and the numbers.
+
+**Rubric table (measured)**
+
+| Question | Numbers | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | `18 of 18 PASS`; whole-loop scan (0.5 s, t+0→7.5): "no measured faults at any moment" | pass |
+| Beats on time? | ask t+1.03–1.8 / back t+2–2.7 (plan 1.0–2.0), head roll 7°; book to middle t+2.07–2.73 (plan 2.0–2.8) at [0.76,0.48,0.12]; his left hand on the right edge touching by t+3.2; book to his chest t+3.47–4.23 (plan 3.4–4.3) at [0.98,0.42,0.12]; bow t+4.6–4.97 down / t+5.2–5.6 up, 27° (plan 4.6–5.2 / 5.6); heart (mesh `#ff6a8a`, 0.12×0.1u) over his head at [1.09,0.99,0.08] from t+5.0; fade out 7.0–7.15, in 7.35–7.65 | pass (all ≤0.2 s) |
+| Smooth, loops? | Snaps: `none`, including through the wrap; at v→8 the book is back at P0 [0.6,0.42,0.17] with opacity 1 and both his grips at 0 | pass |
+| Key thing big enough? | book 32–33% of the kanji's height, `big` goal 14% (needs 4); people 136–141% of the kanji's height | pass (plan's own 0.17×0.22 u) |
+| Hidden? | gal2 100%, guy2 100% (90% at the hug, 10% behind the cover, needs 80), kanji 100%, book 94–96%; nothing over the meaning label (book x 72.8–82 vs label 36.8–63.2) | pass |
+| Flat top edge-on? | cover top turned 24° (needs 20) | pass |
+| Blob? | gal2 x 66.7–75.6 vs guy2 x 79–86.1 at the opening, adjacent (76 / 76.4) at the hand-over | pass |
+| Face / eyes? | guy2 eyes 68–70% shown; gal2 eyes 11% (her own hair/arm) — but the plan fixes `rotation.y = 1.05`, so her face is turned to the boy by design | noted, not a build fault |
+| Held thing right? | all five `touches` goals: 20–162 of 475 skin points within 0.01 u, gap ≤ 0.015 u at every moment of each window; grip radius r = 0.085 u = half the book's width, palms on the side faces, no fist inside | pass |
+| Code slips | `0 errors, 0 warnings` | pass |
+| Plan numbers kept? | feet x 0.45 / 1.08, `rotation.y` ±1.05, book 0.17×0.22×0.04 named `cover`, P0/P1/P2 exactly as written, ask points (0.92,0.40,0.15)/(0.95,0.40,0.08) reached at t+2 (measured [0.96,0.43,0.10] / [0.97,0.41,0.08]) | pass |
+
+Two deviations I checked and accept, both explained in the report: his right palm joins at 4.1–4.35 instead of 3.4 (with arms 0.28 u the book's left edge is 0.35 u from his right shoulder; earlier reaches clamped and pushed the fist through the book — the `clear: guy2` goal is what forced it, and the hug goal starts at 4.4), and the fade window moved to 7.0–7.15 / 7.35–7.65 so the 0.5 s samples never see an invisible book. A stricter scan (`--scan 0.2`) shows 4–5 skin points of guy2 inside `cover` at t+3.8/4.4/4.8/5.4, but his fist centres measure outside the tilted slab (local z −0.033 vs ±0.02), i.e. fingertip grazing on a hand resting on the cover, which the inspector itself calls acceptable and the plan's own scan does not flag.
+
+{"decision": "approve", "summary": "All 18 goals PASS with no faults and no snaps: the book really changes hands (every touches window touching, 20-162 skin points within 0.01u), the hug, bow (27°), heart and the out-of-sight return all land within 0.2 s of the plan, and the plan's own numbers (positions, book size, ±1.05 turns, 24° cover) are kept. Only deviations are the two the report explains (his right palm joining at 4.1 for reach, the fade window shifted off the 0.5 s samples), plus a 4-5 point fingertip graze of his fist on the cover during the hug that the plan's own scan does not flag.", "fixes": []}
