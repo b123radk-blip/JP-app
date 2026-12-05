@@ -38,3 +38,4 @@ xhigh's black mask; the 27B's still cleanest). Verdict: high is as good and a bi
 hard one. Videos: project files qwen-loop/qwen4/*-27b-xhigh-high.mp4.
 | 2026-12-05 00:52 | 033-kasa-umbrella-qwen4-tools | qwen4 | APPROVED by local qwen4 | 10/10 | 1 | 9.2 | 0 |
 | 2026-12-05 01:13 | 034-megane-glasses-qwen4-tools | qwen4 | APPROVED by local qwen4 | 14/14 | 2 | 20.9 | 0 |
+| 2026-12-05 02:47 | 035-kagi-key-qwen4-tools | qwen4 | APPROVED by local qwen4 | 14/14 | 1 | 28.8 | 0 |

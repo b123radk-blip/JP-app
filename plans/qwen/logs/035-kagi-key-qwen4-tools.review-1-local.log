@@ -1,0 +1,24 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local))
+
+I worked from the numbers, with the one allowed picture (the learner view at t+2) to answer "does the key read at all".
+
+**Rubric table (measured)**
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | All checks 14 of 14 PASS; whole-loop list has only 2 lines, both the `lock` | pass (see note) |
+| Beats on time? | key starts moving t+1.03 (plan 1.0), in the lock by t+2 (goal window 1.85-2.25, 0u), hand rolls 175° over 1.85-2.3, click bump at 2.3, draw-back 0.1u in [2.25,2.6], door 75° over t+2.63-3.57 (plan 2.6-3.6), head turns 20° twice at 3.6-4.37 / 4.77-5.4, door shut 5.43-6.37 (plan 5.4-6.4), key back up by 7.5 | pass, all within 0.2 s and the right way (glint bump at 0.4 vs plan 0.5) |
+| Smooth / loops? | Snaps: none; the seam holds (key middle [0.75,0.45,0.09] at t+7.5 = t+0.5) | pass |
+| Key thing big enough? | `gold key` box area 2.5-2.9%, 13.3-14.7% of the kanji's height, goal bar 1% (plan's own key sizes: bow r 0.045 + blade 0.12 = 0.2u against a 1u kanji) | plan's size met; soft floor borderline, and no builder-side change can move it |
+| Hidden? | guy3 100%, kanji 100%, guy3 face 100%, `gold key` 72-76% seen (covered by his own hand/arm), `lock` 79% at t+0.5 / 52% with the key in it / 0% at t+3.5 (the leaf has swung behind the wall — the plan's design, `room light` 78% seen through the doorway then) | pass |
+| Blobs? | door 92% of kanji height / 36.8% area, frame, wall and man all read as separate boxes; the man covers 43-49% of the door box but the doorway and light stay clear | pass |
+| Held thing right? | hand-to-key 0u at every moment of 0-2.6, nothing passes into him at any of 16 moments, the fist pinches the bow's top (`grip … 0.012u, {out:0.6, down:0.6}`), the blade leaves toward the door so no shaft through the fist | pass |
+| Pools? | none | – |
+| Code slips | `q-key-door.js`: 0 errors, 0 warnings | pass |
+| Plan numbers kept? | door middle [0.95,0.42,−0.1] ✓, opening 0.42×0.85 ✓, knob 0.06 in at y 0.5 ✓, lock 0.06 in at y 0.44 ✓, room light behind the wall ✓, timing ✓; two deviations, both with measured reasons: the man's feet 0.56→0.36 (at 0.56 `the key shows big` = 0% and `nothing passes through him` FAILs at t+3.5), the wall's right panel 0.45→0.62 (removes `mesh wall SUNK INTO mesh door` at t+3.5-5.5) | pass |
+
+**Note on the two fault lines.** `lock: SUNK INTO gold key` at t+2 *is* the goal "the key's blade is in the lock" (0u apart) — a key in a lock is inside the lock's box. `lock: FLOATS ABOVE the ground line (gap 0.42u)` is the support-ray check with no exemption for a prop fixed to another prop (`inspect-page.mjs` only exempts `userData.flies`, worn-on-head and carried things); the plan fixes the disc on the door's front face at y 0.44, and the builder measured both alternatives (flush in the face → `SUNK INTO mesh door −0.43u`; off the door → breaks the plan). Nothing in the loop is wrong; it is a checker artifact on a plan-mandated position, so I am not asking for a change.
+
+Everything else is the plan's, every beat lands, the seam is clean, and the picture shows a man at a locked door with the gold key at the lock — the smallness of the key is the plan's own sizing (its `big` bar is 1%, met at 2-2.9%), not a builder slip.
+
+{"decision": "approve", "summary": "All 14 checks PASS, no snaps, every plan beat within 0.2 s and the right way, and the only two whole-loop fault lines are the lock: the blade-in-the-lock the goal demands, and a support-ray artifact for a disc the plan fixes on the door's face. The two plan deviations (man's feet 0.56→0.36, wall panel 0.45→0.62) are each backed by a measured failing goal or fault; the key is small (2.9% box area, 14.7% of the kanji's height, 72-76% seen) but that is the plan's own sizing and its bar is met.", "fixes": []}
