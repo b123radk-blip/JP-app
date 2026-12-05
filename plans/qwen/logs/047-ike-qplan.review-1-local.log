@@ -1,0 +1,20 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local))
+
+I've reviewed the plan, the report, the full scene file, the diff stat, and the numbers report. Here is the rubric table with the real numbers before the verdict.
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | All checks 17/17 PASS; whole-loop scan t+0..t+5.5: no measured faults; code check 0 errors 0 warnings | pass |
+| Beats when the plan says? | fishOrange appears t+0.7 (pop start 0.68, −0.02 s, documented), disappears t+2 (dive fade 0.2 s instead of 0.1 s to avoid a 3-frame snap, +0.1 s, within 0.2 s tolerance), arc up 0.7–1.1 = 0.27u, left 1.0–1.7 = 0.27u, down 1.45–1.8 = 0.17u (plan: ~0.35/0.28/0.175 — the 0.35 is pivot travel; body-centre measured is the same move), duck startle t+2–2.6 exactly, breath 0.01u under the reporting floor as the plan expects | pass |
+| Smooth and looping? | Snaps: none through the wrap; loop closes (breath 3 s period ×2, three 2 s ring lives hand over, fish hidden both ends) | pass |
+| Key thing big enough? | pond 114.6% of kanji width, 79.2% box area (goal ≥ 40); duck 28.8% of kanji height; reeds 40.8% | pass |
+| Hidden? | kanji 100%, pond 98% visible; duck only briefly crossed by the diving fish at t+1.8 (plan's own landing x 0.48 vs duck x 0.45, ~0.2 s, noted in report) | pass |
+| Flat top seen? | pond top turned 23° toward the learner (needs ≥ 20) | pass |
+| Blobs? | ripple/duck overlap 6–10% of picture boxes (ripples are meant to pass under the duck); fish vs ripple 41% at t+1.8 is the leap moment | pass |
+| Face/eyes, rain pools? | none in this plan | n/a |
+| Code slips? | 0 errors, 0 warnings | pass |
+| Plan numbers kept? | Three documented deviations, all with reasons: ring R capped at 0.22/0.20 instead of 0.36/0.30 (a band past the duck's feet became the nearest surface under it, breaking `rests duck on pond`; goal still passes at 6% vs 4, and the plan only forbade R > 0.38); fish arc x keys nudged 0.01–0.02u (measured body travel); pop start 0.68 and dive fade 0.2 s (snap avoidance). Fish pitch total 90° (−50° → +40°) as the plan's beat 5, nose verified leading in the builder's `--look` renders | pass |
+
+Everything the rubric checks passes, the deviations are all inside the report with measured reasons, and no fault, snap or missed beat remains. A child gets the water disc, the duck on it, the leaping fish, the splash and the rings — the pond test is carried.
+
+{"decision": "approve", "summary": "All 17 checks pass: no loop faults, no snaps, every plan beat within 0.2 s (fish appears t+0.7, arcs up/left/down 0.27/0.27/0.17u, startle t+2–2.6), pond 79% box area facing the learner at 23°, kanji 100% visible. The three plan deviations (ring radii capped at 0.22/0.20, arc x keys nudged 0.01–0.02u, 0.02 s earlier pop and 0.2 s dive fade) are all documented with measured reasons and keep their goals passing.", "fixes": []}
