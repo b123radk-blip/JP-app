@@ -1,0 +1,222 @@
+# Inspection of card w1421700
+
+## Goals: 5 of 5 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the pond's top faces the learner: 18 moments, e.g. t+0: its top is turned 30° toward you (needs ≥ 25)
+  PASS the pond shows big: 18 moments, e.g. t+0: shows 185% as big as the kanji (needs ≥ 40)
+  PASS the learner sees the kanji: 18 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the fish is over the pond all the time: 18 moments, e.g. t+0: at [0.2, 0.08, 0] from 0.75,0.3,0.1
+  PASS the duck floats on the pond: 18 moments, e.g. t+0: at [0.3, 0.3, -0.3] from 0.75,0.3,0.1
+
+## The whole loop, every 0.5 s from t+0 to t+7.5 (numbers only; the T ids differ from moment to moment)
+
+  - t+0 to t+7.5 (worst at t+0): mesh green #3c9a40: SUNK INTO mesh pond (blue #3a7bd5) (gap -0.03u)
+  - t+0 to t+0.5, t+3.5 to t+4.5, t+7.5 (worst at t+4.5): model fishOrange: FLOATS ABOVE mesh pond (blue #3a7bd5) (gap 0.37u)
+  - t+0 to t+0.5, t+3.5, t+7.5 (worst at t+0): model fishOrange PASSES INTO mesh pond (blue #3a7bd5): 10 skin points inside it, near the bones Tail
+  - t+1.5, t+2.5, t+5.5, t+6.5 (worst at t+1.5): model fishOrange PASSES INTO mesh pond (blue #3a7bd5): 14 skin points inside it, near the bones Face
+  - t+2, t+6 (worst at t+2): model fishOrange PASSES INTO mesh pond (blue #3a7bd5): 4 skin points inside it, near the bones Spine1
+  - t+5 to t+6.5 (worst at t+6.5): mesh white #e8f4ff: SUNK INTO mesh pond (blue #3a7bd5) (gap -0.18u)
+  - t+6 (worst at t+6): model fishOrange: 80% visible (20% behind the pond); shows 2% as big as the kanji
+
+## t+0.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh pond (blue #3a7bd5): size 0.9 x 0.57 x 0.74, centre [0.75, 0.29, 0.09], bottom 0.01, top 0.57
+  T2 pool stones (grey #8a8a8a): size 0.97 x 0.59 x 0.76, centre [0.75, 0.29, 0.1], bottom 0, top 0.59
+  T3 mesh green #3c9a40: size 0.12 x 0.08 x 0.1, centre [0.55, 0.12, 0.35], bottom 0.08, top 0.16
+  T4 mesh green #3c9a40: size 0.12 x 0.08 x 0.1, centre [0.95, 0.16, 0.3], bottom 0.12, top 0.2
+  T5 model fishOrange: size 0.26 x 0.12 x 0.26, centre [0.89, 0.27, 0.24], bottom 0.21, top 0.33
+  T6 model duck: size 0.09 x 0.16 x 0.17, centre [1.05, 0.61, -0.2], bottom 0.53, top 0.69
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh pond (blue #3a7bd5): touches the ground line (bottom of the kanji)
+  T3 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u)
+  T4 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u)
+  T5 model fishOrange: FLOATS ABOVE T1 mesh pond (blue #3a7bd5) (gap 0.04u)
+  T6 model duck: is high in the air above the ground line (bottom of the kanji) (gap 0.53u)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  T5 model fishOrange PASSES INTO T1 mesh pond (blue #3a7bd5): 10 skin points inside it, near the bones Tail
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T5 model fishOrange: 96% visible (4% behind the pond); shows 8% as big as the kanji
+  the pond (1 piece): 88% visible (8% behind other things (props, labels), 4% behind T5 model fishOrange); shows 181% as big as the kanji; its top turned 30° toward you (0 = edge-on, 90 = facing you)
+  the duck (1 piece): 100% visible; shows 3% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T3 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u)
+  - T4 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u)
+  - T5 model fishOrange: FLOATS ABOVE T1 mesh pond (blue #3a7bd5) (gap 0.04u)
+  - T5 model fishOrange PASSES INTO T1 mesh pond (blue #3a7bd5): 10 skin points inside it, near the bones Tail
+
+## t+2 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh pond (blue #3a7bd5): size 0.9 x 0.57 x 0.74, centre [0.75, 0.29, 0.09], bottom 0.01, top 0.57
+  T2 pool stones (grey #8a8a8a): size 0.97 x 0.59 x 0.76, centre [0.75, 0.29, 0.1], bottom 0, top 0.59
+  T3 mesh green #3c9a40: size 0.12 x 0.08 x 0.1, centre [0.55, 0.12, 0.35], bottom 0.08, top 0.16
+  T4 mesh green #3c9a40: size 0.12 x 0.08 x 0.1, centre [0.95, 0.16, 0.3], bottom 0.12, top 0.2
+  T5 model fishOrange: size 0.06 x 0.12 x 0.36, centre [0.55, 0.38, 0.1], bottom 0.32, top 0.44
+  T6 model duck: size 0.09 x 0.16 x 0.17, centre [1.05, 0.6, -0.2], bottom 0.52, top 0.68
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh pond (blue #3a7bd5): touches the ground line (bottom of the kanji)
+  T3 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u)
+  T4 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u)
+  T5 model fishOrange: touches T1 mesh pond (blue #3a7bd5)
+  T6 model duck: is high in the air above the ground line (bottom of the kanji) (gap 0.52u)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  T5 model fishOrange PASSES INTO T1 mesh pond (blue #3a7bd5): 4 skin points inside it, near the bones Spine1
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T5 model fishOrange: 89% visible (11% behind the pond); shows 2% as big as the kanji
+  the pond (1 piece): 91% visible (8% behind other things (props, labels), 1% behind T5 model fishOrange); shows 187% as big as the kanji; its top turned 30° toward you (0 = edge-on, 90 = facing you)
+  the duck (1 piece): 100% visible; shows 3% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T3 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u)
+  - T4 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u)
+  - T5 model fishOrange PASSES INTO T1 mesh pond (blue #3a7bd5): 4 skin points inside it, near the bones Spine1
+
+## t+4.4 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh pond (blue #3a7bd5): size 0.9 x 0.57 x 0.74, centre [0.75, 0.29, 0.09], bottom 0.01, top 0.57
+  T2 pool stones (grey #8a8a8a): size 0.97 x 0.59 x 0.76, centre [0.75, 0.29, 0.1], bottom 0, top 0.59
+  T3 mesh green #3c9a40: size 0.12 x 0.08 x 0.1, centre [0.55, 0.12, 0.35], bottom 0.08, top 0.16
+  T4 mesh green #3c9a40: size 0.12 x 0.08 x 0.1, centre [0.95, 0.16, 0.3], bottom 0.12, top 0.2
+  T5 model fishOrange: size 0.22 x 0.12 x 0.29, centre [0.91, 0.64, 0.22], bottom 0.58, top 0.7
+  T6 model duck: size 0.09 x 0.16 x 0.17, centre [1.06, 0.61, -0.2], bottom 0.53, top 0.69
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh pond (blue #3a7bd5): touches the ground line (bottom of the kanji)
+  T3 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u)
+  T4 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u)
+  T5 model fishOrange: FLOATS ABOVE T1 mesh pond (blue #3a7bd5) (gap 0.39u)
+  T6 model duck: is high in the air above the ground line (bottom of the kanji) (gap 0.53u)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T5 model fishOrange: 100% visible; shows 6% as big as the kanji
+  the pond (1 piece): 92% visible (8% behind other things (props, labels)); shows 189% as big as the kanji; its top turned 30° toward you (0 = edge-on, 90 = facing you)
+  the duck (1 piece): 90% visible (10% behind T5 model fishOrange); shows 3% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T3 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u)
+  - T4 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u)
+  - T5 model fishOrange: FLOATS ABOVE T1 mesh pond (blue #3a7bd5) (gap 0.39u)
+
+## t+5.4 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh pond (blue #3a7bd5): size 0.9 x 0.57 x 0.74, centre [0.75, 0.29, 0.09], bottom 0.01, top 0.57
+  T2 pool stones (grey #8a8a8a): size 0.97 x 0.59 x 0.76, centre [0.75, 0.29, 0.1], bottom 0, top 0.59
+  T3 mesh green #3c9a40: size 0.12 x 0.08 x 0.1, centre [0.55, 0.12, 0.35], bottom 0.08, top 0.16
+  T4 mesh green #3c9a40: size 0.12 x 0.08 x 0.1, centre [0.95, 0.16, 0.3], bottom 0.12, top 0.2
+  T5 mesh white #e8f4ff: size 0.41 x 0.25 x 0.33, centre [0.75, 0.3, 0.1], bottom 0.18, top 0.43
+  T6 mesh white #e8f4ff: size 0.31 x 0.19 x 0.25, centre [0.75, 0.3, 0.1], bottom 0.21, top 0.4
+  T7 model fishOrange: size 0.3 x 0.12 x 0.21, centre [0.64, 0.26, 0.25], bottom 0.2, top 0.32
+  T8 model duck: size 0.09 x 0.16 x 0.17, centre [1.06, 0.61, -0.2], bottom 0.53, top 0.69
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh pond (blue #3a7bd5): touches the ground line (bottom of the kanji)
+  T3 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u)
+  T4 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u)
+  T5 mesh white #e8f4ff: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.12u)
+  T6 mesh white #e8f4ff: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.09u)
+  T7 model fishOrange: touches T1 mesh pond (blue #3a7bd5)
+  T8 model duck: is high in the air above the ground line (bottom of the kanji) (gap 0.53u)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T7 model fishOrange: 95% visible (5% behind the pond); shows 13% as big as the kanji
+  the pond (1 piece): 86% visible (8% behind other things (props, labels), 6% behind T7 model fishOrange); shows 176% as big as the kanji; its top turned 30° toward you (0 = edge-on, 90 = facing you)
+  the duck (1 piece): 100% visible; shows 3% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T3 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u)
+  - T4 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u)
+  - T5 mesh white #e8f4ff: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.12u)
+  - T6 mesh white #e8f4ff: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.09u)
+
+## t+6 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh pond (blue #3a7bd5): size 0.9 x 0.57 x 0.74, centre [0.75, 0.29, 0.09], bottom 0.01, top 0.57
+  T2 pool stones (grey #8a8a8a): size 0.97 x 0.59 x 0.76, centre [0.75, 0.29, 0.1], bottom 0, top 0.59
+  T3 mesh green #3c9a40: size 0.12 x 0.08 x 0.1, centre [0.55, 0.12, 0.35], bottom 0.08, top 0.16
+  T4 mesh green #3c9a40: size 0.12 x 0.08 x 0.1, centre [0.95, 0.16, 0.3], bottom 0.12, top 0.2
+  T5 mesh white #e8f4ff: size 0.55 x 0.34 x 0.45, centre [0.75, 0.3, 0.1], bottom 0.13, top 0.48
+  T6 mesh white #e8f4ff: size 0.49 x 0.3 x 0.39, centre [0.75, 0.3, 0.1], bottom 0.15, top 0.46
+  T7 model fishOrange: size 0.06 x 0.12 x 0.36, centre [0.55, 0.38, 0.1], bottom 0.32, top 0.44
+  T8 model duck: size 0.09 x 0.16 x 0.17, centre [1.06, 0.6, -0.2], bottom 0.52, top 0.68
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh pond (blue #3a7bd5): touches the ground line (bottom of the kanji)
+  T3 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u)
+  T4 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u)
+  T5 mesh white #e8f4ff: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.16u)
+  T6 mesh white #e8f4ff: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.14u)
+  T7 model fishOrange: touches T1 mesh pond (blue #3a7bd5)
+  T8 model duck: is high in the air above the ground line (bottom of the kanji) (gap 0.52u)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  T7 model fishOrange PASSES INTO T1 mesh pond (blue #3a7bd5): 4 skin points inside it, near the bones Spine1
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T7 model fishOrange: 80% visible (20% behind the pond); shows 2% as big as the kanji
+  the pond (1 piece): 91% visible (8% behind other things (props, labels), 1% behind T7 model fishOrange); shows 187% as big as the kanji; its top turned 30° toward you (0 = edge-on, 90 = facing you)
+  the duck (1 piece): 100% visible; shows 3% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T3 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u)
+  - T4 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u)
+  - T5 mesh white #e8f4ff: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.16u)
+  - T6 mesh white #e8f4ff: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.14u)
+  - T7 model fishOrange PASSES INTO T1 mesh pond (blue #3a7bd5): 4 skin points inside it, near the bones Spine1
+  - T7 model fishOrange: 80% visible (20% behind the pond); shows 2% as big as the kanji
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/036-ike-pond/overview.jpg
+    1. the whole scene from front, t+0.5 (t0.5-scene-front.jpg)
+    2. the whole scene from right, t+0.5 (t0.5-scene-right.jpg)
+    3. what the learner sees, t+0.5 (t0.5-learner.jpg)
+    4. the whole scene from front, t+2 (t2-scene-front.jpg)
+    5. the whole scene from right, t+2 (t2-scene-right.jpg)
+    6. what the learner sees, t+2 (t2-learner.jpg)
+    7. the whole scene from front, t+4.4 (t4.4-scene-front.jpg)
+    8. the whole scene from right, t+4.4 (t4.4-scene-right.jpg)
+    9. what the learner sees, t+4.4 (t4.4-learner.jpg)
+    10. the whole scene from front, t+5.4 (t5.4-scene-front.jpg)
+    11. the whole scene from right, t+5.4 (t5.4-scene-right.jpg)
+    12. what the learner sees, t+5.4 (t5.4-learner.jpg)
+  plans/qwen/renders/036-ike-pond/faults.jpg
+    1. fault 1 from front (t+0.5): T3 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u) (fault1-front-t0.5.jpg)
+    2. fault 1 from right (t+0.5): T3 mesh green #3c9a40: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.03u) (fault1-right-t0.5.jpg)
+    3. fault 2 from front (t+4.4): T5 model fishOrange: FLOATS ABOVE T1 mesh pond (blue #3a7bd5) (gap 0.39u) (fault2-front-t4.4.jpg)
+    4. fault 2 from right (t+4.4): T5 model fishOrange: FLOATS ABOVE T1 mesh pond (blue #3a7bd5) (gap 0.39u) (fault2-right-t4.4.jpg)
+    5. fault 3 from front (t+0.5): T5 model fishOrange PASSES INTO T1 mesh pond (blue #3a7bd5): 10 skin points inside it, near the bones Tail (fault3-front-t0.5.jpg)
+    6. fault 3 from right (t+0.5): T5 model fishOrange PASSES INTO T1 mesh pond (blue #3a7bd5): 10 skin points inside it, near the bones Tail (fault3-right-t0.5.jpg)
+    7. fault 4 from front (t+1.5): T5 model fishOrange PASSES INTO T1 mesh pond (blue #3a7bd5): 14 skin points inside it, near the bones Face (fault4-front-t1.5.jpg)
+    8. fault 4 from right (t+1.5): T5 model fishOrange PASSES INTO T1 mesh pond (blue #3a7bd5): 14 skin points inside it, near the bones Face (fault4-right-t1.5.jpg)
+    9. fault 5 from front (t+2): T5 model fishOrange PASSES INTO T1 mesh pond (blue #3a7bd5): 4 skin points inside it, near the bones Spine1 (fault5-front-t2.jpg)
+    10. fault 5 from right (t+2): T5 model fishOrange PASSES INTO T1 mesh pond (blue #3a7bd5): 4 skin points inside it, near the bones Spine1 (fault5-right-t2.jpg)
+    11. fault 6 from front (t+6): T5 mesh white #e8f4ff: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.16u) (fault6-front-t6.jpg)
+    12. fault 6 from right (t+6): T5 mesh white #e8f4ff: SUNK INTO T1 mesh pond (blue #3a7bd5) (gap -0.16u) (fault6-right-t6.jpg)
+  plans/qwen/renders/036-ike-pond/faults-2.jpg
+    13. fault 7 (t+6): T7 model fishOrange: 80% visible (20% behind the pond); shows 2% as big as the kanji (fault7-seat-t6.jpg)
+  plans/qwen/renders/036-ike-pond/people.jpg
+    1. T5 fishOrange close, from front (t+4.4) (fishOrange-front-t4.4.jpg)
+    2. T5 fishOrange close, from right (t+4.4) (fishOrange-right-t4.4.jpg)
+
+For a closer look at anything: node scripts/inspect.mjs w1421700 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]

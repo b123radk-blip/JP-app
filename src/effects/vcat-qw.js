@@ -11,7 +11,7 @@ export const QW = {
   'q-glasses': VM(pdc('grandpa') + 4, '眼鏡 (grandpa): an old man squints at the wobbly kanji, picks his glasses up from a little table, puts them on (the lenses right over his eyes, the arms back to his ears), and the kanji stops wobbling; the lenses glint', ['grandpa']),
   'q-umbrella': VM(pdc('gal2') + 4, '傘 (gal2): rain pours on a girl; she opens a red umbrella and holds it up by its handle, and the rain bounces off it while she stays dry', ['gal2']),
   'q-key-door': VM(pdc('guy3') + 8, '鍵 (guy3): a man at a locked door puts a key into the keyhole, turns it with a click, and the door swings open', ['guy3']),
-  'q-pond': VM(pdc('fishOrange') + 6, '池 (fishOrange, duck): a round pond tilted toward you; a duck floats and bobs, an orange fish swims round under the surface, leaps out in an arc and splashes back in, and rings of ripples spread', ['fishOrange', 'duck']),
+  'q-pond': VM(pdc('fishOrange') + 12, '池 (fishOrange, duck): a round pond tilted toward you; a duck floats and bobs, an orange fish swims round under the surface, leaps out in an arc and splashes back in, and rings of ripples spread', ['fishOrange', 'duck']),
   'q-sweep': VM(pdc('guy2') + 5, '掃除 (guy2): a man sweeps a little pile of dust across the floor with a broom held in both hands, stroke by stroke, into a dustpan', ['guy2']),
   'q-borrow': VM(pdc('gal2', 'guy2') + 3, '借りる (gal2, guy2): a boy asks with open hands; a girl holds out her red book, he takes it from her hand, hugs it to his chest and bows his thanks', ['gal2', 'guy2']),
 };
