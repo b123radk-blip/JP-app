@@ -1,0 +1,23 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 19.0 min
+
+Plan 049 is built, checked, rendered, reported and committed (not pushed).
+
+## What I did
+
+**`src/effects/vignettes/q-key-door-qp.js`** (was a stub — confirmed before starting): the 鍵 scene from plan 046 — `guy3` at the plan's place and turn, a wall with the lintel, the warm `doorway` behind a `hinge` group holding `door` + `lock` + `knob`, and one `key` (bow, shaft, two teeth, its middle at its origin) following the plan's path `up → inLock → out → shown → up` with the flat insert and a quarter turn about its own shaft, plus the bow, the beats (`insert/turn/pull/show/open/bring/shut`) and `hinge.rotation.y = -70 * (T.open - T.shut)`.
+
+**`src/effects/vcat-qw.js`**: the dc only, `+ 8` → `+ 6` (the scene builds 20 dc; description and models kept).
+
+## Results
+
+- `check_goals`: **20 of 20 PASS** — goals 10/10, motion 9/9, seat 1/1, code check 0/0, **Snaps: none**.
+- `npm test`: 74 pass / 0 fail, recipe check ok; `check-piece-costs`: 0 mismatches.
+- The `motion` beat timeline matches the plan's beat list line by line (the report has it beat by beat).
+- 3 faults left, each explained in the report: the knob's "float" (a fitting on the door's face — the lock touches it now), `lock SUNK INTO key` at t+2.5 (the plan wants the tip 0.015u in), and 6 forearm points at t+3.5.
+- Three deviations from the plan's table, each measured with `try_value` before keeping: knob y 0.42 → 0.475, shaft `0.05 × 0.035` → `0.036 × 0.03`, and the fist on the door's side of the shaft (`grip`'s `toward = +x`) — that last one removed the plan's "fist inside the key" fault (20 → 0 points). Rejected variants (bigger `r`, the hand in front of the key, elbow opts) are listed with their numbers.
+- Renders: `plans/qwen/renders/046-kagi.jpg` + the inspect sheets in `plans/qwen/renders/046-kagi/`.
+
+Commits: `8060f10 鍵: a man unlocks a door with a golden key (plan 046)` and `f9e3f71 Qwen report: 049-kagi-qplan.md`. Nothing pushed; still on `claude/project-thread-qtx77d`.
+
+One thing only you can check: on the headset, whether the quarter turn in the lock reads (it is a 90° spin about the shaft on a key that is ~10% of the kanji's size) — the numbers say its face turns 72° toward the learner at t+2.5, but I cannot see the render.
