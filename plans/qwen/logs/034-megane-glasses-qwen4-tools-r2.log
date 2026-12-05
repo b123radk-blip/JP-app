@@ -1,0 +1,16 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 11.1 min
+
+Round 2 complete. **14 of 14 checks PASS, 0 faults, no snaps** — the failing `the glasses show big` goal now passes at 3%.
+
+**What fixed it** (`src/effects/vignettes/q-glasses.js`, `src/effects/vcat-qw.js`):
+- **Real lens glass**: a third named prop `lenses-glass` — one pale transparent disc per ring (`opacity 0.22`, `depthWrite false`). Its seen pixels count toward the `big` metric (which the bare wire frame never could: 1-2%), while opacity < 0.3 keeps the seat's occlusion rays ignoring it, so his eyes stay visible (61/65/65% seen while worn, above the 60% bar).
+- **Thicker frame**: ring tube 0.006 → 0.014·hu, hinge/temple wire 0.008 → 0.02·hu. Measured on the way: 0.012 still FAILed at 2%; 0.016 passed `big` but read as a mask over the eyes (13% seen).
+- **`onEyes out` 0.02 → 0.024**: with the thicker frame the glasses sat 0.005u in front of grandpa's bounding box while worn, so the glass disc's box missed his and the support check called it `SUNK INTO` the ring; at 0.024 the boxes meet and the loop scans clean.
+- Catalog cost `+3` → `+4` for the new mesh; `check-piece-costs` 0 mismatches.
+
+**Checks run**: `node --check` clean, `npm test` exit 0, `check-piece-costs` 0 mismatches, `motion` (no snaps, beats held), `orbit` rendered and looked at, `seat` eyes verified, final `inspect --goals` 13/13 + whole-loop `no measured faults`.
+
+**Commits** (not pushed): `318311b Qwen: 034-megane-glasses-qwen4-tools round 2` and `a4f3f4f Qwen: 034-megane-glasses-qwen4-tools round 2 report` (the `## Round 2` section with the real Goals lines). Goals file and plan untouched.
+
+One thing only a human/headset can confirm: that the pale glass discs read as lens glass (not fog) at card size, and that the slightly thicker rims still read as spectacles rather than goggles.

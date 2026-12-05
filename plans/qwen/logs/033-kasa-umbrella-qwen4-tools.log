@@ -1,0 +1,16 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 8.3 min
+
+Done. Plan 033 is built, checked and reported — two commits on the current branch, nothing pushed.
+
+**What was built** (`src/effects/vignettes/q-umbrella.js`, replacing the stub): gal2 girl at x 0.62; one `umbrella` group (pivot = shaft bottom) with named `handle` / `shaft` / `canopy`; right hand gripping the J-hook every frame (palm against it, never round it); 60 `many(DROP(u))` rain drops as pure functions of t that stop and splash on the open canopy; the plan's eight beats on an 8 s loop.
+
+**Rounds:**
+- Round 1: 6 of 9 goals PASS — grip target was in group space (hand never reached the hook) and the shaft tilted through her head.
+- Round 2: grip through `group.localToWorld`/`transformDirection`; steeper up-lean `(0.12, 0.975, -0.18)`; down-lean `(0, -0.46, 0.888)`; canopy pivot re-centred. **9 of 9 goals PASS, all checks 10 of 10.**
+
+**Final checks:** `npm test` 71 pass / 0 fail; cost check `0 cost mismatches`; motion Snaps `none` with every plan beat within ±0.2 s (open 1.8→2.4 and close 6.9→7.4 verified by measuring canopy scale); inspect goals 9/9; seat shows the girl 98-100% visible, kanji 100%, canopy over her head at t+3.5.
+
+**Reported deviations** (in `plans/qwen/done/033-kasa-umbrella-qwen4-tools.md`): the plan's up-pose lean put the shaft through her measured head (resteeled steeper, rim still ~0.08u above head); the down-pose can't point straight down (tip would be under the floor), so it leans ~27° forward — the closed bundle briefly crosses the meaning label's right edge on screen; and the plan's inspect `--out` named the old 030 folder, so this run's renders went to `033-…` paths instead of overwriting the earlier run.
+
+The three remaining loop faults (held shaft floating, shaft through canopy, shaft 0.07u beside her head) are all the plan's design, each explained in the report.
