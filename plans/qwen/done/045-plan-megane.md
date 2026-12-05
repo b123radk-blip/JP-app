@@ -128,3 +128,66 @@ The faults it lists are the same blockout ones as round 1 (the solid glasses box
 near `FistR`/`FistL` while held and near `Head` while worn, and grandpa 80% visible with the box over his face) —
 the plan already says the built glasses are three thin wires with air between them. I looked at `seat.jpg` at the
 plan's times again: grandpa stands to the right of the word, fully in the picture at all seven moments.
+
+## Round 3
+
+The Opus reviewer asked for three more fixes; all three are in `plan.md`, `goals.json` and `layout.json` (this plan
+task's own outputs). No scene code, so `node --check` had nothing to check; I ran `npm test` and the cost check anyway.
+
+- **F1 — the off beat now starts after the grip is complete.** The Timing block reads
+  `T = timeline(v, { up: [1.4, 0.8, 'out'], on: [2.2, 0.7], off: [5.0, 0.6], down: [5.6, 0.7] })`,
+  `clear = inOut(v, 2.9, 0.4, 6.3, 0.4)` and `look`'s last term `between(v, 6.3, 6.7)`. `hk` is unchanged
+  (back over 4.6–5.0), so with `off` at 5.0 `out` is still 0 while the hands arrive: the beat list is now
+  **hands back 4.6–5.0 → off 5.0–5.6 → down 5.6–6.3 → back to the start 6.3–8**, and no part of the glasses ever moves
+  on its own with the hands away. `onEyes(out)` drives them from 2.2 to 5.6, so the three-places table's
+  "just in front of his face" row is t 2.2 and t 5.6 and the "worn" row is t 2.9 to t 5.0; *His hands* says "between 2.2
+  and 5.6". The down lerp runs 5.6–6.3 and `clear` falls 6.3–6.7 (the *down* and *back to the start* bullets, the
+  `look` paragraph and the frame-order line were rewritten to match). `goals.json`: `goes back down` t **[5.6, 6.3]**,
+  right-hand `touches` t **[5.1, 6.3]**. `layout.json`: the glasses keys 4.6→**5.0**, 5.4→**5.6**, 6.2→**6.3**, and both
+  hands' t ranges to **[5.0, 5.6]**, **[5.6, 6.3]**, **[6.3, 8]**. The plan's two goal bullets (`touches` 5.1–6.3,
+  `moves down` 5.6–6.3) say the same.
+- **F2 — the nod.** `nod = inOut(v, 4.0, 0.15, 4.15, 0.15)` (no 0.5 factor) and the head is turned with
+  `grandpa.turn('Head', 0.25 * nod)` — about 14°, one dip and back by 4.3, before `look` falls at 4.45 — called after
+  the look turn and before the glasses are placed, so `onEyes` carries the glasses with it. The beat says **do not use
+  `grandpa.nod`** and why (`turn('Head', 0.28·k·max(0, sin(7t)))`: at v ≥ 4.0, 7v is past 28 rad, so the sine is
+  negative and the dip is about 0.003 rad). The frame-order line now names both head calls in order.
+- **F3 — the flash and the frame.** The flash is `burst(u, { s: 0.035, color: 0xffffff })` (about 0.035u; the plan says
+  why `burst(0.04 * u)` would be 0.2·0.04u ≈ 0.008u and invisible) popped at the **upper-outer rim of each ring** with
+  `group.worldToLocal(glasses.localToWorld(v.set(±0.10 * u, 0.035 * u, 0.015 * u)))`, −x for `lensL`, +x for `lensR`,
+  with the reason (a flash at the lens centres would cover his eyes inside the `sees` window 3.0–3.7). The frame is now
+  **one mesh**: `const frame = mesh(merge([bridge, templeL, templeR]), solid(0x20242c, 0.25))`, `merge` imported from
+  `../pieces/shape-kit.js`, the plan noting that `G.poly` takes `[x, y, z]` points so the temples really go back in z.
+  The imports line gained `smooth` (used by `hk`) and `merge`.
+
+### Checks I ran (the last ones, real output)
+
+- `node scripts/plan-check.mjs w1577670 plans/qwen/qplans/045-megane/layout.json --goals plans/qwen/qplans/045-megane/goals.json --times 0.5,1.8,2.6,3.2,3.9,5.2,6.6`
+  (I added t 5.2 for the new off beat):
+
+```
+## Goals the layout can check: 5 of 14 PASS
+
+  FAIL the learner sees grandpa: fails at t+5.75 of 38 moments; t+5.75: 79% visible (needs ≥ 80)
+  PASS the learner sees the kanji: 38 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS he holds the glasses in front of his chest at the start (t+0 to t+1.3): 6 moments, e.g. t+0: at [-0.03, 0.05, 0.18] from grandpa chest
+  PASS the glasses show big while he holds them in front of his face (t+2.2 to t+3): 5 moments, e.g. t+2.25: shows 6% as big as the kanji (needs ≥ 5)
+  PASS the glasses are right over his eyes while he wears them (t+3 to t+4.5): 9 moments, e.g. t+3: 0.02u apart (needs ≤ 0.09)
+  PASS nothing passes into grandpa (the glasses on his face are his): 38 moments, e.g. t+0: nothing passes into it
+```
+
+- `npm test`: `tests 75 / pass 74 / fail 0 / skipped 1`, `content check ok: 855 cards`, `recipe check ok`.
+- `node scripts/check-piece-costs.mjs vignette "^q-glasses$"`: `704 recipes, 0 cost mismatches`.
+- I looked at `.cache/plan-check/w1577670/seat.jpg` at those seven moments: grandpa stands to the right of the word and
+  is fully inside the picture at all of them, and the glasses' box is on his face from t 2.6 until it comes down.
+
+### The one FAIL, and what I did about it
+
+`the learner sees grandpa` fails at **t+5.75 only**, 79% against ≥ 80 — one percent. It is the blockout's stand-in: the
+glasses are one **solid** 0.26 × 0.12 box, and with the new timing it is still in front of his face at 5.6–5.75 on its
+way down, so the blockout hides 21% of him there (`faults`: "79% visible (21% behind the glasses)"). The built glasses
+are three thin wires with air between them, so they cannot cost him a fifth; I did **not** move a number to hide it
+(the reviewer's keys are what the timing now requires) and I did not touch `goals.json` to make it pass. I added two
+sentences to the plan's *Known blockout faults* paragraph saying that this is the blockout's box, that the real check is
+the built scene, and that the builder should measure it there and report it if the real wires do cost him that much.
+Everything else plan-check lists is the same solid-box fault as rounds 1 and 2 (`grandpa PASSES INTO mesh glasses` near
+`FistR`/`FistL` while held and near `Head` while worn), which the plan already documents.
