@@ -1,0 +1,87 @@
+{
+ "W01": {
+  "answer": "ok",
+  "why": "nothing wrong",
+  "seconds": 12
+ },
+ "W02": {
+  "answer": "fix",
+  "why": "1) The sun disc is drawn in front of the purple hill in the close view, overlapping the hill face instead of sitting behind or above the ridge; it reads as stuck on the hillside. 2) In the learner's seat view the glowing 夕 glyph overlaps the left person (and the house behind her), occluding both the figure and part of the glyph.",
+  "seconds": 4
+ },
+ "W03": {
+  "answer": "fix",
+  "why": "1) glasses read as one round porthole/goggle blob instead of two distinct lenses with a bridge; 2) lenses overlap the eyebrows, glasses look wrongly placed rather than on the nose; 3) oversized: temple bars stick far past the sides of the head, reinforcing the goggles misread",
+  "seconds": 5
+ },
+ "W04": {
+  "answer": "ok",
+  "why": "nothing wrong",
+  "seconds": 4
+ },
+ "W05": {
+  "answer": "fix",
+  "why": "1. The brown hat is far too big for the head and its brim droops over the eyes, completely hiding the face; 2. wearing an oversized hat does not act out 試 (test; try) — no trying/comparing/examining action is shown, and the second hat sits untouched on its stand; 3. the person stands inert with arms at the sides, no interaction with the hats; 4. from the learner's seat the scene is tiny at the right edge, so the meaning is not readable.",
+  "seconds": 3
+ },
+ "W06": {
+  "answer": "fix",
+  "why": "1) Yellow light panel floats detached behind the closed door with a gap, reading as a misplaced rectangle rather than light; 2) the yellow object is a flat disc, not a key shape; 3) hand rests on top of it instead of gripping, and it stays at the waist away from the doorknob so nothing is unlocked — the scene does not act out 'key'; 4) in the seat view the tiny scene's key and light are unreadable",
+  "seconds": 7
+ },
+ "W07": {
+  "answer": "fix",
+  "why": "1) Positional snap between frame 2 (0.067 s) and frame 3 (0.100 s): the whole figure jumps left and down, far beyond smooth one-tenth-second motion. 2) The top hat does not follow the head: between frames 3 and 4 it slides and sinks, riding left while the head's hair pops out from under the brim on the right. 3) The glasses prop floats in front of the chest; both fists hover beside it without contact, so nothing visibly holds it. 4) The downward shift in frames 3-4 crops the legs inconsistently with frames 1-2, making the framing jump.",
+  "seconds": 5
+ },
+ "W08": {
+  "answer": "fix",
+  "why": "1. Umbrella canopy is tilted far off level (left edge raised, right edge sagging); 2. the figure stands at the canopy's right edge, not beneath it, so rain falls on the person and the umbrella shelters no one; 3. the shaft meets the canopy off-center and at a slant instead of through its middle; 4. minor: stray white dot on the canopy in the close view",
+  "seconds": 7
+ },
+ "W09": {
+  "answer": "fix",
+  "why": "1. Key held in mid-air, never aligned with the keyhole or knob — the locking action doesn't read; 2. key rests against/dangles from the wrist instead of seated in the palm; 3. large white prop overlaps the left of the kanji, hurting readability",
+  "seconds": 7
+ },
+ "W10": {
+  "answer": "fix",
+  "why": "1) person stands outside the umbrella, rain falls directly on their head and body; 2) raindrops clip through the character (forehead, chest, thigh, feet); 3) drop on the forehead reads ambiguously as sweat, muddying the rain/umbrella story; 4) canopy tilted nearly edge-on so it reads as a thin disc from the learner's seat",
+  "seconds": 6
+ },
+ "W11": {
+  "answer": "fix",
+  "why": "1) The key is a small gold ring shape, partially hidden behind the forearm, and doesn't read as a key from either view; 2) the door shows no keyhole where the hand aims, so the key-door action is unclear; 3) figure and door float with no ground plane, feet and door base trailing into pure black",
+  "seconds": 6
+ },
+ "W12": {
+  "answer": "fix",
+  "why": "1) The red prop is a flat disc and does not read as a hat/cap (no brim or crown). 2) The raised hand is hidden behind the disc, so the hat appears to float with no visible grip. 3) The scene never puts or fits the hat on anyone, so it does not act out 帽子. 4) The child heavily overlaps the taller figure, occluding their body and muddling the pair. 5) A pink glow prop is clipped at the left frame edge, unidentified.",
+  "seconds": 5
+ },
+ "W13": {
+  "answer": "fix",
+  "why": "1) the scene does not act out 'to borrow': no hand-over or receiving gesture, the man just holds the book to his chest; 2) the book appears unheld - one fist touches its lower edge but no clear grip, other arm away from it; 3) the girl plays no role, arms hanging idle, no gesture toward the book or the man; 4) both figures have no shadow or ground contact and float in the void.",
+  "seconds": 6
+ },
+ "W14": {
+  "answer": "ok",
+  "why": "nothing wrong",
+  "seconds": 5
+ },
+ "W15": {
+  "answer": "fix",
+  "why": "1) Barbell plates are asymmetric: the left end has a single black plate while the right end has an extra silver disc layered outside its black plate; both ends of a barbell should match.",
+  "seconds": 8
+ },
+ "W16": {
+  "answer": "fix",
+  "why": "1) At this moment the two people stand together on the apron at the fork's apex, not on the two separate branches, so the scene shows no separating and fails to act out 別's meaning; 2) the two figures are near-identical clones, weakening the left/right split read",
+  "seconds": 6
+ },
+ "W17": {
+  "answer": "fix",
+  "why": "1) character floats: both feet hang in mid-air with a clear gap below (visible in the close-up); 2) broom not held convincingly: the handle passes beside/between the closed fists instead of through them, so neither hand visibly grips it",
+  "seconds": 7
+ }
+}
