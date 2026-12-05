@@ -1,0 +1,26 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 10.6 min
+
+Done. This was a **planning** task, so I wrote the plan, its goals and its checked blockout — no scene code.
+
+## What I wrote (committed, not pushed)
+
+`plans/qwen/qplans/045-megane/` — `plan.md`, `goals.json`, `layout.json` (commit `43a11d7`), and the report `plans/qwen/done/045-plan-megane.md` (commit `448253b`).
+
+**The scene `q-glasses` (loop 8 s):** an old man (`grandpa`, `ADULT * u`, feet at x 0.45 / z 0.05) stands right of the word holding round spectacles in both hands at his chest, head turned to peer at the wobbling kanji. He raises them in front of his face (two round rings turned to the learner), slides them onto his nose with `onEyes` (`out` 0.22 → 0), the kanji goes still, two kit bursts flash on the lenses, he turns back to the word and nods — then takes them off, holds them at his chest, and the wobble returns, so the loop closes.
+
+## What the numbers decided
+
+- **No table.** My first draft had them on a little table (the catalog's old description). plan-check measured `arm 0.24` and a body 0.32u wide: no table position both reachable and clear of his body box. He now starts and ends holding them, every reach 0.19–0.21u.
+- **Everything sized from the real model:** eyes at (0.468, 0.632, 0.102), the `onEyes` pivot at (0.441, 0.627, 0.12), `shape().eyes` apart 0.158 / half 0.142 → lens centres ±0.071u, radius 0.045u, temples to his ears.
+- **14 goals**, incl. `sees "grandpa eyes"` ≥ 60 and `apart lensL lensR` ≥ 2 (the eyes must show *through* two separate rings), `big` ≥ 3, `touches` within 0.02, and motion `moves`/`still`.
+
+## Last plan-check
+
+`## Goals the layout can check: 6 of 14 PASS` — all 6 inspect goals PASS; the other 8 are motion/seat goals only the built scene can answer. The remaining faults are the blockout's *solid* glasses box (hands at the box's middle, a box over his face), which the plan states up front.
+
+## Things I flagged for the builder / Opus
+
+- The kanji wobble is unverifiable (`motion` tracks the vignette holder, not the glyph); the formula is 0 at both loop ends so it can't snap, but it must be looked at.
+- plan-check matches goal lines to the goals file **by position**, so a mixed goals file misreports — inspect goals are kept first here, and the real lines live in `.cache/plan-check/w1577670/inspect/report.txt`.
+- The glasses are small (5% of the kanji); if a reviewer finds them too small, enlarge the lens radius with the centres, not the actor.
