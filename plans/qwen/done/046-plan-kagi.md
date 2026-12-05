@@ -77,3 +77,45 @@ Two things the layout run taught me and the plan now warns about:
 - No `npm test`, no `node --check`, no inspect or orbit: there is no scene code to check (the card still plays its old
   `q-key-door`), and the plan's own Checks section lists what the builder must run.
 - I did not run `motion` or `seat`: both would measure the card's current scene, not this plan.
+
+## Round 2
+
+The Opus reviewer found F1: in the lock the key's middle was at z 0.22, so its tip (the key is 0.45 long) sat at
+z −0.005 — 0.03 inside the door's front face (+0.025) and 0.05 inside the lock plate's face (+0.045), past the plan's
+own "at most 0.02 inside". The old scene showed this as "lock SUNK INTO gold key" at t+2; plan-check missed it because
+its blockout key is an upright 0.05-deep box.
+
+What I changed (the three plan files, exactly as F1 says):
+
+- `plan.md`: the insert beat's target and the "key's whole path" line, (0.81, 0.55, 0.22) → **(0.81, 0.55, 0.25)**.
+  The tip is then at z 0.025 — on the door's front face and 0.02 inside the plate, within the plan's own limit.
+- `layout.json`: the key keys `[1.8, 0.81, 0.325, 0.22]` and `[2.6, 0.81, 0.325, 0.22]` → end in **0.25**.
+- `goals.json`: `nothing passes into the key` now excepts **["guy3", "lock"]** (the tip is meant to be in the lock),
+  and `the key goes into the keyhole` min **0.1 → 0.08** (the key now moves 0.34 − 0.25 = 0.09 in z).
+- `his right hand is at the lock` stays at `within` 0.3: plan-check measures it at 0.22u, under the limit.
+
+Checks: `node scripts/plan-check.mjs w1260490 plans/qwen/qplans/046-kagi/layout.json --goals plans/qwen/qplans/046-kagi/goals.json --loop 8 --times 0.5,2.2,5.0`
+(exit 0). No scene code changed, so no `node --check`, `npm test`, cost, motion or inspect run applies.
+
+Goals lines of that last run:
+
+```
+## Goals the layout can check: 10 of 16 PASS
+
+  PASS the key shows big when he holds it up (t+0 to t+0.9): 4 moments, e.g. t+0: shows 17% as big as the kanji (needs ≥ 7)
+  PASS the learner sees the key in his hand (t+0 to t+0.9): 4 moments, e.g. t+0: 85% visible (needs ≥ 70)
+  PASS his right hand is at the lock while the key is in it (t+1.7 to t+2.7): 5 moments, e.g. t+1.75: 0.22u apart (needs ≤ 0.3)
+  PASS the key is out of the lock before the door moves (t+3.4 to t+3.6): 1 moments, e.g. t+3.5: 0.28u apart (needs ≥ 0.1)
+  PASS nothing passes into the man (the key in his hand is his, not a fault): 33 moments, e.g. t+0: nothing passes into it
+  PASS nothing passes into the key: 33 moments, e.g. t+0: nothing passes into it
+  PASS the learner sees the man: 33 moments, e.g. t+0: 93% visible (needs ≥ 85)
+  PASS the warm doorway shows behind the open door (t+4.6 to t+5.6): 4 moments, e.g. t+4.75: 37% visible (needs ≥ 30)
+  PASS the learner sees the kanji: 33 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the door shows big: 33 moments, e.g. t+0: shows 129% as big as the kanji (needs ≥ 12)
+```
+
+The whole-loop fault list is the same three blockout artifacts the plan already documents: the fist inside the key
+(the blockout's hand reaches for the key's middle; the built scene grips the shaft), the lock floating (a loose box
+there, a child of the door here), and the lock sunk into the door mid-swing (the blockout moves the loose lock box in
+a straight line while the door turns; the built lock is a child of the door). Note: `plan.md`'s summary section still
+quotes round 1's "0.19u from the lock"; the round 2 number is 0.22u.
