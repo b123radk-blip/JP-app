@@ -1,0 +1,104 @@
+[
+ {
+  "id": "W01",
+  "image": "plans/qwen/tests/vision-bench-v2/img/01.jpg",
+  "question": "A frame of a children's kanji-learning animation: the scene acts out the word's meaning (the label under the word gives it). Top: what the learner sees from their seat. Below: the same moment, closer, from the front. Judge it as a strict reviewer: list every fault in how it looks or reads (things wrongly placed, worn, held, sized, hidden, or not making sense), or say nothing is wrong. Do not invent faults: a reviewer who sends back good work wastes everyone's time.",
+  "format": "{\"answer\": \"fix\" or \"ok\", \"why\": \"every fault you see, as a short numbered list in one string (or: nothing wrong)\"}"
+ },
+ {
+  "id": "W02",
+  "image": "plans/qwen/tests/vision-bench-v2/img/02.jpg",
+  "question": "A frame of a children's kanji-learning animation: the scene acts out the word's meaning (the label under the word gives it). Top: what the learner sees from their seat. Below: the same moment, closer, from the front. Judge it as a strict reviewer: list every fault in how it looks or reads (things wrongly placed, worn, held, sized, hidden, or not making sense), or say nothing is wrong. Do not invent faults: a reviewer who sends back good work wastes everyone's time.",
+  "format": "{\"answer\": \"fix\" or \"ok\", \"why\": \"every fault you see, as a short numbered list in one string (or: nothing wrong)\"}"
+ },
+ {
+  "id": "W03",
+  "image": "plans/qwen/tests/vision-bench-v2/img/03.jpg",
+  "question": "A frame of a children's kanji-learning animation: the scene acts out the word's meaning (the label under the word gives it). Top: what the learner sees from their seat. Below: the same moment, closer, from the front. Judge it as a strict reviewer: list every fault in how it looks or reads (things wrongly placed, worn, held, sized, hidden, or not making sense), or say nothing is wrong. Do not invent faults: a reviewer who sends back good work wastes everyone's time.",
+  "format": "{\"answer\": \"fix\" or \"ok\", \"why\": \"every fault you see, as a short numbered list in one string (or: nothing wrong)\"}"
+ },
+ {
+  "id": "W04",
+  "image": "plans/qwen/tests/vision-bench-v2/img/04.jpg",
+  "question": "A frame of a children's kanji-learning animation: the scene acts out the word's meaning (the label under the word gives it). Top: what the learner sees from their seat. Below: the same moment, closer, from the front. Judge it as a strict reviewer: list every fault in how it looks or reads (things wrongly placed, worn, held, sized, hidden, or not making sense), or say nothing is wrong. Do not invent faults: a reviewer who sends back good work wastes everyone's time.",
+  "format": "{\"answer\": \"fix\" or \"ok\", \"why\": \"every fault you see, as a short numbered list in one string (or: nothing wrong)\"}"
+ },
+ {
+  "id": "W05",
+  "image": "plans/qwen/tests/vision-bench-v2/img/05.jpg",
+  "question": "A frame of a children's kanji-learning animation: the scene acts out the word's meaning (the label under the word gives it). Top: what the learner sees from their seat. Below: the same moment, closer, from the front. Judge it as a strict reviewer: list every fault in how it looks or reads (things wrongly placed, worn, held, sized, hidden, or not making sense), or say nothing is wrong. Do not invent faults: a reviewer who sends back good work wastes everyone's time.",
+  "format": "{\"answer\": \"fix\" or \"ok\", \"why\": \"every fault you see, as a short numbered list in one string (or: nothing wrong)\"}"
+ },
+ {
+  "id": "W06",
+  "image": "plans/qwen/tests/vision-bench-v2/img/06.jpg",
+  "question": "A frame of a children's kanji-learning animation: the scene acts out the word's meaning (the label under the word gives it). Top: what the learner sees from their seat. Below: the same moment, closer, from the front. Judge it as a strict reviewer: list every fault in how it looks or reads (things wrongly placed, worn, held, sized, hidden, or not making sense), or say nothing is wrong. Do not invent faults: a reviewer who sends back good work wastes everyone's time.",
+  "format": "{\"answer\": \"fix\" or \"ok\", \"why\": \"every fault you see, as a short numbered list in one string (or: nothing wrong)\"}"
+ },
+ {
+  "id": "W07",
+  "image": "plans/qwen/tests/vision-bench-v2/img/07.jpg",
+  "question": "Four frames of a children's kanji-learning animation, a fraction of a second apart (times on each frame). Judge it as a strict reviewer: list every fault in how it moves or looks, or say nothing is wrong. Do not invent faults: a reviewer who sends back good work wastes everyone's time.",
+  "format": "{\"answer\": \"fix\" or \"ok\", \"why\": \"every fault you see, as a short numbered list in one string (or: nothing wrong)\"}"
+ },
+ {
+  "id": "W08",
+  "image": "plans/qwen/tests/vision-bench-v2/img/08.jpg",
+  "question": "A frame of a children's kanji-learning animation: the scene acts out the word's meaning (the label under the word gives it). Top: what the learner sees from their seat. Below: the same moment, closer, from the front. Judge it as a strict reviewer: list every fault in how it looks or reads (things wrongly placed, worn, held, sized, hidden, or not making sense), or say nothing is wrong. Do not invent faults: a reviewer who sends back good work wastes everyone's time.",
+  "format": "{\"answer\": \"fix\" or \"ok\", \"why\": \"every fault you see, as a short numbered list in one string (or: nothing wrong)\"}"
+ },
+ {
+  "id": "W09",
+  "image": "plans/qwen/tests/vision-bench-v2/img/09.jpg",
+  "question": "A frame of a children's kanji-learning animation: the scene acts out the word's meaning (the label under the word gives it). Top: what the learner sees from their seat. Below: the same moment, closer, from the front. Judge it as a strict reviewer: list every fault in how it looks or reads (things wrongly placed, worn, held, sized, hidden, or not making sense), or say nothing is wrong. Do not invent faults: a reviewer who sends back good work wastes everyone's time.",
+  "format": "{\"answer\": \"fix\" or \"ok\", \"why\": \"every fault you see, as a short numbered list in one string (or: nothing wrong)\"}"
+ },
+ {
+  "id": "W10",
+  "image": "plans/qwen/tests/vision-bench-v2/img/10.jpg",
+  "question": "A frame of a children's kanji-learning animation: the scene acts out the word's meaning (the label under the word gives it). Top: what the learner sees from their seat. Below: the same moment, closer, from the front. Judge it as a strict reviewer: list every fault in how it looks or reads (things wrongly placed, worn, held, sized, hidden, or not making sense), or say nothing is wrong. Do not invent faults: a reviewer who sends back good work wastes everyone's time.",
+  "format": "{\"answer\": \"fix\" or \"ok\", \"why\": \"every fault you see, as a short numbered list in one string (or: nothing wrong)\"}"
+ },
+ {
+  "id": "W11",
+  "image": "plans/qwen/tests/vision-bench-v2/img/11.jpg",
+  "question": "A frame of a children's kanji-learning animation: the scene acts out the word's meaning (the label under the word gives it). Top: what the learner sees from their seat. Below: the same moment, closer, from the front. Judge it as a strict reviewer: list every fault in how it looks or reads (things wrongly placed, worn, held, sized, hidden, or not making sense), or say nothing is wrong. Do not invent faults: a reviewer who sends back good work wastes everyone's time.",
+  "format": "{\"answer\": \"fix\" or \"ok\", \"why\": \"every fault you see, as a short numbered list in one string (or: nothing wrong)\"}"
+ },
+ {
+  "id": "W12",
+  "image": "plans/qwen/tests/vision-bench-v2/img/12.jpg",
+  "question": "A frame of a children's kanji-learning animation: the scene acts out the word's meaning (the label under the word gives it). Top: what the learner sees from their seat. Below: the same moment, closer, from the front. Judge it as a strict reviewer: list every fault in how it looks or reads (things wrongly placed, worn, held, sized, hidden, or not making sense), or say nothing is wrong. Do not invent faults: a reviewer who sends back good work wastes everyone's time.",
+  "format": "{\"answer\": \"fix\" or \"ok\", \"why\": \"every fault you see, as a short numbered list in one string (or: nothing wrong)\"}"
+ },
+ {
+  "id": "W13",
+  "image": "plans/qwen/tests/vision-bench-v2/img/13.jpg",
+  "question": "A frame of a children's kanji-learning animation: the scene acts out the word's meaning (the label under the word gives it). Top: what the learner sees from their seat. Below: the same moment, closer, from the front. Judge it as a strict reviewer: list every fault in how it looks or reads (things wrongly placed, worn, held, sized, hidden, or not making sense), or say nothing is wrong. Do not invent faults: a reviewer who sends back good work wastes everyone's time.",
+  "format": "{\"answer\": \"fix\" or \"ok\", \"why\": \"every fault you see, as a short numbered list in one string (or: nothing wrong)\"}"
+ },
+ {
+  "id": "W14",
+  "image": "plans/qwen/tests/vision-bench-v2/img/14.jpg",
+  "question": "Four frames of a children's kanji-learning animation, a fraction of a second apart (times on each frame). Judge it as a strict reviewer: list every fault in how it moves or looks, or say nothing is wrong. Do not invent faults: a reviewer who sends back good work wastes everyone's time.",
+  "format": "{\"answer\": \"fix\" or \"ok\", \"why\": \"every fault you see, as a short numbered list in one string (or: nothing wrong)\"}"
+ },
+ {
+  "id": "W15",
+  "image": "plans/qwen/tests/vision-bench-v2/img/15.jpg",
+  "question": "A frame of a children's kanji-learning animation: the scene acts out the word's meaning (the label under the word gives it). Top: what the learner sees from their seat. Below: the same moment, closer, from the front. Judge it as a strict reviewer: list every fault in how it looks or reads (things wrongly placed, worn, held, sized, hidden, or not making sense), or say nothing is wrong. Do not invent faults: a reviewer who sends back good work wastes everyone's time.",
+  "format": "{\"answer\": \"fix\" or \"ok\", \"why\": \"every fault you see, as a short numbered list in one string (or: nothing wrong)\"}"
+ },
+ {
+  "id": "W16",
+  "image": "plans/qwen/tests/vision-bench-v2/img/16.jpg",
+  "question": "A frame of a children's kanji-learning animation: the scene acts out the word's meaning (the label under the word gives it). Top: what the learner sees from their seat. Below: the same moment, closer, from the front. Judge it as a strict reviewer: list every fault in how it looks or reads (things wrongly placed, worn, held, sized, hidden, or not making sense), or say nothing is wrong. Do not invent faults: a reviewer who sends back good work wastes everyone's time.",
+  "format": "{\"answer\": \"fix\" or \"ok\", \"why\": \"every fault you see, as a short numbered list in one string (or: nothing wrong)\"}"
+ },
+ {
+  "id": "W17",
+  "image": "plans/qwen/tests/vision-bench-v2/img/17.jpg",
+  "question": "A frame of a children's kanji-learning animation: the scene acts out the word's meaning (the label under the word gives it). Top: what the learner sees from their seat. Below: the same moment, closer, from the front. Judge it as a strict reviewer: list every fault in how it looks or reads (things wrongly placed, worn, held, sized, hidden, or not making sense), or say nothing is wrong. Do not invent faults: a reviewer who sends back good work wastes everyone's time.",
+  "format": "{\"answer\": \"fix\" or \"ok\", \"why\": \"every fault you see, as a short numbered list in one string (or: nothing wrong)\"}"
+ }
+]

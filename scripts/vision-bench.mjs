@@ -4,16 +4,17 @@
 //
 //   node scripts/vision-bench.mjs --model qwen4        (a model key from scripts/qwen-models.json; its server must run)
 //   node scripts/vision-bench.mjs --claude opus        (Claude Code with your login)
+//   --set vision-bench-v2: another set (plans/qwen/tests/<set>); --tag run1: answers/<who>-run1.json (repeat runs);
 //   --only V01,V05: just those; --thinking high: the local model's thinking (default: the model's own); --no-push
 // Stop the watcher first (both use the model and the repo).
 import { execSync, spawn } from 'node:child_process';
 import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 
 const arg = (k, d = null) => { const i = process.argv.indexOf(k); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : (i > 0 ? true : d); };
-const WIN = process.platform === 'win32', B = 'plans/qwen/tests/vision-bench';
+const WIN = process.platform === 'win32', SET = typeof arg('--set') === 'string' ? arg('--set') : 'vision-bench', B = `plans/qwen/tests/${SET}`, TAG = typeof arg('--tag') === 'string' ? `-${arg('--tag')}` : '';
 const items = JSON.parse(readFileSync(`${B}/items.json`, 'utf8')).filter((it) => !arg('--only') || String(arg('--only')).split(',').includes(it.id));
 const claude = arg('--claude'), modelKey = arg('--model');
-if (!claude && !modelKey) { console.log('usage: node scripts/vision-bench.mjs --model qwen4 | --claude opus [--only V01,V02] [--thinking high] [--no-push]'); process.exit(1); }
+if (!claude && !modelKey) { console.log('usage: node scripts/vision-bench.mjs --model qwen4 | --claude opus [--set vision-bench-v2] [--tag run1] [--only V01,V02] [--thinking high] [--no-push]'); process.exit(1); }
 
 function findClaude() {
   if (process.env.CLAUDE_CMD) return process.env.CLAUDE_CMD;
@@ -46,7 +47,7 @@ function lastJson(txt) {
 const prompt = (it) => `This is a test of reading pictures. Open the picture ${it.image} with your read tool and look at it carefully. Use no other tool and read no other file: the answer must come from the picture alone.
 
 Question: ${it.question}
-${it.choices ? `Choices:\n${Object.entries(it.choices).map(([k, v]) => `${k}. ${v}`).join('\n')}\n\nEnd your answer with one line of JSON: {"answer": "<one letter>", "why": "<what in the picture shows it, one sentence>"}` : '\nEnd your answer with one line of JSON: {"answer": "<everything that looks wrong, as a short list in one string, or nothing>", "why": "<where in the picture you see each one>"}'}
+${it.format ? `\nEnd your answer with one line of JSON: ${it.format}` : it.choices ? `Choices:\n${Object.entries(it.choices).map(([k, v]) => `${k}. ${v}`).join('\n')}\n\nEnd your answer with one line of JSON: {"answer": "<one letter>", "why": "<what in the picture shows it, one sentence>"}` : '\nEnd your answer with one line of JSON: {"answer": "<everything that looks wrong, as a short list in one string, or nothing>", "why": "<where in the picture you see each one>"}'}
 `;
 
 let who, ask;
@@ -66,7 +67,7 @@ if (claude) {
 }
 
 mkdirSync(`${B}/answers`, { recursive: true });
-const F = `${B}/answers/${who}.json`, res = existsSync(F) ? JSON.parse(readFileSync(F, 'utf8')) : {};
+const F = `${B}/answers/${who}${TAG}.json`, res = existsSync(F) ? JSON.parse(readFileSync(F, 'utf8')) : {};
 for (const it of items) {
   process.stdout.write(`${it.id} ... `);
   const r = await ask(it), v = lastJson(r.out);
@@ -77,6 +78,6 @@ for (const it of items) {
 }
 console.log(`answers in ${F}`);
 if (!process.argv.includes('--no-push')) {
-  try { execSync(`git add "${F}"`); execSync(`git commit -q -m "Vision bench answers: ${who}"`); execSync('git push -q', { stdio: 'inherit' }); console.log('committed and pushed'); }
+  try { execSync(`git add "${F}"`); execSync(`git commit -q -m "Vision bench answers (${SET}): ${who}${TAG}"`); execSync('git push -q', { stdio: 'inherit' }); console.log('committed and pushed'); }
   catch (e) { console.log(`commit or push failed (${e.message.split('\n')[0]}): the answers are in ${F}`); }
 }
