@@ -1,0 +1,138 @@
+[
+ {
+  "goal": "she holds the book at first",
+  "point": "gal2 right hand",
+  "near": "book",
+  "within": 0.04,
+  "t": [
+   0,
+   2.0
+  ]
+ },
+ {
+  "goal": "she holds it out to him",
+  "point": "gal2 right hand",
+  "near": "book",
+  "within": 0.04,
+  "t": [
+   2.0,
+   3.4
+  ]
+ },
+ {
+  "goal": "both hold it as it changes hands",
+  "point": "guy2 left hand",
+  "near": "book",
+  "within": 0.04,
+  "t": [
+   3.0,
+   3.4
+  ]
+ },
+ {
+  "goal": "he holds it after",
+  "point": "guy2 left hand",
+  "near": "book",
+  "within": 0.04,
+  "t": [
+   3.4,
+   6.9
+  ]
+ },
+ {
+  "goal": "she has let go",
+  "point": "gal2 right hand",
+  "near": "book",
+  "beyond": 0.1,
+  "t": [
+   4.0,
+   6.9
+  ]
+ },
+ {
+  "goal": "he hugs it to his chest",
+  "offset": "book",
+  "from": "guy2 chest",
+  "x": [
+   -0.22,
+   0.22
+  ],
+  "y": [
+   -0.15,
+   0.1
+  ],
+  "z": [
+   0.0,
+   0.2
+  ],
+  "t": [
+   4.4,
+   6.9
+  ]
+ },
+ {
+  "goal": "nothing passes through them (hands against the book, never in it)",
+  "clear": "gal2"
+ },
+ {
+  "goal": "nothing passes through him",
+  "clear": "guy2"
+ },
+ {
+  "goal": "the learner sees her",
+  "visible": "gal2",
+  "min": 85
+ },
+ {
+  "goal": "the learner sees him",
+  "visible": "guy2",
+  "min": 85
+ },
+ {
+  "goal": "the learner sees the kanji",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "the book shows big",
+  "big": "book",
+  "min": 4
+ },
+ {
+  "goal": "the book's cover faces the learner as it changes hands",
+  "faces": "cover",
+  "min": 20,
+  "t": [
+   2.8,
+   3.4
+  ]
+ },
+ {
+  "goal": "the book moves from her to him",
+  "moves": "book",
+  "dir": "right",
+  "min": 0.25,
+  "t": [
+   2.0,
+   4.4
+  ]
+ },
+ {
+  "goal": "he bows his thanks",
+  "turns": "guy2 head",
+  "min": 15,
+  "t": [
+   4.6,
+   5.2
+  ]
+ },
+ {
+  "goal": "the book goes back to her only out of sight (fades), never flying back",
+  "moves": "book",
+  "max": 0.05,
+  "t": [
+   4.4,
+   6.9
+  ]
+ }
+]
