@@ -162,3 +162,60 @@ except the failing goal above.
 - Whether the temples passing back to his ears look right on the moving head (the goals only prove they never enter
   it), and whether the hands read as holding the hinges rather than pinching air.
 - The wobble amplitude 0.015u at 5-6 Hz: "blurry but not sickening" is a judgement I cannot make from numbers.
+
+## Round 2
+
+The watcher re-ran the card after round 3: `npm test` passed and **13 of 14 goals PASS**; the single FAIL was
+`the glasses show big` ("fails at t+0 to t+7.5 of 16 moments; t+0: shows 1% as big as the kanji (needs ≥ 3)").
+Round 3 above had concluded the wire frame can never reach 3% and left it to a plan decision; this round fixes it
+inside the scene instead, measured at every step (`seat` first: the `lenses` watch showed 1.2% box area, and the
+metric counts the seen pixels of every mesh named `lenses`, transparent glass included while opaque wire does not).
+
+What changed:
+
+- `src/effects/vignettes/q-glasses.js`:
+  - ring tube `0.006` -> `0.014 * hu` and the hinge/bridge/temple wire `wr` `0.008` -> `0.02 * hu`: a thicker frame
+    hits more of the learner's rays. Measured on the way: tube 0.012 with thin wires still FAILed at 2% (t+4.5, t+6);
+    tube 0.016 passed `big` but the fat rim read as a mask over his eyes (seat: eyes 13% seen); 0.014 with the glass
+    discs below passes at 3% with the eyes clear.
+  - a third named solidProp `lenses-glass`: one pale transparent disc per ring (`G.cyl(lr + 0.006 * hu, …, 0.002 * hu)`,
+    #cfe4f2, `transparent`, `opacity 0.22`, `depthWrite false`) sitting in the rings like real lens glass. Opacity
+    under 0.3 keeps the seat's occlusion rays ignoring it, so his eyes stay visible through it (61 / 65 / 65% seen at
+    t+3.2 / 4 / 5, above the 60% bar in `wear-on-head-or-face`), while its seen pixels still count toward
+    `the glasses show big` — this is the "lenses the plan does not describe" its point 2 asked for, as glass rather
+    than as opaque discs.
+  - `who.onEyes(…, { out: 0.02 })` -> `{ out: 0.024 }`: with the thicker frame the glasses sat 0.005u in front of his
+    bounding box while worn (t+3: grandpa z-max 0.085, glass z-min 0.09), so the glass disc's box missed his and the
+    support check called it `SUNK INTO mesh lenses`; at 0.024 the boxes meet, the whole-loop scan is back to
+    `no measured faults at any moment`, and `nothing passes through him` still passes (the glass stays in front of
+    the face).
+- `src/effects/vcat-qw.js`: the catalog cost `pdc('grandpa') + 3` -> `+ 4` for the new glass mesh;
+  `node scripts/check-piece-costs.mjs vignette "^q-glasses$"` -> `701 recipes, 0 cost mismatches`.
+
+Checks re-run after the change: `node --check` clean; `npm test` exit 0 (`recipe check ok`, 0 pairs ≥ 0.72);
+`check_goals` (loop 8) `## All checks: 14 of 14 PASS (with motion, seat and code checks)`, Snaps `none`,
+`## Code check: … 0 errors, 0 warnings`; `node scripts/motion.mjs w1577670 --goals …` no snaps and the same beat
+timeline as round 1 (lift t+1.57-2.6, nods t+3.5-4.87 with the glasses following, take-off t+6.1-6.87);
+`node scripts/orbit.mjs w1577670` rendered (`.cache/orbit.jpg`: round rims with pale glass lenses at the chest,
+temples to the ears, no fault visible from any of the six views).
+
+Goals, last inspect run (`node scripts/inspect.mjs w1577670 --goals plans/qwen/goals/034-megane-glasses-qwen4-tools.json --loop 8`, all thirteen):
+
+```
+  PASS he holds the glasses in front of his chest at first (t+0 to t+1.3): 3 moments, e.g. t+0: 0.23u apart (needs ≤ 0.3)
+  PASS both hands hold the glasses at first (t+0 to t+1.3): 3 moments, e.g. t+0: 0.05u apart (needs ≤ 0.05)
+  PASS his right hand holds them too (t+0 to t+1.3): 3 moments, e.g. t+0: 0.04u apart (needs ≤ 0.05)
+  PASS both hands bring the glasses up (t+1.5 to t+2.5): 3 moments, e.g. t+1.5: 0.04u apart (needs ≤ 0.05)
+  PASS his right hand brings them up too (t+1.5 to t+2.5): 3 moments, e.g. t+1.5: 0.04u apart (needs ≤ 0.05)
+  PASS the lenses sit right in front of his eyes (t+2.6 to t+5.5): 6 moments, e.g. t+3: 0.01u apart (needs ≤ 0.035)
+  PASS his hands are down while he wears them (t+3.2 to t+5): 4 moments, e.g. t+3.5: 0.37u apart (needs ≥ 0.15)
+  PASS his right hand is down too (t+3.2 to t+5): 4 moments, e.g. t+3.5: 0.37u apart (needs ≥ 0.15)
+  PASS both hands take the glasses off (t+6 to t+6.9): 2 moments, e.g. t+6: 0.03u apart (needs ≤ 0.05)
+  PASS nothing passes through him (lenses and arms outside his face and head, hands never inside the glasses): 16 moments, e.g. t+0: nothing passes into it
+  PASS the learner sees him: 16 moments, e.g. t+0: 93% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 16 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the glasses show big: 16 moments, e.g. t+0: shows 3% as big as the kanji (needs ≥ 3)
+```
+
+Whole loop: `no measured faults at any moment`. This also closes point 2 of "Where I left the plan": the goal now
+passes with real lens glass in the rings, and his eyes stay readable through it.
