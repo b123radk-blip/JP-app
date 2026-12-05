@@ -1,0 +1,240 @@
+# Inspection of card w1260490
+
+## Goals: 10 of 10 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the key shows big when he holds it up (t+0 to t+0.9): 2 moments, e.g. t+0: shows 10% as big as the kanji (needs ≥ 7)
+  PASS the learner sees the key in his hand (t+0 to t+0.9): 2 moments, e.g. t+0: 97% visible (needs ≥ 70)
+  PASS his right hand is at the lock while the key is in it (t+1.7 to t+2.7): 3 moments, e.g. t+2: 0.18u apart (needs ≤ 0.3)
+  PASS the key is out of the lock before the door moves (t+3.4 to t+3.6): 1 moments, e.g. t+3.5: 0.12u apart (needs ≥ 0.1)
+  PASS nothing passes into the man (the key in his hand is his, not a fault): 17 moments, e.g. t+0: nothing passes into it
+  PASS nothing passes into the key: 17 moments, e.g. t+0: nothing passes into it
+  PASS the learner sees the man: 17 moments, e.g. t+0: 97% visible (needs ≥ 85)
+  PASS the warm doorway shows behind the open door (t+4.6 to t+5.6): 2 moments, e.g. t+5: 37% visible (needs ≥ 30)
+  PASS the learner sees the kanji: 17 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the door shows big: 17 moments, e.g. t+0: shows 128% as big as the kanji (needs ≥ 12)
+
+## The whole loop, every 0.5 s from t+0 to t+7.5 (numbers only; the T ids differ from moment to moment)
+
+  - t+0 to t+5.5, t+6.5 to t+7.5 (worst at t+0): mesh knob (orange #c9a227): FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.45u)
+  - t+2.5 (worst at t+2.5): mesh lock (black #1a1208): SUNK INTO mesh key (yellow #e8b32a) (gap -0.03u)
+  - t+3.5 (worst at t+3.5): model guy3 PASSES INTO mesh key (yellow #e8b32a): 6 skin points inside it, near the bones LowerArmR
+
+## t+0.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model guy3: size 0.53 x 1.01 x 0.36, centre [1.01, 0.51, 0.28], bottom 0, top 1.01
+  T2 mesh frame (dark brown #5b6470): size 0.84 x 1.26 x 0.06, centre [0.68, 0.63, -0.06], bottom 0, top 1.26
+  T3 mesh doorway (skin #ffcf7a): size 0.4 x 1.12 x 0.02, centre [0.66, 0.56, -0.1], bottom 0, top 1.12
+  T4 mesh door (brown #8a5a30): size 0.4 x 1.12 x 0.05, centre [0.66, 0.56, 0], bottom 0, top 1.12
+  T5 mesh lock (black #1a1208): size 0.06 x 0.1 x 0.02, centre [0.81, 0.55, 0.04], bottom 0.5, top 0.6
+  T6 mesh knob (orange #c9a227): size 0.06 x 0.06 x 0.06, centre [0.82, 0.48, 0.05], bottom 0.45, top 0.5
+  T7 mesh key (yellow #e8b32a): size 0.15 x 0.43 x 0.04, centre [0.86, 0.7, 0.34], bottom 0.48, top 0.91
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model guy3: touches the ground line (bottom of the kanji)
+  T2 mesh frame (dark brown #5b6470): touches the ground line (bottom of the kanji)
+  T3 mesh doorway (skin #ffcf7a): touches the ground line (bottom of the kanji)
+  T4 mesh door (brown #8a5a30): touches the ground line (bottom of the kanji)
+  T5 mesh lock (black #1a1208): touches T6 mesh knob (orange #c9a227)
+  T6 mesh knob (orange #c9a227): FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.45u)
+  T7 mesh key (yellow #e8b32a): is on T1 model guy3 (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model guy3 right hand at [0.8,0.61,0.33]: nearest own body part right shoulder 0.2u away; nearest other thing T7 mesh key (yellow #e8b32a) 0u away (inside its box: touching or passing through)
+  T1 model guy3 left hand at [1.23,0.3,0.35]: nearest own body part left knee 0.15u away; nearest other thing T7 mesh key (yellow #e8b32a) 0.35u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model guy3: 97% visible (3% behind the key); shows 94% as big as the kanji
+  the doorway (1 piece): 2% visible (91% behind the door, 6% behind other things (props, labels), 1% behind the lock); shows 3% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the lock (1 piece): 100% visible; shows 2% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the door (2 pieces): 92% visible (6% behind other things (props, labels), 2% behind the lock, 0% behind T1 model guy3); shows 128% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the key (1 piece): 97% visible (3% behind T1 model guy3); shows 10% as big as the kanji; its top turned -11° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T6 mesh knob (orange #c9a227): FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.45u)
+
+## t+2.2 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model guy3: size 0.6 x 1.01 x 0.38, centre [0.98, 0.5, 0.34], bottom 0, top 1.01
+  T2 mesh frame (dark brown #5b6470): size 0.84 x 1.26 x 0.06, centre [0.68, 0.63, -0.06], bottom 0, top 1.26
+  T3 mesh doorway (skin #ffcf7a): size 0.4 x 1.12 x 0.02, centre [0.66, 0.56, -0.1], bottom 0, top 1.12
+  T4 mesh door (brown #8a5a30): size 0.4 x 1.12 x 0.05, centre [0.66, 0.56, 0], bottom 0, top 1.12
+  T5 mesh lock (black #1a1208): size 0.06 x 0.1 x 0.02, centre [0.81, 0.55, 0.04], bottom 0.5, top 0.6
+  T6 mesh knob (orange #c9a227): size 0.06 x 0.06 x 0.06, centre [0.82, 0.48, 0.05], bottom 0.45, top 0.5
+  T7 mesh key (yellow #e8b32a): size 0.12 x 0.12 x 0.43, centre [0.81, 0.55, 0.25], bottom 0.49, top 0.61
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model guy3: touches the ground line (bottom of the kanji)
+  T2 mesh frame (dark brown #5b6470): touches the ground line (bottom of the kanji)
+  T3 mesh doorway (skin #ffcf7a): touches the ground line (bottom of the kanji)
+  T4 mesh door (brown #8a5a30): touches the ground line (bottom of the kanji)
+  T5 mesh lock (black #1a1208): touches T6 mesh knob (orange #c9a227)
+  T6 mesh knob (orange #c9a227): FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.45u)
+  T7 mesh key (yellow #e8b32a): is on T1 model guy3 (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model guy3 right hand at [0.78,0.52,0.23]: nearest own body part right shoulder 0.21u away; nearest other thing T7 mesh key (yellow #e8b32a) 0u away (inside its box: touching or passing through)
+  T1 model guy3 left hand at [1.24,0.3,0.33]: nearest own body part left knee 0.15u away; nearest other thing T2 mesh frame (dark brown #5b6470) 0.39u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model guy3: 100% visible (0% behind the key); shows 97% as big as the kanji
+  the doorway (1 piece): 2% visible (90% behind the door, 6% behind other things (props, labels), 2% behind T1 model guy3, 1% behind the lock); shows 3% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the lock (1 piece): 33% visible (60% behind T1 model guy3, 7% behind the key); shows 1% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the door (2 pieces): 92% visible (6% behind other things (props, labels), 2% behind T1 model guy3, 1% behind the lock, 0% behind the key); shows 127% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the key (1 piece): 69% visible (31% behind T1 model guy3); shows 4% as big as the kanji; its top turned 72° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T6 mesh knob (orange #c9a227): FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.45u)
+
+## t+2.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model guy3: size 0.6 x 1 x 0.38, centre [0.98, 0.5, 0.34], bottom 0, top 1
+  T2 mesh frame (dark brown #5b6470): size 0.84 x 1.26 x 0.06, centre [0.68, 0.63, -0.06], bottom 0, top 1.26
+  T3 mesh doorway (skin #ffcf7a): size 0.4 x 1.12 x 0.02, centre [0.66, 0.56, -0.1], bottom 0, top 1.12
+  T4 mesh door (brown #8a5a30): size 0.4 x 1.12 x 0.05, centre [0.66, 0.56, 0], bottom 0, top 1.12
+  T5 mesh lock (black #1a1208): size 0.06 x 0.1 x 0.02, centre [0.81, 0.55, 0.04], bottom 0.5, top 0.6
+  T6 mesh knob (orange #c9a227): size 0.06 x 0.06 x 0.06, centre [0.82, 0.48, 0.05], bottom 0.45, top 0.5
+  T7 mesh key (yellow #e8b32a): size 0.05 x 0.15 x 0.43, centre [0.81, 0.55, 0.25], bottom 0.48, top 0.62
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model guy3: touches the ground line (bottom of the kanji)
+  T2 mesh frame (dark brown #5b6470): touches the ground line (bottom of the kanji)
+  T3 mesh doorway (skin #ffcf7a): touches the ground line (bottom of the kanji)
+  T4 mesh door (brown #8a5a30): touches the ground line (bottom of the kanji)
+  T5 mesh lock (black #1a1208): SUNK INTO T7 mesh key (yellow #e8b32a) (gap -0.03u)
+  T6 mesh knob (orange #c9a227): FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.45u)
+  T7 mesh key (yellow #e8b32a): is on T1 model guy3 (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model guy3 right hand at [0.78,0.52,0.23]: nearest own body part right shoulder 0.21u away; nearest other thing T7 mesh key (yellow #e8b32a) 0.01u away
+  T1 model guy3 left hand at [1.24,0.3,0.33]: nearest own body part left knee 0.15u away; nearest other thing T2 mesh frame (dark brown #5b6470) 0.39u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model guy3: 100% visible; shows 98% as big as the kanji
+  the doorway (1 piece): 2% visible (89% behind the door, 6% behind other things (props, labels), 2% behind T1 model guy3, 0% behind the lock, 0% behind the key); shows 3% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the lock (1 piece): 27% visible (60% behind T1 model guy3, 13% behind the key); shows 1% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the door (2 pieces): 92% visible (6% behind other things (props, labels), 2% behind T1 model guy3, 0% behind the lock, 0% behind the key); shows 127% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the key (1 piece): 79% visible (21% behind T1 model guy3); shows 4% as big as the kanji; its top turned 72° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T5 mesh lock (black #1a1208): SUNK INTO T7 mesh key (yellow #e8b32a) (gap -0.03u)
+  - T6 mesh knob (orange #c9a227): FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.45u)
+
+## t+3.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model guy3: size 0.53 x 1 x 0.36, centre [1, 0.5, 0.29], bottom 0, top 1
+  T2 mesh frame (dark brown #5b6470): size 0.84 x 1.26 x 0.06, centre [0.68, 0.63, -0.06], bottom 0, top 1.26
+  T3 mesh doorway (skin #ffcf7a): size 0.4 x 1.12 x 0.02, centre [0.66, 0.56, -0.1], bottom 0, top 1.12
+  T4 mesh door (brown #8a5a30): size 0.4 x 1.12 x 0.05, centre [0.66, 0.56, 0], bottom 0, top 1.12
+  T5 mesh lock (black #1a1208): size 0.06 x 0.1 x 0.02, centre [0.81, 0.55, 0.04], bottom 0.5, top 0.6
+  T6 mesh knob (orange #c9a227): size 0.06 x 0.06 x 0.06, centre [0.82, 0.48, 0.05], bottom 0.45, top 0.5
+  T7 mesh key (yellow #e8b32a): size 0.15 x 0.32 x 0.32, centre [0.87, 0.61, 0.33], bottom 0.45, top 0.77
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model guy3: touches the ground line (bottom of the kanji)
+  T2 mesh frame (dark brown #5b6470): touches the ground line (bottom of the kanji)
+  T3 mesh doorway (skin #ffcf7a): touches the ground line (bottom of the kanji)
+  T4 mesh door (brown #8a5a30): touches the ground line (bottom of the kanji)
+  T5 mesh lock (black #1a1208): touches T6 mesh knob (orange #c9a227)
+  T6 mesh knob (orange #c9a227): FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.45u)
+  T7 mesh key (yellow #e8b32a): is on T1 model guy3 (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  T1 model guy3 PASSES INTO T7 mesh key (yellow #e8b32a): 6 skin points inside it, near the bones LowerArmR
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model guy3 right hand at [0.81,0.54,0.31]: nearest own body part right shoulder 0.18u away; nearest other thing T7 mesh key (yellow #e8b32a) 0u away (inside its box: touching or passing through)
+  T1 model guy3 left hand at [1.23,0.29,0.36]: nearest own body part left knee 0.15u away; nearest other thing T7 mesh key (yellow #e8b32a) 0.32u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model guy3: 98% visible (2% behind the key); shows 94% as big as the kanji
+  the doorway (1 piece): 2% visible (91% behind the door, 6% behind other things (props, labels), 1% behind the lock); shows 3% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the lock (1 piece): 93% visible (7% behind T1 model guy3); shows 2% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the door (2 pieces): 92% visible (6% behind other things (props, labels), 2% behind the lock, 1% behind T1 model guy3); shows 128% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the key (1 piece): 73% visible (27% behind T1 model guy3); shows 7% as big as the kanji; its top turned 33° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T6 mesh knob (orange #c9a227): FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.45u)
+  - T1 model guy3 PASSES INTO T7 mesh key (yellow #e8b32a): 6 skin points inside it, near the bones LowerArmR
+
+## t+5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model guy3: size 0.53 x 1.02 x 0.36, centre [1, 0.51, 0.27], bottom 0, top 1.02
+  T2 mesh frame (dark brown #5b6470): size 0.84 x 1.26 x 0.06, centre [0.68, 0.63, -0.06], bottom 0, top 1.26
+  T3 mesh doorway (skin #ffcf7a): size 0.4 x 1.12 x 0.02, centre [0.66, 0.56, -0.1], bottom 0, top 1.12
+  T4 mesh door (brown #8a5a30): size 0.18 x 1.12 x 0.39, centre [0.53, 0.56, 0.19], bottom 0, top 1.12
+  T5 mesh lock (black #1a1208): size 0.04 x 0.1 x 0.06, centre [0.55, 0.55, 0.34], bottom 0.5, top 0.6
+  T6 mesh knob (orange #c9a227): size 0.06 x 0.06 x 0.06, centre [0.54, 0.48, 0.36], bottom 0.45, top 0.5
+  T7 mesh key (yellow #e8b32a): size 0.15 x 0.43 x 0.04, centre [0.86, 0.68, 0.34], bottom 0.46, top 0.89
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model guy3: touches the ground line (bottom of the kanji)
+  T2 mesh frame (dark brown #5b6470): touches the ground line (bottom of the kanji)
+  T3 mesh doorway (skin #ffcf7a): touches the ground line (bottom of the kanji)
+  T4 mesh door (brown #8a5a30): touches the ground line (bottom of the kanji)
+  T5 mesh lock (black #1a1208): touches T6 mesh knob (orange #c9a227)
+  T6 mesh knob (orange #c9a227): FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.45u)
+  T7 mesh key (yellow #e8b32a): is on T1 model guy3 (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model guy3 right hand at [0.8,0.59,0.33]: nearest own body part right shoulder 0.2u away; nearest other thing T7 mesh key (yellow #e8b32a) 0u away (inside its box: touching or passing through)
+  T1 model guy3 left hand at [1.23,0.3,0.34]: nearest own body part left knee 0.15u away; nearest other thing T7 mesh key (yellow #e8b32a) 0.34u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model guy3: 97% visible (3% behind the key); shows 94% as big as the kanji
+  the doorway (1 piece): 37% visible (62% behind the door, 1% behind the lock, 1% behind other things (props, labels)); shows 46% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the lock (1 piece): 90% visible (10% behind other things (props, labels)); shows 1% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the door (2 pieces): 98% visible (1% behind the lock, 1% behind other things (props, labels)); shows 131% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the key (1 piece): 100% visible; shows 10% as big as the kanji; its top turned -11° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T6 mesh knob (orange #c9a227): FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.45u)
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/046-kagi/overview.jpg
+    1. the whole scene from front, t+0.5 (t0.5-scene-front.jpg)
+    2. the whole scene from right, t+0.5 (t0.5-scene-right.jpg)
+    3. what the learner sees, t+0.5 (t0.5-learner.jpg)
+    4. the whole scene from front, t+2.2 (t2.2-scene-front.jpg)
+    5. the whole scene from right, t+2.2 (t2.2-scene-right.jpg)
+    6. what the learner sees, t+2.2 (t2.2-learner.jpg)
+    7. the whole scene from front, t+5 (t5-scene-front.jpg)
+    8. the whole scene from right, t+5 (t5-scene-right.jpg)
+    9. what the learner sees, t+5 (t5-learner.jpg)
+  plans/qwen/renders/046-kagi/faults.jpg
+    1. fault 1 from front (t+0.5): T6 mesh knob (orange #c9a227): FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.45u) (fault1-front-t0.5.jpg)
+    2. fault 1 from right (t+0.5): T6 mesh knob (orange #c9a227): FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.45u) (fault1-right-t0.5.jpg)
+    3. fault 2 from front (t+2.5): T5 mesh lock (black #1a1208): SUNK INTO T7 mesh key (yellow #e8b32a) (gap -0.03u) (fault2-front-t2.5.jpg)
+    4. fault 2 from right (t+2.5): T5 mesh lock (black #1a1208): SUNK INTO T7 mesh key (yellow #e8b32a) (gap -0.03u) (fault2-right-t2.5.jpg)
+    5. fault 3 from front (t+3.5): T1 model guy3 PASSES INTO T7 mesh key (yellow #e8b32a): 6 skin points inside it, near the bones LowerArmR (fault3-front-t3.5.jpg)
+    6. fault 3 from right (t+3.5): T1 model guy3 PASSES INTO T7 mesh key (yellow #e8b32a): 6 skin points inside it, near the bones LowerArmR (fault3-right-t3.5.jpg)
+  plans/qwen/renders/046-kagi/held.jpg
+    1. mesh key (yellow #e8b32a): is on model guy3 (worn or held: check it sits right in the close-ups) (from front, t+0.5) (held-1-front-t0.5.jpg)
+    2. mesh key (yellow #e8b32a): is on model guy3 (worn or held: check it sits right in the close-ups) (from left, t+0.5) (held-2-left-t0.5.jpg)
+    3. mesh key (yellow #e8b32a): is on model guy3 (worn or held: check it sits right in the close-ups) (from right, t+0.5) (held-3-right-t0.5.jpg)
+  plans/qwen/renders/046-kagi/people.jpg
+    1. T1 guy3 close, from front (t+3.5) (guy3-front-t3.5.jpg)
+    2. T1 guy3 close, from right (t+3.5) (guy3-right-t3.5.jpg)
+
+For a closer look at anything: node scripts/inspect.mjs w1260490 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]

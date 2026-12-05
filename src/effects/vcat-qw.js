@@ -12,7 +12,7 @@ export const QW = {
   'q-glasses-qp': VM(pdc('grandpa') + 5, '眼鏡 (grandpa): an old man holds his round spectacles in both hands at his chest and squints at the wobbly kanji, lifts them in front of his face (two rings turned to you) and puts them on, the arms back to his ears; the lenses flash, the kanji goes still and he turns to it and nods, then takes them off again and the writing wobbles', ['grandpa']),
   'q-umbrella': VM(pdc('gal2') + 4, '傘 (gal2): rain pours on a girl; she opens a red umbrella and holds it up by its handle, and the rain bounces off it while she stays dry', ['gal2']),
   'q-key-door': VM(pdc('guy3') + 8, '鍵 (guy3): a man at a locked door puts a key into the keyhole, turns it with a click, and the door swings open', ['guy3']),
-  'q-key-door-qp': VM(pdc('guy3') + 8, '鍵 (guy3): a man at a locked door puts a key into the keyhole, turns it with a click, and the door swings open', ['guy3']),
+  'q-key-door-qp': VM(pdc('guy3') + 6, '鍵 (guy3): a man at a locked door puts a key into the keyhole, turns it with a click, and the door swings open', ['guy3']),
   'q-pond': VM(pdc('fishOrange') + 12, '池 (fishOrange, duck): a round pond tilted toward you; a duck floats and bobs, an orange fish swims round under the surface, leaps out in an arc and splashes back in, and rings of ripples spread', ['fishOrange', 'duck']),
   'q-pond-qp': VM(pdc('fishOrange') + 12, '池 (fishOrange, duck): a round pond tilted toward you; a duck floats and bobs on it, an orange fish leaps out of the water in an arc and splashes back in, and rings of ripples spread', ['fishOrange', 'duck']),
   'q-sweep': VM(pdc('guy2') + 5, '掃除 (guy2): a man sweeps a little pile of dust across the floor with a broom held in both hands, stroke by stroke, into a dustpan', ['guy2']),
