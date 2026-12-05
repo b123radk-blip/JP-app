@@ -21,10 +21,10 @@ export function at(th, v) {
   return k.at(-1).slice(1);
 }
 // a layout thing's rough size [w, h, d] (box, ball, cyl)
-const size = (th) => th.box ?? (th.ball ? [2 * th.ball, 2 * th.ball, 2 * th.ball] : th.cyl ? [2 * th.cyl[0], th.cyl[1], 2 * th.cyl[0]] : [0.1, 0.1, 0.1]);
+const size = (th) => th.size ?? th.box ?? (th.ball ? [2 * th.ball, 2 * th.ball, 2 * th.ball] : th.cyl ? [2 * th.cyl[0], th.cyl[1], 2 * th.cyl[0]] : th.make ? [0.2, 0.2, 0.2] : [0.1, 0.1, 0.1]);
 const D = Math.PI / 180;
 const middle = (th, v) => {                       // the middle of its shape, tilted as blockout.js tilts it (about x, then z)
-  const [x, y, z] = at(th, v), h = size(th)[1] / 2, [tx, tz] = (th.tilt ?? [0, 0]).map((a) => a * D);
+  const [x, y, z] = at(th, v), h = th.make || th.pivot ? 0 : size(th)[1] / 2, [tx, tz] = (th.tilt ?? [0, 0]).map((a) => a * D);
   return [x - Math.sin(tz) * h, y + Math.cos(tz) * Math.cos(tx) * h, z + Math.cos(tz) * Math.sin(tx) * h];
 };
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -65,7 +65,7 @@ export function lint(plan, goals, layout, { loop: loopIn, meaning = '', verbs = 
     if (!k) continue;
     if (k.at(-1)[0] > loop + 0.01) say('error', 'times', `${nm} has a key at ${k.at(-1)[0]} s, past the ${loop} s loop`, 'end its keys at the loop length');
     const a = at(th, 0), b = at(th, loop), hid = (v) => (th.hidden ?? []).some(([x, y]) => v >= x - 0.01 && v <= y + 0.01);
-    if (!(hid(0) && hid(loop)) && (dist(a, b) > 0.01 || Math.abs((a[3] ?? 0) - (b[3] ?? 0)) > 2)) say(th.model ? 'error' : 'warn', 'loop', `${nm} ends the loop at ${b.map(r2)} but starts at ${a.map(r2)}: it jumps when the loop wraps`, 'bring it back to its start before the loop ends (or, if it is out of sight at the wrap, give it `"hidden": [[from, to]]` in the layout)');
+    if (!(hid(0) && hid(loop)) && (dist(a, b) > 0.01 || [3, 4, 5].some((j) => Math.abs((a[j] ?? 0) - (b[j] ?? 0)) > 2))) say(th.model ? 'error' : 'warn', 'loop', `${nm} ends the loop at ${b.map(r2)} but starts at ${a.map(r2)}: it jumps when the loop wraps`, 'bring it back to its start before the loop ends (or, if it is out of sight at the wrap, give it `"hidden": [[from, to]]` in the layout)');
     const c = th.clips; if (c && c.length > 1 && c[0][1] !== c.at(-1)[1]) say('warn', 'loop', `${nm} starts with clip ${c[0][1]} and ends with ${c.at(-1)[1]}: the pose snaps at the wrap`, 'end on the first clip, or blend with a.poseBlend');
   }
 
@@ -154,9 +154,15 @@ export function lint(plan, goals, layout, { loop: loopIn, meaning = '', verbs = 
   for (const m of models) if (!goals.some((g) => g.visible === m)) say('warn', 'visible', `no \`visible\` goal for ${m}`, `{ "visible": "${m}", "min": 85 }`);
   if (/\.onEyes\(|glasses|spectacles|goggles/i.test(text) && !goals.some((g) => g.sees && /eyes/.test(g.sees))) say('error', 'worn', 'something sits over the eyes but no `sees: "<who> eyes"` goal', '{ "sees": "<who> eyes", "min": 60 } while it is worn');
   if (/\.wear\(|\bhat\b|\bcap\b|helmet/i.test(text) && !goals.some((g) => g.fits)) say('error', 'worn', 'something is worn on a head but there is no `fits` goal', '{ "fits": "<hat>", "on": "<who>", "min": 90 }');
+  const SHAPED = /key|fish|handle|bristles|broom|brush|pen\b|pencil|knife|bat\b|stick|spoon|chopstick|umbrella|cup|dustpan|bucket|bowl|glasses|bottle|ladle|rod|pole|sword|saw|hammer/i;
+  for (const th of props) if (!th.make && SHAPED.test(th.name ?? '') && th.keys) say('warn', 'shape', `${th.name} is a plain ${th.box ? 'box' : th.cyl ? 'cylinder' : 'ball'} in the layout: a box can't show a tip going into a lock, a tail dipping into water or a rim at a mouth`, `build it with "make" (kit code for the real shape, e.g. a shaft, a bow and teeth) and give its keys a pitch / roll when it tilts: plan-check then measures the real shape`);
+  for (const m of things.filter((t) => t.model && t.keys)) {
+    const tilts = m.keys.some((k) => k[5] || k[6]), leaps = Math.max(...m.keys.map((k) => k[2])) - Math.min(...m.keys.map((k) => k[2])) > 0.15 && !/guy|gal|grandpa|granny|kid|boy|girl|man|woman/i.test(m.model);
+    if (leaps && !tilts) say('warn', 'shape', `${m.model} leaves the ground but never pitches: a leaping animal tilts nose up, then nose down`, 'add pitch to its keys ([t, x, y, z, turn, pitch]) and "pivot": "middle" so it turns about its body');
+  }
   for (const th of props) {
     const [w, h, d] = size(th);
-    if (CONTAINER.test(th.name ?? '') && (h < 0.04 || h < 0.15 * Math.min(w, d))) say('warn', 'container', `${th.name} is ${r2(w)} x ${h} x ${r2(d)}: a flat tile, not a ${th.name}, from the seat`, 'give it walls (a floor plate, a back and two low sides, a handle) and say so in the plan');
+    if (!th.make && CONTAINER.test(th.name ?? '') && (h < 0.04 || h < 0.15 * Math.min(w, d))) say('warn', 'container', `${th.name} is ${r2(w)} x ${h} x ${r2(d)}: a flat tile, not a ${th.name}, from the seat`, 'give it walls (a floor plate, a back and two low sides, a handle) and say so in the plan');
   }
   for (const m of code.matchAll(/G\.torus\(\s*([\d.]+)\s*\*\s*(gu|u)\s*,\s*([\d.]+)\s*\*\s*(gu|u)/g)) {
     if (+m[3] < 0.01) say('warn', 'thin', `G.torus tube ${m[3]} * ${m[4]} is under 0.01u thick: about 2 px from the seat`, 'make wire 0.011-0.015u thick');

@@ -23,6 +23,14 @@ Most plan mistakes are the plan disagreeing with itself or with what a kit call 
   reach 0.4 s before the hand must be there, and chain reaches end to start while a hand carries something.
 - A held thing moves only while a hand is on it: its keys may change only inside an arrived reach that follows it
   (`"to": "<its name>"` follows it exactly).
+- **Real shapes for what matters:** anything that goes into, onto or through something (a key into a lock, a fish
+  out of water, a broom on the floor, a cup at a mouth, glasses on a face) is built in the layout with
+  `"make": "return solidProp([[G.box(...), color], ...])"` (kit code; a box can't show a tip inside a door). Tilt it with
+  pitch / roll in its keys `[t, x, y, z, turn, pitch, roll]` and `"pivot": "middle"` to turn about its body; a leaping
+  animal pitches nose up, then down. A thing that spins about its long axis (a key turning) is built along z and rolls.
+  A thing out of sight (a fish under water, scale 0) gets `"hidden": [[from, to]]`. Then plan-check shows "lock SUNK
+  INTO key" or "fish PASSES INTO pond" before anyone builds it. Examples: `plans/qwen/layouts/examples/` (a made key
+  pitched into a lock; a leaping fish with pitch, pivot and hidden).
 - Containers have walls (a dustpan: floor plate, back, two low sides, handle; a bowl is a cylinder with depth), never a
   flat tile; tilt tops toward the learner.
 - Run `node scripts/plan-check.mjs <card> <layout> --goals <goals>` and fix until every goal it can check passes.

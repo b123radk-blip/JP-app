@@ -22,3 +22,9 @@ test('plan-lint: a loop that does not close, a verb left out, a flat container',
   const r = rules("Verb: sweep\n'dustpan'", [{ big: 'dustpan', min: 8 }, { visible: 'guy' }], lay, { meaning: 'cleaning; sweeping', verbs: { sweep: { words: ['sweep'] } }, verbGoals: { sweep: [{ goal: 'dust in', in: 'dust', of: 'dustpan' }] } });
   for (const want of ['error loop', 'error verb', 'warn container']) assert.ok(r.includes(want), `${want} in ${r}`);
 });
+
+test('plan-lint: a key as a plain box, a leaping fish that never tilts', () => {
+  const lay = { loop: 6, things: [{ name: 'key', box: [0.1, 0.4, 0.05], keys: [[0, 0.8, 0.4, 0.3], [6, 0.8, 0.4, 0.3]] }, { model: 'fishOrange', keys: [[0, 0.9, 0.25, 0, 0], [1, 0.7, 0.6, 0, -90], [6, 0.9, 0.25, 0, 0]] }] };
+  const r = lint("'key'", [{ big: 'key', min: 8 }, { visible: 'fishOrange' }], lay).filter((x) => x.rule === 'shape');
+  assert.equal(r.length, 2, JSON.stringify(r));
+});

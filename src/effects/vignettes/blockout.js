@@ -20,14 +20,27 @@
 // `clips` entries may end with "hold" ([1.5, "SitDown", "hold"]): the clip plays once and keeps its last pose.
 // `bows`: [{ "k": 0.6, "t": [from, to] }]: bends forward from the waist (model-kit bow), before the hands reach.
 // `hidden`: [[from, to], ...]: a thing out of sight then (a fish under the water, scale 0 in the built scene).
+// Real shapes: `"make": "<code>"` builds a thing from kit code (THREE, G, solidProp, merge, mesh, solid, many, K = ready
+// props, u, D) and returns it, e.g. a key lying along z: "return solidProp([[G.box(0.03*u, 0.03*u, 0.36*u, 0, 0, -0.18*u),
+// 0xe0a828], [G.torus(0.06*u, 0.015*u, 0, 0, 0.04*u), 0xe0a828]])" (name its parts mesh.name = '...' to tell them apart).
+// A boxed shape is only as true as its box: a key, a fish, a broom or a dustpan's walls should be made, so plan-check
+// measures the real shape going into the door or the water. A made thing's `at` / keys place its own origin.
+// Keys may carry a pitch and a roll after the turn: [t, x, y, z, turn, pitch, roll] (degrees; pitch + = nose down when
+// it faces you, about its own x after the turn; roll about its own z, applied first: build a thing that spins about its
+// long axis, like a key turning in a lock, with that axis along z). `pivot`: "middle" (turn about the middle of its
+// shape, e.g. a fish leaping) or [x, y, z] in u from its origin.
 import * as THREE from 'three';
 import { acts } from './timeline.js';
 import { actor } from './model-kit.js';
 import { solidProp } from '../pieces/kit-rig.js';
-import { G } from '../pieces/shape-kit.js';
+import { G, merge, mesh, solid } from '../pieces/shape-kit.js';
+import { many } from '../pieces/kit-things.js';
+import * as PROPS from '../pieces/kit-props.js';
+import * as THINGS from '../pieces/kit-things.js';
 import { ADULT, TEEN, KID } from './q-common.js';
 
 const SIZES = { ADULT, TEEN, KID }, D = Math.PI / 180, w = new THREE.Vector3(), w2 = new THREE.Vector3();
+const K = { ...PROPS, ...THINGS };
 const ease = (f) => (f <= 0 ? 0 : f >= 1 ? 1 : f * f * (3 - 2 * f));
 const colour = (c) => (typeof c === 'string' ? parseInt(c.replace('#', ''), 16) : c ?? 0x9aa4b0);
 
@@ -46,23 +59,46 @@ function clipAt(th, v) {
   return [cur[1], Math.max(0, v - cur[0]), cur[2] === 'hold'];
 }
 
+// a layout thing from kit code ("make"): the same names a scene has, returning an Object3D (or its meshes added to `out`)
+function makeThing(th, u) {
+  const out = new THREE.Group(), names = ['THREE', 'G', 'solidProp', 'merge', 'mesh', 'solid', 'many', 'K', 'u', 'D', 'out'];
+  // eslint-disable-next-line no-new-func
+  const made = new Function(...names, th.make)(THREE, G, solidProp, merge, mesh, solid, many, K, u, D, out);
+  if (made && made !== out) out.add(made);
+  return out;
+}
+
 function blockout(ctx, spec, stage) {
   const u = stage.u, B = stage.box, group = new THREE.Group(), loop = spec.loop ?? 7, ramp = spec.ramp ?? 0.4;
   const list = (spec.things ?? []).map((th) => {
+    let a = null, obj;
     if (th.model) {
-      const a = actor(th.model, (SIZES[th.h] ?? th.h ?? ADULT) * u);
-      group.add(a.group);
-      return { th, a, obj: a.group };
+      a = actor(th.model, (SIZES[th.h] ?? th.h ?? ADULT) * u);
+      obj = a.group;
+    } else if (th.make) {
+      // a real shape from kit code: the code returns an Object3D built around its own origin (or its pivot)
+      obj = makeThing(th, u);
+    } else {
+      const c = colour(th.color), geo = th.box ? G.box(th.box[0] * u, th.box[1] * u, th.box[2] * u, 0, th.box[1] * u / 2, 0)
+        : th.cyl ? G.cyl(th.cyl[0] * u, th.cyl[0] * u, th.cyl[1] * u, 0, th.cyl[1] * u / 2, 0) : G.sphere((th.ball ?? 0.05) * u, 0, (th.ball ?? 0.05) * u, 0);
+      obj = solidProp([[geo, c]], 0.3);
     }
-    const c = colour(th.color), geo = th.box ? G.box(th.box[0] * u, th.box[1] * u, th.box[2] * u, 0, th.box[1] * u / 2, 0)
-      : th.cyl ? G.cyl(th.cyl[0] * u, th.cyl[0] * u, th.cyl[1] * u, 0, th.cyl[1] * u / 2, 0) : G.sphere((th.ball ?? 0.05) * u, 0, (th.ball ?? 0.05) * u, 0);
-    const obj = solidProp([[geo, c]], 0.3);
-    obj.name = th.name ?? 'prop';
-    obj.traverse((m) => { if (m.isMesh) { m.name = obj.name; if (th.flies) m.userData.flies = true; } });
-    if (th.flies) obj.userData.flies = true;
-    if (th.tilt) obj.rotation.set(th.tilt[0] * D, 0, th.tilt[1] * D);
-    group.add(obj);
-    return { th, obj };
+    if (!th.model) {
+      obj.name = th.name ?? 'prop';
+      obj.traverse((m) => { if (m.isMesh) { if (!th.make || !m.name) m.name = obj.name; if (th.flies) m.userData.flies = true; } });
+      if (th.flies) obj.userData.flies = true;
+    }
+    // the holder is what moves and turns; the thing sits in it so that its pivot is the holder's origin
+    const holder = new THREE.Group();
+    holder.rotation.order = 'YXZ';
+    holder.add(obj);
+    if (th.pivot) {
+      obj.updateWorldMatrix(true, true);
+      const p = th.pivot === 'middle' ? new THREE.Box3().setFromObject(obj).getCenter(new THREE.Vector3()) : new THREE.Vector3(...th.pivot).multiplyScalar(u);
+      obj.position.sub(p);
+    }
+    group.add(holder);
+    return { th, a, obj, holder };
   });
   group.userData.blockout = list;   // for scripts/plan-check.mjs (model sizes)
   return {
@@ -70,9 +106,10 @@ function blockout(ctx, spec, stage) {
     step(t) {
       const A = acts(ctx, t, loop), v = A.v < 0 ? 0 : A.v;
       // every thing in place first, then the models' clips and reaches (a hand can reach for a thing listed after it)
-      for (const { th, a, obj } of list) {
-        const [x, y, z, turn] = at(th, v);
-        obj.position.set(B.maxX + x * u, B.minY + y * u, z * u); obj.rotation.y = (turn ?? 0) * D;
+      for (const { th, obj, holder } of list) {
+        const [x, y, z, turn = 0, pitch = 0, roll = 0] = at(th, v), [tx, tz] = th.tilt ?? [0, 0];
+        holder.position.set(B.maxX + x * u, B.minY + y * u, z * u);
+        holder.rotation.set((tx + pitch) * D, turn * D, (tz + roll) * D);
         if (th.hidden) obj.visible = !th.hidden.some(([a, b]) => v >= a && v <= b);
       }
       group.updateWorldMatrix(true, true);

@@ -6,7 +6,8 @@ and from scenes whose key thing was small or seen edge-on from the learner's sea
 So every plan's layout is measured first:
 
 1. **Write the layout** as `plans/haiku/layouts/<plan>.json`: a blockout scene (`src/effects/vignettes/blockout.js`)
-   with the plan's props as boxes, cylinders or balls at their real sizes and positions, the real models with their
+   with the plan's props as boxes, cylinders or balls at their real sizes and positions (anything that goes into, onto
+   or through something as its real shape: `"make"` with kit code, tilted with pitch / roll in its keys; see blockout.js), the real models with their
    moves (`keys`), clips (`clips`) and hand reaches (`hands`). The key moments only; no labels, stars or bubbles.
 2. **Write the goals** (`plans/haiku/goals/<plan>.json`), always including, for the thing that carries the meaning:
    - `big`: it shows at least N% as big as the kanji (about 8 for a held prop, 15+ for the main object);
