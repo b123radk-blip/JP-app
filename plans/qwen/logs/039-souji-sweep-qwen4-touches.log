@@ -1,0 +1,15 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 28.1 min
+
+Done. Summary of the run on plan **039-souji-sweep-qwen4-touches** (card `w1399790` 掃除, scene `q-sweep`):
+
+**Code** — `src/effects/vignettes/q-sweep.js` (stub → scene, ~90 lines): a `guy2` with a broom hung on `man.group` (named `broom` / `handle` / `bristles`), both fists on the handle every frame, a `many()` dust heap named `dust` sliding into a named `dustpan`, four pushes at 1/2/3/4 s, the broom stood up and a nod at 5.4-6.2, everything back to its first frame by t+8.
+
+**Result: 13 of 13 checks PASS** (goals 6/6, faults none, snaps none, motion 4/4, seat 3/3 including both `touches` goals, code check clean).
+
+Three findings worth keeping (all in the report):
+1. `grip()` aims twice and *then* twists the fist about its own forearm, which turns the fist's middle off the prop — one call leaves the palm 0.016-0.023u away and fails a `touches ≤ 0.015` goal. Repeating the aim (3×) settles it.
+2. A thin prop (broom handle) needs a thin radius: at the plan's 0.012u the fists' last skin points fall in its box and the scan calls them passing through it; at 0.008-0.010u all pass.
+3. `guy2`'s arm reaches ~0.28u, so with both fists required on the handle the sweep could only travel 0.17u — the goals' "bristles move ≥ 0.1" forced the first push to carry 0.10u, and the heap's last 0.05u slides into the pan on its own.
+
+**Committed, not pushed**, on the current branch: `18c6652 掃除: a man sweeps dust into a pan (plan 037)` (code + orbit sheet + inspect renders) and `6d9c2cc Qwen report: 039-souji-sweep-qwen4-touches`. Two untracked files from plan 038 were left alone.
