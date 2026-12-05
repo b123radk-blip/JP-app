@@ -1,0 +1,16 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.2 min
+
+Round 2 is done. Summary of what I changed and checked:
+
+**F1 — `hold` removed from the plan** (`plans/qwen/qplans/045-megane/plan.md`)
+- *His hands* now forbids `grandpa.hold` (it copies the palm point into `prop.position`, so a second call drags the glasses' pivot into the left hand and overwrites the lerp) and states: **the hands follow the glasses, never the other way round**. The glasses are placed directly each frame: `onEyes(0.22)` → scratch pose **F**, then position/quaternion lerped/slerped between the chest pivot (0.441, 0.42, 0.17, identity) and **F** by `T.up` / `1 - T.down`; the `onEyes(out)` drive takes over between 2.2 and 5.4, and both drivers give **F** at the 2.2/5.4 switches, so nothing snaps. Only `grip(side, end, toward, 0.01*u, hk)` acts afterwards. Beats 1.4–2.2, 5.4–6.2, the chest table row, the frame order and the q-pour example line were all updated to match.
+
+**F2 — `look` / `nod`** in the Timing block:
+`look = clamp01(1 - between(v,1.5,1.8) + between(v,3.7,4.0) - between(v,4.45,4.6) + between(v,6.2,6.6))`, `nod = 0.5 * inOut(v, 4.0, 0.12, 4.3, 0.12)` — he faces the kanji and nods while wearing the glasses, is back facing the learner by 4.6 (before the hands return), turns to the kanji by 6.6, and `look` = 1 at t 0 and t 8 so the loop closes. Beat 3.6–4.5 rewritten to match.
+
+**F3 — the rings read** — rings `G.torus(0.05*gu, 0.013*gu)`, tubes `0.011*gu`; centres stay ±0.071u (inner edges 0.028u apart, `apart` holds; the ring's outer edge now lands exactly on the temples' x ±0.128u). `goals.json`: `big` 3 → 5. I also grew the blockout's glasses box 0.23×0.1 → 0.26×0.12 so it matches the built ring size (noted in the report).
+
+**Checks:** plan-check re-run with the goals file — still **6 of 14 PASS**, with `big` now "shows 6% as big as the kanji (needs ≥ 5)"; faults are only the documented solid-blockout-box ones. Looked at `seat.jpg`: grandpa fully in frame at all seven moments. No `src/` changes, so no `npm test` / cost check (as in round 1).
+
+**Commits** (not pushed): `abd09f9 Qwen: 045-plan-megane round 2` and `64661e8 Qwen report: 045-plan-megane.md (round 2)`, with the "## Round 2" section (changes + the real Goals lines) appended to `plans/qwen/done/045-plan-megane.md`.
