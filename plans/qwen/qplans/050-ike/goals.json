@@ -1,0 +1,110 @@
+[
+ {
+  "goal": "the pond shows big",
+  "big": "pond",
+  "min": 15
+ },
+ {
+  "goal": "the pond's water top shows toward the learner",
+  "faces": "pond",
+  "min": 20
+ },
+ {
+  "goal": "the learner sees the pond",
+  "visible": "pond",
+  "min": 70
+ },
+ {
+  "goal": "the learner sees the kanji",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "the duck shows on the water",
+  "big": "duck",
+  "min": 5
+ },
+ {
+  "goal": "the duck floats on the back left of the water",
+  "offset": "duck",
+  "from": "pond",
+  "x": [
+   -0.32,
+   -0.02
+  ],
+  "y": [
+   0.0,
+   0.3
+  ],
+  "z": [
+   -0.3,
+   0.02
+  ]
+ },
+ {
+  "goal": "the fish shows as it leaps",
+  "big": "fishOrange",
+  "min": 8,
+  "t": [
+   1.3,
+   1.7
+  ]
+ },
+ {
+  "goal": "the fish leaps up out of the pond",
+  "moves": "fishOrange",
+  "min": 0.3,
+  "dir": "up",
+  "t": [
+   1.0,
+   1.5
+  ]
+ },
+ {
+  "goal": "the fish drops back into it",
+  "moves": "fishOrange",
+  "min": 0.3,
+  "dir": "down",
+  "t": [
+   1.5,
+   2.0
+  ]
+ },
+ {
+  "goal": "the fish crosses the pond to the left",
+  "moves": "fishOrange",
+  "min": 0.3,
+  "dir": "left",
+  "t": [
+   1.0,
+   2.0
+  ]
+ },
+ {
+  "goal": "the pond stays put",
+  "still": "pond",
+  "t": [
+   0,
+   6
+  ],
+  "max": 0.01
+ },
+ {
+  "goal": "the splash shows where the fish goes in",
+  "big": "splash",
+  "min": 1.5,
+  "t": [
+   2.05,
+   2.45
+  ]
+ },
+ {
+  "goal": "the learner sees the fish as it leaps",
+  "visible": "fishOrange",
+  "min": 85,
+  "t": [
+   1.3,
+   1.7
+  ]
+ }
+]
