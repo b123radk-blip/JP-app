@@ -22,7 +22,8 @@
 // A plan names its card on a line "Card: <id>" (or "(card <id>)" in its title) and may add inspect flags on a line
 // "Inspect: --loop 9". Without a card or goals file the watcher can't check goals and goes straight to the review.
 import { execSync, spawn } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, unlinkSync } from 'node:fs';
+import { resolve as resolvePath } from 'node:path';
 
 const BRANCH = process.env.QWEN_BRANCH || 'claude/project-thread-qtx77d', Q = 'plans/qwen/queue', D = 'plans/qwen/done', L = 'plans/qwen/logs', LOOP = 'plans/qwen/loop';
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; }, has = (k) => process.argv.includes(k);
@@ -139,7 +140,17 @@ function guard(name, base) {
   git(`commit -q -m "qwen-watch: put back ${changed.join(', ')} (no agent may change them)"`);
   return `put back ${changed.join(', ')}: no agent may change them`;
 }
-function commitLeftovers(msg) { git('add -A'); if (git('status --porcelain')) git(`commit -q -m "${msg}"`); }
+// Windows device names (nul, con, aux, prn, com1-9, lpt1-9): a builder's "> nul" in bash makes a real file "nul" that
+// git cannot add (plan 038 stopped on it), and Explorer cannot delete. Remove such untracked files before every add.
+function dropReserved() {
+  let files = []; try { files = git('ls-files -o --exclude-standard -z').split('\0').filter(Boolean); } catch { return; }
+  for (const f of files) {
+    if (!/^(nul|con|prn|aux|com[1-9]|lpt[1-9])(\.[^/]*)?$/i.test(f.split('/').pop())) continue;
+    try { unlinkSync(process.platform === 'win32' ? `\\\\?\\${resolvePath(f)}` : f); log(`removed a stray file named ${f} (a Windows device name; "> nul" in bash makes one)`); }
+    catch (e) { log(`could not remove the stray file ${f}: ${e.message}`); }
+  }
+}
+function commitLeftovers(msg) { dropReserved(); git('add -A'); if (git('status --porcelain')) git(`commit -q -m "${msg}"`); }
 
 // Opus reviews: Claude Code headless, read-only tools plus the render and inspect scripts; one JSON verdict
 const SETTINGS = '.cache/qwen-review-settings.json';
@@ -321,6 +332,7 @@ function push(name, rec) {
 }
 
 async function pass() {
+  dropReserved();
   if (git('status --porcelain --untracked-files=no')) { log('the repo has uncommitted changes: skipping (commit or undo them first)'); return; }
   if (git('rev-parse --abbrev-ref HEAD') !== BRANCH) { git(`fetch origin ${BRANCH}`); git(`checkout ${BRANCH}`); }
   git(`pull --ff-only origin ${BRANCH}`);

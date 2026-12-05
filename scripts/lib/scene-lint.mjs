@@ -1,7 +1,7 @@
 // The checks behind scripts/scene-lint.mjs, on a scene file's text (tests feed it snippets). Each finding:
 // { level: 'ERROR' | 'WARN', line, text }. Text-based on purpose: quick, and the rules are the ones a reviewer applies
 // by reading the code.
-const MARK = /\b(top of the head|head \(middle\)|eyes|face|neck|shoulder|chest|hips|knee|foot|hand)$/i;
+const MARK = /\b(top of the head|head \(middle\)|head|eyes|face|neck|shoulder|chest|hips|knee|foot|hand)$/i;
 const PEOPLE = /^(ground|floor|guy\d?|gal\d?|grandpa|grandma|kimono(Man)?|doctor(Woman)?|chef|suit(Man|Woman)|worker|kit person|kanji|meaning label|man|woman|kid|boy|girl)$/i;
 const GESTURES = 'grip|hold|handTo|turn|toMouth|sip|toEar|cupEar|shadeEyes|wave|point|holdOut|bow|nod|shake|write|wear|onEyes|carry|face';
 

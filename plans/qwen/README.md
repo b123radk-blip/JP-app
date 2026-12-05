@@ -11,6 +11,9 @@ plan is what you follow.
 
 ## How to do a plan
 
+Your shell is bash, also on Windows: throw output away with `> /dev/null` or `2>/dev/null`, never `> nul` (that makes a
+real file named `nul` that git cannot add; plan 038 stopped on it).
+
 1. Read the whole plan before changing anything. It names the files and functions you may change; change nothing else.
    If something in it looks impossible or wrong, don't improvise: do what you can and explain the problem in the report.
 2. Make the change in the style of the surrounding code (dense lines, `const` chains, no new imports or helpers unless

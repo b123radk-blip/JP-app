@@ -178,7 +178,7 @@ export function analyse(r, { loop = null, maxLoop = 12, goals = [], step = 1 / 3
     if (!a || !b) { res.push([false, label, `${T[k].name} is hidden at t+${!a ? g.t[0] : g.t[1]}`]); continue; }
     if (g.moves != null) {
       const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], dir = DIRS[g.dir];
-      const v = r2(dir ? d[dir[0]] * dir[1] : Math.hypot(...d)), min = g.min ?? 0.05;
+      const v = r2(dir ? d[dir[0]] * dir[1] : Math.hypot(...d)), min = g.min ?? (g.max != null ? 0 : 0.05);   // "max" alone: at most that far
       res.push([v >= min && (g.max == null || v <= g.max), label, `${T[k].name} moves ${g.dir ? `${g.dir} ` : ''}${v}u (needs ≥ ${min}${g.max != null ? ` and ≤ ${g.max}` : ''}; all of it: ${words(d)})`]);
     } else if (g.turns != null) {
       // the turn unwrapped: each frame's turn added up with its sign about the main axis, so a whole spin is 360° (not 0°)
