@@ -1,0 +1,9 @@
+{
+ "title": "Built from Opus's plans (to compare with trial qwen-plans)",
+ "note": "池 is Qwen 4's build from Opus's plan 036; 眼鏡 and 鍵 are the cards' live scenes (Qwen 27B builds from Opus's plans 020 / 022). Open with ?preview=1&trial=opus-plans.",
+ "cards": {
+  "w1421700": { "material": "ivory", "backdrop": "sky:forest", "vignette": { "type": "q-pond" } },
+  "w1577670": { "material": "ivory", "reveal": "draw", "backdrop": "sky:day", "vignette": { "type": "q-glasses" } },
+  "w1260490": { "material": "ivory", "reveal": "draw", "backdrop": "sky:night", "vignette": { "type": "q-key-door" } }
+ }
+}
