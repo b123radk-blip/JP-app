@@ -72,11 +72,13 @@ Both stand `Idle` (`who.pose('Idle', t)` first, every frame, before any gesture)
 - 0.0–1.0 Idle. She holds the book at REST in her right palm, its cover tipped toward the learner.
 - 1.0–1.8 **he asks**: both his hands come forward, palms up (`handTo` to [0.82, 0.44, 0.14] and [0.86, 0.44, 0.18], then
   `twist(side, UP, k)` so the palms face up) and his head tips a little (`turn('Head', 0.16 * ask)`). Amount
-  `inOut(v, 1.0, 0.8, 2.6, 0.4)`, so both hands are back at his sides by 3.0.
+  `inOut(v, 1.0, 0.8, 2.6, 0.4)`, which brings **only his right hand** back to his side over 2.6–3.0.
 - 1.9–2.7 **she holds it out**: the book moves REST → MID (`lerp` on a `timeline` beat `offer: [1.9, 0.8]`), her palm still
   on its left face.
-- 3.0–3.4 **his left palm takes its right face**: `grip('L', MID, −AX, r, k)` with `k = between(v, 3.0, 3.4)`. Both hold it.
-- 3.4–3.9 they both hold it still in the middle (the moment a child reads as "she gives it to him").
+- 2.6–3.1 **his left palm takes its right face**: his left hand stays forward and `lerp`s from the ask point
+  [0.86, 0.44, 0.18] to the book's right face [0.86, 0.47, 0.10] over 2.6–3.0, `grip('L', MID, −AX, r, k)` with
+  `k = between(v, 2.7, 3.1)`: it never drops to his side between the ask and the take. Both hold it.
+- 3.1–3.9 they both hold it still in the middle (the moment a child reads as "she gives it to him").
 - 3.9–4.3 **she lets go**: her grip amount `1 → 0` over 3.9–4.3; her hand then falls back to her side (Idle takes over).
 - 4.3–4.9 **he draws it in to his chest**: MID → CHEST, with his chest turning a little into it
   (`turn('Torso', -0.12 * k)`: the effort rule wants the body in a long carry of a held thing).
@@ -92,7 +94,7 @@ Both stand `Idle` (`who.pose('Idle', t)` first, every frame, before any gesture)
 - 7.7–8.0 both `Idle`, the book at REST in her hand: the loop ends where it started.
 
 Grip amounts to write down (each 0 outside its window, so nothing snaps at the wrap): hers `1` from 0, `1 → 0` over
-3.9–4.3, `0 → 1` over 5.9–6.4, `1` to the end; his left `0 → 1` over 3.0–3.4, `1` until 6.4, `1 → 0` over 6.4–6.8; his
+3.9–4.3, `0 → 1` over 5.9–6.4, `1` to the end; his left `0 → 1` over 2.7–3.1, `1` until 6.4, `1 → 0` over 6.4–6.8; his
 right `0 → 1` over 4.5–4.9, `1` until 5.4, `1 → 0` over 5.4–5.7.
 
 ## Goals and checks
