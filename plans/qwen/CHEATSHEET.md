@@ -25,6 +25,9 @@ into a glass). It shows everything below in about 80 lines.
   switched in one frame, u applied twice, props the goals name but the code doesn't): its ERRORs fail like goals.
 - After building, run `motion` and hold its timeline against the plan's beat list, line by line. `check_goals` also
   fails on any snap ("moves smoothly"), and checks the plan's `moves` / `turns` / `still` goals.
+- It also checks three realism rules on every card (skill `act-it-out`): nothing slides along the ground unless
+  something moving pushes it from behind (heap pieces one by one), the hips or chest move when a hand moves a held
+  thing far, and tool strokes come back. A plan with a `Verb:` line has that verb's goals too (`tilt`, `strokes`, `in`).
 
 ## A scene file
 
@@ -95,4 +98,5 @@ comes up. Each is short.
 | `hold-a-prop` | a hand on a thing: hold, carry, pour, drink, hand over |
 | `wear-on-head-or-face` | a hat, cap, helmet, glasses or mask |
 | `pose-a-person` | clips, reaching, bending, sitting, gestures; a pose that looks wrong |
+| `act-it-out` | a person works with a thing (push, sweep, lift, hand over); a realism rule or a `tilt` / `strokes` / `in` goal fails |
 | `read-from-the-seat` | how the scene reads, in numbers (`seat`); a `big`, `faces`, `visible`, `sees`, `apart` or `spread` goal fails |

@@ -115,7 +115,7 @@ function judge(g, m) {
 
 // moves / turns / still goals are about motion over time: scripts/motion.mjs checks them (scripts/lib/motion.mjs);
 // sees / apart / spread are checked by scripts/seat.mjs
-const motionGoal = (g) => g && (g.moves != null || g.turns != null || g.still != null || g.sees != null || g.apart != null || g.spread != null || g.under != null || g.touches != null);
+const motionGoal = (g) => g && (g.moves != null || g.turns != null || g.still != null || g.sees != null || g.apart != null || g.spread != null || g.under != null || g.touches != null || g.tilt != null || g.strokes != null || g.in != null);
 export function goalChecker(all) {
   const goals = all.filter((g) => !motionGoal(g));
   const seen = goals.map(() => ({ n: 0, bad: [], worst: null }));

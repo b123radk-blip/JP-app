@@ -31,8 +31,9 @@ test('moves / turns / still goals', () => {
     { goal: 'ball moves', moves: 'ball', min: 0.5, t: [0, 1] },
   ];
   const r = analyse(scene(true), { step, goals });
-  assert.deepEqual(r.goals.map((g) => g[0]), [true, true, true, false]);
-  assert.match(r.text, /Motion goals: 3 of 4 PASS/);
+  // (smooth, nothing slides by itself, body works with the hands, tools come back, then the plan's three)
+  assert.deepEqual(r.goals.map((g) => g[0]), [true, true, true, true, true, true, false]);
+  assert.match(r.text, /Motion goals: 6 of 7 PASS/);
 });
 
 // review fixes (2026-12-05): 2-frame snaps, pops in size, whole spins, and a loop where nothing it compares moves

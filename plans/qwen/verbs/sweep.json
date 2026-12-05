@@ -1,0 +1,5 @@
+[
+ { "goal": "sweep: the broom handle leans at a sweeping slant (35-60° off the floor), not upright", "tilt": "handle", "min": 35, "max": 60, "t": [1, 5] },
+ { "goal": "sweep: the broom head makes at least 3 strokes out and back along the floor, each 0.12-0.35u", "strokes": "bristles", "min": 3, "len": [0.12, 0.35], "t": [1, 5] },
+ { "goal": "sweep: most of the dust ends on the pan", "in": "dust", "of": "dustpan", "min": 80, "t": [5, 5.3] }
+]

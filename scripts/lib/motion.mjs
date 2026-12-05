@@ -1,12 +1,13 @@
 // The numbers behind scripts/motion.mjs (no browser here, so tests can feed it made-up samples): snaps, the loop's
 // length and seam, the beat timeline and motion goals. Input: { tracks: [{ name, kind, flies, snaps }], samples: [{ dt,
 // row: [[id, x, y, z, qx, qy, qz, qw, scale, shown]] }] }, lengths in u, dt in seconds after the last stroke.
+import { realism, realGoal, REAL_GOAL } from './realism.mjs';
 const r2 = (v) => Math.round(v * 100) / 100, r1 = (v) => Math.round(v * 10) / 10;
 const lc = (s) => String(s).toLowerCase();
 const angle = (a, b) => { const d = Math.abs(a[3] * b[3] + a[4] * b[4] + a[5] * b[5] + a[6] * b[6]); return 2 * Math.acos(Math.min(1, d)) * 180 / Math.PI; };
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const HEX = /(^|\/)#[0-9a-f]{6}$/;
-export const MOTION_GOAL = (g) => g && (g.moves != null || g.turns != null || g.still != null);
+export const MOTION_GOAL = (g) => g && (g.moves != null || g.turns != null || g.still != null || REAL_GOAL(g));
 
 // per track: a list as long as the samples, each [x, y, z, qx, qy, qz, qw, scale] or null (absent or hidden)
 function series(r) {
@@ -14,13 +15,19 @@ function series(r) {
   r.samples.forEach((s, i) => { for (const [id, ...v] of s.row) if (v[8]) S[id][i] = [v[0], v[1], v[2], v[3], v[4], v[5], v[6], v[7]]; });
   return S;
 }
+// per track: its box [x0 y0 z0 x1 y1 z1] (props only) or null
+function boxes(r) {
+  const n = r.samples.length, B = r.tracks.map(() => new Array(n).fill(null));
+  r.samples.forEach((s, i) => { for (const [id, ...v] of s.row) if (v[8] && v.length >= 15) B[id][i] = v.slice(9, 15); });
+  return B;
+}
 
 // the action's loop: the shortest P for which the whole scene at t and t + P is the same, over as much of one loop as
 // the samples hold (so an Idle clip repeating every 3 s inside an 8 s action is not taken for the loop)
 function findLoop(r, S, step, maxLoop) {
   const dts = r.samples.map((s) => s.dt), at = (dt) => Math.round((dt - dts[0]) / step);
   // (bones are left out: a person's Idle clip runs on the card's clock, not the action's, so it needn't repeat with it)
-  const keep = S.map((x, i) => !r.tracks[i].flies && !r.tracks[i].snaps && r.tracks[i].kind !== 'bone');
+  const keep = S.map((x, i) => !r.tracks[i].flies && !r.tracks[i].snaps && r.tracks[i].kind !== 'bone' && r.tracks[i].kind !== 'bit');
   // (a held prop sways with its person's Idle, so nothing matches exactly: take the closest repeat, then its shortest
   // whole fraction that matches nearly as well, since twice the loop repeats too)
   const errs = new Map();
@@ -78,7 +85,7 @@ export function analyse(r, { loop = null, maxLoop = 12, goals = [], step = 1 / 3
   // 1. snaps: a frame's change far bigger than the frames around it (fast smooth moves are fine)
   const snaps = [];
   S.forEach((x, k) => {
-    if (T[k].flies || T[k].snaps) return;
+    if (T[k].flies || T[k].snaps || T[k].kind === 'bit') return;
     const dp = x.map((v, i) => (i && v && x[i - 1] && v[7] > 0.05 && x[i - 1][7] > 0.05 ? dist(v, x[i - 1]) : null));
     const da = x.map((v, i) => (i && v && x[i - 1] && v[7] > 0.05 && x[i - 1][7] > 0.05 ? angle(v, x[i - 1]) : null));
     // (a hand's or foot's own twist is left out: the fists are round, and a walk clip's feet are the model's, not the scene's)
@@ -130,7 +137,7 @@ export function analyse(r, { loop = null, maxLoop = 12, goals = [], step = 1 / 3
   // 2. timeline over one loop
   const span = L ?? Math.min(maxLoop, 8), from = at(0), to = at(span);
   const named = (k) => !HEX.test(T[k].name) && T[k].kind !== 'mesh' || (T[k].kind === 'mesh' && !HEX.test(T[k].name));
-  const show = (k) => !T[k].flies && (all || T[k].kind === 'body' || (T[k].kind === 'bone' && /(head|hand)$/.test(T[k].name)) || named(k));
+  const show = (k) => !T[k].flies && T[k].kind !== 'bit' && (all || T[k].kind === 'body' || (T[k].kind === 'bone' && /(head|hand)$/.test(T[k].name)) || named(k));
   const tl = [];
   S.forEach((x, k) => {
     if (!show(k)) return;
@@ -165,14 +172,15 @@ export function analyse(r, { loop = null, maxLoop = 12, goals = [], step = 1 / 3
   out.push(`## Beat timeline, t+0 to t+${r2(span)} (what moves when; hold it against the plan's beats)`, '', ...(tlines.length ? tlines : ['  nothing named moves (name the props: mesh.name = "door")']), '');
 
   // 3. motion goals
-  const mg = goals.filter(MOTION_GOAL), res = [];
+  const mg = goals.filter(MOTION_GOAL), res = [], B = boxes(r);
   const find = (name) => {
     const n = lc(name), ids = T.map((t, k) => k);
     return ids.find((k) => lc(T[k].name) === n) ?? ids.find((k) => T[k].kind === 'bone' && lc(T[k].name).endsWith(` ${n}`)) ?? ids.find((k) => lc(T[k].name).includes(n));
   };
   for (const g of mg) {
-    const name = g.moves ?? g.turns ?? g.still, k = find(name), label = `${g.goal ?? JSON.stringify(g)}${g.t ? ` (t+${g.t[0]} to t+${g.t[1]})` : ''}`;
+    const name = g.moves ?? g.turns ?? g.still ?? g.tilt ?? g.strokes ?? g.in, k = find(name), label = `${g.goal ?? JSON.stringify(g)}${g.t ? ` (t+${g.t[0]} to t+${g.t[1]})` : ''}`;
     if (!g.t) { res.push([false, label, 'a motion goal needs "t": [from, to]']); continue; }
+    if (REAL_GOAL(g)) { res.push(realGoal(g, T, S, dts, find, at, B)); continue; }
     if (k == null) { res.push([false, label, `${name} is not in the scene (names here: ${[...new Set(T.filter((t) => !HEX.test(t.name)).map((t) => t.name))].slice(0, 20).join(', ')})`]); continue; }
     const i0 = at(g.t[0]), i1 = at(g.t[1]), a = S[k][i0], b = S[k][i1];
     if (!a || !b) { res.push([false, label, `${T[k].name} is hidden at t+${!a ? g.t[0] : g.t[1]}`]); continue; }
@@ -193,6 +201,8 @@ export function analyse(r, { loop = null, maxLoop = 12, goals = [], step = 1 / 3
     }
   }
   if (goals.length) {
+    const real = realism(T, S, B, dts, { step, from, to });
+    res.unshift(...real.res);
     res.unshift([!uniqueSnaps.length, 'moves smoothly: no snaps, the loop ends where it starts', uniqueSnaps.length ? `${uniqueSnaps.length} snap${uniqueSnaps.length > 1 ? 's' : ''} (listed above)` : 'no snaps']);
     out.push(`## Motion goals: ${res.filter((x) => x[0]).length} of ${res.length} PASS`, '', ...res.map(([ok, l, w]) => `  ${ok ? 'PASS' : 'FAIL'} ${l}: ${w}`), '');
   }

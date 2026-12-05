@@ -25,6 +25,7 @@ So every plan's layout is measured first:
      | X over / beside / in front of Y | `offset` from a body point, a window per axis |
      | the face or eyes show (glasses, a rim, a fist near the face) | `sees: "<who> eyes"`, min 60 (rendered: a bare face shows about 80%) |
      | a hand holds a prop (a handle, a book, a cup) | `touches: "<prop>"`, `by: "<who> right hand"`, within 0.015: skin to surface, not `near` (a fist centre near a slanted handle's box passes while the hand misses it; 掃除, 借りる) |
+     | a person works with a thing (sweeps, pushes, saws, stirs) | copy the verb's goals from `plans/qwen/verbs/<verb>.json` and add a `Verb:` line; write strokes that go out and come back, the body leaning or turning with each one, and loose things moving only when pushed from behind (the motion check fails all three otherwise, on every card; 掃除 039 crept 0.025u nudges with dust dragged behind the broom) |
      | two shapes, not one blob (two lenses, two cakes) | `apart` on their names, min 0.5 |
      | rain or sparkles all over, not in a line | `spread` (x, z, line 0.6) |
      | she stays dry / nothing falls through | `under` the thing, pool, max 0 (measured inside the thing's round footprint and below its middle) |
