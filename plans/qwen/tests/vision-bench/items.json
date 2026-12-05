@@ -1,0 +1,155 @@
+[
+ {
+  "id": "V01",
+  "image": "plans/qwen/tests/vision-bench/img/01.jpg",
+  "question": "Can you see the man's eyes through his glasses?",
+  "choices": {
+   "A": "Yes, both eyes show",
+   "B": "No, the glasses hide them",
+   "C": "Only one eye shows"
+  }
+ },
+ {
+  "id": "V02",
+  "image": "plans/qwen/tests/vision-bench/img/02.jpg",
+  "question": "Can you see the man's eyes through his glasses?",
+  "choices": {
+   "A": "No, the glasses hide them",
+   "B": "Only one eye shows",
+   "C": "Yes, both eyes show"
+  }
+ },
+ {
+  "id": "V03",
+  "image": "plans/qwen/tests/vision-bench/img/03.jpg",
+  "question": "Is one of the old man's hands covering one of his eyes?",
+  "choices": {
+   "A": "Yes",
+   "B": "No"
+  }
+ },
+ {
+  "id": "V04",
+  "image": "plans/qwen/tests/vision-bench/img/04.jpg",
+  "question": "Is one of the man's hands covering one of his eyes?",
+  "choices": {
+   "A": "Yes",
+   "B": "No"
+  }
+ },
+ {
+  "id": "V05",
+  "image": "plans/qwen/tests/vision-bench/img/05.jpg",
+  "question": "How are the falling raindrops arranged?",
+  "choices": {
+   "A": "In one narrow line or column",
+   "B": "Spread all across the sky",
+   "C": "There is no rain"
+  }
+ },
+ {
+  "id": "V06",
+  "image": "plans/qwen/tests/vision-bench/img/06.jpg",
+  "question": "How are the falling raindrops arranged?",
+  "choices": {
+   "A": "There is no rain",
+   "B": "In one narrow line or column",
+   "C": "Spread all across the sky"
+  }
+ },
+ {
+  "id": "V07",
+  "image": "plans/qwen/tests/vision-bench/img/07.jpg",
+  "question": "Where is the white bird?",
+  "choices": {
+   "A": "Swimming on the water",
+   "B": "Standing on the rocks at the pond's edge",
+   "C": "Flying in the air",
+   "D": "Under the water"
+  }
+ },
+ {
+  "id": "V08",
+  "image": "plans/qwen/tests/vision-bench/img/08.jpg",
+  "question": "How many green lily pads are on the pond?",
+  "choices": {
+   "A": "1",
+   "B": "2",
+   "C": "3",
+   "D": "4"
+  }
+ },
+ {
+  "id": "V09",
+  "image": "plans/qwen/tests/vision-bench/img/09.jpg",
+  "question": "Who is holding the red book?",
+  "choices": {
+   "A": "The boy",
+   "B": "Both of them",
+   "C": "The girl",
+   "D": "Nobody"
+  }
+ },
+ {
+  "id": "V10",
+  "image": "plans/qwen/tests/vision-bench/img/10.jpg",
+  "question": "Who is holding the red book?",
+  "choices": {
+   "A": "The girl",
+   "B": "The boy",
+   "C": "Both of them",
+   "D": "Nobody"
+  }
+ },
+ {
+  "id": "V11",
+  "image": "plans/qwen/tests/vision-bench/img/11.jpg",
+  "question": "Look at the two small people right of the big characters. Who is holding the red book?",
+  "choices": {
+   "A": "Both of them",
+   "B": "The girl",
+   "C": "The boy",
+   "D": "Nobody"
+  }
+ },
+ {
+  "id": "V12",
+  "image": "plans/qwen/tests/vision-bench/img/12.jpg",
+  "question": "How many of the man's hands are on the broom's handle?",
+  "choices": {
+   "A": "None",
+   "B": "One",
+   "C": "Two"
+  }
+ },
+ {
+  "id": "V13",
+  "image": "plans/qwen/tests/vision-bench/img/13.jpg",
+  "question": "Where is the man's hand?",
+  "choices": {
+   "A": "On a key in the door's lock",
+   "B": "On the door handle, with no key",
+   "C": "Down at his side",
+   "D": "On the wall beside the door"
+  }
+ },
+ {
+  "id": "V14",
+  "image": "plans/qwen/tests/vision-bench/img/14.jpg",
+  "question": "Is the door open or shut?",
+  "choices": {
+   "A": "Shut",
+   "B": "Open"
+  }
+ },
+ {
+  "id": "V15",
+  "image": "plans/qwen/tests/vision-bench/img/15.jpg",
+  "question": "This is a frame from a children's learning animation: a man wearing glasses. List everything that looks wrong with the glasses or how he wears them (or say nothing is wrong)."
+ },
+ {
+  "id": "V16",
+  "image": "plans/qwen/tests/vision-bench/img/16.jpg",
+  "question": "This is a frame from a children's learning animation for the word 'umbrella': a girl holds an umbrella in the rain. List everything that looks wrong with the scene (or say nothing is wrong)."
+ }
+]
