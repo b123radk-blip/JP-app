@@ -1,0 +1,16 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 8.8 min
+
+Done. Round 4 summary:
+
+**What I did:** the watcher's two FAILs (`big` ≥5 at t+2.2-3, `apart` ≥2 at t+2.2-3.7) are the same two seat goals rounds 1-3 left failing. I re-measured every path to both this round with three configurations never tried before, each via `try_value`/`seat`/close-up, then reverted:
+
+1. **Fat rings + fat frame** → `big` 4% at t+3 (the worn moment), `clear` FAILs (frame crosses the fists), 15/18.
+2. **Fat rings only** → same 4% ceiling, `clear` FAILs (tube crosses the nose), 15/18.
+3. **New: fat rings shifted 0.018u forward in z** → `big` finally PASSes (6%) and `clear` holds, but `sees` collapses to 5% and right-hand `touches` slips — the close-up shows the rings become donuts with the right pupil behind the tube, i.e. the black blob `apart` is written against. 14/18.
+
+The arithmetic confirms the ceiling: `big` needs ~×1.7 more wire pixels, capped by what `sees` (hole size) and `clear` (nose) allow; `apart` ≥2 needs lens boxes ≤0.85 picture units against centres fixed at ±0.071u by the model's eye spacing (ceiling 0.2-0.3). The two goals pull opposite ways on the same meshes over overlapping windows.
+
+**Outcome:** no code change (the plan's geometry is the best reachable state, 16/18 PASS); working tree clean, re-runs byte-identical, so there was no code commit — noted in the report. Ran `node --check`, `npm test` (74 pass / 0 fail), cost check (0 mismatches), `orbit`, and `inspect --goals` (exit 0, no measured faults). Appended the "## Round 4" section with the new measurements and the real Goals lines, committed as `Qwen report: 048-megane-qplan.md (round 4)` (cdae350). Not pushed.
+
+The report ends with what Opus would need to change for these goals to be attainable: `big` min ~3.5-4 for a two-glyph word card, `apart` min ~0.5 (the seat skill's own blob bar) — in the goals file, which I must not edit.
