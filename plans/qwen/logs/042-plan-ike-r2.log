@@ -1,0 +1,18 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.3 min
+
+Round 2 done. Three commits' worth of work in two commits (not pushed).
+
+**F1 — the fish stays out of the water** (`plans/qwen/qplans/042-ike/plan.md` beats 3, 4, 5, 7, pieces table, layout keys):
+- leap starts at x **0.84** (tail reaches 0.975, inside the rim at 1.04);
+- pop 0.7–0.85 holds the middle at `y = water(z) + 0.16·k` (0.21 × sin 50°);
+- dive keys 1.7 → (0.53, 0.42), 1.8 → (0.50, 0.385) = 0.25 + 0.135, and 1.8→1.9 the middle moves to (0.47, 0.25) as k goes 1→0;
+- beats now say every number is the fish's **middle**, pitched in a pivot group at the body's centre; the table records the measured 0.42 length;
+- faults paragraph rewritten: `flies` clears FLOATS ABOVE only — PASSES INTO stays away because no part of the fish goes under the surface.
+- layout keys `0`/`0.7` → 0.84, `1.7` → 0.53,0.42, `1.8` → 0.50,0.385, `6` → 0.47,0.25.
+
+**F2 — the duck** (beats 2, 10, table, layout): feet at **0.355** (0.01 under the 0.365 surface), breath `0.01·(0.5 − 0.5·cos(2πv/3))`, startle lift **0.015** → lowest point between −0.01 and +0.015, inside inspect's 0.02u window.
+
+**F3 — rings/splash:** the `userData.snaps` instruction is replaced by `userData.flies = true` on `ripple1..3`, `splashRing1/2` and the `splash` pool (tilted torus bottom is 0.18u under the pond's middle); `big ripple2 ≥ 4` goal untouched.
+
+Checks: `plan-check` → `9 of 12 PASS (1 more only once built)` + the two blockout fish faults (expected, the blockout can't hide or pitch a model). Motion windows re-derived from the new keys the way `blockout.js`'s `at()` blends them: up 0.350, left 0.280, down 0.175 — all above their mins. `npm test`: 74 pass / 0 fail, content and recipe checks ok. No scene code exists for this card yet, so no inspect/motion/seat on the card was run; the report says so and pastes plan-check's Goals lines.
