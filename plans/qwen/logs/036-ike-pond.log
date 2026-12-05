@@ -1,0 +1,18 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 11.7 min
+
+Plan 036 (池 "pond", card `w1421700`) is built, checked, rendered, committed and reported.
+
+**Last round's fix** (the only code change since the last report step): the fish's attitude. It was pitched with the pond's tilt (`rotation.x = TILT`), which points its nose 37° down all lap and, twice a lap when it swims toward/away from the learner, rendered it as a vertical orange sliver. Now it lies flat while swimming and tips its nose only during the leap — `-0.5·sin(2π·leap)`, zero at both ends of the leap and everywhere else, so nothing snaps (`src/effects/vignettes/q-pond.js:57`).
+
+**Checks (all green):**
+- `check_goals`: **11 of 11 PASS** — goals 5/5, motion 4/4, seat 2/2, code check 0/0, snaps none.
+- `motion` (loop 8): snaps none; beats match the plan (pond/lilies still; fish 360° per lap, leaps 0.26u up at t+4–4.4; duck's extra rock t+5.33–6.17; ripple ends 6.4/6.7, verified visually at 6.8/7.1/7.4/7.9 — nothing late).
+- `seat`: pond 77.5% of the kanji's height clear of the meaning label, fish 91–100% seen, duck 95–100%, rings 93% seen at t+5.4.
+- `node --check` clean; `npm test` 71 pass / 0 fail; `check-piece-costs vignette "^q-pond$"`: 704 recipes, 0 mismatches.
+
+**Commits (not pushed, branch unchanged `claude/project-thread-qtx77d`):**
+- `fc6e874 池: a fish leaps in a little pond (plan 036)` — the scene, the catalog cost, `plans/qwen/renders/036-ike-pond.jpg` and the inspect folder.
+- `48651b4 Qwen report: 036-ike-pond` — `plans/qwen/done/036-ike-pond.md`.
+
+**Deviations from the plan, both forced by measurement (written up in the report):** the pond's tilt is 37° not 35° (35° measured 24° from the seat, under the goal's 25°; now 30°), and the fish lies flat instead of tilted with the disc. Remaining whole-loop faults are all the plan's intended overlaps (fish in the water, ripples on it, pads floating in it) and are explained line by line. No headset testing was done — that list is in the report.
