@@ -16,6 +16,11 @@ layout is checked with the real man (`plans/qwen/layouts/037-souji-sweep.json`; 
 **The idea a child should get:** a man sweeps the floor: push, push, push, and the little pile of dust slides into the
 dustpan. Clean!
 
+
+**Grip goals in this run are `touches`** (new): the gap from the hand's skin to the prop's surface, at most 0.015u, at every
+moment of the window. Check them with the `seat` tool (`touches: "handle:guy2 right hand"`): when one is off it says how far and which way
+the prop would have to move to meet the hand. Hold the prop there (`grip` + `hold` with the right radius), not just near.
+
 ## Code
 
 - `src/effects/vignettes/q-sweep.js` is a stub: replace it with the scene `q-sweep`, exported as `SCENES`. Start the file

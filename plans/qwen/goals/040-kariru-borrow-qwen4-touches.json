@@ -1,43 +1,43 @@
 [
  {
   "goal": "she holds the book at first",
-  "point": "gal2 right hand",
-  "near": "book",
-  "within": 0.04,
   "t": [
    0,
    2.0
-  ]
+  ],
+  "touches": "book",
+  "by": "gal2 right hand",
+  "within": 0.015
  },
  {
   "goal": "she holds it out to him",
-  "point": "gal2 right hand",
-  "near": "book",
-  "within": 0.04,
   "t": [
    2.0,
    3.4
-  ]
+  ],
+  "touches": "book",
+  "by": "gal2 right hand",
+  "within": 0.015
  },
  {
   "goal": "both hold it as it changes hands",
-  "point": "guy2 left hand",
-  "near": "book",
-  "within": 0.04,
   "t": [
    3.0,
    3.4
-  ]
+  ],
+  "touches": "book",
+  "by": "guy2 left hand",
+  "within": 0.015
  },
  {
   "goal": "he holds it after",
-  "point": "guy2 left hand",
-  "near": "book",
-  "within": 0.04,
   "t": [
    3.4,
    6.9
-  ]
+  ],
+  "touches": "book",
+  "by": "guy2 left hand",
+  "within": 0.015
  },
  {
   "goal": "she has let go",
@@ -86,7 +86,7 @@
  {
   "goal": "the learner sees him",
   "visible": "guy2",
-  "min": 85
+  "min": 80
  },
  {
   "goal": "the learner sees the kanji",
@@ -130,6 +130,16 @@
   "goal": "the book goes back to her only out of sight (fades), never flying back",
   "moves": "book",
   "max": 0.05,
+  "t": [
+   4.4,
+   6.9
+  ]
+ },
+ {
+  "goal": "he holds it with both hands while he hugs it",
+  "touches": "book",
+  "by": "guy2 right hand",
+  "within": 0.015,
   "t": [
    4.4,
    6.9

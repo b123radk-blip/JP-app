@@ -17,6 +17,11 @@ hands only reach for points, so its hand faults mean nothing; yours must have no
 **The idea a child should get:** a boy asks with open hands; a girl holds out her red book; he takes it, hugs it and
 bows a thank-you. He borrowed it.
 
+
+**Grip goals in this run are `touches`** (new): the gap from the hand's skin to the prop's surface, at most 0.015u, at every
+moment of the window. Check them with the `seat` tool (`touches: "book:gal2 right hand"`): when one is off it says how far and which way
+the prop would have to move to meet the hand. Hold the prop there (`grip` + `hold` with the right radius), not just near.
+
 ## Code
 
 - `src/effects/vignettes/q-borrow.js` is a stub: replace it with the scene `q-borrow`, exported as `SCENES`. Start the
