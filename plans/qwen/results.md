@@ -40,3 +40,4 @@ hard one. Videos: project files qwen-loop/qwen4/*-27b-xhigh-high.mp4.
 | 2026-12-05 01:13 | 034-megane-glasses-qwen4-tools | qwen4 | APPROVED by local qwen4 | 14/14 | 2 | 20.9 | 0 |
 | 2026-12-05 02:47 | 035-kagi-key-qwen4-tools | qwen4 | APPROVED by local qwen4 | 14/14 | 1 | 28.8 | 0 |
 | 2026-12-05 03:24 | 036-ike-pond | qwen4 | APPROVED by local qwen4 | 11/11 | 1 | 12.6 | 0 |
+| 2026-12-05 03:56 | 037-souji-sweep | qwen4 | APPROVED by local qwen4 | 13/13 | 1 | 31.7 | 0 |
