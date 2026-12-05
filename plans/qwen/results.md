@@ -36,5 +36,3 @@ approved). Its review found a real plan flaw: the plan takes the key out at 2.4 
 眼鏡 13.1 min, approved after one loop-snap fix; rims still thick to pass "big ≥ 3%" but the eyes show (better than
 xhigh's black mask; the 27B's still cleanest). Verdict: high is as good and a bit faster on easy cards, worse on the
 hard one. Videos: project files qwen-loop/qwen4/*-27b-xhigh-high.mp4.
-| 2026-12-05 00:34 | 033-kasa-umbrella-qwen4-tools | qwen4 | NOT DONE | 2/13 | 4 | 1.5 | 0 |
-| 2026-12-05 00:35 | 034-megane-glasses-qwen4-tools | qwen4 | NOT DONE | 2/15 | 4 | 1.5 | 0 |
