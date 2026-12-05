@@ -1,0 +1,16 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 29.9 min
+
+Done. Task 044 is complete and committed (not pushed), on the current branch `claude/project-thread-qtx77d`.
+
+**Files**
+- `plans/qwen/qplans/044-souji/plan.md` — the plan: the learner's-idea sentence, `Skills:` / `Verb:` lines, every person and prop with sizes/colours/positions in u and `mesh.name`, the beats over the 8 s loop, a "Why there is no dust" section, the goals-vs-plan-check table, and the re-check command.
+- `plans/qwen/qplans/044-souji/goals.json` — 11 goals (9 seat goals + the two verb-template goals from `plans/qwen/verbs/sweep.json`).
+- `plans/qwen/qplans/044-souji/layout.json` — 4 things (`bristles`, `handle`, `dustpan`, `guy2`), loop 8.
+- `plans/qwen/done/044-plan-souji.md` — the report: idea, why a child gets it, what could still look unnatural, one line per round, and the last Goals lines.
+
+**Final `plan-check`** (`--loop 8 --times 0.5,1.2,2.7,4.5`): **9 of 11 PASS** (the other two are the verb goals, which plan-check cannot run — BUILD), **no measured faults at any moment**. Man 96% / word 100% / pan 100% visible; pan 9% of the kanji's size with its top 18° toward the learner; bristles 4%; both hands 0.03u from the handle; the pan at [0.72, −0.22, 0.23] from his hips.
+
+The scene reads correctly in the seat picture: a man bent over a two-handed broom, the head on the floor, three 0.18u strokes toward a tilted blue dustpan just past the sweep.
+
+**Note for the builder (flagged in the plan, not changed here):** the catalog line in `src/effects/vcat-qw.js` still says "a little pile of dust"; the plan allows re-wording that description while keeping the models and draw calls. Also, the two `point` goals are 0.12u because the blockout pins the fists to fixed targets while the shaft slides — the built scene must re-grip every frame or those goals will fail.
