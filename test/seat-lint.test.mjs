@@ -1,7 +1,7 @@
 // scripts/lib/seat.mjs (seat goals on made-up moments) and scripts/lib/scene-lint.mjs (code checks on snippets)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { judgeSeat, gap, spread } from '../scripts/lib/seat.mjs';
+import { judgeSeat, gap, spread, moveHint } from '../scripts/lib/seat.mjs';
 import { lintScene } from '../scripts/lib/scene-lint.mjs';
 import { rand } from '../src/effects/vignettes/timeline.js';
 
@@ -79,4 +79,20 @@ export const SCENES = { 'q-lens': lens };`;
   assert.match(text, /ERROR inOut\(v, 1, 0\.5, 5\.5, 1\) is back at 0 only at 6\.5 s/);
   assert.doesNotMatch(text, /beat at ends/);
   assert.doesNotMatch(text, /goals name/);
+});
+
+test('seat: the rendered % decides sees; touches gives the gap and which way to move the prop', () => {
+  const m = (dt, extra) => ({ dt, rows: [], spots: [], seen: [{ want: 'grandpa eyes', pct: 45, by: { lenses: 14 } }], ...extra });
+  const sees = { goal: 'eyes show', sees: 'grandpa eyes', min: 60 };
+  // the rays say 45 but the picture says 31 (plan 034: lens off the eye): FAIL on 31; without a picture, the rays count
+  let r = judgeSeat([sees], [m(1, { px: [{ want: 'grandpa eyes', pct: 31 }] })]);
+  assert.equal(r[0][0], false); assert.match(r[0][2], /31% shows in the picture/);
+  r = judgeSeat([{ ...sees, min: 40 }], [m(1)]); assert.equal(r[0][0], true);
+  const hold = { goal: 'right hand on the handle', touches: 'handle', by: 'guy2 right hand', within: 0.015, t: [0, 2] };
+  const tq = (d, off) => ({ touch: [{ thing: 'handle', by: 'guy2 right hand', d, patch: d < 0.01 ? 12 : 0, of: 475, off }] });
+  r = judgeSeat([hold], [m(1, tq(0.004, [0, 0, 0]))]); assert.equal(r[0][0], true);
+  r = judgeSeat([hold], [m(1, tq(0.285, [0.27, -0.09, 0.005]))]);
+  assert.equal(r[0][0], false); assert.match(r[0][2], /0\.27u right, 0\.09u down/);
+  assert.equal(moveHint([0.001, 0, -0.002]), 'nowhere');
+  assert.equal(moveHint([0, 0.02, -0.03]), '0.03u away, 0.02u up');
 });

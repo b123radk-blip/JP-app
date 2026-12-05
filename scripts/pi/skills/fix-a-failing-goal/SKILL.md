@@ -19,7 +19,10 @@ description: Fix a goal that says FAIL or a fault the whole-loop scan lists (flo
 - Under 85% visible: move the blocker aside or the person forward (+z).
 - A hand short of its target: move the person closer. Never stretch the arm.
 - `offset` FAIL: it prints where the thing is from the point, per axis, and the window: move it by the difference.
-- `sees` FAIL: it names what covers the face or thing: move, thin or shrink that one.
+- `sees` FAIL: it names what covers the face or thing: move, thin or shrink that one. The % is the rendered picture, so
+  a lens off the eye or a pane drawn over it counts as much as it really hides.
+- `touches` FAIL: it says how far the hand's skin is from the prop and which way the prop would move to meet it: move
+  the prop (or the grip point) that way by that much, then run `seat` with `touches` again.
 - `apart` FAIL: two boxes overlap on the picture by N: move them apart (or shrink them) until N is gone + 0.5.
 - `spread` FAIL "lined up": your random numbers aren't independent (use `rand(i, k)`, a different k each); "spread x":
   widen the range. `under` FAIL: drops that should stop on the thing don't (check the units: world vs u).

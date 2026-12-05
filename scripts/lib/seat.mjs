@@ -3,7 +3,7 @@
 // spots: [{ want, pts: [[x, y, z] u] }] }.
 const lc = (s) => String(s).toLowerCase();
 const r1 = (v) => Math.round(v * 10) / 10, r2 = (v) => Math.round(v * 100) / 100;
-export const SEAT_GOAL = (g) => g && (g.sees != null || g.apart != null || g.spread != null || g.under != null);
+export const SEAT_GOAL = (g) => g && (g.sees != null || g.apart != null || g.spread != null || g.under != null || g.touches != null);
 const find = (rows, n) => rows.find((r) => lc(r.name) === lc(n)) ?? rows.find((r) => lc(r.name).includes(lc(n)));
 // the gap between two boxes on the picture, in % of its height (aspect = width / height, so a gap across counts the
 // same as one up and down): > 0 apart, < 0 overlapping by that much
@@ -30,10 +30,20 @@ export function mapText(m) {
     if (hits.length && !r.body) bits.push(`overlaps on the picture: ${hits.join(', ')}`);
     out.push(`  ${r.name}${r.body ? ' (person/animal)' : ''}: ${bits.join('; ')}`);
   }
-  for (const s of m.seen ?? []) out.push(s.error ? `  ${s.want}: ${s.error}` : `  ${s.want}: ${s.pct}% seen from the seat${Object.keys(s.by).length ? ` (of ${s.spots ?? '?'} rays, covered by ${Object.entries(s.by).map(([n, c]) => `${n}: ${c}`).join(', ')})` : ''}`);
+  for (const s of m.seen ?? []) { const p = seenPx(m, s.want); out.push(s.error ? `  ${s.want}: ${s.error}` : `  ${s.want}: ${p && !p.error ? `${p.pct}% shows in the learner's picture (rendered; rays: ${s.pct}%)` : `${s.pct}% seen from the seat (rays)`}${Object.keys(s.by).length ? `; what covers it (of ${s.spots ?? '?'} rays): ${Object.entries(s.by).map(([n, c]) => `${n}: ${c}`).join(', ')}` : ''}`); }
+  for (const q of m.touch ?? []) out.push(`  ${q.by} to ${q.thing}: ${q.error ?? touchText(q)}`);
   for (const p of m.spots ?? []) if (p.pts) { const st = spread(p.pts); out.push(`  ${p.want}: ${p.pts.length} shown; spread x ${st.x}u, y ${st.y}u, z ${st.z}u; lined up (|correlation|, 1 = one line) x-y ${st.xy}, x-z ${st.xz}, y-z ${st.yz}${st.flat ? `; all at one ${st.flat}` : ''}`); }
   return out.join('\n');
 }
+// the rendered % for a "sees" (pixel-page.mjs), when the page measured it
+const seenPx = (m, want) => (m.px ?? []).find((x) => lc(x.want) === lc(want));
+// a hand against a prop: the gap from its skin to the prop's surface, and which way the prop would have to move
+const AX = [['right', 'left'], ['up', 'down'], ['toward the learner', 'away']];
+export function moveHint(off) {
+  const parts = off.map((v, i) => [Math.abs(v), `${Math.round(Math.abs(v) * 1000) / 1000}u ${v > 0 ? AX[i][0] : AX[i][1]}`]).filter(([a]) => a >= 0.005).sort((a, b) => b[0] - a[0]);
+  return parts.length ? parts.map((x) => x[1]).join(', ') : 'nowhere';
+}
+export const touchText = (q) => q.d <= 0.003 ? `touching (${q.patch} of ${q.of} skin points within 0.01u)` : `${q.d}u from skin to surface (${q.patch} of ${q.of} skin points within 0.01u); to meet the hand the ${q.thing} would move ${moveHint(q.off)}`;
 export function spread(pts) {
   const ax = (i) => pts.map((p) => p[i]), rng = (a) => (a.length ? r2(Math.max(...a) - Math.min(...a)) : 0);
   const c = (i, j) => (pts.length > 2 ? r2(Math.abs(corr(ax(i), ax(j)))) : 0);
@@ -55,7 +65,16 @@ export function judgeSeat(goals, moments) {
     let ok1 = null;
     for (const m of ms) {
       let ok, why;
-      if (g.sees) { const s = m.seen.find((x) => lc(x.want) === lc(g.sees)); const min = g.min ?? 60; ok = s && !s.error && s.pct >= min; why = !s ? 'not measured' : s.error ?? `${s.pct}% seen (needs ≥ ${min})${Object.keys(s.by).length ? `; covered by ${Object.keys(s.by).join(', ')}` : ''}`; }
+      if (g.sees) {
+        // (the rendered picture decides when the page measured it; the rays name what covers it)
+        const s = m.seen.find((x) => lc(x.want) === lc(g.sees)), p = seenPx(m, g.sees), min = g.min ?? 60, pct = p && !p.error ? p.pct : s?.pct;
+        ok = s && !s.error && pct >= min;
+        why = !s ? 'not measured' : s.error ?? `${pct}% ${p && !p.error ? 'shows in the picture' : 'seen'} (needs ≥ ${min})${Object.keys(s.by).length ? `; covered by ${Object.keys(s.by).join(', ')}` : ''}`;
+      }
+      else if (g.touches) {
+        const q = (m.touch ?? []).find((x) => lc(x.thing) === lc(g.touches) && lc(x.by) === lc(g.by)), within = g.within ?? 0.015;
+        ok = !!q && !q.error && q.d <= within; why = !q ? 'not measured' : q.error ?? `${touchText(q)} (needs ≤ ${within})`;
+      }
       else if (g.apart) { const [a, b] = g.apart.map((n) => find(m.rows, n)); const min = g.min ?? 0; if (!a || !b) { ok = false; why = `${!a ? g.apart[0] : g.apart[1]} is not in the picture`; } else { const d = gap(a.box, b.box, m.aspect); ok = d >= min; why = d >= 0 ? `${d} apart on the picture (needs ≥ ${min})` : `they overlap on the picture by ${-d} (needs ≥ ${min} apart)`; } }
       else if (g.under) {
         // pieces of a pool inside a named thing's footprint (x and z) and below its bottom: rain under an umbrella

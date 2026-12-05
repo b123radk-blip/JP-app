@@ -25,8 +25,12 @@ The fist has no fingers. A held thing rests against the PALM side at the edge of
 
 ## Check it
 - A hand can't reach: `measure` shoulder to target. If it's too far, move the person closer. Never stretch the arm.
+- Does the hand really hold it: `seat` with `touches: "handle:guy2 right hand"` gives the gap from the hand's SKIN to
+  the prop's SURFACE (0 = touching) and which way to move the prop to meet it. A goal `touches` / `by` / `within 0.015`
+  checks it. Don't trust `near` from the fist's centre: it measures to the prop's box, and a hand beside a slanted
+  handle is inside that box (掃除, plan 037: the front hand missed the broom and passed).
 - Prop inside the fist: `measure` the hand and the prop's middle: their distance must be about r (the grip radius),
-  never less. Floating off the palm: more than r + 0.02u. Through the body: inspect's "passing into" faults.
+  never less. Through the body: inspect's "passing into" faults.
 - Where it is held (an umbrella over the head, a cup at the mouth): an `offset` goal from a body point gives the window
   per axis; `measure` both points and compare with the plan's numbers.
 - `held.jpg` only if those numbers can't settle it.

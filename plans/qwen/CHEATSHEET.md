@@ -11,7 +11,7 @@ into a glass). It shows everything below in about 80 lines.
 | `measure` | get exact numbers: where a hand, head, foot or prop is at a moment, how big a model really is | ~6 s |
 | `try_value` | try a change (exact old text -> new text) and see what it does to the goals, **without keeping it** | ~15 s |
 | `motion` | the beat timeline (what moves when, which way, how far) and snaps (a part that jumps in one frame) | ~4 s |
-| `seat` | what the learner sees, in numbers: where each thing shows on the picture, how big, overlaps, eyes covered, rain spread | ~4 s |
+| `seat` | what the learner sees, in numbers: where each thing shows on the picture, how big, overlaps, eyes really showing (rendered), rain spread, hand-to-prop gaps (`touches`) | ~5 s |
 | `review_numbers` | all of the above in one text report (goals, motion, seat map, code check): read it before you report | ~30 s |
 
 - Before changing a number to fix a FAIL, `measure` the two things the goal names at the failing moment. Then work out

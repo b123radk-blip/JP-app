@@ -114,7 +114,7 @@ async function check(name, plan) {
   const mo = await run(process.execPath, ['scripts/motion.mjs', card, '--goals', goals, ...extra.filter((a, i) => a === '--loop' || extra[i - 1] === '--loop')], { ms: 5 * 60000 });
   // what the learner sees (seat goals) and the code check (scripts/seat.mjs, scripts/scene-lint.mjs): numbers, no pictures
   let gl = []; try { gl = JSON.parse(readFileSync(goals, 'utf8')); } catch {}
-  const se = gl.some((x) => x.sees != null || x.apart != null || x.spread != null || x.under != null) ? await run(process.execPath, ['scripts/seat.mjs', card, '--goals', goals, '--times', '0'], { ms: 5 * 60000 }) : null;
+  const se = gl.some((x) => x.sees != null || x.apart != null || x.spread != null || x.under != null || x.touches != null) ? await run(process.execPath, ['scripts/seat.mjs', card, '--goals', goals, '--times', '0'], { ms: 5 * 60000 }) : null;
   const li = await run(process.execPath, ['scripts/scene-lint.mjs', card, '--goals', goals], { ms: 60000 });
   const ih = g.out.match(/## Goals: (\d+) of (\d+) PASS/), mh = mo.out.match(/## Motion goals: (\d+) of (\d+) PASS/), sh = se?.out.match(/## Seat goals: (\d+) of (\d+) PASS/);
   const codeErr = li.out.split(/\r?\n/).filter((l) => /^ {2}ERROR /.test(l)).map((l) => `  FAIL code check: ${l.trim().slice(6)}`);
@@ -132,7 +132,7 @@ const checkText = (c) => [c.testOk ? 'npm test: passed' : `npm test FAILED:\n\`\
   c.goalsOk == null ? '' : `${c.goalsLine}\n${c.goalLines.join('\n')}${c.inspectTail ? `\n\`\`\`\n${c.inspectTail}\n\`\`\`` : ''}`].filter(Boolean).join('\n\n');
 
 // files neither agent may change: the plan, its goals, and the measuring code
-const PROTECTED = (name) => [`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts'];
+const PROTECTED = (name) => [`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts'];
 function guard(name, base) {
   const changed = PROTECTED(name).filter((f) => { try { return git(`diff --name-only ${base} -- "${f}"`) !== ''; } catch { return false; } });
   if (!changed.length) return '';

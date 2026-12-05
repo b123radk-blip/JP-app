@@ -104,16 +104,17 @@ export default function (pi) {
   pi.registerTool({
     name: "seat",
     label: "What the learner sees",
-    description: "The scene as the learner sees it from the seat, in numbers instead of a picture: for each moment, where the kanji, the meaning label, every person and every named prop sit on the picture (x and y 0-100 from the left and top), how big against the kanji, what overlaps what, whether a face's eyes or a named thing can be seen or what covers them, and how a pool of many things (rain) is spread and whether it lines up. About 4 seconds. Use it instead of opening pictures.",
-    promptSnippet: "seat: what the learner sees, in numbers (positions on the picture, sizes, overlaps, eyes covered or not, rain spread)",
+    description: "The scene as the learner sees it from the seat, in numbers instead of a picture: for each moment, where the kanji, the meaning label, every person and every named prop sit on the picture (x and y 0-100 from the left and top), how big against the kanji, what overlaps what, whether a face's eyes or a named thing really show in the learner's picture (rendered, so a pane or a lens over the eyes counts as much as it really hides) and what covers them, how a pool of many things (rain) is spread and whether it lines up, and how far a hand's skin is from a prop's surface (touches) with which way to move the prop. About 5 seconds. Use it instead of opening pictures.",
+    promptSnippet: "seat: what the learner sees, in numbers (positions on the picture, sizes, overlaps, eyes really showing, rain spread, hand-to-prop gaps)",
     parameters: { type: "object", properties: {
       card: str("the card id"),
       t: str("moments, comma-separated seconds after the last stroke (default 0.5 and the middle of the loop)"),
       sees: str("comma-separated: faces or things to test for being seen, e.g. \"grandpa eyes,gal2 face,key\""),
       pools: str("comma-separated names of many() pools to measure, e.g. \"rain\""),
+      touches: str("comma-separated prop:hand pairs, e.g. \"handle:guy2 right hand,book:gal2 left hand\" (gap from the hand's skin to the prop's surface)"),
     }, required: ["card"], additionalProperties: false },
     async execute(_id, p, signal, _onUpdate, ctx) {
-      return qtool(ctx?.cwd ?? process.cwd(), ["seat", p.card, ...(p.t ? ["--t", String(p.t)] : []), ...(p.sees ? ["--sees", p.sees] : []), ...(p.pools ? ["--pools", p.pools] : [])], signal);
+      return qtool(ctx?.cwd ?? process.cwd(), ["seat", p.card, ...(p.t ? ["--t", String(p.t)] : []), ...(p.sees ? ["--sees", p.sees] : []), ...(p.pools ? ["--pools", p.pools] : []), ...(p.touches ? ["--touches", p.touches] : [])], signal);
     },
   });
 

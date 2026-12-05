@@ -4,13 +4,14 @@
 // Usage:
 //   node scripts/qtool.mjs goals <card id> <goals.json> [--loop 9]
 //       the goals (PASS / FAIL with the measured numbers), the faults over the whole loop, the motion check (snaps,
-//       the loop's seam, moves / turns / still goals: scripts/motion.mjs), the seat goals (sees / apart / spread / under:
+//       the loop's seam, moves / turns / still goals: scripts/motion.mjs), the seat goals (sees / apart / spread / under / touches:
 //       scripts/seat.mjs) and the code check (scripts/scene-lint.mjs); nothing else
 //   node scripts/qtool.mjs review <card id> [goals.json] [--t 0.5,3] [--sees "grandpa eyes"] [--pools rain]
 //       all of it as text for a reviewer: the goals and checks above, the beat timeline, the seat map at those moments
-//   node scripts/qtool.mjs seat <card id> [--t 0.5,3] [--sees "grandpa eyes"] [--pools rain]
+//   node scripts/qtool.mjs seat <card id> [--t 0.5,3] [--sees "grandpa eyes"] [--pools rain] [--touches "handle:guy2 right hand"]
 //       what the learner sees, in numbers: where each thing shows on the picture, how big, what overlaps what,
-//       eyes or things seen or covered, how a pool (rain) is spread (scripts/seat.mjs)
+//       eyes or things seen or covered (rendered: what really shows), how a pool (rain) is spread, how far a hand's skin
+//       is from a prop's surface and which way to move it (scripts/seat.mjs)
 //   node scripts/qtool.mjs motion <card id> [--what door,hand] [--loop 9]
 //       the beat timeline (what moves when, by how much) and any snaps: to hold the scene against the plan's beats
 //   node scripts/qtool.mjs measure <card id> [--t 1,3] [--what "gal2 right hand,rowboat"]
@@ -52,7 +53,7 @@ function check(goals, loop) {
   // the snaps and the motion goals (the timeline is long: the motion tool shows it)
   const motion = ms < 0 ? [`(motion check failed: ${`${mo.stdout ?? ''}${mo.stderr ?? ''}`.trim().split('\n').slice(-3).join(' ')})`] : [...mlines.slice(ms, mt < 0 ? undefined : mt), ...(mg >= 0 ? mlines.slice(mg) : [])];
   // what the learner sees (seat goals: sees / apart / spread / under) and the code check (errors fail like a goal)
-  const gl = goals ? JSON.parse(readFileSync(goals, 'utf8')) : [], seatGoals = gl.some((g) => g.sees != null || g.apart != null || g.spread != null || g.under != null);
+  const gl = goals ? JSON.parse(readFileSync(goals, 'utf8')) : [], seatGoals = gl.some((g) => g.sees != null || g.apart != null || g.spread != null || g.under != null || g.touches != null);
   const se = seatGoals ? spawnSync(process.execPath, ['scripts/seat.mjs', id, '--goals', goals, '--times', '0'], { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 3 * 60000 }) : null;
   const slines = se ? `${se.stdout ?? ''}`.split(/\r?\n/) : [], ss = slines.findIndex((l) => l.startsWith('## Seat goals'));
   const seat = !se ? [] : ss < 0 ? [`(seat check failed: ${`${se.stdout ?? ''}${se.stderr ?? ''}`.trim().split('\n').slice(-3).join(' ')})`] : slines.slice(ss);
@@ -94,14 +95,15 @@ if (cmd === 'review') {
   const gl = goals ? JSON.parse(readFileSync(goals, 'utf8')) : [];
   const sees = [...new Set(gl.flatMap((g) => [g.sees].filter(Boolean)).concat((arg('--sees') ?? '').split(',').filter(Boolean)))];
   const pools = [...new Set(gl.flatMap((g) => [g.spread, g.under != null ? g.pool : null].filter(Boolean)).concat((arg('--pools') ?? '').split(',').filter(Boolean)))];
+  const touches = [...new Set(gl.filter((g) => g.touches && g.by).map((g) => `${g.touches}:${g.by}`).concat((arg('--touches') ?? '').split(',').filter(Boolean)))];
   const t = arg('--t') ?? arg('--times');
-  const se = spawnSync(process.execPath, ['scripts/seat.mjs', id, ...(t ? ['--times', t] : []), ...(sees.length ? ['--sees', sees.join(',')] : []), ...(pools.length ? ['--pools', pools.join(',')] : [])], { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 3 * 60000 });
+  const se = spawnSync(process.execPath, ['scripts/seat.mjs', id, ...(t ? ['--times', t] : []), ...(sees.length ? ['--sees', sees.join(',')] : []), ...(pools.length ? ['--pools', pools.join(',')] : []), ...(touches.length ? ['--touches', touches.join(',')] : [])], { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 3 * 60000 });
   console.log([`# Review numbers: card ${id}`, '', c.error ? `ERROR: ${c.error}` : `${c.head ?? ''}\n\n${c.text}`, '', ...(mt >= 0 ? ml.slice(mt) : ['(no motion timeline)']), '', `${se.stdout ?? ''}`.trim()].join('\n'));
   process.exit(0);
 }
 
 if (cmd === 'seat') {
-  const r = spawnSync(process.execPath, ['scripts/seat.mjs', id, ...((arg('--t') ?? arg('--times')) ? ['--times', arg('--t') ?? arg('--times')] : []), ...(arg('--sees') ? ['--sees', arg('--sees')] : []), ...(arg('--pools') ? ['--pools', arg('--pools')] : [])], { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 3 * 60000 });
+  const r = spawnSync(process.execPath, ['scripts/seat.mjs', id, ...((arg('--t') ?? arg('--times')) ? ['--times', arg('--t') ?? arg('--times')] : []), ...(arg('--sees') ? ['--sees', arg('--sees')] : []), ...(arg('--pools') ? ['--pools', arg('--pools')] : []), ...(arg('--touches') ? ['--touches', arg('--touches')] : [])], { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 3 * 60000 });
   console.log(`${r.stdout ?? ''}${r.stderr ?? ''}`.trim());
   process.exit(r.status === 2 ? 2 : 0);
 }

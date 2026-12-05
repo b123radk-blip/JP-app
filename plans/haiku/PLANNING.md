@@ -23,7 +23,8 @@ So every plan's layout is measured first:
      | The plan wants | Goal |
      |---|---|
      | X over / beside / in front of Y | `offset` from a body point, a window per axis |
-     | the face or eyes show (glasses, a rim, a fist near the face) | `sees: "<who> eyes"`, min 60 |
+     | the face or eyes show (glasses, a rim, a fist near the face) | `sees: "<who> eyes"`, min 60 (rendered: a bare face shows about 80%) |
+     | a hand holds a prop (a handle, a book, a cup) | `touches: "<prop>"`, `by: "<who> right hand"`, within 0.015: skin to surface, not `near` (a fist centre near a slanted handle's box passes while the hand misses it; 掃除, 借りる) |
      | two shapes, not one blob (two lenses, two cakes) | `apart` on their names, min 0.5 |
      | rain or sparkles all over, not in a line | `spread` (x, z, line 0.6) |
      | she stays dry / nothing falls through | `under` the thing, pool, max 0 (measured inside the thing's round footprint and below its middle) |

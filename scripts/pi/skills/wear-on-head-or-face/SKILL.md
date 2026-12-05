@@ -26,7 +26,7 @@ Never size or place a worn thing by eye or by hand-typed numbers. The kit measur
 
 ## Check it (numbers)
 - Hats: the `fits` goal (coverage, hair poking out, centring).
-- Glasses and masks: `seat` with `sees: "<who> eyes"`: the eyes must show 60%+ while worn (a thick rim or overlapping
+- Glasses and masks: `seat` with `sees: "<who> eyes"` (rendered; a bare face shows about 80%): the eyes must show 60%+ while worn (a thick rim or overlapping
   rings read as a black mask: plan 020 round 1 measured 11%, the clean version 93%). Lenses apart on the picture: the
   `apart` goal on the two lens names. End pieces: `measure` their x against the face's `e.half`.
 - Glass in the lenses dims the eyes: `seat` counts a see-through pane by its opacity (a two-sided disc twice), so a
