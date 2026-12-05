@@ -1,0 +1,19 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local))
+
+Review complete. The rubric table with the measured numbers:
+
+| Question | Numbers | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 13 of 13 PASS; whole-loop scan (every 0.5 s) no faults | ✓ |
+| Beats on time? | head leans at t+1-1.3, 1.73-2.3, 2.73-3.3, 3.73-4.33 (peaks ≈ 1.0/2.0/3.0/4.0, ≤ 0.2 s of plan); lifts 0.03u between pushes; dust sinks 5.0-5.4; broom up 5.47-6.13 with nod 5.63-6.03; down 6.4-7.1; heap regrows 7.2-7.8; loop closes | ✓ |
+| Smooth / loops? | Snaps: none, through the wrap | ✓ |
+| Key thing big enough? | man 27% box area, 97-103% of kanji height; broom 6.1-6.3% box, 69.5% of kanji height (held prop over both 4% / 20% bars); dustpan 17% of kanji height | ✓ |
+| Hidden? | man 96-102% visible, kanji 100%, dust 52-65% (goal ≥ 50; covered by dustpan and bristles, as the story wants) | ✓ |
+| Blob? | broom over man is expected (he holds it); dustpan-dust overlap ≤ 54% and the dust still shows ≥ 50% | ✓ |
+| Worn/held right? | touches: right hand 0u (36-50 of 475 skin pts), left 0-0.006u, all ≤ 0.015; palms against the handle, nothing through the fist | ✓ |
+| Code slips? | 0 errors, 0 warnings | ✓ |
+| Plan numbers? | deviations all documented in the report with reasons: root x 0.61 vs 0.72, handle 70° vs 55° and radius 0.008-0.010 vs 0.012 (the plan's own 0.012 fails the `clear` goal, verified by `try_value` both ways), push sizes 0.10/0.025/0.025/0.02 vs 0.065 each (arm reach ≈ 0.28u with both fists on the pole); the goals still demand ≥ 0.1u bristle and ≥ 0.2u dust, both met (0.1 / 0.22) | ✓ |
+
+The one picture I opened (t+1.5 learner view) confirms the 70° handle still reads: the man is bent into the push, both fists on the pole, straw bristles on the floor at the grey heap, the blue dustpan ahead — a child sees a man sweeping. The plan's exact numbers (0.065u pushes, 55° handle, 0.012u radius) don't all fit the actor's reach, but the builder's documented substitutions keep every goal passing and the story readable, so this is not a needs_opus.
+
+{"decision": "approve", "summary": "All 13 goals PASS with no faults, no snaps, clean code check, and beats matching the plan's four-push rhythm; every deviation from the plan (handle radius/angle, root position, push sizes) is documented with measured reasons in the report and keeps the scene readable.", "fixes": []}
