@@ -1,0 +1,10 @@
+[
+ {"goal": "the open flower shows big", "big": "bloom", "min": 15, "t": [1.5, 6.8]},
+ {"goal": "the learner sees the word", "visible": "kanji", "min": 95},
+ {"goal": "the learner sees the open flower", "visible": "bloom", "min": 70, "t": [1.5, 6.8]},
+ {"goal": "the bud waits closed on its stem", "point": "bud", "near": "stem", "within": 0.1, "t": [0, 1.0]},
+ {"goal": "the bud waits still before it opens", "still": "bud", "max": 0.05, "maxTurn": 8, "t": [0, 1.0]},
+ {"goal": "the flower lifts as it opens", "moves": "bloom", "dir": "up", "min": 0.03, "t": [1.2, 2.8]},
+ {"goal": "the open flower holds while it shows off", "still": "bloom", "max": 0.05, "maxTurn": 8, "t": [3.2, 5.2]},
+ {"goal": "the open flower stays on its stem", "point": "bloom", "near": "stem", "within": 0.1, "t": [1.4, 6.8]}
+]
