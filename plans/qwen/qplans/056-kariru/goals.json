@@ -1,0 +1,14 @@
+[
+ {"goal": "hand-over: the giver's palm is on the book while it travels out", "touches": "book", "by": "gal2 right hand", "within": 0.015, "t": [1.5, 2.3]},
+ {"goal": "hand-over: the taker's palm is on it before the giver lets go (both hold it 0.3 s or more)", "touches": "book", "by": "guy2 left hand", "within": 0.015, "t": [2.7, 3.3]},
+ {"goal": "hand-over: it waits still while it changes hands", "still": "book", "max": 0.02, "t": [2.3, 3.3]},
+ {"goal": "hand-over: it goes from the giver to the taker", "moves": "book", "dir": "left", "min": 0.15, "t": [1.5, 4.5]},
+ {"goal": "hand-over: no fist inside the book, giver", "clear": "gal2"},
+ {"goal": "hand-over: no fist inside the book, taker", "clear": "guy2"},
+ {"goal": "hand-over: the book shows big", "big": "book", "min": 8},
+ {"goal": "the book is at the boy's chest while he bows his thanks", "offset": "book", "from": "guy2 chest", "x": [0, 0.2], "y": [0.05, 0.3], "z": [0.08, 0.32], "t": [4.5, 5.3]},
+ {"goal": "she has the book back in her hand at the end", "touches": "book", "by": "gal2 right hand", "within": 0.015, "t": [6.4, 7.9]},
+ {"goal": "the learner sees the boy", "visible": "guy2", "min": 85},
+ {"goal": "the learner sees the girl", "visible": "gal2", "min": 85},
+ {"goal": "the learner sees the word", "visible": "kanji", "min": 95}
+]
