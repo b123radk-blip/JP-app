@@ -128,5 +128,22 @@
   "opts": {
    "steam": 1
   }
+ },
+ "kettle": {
+  "what": "a stovetop kettle seen from the side, spout toward +x",
+  "size": [
+   0.117,
+   0.117,
+   0.085
+  ],
+  "real": [
+   0.22,
+   0.22,
+   0.16
+  ],
+  "k": 1,
+  "opts": {
+   "steam": 1
+  }
  }
 }
