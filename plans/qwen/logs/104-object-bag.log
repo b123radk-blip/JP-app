@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.7 min
+
+Done. Two commits, nothing pushed, working tree clean.
+
+**What I built** (`src/effects/pieces/objects/bag.js`, 3 draw calls, 5284 tris):
+- **leather call**: tapered soft body (tan), paler lower-front panel, dark-brown flap wrapping front + top + back + both sides, dark buckle tab
+- **strap/stitch call**: flat webbing strap (0.03 wide, 0.01 thick) running down both sides through brass side rings and arching over the top; nine cream topstitch dashes along the flap edge
+- **brass call**: buckle ring + the two side rings
+
+**Five look-and-fix rounds**: round 1 was a units bug (raw metres into `S.*`, every size FAILed); then the pocket+piping merged into one white band, the side view was a blob, depth was over; then the strap read as a suitcase handle twice — fixed by letting it run down the sides through rings; final round tapered the body and trimmed the length.
+
+**Last check lines**: all nine lines PASS — length 0.227u, height 0.157u, depth 0.095u, rests at y=0, centred, 3 meshes, 5284 tris, 6 colours with the second at 28.5%.
+
+Report at `plans/qwen/done/104-object-bag.md`; it says what still looks wrong (the arch is still handle-ish from the front because the size box leaves only 0.053u of rise, and the side view is the plainer one).
