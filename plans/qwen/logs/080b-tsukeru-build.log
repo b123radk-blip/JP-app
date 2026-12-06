@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 5.0 min
+
+Done. Both commits are on the branch (not pushed), working tree clean.
+
+**What I built** — `src/effects/vignettes/q-switch-on2.js` (the stub replaced with plan 080's scene) and its catalog line in `src/effects/vcat-qw.js` (`pdc('gal2') + 8`, models `['gal2']` — the stub's empty models list is why `inspect` first crashed with an empty `gal2` group).
+
+**All checks green:** `check_goals` `15 of 15 PASS`, goals `6 of 6 PASS`, motion Snaps `none`, seat `touches` PASS, `npm test` no failures, `check-piece-costs` `0 cost mismatches`, inspect exit 0 with no measured faults.
+
+**Three numbers I had to change from the plan's code (all measured, all in the report):**
+1. `between(v, a, b)` takes an **end** time, not a length. With the plan's `between(v, 1.75, 0.15)` / `between(v, 1.85, 0.25)` the screen never lit at all (emissiveIntensity went *negative*) and neither star ever popped. I kept the plan's times and passed end times; verified in-page: screen `1b2430` → `ffd75e` → `1b2430`, stars visible 1.9–2.3 and 2.8–3.0.
+2. The screen's `emissive` now copies the lerped colour, so it blazes instead of reading as dull olive under the night sky.
+3. grip's `toward` aims at `(0.85, 0.50, 0.20)` instead of straight at the screen: the plan's vector put the wrist at its clamp where `twist()`'s angle wraps, and `remote`/`btn` jumped **0.11u in one frame** at t+3.8 and 5.7. z 0.20 was the pull distance that kept the second lift at 0.06u (z 0.45/0.28 left it at exactly the 0.05u limit).
+
+**Flagged for Opus, not changed:** her eyes show only 15–16% from the seat while the hand is up (the raised arm crosses her face during the payoff); the star pop (#ffe27a) is nearly invisible against the blazing #ffd75e screen; the dark remote is 4.5% of the kanji's height. Headset behaviour is untested from here.
+
+Report: `plans/qwen/done/080b-tsukeru-build.md`; renders in `plans/qwen/renders/080b-tsukeru-build.jpg` and `plans/qwen/renders/080b-tsukeru-build/`.
