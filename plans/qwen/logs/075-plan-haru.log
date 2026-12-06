@@ -1,0 +1,26 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 6.0 min
+
+Done. The planner task for **貼る (card w1427900, scene `q-stick-up2`)** is complete and committed (not pushed).
+
+## What I delivered
+
+**Three plan files** in `plans/qwen/qplans/075-haru/` (committed as `Qwen plans 貼る (task 075)`):
+
+- **`plan.md`** — the story and beats. A girl (`gal2`, ADULT) presses a bright red poster flat onto a wall, smooths it down, gives it a firm pat so it stays stuck, steps back and nods (payoff at 2.2 s). Chosen from 3 scored ideas (#1 = 10). Full timing table, kit-call sketch, numbers table, code notes (replace the `q-stick-up2` stub; catalog line `VM(pdc('gal2') + 3, …, ['gal2'])`), and reasons for no `looks`/`moves`/`faces` goal.
+- **`goals.json`** — 6 layout-checkable goals (poster `big` ≥ 15, `visible` her ≥ 85 / kanji ≥ 95, `touches` poster by her left hand ≤ 0.015 over t 1.1–2.6, `clear`, `still` poster whole loop).
+- **`layout.json`** — the blockout (wall, poster, gal2 with turn/bow keys and the left-hand reach), loop 7.
+
+**Report** `plans/qwen/done/075-plan-haru.md` (committed as `Qwen report: 075-plan-haru`): the idea, why a child gets it, the unnatural-risk list for the builder, and the real last check lines.
+
+## Final verified state (on the committed files)
+
+- `plan-lint`: **0 errors, 1 warning** (the explained `looks` one).
+- `plan_check`: **12 of 12 PASS**; left-hand reach **0.27u vs 0.28u arm (OK)**; **no snaps**, loop closes; **no measured faults**.
+- `kit_try` confirmed the step runs (hand slides top→bottom on the poster, head dips at the nod, nothing snaps).
+
+## Constraints honoured
+
+No scene code written; the card still points at the `q-stick-up2` stub for the later build task (`075b-haru-build.md`). Working tree clean, **not pushed**.
+
+One judgement call worth flagging for the build: the poster is **already stuck on the wall** at t=0 and stays there — the "sticking" is carried by the girl's press/smooth/pat rather than the poster flying on, which keeps the loop clean (no fade/teleport). The report gives the builder the sanctioned fade-reset alternative if a literal "flies onto the wall" reads better.
