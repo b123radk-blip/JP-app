@@ -1,0 +1,144 @@
+# Inspection of card w1427900
+
+## Goals: 9 of 9 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the note she sticks shows big (t+0 to t+6.3): 16 moments, e.g. t+0: shows 24% as big as the kanji (needs ≥ 15)
+  PASS the wall it goes on shows big: 19 moments, e.g. t+0: shows 72% as big as the kanji (needs ≥ 10)
+  PASS the learner sees the woman: 19 moments, e.g. t+0: 98% visible (needs ≥ 85)
+  PASS the learner sees the word: 19 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the note is flat against the wall, not floating in front of it (t+2.6 to t+6.1): 9 moments, e.g. t+3: 0u apart (needs ≤ 0.15)
+  PASS the stuck note shows on the wall (t+2.6 to t+6.1): 9 moments, e.g. t+3: 98% visible (needs ≥ 60)
+  PASS her hand leaves the note: it is stuck, not held (t+3.6 to t+6.1): 6 moments, e.g. t+4: 0.16u apart (needs ≥ 0.12)
+  PASS her fist never sinks into the note or the wall: 19 moments, e.g. t+0: nothing passes into it
+  PASS she never leaves her spot: her foot stays on it: 19 moments, e.g. t+0: 0.08u apart (needs ≤ 0.12)
+
+## The whole loop, every 0.5 s from t+0 to t+7.5 (numbers only; the T ids differ from moment to moment)
+
+  no measured faults at any moment
+
+## t+0.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.37 x 0.94 x 0.54, centre [0.73, 0.47, 0.09], bottom 0, top 0.94
+  T2 mesh wall (brown/beige #8a6a4a/#d8c49e): size 0.38 x 0.81 x 0.09, centre [1.17, 0.41, -0.03], bottom 0, top 0.81
+  T3 mesh note (red/white #e04a3a/#fdfaf0): size 0.24 x 0.3 x 0.02, centre [0.9, 0.47, 0.3], bottom 0.32, top 0.62
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh wall (brown/beige #8a6a4a/#d8c49e): touches the ground line (bottom of the kanji)
+  T3 mesh note (red/white #e04a3a/#fdfaf0): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.59,0.27,0.04]: nearest own body part right knee 0.14u away; nearest other thing T3 mesh note (red/white #e04a3a/#fdfaf0) 0.32u away
+  T1 model gal2 left hand at [0.75,0.48,0.26]: nearest own body part chest 0.22u away; nearest other thing T3 mesh note (red/white #e04a3a/#fdfaf0) 0.04u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 98% visible (2% behind the note); shows 68% as big as the kanji
+  the note (1 piece): 100% visible; shows 24% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the wall (1 piece): 83% visible (17% behind the note); shows 72% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+2.2 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.46 x 0.94 x 0.44, centre [0.71, 0.47, 0.04], bottom 0, top 0.94
+  T2 mesh wall (brown/beige #8a6a4a/#d8c49e): size 0.38 x 0.81 x 0.09, centre [1.17, 0.41, -0.03], bottom 0, top 0.81
+  T3 mesh note (red/white #e04a3a/#fdfaf0): size 0.24 x 0.3 x 0.02, centre [1.05, 0.47, 0.1], bottom 0.32, top 0.62
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh wall (brown/beige #8a6a4a/#d8c49e): touches the ground line (bottom of the kanji)
+  T3 mesh note (red/white #e04a3a/#fdfaf0): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.58,0.27,0.14]: nearest own body part right knee 0.14u away; nearest other thing T3 mesh note (red/white #e04a3a/#fdfaf0) 0.36u away
+  T1 model gal2 left hand at [0.88,0.45,0.05]: nearest own body part left shoulder 0.18u away; nearest other thing T3 mesh note (red/white #e04a3a/#fdfaf0) 0.07u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 100% visible; shows 72% as big as the kanji
+  the note (1 piece): 99% visible (1% behind T1 model gal2); shows 22% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the wall (1 piece): 75% visible (25% behind the note, 0% behind T1 model gal2); shows 65% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+2.9 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.49 x 0.93 x 0.44, centre [0.77, 0.46, 0.09], bottom 0, top 0.92
+  T2 mesh wall (brown/beige #8a6a4a/#d8c49e): size 0.38 x 0.81 x 0.09, centre [1.17, 0.41, -0.03], bottom 0, top 0.81
+  T3 mesh note (red/white #e04a3a/#fdfaf0): size 0.24 x 0.3 x 0.02, centre [1.12, 0.47, 0.01], bottom 0.32, top 0.62
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh wall (brown/beige #8a6a4a/#d8c49e): touches the ground line (bottom of the kanji)
+  T3 mesh note (red/white #e04a3a/#fdfaf0): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.57,0.27,0.13]: nearest own body part right knee 0.15u away; nearest other thing T2 mesh wall (brown/beige #8a6a4a/#d8c49e) 0.43u away
+  T1 model gal2 left hand at [0.93,0.49,-0.03]: nearest own body part left shoulder 0.16u away; nearest other thing T2 mesh wall (brown/beige #8a6a4a/#d8c49e) 0.05u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 100% visible; shows 76% as big as the kanji
+  the note (1 piece): 98% visible (2% behind T1 model gal2); shows 21% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the wall (1 piece): 72% visible (24% behind the note, 3% behind T1 model gal2); shows 63% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+4.8 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.38 x 0.94 x 0.42, centre [0.74, 0.47, 0.02], bottom 0, top 0.94
+  T2 mesh wall (brown/beige #8a6a4a/#d8c49e): size 0.38 x 0.81 x 0.09, centre [1.17, 0.41, -0.03], bottom 0, top 0.81
+  T3 mesh note (red/white #e04a3a/#fdfaf0): size 0.24 x 0.3 x 0.02, centre [1.12, 0.47, 0.01], bottom 0.32, top 0.62
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh wall (brown/beige #8a6a4a/#d8c49e): touches the ground line (bottom of the kanji)
+  T3 mesh note (red/white #e04a3a/#fdfaf0): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.59,0.27,0.04]: nearest own body part right knee 0.14u away; nearest other thing T2 mesh wall (brown/beige #8a6a4a/#d8c49e) 0.4u away
+  T1 model gal2 left hand at [0.88,0.27,0.04]: nearest own body part left knee 0.14u away; nearest other thing T2 mesh wall (brown/beige #8a6a4a/#d8c49e) 0.1u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 100% visible; shows 74% as big as the kanji
+  the note (1 piece): 100% visible; shows 22% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the wall (1 piece): 75% visible (25% behind the note); shows 65% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/065-haru/overview.jpg
+    1. the whole scene from front, t+0.5 (t0.5-scene-front.jpg)
+    2. the whole scene from right, t+0.5 (t0.5-scene-right.jpg)
+    3. what the learner sees, t+0.5 (t0.5-learner.jpg)
+    4. the whole scene from front, t+2.2 (t2.2-scene-front.jpg)
+    5. the whole scene from right, t+2.2 (t2.2-scene-right.jpg)
+    6. what the learner sees, t+2.2 (t2.2-learner.jpg)
+    7. the whole scene from front, t+2.9 (t2.9-scene-front.jpg)
+    8. the whole scene from right, t+2.9 (t2.9-scene-right.jpg)
+    9. what the learner sees, t+2.9 (t2.9-learner.jpg)
+    10. the whole scene from front, t+4.8 (t4.8-scene-front.jpg)
+    11. the whole scene from right, t+4.8 (t4.8-scene-right.jpg)
+    12. what the learner sees, t+4.8 (t4.8-learner.jpg)
+  (no fault close-ups: no measured faults)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1427900 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
