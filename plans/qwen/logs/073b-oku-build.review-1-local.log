@@ -1,0 +1,21 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+All checks are in. The rubric table, filled with the real numbers:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 20 of 20 PASS; whole-loop scan "no measured faults at any moment"; snaps: none | pass |
+| Beats on time? | bag up 0.22 at 1.0–1.4, down 0.13 at 1.8–2.2, still 2.2–5.3 (drift 0u), up 5.3–5.7, down 0.22 at 6.0–6.4; bow tips 1.3–1.9/3.03–3.33; let-go hand down 2.6–3.33; sparkle 3.2–4.1; head look 0.43–2.03 / 3.1–4.6 — every beat within 0.2 s of the plan's table (look starts 0.17 s early, a glances-scale 0.05u head move) | pass |
+| Smooth and loops? | no snaps through the wrap; bag and hand back at the t=0 pose (touching, 112 skin points at t+6.2) | pass |
+| Key thing big? | bag 26–27% of kanji height (big goal 16% ≥ 8), 4.4–4.7% box area; sparkle 7% ≥ 5 | pass |
+| Hidden? | gal2 87–100% ≥ 85; bag 89–100% ≥ 60; kanji 100% ≥ 95; nothing under the label (lowest thing ends y 45.3, label starts 47.6) | pass |
+| Flat top edge-on? | no faces goal; the bag-on-table reads on the picture (bag y 36–41.5 above table y 41–45.3) | pass |
+| Blob? | bag overlaps gal2's box up to 100% at t+2.2 (she bows over it) but the bag stays 100% visible and distinct | pass |
+| Face/eyes? | eyes 23–54% shows, covered by her own hair/arm because she is bent over the bag looking at it — by design (+30° turn, long look at the bag), no glasses/fist lid, no faces goal; the builder flagged the same | noted, not a fault |
+| Held thing right? | grip point on the wire centre line (0.04u above origin), r = 0.013u wire radius; touching 52–112 of 475 skin points within 0.01u at 0.4–2.6; hand 0.09u off at payoff; `clear: gal2` (except bag) and `clear: table` pass — fist never inside the mesh | pass |
+| Code slips | 0 errors, 0 warnings; `between`/`inOut`/`bump` signatures verified against the repo (builder's translation claims 2–4 are correct); the one nit — a per-frame `new THREE.Vector3(0,-1,0)` in `grip`'s toward — raises no check and the contact is measured good | pass |
+| Plan numbers kept? | seat centres = beat-table origins minus the bag's 0.06 box offset at every key (t+0.5 [0.5,0.2,0.19], t+1.4 [0.52,0.42,0.14], t+2.2 [0.54,0.29,0.01]); table top 0.18; sparkle at (0.66,0.56,−0.02); offset goal [−0.02,0.11,0.06] exact; the two deviations (the `over` waypoint at z 0.14 vs the plan's 0.02, catalog +3 vs +5) are both explained with measurements in the report — the waypoint killed the 3 `PASSES INTO` moments, +3 keeps `check-piece-costs` at 0 mismatches, which the plan itself demands | pass |
+
+The child test holds in the numbers: the bag rises off the ground with her hand on the handle, comes down onto the table top, her hand eases off (grip amount, not a teleport) and the bag drifts 0u for 2 s with a star pop above it while she straightens and nods (a true pitch `turn('Head')`), then it goes back down and the loop closes.
+
+{"decision": "approve", "summary": "20 of 20 goals PASS with no snaps, no whole-loop faults and every beat within 0.2 s of the plan's table; the bag's measured path, grip contact (79–112 skin points within 0.01u), payoff sparkle and loop seam all match the plan, and the builder's four API translations and three reading fixes are each verified against the repo code and measurements.", "fixes": []}
