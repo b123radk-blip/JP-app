@@ -122,6 +122,60 @@ function peeks(sd, plan, own = '') {
   }
   return [...hits];
 }
+// "Task: object": Qwen makes ONE object for the library (src/effects/pieces/objects/<Object>.js), nothing else: it builds,
+// looks at its own pictures (scripts/object-check.mjs) and refines; then the watcher measures it (size, resting, draw
+// calls) and asks a picture question with the word hidden (scripts/probe.mjs, the object turning); up to 3 rounds.
+// Lines: Object, Card (whose sky and light), Size "x y z" (u), Budget (draw calls), Yaw (as scenes will show it), Probe.
+const objectPrompt = (name, obj, check, minutes) => `Read plans/qwen/README.md (your standing rules), then the skill make-an-object, then the task plans/qwen/queue/${name}. You make ONE object, ${obj}, in the file src/effects/pieces/objects/${obj}.js (a stub is there) and nothing else: no scene, no plan, no other file except your report. Work in the skill's loop: sketch the outline from the task's description, build it, run \`${check}\`, OPEN the picture it names with your read tool and look at every view, write down what still looks like a box or a blob, fix that, again. At least 3 rounds of look-and-fix before you stop. You have about ${minutes} minutes: get a first version committed early. Finish with a short report in plans/qwen/done/${name} (what the object is made of, the last check lines, what still looks wrong) and commit. Do not push.\n`;
+const objectFixPrompt = (name, obj, check, why) => `Next round of the object task plans/qwen/queue/${name} (read it again, and the skill make-an-object). The watcher checked src/effects/pieces/objects/${obj}.js and found:\n\n${why}\n\nFix the object (only that file), run \`${check}\` and look at the picture after each change, update your report plans/qwen/done/${name}, and commit. Do not push.\n`;
+async function objectTask(name, plan, M, t0, base, rec, say) {
+  const val = (k) => plan.match(new RegExp(`^${k}:\\s*(.+?)\\s*$`, 'm'))?.[1];
+  const obj = val('Object'), card = val('Card') ?? 'w1523940', size = val('Size'), budget = val('Budget') ?? '4', yaw = val('Yaw') ?? '0', probe = val('Probe');
+  if (!obj || !/^[a-z][a-z0-9-]*$/.test(obj)) return 'NOT DONE: the task needs "Object: <name>" (lowercase letters, digits, -)';
+  const file = `src/effects/pieces/objects/${obj}.js`, idx = 'src/effects/pieces/objects/index.js', fn = obj.replace(/-(\w)/g, (m, c) => c.toUpperCase());
+  if (!existsSync(file)) {
+    writeFileSync(file, `// ${obj}: made by the object task ${name} (replace this stub)\nimport * as THREE from 'three';\nimport { solidProp } from '../kit-rig.js';\nimport { G, merge, mesh, solid } from '../shape-kit.js';\n\nexport default function ${fn}(u, opts = {}) {\n  return solidProp([[G.box(0.3 * u, 0.1 * u, 0.1 * u, 0, 0.05 * u, 0), 0x888888]]);\n}\n`);
+    writeFileSync(idx, `${readFileSync(idx, 'utf8').trimEnd()}\nimport ${fn} from './${obj}.js'; OBJECTS['${obj}'] = ${fn};\n`);
+    git(`add ${file} ${idx}`); git(`commit -q -m "Object task ${bare(name)}: stub for ${obj}"`);
+  }
+  const check = `node scripts/object-check.mjs ${obj} --card ${card} --yaw ${yaw} --budget ${budget}${size ? ` --size "${size}"` : ''}`;
+  let why = null, outcome = null;
+  for (let round = 1; round <= 3 && !outcome; round++) {
+    if (Date.now() - t0 > PLAN) { outcome = `NOT DONE: the task's ${mins(PLAN)} min are used`; break; }
+    say(`## Round ${round}: Qwen ${round === 1 ? 'makes' : 'fixes'} the ${obj}`);
+    const r = await runPi(name, round, round === 1 ? objectPrompt(name, obj, check, Math.round(M.first / 60000)) : objectFixPrompt(name, obj, check, why), round === 1 ? M.first : M.later, M);
+    if (r.code !== 0 && r.ms < 3 * 60000 && /ECONNREFUSED|ECONNRESET|Connection error|fetch failed|ENOTFOUND/i.test(r.out)) { try { git(`reset -q --hard ${base}`); } catch {} return SERVER_DOWN; }
+    mkdirSync(L, { recursive: true }); mkdirSync(D, { recursive: true });
+    const status = r.timedOut ? 'timed out' : r.code ?? r.signal ?? r.error, sfx = round > 1 ? `-r${round}` : '';
+    writeFileSync(`${L}/${bare(name)}${sfx}.log`, `model ${M.name} (${M.label}): pi ${r.args.join(' ')}\npi exit ${status} after ${mins(r.ms)} min\n\n${r.out.trim()}\n`);
+    rec.push(`pi (${M.name}): ${status} after ${mins(r.ms)} min.`);
+    if (!existsSync(`${D}/${name}`)) writeFileSync(`${D}/${name}`, `# NOT DONE (written by qwen-watch)\n\npi ended (${status}) after ${mins(r.ms)} min without a report.\n`);
+    commitLeftovers(`Qwen (${M.name}): ${name}: round ${round} pi log and anything left uncommitted`);
+    const g = guard(name, base); if (g) say(`Watcher: ${g}.`);
+    // the watcher's own checks: the numbers, then the picture question (the object turning, the word hidden)
+    const probs = [];
+    const oc = await run(process.execPath, ['scripts/object-check.mjs', obj, '--card', card, '--yaw', yaw, '--budget', budget, ...(size ? ['--size', size] : [])], { ms: 5 * 60000 });
+    const ol = oc.out.split(/\r?\n/).filter((l) => /^## Object|^\s+(PASS|FAIL) /.test(l));
+    rec.push('```', ...ol, '```'); say(`object-check (exit ${oc.code}): ${ol.filter((l) => /FAIL/.test(l)).length} FAIL`);
+    if (oc.code === 2 || !ol.length) probs.push(`object-check could not run: ${tail(oc.out, 8)}`);
+    probs.push(...ol.filter((l) => /^\s+FAIL/.test(l)).map((l) => `object-check ${l.trim()}`));
+    if (probe && !probs.length) {
+      mkdirSync(`.cache/object/${obj}`, { recursive: true });
+      const effect = { ...JSON.parse(readFileSync(`content/cards/${card}.json`, 'utf8')).effect, vignette: { type: 'object-view', name: obj, yaw: Number(yaw), spin: true } };
+      writeFileSync(`.cache/object/${obj}/probe-recipe.json`, JSON.stringify(effect));
+      const pr = await run(process.execPath, ['scripts/probe.mjs', card, '--probes', probe, '--recipe', `.cache/object/${obj}/probe-recipe.json`, '--model', M.name, '--out', `plans/qwen/objects/out/${obj}-r${round}`], { ms: 15 * 60000 });
+      if (/not answering/.test(pr.out)) return SERVER_DOWN;
+      const pl = pr.out.split(/\r?\n/).filter((l) => /^## Picture|^\s+(PASS|FAIL) /.test(l));
+      rec.push('```', ...pl, '```'); say(`picture question: ${pl[0]?.replace(/^## /, '') ?? `no result (exit ${pr.code})`}`);
+      if (!pl.length) probs.push(`probe.mjs gave no result: ${tail(pr.out, 8)}`);
+      probs.push(...pl.filter((l) => /^\s+FAIL/.test(l)).map((l) => `picture question ${l.trim()}`));
+    }
+    commitLeftovers(`Object task ${name}: round ${round} checks`);
+    if (!probs.length) outcome = `OBJECT DONE (round ${round})`;
+    else { why = probs.join('\n'); push(name, rec); }
+  }
+  return outcome ?? `NOT DONE: ${why?.split('\n').length ?? 0} problems after 3 rounds`;
+}
 async function planTask(name, plan, M, t0, base, rec, say) {
   say('## Qwen plans');
   let r = await runPi(name, 1, planTaskPrompt(name, Math.round(M.first / 60000)), M.first, M);
@@ -242,7 +296,7 @@ const checkText = (c) => [c.testOk ? 'npm test: passed' : `npm test FAILED:\n\`\
   c.goalsOk == null ? '' : `${c.goalsLine}\n${c.goalLines.join('\n')}${c.inspectTail ? `\n\`\`\`\n${c.inspectTail}\n\`\`\`` : ''}`].filter(Boolean).join('\n\n');
 
 // files neither agent may change: the plan, its goals, and the measuring code
-const PROTECTED = (name) => [`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/lib/realism.mjs', 'scripts/lib/body.mjs', 'plans/qwen/verbs/sweep.json', 'plans/qwen/verbs/index.json', ...['hand-over', 'wear-face', 'wear-head', 'unlock-open', 'leap', 'eat-drink'].map((v) => `plans/qwen/verbs/${v}.json`), 'scripts/plan-lint.mjs', 'scripts/lib/plan-lint.mjs', 'scripts/plan-check.mjs', 'scripts/kit-try.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts', 'scripts/probe.mjs'];
+const PROTECTED = (name) => [`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/lib/realism.mjs', 'scripts/lib/body.mjs', 'plans/qwen/verbs/sweep.json', 'plans/qwen/verbs/index.json', ...['hand-over', 'wear-face', 'wear-head', 'unlock-open', 'leap', 'eat-drink'].map((v) => `plans/qwen/verbs/${v}.json`), 'scripts/plan-lint.mjs', 'scripts/lib/plan-lint.mjs', 'scripts/plan-check.mjs', 'scripts/kit-try.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts', 'scripts/probe.mjs', 'scripts/object-check.mjs', ...(existsSync(`${Q}/${name}`) ? [readFileSync(`${Q}/${name}`, 'utf8').match(/^Probe:\s*(\S+\.json)\s*$/m)?.[1]].filter(Boolean) : [])];
 function guard(name, base) {
   const changed = PROTECTED(name).filter((f) => { try { return git(`diff --name-only ${base} -- "${f}"`) !== ''; } catch { return false; } });
   if (!changed.length) return '';
@@ -401,6 +455,7 @@ async function doPlan(name) {
     mkdirSync(D, { recursive: true }); writeFileSync(`${D}/${name}`, `# NOT DONE (written by qwen-watch)\n\nThe plan's model can't run: ${M.error}.\n`);
     rec[2] = `Model: ${planModel(plan)}: ${M.error}.`; outcome = `NOT DONE: ${M.error}`;
   }
+  if (!outcome && /^Task:\s*object\b/m.test(plan)) { outcome = await objectTask(name, plan, M, t0, base, rec, say); if (outcome === SERVER_DOWN) return SERVER_DOWN; ran = 1; }
   if (!outcome && /^Task:\s*probe\b/m.test(plan)) { outcome = await probeTask(name, plan, M, say); if (outcome === SERVER_DOWN) return SERVER_DOWN; ran = 1; }
   if (!outcome && /^Task:\s*plan\b/m.test(plan)) {
     outcome = await planTask(name, plan, M, t0, base, rec, say);

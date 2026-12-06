@@ -15,6 +15,11 @@ export const G = {
   tube: (pts, r, closed = false) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, 0)), closed, 'catmullrom', 0.2), 48, r, 8, closed),
   poly: (pts, r) => { const path = new THREE.CurvePath(); for (let i = 1; i < pts.length; i++) path.add(new THREE.LineCurve3(new THREE.Vector3(...pts[i - 1], 0), new THREE.Vector3(...pts[i], 0))); return new THREE.TubeGeometry(path, 20 * (pts.length - 1), r, 8, false); },
   // a flat 2D shape given depth, centred on z = 0
+  // lathe: a round thing turned from a side profile [[radius, y], ...] (a cup, a vase, a lamp shade, a shower head)
+  lathe: (pts, x = 0, y = 0, z = 0, seg = 28) => place(new THREE.LatheGeometry(pts.map(([r, h]) => new THREE.Vector2(r, h)), seg), x, y, z),
+  // slab: a flat outline (a THREE.Shape drawn in the x-y plane, sizes in u) pushed out `depth` along z, edges rounded by
+  // `bevel` (a share of depth; the outline keeps its size): a shoe's side profile, a coat's outline with its sleeves, a bus's body with its windows
+  slab: (shape, depth, bevel = 0.15) => new THREE.ExtrudeGeometry(shape, { depth: depth * (1 - 2 * bevel), bevelEnabled: bevel > 0, bevelThickness: depth * bevel, bevelSize: depth * bevel, bevelOffset: -depth * bevel, bevelSegments: 3, curveSegments: 20 }).translate(0, 0, -depth * (1 - 2 * bevel) / 2),
   extrude: (shape, depth = 0.12) => new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.025, bevelSegments: 2, curveSegments: 16 }).translate(0, 0, -depth / 2),
 };
 

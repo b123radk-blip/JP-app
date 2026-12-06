@@ -1,0 +1,7 @@
+// The object library: ready-made things a scene places instead of designing them (a shoe, a coat, a bus ...). One file
+// per object, src/effects/pieces/objects/<name>.js, `export default function <name>(u, opts = {})` returning an Object3D
+// built around its own origin: resting on y = 0, centred on x and z, its length along x, its front (what the learner
+// should see) toward +z. Sizes in u (the kanji's height). Made by object tasks (Task: object, docs/QWEN.md), checked
+// with scripts/object-check.mjs and picture questions; seen alone with the scene type `object-view`.
+// The watcher adds one import line per object task below.
+export const OBJECTS = {};
