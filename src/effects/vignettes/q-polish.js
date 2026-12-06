@@ -8,7 +8,7 @@
 //   1.5-3.9  three strokes: the cloth slides along the heel, x 0.855 -> 0.945 -> 0.855 ... (0.4 s a leg, cosine ease;
 //            the layout's 0.09u amplitude — the plan text's 0.08u legs sit exactly on the strokes goal's 0.08 leg minimum)
 //   3.7-4.1  she straightens up (bow out); 3.9-4.3 she holds the cloth on the heel one beat
-//   3.9-4.4  the shoe turns shiny: its material colour lerps dull 0x8a5a30 -> shiny 0x5a3418
+//   3.9-4.4  the shoe turns shiny: its material colour lerps as a multiplier 0xffffff -> 0xa8a094 (the vertex browns darkening, not tinting)
 //   3.9/4.1/4.3 the sparkles pop over the shoe one after another and rise 0.10u while they show
 //   4.3-4.7  the cloth comes back to her chest; her palm rides its edge the whole way
 //   5.5-6.2  she looks at her work and gives one small nod
@@ -23,7 +23,7 @@ import { solidProp } from '../pieces/kit-rig.js';
 import { burst } from '../pieces/kit-things.js';
 
 const MID = new THREE.Vector3(), TOWARD = new THREE.Vector3();
-const DULL = new THREE.Color(0x8a5a30), SHINE = new THREE.Color(0x5a3418);
+const DULL = new THREE.Color(0xffffff), SHINE = new THREE.Color(0xa8a094);   // a multiplier on the 0x8a5a30 vertex browns (0xa8a094 darkens them to the plan's shiny 0x5a3418)
 const SPARK = [[3.9, 0.85, 0.48, 0.06], [4.1, 1.02, 0.50, 0.16], [4.3, 0.93, 0.54, 0.10]];   // [pop at, x, y, z]
 
 function polish(ctx, spec, stage) {
@@ -64,7 +64,8 @@ function polish(ctx, spec, stage) {
       const x = 0.855 + live * 0.09 * (0.5 - 0.5 * Math.cos(2 * Math.PI * (v - 1.5) / 0.8));
       cloth.position.set(B.maxX + lerp(0.58, x, up) * u, floor + lerp(0.46, 0.37, up) * u, lerp(0.24, 0.10, up) * u);
       cloth.rotation.set(0, 0, 0);                                 // it never tips: the palm keeps it flat
-      // the shine: dull -> shiny after the last stroke, back to dull before the loop ends
+      // the shine: dull -> shiny after the last stroke, back to dull before the loop ends (a multiplier: kitMaterial's
+      // colour multiplies the vertex colours, so lerping two browns would tint the 0x8a5a30 heel/toe twice and read black)
       shoe.material.color.lerpColors(DULL, SHINE, between(v, 3.9, 4.4) * (1 - between(v, 6.6, 7.4)));
       // the sparkles: pop in staggered over the shoe, rise while they show, pop out
       spark.forEach((s, i) => {
