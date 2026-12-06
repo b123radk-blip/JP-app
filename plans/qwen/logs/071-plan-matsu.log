@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.3 min
+
+Done — planned, checked and committed (not pushed).
+
+**Files** (`plans/qwen/qplans/071-matsu/`): `plan.md`, `goals.json` (12 goals), `layout.json` (loop 7). Report at `plans/qwen/done/071-plan-matsu.md`.
+
+**The scene:** a schoolgirl (`gal2`, TEEN) at (0.70, 0, 0.12)·u turn −15° waits at a school crossing light at (0.40, 0, 0.34)·u — red lamp lit while she glances at it and fidgets on her feet, amber, then green with a star burst popping **above** the housing, a 0.03u jump and her left hand coming up; red again by 5.8 s so the loop closes and nothing moves from 6.3 s. Three ideas scored in `## Ideas` (crossing light 11 > hourglass 10 > school gate 9), one with no person.
+
+**Checks (final):**
+- `plan-lint`: **0 errors, 0 warnings**
+- `plan_check`: **17 of 19 PASS**, `no measured faults at any moment`, no snaps, reach `0.18u from the shoulder, arm 0.23u; OK`. The 2 "FAIL"s are the two `looks` goals — `inspect.mjs` doesn't know that goal ("unknown goal"), while `scripts/motion.mjs` does and gives **11 of 11 PASS** (face 6° / 11° off the red and green lamps vs a 30° limit). Explained in plan.md and the report.
+- `kit-try` on the real gal2 confirmed the hops, shake, glances and hand raise, and caught one real snap: the green glance rising over 0.4 s turns the head 5–6° in one frame; over 0.7 s nothing snaps.
+
+**Two commits:** `a1a8299` (the three plan files) and `33c172f` (the report). No push, no branch change, no scene code written.
