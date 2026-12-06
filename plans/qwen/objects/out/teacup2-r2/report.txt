@@ -1,0 +1,4 @@
+## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as a cup: answered "a cup" all 2 times, choices shuffled (plans/qwen/objects/out/teacup2-r2/probe-1.png)
+  FAIL its tell shows: asked "Can you see green tea inside it, below the rim?" with the word hidden, the model said "unclear: I cannot tell from the picture" (The cup is seen from the side so the inside below the rim is not visible at all — no green liquid or its absence can be confirmed.); then "no" (The cup is seen from an angle where only the blue outer wall and white band show, so nothing inside below the rim (and no green tea) is visible.); wanted "yes" (look at plans/qwen/objects/out/teacup2-r2/probe-2.png: at the learner's seat this does not show (its tell shows): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
