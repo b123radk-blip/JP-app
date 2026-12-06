@@ -37,7 +37,7 @@
   ],
   "real": [
    11,
-   3.0,
+   3,
    2.5
   ],
   "k": 7.57
@@ -111,5 +111,22 @@
    1.08,
    0.66
   ]
+ },
+ "teacup": {
+  "what": "a Japanese teacup (yunomi): a tall handle-less cup, a little wider at the top, seen from the side",
+  "size": [
+   0.042,
+   0.048,
+   0.042
+  ],
+  "real": [
+   0.08,
+   0.09,
+   0.08
+  ],
+  "k": 1,
+  "opts": {
+   "steam": 1
+  }
  }
 }
