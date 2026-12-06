@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.9 min
+
+Done. Summary of what I built:
+
+**`src/effects/pieces/objects/teacup.js`** — a Japanese yunomi at its real size (0.04 × 0.047–0.05 × 0.04 u, resting on y = 0):
+- **Cup (1 draw call):** two lathes sharing a waist ring — dark indigo glaze wall below, pale cream rim section over the lip folding down the inside (no intersecting-surface stripes), flared a little wider at the top, with a dark foot-ring cylinder.
+- **Tea:** a green disc tilted −0.36 rad toward the viewer so its surface peeks over the front rim — green shows from the front, three-quarter, side, and fully from above.
+- **Steam (`{"steam":1}`, 3rd draw call):** two thin white translucent S-curve wisps rising to y = 0.059, readable from every side.
+
+**4 rounds of look-and-fix:** (1) striped rim band + tea crossing the rim → (2) split lathes, lowered tea, but green vanished from front views → (3) steeper tilt so the tell shows → (4) chunky paper-like steam rebuilt as thin wisps.
+
+**Final checks:** every line PASS in both states — plain: 2 meshes, 732 triangles, sizes 0.04/0.05/0.04, 4 colours showing (2nd at 20.3%); steam: 3 meshes, 2012 triangles, height 0.06 (within 25%), 5 colours. Both commits are in (`523715b5`, `c5443179`), nothing pushed. Report at `plans/qwen/done/095-object-teacup.md`.
+
+Left as noted in the report: the tea's front edge sits slightly above the rim line (deliberate, so the tell reads at seat size) and the steam wisps are a bit zigzag rather than curling.
