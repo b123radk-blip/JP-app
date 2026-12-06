@@ -1,0 +1,13 @@
+[
+ {"goal": "the water pours over her head, spread across it", "spread": "water", "x": 0.12, "z": 0.1, "line": 0.7, "t": [1.7, 5.0]},
+ {"goal": "the water is over her, not somewhere else", "count": "water", "near": "gal2", "within": 0.5, "min": 1, "t": [1.7, 5.0]},
+ {"goal": "her head is right under the shower head", "offset": "sHead", "from": "gal2 top of the head", "x": [-0.15, 0.15], "y": [0.05, 0.35]},
+ {"goal": "she throws her right hand up beside her head", "moves": "gal2 right hand", "dir": "up", "min": 0.15, "t": [0.8, 1.8]},
+ {"goal": "she throws her left hand up too", "moves": "gal2 left hand", "dir": "up", "min": 0.15, "t": [0.8, 1.8]},
+ {"goal": "her right hand stays up while she enjoys the water", "still": "gal2 right hand", "max": 0.06, "maxTurn": 30, "t": [1.7, 4.4]},
+ {"goal": "her left hand stays up too", "still": "gal2 left hand", "max": 0.06, "maxTurn": 30, "t": [1.7, 4.4]},
+ {"goal": "nothing passes through her (the stand and the drops stay off her body)", "clear": "gal2"},
+ {"goal": "the learner sees her", "visible": "gal2", "min": 80},
+ {"goal": "the learner sees the word", "visible": "kanji", "min": 95},
+ {"goal": "the shower stand shows big", "big": "shower", "min": 6}
+]
