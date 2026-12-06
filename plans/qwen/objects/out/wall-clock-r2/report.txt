@@ -1,0 +1,4 @@
+## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as a clock: answered "a clock" all 2 times, choices shuffled (plans/qwen/objects/out/wall-clock-r2/probe-1.png)
+  FAIL its tell shows: asked "Does it have two hands pointing from its middle?" with the word hidden, the model said "yes" (The clock in the picture has two distinct hands — a short and a longer pointer — meeting at the red center pin.); then "no" (The two pointers extending from the centre are the clock's own hands on a watch face, not two (human) hands pointing from its middle.); wanted "yes" (look at plans/qwen/objects/out/wall-clock-r2/probe-2.png: at the learner's seat this does not show (its tell shows): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)

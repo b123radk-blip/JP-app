@@ -1,0 +1,3 @@
+## Picture questions: 0 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  FAIL its tell shows: asked "Does it have two hands pointing from its middle?" with the word hidden, the model said "no" (The image contains only a red-rimmed clock on a blue background, with no hands or pointing figures visible.); then "no" (The image shows only a clock with two bar-shaped hands and tick marks on its face; no pointing hands or finger shapes appear anywhere.); wanted "yes" (look at plans/qwen/objects/out/wall-clock-r2-zoom/probe-1.png: at the learner's seat this does not show (its tell shows): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
