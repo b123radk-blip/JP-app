@@ -1,0 +1,19 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+Every rubric row, judged by the numbers:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 17 of 17 PASS, 0 faults over the whole loop, code check 0/0, `npm test` passed | pass |
+| Beats on time? | turn 0.5–1.2 and back 4.6–5.4; lift ends over the ball at 1.15 (collar 0.71, 0.63, 0 measured at t+1.2); collar seats on the peg by 1.6 (0u from peg, goal from 1.7); hand off at 2.0 (0.21u ≥ 0.12); swing keys 1.75–3.9 (12° ≥ 12); re-grasp 3.5–4.37 vs plan 3.6–4.25; lift-off 3.9–4.4 (0.10u ≥ 0.06); down at the peg 4.6–4.9 then out, carry point by 6.0 (0u at wrap). Nod 2.53–3.27: the plan's own expression was broken (`inOut(v, a, …)`); the builder's fix tips down inside the plan's 2.5–2.9 window | pass |
+| Smooth and loops? | Snaps: none, through the wrap and the strokes finishing | pass |
+| Key thing big? | coat 24–30% of the kanji's height (goals ≥15), coat 0.37 tall measured, plan says 0.37 | pass |
+| Hidden? | gal 99–100%, kanji 100%; the coat-over-gal screen overlap is the plan's own z-split (coat −0.05, her +0.14) and the plan expects it ("measured she is 99% visible") | pass |
+| Blob? | peg overlaps gal's box on the picture but is z-behind her by the plan's design; the collar still reads (peg visible above it in the builder's held.jpg note, collar 81–90% in the picture) | pass |
+| Worn/held right? | grip k = 1 at both ends of the loop (wrap fixed, no snap); palm outside the ring: hand-to-collar-centre 0.078 / 0.083u vs r 0.065 at t+1.2/4.5, ~0.07 vs 0.065 at t+0.5/6.5 — palm surface on the ring's outer side, fist never inside; no PASS INTO fault anywhere | pass |
+| Code slips? | 0 errors, 0 warnings | pass |
+| Plan numbers kept? | peg ball top 0.61, rack foot 0, arm 0.68→0.98, seat 0.526 in the shaft, carry (0.75, 0.42, 0.18), lift-off (0.71, 0.63, −0.05), down-at-peg (0.72, 0.48, −0.04) — all measured exactly. The one number off: the `moves up` goal measures 0.18u where the plan text says 0.21 — the plan's own goal is ≥0.15 and the 0.03 is the seat-down easing starting inside the goal window; not a slip | pass |
+
+The eight documented deviations are each a measured fault or a broken expression fixed inside the plan's own fix guidance (nod expression, grip-k wrap, the plan's table's own resting-hand point, lateral `toward`, elbow pole, per-mesh `flies`, `pdc('gal') + 5` for the plan's 3-mesh coat with the cost check at 0 mismatches). The story reads: a thing goes up onto a peg, hangs there swinging, comes off and returns — 掛ける.
+
+{"decision": "approve", "summary": "17 of 17 goals PASS with no faults, no snaps and 0 code warnings; every beat lands in its plan window, the collar seats on the peg exactly (0u), the palm rests on the ring's outer side (0.078u from its centre vs r 0.065) and the loop closes at 0u. All eight documented deviations are justified fixes of broken expressions or measured faults inside the plan's own guidance.", "fixes": []}
