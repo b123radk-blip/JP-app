@@ -32,3 +32,31 @@ picture question: Picture questions: 1 of 2 PASS (the word hidden; a model that 
   FAIL its tell shows: asked "Does it have two hands pointing from its middle?" with the word hidden, the model said "no" (The image contains only a red clock face on a blue background; its dark pointers are clock hands, with no human hands pointing from the middle.); then "yes" (The clock face has two dark hands radiating from the red center — one pointing up-left and one pointing right — so two hands point from its middle.); wanted "yes" (look at plans/qwen/objects/out/wall-clock-r1-zoom/probe-1.png: at the learner's seat this does not show (its tell shows): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
 ```
 close-up (2x) of "its tell shows": not there even up close
+## Round 2: Qwen fixes the wall-clock
+pi (basalt): 0 after 0.5 min.
+```
+## Object wall-clock: length 0.159u (x), height 0.159u (y), depth 0.032u (z); 1 mesh (draw calls), 2128 triangles; about 64 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #ffffff 52.9%, #cc3333 35.3%, #333333 11.9%
+Colours from the back: #ffffff 51.6%, #cc3333 35.3%, #333333 13.1%
+  PASS has something to see: 1 meshes
+  PASS length about 0.159u: 0.159u
+  PASS height about 0.159u: 0.159u
+  PASS depth about 0.027u: 0.032u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS draw calls at most 3: 1
+  PASS triangles at most 8000: 2128
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 35.3%
+```
+object-check (exit 0): 0 FAIL
+```
+## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture)
+  PASS reads as a clock: answered "a clock" all 2 times, choices shuffled (plans/qwen/objects/out/wall-clock-r2/probe-1.png)
+  FAIL its tell shows: asked "Does it have two hands pointing from its middle?" with the word hidden, the model said "yes" (The clock in the picture has two distinct hands — a short and a longer pointer — meeting at the red center pin.); then "no" (The two pointers extending from the centre are the clock's own hands on a watch face, not two (human) hands pointing from its middle.); wanted "yes" (look at plans/qwen/objects/out/wall-clock-r2/probe-2.png: at the learner's seat this does not show (its tell shows): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
+```
+picture question: Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture)
+```
+## Picture questions: 0 of 1 PASS (the word hidden; a model that sees only the picture)
+  FAIL its tell shows: asked "Does it have two hands pointing from its middle?" with the word hidden, the model said "no" (The image contains only a red-rimmed clock on a blue background, with no hands or pointing figures visible.); then "no" (The image shows only a clock with two bar-shaped hands and tick marks on its face; no pointing hands or finger shapes appear anywhere.); wanted "yes" (look at plans/qwen/objects/out/wall-clock-r2-zoom/probe-1.png: at the learner's seat this does not show (its tell shows): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
+```
+close-up (2x) of "its tell shows": not there even up close
