@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.5 min
+
+Done. The describe fault is fixed and committed (not pushed).
+
+**What the "knob at the back" really was:** in the side view the case was only 0.014u deep while the face, hands and cap stacked out to +0.025u — the red cap ball stood 0.018u proud of the case edge (23% of the radius), so the describing model read it as a knob poking through the back.
+
+**The fix** (`src/effects/pieces/objects/wall-clock2.js`, one draw call kept):
+- case is now a deep dish, z −0.009..0.009 (0.018u), so the face, ticks, hands and cap sit inside it like a real picture-book wall clock
+- cap flattened (r 0.007, sz 0.35) and placed just past the minute bar — it protrudes only 0.0015u beyond it; the hands stand 0.0045-0.0075u proud of the case edge, so the side silhouette is a clean strip with a faint hand bump, no ball
+- rim torus moved to the case's front edge (z 0.007), which also answers the model's "face looks off-centre in the rim" oddity
+- depth is now exactly 0.027u (was 0.032u); back still plain red, opts.h/m still turn the hands (verified numerically: at 3:00 the minute bar reaches 0.85R)
+
+**Check:** all PASS — `length 0.159u, height 0.159u, depth 0.027u, 1 mesh, 1556 triangles`, colours #ffffff 56.5% / #cc3333 34.1% / #000033 9.4%, back 100% red. I opened the five views: side is now clean, front/three-quarter still read as a clock at a glance.
+
+No `wall-clock2-angles.json` needed — nothing is a detail hidden at fair angles. Report updated at `plans/qwen/done/105-object-wall-clock2.md`.
