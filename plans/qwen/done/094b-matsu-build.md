@@ -74,3 +74,65 @@ Nowhere in substance; two deviations, both numbers inside the plan's own code:
   and out of frame), so its resting-on-the-road rule is exempt; its wheels sit on the road top (bottom 0.06 = road top).
 - Hands at t+1.8: right hand at [0.26, 0.45, 0.16] — the plan's watch point; at t+5.6: right [0.16, 0.75, 0.08] and
   left [0.44, 0.78, -0.26] — the plan's two points beside her head, exactly.
+## Round 2
+
+**F1 — the bus pop-in.** Fixed as the reviewer asked. In `src/effects/vignettes/q-wait3.js` `step()`, the single
+`arrive` beat is split so the bus starts off-frame:
+- `timeline` beats: `arrive: [3.4, 0.6, 'out']` → `arrive: [3.4, 0.15, 'out'], enter: [3.55, 0.45, 'out']`
+  (`stop: [4.0, 0.4, 'back']` and `away` unchanged).
+- `bx`: `lerp(lerp(1.85, 1.3, T.arrive), 1.05, T.stop) + 1.1 * T.away` →
+  `lerp(lerp(lerp(2.15, 1.85, T.arrive), 1.3, T.enter), 1.05, T.stop) + 1.1 * T.away`.
+- The visibility gate is left at `bus.visible = v > 3.39 && v < 7.2`, exactly as the reviewer said.
+
+Seat at t+3.4 now: the bus box is at picture x **99.7–112.6** (was 94.2–106.8), so the whole bus is past the road's
+right end (99.2) — only a 0.3-unit sliver sits between the road end and the frame edge (x 100), over empty sky, not
+over the road. The 46%-of-the-bus pop over the road is gone. Snaps: `none`.
+
+**The move goal now FAILs, and it is a genuine geometric conflict, not a code slip.** `check_goals` reports
+`FAIL the bus comes along the road to the stop (t+3.4 to t+4.4): bus is hidden at t+3.4`. The `moves` goal reads the
+bus **centre** track, and `scripts/lib/motion-page.mjs` nulls a track when the object's centre is offscreen
+(`offscreen`: centre NDC `> 1.05`, i.e. picture x `> 102.5`). To start the bus off-frame the reviewer put its centre at
+bx = 2.15, which projects to picture x ≈ 106 (> 102.5), so the centre track is null at t+3.4 and the goal has no start
+point. The bus box is ~12.9 picture-units wide, so a box whose left edge is right of x 100 necessarily has its centre
+past x 105 — always offscreen. **The reviewer's two requirements ("whole bus box right of picture x 100 at t+3.4" and
+"the move goal still PASSes") are mutually exclusive**: the bus cannot be fully off-frame at t+3.4 and still have a
+trackable centre there. I followed the reviewer's explicit formula and gate (it fixes the real fault — the pop) and left
+the move goal failing rather than improvise. To get both, Opus would have to move the visibility gate earlier than 3.39
+(the bus parked off-frame and visible from ~2.8, driving in so its centre is on-frame by 3.4) — but then the box is not
+right of x 100 at t+3.4, so the seat check would fail instead. I did not do that; the plan and gate are the reviewer's.
+
+### Checks (round 2)
+- `node --check src/effects/vignettes/q-wait3.js`: printed nothing (OK).
+- `npm test`: `pass 86, fail 0` (1 skipped, ffmpeg not installed), `content check ok: 855 cards`, `recipe check ok`,
+  `0 pair(s) at or above 0.72`.
+- `node scripts/check-piece-costs.mjs vignette "^q-wait3$"`: `731 recipes, 0 cost mismatches`.
+- `check_goals` / `motion` (loop 8): Snaps `none: everything moves smoothly, through the wrap and the strokes finishing`;
+  code check `0 errors, 0 warnings`; no measured faults over the loop.
+- `node scripts/orbit.mjs w1410590 --out plans/qwen/renders/094b-matsu-build.jpg`: rendered (git does not track the render).
+- `node scripts/inspect.mjs w1410590 --times 1.8,5.6 --goals ...`: `no measured faults at any moment`.
+
+### Real Goals lines of the last run (`check_goals`, the full goal set incl. motion)
+```
+## Goals: 8 of 8 PASS
+  PASS the bus that comes shows big (t+4.6 to t+6.3): 3 moments, e.g. t+5: shows 51% as big as the kanji (needs >= 15)
+  PASS the learner sees her: 16 moments, e.g. t+0: 100% visible (needs >= 85)
+  PASS the learner sees the word: 16 moments, e.g. t+0: 100% visible (needs >= 95)
+  PASS she stays at the stop while she waits (t+0.2 to t+3.4): 6 moments, e.g. t+0.5: at [0.02, -0.01, -0.06] from 0.28,0.28,-0.08
+  PASS she lifts her hand to look at her watch (t+1.3 to t+2.3): 2 moments, e.g. t+1.5: at [0.04, -0.09, 0.26] from gal2 right shoulder
+  PASS her right hand goes up beside her head (t+5.2 to t+6.2): 2 moments, e.g. t+5.5: at [-0.05, 0.2, 0.16] from gal2 right shoulder
+  PASS her left hand goes up beside her head too (t+5.4 to t+6.1): 2 moments, e.g. t+5.5: at [0.09, 0.24, -0.04] from gal2 left shoulder
+  PASS nothing passes into her: 16 moments, e.g. t+0: nothing passes into it
+## Motion goals: 10 of 11 PASS
+  PASS moves smoothly: no snaps, the loop ends where it starts: no snaps
+  PASS joints move as a body can: elbows fold one way, necks turn within reach: every elbow and neck stays in a human range
+  PASS alive: nobody stands frozen for 1.5 s: no frozen interval found outside declared rest holds
+  PASS nothing slides by itself: every move has a cause
+  PASS the body works with the hands: every long move of a held thing has the body in it
+  PASS tools go and come back: no held thing creeps one way in steps
+  PASS she waits at the stop, watching the empty road (t+1 to t+3.3): gal2's face is up to 42 deg off road
+  FAIL the bus comes along the road to the stop (t+3.4 to t+4.4): bus is hidden at t+3.4
+  PASS the bus stops at the stop (t+4.5 to t+6.4): bus drifts up to 0u and turns up to 0 deg
+  PASS she turns her body to the bus (t+4.6 to t+5.2): gal2 turns 24 deg (needs >= 20)
+  PASS she looks at the bus (t+5.3 to t+6.3): gal2's face is up to 26 deg off bus (needs <= 45)
+```
+All 18 other goals PASS; only `the bus comes along the road to the stop` FAILs, for the geometric reason above.
