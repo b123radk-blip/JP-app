@@ -1,0 +1,19 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.0 min
+
+Done. Round 2 of `095b-object-teacup` is committed (not pushed).
+
+**What was wrong:** the steam was two 0.0026 u wisps — 1.9% of the object's pixels — and it was capped by the cup itself, which stood 0.050 u against the task's 0.048 u, leaving only an 0.011 u band for the steam.
+
+**What I changed** (`src/effects/pieces/objects/teacup.js` only):
+1. `ky = 0.92` on the two lathes (tea disc down to y 0.0433): the cup is now 0.046 u (4% *under* the 0.048 spec instead of 4% over) and the steam gets a 0.016 u band — strands three times taller than wide.
+2. Four wisps instead of two, spread across the mouth **and staggered in depth** so the side view separates them instead of showing one lump.
+3. Tapered strands (0.0032 u at the tea → 0.0020 u at the top) with small round ends — open tube ends read as cut shards, fat round tips read as whipped cream (both tried, both rejected).
+4. Staggered heights (tallest in the middle) so the plume's outline rises rather than forming a level row.
+
+**Numbers (real runs):**
+- plain: `height 0.046u`, 2 draw calls, `#669933 7.8%` green tea, all goals PASS.
+- `{"steam":1}`: `height 0.059u`, 3 draw calls, `#ffffff 10.7%` — **the state changes 10.8% of the look** (watcher asked ≥8%, was 1.9%), and the green tell keeps 7%.
+- `npm test`: 88 tests / 0 fail, content check ok (855 cards), recipe check ok.
+
+Report updated at `plans/qwen/done/095b-object-teacup.md` under "## Round 2", including what still looks wrong (at the seat the strands are ~5 px wide, and the cup is 4% under its spec height because the 0.002 u went to the steam).
