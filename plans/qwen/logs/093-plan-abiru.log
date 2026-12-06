@@ -1,0 +1,32 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 20.9 min
+
+Done. Task 093 is complete — working tree clean, everything committed on `claude/project-thread-qtx77d` (no push, no branch switch), no scene code written.
+
+## What I fixed this session
+
+Both remaining FAILs from the prior state are resolved, plus the lint errors/warnings:
+
+**1. Glance goal (46° → 15° PASS).** Root cause: `looks` eases *out* over 0.4 s before its window ends, so the goal window `[1.2, 1.6]` straddled the ramp — at t+1.6 the gaze was only half-turned. Fixed by widening the `looks` window to `[0.8, 2.2]` (full-gaze hold `[1.2, 1.8]`) and moving the goal hold to `[1.25, 1.65]`, entirely inside it.
+
+**2. Fist-through-pipe fault (gone).** The left fist's mid-reach and ease-out arcs bulge out to x ≈ 0.81u; the column's blockout box had its left face at x 0.744. Moved the column base to **x 1.14** (left face → 0.865, clears the arc by ~0.05u) — which also lands the built arm's head (~0.55) over her head. Never touched the girl's size.
+
+**3. plan-lint 3 errors + 2 warnings → 0/0:**
+- `[no person]` marker moved out of bold so the regex sees it after the list marker.
+- `Payoff:` line un-bolded so it starts the line.
+- Added the `a.alive(v, { loop, look, lookK })` code note.
+- Added `pop` to the `./q-common.js` import.
+- Re-centered the water group origin to y 0.5 (drops' world span unchanged, 0.04–0.98) so the `flies` pool's origin no longer sits inside the puddle's box.
+
+**4. plan.md reconciled** with the final layout (girl 0.47/turn 30, column 1.14/turn −99, water 0.56, puddle 0.5), the hand targets, the looks window, the two dropped goals explained, and the water-into-puddle note.
+
+## Final state
+- `plan-check`: **15 of 15 PASS** (2 probes BUILD-only), no snaps, **no faults at any moment**, all 4 reaches OK.
+- `plan-lint`: **0 errors, 0 warnings**.
+
+## Commits
+- `50dfc142` inspect: scalar-goal-`t` NaN fix (tool bug — a probe's scalar `t` crashed the scan; needed to check this plan)
+- `59ca298b` Qwen plans 浴びる (task 093)
+- `2de2ddbd` Qwen report: 093-plan-abiru
+
+The watcher will queue the build (`093b-abiru-build.md`) now that the plan is clean.
