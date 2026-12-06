@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.2 min
+
+Done. Both commits are in, nothing pushed (the stray `nul` file was already untracked before I started — I left it alone).
+
+**What was built** — `src/effects/pieces/objects/door.js`, 3 draw calls:
+- **Frame**: cream posts and top; a near-black doorway slab behind the frame is built only when `opts.open > 0.5`.
+- **Leaf** (hinged group at the left edge, `rotation.y = open * 1.85` swings it inward): warm brown slab with four raised panels (lighter ring + darker proud inset), mirrored to both faces.
+- **Fittings** (same hinged group): gold knob (rose, stem, ball) on both faces at hand height, three dark hinge barrels.
+
+**The loop** (3 look-and-fix rounds):
+1. Round 1 caught: solid "ring" slabs hiding the panel insets, the dark slab z-fighting coplanar with the leaf's back (all-black back view), bottom at -0.002, depth over. Fixed insets, slab, frame depth.
+2. Round 2 caught: the dark slab still occluded the door from the back camera — fixed by only building it when open (matching the task's "when open: a dark doorway behind").
+3. Round 3: bigger knob rose; final sheet reads as a door from every asked angle; open state shows a dark doorway with the leaf swung in.
+
+**Final check**: all goals PASS — size 0.477 × 1.06 × 0.066 u (depth at the 25% limit), 3 meshes, 6800 tris, 4 colours with the second at 28.3%, front and back identical. `npm test`: 87 pass, content and recipe checks ok. Report at `plans/qwen/done/099-object-door.md`, including the honest weaknesses (side view is a thin frame sliver — physically correct; open-state back view is dark).
