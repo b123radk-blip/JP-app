@@ -1,0 +1,19 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.7 min
+
+Done — planned, checked, committed, not pushed.
+
+**Files** (committed as `Qwen plans 置く (task 063)` + `Qwen report: 063-plan-oku`):
+- `plans/qwen/qplans/063-oku/plan.md`
+- `plans/qwen/qplans/063-oku/goals.json` (16 goals)
+- `plans/qwen/qplans/063-oku/layout.json`
+- `plans/qwen/done/063-plan-oku.md`
+
+**The scene `q-put-down`:** a woman (`gal2`, ADULT) stands beside 置く with a cup, turns 12° → 45° to a little wooden table, bows, and **sets the cup down on a gold ring in the middle of the table top**, opens her hand and leaves it there, straightens up and nods; the cup shrinks away on the ring and pops back into her hand so the loop closes.
+
+**Checks:**
+- `plan-lint`: **0 errors, 0 warnings**
+- `plan_check`: **16 of 16 goals PASS**, no snap, no TOO FAR (reaches 0.12 / 0.22 / 0.18 u against an arm of 0.28 u), faults: only `gal2 PASSES INTO cup` at t 1.5–2.75 — the blockout's point-reach artifact (a palm that is *on* the cup is inside its box), explained in plan.md with the instruction that the builder must see no such line outside t 1.2–3.4.
+- `kit_try` on the real model confirmed `a.grip('L', mid, toward, 0.11*u, 1)`: her left hand lands at (0.718, 0.45, 0.074), 0.156 u from the cup's middle — the palm against its side.
+
+**Two honest limits, both written into the plan:** the table top is seen at −5° (the seat camera is level with the card, so any flat surface is edge-on; tilting a table would tip the cup, so no `faces` goal), and there is deliberately **no `clear` goal** — plan-lint requires it to span the whole loop, which cannot hold on a blockout that also has to pass `touches`.
