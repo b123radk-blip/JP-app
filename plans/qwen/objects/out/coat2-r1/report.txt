@@ -1,0 +1,5 @@
+## Picture questions: 3 of 3 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as a coat: answered "a coat" all 2 times, choices shuffled (plans/qwen/objects/out/coat2-r1/probe-1.png)
+  PASS its sleeves show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/coat2-r1/probe-2.png)
+  PASS its buttons show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/coat2-r1/probe-3.png)
