@@ -1,0 +1,21 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 27.3 min
+
+Task 053 is done and committed (`b0e01d9`, not pushed).
+
+**Files**
+- `plans/qwen/qplans/053-megane/plan.md` — the scene, the measured glasses, the beats, the code notes, the `Verb: wear-face` / `Skills:` lines, the commit line.
+- `plans/qwen/qplans/053-megane/goals.json` — 10 goals (the six wear-face template kinds plus `clear`, and the two `visible` goals).
+- `plans/qwen/qplans/053-megane/layout.json` — the blockout: grandpa (ADULT, feet 0.55/0.05, never moving) + a made `glasses` group (`lensL`, `lensR`, `frame`), 12 chained hand reaches, 9 keys, loop 9 s, ramp 0.4.
+- `plans/qwen/done/053-plan-megane.md` — the report.
+
+**Scene:** he holds the round spectacles low at his chest, lifts them to just under his chin and holds (two rings turned to the learner), puts them on over his eyes with both hands still on the wire, lets go and holds still wearing them (the eyes show through), reaches up, checks, and takes them off again — the loop closes on its start pose.
+
+**Checks:** `plan-lint` **0 errors**, 1 warning (the `big` floor, justified in the plan); `plan_check` **14 of 14 PASS**, `no measured faults at any moment`, no snaps, every reach OK (furthest 0.21u against a 0.24u arm).
+
+Three template numbers had to be lowered, and the plan says why each one cannot be met by a real pair of glasses:
+- `apart` 0.5 → **0.05** (two rims a face's width apart measure 0.1% of the picture; the template's 0.5 needs them half a picture apart),
+- `big` 5 → **1** (`big` counts drawn pixels: wire frames are 0.013u², and even a solid plate his face's size reaches only 2.8%),
+- `sees` stays at 60 and measures **61%** — which is why the wire must stay 0.007u thick and the ring centres at ±0.086u.
+
+Nobody can check the built scene from here: it still needs `inspect` (`held.jpg` — whether the arms reach his ears) and the orbit render.
