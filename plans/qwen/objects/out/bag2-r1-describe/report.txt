@@ -1,0 +1,14 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a tan rounded box with a tall arched handle, like a retro radio or handbag")
+  seen: body: wide short rounded-corner box, matte tan/brown, centred in all views
+  seen: handle: thin smooth brown arch rising from the back corners over the top
+  seen: front slot: long horizontal recessed band with a cream/ivory rounded rim on the front face
+  seen: recess interior: flat darker brown panel inside the cream rim
+  seen: knob: flat yellow-gold disc centred in the front slot
+  seen: side stub: small pale-gold cylindrical protrusion on the right side near the top, no panel leading to it
+  seen: back: plain featureless rounded brown surface
+  odd: gold knob on the side with nothing it belongs to
+  odd: handle attached at the back while the front carries all details
+  odd: front opening is empty except for a lone yellow disc
+  odd: wide-shallow proportions don't match any single real object
+  FAIL looks like something else: the strap rises from the back corners over the top instead of leaving the bag's top corners
+  FAIL has what a real one doesn't: side stub: a small pale-gold cylindrical protrusion on the right side near the top, attached to nothing

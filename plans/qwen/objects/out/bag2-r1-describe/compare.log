@@ -1,0 +1,12 @@
+Checking the description against the brief, part by part:
+
+- **Body** — tan rounded box, centred: matches (soft rounded rectangle, tan). "Wide-shallow proportions" is odd but a shoulder bag can be wide; not a clear glance-level mismatch.
+- **Buckle** — gold disc in the middle of the front: matches the required button.
+- **Flap edge** — the cream/ivory rim around the darker brown panel reads as the flap with its lighter stitching line; a recessed rather than proud flap counts as a simple cartoon version.
+- **Strap** — one thin arch, tall: present and thin, but the description is explicit that it rises from the **back corners** over the top, while the brief demands it leave the **top corners**. The reviewer flagged this ("handle attached at the back while the front carries all details"), so it is a clear attachment mismatch a child could notice between front views.
+- **Side stub** — a pale-gold cylindrical protrusion on the right side, unattached to anything: a real shoulder bag never has this, and the reviewer noticed it as "a gold knob on the side with nothing it belongs to". Clear extra.
+- **First glance** — "tan rounded box with a tall arched handle, like a retro radio or handbag": the handbag reading matches the brief; the radio comparison comes mostly from proportions and is not a different object category.
+
+```json
+{"missing": [], "extra": ["side stub: a small pale-gold cylindrical protrusion on the right side near the top, attached to nothing"], "wrong": ["the strap rises from the back corners over the top instead of leaving the bag's top corners"]}
+```
