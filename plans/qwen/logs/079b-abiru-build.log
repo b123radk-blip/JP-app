@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.8 min
+
+Done. Plan 079b (浴びる, card w1547450, scene `q-shower2`) is built, checked, rendered and committed — not pushed.
+
+**What was built**
+- `src/effects/vignettes/q-shower2.js`: the full scene — gal2 (ADULT) under a standing shower (`shower` pole + `flies` `showerhead` arm/disc, one fixture in two pieces), a `flies` `many()` spray of 22 `DROP` droplets dashing from y 1.13 over her head and body (one fall per second so the 7 s seam closes, staggered by `rand(i)`), the cold flinch bow at 1.2–1.7, chained `handTo` wash reaches on the plan's exact waypoints (payoff: right arm up 0.18 u at 3.2–4.0), head tipped back looking up at the water 2.0–5.6 via `alive`, idle to close the loop.
+- `src/effects/vcat-qw.js`: real catalog line, `VM(pdc('gal2') + 3, ..., ['gal2'])`.
+
+**The one deviation** (plan-sanctioned): the pole moved from z −0.30 to −0.42 — her long hair reaches z −0.32 and passed into the pole; the plan says to move the shower back if `clear` FAILs on it. `try_value` confirmed FAIL → PASS, kept on the first try.
+
+**Results**
+- `npm test` pass (79/0 fail), recipe check ok, `0 cost mismatches`
+- Goals: **5 of 5 inspect goals PASS** + all 8 motion goals PASS; Snaps: none; no whole-loop faults
+- Seat: she shows 135–141% of the kanji's height at x 69–80, water right above her head, nothing hidden
+- Rendered six angles + inspection sheets into `plans/qwen/renders/079b-abiru-build*`
+
+Commits: `浴びる: a woman takes a refreshing shower, water dashing over her (plan 079)` and `Qwen report: 079b-abiru-build` (report at `plans/qwen/done/079b-abiru-build.md`). Working tree clean.
