@@ -1,0 +1,19 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.4 min
+
+Round 2 is done. Summary:
+
+**The fix (F1)** — `src/effects/vignettes/q-wait3.js`: after `OBJECTS['bus2'](u * 0.75)` is created, both of its child meshes (red body + details) now carry `userData.flies = true`, so the fault scan exempts them. The bus is not moved or scaled; `busG.userData.moves` stays. This is the q-hang-up.js precedent the reviewer cited — I verified bus2.js has exactly two meshes before flagging them.
+
+**Checks, all passing:**
+- `node --check`: SYNTAX-OK
+- `npm test`: 83 tests, 82 pass / 0 fail; content and recipe checks ok
+- `check-piece-costs`: 731 recipes, **0 cost mismatches**
+- `check_goals`: **All checks: 13 of 13 PASS**; whole loop now reports `no measured faults at any moment` (the two bus faults — T3 FLOATS ABOVE 0.06u, T4 SUNK INTO −0.25u — are gone); Snaps: none; code check 0 errors, 0 warnings
+- `inspect --quick` with the goals file: 6 of 6 PASS, no measured faults at any moment (Goals lines pasted in the report)
+
+**Commits** (nothing pushed):
+- `f5ee639b` Qwen: 091b-matsu-build round 2
+- `3bbdb520` Qwen report: 091b-matsu-build (round 2) — with the `## Round 2` section appended to `plans/qwen/done/091b-matsu-build.md`
+
+The goals file and the plan were not touched.
