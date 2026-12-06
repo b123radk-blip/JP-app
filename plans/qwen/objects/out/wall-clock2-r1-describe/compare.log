@@ -1,0 +1,12 @@
+Comparing the description against the brief, part by part:
+
+- Round red rim ✓ (thicker at the bottom is a minor asymmetry, not a glance-level mismatch)
+- White flat face ✓
+- 12 ticks with 4 longer ✓ (no numerals is fine — brief doesn't ask for them)
+- Two hands, one up-left (10), one up-right (2) ✓ — "pointed" is a slight shape deviation but still reads as two bars from the centre
+- Red centre cap ✓
+- First glance: "round red-rimmed wall clock with a white face" — matches the brief exactly, so nothing is wrong or missing.
+
+The one clear extra: a small red knob protruding from the centre of the back (the cap poking through). A real wall clock's back has nothing protruding like that, and the brief explicitly says the back is plain with nothing on it. The missing winder/battery cover is not a problem (the brief asks for a plain back, and missing real-world detail isn't listed).
+
+{"missing": [], "extra": ["a small red knob protruding from the back centre (the centre cap poking through)"], "wrong": []}

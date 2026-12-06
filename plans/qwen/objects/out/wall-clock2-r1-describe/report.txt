@@ -1,0 +1,14 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a round red-rimmed wall clock with a white face")
+  seen: red glossy rim/ring around the face, slightly thicker at the bottom
+  seen: flat white disc face
+  seen: 12 black rectangular tick marks around the face edge (4 longer)
+  seen: two black pointed hands from the centre, one up-left and one up-right
+  seen: small red centre dot/cap where the hands meet
+  seen: very thin flat body in the side view
+  seen: small red knob protruding from the centre of the back
+  seen: plain solid-red featureless back disc
+  odd: the centre cap seems to poke through the back as a red bump
+  odd: back has no winder, stand, or battery cover at all
+  odd: face looks slightly off-centre within the rim in the front view
+  odd: no numerals, only ticks
+  FAIL has what a real one doesn't: a small red knob protruding from the back centre (the centre cap poking through)
