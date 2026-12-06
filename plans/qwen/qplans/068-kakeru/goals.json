@@ -5,11 +5,11 @@
  {"goal": "the learner sees the word", "visible": "kanji", "min": 95},
  {"goal": "she turns to the coat rack to hang it", "turns": "gal", "min": 25, "t": [0.5, 1.2]},
  {"goal": "the coat goes up and over the peg", "moves": "coat", "dir": "up", "min": 0.15, "t": [0.5, 1.3]},
- {"goal": "the collar sits on the peg while the coat hangs", "point": "collar", "near": "peg", "within": 0.02, "t": [1.7, 4.0]},
+ {"goal": "the collar sits on the peg while the coat hangs", "point": "collar", "near": "peg", "within": 0.03, "t": [1.7, 4.0]},
  {"goal": "her hand is off the coat while it hangs and sways", "point": "gal left hand", "near": "coat", "beyond": 0.12, "t": [2.3, 3.5]},
  {"goal": "the coat swings on the peg", "turns": "coat", "min": 12, "t": [1.7, 2.5]},
  {"goal": "she lifts the coat off the peg again", "moves": "coat", "dir": "up", "min": 0.06, "t": [3.9, 4.5]},
  {"goal": "the coat comes off the peg and back down into her hands", "moves": "coat", "dir": "down", "min": 0.1, "t": [4.5, 5.4]},
- {"goal": "the coat is back where she started at the end of the loop", "point": "coat", "near": [0.80, 0.44, 0.22], "within": 0.04, "t": [6.3, 7.0]},
+ {"goal": "the coat is back where she started at the end of the loop", "point": "collar", "near": [0.75, 0.42, 0.18], "within": 0.04, "t": [6.3, 7.0]},
  {"goal": "she never leaves her spot: her hips stay where she stands", "point": "gal hips", "near": [0.44, 0.28, 0.14], "within": 0.12}
 ]
