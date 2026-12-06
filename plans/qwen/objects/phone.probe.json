@@ -1,0 +1,30 @@
+[
+ {
+  "goal": "reads as a phone",
+  "probe": "What is this object?",
+  "choices": [
+   "a phone",
+   "a remote control",
+   "a book",
+   "a chocolate bar",
+   "a door"
+  ],
+  "answer": "a phone",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "its tell shows",
+  "probe": "Does it have a screen on its front?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "t": 0.85,
+  "kind": "tell"
+ }
+]

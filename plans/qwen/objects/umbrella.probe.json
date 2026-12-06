@@ -1,0 +1,30 @@
+[
+ {
+  "goal": "reads as an umbrella",
+  "probe": "What is this object?",
+  "choices": [
+   "an umbrella",
+   "a lamp",
+   "a mushroom",
+   "a tent",
+   "a jellyfish"
+  ],
+  "answer": "an umbrella",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "its tell shows",
+  "probe": "Does it have a hooked handle?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "t": 0.85,
+  "kind": "tell"
+ }
+]

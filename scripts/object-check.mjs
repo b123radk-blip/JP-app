@@ -5,9 +5,10 @@
 // Picture: .cache/object/<name>/views.png (as the card shows it, three-quarter, side, back, from above), the kanji and
 // label hidden. Open the picture and look: would a child name the thing at once?
 //   node scripts/object-check.mjs shoe --card w1523940 [--yaw 0] [--size "0.32 0.13 0.12"] [--budget 3]
-//   [--opts '{"on":1}'] [--tris 8000]
+//   [--opts '{"on":1}'] [--tris 8000] [--show 4]
 //   (--card: the card whose sky and light it is seen in; --yaw: how the scene will turn it, degrees; --opts: the
-//   object's options, a state such as switched on)
+//   object's options, a state such as switched on; --show: draw it k times bigger in the pictures, for small real-size
+//   things such as a cup: the numbers stay the object's own size)
 import { readFileSync, mkdirSync } from 'node:fs';
 import { launch, serve, watchPage } from './lib/browser.mjs';
 
@@ -19,8 +20,8 @@ const size = arg('--size') ? arg('--size').split(/[\s,]+/).map(Number) : null;
 const OUT = arg('--out', `.cache/object/${name}`); mkdirSync(OUT, { recursive: true });
 let opts = {};
 try { opts = arg('--opts') ? JSON.parse(arg('--opts')) : {}; } catch (e) { console.log(`ERROR: --opts is not JSON: ${e.message}`); process.exit(2); }
-const maxTris = Number(arg('--tris', 8000));
-const effect = { ...JSON.parse(readFileSync(`content/cards/${card}.json`, 'utf8')).effect, vignette: { type: 'object-view', name, yaw, opts, center: true } };
+const maxTris = Number(arg('--tris', 8000)), show = Number(arg('--show', 1)) || 1;
+const effect = { ...JSON.parse(readFileSync(`content/cards/${card}.json`, 'utf8')).effect, vignette: { type: 'object-view', name, yaw, opts, center: true, size: show } };
 const { base, server } = await serve(), browser = await launch();
 let code = 0, fatal = null;
 try {
@@ -38,7 +39,7 @@ async function measureAll(page, errors) {
   await page.evaluate(() => { window.__app.app.screen.update = () => {}; for (const e of document.querySelectorAll('#ui, #footer')) e.style.display = 'none'; });
   const end = await page.evaluate(() => window.__app.info().player.strokesEnd);
   // the numbers, at yaw 0 in the object's own frame
-  const m = await page.evaluate(async ({ t, name }) => {
+  const m = await page.evaluate(async ({ t, name, show }) => {
     const THREE = await import('three');
     const app = window.__app, { kit } = app.app; app.seek(t);
     const vg = kit.scene.getObjectByName('vignette'), obj = vg?.getObjectByName(name);
@@ -54,7 +55,7 @@ async function measureAll(page, errors) {
     const r = (x) => Math.round(x * 1000) / 1000;
     return { len: r((box.max.x - box.min.x) / u), h: r((box.max.y - box.min.y) / u), d: r((box.max.z - box.min.z) / u), bottom: r((box.min.y - hp.y) / u),
       cx: r(((box.min.x + box.max.x) / 2 - hp.x) / u), cz: r(((box.min.z + box.max.z) / 2 - hp.z) / u), meshes, tris: Math.round(tris), empty: box.isEmpty() };
-  }, { t: end + 0.01, name });
+  }, { t: end + 0.01, name, show });
   if (m.error) { fatal = `${m.error}${errors.length ? `\n${errors.join('\n')}` : ''}`; return; }
   // the colours that really show: the object drawn flat (each part its own colour, no light), as the card shows it and
   // from the back, and each colour's share of the object's pixels; plus how many pixels wide it is at the learner's seat

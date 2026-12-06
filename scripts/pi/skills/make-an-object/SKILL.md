@@ -10,6 +10,10 @@ A thing reads by its **outline** first, then by a few parts in **different colou
 ## The file
 `src/effects/pieces/objects/<name>.js`: `export default function build(u, opts = {})` returns an Object3D.
 - Sizes in u (the kanji's height): `0.3 * u`. Origin at the bottom middle: it rests on y = 0, centred on x and z.
+- **Real size:** the task's `Size` is the thing's real size (`Real:` in metres x 0.53: an adult, 1.7 m, is 0.9u). Build
+  it at exactly that size, never "bigger so it shows": scenes place it beside people at that size. A small thing (a
+  cup) is drawn bigger in your pictures and questions (`Show:`, object-check `--show`), so make its parts read at that
+  size; the numbers stay its real size.
 - Length along x, height along y, the side the learner should see toward +z.
 - Each `solidProp([[geometry, colour], ...], glow, { roughness })` is ONE mesh (one draw call) with a colour per part;
   keep to the task's budget and under 8000 triangles. Several solidProps in a `new THREE.Group()` when a part must

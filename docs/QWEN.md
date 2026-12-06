@@ -123,83 +123,9 @@ The model gets a copy of the picture under a random name in a fresh session (fol
 
 ## Object tasks (2026-12-06)
 
-`Task: object` makes ONE thing for the library `src/effects/pieces/objects/` (lines Object, Card, Size, Budget, Yaw,
-Probe, Opts). `scripts/object-check.mjs <name>` measures it (size, resting, centred, draw calls, at most 8000
-triangles, the colours that really show: each colour's share of its pixels, drawn flat, as the card shows it and from
-the back; `--opts '{"on":1}'` for a state) and draws `.cache/object/<name>/views.png`. Parts kit
-`src/effects/pieces/object-parts.js`: outlines `S.poly S.roundRect S.arch`, `P.row P.mirror P.wheel P.laces`, `decal`
-(a painted face). The watcher fails a round in which Qwen did not open views.png after its last change, checks `Opts`
-(must pass and change at least 8% of the look), then asks the probe file's questions with the object turning.
-A yes/no question that fails is asked again on a 2x close-up (`probe.mjs --zoom 2`): still no = the part is missing;
-yes = only too small at the seat. Then the probe's `kind`: `tell` (default) must show at the seat (exaggerate);
-`detail` may be moved to a fair angle that Qwen names in `plans/qwen/objects/out/<obj>-angles.json`
-(`{goal: {yaw, tilt, why}}`), where it is asked again at seat size and must pass.
-
-Plans name their objects: `objects.json` beside plan.md lists what the card depends on, reused from the library
-(`src/effects/pieces/objects/library.json`) or new (brief, size, tell, mustHave, details, probes; rules
-`scripts/lib/object-lint.mjs`, run by plan-lint). The layout places them with `"object": name` (new ones with their
-planned `box` until made; blockout uses the real library object). After a clean plan with `Build:`, the watcher queues
-one object task per new object (`<build>-obj-<name>.md`) and the build waits for them (`Wait:`); its prompt says to
-use `OBJECTS[name](u)`. A finished object task adds itself to library.json.
-
-## Numbers instead of pictures (2026-12-04)
-
-The local models are strong at code and maths and weak at reading pictures, so every judgment a reviewer used to make
-from a picture now has a number:
-- `node scripts/seat.mjs <card> [--times 0.5,3] [--sees "grandpa eyes"] [--pools rain] [--goals g.json]`: what the
-  learner sees as text: where the kanji, the label, each person and named prop show on the picture (0-100), how big
-  against the kanji, overlaps, whether a face's eyes or a named thing are seen or what covers them (rays from the
-  seat), and how a many() pool (rain) is spread and whether it lines up. Seat goals: `sees`, `apart`, `spread`,
-  `under`; inspect's goals gained `offset` (where a thing sits from a body point, a window per axis).
-- `node scripts/scene-lint.mjs <card | file> [--goals g.json]`: the code slips from past reviews (randomness or state
-  between frames, beats past the loop, clips switched in one frame, u applied twice, a world point shifted by the kanji
-  edge again, home-made random numbers, goal names the code never gives). ERRORs fail like goals.
-- `node scripts/qtool.mjs review <card> <goals> --t <moments>` (pi tool `review_numbers`): all checks, the beat timeline
-  and the seat map in one text report, for the builder before it reports and for the local reviewer.
-Tested on old builds Opus had sent back: the glasses blob of plan 020 round 1 (eyes 11% seen; the fixed one 93%), the
-lined-up rain of 025 (lined up 0.71; good rain 0.1-0.2), the canopy leaning away in 030 round 1 (0.34u off her head,
-20 drops under it), and the code slips of 026 (u twice) and 030 (kanji edge twice); each now FAILs with numbers.
-The watcher runs seat goals and the code check after inspect and motion.
-
-## A local reviewer instead of Opus
-
-`node scripts\qwen-watch.mjs --reviewer local` (or a plan line `Reviewer: local`) has a local model review the work
-instead of Opus: pi with the plan's model (or `--review-model qwen4`), following `plans/qwen/REVIEW-RUBRIC.md` (the
-checks Opus's reviews actually caught), answering with the same JSON verdict. A review that changes a file doesn't
-count. Use a model that can see images (Qwen 4 can). Compare its verdicts with Opus's on a few plans before trusting it.
-
-## Measuring a kit change: blind reruns
-
-`node scripts/qwen-bench.mjs 020 --model qwen4 --tag motion` queues the same plan and goals under the next number, with
-the scene file back to its stub and a note not to look at earlier runs, and commits it (no push). Compare the runs in
-`plans/qwen/results.md`. Only plans that built a new scene can rerun this way.
-
-## Auditing and improving the builders
-
-`plans/qwen/AUDIT-PROMPT.md` is a prompt for a model (Claude Code, or Qwen in pi) to audit how the local builders do
-on animation, change the kit where it helps most, and prove it with blind reruns. Findings go to `plans/qwen/audits/`.
-
-## Where the time goes
-
-The watcher keeps pi's full session for each plan in `.cache/pi-sessions/<plan>/` (not committed: it holds the
-pictures) and pushes a breakdown next to the log, `plans/qwen/logs/<plan>.times.md`: the model's own turns against each
-kind of tool run (inspect, orbit, tests, reading pictures, its own measuring scripts), the slowest turns and the rounds.
-For runs from before this, `node scripts/qwen-times.mjs --all --push` finds pi's saved sessions on the PC and pushes the
-same breakdowns.
-
-## Writing a plan (Opus)
-
-`plans/qwen/queue/<NNN>-<card>.md`, numbered so they run in order. Give: the card id, scene type, files and functions
-Qwen may change, what the scene must show, every position and size as numbers (multiples of `u`), the commit message,
-and any extra `orbit.mjs` flags. Add a line `Skills: hold-a-prop, wear-on-head-or-face` naming the skills the card needs: the watcher
-tells Qwen to read those before it starts. A plan runs once: the watcher writes a `NOT DONE` report when pi ends without one;
-delete that report to run the plan again.
-
-Give every plan a goals file, `plans/qwen/goals/<plan>.json` (format at the top of `scripts/lib/goals.mjs`; motion goals
-`moves` / `turns` / `still` at the top of `scripts/motion.mjs`): each
-must-have of the plan that can be measured (hands at a body part or a thing, how much of a person the learner sees, what
-a thing rests on, nothing through a person), with the moments it applies to. `inspect.mjs --goals` prints PASS or FAIL
-for each, so Qwen knows when it is done and can't report a goal met that isn't. Name the props the goals refer to in the
-plan's code (`mesh.name = 'slide'`): a prop measured by its box is only as exact as the box (a goal near "slide" is met
-anywhere inside the whole slide's box). Try the goals on the current scene first (`node scripts/inspect.mjs <id> --goals
-g.json --quick`): the ones the old scene fails are the plan's work. Old plans (tests 1 and 2) are in `plans/qwen/old/`.
+**Real sizes** (brad, 2026-12-06): every library object is built at its real size, 1 m = 0.53u (an adult, 1.7 m, is
+`ADULT` 0.9u): task lines `Real:` (metres) and `Size:` (= real x 0.53). `library.json` keeps `real` and `k` (the
+scale that shows it at real size: 1 for new objects; bus2 7.57, shoe3 0.44). plan-lint (`scripts/lib/object-lint.mjs`)
+errors when a layout places a library object off its `k` by more than 20%, or a new object's size is off its real size,
+unless its objects.json entry has `scaleWhy`. Too big for the frame is staged, not shrunk. Small things get `Show: k`
+(object-check `--show`, and the picture questions): drawn bigger in the pictures only.

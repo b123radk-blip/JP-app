@@ -55,7 +55,7 @@ by object tasks BEFORE the build, each checked alone and asked about by a model 
 - **Reuse first:** read `src/effects/pieces/objects/library.json`. A thing that is there: `{ "name": "shoe3",
   "library": true, "role": "..." }` (not the `replacedBy` ones).
 - **A new object:** `"library": false`, `what` (what it is and which way it faces: length along x, front toward +z),
-  `size` [x, y, z] in u, `budget` (draw calls), `yaw` (how the scene turns it), `opts` (a state, e.g. `{ "on": 1 }`),
+  `real` [x, y, z] its real size in metres, `size` [x, y, z] in u = real x 0.53 (an adult, 1.7 m, is 0.9u), `budget` (draw calls), `yaw` (how the scene turns it), `opts` (a state, e.g. `{ "on": 1 }`),
   `tell` (THE feature that says what it is: it must read at the learner's seat from every side), `mustHave` (3-5
   parts a child recognises it by, with colours), `details` (right up close, seen from where a person notices them),
   `probes`: "What is this object?" with 4-6 look-alike choices (what a weak version would look like: a broom -> a
@@ -65,6 +65,11 @@ by object tasks BEFORE the build, each checked alone and asked about by a model 
   polished): it is never kit shapes in the layout, however simple it seems (092 drew its shower as five cylinders and
   the shower read as a thin pole). Also what a box would ruin. A stool, a wall, a pebble stay layout
   shapes. People are models, never objects.
+- **Real sizes:** every object is shown at its real size beside the people: a library object at `"scale"` = its `k` in
+  library.json, a new one at scale 1. A bus is 2.5 times a person, a cup is a hand's size. Another size needs
+  `"scaleWhy"` in its objects.json entry, a reason a child's picture book would accept ("the key is the whole story:
+  4x") - plan_lint errors without one. Too big for the frame is NOT a reason: stage it. Show the part that matters, full
+  size, cut off at the picture's edge (the bus front and its opening door right beside her; the house's doorway).
 - **In the layout** place each one with `"object": "<name>"` (`"scale"`, `"opts"` if needed). A new object also gets
   `"box": <its size>` so plan_check can measure it until it is made; size and box agree.
 

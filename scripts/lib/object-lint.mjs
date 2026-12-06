@@ -13,6 +13,11 @@
 //     "probes": [
 //       { "goal": "reads as a broom", "probe": "What is this object?", "choices": ["a broom", "a mop", "a rake", "a paintbrush", "a torch"], "answer": "a broom" },
 //       { "goal": "bristles show", "probe": "Does this object end in a wide fan of bristles?", "choices": ["yes", "no"], "answer": "yes", "kind": "tell" } ] } ]
+// Real size (brad, 2026-12-06: "tell it what sizes to make them and that'll be it"): an adult (ADULT 0.9u) is 1.7 m,
+// so 1 m = M u. Objects carry "real" [m]; new ones are built at real * M, and a scene places a library object at its
+// real size (scale = the library's k). Any other size needs "scaleWhy" in objects.json (the reason a person would
+// accept: "the key is the whole story, shown 4x like a picture book"). 091's bus was a fifth of its size to fit the frame.
+export const M_PER_U = 0.53;
 const NAME = /^[a-z][a-z0-9-]*$/, yn = (p) => p.choices?.length === 2 && p.choices.every((c) => /^(yes|no)$/i.test(c));
 
 export function lintObjects(objects, layout, { library = {}, meaning = '' } = {}) {
@@ -25,6 +30,7 @@ export function lintObjects(objects, layout, { library = {}, meaning = '' } = {}
     if (names.has(n)) say('error', 'objects', `${n} is listed twice`, 'list each object once');
     names.add(n);
     const lib = library[n];
+    const why = typeof o.scaleWhy === 'string' && o.scaleWhy.length > 15;
     if (o.library) {
       if (!lib) say('error', 'objects', `${n} is marked library but the library has no ${n}`, `pick one from src/effects/pieces/objects/library.json, or set "library": false and describe it so an object task makes it`);
       else if (lib.replacedBy) say('warn', 'objects', `${n} is an older version`, `use ${lib.replacedBy}`);
@@ -33,7 +39,12 @@ export function lintObjects(objects, layout, { library = {}, meaning = '' } = {}
     if (lib) { say('error', 'objects', `${n} is already in the library (${lib.what})`, `reuse it ("library": true), or give the new object another name`); continue; }
     const need = (ok, what, fix) => { if (!ok) say('error', 'objects', `${n}: ${what}`, fix); };
     need(typeof o.what === 'string' && o.what.length > 20, 'needs "what": what it is and how it is seen (which way its front and length point)', 'e.g. "a straw broom seen from the side, handle up (+y), bristles fanning out at the bottom"');
-    need(Array.isArray(o.size) && o.size.length === 3 && o.size.every((x) => x > 0 && x < 3), 'needs "size": [length x, height y, depth z] in u', 'the size the scene needs, e.g. [0.12, 0.62, 0.05]');
+    need(Array.isArray(o.real) && o.real.length === 3 && o.real.every((x) => x > 0), 'needs "real": its real size [length, height, depth] in metres', 'e.g. a broom [0.3, 1.3, 0.08]');
+    need(Array.isArray(o.size) && o.size.length === 3 && o.size.every((x) => x > 0 && x < 12), 'needs "size": [length x, height y, depth z] in u', `its real size in u: real x ${M_PER_U} (an adult 1.7 m is 0.9u)`);
+    if (Array.isArray(o.real) && Array.isArray(o.size) && !why) {
+      const k = Math.max(...o.size) / (Math.max(...o.real) * M_PER_U);
+      if (k < 0.8 || k > 1.25) say('error', 'scale', `${n}: size ${JSON.stringify(o.size)}u is ${k.toFixed(2)}x its real size ${JSON.stringify(o.real)} m (real x ${M_PER_U} = ${JSON.stringify(o.real.map((x) => +(x * M_PER_U).toFixed(3)))}u)`, `build it at its real size; if the card needs it bigger or smaller, say why in "scaleWhy" (too big for the frame is not a reason: show the part that matters, cut off at the edge)`);
+    }
     need(typeof o.tell === 'string' && o.tell.length > 5, 'needs "tell": the one feature that says what it is, which must read at the learner\'s seat', 'e.g. "the fan of yellow bristles bound to a long handle"');
     need(Array.isArray(o.mustHave) && o.mustHave.length >= 3, 'needs "mustHave": 3-5 parts a child recognises it by', 'parts with their colours and where they sit');
     if (o.budget != null && !(o.budget >= 1 && o.budget <= 4)) say('error', 'objects', `${n}: budget ${o.budget}`, 'draw calls 1-4 (each solidProp is one)');
@@ -51,6 +62,11 @@ export function lintObjects(objects, layout, { library = {}, meaning = '' } = {}
   // the layout: every library or planned object it places is listed; every listed object is placed
   const things = (layout?.things ?? []).filter((th) => th.object);
   for (const th of things) {
+    const lib = library[th.object], o0 = objects.find((x) => x?.name === th.object), why = typeof o0?.scaleWhy === 'string' && o0.scaleWhy.length > 15;
+    if (lib?.k && !why) {
+      const sc = (th.scale ?? 1) / lib.k;
+      if (sc < 0.8 || sc > 1.25) say('error', 'scale', `the layout's ${th.name ?? th.object} is ${th.object} at scale ${th.scale ?? 1}: ${sc.toFixed(2)}x its real size (real ${JSON.stringify(lib.real)} m is scale ${lib.k})`, `use "scale": ${lib.k} (OBJECTS['${th.object}'](u * ${lib.k})); if it does not fit, stage it (its front pulls in close, cut off at the edge); a real reason for another size goes in objects.json "scaleWhy"`);
+    }
     if (!names.has(th.object)) say('error', 'objects', `the layout places object "${th.object}" (${th.name ?? '?'}) but objects.json does not list it`, 'list it in objects.json');
     const o = objects.find((x) => x?.name === th.object);
     if (o && !o.library && !library[o.name]) {

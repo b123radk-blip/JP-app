@@ -1,12 +1,18 @@
 {
- "_about": "The object library at a glance, for planners: what each object is, its size in u [length x, height y, depth z] (scale it with OBJECTS[name](u * k)), its options, and whether a newer version replaces it. The watcher adds a line when an object task is done.",
+ "_about": "The object library at a glance, for planners: what each object is, its size in u [length x, height y, depth z] (scale it with OBJECTS[name](u * k)), its options, and whether a newer version replaces it. The watcher adds a line when an object task is done. real: its real size in metres; k: the scale that shows it at real size beside people (1 m = 0.53u): OBJECTS[name](u * k). Another scale needs scaleWhy in the plan's objects.json.",
  "shoe3": {
   "what": "a lace-up shoe seen from the side, toe +x; criss-cross laces on top (best seen from above / three-quarter)",
   "size": [
    0.34,
    0.14,
    0.13
-  ]
+  ],
+  "real": [
+   0.28,
+   0.11,
+   0.1
+  ],
+  "k": 0.44
  },
  "coat2": {
   "what": "a red coat on a hanger loop, front +z: collar, lapels, gold buttons, sleeves with cuffs, pockets",
@@ -14,7 +20,13 @@
    0.36,
    0.46,
    0.08
-  ]
+  ],
+  "real": [
+   0.55,
+   0.9,
+   0.12
+  ],
+  "k": 1.04
  },
  "bus2": {
   "what": "a red city bus seen from the side, front +x: windows on both sides, door, big wheels",
@@ -22,7 +34,13 @@
    0.77,
    0.34,
    0.27
-  ]
+  ],
+  "real": [
+   11,
+   3.0,
+   2.5
+  ],
+  "k": 7.57
  },
  "tv2": {
   "what": "a flat TV on a stand, screen +z; opts.on 0..1 lights a picture (sky, sun, hills) and the power light",
@@ -33,7 +51,13 @@
   ],
   "opts": {
    "on": "0..1"
-  }
+  },
+  "real": [
+   0.95,
+   0.7,
+   0.2
+  ],
+  "k": 1.2
  },
  "shoe": {
   "what": "older shoe (laces hard to see)",

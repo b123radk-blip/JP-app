@@ -12,7 +12,7 @@ function objectView(ctx, spec, stage) {
   const u = stage.u, B = stage.box, group = new THREE.Group(), loop = spec.loop ?? 8, holder = new THREE.Group();
   const make = OBJECTS[spec.name];
   let obj = null;
-  try { obj = make ? make(u * (spec.size ?? 1), spec.opts ?? {}) : null; } catch (e) { console.error(`object ${spec.name}: ${e.message}`); }
+  try { obj = make ? make(u, spec.opts ?? {}) : null; } catch (e) { console.error(`object ${spec.name}: ${e.message}`); }
   if (!obj) { console.error(`object-view: no object "${spec.name}" in src/effects/pieces/objects/index.js`); obj = new THREE.Group(); }
   obj.name = spec.name || 'object';
   holder.add(obj); group.add(holder);

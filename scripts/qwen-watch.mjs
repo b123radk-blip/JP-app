@@ -196,13 +196,15 @@ const objectFixPrompt = (name, obj, check, why) => `Next round of the object tas
 // so Qwen exaggerates it; "detail" may say where a person would really notice it: Qwen writes
 // plans/qwen/objects/out/<obj>-angles.json { "<goal>": { "yaw": deg, "tilt": 0-60, "why": "..." } } and the next round
 // asks that question from there (still at seat size; it must show).
-async function objectProbes(obj, card, yaw, probeFile, M, round, rec, say) {
+// a small real-size thing (a cup is 0.05u) is drawn bigger in its pictures and questions: its longest side about 0.4u
+const showFor = (sz) => { const m = Math.max(...sz.filter((x) => x > 0)); return m > 0 && m < 0.25 ? Math.round(0.4 / m * 2) / 2 : 1; };
+async function objectProbes(obj, card, yaw, probeFile, M, round, rec, say, show = 1) {
   const all = JSON.parse(readFileSync(probeFile, 'utf8')), dir = `.cache/object/${obj}`, out = `plans/qwen/objects/out/${obj}-r${round}`;
   const angFile = `plans/qwen/objects/out/${obj}-angles.json`, yn = (p) => p.choices?.length === 2 && p.choices.every((c) => /^(yes|no)$/i.test(c));
   let ang = {}; try { if (existsSync(angFile)) ang = JSON.parse(readFileSync(angFile, 'utf8')); } catch { say(`Watcher: ${angFile} is not JSON (ignored)`); }
   mkdirSync(dir, { recursive: true });
   const base = JSON.parse(readFileSync(`content/cards/${card}.json`, 'utf8')).effect;
-  const recipe = (v, f) => { writeFileSync(f, JSON.stringify({ ...base, vignette: { type: 'object-view', name: obj, center: true, ...v } })); return f; };
+  const recipe = (v, f) => { writeFileSync(f, JSON.stringify({ ...base, vignette: { type: 'object-view', name: obj, center: true, size: show, ...v } })); return f; };
   const spinR = recipe({ yaw: Number(yaw), spin: true }, `${dir}/probe-recipe.json`);
   const ask = async (list, rcp, o, extra = []) => {
     writeFileSync(`${dir}/probes-now.json`, JSON.stringify(list));
@@ -245,6 +247,9 @@ async function objectProbes(obj, card, yaw, probeFile, M, round, rec, say) {
 async function objectTask(name, plan, M, t0, base, rec, say) {
   const val = (k) => plan.match(new RegExp(`^${k}:\\s*(.+?)\\s*$`, 'm'))?.[1];
   const obj = val('Object'), card = val('Card') ?? 'w1523940', size = val('Size'), budget = val('Budget') ?? '4', yaw = val('Yaw') ?? '0', probe = val('Probe'), opts = val('Opts');
+  // Real: its real size in metres (the library keeps it; scenes place it at 1 m = 0.53u, the size it is built at);
+  // Show: small real-size things (a cup) are drawn k times bigger in the pictures and questions, never in the numbers
+  const real = val('Real'), show = val('Show') ?? '1';
   if (!obj || !/^[a-z][a-z0-9-]*$/.test(obj)) return 'NOT DONE: the task needs "Object: <name>" (lowercase letters, digits, -)';
   if (opts) { try { JSON.parse(opts); } catch { return 'NOT DONE: the task\'s "Opts:" line is not JSON'; } }
   const file = `src/effects/pieces/objects/${obj}.js`, idx = 'src/effects/pieces/objects/index.js', fn = `obj_${obj.replace(/-/g, '_')}`;
@@ -254,8 +259,8 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
     if (!ix.includes(`OBJECTS['${obj}']`)) writeFileSync(idx, `${ix.trimEnd()}\nimport ${fn} from './${obj}.js'; OBJECTS['${obj}'] = ${fn};\n`);
     git(`add ${file} ${idx}`); git(`commit -q -m "Object task ${bare(name)}: stub for ${obj}"`);
   }
-  const check = `node scripts/object-check.mjs ${obj} --card ${card} --yaw ${yaw} --budget ${budget}${size ? ` --size "${size}"` : ''}`;
-  const ocArgs = ['scripts/object-check.mjs', obj, '--card', card, '--yaw', yaw, '--budget', budget, ...(size ? ['--size', size] : [])];
+  const check = `node scripts/object-check.mjs ${obj} --card ${card} --yaw ${yaw} --budget ${budget}${size ? ` --size "${size}"` : ''}${show !== '1' ? ` --show ${show}` : ''}`;
+  const ocArgs = ['scripts/object-check.mjs', obj, '--card', card, '--yaw', yaw, '--budget', budget, ...(size ? ['--size', size] : []), ...(show !== '1' ? ['--show', show] : [])];
   let why = null, outcome = null;
   for (let round = 1; round <= 3 && !outcome; round++) {
     const roundBase = git('rev-parse HEAD').trim();
@@ -293,7 +298,7 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
     const lk = looked(r.sd, obj); let lookProb = null;
     if (lk?.edited && !lk.ok) { say('Watcher: Qwen did not open views.png after its last change'); if (round < 3) lookProb = (`you did not open .cache/object/${obj}/views.png after your last change to ${file}: run \`${check}\`, open the picture with your read tool, and check every line of the task's "What it must have" against each view`); }
     if (probe && !probs.length) {
-      const pq = await objectProbes(obj, card, yaw, probe, M, round, rec, say);
+      const pq = await objectProbes(obj, card, yaw, probe, M, round, rec, say, Number(show) || 1);
       if (pq === SERVER_DOWN) return SERVER_DOWN;
       probs.push(...pq);
     }
@@ -303,7 +308,7 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
       outcome = `OBJECT DONE (round ${round})`;
       // into the library's list for planners (what it is, its size), when the task says what it is
       const what = val('What'), lf = 'src/effects/pieces/objects/library.json';
-      if (what && size && existsSync(lf)) { const lib = JSON.parse(readFileSync(lf, 'utf8')); lib[obj] = { what, size: size.split(/[\s,]+/).map(Number), ...(opts ? { opts: JSON.parse(opts) } : {}) }; writeFileSync(lf, JSON.stringify(lib, null, 1) + '\n'); git(`add ${lf}`); git(`commit -q -m "Object library: ${obj} (${bare(name)})"`); }
+      if (what && size && existsSync(lf)) { const lib = JSON.parse(readFileSync(lf, 'utf8')); lib[obj] = { what, size: size.split(/[\s,]+/).map(Number), ...(real ? { real: real.split(/[\s,]+/).map(Number), k: 1 } : {}), ...(opts ? { opts: JSON.parse(opts) } : {}) }; writeFileSync(lf, JSON.stringify(lib, null, 1) + '\n'); git(`add ${lf}`); git(`commit -q -m "Object library: ${obj} (${bare(name)})"`); }
     }
     else { why = probs.join('\n'); push(name, rec); }
   }
@@ -319,7 +324,7 @@ function queueObjects(objs, plan, M, build, say) {
     if (existsSync(`${Q}/${f}`)) { files.push(f); continue; }
     const probes = (o.probes ?? []).map((p) => ({ ...p, t: p.t ?? (p.choices?.length === 2 ? 0.85 : T) }));
     mkdirSync('plans/qwen/objects', { recursive: true }); writeFileSync(pf, JSON.stringify(probes, null, 1) + '\n');
-    const sz = (o.size ?? []).map(Number), dets = (o.details ?? []).filter(Boolean);
+    const sz = (o.size ?? []).map(Number), dets = (o.details ?? []).filter(Boolean), show = showFor(sz), shw = show > 1 ? ` --show ${show}` : '';
     writeFileSync(`${Q}/${f}`, `# Object task: ${o.name} (for the card ${card}, planned in ${bare(build)})
 
 Task: object
@@ -327,7 +332,7 @@ Object: ${o.name}
 Card: ${card}
 Model: ${M.name}
 Size: ${sz.join(' ')}
-Budget: ${o.budget ?? 3}
+${Array.isArray(o.real) ? `Real: ${o.real.join(' ')}\n` : ''}${show > 1 ? `Show: ${show}\n` : ''}Budget: ${o.budget ?? 3}
 Yaw: ${o.yaw ?? 0}
 Probe: ${pf}
 ${o.opts ? `Opts: ${JSON.stringify(o.opts)}\n` : ''}What: ${String(o.what ?? '').replace(/\n/g, ' ')}
@@ -343,7 +348,7 @@ ${(o.mustHave ?? []).map((x) => `- ${x}`).join('\n')}
 **Tell and details:** the tell is ${o.tell}: it must read at the learner's seat from every side (exaggerate it like a picture book if it does not).${dets.length ? ` Details (right up close, and seen where a person would really notice them; see the skill: fair angles): ${dets.join('; ')}.` : ''}
 
 **Size:** about ${sz[0]}u long (x), ${sz[1]}u tall (y), ${sz[2]}u deep (z), within 25%. At most ${o.budget ?? 3} draw calls.${o.opts ? ` Options: ${JSON.stringify(o.opts)} (check that state too: \`--opts '${JSON.stringify(o.opts)}'\`).` : ''}
-**Check:** \`node scripts/object-check.mjs ${o.name} --card ${card} --yaw ${o.yaw ?? 0} --budget ${o.budget ?? 3} --size "${sz.join(' ')}"\`, then open
+**Check:** \`node scripts/object-check.mjs ${o.name} --card ${card} --yaw ${o.yaw ?? 0} --budget ${o.budget ?? 3} --size "${sz.join(' ')}"${shw}\`, then open
 \`.cache/object/${o.name}/views.png\` and look at every view. After you finish, the watcher shows the object (turning) to a
 model that sees only the picture and asks what it is, and yes/no questions about its tell and details.
 `);
@@ -434,7 +439,7 @@ async function planTask(name, plan, M, t0, base, rec, say) {
     const waits = Array.isArray(objs) && objs.length ? queueObjects(objs, text, M, build, say) : [];
     if (waits.length) text = addLine(text, 'Wait', waits.join(', '));
     const used = Array.isArray(objs) ? objs.filter((o) => o?.name).map((o) => o.name) : [];
-    const objHead = used.length ? `> **Objects:** ${used.map((n) => `\`${n}\``).join(', ')} come from the object library: \`import { OBJECTS } from '../pieces/objects/index.js'\`, then \`OBJECTS['${used[0]}'](u * scale, opts)\` gives the ready Object3D (resting on its origin, length along x, front toward +z; its parts keep their mesh names). Place, turn and move it as the layout does; never draw your own version of it, never change its file. Count its meshes in the scene's draw calls.\n\n` : '';
+    const objHead = used.length ? `> **Objects:** ${used.map((n) => `\`${n}\``).join(', ')} come from the object library: \`import { OBJECTS } from '../pieces/objects/index.js'\`, then \`OBJECTS['${used[0]}'](u * scale, opts)\` with the layout's scale (the library's k is its real size beside people: an adult 1.7 m is 0.9u) gives the ready Object3D (resting on its origin, length along x, front toward +z; its parts keep their mesh names). Place, turn and move it as the layout does; never draw your own version of it, never change its file. Count its meshes in the scene's draw calls.\n\n` : '';
     writeFileSync(`${Q}/${build}`, head + objHead + text);
     mkdirSync('plans/qwen/goals', { recursive: true }); writeFileSync(`plans/qwen/goals/${bare(build)}.json`, readFileSync(gl, 'utf8'));
     git(`add ${Q}/${build} plans/qwen/goals/${bare(build)}.json`); git(`commit -q -m "Queue build ${bare(build)} from Qwen's plan (${bare(name)})"`);

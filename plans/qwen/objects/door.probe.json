@@ -1,0 +1,30 @@
+[
+ {
+  "goal": "reads as a door",
+  "probe": "What is this object?",
+  "choices": [
+   "a door",
+   "a wardrobe",
+   "a window",
+   "a bookcase",
+   "a gate"
+  ],
+  "answer": "a door",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "its tell shows",
+  "probe": "Does it have a door handle?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "t": 0.85,
+  "kind": "tell"
+ }
+]
