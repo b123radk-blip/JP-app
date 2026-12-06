@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.4 min
+
+Done. Committed as `f1f44e7b` (not pushed).
+
+**What the watcher found and why:** the model saw "a purse" twice and "no strap" even up close — the thin near-symmetric strap arch read as a short purse handle (its legs merged into the dark flap sides), and the round gold clasp rings completed the handbag read.
+
+**What I changed in `src/effects/pieces/objects/bag.js`** (only that file, still 3 draw calls, 2036 tris):
+
+1. **Strap → a hanging strap, not a handle:** one wide flat band (0.022u, bezier outline) in near-black webbing, clipped to the body's top-right corner by a brass clip, rising in a *slack asymmetric arch* and draping down the left side with its free end resting by the base, a brass adjuster on the draped leg.
+2. **Purse hardware removed:** no gold side rings, no round clasp — the buckle is a dark tab with a small rectangular brass frame.
+3. **School-satchel tell added:** two webbing straps down the front over the flap, each closed by a brass frame buckle.
+4. Squarer flap corners, body 0.098u tall, tan sides (no dark wraps) so the strap band reads on them.
+
+**Verification:** I reproduced the watcher's exact probe (`object-view` recipe, show 2, spin, basalt, the same `bag.probe.json`) after each iteration — r2 still failed, r3 fixed the tell, and the final geometry passed **2 of 2**: "reads as a bag: 'a bag' all 2 times" and "its tell shows: 'yes' all 2 times" (kept in `plans/qwen/objects/out/bag-r5-mine/`). The required `object-check` passes every line (length 0.241u, height 0.152u, depth 0.099u, rests on 0, centred, 3 dc). Report updated in `plans/qwen/done/104-object-bag.md`; I opened `views.png` after the last change — no view is a plain box. No `bag-angles.json` was needed (the strap part itself was wrong, not the angle). The user should still check in a headset that the small brass frames read at seat size.
