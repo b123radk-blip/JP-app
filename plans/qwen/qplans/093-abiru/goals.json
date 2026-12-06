@@ -1,0 +1,13 @@
+[
+ {"goal": "the learner sees the girl", "visible": "gal2", "min": 85},
+ {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95},
+ {"goal": "the girl shows big", "big": "gal2", "min": 15},
+ {"goal": "the shower column shows", "big": "pipe", "min": 5},
+ {"goal": "her eyes show under the falling water", "sees": "gal2 eyes", "min": 60, "t": [2.2, 5.0]},
+ {"goal": "she glances at the shower before the water comes", "looks": "gal2", "at": "pipe", "max": 25, "t": [1.25, 1.65]},
+ {"goal": "her hands rise to meet the water", "moves": "gal2 right hand", "dir": "up", "min": 0.15, "t": [0.8, 1.6]},
+ {"goal": "she flinches when the cold water hits", "moves": "gal2", "dir": "up", "min": 0.008, "t": [1.9, 2.05]},
+ {"goal": "nothing passes through the girl", "clear": "gal2"},
+ {"goal": "reads as a shower", "probe": "What is the thing above the person?", "choices": ["a shower head", "a lamp", "a flag", "a bird", "a weathervane"], "answer": "a shower head", "t": 0.6},
+ {"goal": "the water pours down on her", "probe": "What changes from picture 1 to picture 3?", "choices": ["water starts pouring down on her", "she puts on a coat", "the sky turns black", "she walks away"], "answer": "water starts pouring down on her", "t": [1.0, 2.4, 3.8]}
+]

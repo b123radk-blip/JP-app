@@ -1,0 +1,17 @@
+[
+ {"name": "shower-column", "library": false, "role": "the fixture the water dashes down from above the girl",
+  "what": "a standing shower column seen from the side: a round base plate on the floor, a tall thin silver pipe rising 1u, an arm curving forward (+z) from the top of the pipe, ending in a wide flat round shower head that faces straight down",
+  "size": [0.24, 1.08, 0.66], "budget": 3, "yaw": 0, "opts": null,
+  "tell": "the wide round shower head at the top of a tall thin pipe, facing straight down",
+  "mustHave": [
+    "a round dark base plate resting on the floor",
+    "a tall thin silver pipe about 1u high rising from the base",
+    "an arm curving forward from the top of the pipe",
+    "a wide flat round shower head under the arm's end, facing straight down"
+  ],
+  "details": ["the small holes on the shower head's downward face", "a collar ring where the arm meets the pipe"],
+  "probes": [
+    {"goal": "reads as a shower column", "probe": "What is this object?", "choices": ["a shower column", "a street lamp", "a flagpole", "a microphone stand", "a watering can"], "answer": "a shower column"},
+    {"goal": "the head shows", "probe": "Does a wide round head face down at the top of the pipe?", "choices": ["yes", "no"], "answer": "yes", "kind": "tell"}
+  ]}
+]
