@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.8 min
+
+Done. The identity fix for bag3 (task 109) is complete and committed (`1240931a`, not pushed).
+
+**What the probe picture showed:** the low wide strap semicircle (0.2 u wide, only 0.07 u above the body) read as a suitcase's short carry handle, and the sharp-cornered slab read as a rigid case.
+
+**Changes in `src/effects/pieces/objects/bag3.js` only:**
+- **Strap (the tell):** now attached exactly at the two top corners (x ±0.1, y 0.085) and rising steeply into a tall teardrop loop crowned at y 0.18 — a hanging shoulder strap, not a handle semicircle. Overall height 0.184 u, inside the size check's 25% bound; the band is still flat and thin (0.0085 × 0.0026 u).
+- **Body:** softened — corner radius 0.028, bevel 0.32, and the front bulge is narrower with a fatter bevel so it reads as a filled soft pouch, not case trim.
+- Flap, stitch and button moved with the narrowed bulge; still 3 draw calls, 2928 triangles, plain back.
+
+**Checks:**
+- `object-verify`: all PASS (length 0.21 u, height 0.184 u, depth 0.083 u, 3 meshes, 3 colours showing, second 40.7%); views.png confirms every side reads as the bag.
+- I ran both probes from `bag3.probe.json` myself on the new geometry (probe.mjs, basalt, show 2): **identity PASS** — "a shoulder bag" both times, shuffled; **strap PASS** — "yes" both times.
+- `npm test`: pass, content check ok (855 cards), recipe check ok, 0 pairs ≥ 0.72.
+
+Report updated with a round-2 section (what the watcher saw, what changed, probe results) and the new check lines. No angles file was offered by the watcher, so none was written.
