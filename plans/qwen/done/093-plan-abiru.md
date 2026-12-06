@@ -61,6 +61,9 @@ the meaning lands.
 All four hand reaches measure OK (0.27 / 0.28 / 0.18 / 0.18 u from the shoulder against a 0.28 u arm).
 `node scripts/plan-lint.mjs plans/qwen/qplans/093-abiru/plan.md`: **0 errors, 0 warnings**.
 
-A tool fix was needed to check the plan: `scripts/inspect.mjs` pushed a NaN scan moment for a goal whose `t` is a
-scalar (a probe's single instant), crashing the page; it now only does so for array `t` windows (committed
-separately as "inspect: a scalar goal t ...").
+The round-1 check crashed inside `scripts/inspect.mjs` because the "reads as a shower" probe goal gave its
+moment as a scalar `"t": 0.6`; the inspect scan assumes every goal `t` is a `[from, to]` window, so a scalar
+t pushed a NaN moment and seeked the page to it. Agents may not change the scripts, so the fix is in the
+input: the goal now gives the short window `"t": [0.5, 0.75]` (both instants before the water comes on at
+1.7, like plan 091's single-moment probe `[4.5, 4.75]`). plan-lint and plan-check were rerun with the
+untouched watcher scripts: 0 errors, no FAIL.
