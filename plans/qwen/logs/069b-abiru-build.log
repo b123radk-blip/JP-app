@@ -1,0 +1,13 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.0 min
+
+Done. Both commits are in (not pushed, per the rules).
+
+**What was built** — `q-shower` for 浴びる (w1547450), exactly the plan's scene: gal2 at (0.62, 0, 0.05), the merged stand (pipe + cantilever arm + `sHead`, flies) at (0.95, 0, −0.05), 44 `DROP` instances named `water` over her head, loop 7 s — hands up 0.8–1.2, head back via `a.turn('Head', -0.3 * inOut(...))`, water fading in 1.3–1.6 / out 5.2–5.5, two bounces at 2.4–2.8 and 3.6–4.0, hands down 5.4–5.8, Idle at both ends.
+
+**Three places the plan's text couldn't be followed literally** (all inside its own numbers, detailed in the report):
+1. The plan's `between(v, at, dur)` doesn't match the repo's `between(v0, start, end)` in `helpers.js` (not `timeline.js`) — taken literally the ramps fall backwards and nothing ever turns on. Converted to `(0.8,1.2)`, `(5.4,5.8)`, `(1.3,1.6)`, `(5.2,5.5)`.
+2. `handTo` aims in world space and the effect group sits at the kanji's height — targets now go through `group.localToWorld` like `q-call.js`.
+3. The plan's two fall formulas (`1.6*u*frac` and `1.0*fall`) would drop the water through her body, which the plan and the `clear` goal forbid — I used the layout's stop height (0.97), which with her measured head top at 0.96 makes the drops land right on her hair.
+
+**Checks** — `npm test` pass 78 / fail 0; piece costs 0 mismatches; **15 of 15 goals PASS** (Goals 6/6, motion 8/8, seat 1/1, code 0/0); motion Snaps "none" and every beat matches the plan's list within its windows; seat shows 44 drops spread x 0.16 / z 0.15 over her head, off at both loop ends; inspect: "No measured faults". Report at `plans/qwen/done/069b-abiru-build.md`.
