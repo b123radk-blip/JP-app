@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.5 min
+
+Done. Summary:
+
+**tv2 — a flat television on a stand** (`src/effects/pieces/objects/tv2.js`, 2 draw calls, 1210 tris):
+- One merged body mesh: dark bezel slab, near-black screen surround standing out of it, tapered neck, wide light-grey base plate (gives the 0.12u depth), and a red/green power-light sphere in the corner.
+- One decal screen (16:9): off = grey with faint diagonal shine; `opts.on` = bright sky gradient, sun, green hills, glow 0.95.
+
+**Rounds** (3 look-and-fix cycles, picture opened each time):
+1. First build read as a TV in every view but the colour check FAILED (99.9% one dark colour) → light grey stand, dark surround face, lighter off-screen grey.
+2. Re-check: all PASS; off state reads from front, three-quarter, above.
+3. Checked `--opts '{"on":1}'`: the on state is clearly different (sky/sun/hills, green light), all PASS.
+
+**Final checks:** all PASS in both states — 0.42 x 0.32 x 0.12u, rests on y = 0, centred, 2/3 draw calls, second colour 16.5% (off) / 20% (on).
+
+Committed `d961caed` (object) + the report (`plans/qwen/done/089-object-tv2.md`), not pushed.
