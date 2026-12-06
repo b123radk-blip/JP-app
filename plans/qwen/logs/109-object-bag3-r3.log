@@ -1,0 +1,14 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.7 min
+
+Done. What the watcher saw and what I changed:
+
+**The defect.** Zooming the side view 8×, the "small pale lump near the top on the side" was the front decoration standing off the body: the flap's face was at z 0.045 and the pale stitch bead at 0.049 — 0.011–0.015 u proud of the body's front (0.034) — and the stitch ran **up both sides of the flap to y 0.076**, so from the side it showed as a pale vertical bar high on the front. The body's fat bevel (0.32) also pulled its front face back above y 0.070, so the flap's top (y 0.083) floated in front of empty air — a blue gap between them.
+
+**Fix** (`src/effects/pieces/objects/bag3.js` only):
+- flap is a thin layer lying **on** the front (face z 0.0415, 0.0075 u out; still past the 0.040 pouch bulge so it never gets buried), height y 0.045..0.074;
+- body bevel 0.32 → 0.16, so the front face really reaches y 0.074 and the flap's top meets the bag instead of hovering over the rounded top-front corner;
+- stitch along the flap's **bottom edge only**, stopping 0.016 u short of each side, and squashed flat in z (tube r 0.0032 × 0.35): 0.0064 u wide so it still reads from the front, ~0.0007 u proud so nothing pale shows from the side; colour warmed 0xf3e2c4 → 0xe8d0a6 (thread, not white trim);
+- button moved with the flap. Still 3 draw calls, 2928 triangles, plain back.
+
+**Checks.** `object-verify`: geometry PASS (0.21 × 0.184 × 0.076 u, 3 colours over 1.5%, second 35.3%). Side view is now clean — body, strap edge-on, flap as a modest front edge. Both probes re-run (identity "a shoulder bag" 2/2, strap "yes" 2/2; note the probe needs `--recipe .cache/object/bag3/probe-recipe-{1,2}.json`, otherwise it renders the card's own `q-polish2` boxes and fails). `npm test`: 87 pass / 0 fail, content + recipe checks ok. Report updated in `plans/qwen/done/109-object-bag3.md`; committed (`11018d7b`), not pushed. No angles file was offered, so none was written.
