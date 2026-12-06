@@ -1,0 +1,25 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.4 min
+
+Done. Both commits are in on `claude/project-thread-qtx77d` (not pushed), working tree clean.
+
+## Summary
+
+I built the 待つ "to wait" scene (`q-wait2`, card w1410590) exactly as plan 071b describes, then checked and rendered it.
+
+**What I built** (`src/effects/vignettes/q-wait2.js` + the catalog line in `vcat-qw.js`):
+- One merged traffic-light mesh (`light`), three separate lamp spheres (`lampRed/Amber/Green`) whose emissive is a pure function of `v` — red → amber → green → back to red.
+- The `gal2` schoolkid at the kerb (turned −15°): two fidget hops + head shake at the red, a glance at the amber, then at the green payoff she jumps, a star `burst` pops above the light, and her left hand goes up.
+- The kit `burst` (`sparkle`) pops in and fades out.
+
+**Result: 19 of 19 goals PASS**, no whole-loop faults, no snaps. `npm test` passes (79/0), `check-piece-costs` says `0 cost mismatches`, and the motion timeline matches every plan beat.
+
+**One documented deviation:** the plan's star-burst snippet `between(v, 3.25, 0.25) * (1 - between(v, 3.85, 0.25))` passes a *duration* where `between` wants a *start/end*, so the burst never showed (goal FAILED, 18/19). Even corrected to the plan's intended 3.25→3.5 / 3.85→4.1, the burst is only ~2% at the goal's t+4.0 sample. I kept the rise at the payoff and moved the fade to 4.0→4.25 so it's full size through the goal window — that made it 19/19. Everything else is the plan's numbers verbatim. The report (`plans/qwen/done/071b-matsu-build.md`) explains this.
+
+**The only inspection fault** is the intended jump (feet 0.03u off the ground at t+3.6), which the plan calls for ("feet leave the floor on purpose").
+
+Commits:
+- `70c5801` 待つ: a schoolgirl waits at a crossing light — red, amber, then green and she jumps (plan 071)
+- `c090d81` Qwen report: 071b-matsu-build
+
+The watcher will push; I did not.
