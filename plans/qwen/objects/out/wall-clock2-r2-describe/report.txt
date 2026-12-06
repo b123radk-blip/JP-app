@@ -1,0 +1,12 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a round red wall clock with a white face, black tick marks and black hands")
+  seen: rim: thick glossy red ring forming the case, visible on all sides
+  seen: face: flat white dial recessed inside the red rim
+  seen: hour marks: twelve thick black rectangles around the dial edge, no numerals
+  seen: hands: one short thick and one long thin black hand pointing up-left and up-right (10:10), fixed in every view
+  seen: centre: small red dot at the pivot of the hands
+  seen: back: plain featureless red disc
+  seen: side: very thin disc with a small dark slot on its edge
+  odd: hands frozen at 10:10 and identical from every angle, looking painted on
+  odd: back completely featureless (no winding hole, battery cover or hanger)
+  odd: small dark notch on the rim in the side view not seen elsewhere
+  odd: highly saturated, cartoon-like colours rather than realistic

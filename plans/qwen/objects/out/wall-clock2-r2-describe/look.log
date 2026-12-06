@@ -1,0 +1,17 @@
+1. **First glance:** a round wall clock — a bright red ring with a white face, black hour marks, and two black hands.
+
+2. **Every part I can see:**
+- **Front ("as the card shows it"):** a thick, glossy red circular frame (rim) surrounding a flat white dial. Twelve thick black rectangular tick marks sit around the dial's edge like hour markers; there are no numbers. Two black hands radiate from the centre: a shorter, thicker one and a longer, thinner one, plus a small red dot at the centre pivot. The hands show roughly 10:10 (one pointing up-left, one up-right) and never move between views.
+- **Three-quarter:** the same face seen from slightly to the side; the red rim shows depth (it's a shallow round case, like a puck), and the white face is clearly recessed just inside the red ring. The hands and red centre dot are visible over the face.
+- **Side:** the object is very thin — essentially a flat disc standing on edge, red everywhere. A small dark rectangular notch or slot interrupts the red edge partway up (possibly a winding key or a mount, or just a rendering artifact). Slight red rim bulges above and below the slot suggest the case isn't perfectly uniform.
+- **Back:** a completely plain red disc — no mechanism, no numbers, no hanging hardware, no brand. Uniform matte red with slightly darker shading near the edges.
+- **From above:** the clock is tilted, showing the top of the red rim curving over the white face, with the black hands and red centre visible; the face reads as an ellipse because of the tilt.
+
+3. **Odd things:**
+- No numerals at all, just tick marks (common on clocks, but worth noting).
+- The hands are frozen in the classic 10:10 pose and identical in every angle — they look painted on rather than moving.
+- The back is completely featureless — real clocks have a winding hole, battery cover or hanger; this one has none.
+- The dark slot on the rim in the side view doesn't match anything on the other faces.
+- The face is pure white with very high contrast against the saturated red — it looks stylized/cartoonish rather than realistic.
+
+{"looks": "a round red wall clock with a white face, black tick marks and black hands", "parts": ["rim: thick glossy red ring forming the case, visible on all sides", "face: flat white dial recessed inside the red rim", "hour marks: twelve thick black rectangles around the dial edge, no numerals", "hands: one short thick and one long thin black hand pointing up-left and up-right (10:10), fixed in every view", "centre: small red dot at the pivot of the hands", "back: plain featureless red disc", "side: very thin disc with a small dark slot on its edge"], "odd": ["hands frozen at 10:10 and identical from every angle, looking painted on", "back completely featureless (no winding hole, battery cover or hanger)", "small dark notch on the rim in the side view not seen elsewhere", "highly saturated, cartoon-like colours rather than realistic"]}

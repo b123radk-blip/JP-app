@@ -1,0 +1,12 @@
+Looking at the description against the brief:
+
+- Rim: round, red, thick ring — matches (colour is named in the brief, so saturation isn't a problem).
+- Face: flat white disc, front only; back plain red — matches both the front and the "plain red disc" back requirement.
+- 12 tick marks, black rectangles — present. (No mention that 12/3/6/9 are longer, but fewer details is explicitly allowed.)
+- Hour hand: short thick black bar at 10; minute hand: long thin black bar at 2 — both present, plain bars.
+- Red centre cap — present ("small red dot at the pivot").
+- First glance: "a round red wall clock with a white face, black tick marks and black hands" — exactly the brief's What.
+
+The "odd" items are not mismatches: frozen 10:10 hands are required behaviour, a featureless back is what the brief demands, the side-view slot is just the hands seen edge-on, and the red saturation matches the brief's named colour. No clear child-visible mismatch.
+
+{"missing": [], "extra": [], "wrong": []}
