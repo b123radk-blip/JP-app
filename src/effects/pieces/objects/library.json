@@ -255,5 +255,19 @@
    0.15
   ],
   "k": 1
+ },
+ "rice-bowl": {
+  "what": "a rice bowl heaped with white rice, a pair of chopsticks laid across the top, bowl centred, chopsticks along x",
+  "size": [
+   0.117,
+   0.037,
+   0.069
+  ],
+  "real": [
+   0.22,
+   0.07,
+   0.13
+  ],
+  "k": 1
  }
 }

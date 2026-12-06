@@ -1,0 +1,20 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.3 min
+
+Done. `rice-bowl` is built, checked and committed (not pushed).
+
+**What it is now** — `src/effects/pieces/objects/rice-bowl.js`, 3 draw calls, 5136 triangles, 0.117 × 0.039 × 0.069 u resting on y = 0:
+1. bowl: lathed indigo belly (rounder curve near the foot, flaring less at the rim) on a small dark foot ring
+2. rice: lathed heap whose widest point just overhangs the lip, peaking 0.011u above the rim, with 40 squashed grain bumps
+3. chopsticks: two tapered wooden shafts along x with dark lacquered ends overhanging at -x, staggered in x and y
+
+**Five look-and-fix rounds** (each: build → check → open the picture):
+1. rice was outside the bowl's inner wall → white blob swallowed the glaze (blue fell to 8.5%); pulled the heap inside the wall
+2. bowl read as a cone/funnel (straight wall) → curved the profile
+3. heap looked like a flat layer → shorter bowl, narrower raised cap
+4. pair read as one bar from the front → staggered the sticks in x
+5. trimmed the height 0.041 → 0.039 u
+
+Last check: all 9 lines PASS, `#333366 43.7% / #ffffff 18.4% / #333333 13.3% / #cc9933 12.4%`. `npm test` ends `fail 0`, `recipe check ok`.
+
+Left open (in the report): from dead front the two chopsticks still overlap into one bar (0.025u apart in z is what makes them read at 67 px wide, wider than a real pair), and the height is 5% over the 0.037u target.
