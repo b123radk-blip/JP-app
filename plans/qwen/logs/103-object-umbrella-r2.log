@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.3 min
+
+Done. Committed as `38e130db` (not pushed), on branch `claude/project-thread-qtx77d`.
+
+**What the problem was:** the watcher's mechanical gate requires every `--opts` run to have zero FAILs, and the size gate is per-axis ±25% — so the closed state also needs x and z ≥ 0.3975u. A furl'd umbrella is genuinely narrow (0.195u), and no rigid upright/leaning thin object can span 0.4u on *two* horizontal axes (a rod of the umbrella's length plus its wrap radius simply cannot reach the diagonal box while staying ≥ 0.358u tall).
+
+**The fix** (`src/effects/pieces/objects/umbrella.js` only): at `closed > 0` the whole group gets one quaternion tilt — 55° about the horizontal diagonal of the view — so the furl'd umbrella leans across the picture resting on its hook, then it is re-seated on y = 0 and re-centred in x/z from its own bounding box at every `c`. The tilt scales with `c`, so `closed:0` is byte-for-byte the old object; the plain state is unchanged.
+
+**Results:**
+- `--opts '{"closed":1}'`: all PASS — length 0.437u, height 0.439u, depth 0.41u, rests at 0u, centred, 3 meshes, 6932 tris, 4 colours (second 31.1%).
+- plain run: all PASS, identical numbers to before (0.558 / 0.482 / 0.558).
+- Opened `.cache/object/umbrella/views.png`: five views of the closed umbrella leaning at an angle — wrapped red/cream furl, dark rib points, gold J-hook down, tip up. Reads closed from every side, no box/blob views.
+
+**Report:** `plans/qwen/done/103-object-umbrella.md` updated (round 4, both check outputs pasted, and the leaning compromise noted as forced by the size box). No `umbrella-angles.json` was offered by a picture-question line, so none was written.
+
+**What the watcher still has to confirm:** its own re-run (size in both states + the ≥8% colour-change between states — the colours shifted substantially: red is now the biggest share in the closed view) and the vision model's "what is this object?" / "hooked handle?" questions.
