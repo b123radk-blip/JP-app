@@ -204,7 +204,7 @@ async function objectProbes(obj, card, yaw, probeFile, M, round, rec, say, show 
   let ang = {}; try { if (existsSync(angFile)) ang = JSON.parse(readFileSync(angFile, 'utf8')); } catch { say(`Watcher: ${angFile} is not JSON (ignored)`); }
   mkdirSync(dir, { recursive: true });
   const base = JSON.parse(readFileSync(`content/cards/${card}.json`, 'utf8')).effect;
-  const recipe = (v, f) => { writeFileSync(f, JSON.stringify({ ...base, vignette: { type: 'object-view', name: obj, center: true, size: show, ...v } })); return f; };
+  const recipe = (v, f) => { writeFileSync(f, JSON.stringify({ ...base, vignette: { type: 'object-view', name: obj, center: true, show, ...v } })); return f; };
   const spinR = recipe({ yaw: Number(yaw), spin: true }, `${dir}/probe-recipe.json`);
   const ask = async (list, rcp, o, extra = []) => {
     writeFileSync(`${dir}/probes-now.json`, JSON.stringify(list));
