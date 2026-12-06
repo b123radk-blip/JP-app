@@ -1,0 +1,21 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+## Review: w1427900 貼る / `q-stick-up` (round 1)
+
+**Numbers (plan's key moments):**
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | `All checks: 17 of 17 PASS`, whole loop every 0.5 s `no measured faults at any moment` | pass |
+| Beats on time? | turn 45° t+0.8–1.5; note right 0.22 / away 0.29 over 1.5–2.5; chest tips in 2.33–2.67, out from 3.03; hand drops 0.45→0.27 by ~3.8; turn back 3.5–4.5; head tips 4.9–5.13 and 5.3–5.6 (the 4.9 bump); note half-size 7.15, full 7.5; hand still at rest at 6.9, moving by 7.15 | pass (every plan beat present, none >0.2 s off) |
+| Smooth / loops? | Snaps `none` (through the wrap and the strokes finishing); hand+note identical at t+7.85 and t+0.1/0.3 | pass |
+| Key thing big enough? | note 24% of the kanji (goal min 15), seat box area 4.5–5.1%, 33–35% of kanji height; wall 72%/88.8% | pass |
+| Hidden? | kanji 100%, gal2 98%, stuck note 98%; eyes 75%, face 72% (2 of 35 rays covered by her own hand) | pass |
+| Two things one blob? | note overlaps gal2 66% only while held at her chest (in front of it by design), 5% once stuck | pass |
+| Held thing right? | palm-to-note: touching at 0.4 (54 pts), 0.006 at 2.2, touching 2.7/2.9/3.5, 0.103 at 4.8 (released), 0.049 re-gripping at 7.15; `clear gal2` clean all 16 moments | pass |
+| Plan numbers kept? | note middle (0.90,0.47,0.30) → (1.12,0.47,0.01), back at the wall face (0u apart), feet 0.08u from the spot; palm x 0.75 at rest / 0.93 at press vs plan 0.745 / 0.95 — inside 0.02 | pass |
+| Code slips | code check 0 errors 0 warnings; `check-piece-costs` 718 recipes, 0 mismatches; catalog line is `VM(pdc('gal2') + 2, …)` with `['gal2']` as the plan says | pass |
+
+The three deviations from the snippet are all inside the plan's own repair paragraph and each is measured better: `slide` gated by `press` (the snippet's version put the palm at y 0.52 during the carry and would jump 0.05u at the seam, contradicting the plan's own rest row `(0.745, 0.47, 0.30)`), `toward` sideways, and `r` 0.14 (the palm still rests on the edge — 43 skin points within 0.01u over 2.7–3.3 — with nothing sinking into note or wall). The press reads as a press-then-smooth: the palm rises 0.45→0.49 over 2.5–2.9 and slides down to 0.45 by 3.3 with the bow in, the same 0.04–0.05u travel the plan's slide gives. Child test holds: paper lifted to a vertical wall, palm smoothed down its edge, hands off, it stays.
+
+{"decision": "approve", "summary": "All 17 goals pass with no faults, no snaps, a clean loop seam and every plan beat on time; the poster goes 0.22u right onto the wall, the palm presses and smooths its edge, comes off and the note stays still (0u drift) until it shrinks and pops back into her hand. The three numeric deviations from the snippet (slide gated by press, sideways toward, r 0.14) are the plan's own allowed grip repairs and measure better than the snippet.", "fixes": []}
