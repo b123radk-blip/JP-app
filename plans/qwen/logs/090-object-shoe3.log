@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.9 min
+
+Done. Committed, not pushed.
+
+**What I built** — `src/effects/pieces/objects/shoe3.js`, one merged mesh (1 draw call, 5190 tris):
+- dark wedge **sole** (heel block, toe lift), brown **upper** (low rounded toe rising to an ankle collar with a throat dip), cream **toe cap** wrapping the front on both sides, dark **opening** dome with tan padded rim on top, white **criss-cross laces** with dark eyelets over the instep.
+
+**Process** — 4 look-and-fix rounds. Round 1 caught a real bug: I called `.rotateX` on the torus after `G.torus` had already translated it, swinging the rim out to z=0.136 (depth FAIL 0.25u). Fixed rotate-then-translate; rounds 2–3 reshaped the heel, deepened the collar dip, and enlarged the opening so it shows from above/three-quarter; the last round boldened the laces (r 0.009u) since at seat size they're ~3 px lines. I opened `views.png` after every change, including the last.
+
+**Final check**: every line PASS — length 0.337u, height 0.143u, depth 0.125u, rests on y=0, centred, 1 dc ≤ 3, 6 colours showing with the second at 38%.
+
+**Also wrote** `plans/qwen/objects/out/shoe3-angles.json` (`"its laces show"`: yaw 30, tilt 40) and the report at `plans/qwen/done/090-object-shoe3.md`.
+
+**What still looks wrong** (in the report): the end-on view is a boxy wall (a slab can't taper the heel — no viewing angle a person uses depends on it), and the opening is subtle from the card view, hidden behind the collar edge as on a real shoe.
