@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.2 min
+
+Done. Plan 074b (撮る, card w1298790, scene `q-photo2`) is built, checked and committed — not pushed, per the rules.
+
+**What I built** (`src/effects/vignettes/q-photo2.js` + the catalog line in `vcat-qw.js`): the man raises his chunky camera with both hands at its sides, aims it at the girl, a white-gold star flash pops at the lens at 3.45–4.15, she throws both hands up 0.49u at the flash with her feet planted, he lowers the camera, and everything is back at the t = 0 pose by t = 7.
+
+**Four numbers in the plan's kit-call code didn't run as written; I fixed them inside the plan's own code** (detailed in the report):
+1. Every x needed `B.maxX +` — the plan's x is from the word's right edge, the effect group's origin is the kanji's middle (the blockout adds `B.maxX` too). Without it the scene sat 0.74u left and the girl covered the word.
+2. The plan's `between(v, at, dur)` calls are dur-style; the repo's `between(v0, start, end)` ran them backwards, so the camera never moved. Converted to the plan's beat seconds.
+3. `handTo`/`grip`/`alive look` take **world** points and the effect group has a world transform — every IK target now goes through `group.localToWorld` (q-shower's pattern). Before this, all the grips silently missed.
+4. The flash holds full size to t+4.0 (the plan's shrink at 3.95 failed its own `big: flash` goal at t+4), and the grip radius went 0.13→0.14u — the plan's own fix hint for the right fist grazing the camera at t+5.5.
+
+**Rounds:** 15/23 → 20/23 → **23 of 23 PASS**, no snaps, no whole-loop faults. `npm test` fail 0, `0 cost mismatches`, inspect exit 0 with 9/9 goals. The motion timeline matches every plan beat, and the seat/renders confirm a child reads it: camera up, flash at the lens, her hands up.
+
+One note left for Opus in the report: her hands-up targets read slightly more like "reaching toward the flash" than "thrown up in delight" from the seat — goals pass, but the targets are his to raise if he wants a more joyful read.
