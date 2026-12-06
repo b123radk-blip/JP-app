@@ -1,9 +1,34 @@
-// wall-clock2: made by the object task 105-object-wall-clock2.md (replace this stub)
+// wall-clock2: a round wall clock, face toward +z, showing ten past ten (task 105). Real 0.3 x 0.3 x 0.05 m = 0.159u
+// across, resting on y = 0, centred on x. One draw call: grey case, red rim torus, white face disc, 12 black tick marks
+// (12/3/6/9 twice as long), a thick hour bar pointing at 10 and a thin minute bar pointing at 2, red centre cap.
+// opts.h (0-12) and opts.m (0-60) turn the hands; default 10:10.
 import * as THREE from 'three';
 import { solidProp } from '../kit-rig.js';
 import { G } from '../shape-kit.js';
-import { S, P, decal } from '../object-parts.js';
+
+const RED = 0xd92b2b, WHITE = 0xf7f5f0, BLACK = 0x17181c;
 
 export default function build(u, opts = {}) {
-  return solidProp([[G.box(0.3 * u, 0.1 * u, 0.1 * u, 0, 0.05 * u, 0), 0x888888]]);
+  const L = (x) => x * u;
+  const h = opts.h ?? 10, m = opts.m ?? 10;
+  const CY = L(0.0795), R = L(0.0795);                       // centre height, outer radius
+  const aH = -(((h % 12) + m / 60) / 12) * Math.PI * 2;      // clockwise from 12
+  const aM = -(m / 60) * Math.PI * 2;
+  // case (red disc, the back is plain red), rim (red torus), face (white disc, front only)
+  const case_ = G.cyl(R * 0.95, R * 0.95, L(0.014), 0, CY, 0, Math.PI / 2, 0, 0, 24);
+  const rim = G.torus(R * 0.9, L(0.008), Math.PI * 2, 0, CY, L(0.002));
+  const face = G.cyl(R * 0.875, R * 0.875, L(0.003), 0, CY, L(0.0095), Math.PI / 2, 0, 0, 24);
+  // 12 ticks: i = 0 at 12 o'clock, quarter hours twice as long; outer end near the face edge
+  const ticks = [];
+  for (let i = 0; i < 12; i++) {
+    const long = i % 3 === 0, len = L(long ? 0.021 : 0.010), rMid = R * (long ? 0.71 : 0.75);
+    const g = G.box(L(0.0075), len, L(0.0028)).translate(0, rMid, L(0.0125)).rotateZ((i / 12) * Math.PI * 2);
+    ticks.push(g.translate(0, CY, 0));
+  }
+  // hands: plain bars from the centre, slightly past it, standing out of the face
+  const bar = (w, len, z, a) => G.box(w, len + L(0.007), L(0.0035)).translate(0, len / 2 - L(0.003), z).rotateZ(a).translate(0, CY, 0);
+  const hour = bar(L(0.010), R * 0.5, L(0.0155), aH), minute = bar(L(0.0065), R * 0.85, L(0.019), aM);
+  const cap = G.sphere(L(0.0075), 0, CY, L(0.021), 1, 1, 0.55);
+  return solidProp([[case_, RED], [rim, RED], [face, WHITE], ...ticks.map((g) => [g, BLACK]),
+    [hour, BLACK], [minute, BLACK], [cap, RED]], 0.42, { roughness: 0.4 });
 }
