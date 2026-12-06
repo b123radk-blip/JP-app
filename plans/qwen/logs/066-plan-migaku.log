@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.4 min
+
+Done. Both commits are in, nothing pushed.
+
+**What the plan is:** a girl (`gal3`) beside the word bends over a big brown shoe on a little wooden stand, rubs it with a white cloth in three short back-and-forth strokes; the shoe's material then lerps dull → glossy and three golden sparkles pop and rise over it while she nods; the shine fades and the sparkles pop out so the loop closes on its start. A child reads it as "rub a dull thing → it shines", and it looks like nothing else in the batch (no sweeping, no wall-poster, no set-down, nothing worn).
+
+**Files** (committed as `Qwen plans 磨く (task 066)`):
+- `plans/qwen/qplans/066-migaku/plan.md` — story, differentiation, prop table with the checked numbers, beat table, kit calls with the same seconds, goals/checks notes, commit line
+- `plans/qwen/qplans/066-migaku/layout.json` — blockout (stand, shoe, cloth, gal3 with bows + chained hand reaches, three sparkle bursts)
+- `plans/qwen/qplans/066-migaku/goals.json` — 13 goals + the 4 realism/motion lines
+
+**Checks:**
+- `plan-lint`: 0 errors, 0 warnings
+- `plan_check`: **17 of 17 PASS**, every reach OK (0.21–0.28u against her 0.28u arm), no snaps, loop closes, whole-loop fault list empty; seat.jpg reads at 1.6/3.2/5.0
+- Five layout rounds to get there: the reach check measures from the unbowed shoulder, so the shoe had to come up onto a 0.20 stand with a 0.35 bow rather than sit on a low stool or floor
+
+**Report:** `plans/qwen/done/066-plan-migaku.md`, committed as `Qwen report: 066-plan-migaku`. It flags the two judgement calls a builder must not "fix" (the `rests` window 5–8 because the support scan reads a hand near the shoe as "held", and the `strokes` len 0.08–0.45 because the walk-in legs merge with the stroke legs) and what could still look unnatural (short 0.08u strokes may read subtle; the fallback is the bow riding each stroke).
