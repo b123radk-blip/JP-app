@@ -34,3 +34,48 @@ picture question: ## Picture questions: 0 of 1 PASS (the word hidden; a model th
   PASS strap: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/bag3-r1-view2/probe-1.png)
 ```
 picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 2)
+## Round 2: Qwen fixes the bag3
+pi (basalt): 0 after 0.8 min.
+```
+## Object bag3: length 0.21u (x), height 0.184u (y), depth 0.083u (z); 3 meshes (draw calls), 2928 triangles; about 68 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #cc9966 51.1%, #663333 40.7%, #ffcccc 8%, #ffcc66 0.3%
+Colours from the back: #cc9966 86.5%, #663333 13.5%
+
+  PASS has something to see: 3 meshes
+  PASS length about 0.212u: 0.21u
+  PASS height about 0.159u: 0.184u
+  PASS depth about 0.08u: 0.083u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0.008u
+  PASS draw calls at most 3: 3
+  PASS triangles at most 8000: 2928
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 40.7%
+
+Pictures: .cache/object/bag3/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS identity: answered "a shoulder bag" all 2 times, choices shuffled (plans/qwen/objects/out/bag3-r2-view1/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS strap: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/bag3-r2-view2/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 2)
+```
+## Describe it: FAIL (a fresh model described the five views without the brief: "small tan handbag with dark brown arched handle")
+  seen: body: puffy rounded pill shape, light tan, lower half
+  seen: flap: dark chocolate-brown panel over the front top with cream trim along its lower edge and corners
+  seen: clasp: tiny gold dot centred on the flap
+  seen: handle: thin dark-brown arch rising from the top corners with a gap under it
+  seen: side: narrow profile with a small pale lump near the top
+  seen: back: plain smooth tan with no detail
+  odd: handle has no attachment hardware at the corners
+  odd: blank back vs detailed front
+  odd: small unexplained pale shape at the side
+  odd: no bottom seam or feet; it floats
+  FAIL has what a real one doesn't: a small pale lump near the top on the side
+```
+Describe it: FAIL (a fresh model described the five views without the brief: "small tan handbag with dark brown arched handle")
