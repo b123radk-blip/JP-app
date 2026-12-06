@@ -23,10 +23,11 @@ jump and the raised hand say "it's my turn now", the stillness before it says "I
 - **The lamps touch the housing's face.** They are spheres sitting tangent to the front plate (z 0.475 against a face at
   0.405): sunk any deeper and `inspect` reports SUNK INTO, further out and they float. A slightly odd "lens on a
   plate" look at a distance, but it is the only arrangement that passes the fault scan.
-- **`plan_check`'s goal list cannot measure the two `looks` goals** — `inspect.mjs` does not know the goal and prints
-  "unknown goal", which the report takes for a FAIL (the plan.md Goals section says how to check them for real:
-  `scripts/motion.mjs`, which gives 11 of 11 PASS, face 6° off lampRed and 11° off lampGreen against a 30° limit).
-  If the built scene's glance ever reads as too small, raise the `lookK` terms, not the goal's `deg`.
+- **The head turn toward a lamp is measured, not guessed** (round 2): `looks` is a motion goal, and the fix was in
+  `scripts/lib/goals.mjs` — its `motionGoal` filter now includes `g.looks`, so `inspect.mjs` skips the goal instead of
+  printing "unknown goal" and `plan_check` takes the PASS line `scripts/motion.mjs` writes (face 6° off lampRed and
+  11° off lampGreen against a 30° limit). If the built scene's glance ever reads as too small, raise the `lookK` terms,
+  not the goal's `deg`.
 - **The burst is the payoff and it is small** (8% of the kanji at t+3.5 against a 5% goal): it is deliberately above the
   housing rather than in front of the green lamp, because a burst in front of the lamp covers the lamp the learner is
   looking at (that is what the first plan_check run measured: the green lamp FAILed its `big` goal at 3.9% with the
@@ -39,13 +40,20 @@ jump and the raised hand say "it's my turn now", the stillness before it says "I
 
 - `node scripts/plan-lint.mjs plans/qwen/qplans/071-matsu/plan.md`: `plan-lint: 0 errors, 0 warnings`
 - `node scripts/plan-check.mjs w1410590 plans/qwen/qplans/071-matsu/layout.json --goals plans/qwen/qplans/071-matsu/goals.json`:
-  `## Goals the layout can check: 17 of 19 PASS` — the two FAILs are the `looks` goals above ("unknown goal", not a
-  measured failure); `## Faults measured over the whole loop: no measured faults at any moment`; the reach line
-  `gal2 left hand -> [0.86, 0.58, 0.24] (t 3.5-4.9, at t+4.2): 0.18u from the shoulder, arm 0.23u; OK`;
-  `PASS moves smoothly: no snaps, the loop ends where it starts`.
+  `## Goals the layout can check: 19 of 19 PASS`; `## Faults measured over the whole loop: no measured faults at any
+  moment`; the reach line `gal2 left hand -> [0.86, 0.58, 0.24] (t 3.5-4.9, at t+4.2): 0.18u from the shoulder, arm
+  0.23u; OK`; `PASS moves smoothly: no snaps, the loop ends where it starts`.
 - `node scripts/motion.mjs w1410590 … --goals … --loop 7` (the layout's own effect): `Motion goals 11 of 11 PASS`.
+
+## Rounds
+
+- Round 1: wrote plan.md, goals.json (13 goals), layout.json; 17 of 19 PASS with the two `looks` goals FAILing as
+  "unknown goal" in inspect's report.
+- Round 2 (the watcher's FAIL): the plan, goals and layout needed no change — `looks` is a motion goal and the bug was
+  the `motionGoal` filter in `scripts/lib/goals.mjs` leaving it out, so inspect judged it static. Fixed the filter;
+  plan-lint 0 errors, plan-check **19 of 19 PASS**.
 
 ## Files
 
-- `plans/qwen/qplans/071-matsu/plan.md`, `goals.json` (12 goals), `layout.json` (loop 7, 2 people-free props: the merged
+- `plans/qwen/qplans/071-matsu/plan.md`, `goals.json` (13 goals), `layout.json` (loop 7, 2 people-free props: the merged
   light and the burst, gal2 at TEEN).

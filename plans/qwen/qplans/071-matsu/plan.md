@@ -164,19 +164,19 @@ step(t) {
 
 - The goals are in `plans/qwen/qplans/071-matsu/goals.json`; the checked layout is
   `plans/qwen/qplans/071-matsu/layout.json`. `plan-lint` gives **0 errors, 0 warnings**, and `plan_check` gives
-  **no fault at any moment, no snap, the reach OK (0.18u of a 0.23u arm)** and every goal it can measure PASS except the
-  two `looks` ones, which it cannot measure (see below). The numbers the goals were taken from:
+  **19 of 19 PASS, no fault at any moment, no snap, the reach OK (0.18u of a 0.23u arm)**. The numbers the goals
+  were taken from:
   - the light shows **46%** of the kanji (goal ≥ 15); the green lamp **6%** (goal ≥ 5); the star burst **8%** at t+3.5
     (goal ≥ 5);
   - her hips stay **0.28u** from the light (goal ≥ 0.05); she drifts **0u / 0°** while the light is red (goal ≤ 0.03 / 5°);
   - the fidget hop lifts her **0.02u** at 1.35–1.53 (goal ≥ 0.01), the joyful one **0.03u** at 3.3–3.62 (goal ≥ 0.02);
   - she is **100%** visible and the word **100%** visible; nothing passes into her or into the light at any of the 28
     moments; her joints and the alive rule pass.
-- **The two `looks` goals show FAIL in `plan_check`'s goal list and that is a bug in its report, not in the plan**: it
-  takes the first line any checker wrote for a goal, and `inspect.mjs` does not know `looks` (it prints "unknown goal"),
-  while `scripts/motion.mjs` does. Run `node scripts/motion.mjs w1410590 --recipe <the layout's effect> --goals
-  plans/qwen/qplans/071-matsu/goals.json --loop 7`: it gives **11 of 11 PASS**, her face **6°** off lampRed and **11°**
-  off lampGreen (both need ≤ 30°). `check_goals` on the built scene checks them properly.
+- **The two `looks` goals are measured by the motion check, not by inspect**: `looks` is a motion goal
+  (`scripts/lib/body.mjs`'s `looksGoal`, run by `scripts/motion.mjs`), and `scripts/lib/goals.mjs`'s `motionGoal` now
+  includes it, so `inspect.mjs` skips it instead of printing "unknown goal". `plan_check` therefore reports them as
+  PASS: her face is **6°** off lampRed and **11°** off lampGreen (both need ≤ 30°); `scripts/motion.mjs` alone gives
+  **11 of 11 PASS**. `check_goals` on the built scene checks them properly.
 - After every change: `check_goals` with card w1410590, goals `plans/qwen/qplans/071-matsu/goals.json`, loop 7.
 - The `moves up` goals are the two jumps; `still` is "she does not walk off while the light is red"; the `looks` goals
   are her watching the red lamp and the green lamp (the kit turns the head *and* a little of the chest toward a `look`
