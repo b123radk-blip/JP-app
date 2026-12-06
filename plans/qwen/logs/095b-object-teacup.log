@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.3 min
+
+Done. Same picture as before the comment-only edit — the object reads as a cup of green tea in all five views.
+
+**What I built** (`src/effects/pieces/objects/teacup.js`, the only file changed):
+- **Mesh 1 — the cup** (2 draw-call budget used by 1): two `G.lathe`s sharing a ring — indigo glaze wall from the foot ring up a nearly straight yunomi flare, then the pale rim section kicking out over the lip and folding down the inside so the rim shows its thickness (pale rim 0xf0e7d2 over indigo glaze 0x3d4f7c).
+- **Mesh 2 — the tea + foot:** dark foot ring under the base, and green tea (0x74b13c) poured to the brim, tipped 0.03 rad so its surface crests the lip and shows from front, side and back.
+- **Mesh 3 — steam** (`opts.steam: 1`): two thin tapering white wisps climbing out of the tea.
+
+**Rounds of look-and-fix (4, picture opened each time):** stub's tilted tea read as a green blob over the rim → flower-pot wall and black-peg foot straightened → tea under the lip showed only 0.9% (the card camera looks slightly *up* at a card this small) → tea poured to the brim crests the lip (7-8%) → a domed surface read worse and was reverted → tilt cut to 0.03 rad so the back shows 6.1% too → steam rebuilt from fat blobs to thin rising curls, trimmed to stay inside the height tolerance.
+
+**Checks (last run, real lines):** all PASS — 0.039 x 0.05 x 0.04 u, 2 meshes / 800 tris plain, 3 meshes / 2080 tris with steam, rests on y = 0, 4-5 colours showing (second 24.7%). `npm test`: 87 pass / 0 fail, content and recipe checks ok.
+
+**Left open (in the report):** the steam is stubby because the 25% height tolerance caps it at 0.058 u; the tea is a flat disc rather than a meniscus; the dark foot ring reads close to a shadow gap from the front.
+
+Committed as `b6e1f78a` (object) and `3ede49fd` (report). Not pushed. Nobody has tested this in a headset — the watcher's picture questions are the real check.
