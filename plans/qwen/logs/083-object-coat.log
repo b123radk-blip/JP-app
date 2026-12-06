@@ -1,0 +1,9 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.7 min
+
+Done. Committed as `87a4750` (not pushed).
+
+**Summary:**
+- Built `src/effects/pieces/objects/coat.js`: a hanging red coat — torso + sleeve slabs (1 draw call), maroon lapel chevron / sleeve seams / cuffs / pockets / front + back opening seams / strap-and-loop (1), gold buttons (1). 3 draw calls, 5 colours, 0.369 × 0.458 × 0.093 u, rests on y = 0 — all PASS.
+- Three look-and-fix rounds: (1) sleeves blended into the torso → widened the sleeve bulge, dark seam tubes, strap joining the loop; (2) hunched shoulders + featureless back → wider shoulder tips, centre back seam; (3) views read as a coat from front, three-quarter and back.
+- Report at `plans/qwen/done/083-object-coat.md`. Only known weakness: the side view is plain (faithful to a flat-hung coat), and sleeve separation from a steep side angle relies on shading.
