@@ -32,7 +32,7 @@ function shower3(ctx, spec, stage) {
   const who = actor('gal2', ADULT * u);
   const pipe = OBJECTS['shower-column'](u); pipe.name = 'pipe';
   pipe.position.set(X(0.75), floor, 0.05 * u); pipe.rotation.y = -99 * DEG;  // its arm reaches over the girl toward -x
-  const water = many(DROP(0.05 * u, 0x8fd4ff), 30, 0.5); water.name = 'water'; water.userData.flies = true;
+  const water = many(DROP(0.9 * u, 0xbfe9ff), 30, 0.6); water.name = 'water'; water.userData.flies = true;   // drops of ~0.023u, brighter than the plan's 0x8fd4ff: the plan's 0.05 u made sub-pixel drops, the seat must see the fall
   const puddle = solidProp([[G.cyl(0.16 * u, 0.16 * u, 0.018 * u, 0, 0.009 * u, 0), 0x5aa7c4]], 0.4); puddle.name = 'puddle';
   puddle.position.set(X(0.5), floor, 0.02 * u);                            // under where the water lands
   const flash = burst(u, { s: 0.05, color: 0x9ad8ff });                     // the switch-on flash at the head
@@ -58,8 +58,8 @@ function shower3(ctx, spec, stage) {
       who.turn('Head', 0.1 * sh - 0.15 * k2, 0, 0);                         // head tucks at the cold, tips back while enjoying it
       // 0.8-3.5 both hands rise toward the head, wide of her face so the water and her eyes stay clear; a little wider
       // and higher while she enjoys it (2.6-3.5)
-      who.handTo('R', W(0.3 - 0.06 * k2, 0.86 + 0.05 * k2, 0.09, vR), k1);
-      who.handTo('L', W(0.68 + 0.06 * k2, 0.86 + 0.05 * k2, 0.1, vL), k1);
+      who.handTo('R', W(0.27 - 0.05 * k2, 0.72 + 0.05 * k2, 0.11, vR), k1);
+      who.handTo('L', W(0.72 + 0.05 * k2, 0.72 + 0.05 * k2, 0.12, vL), k1);
       // 3.5-4.7 she washes her hair: hands at her head sides, elbows out, small scrub circles
       const k3 = inOut(v, 3.5, 0.4, 4.3, 0.4), sc = 0.01 * k3;
       who.handTo('R', W(0.42 + Math.sin(v * 8) * sc, 0.72 + Math.cos(v * 8) * sc, 0, vR), k3, { out: 0.9, down: 0.5 });
@@ -81,7 +81,7 @@ function shower3(ctx, spec, stage) {
       const wf = between(v, 1.6, 1.7) * (1 - between(v, 5.4, 5.6));        // on at the switch (the flash covers it), off by 5.6
       for (let i = 0; i < 30; i++) {
         const f = ((v / 0.55 + rand(i, 1)) % 1 + 1) % 1;
-        water.set(i, X(0.56 + (rand(i, 0) - 0.5) * 0.08), floor + (1.05 - 1.03 * f) * u, (-0.02 + (rand(i, 2) - 0.5) * 0.04) * u, 0.9 * wf);
+        water.set(i, X(0.56 + (rand(i, 0) - 0.5) * 0.08), floor + (1.05 - 1.03 * f) * u, (-0.02 + (rand(i, 2) - 0.5) * 0.04) * u, 1.15 * wf);
       }
       water.commit();
       pop(flash, bump(v, 1.6, 0.3), X(0.573), floor + 1.05 * u, -0.02 * u); // at the head, gone by 1.9
