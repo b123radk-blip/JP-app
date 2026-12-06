@@ -1,0 +1,135 @@
+# Inspection of card w1410590
+
+## Goals: 6 of 6 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the dog shows big: 14 moments, e.g. t+0: shows 29% as big as the kanji (needs ≥ 8)
+  PASS the bus shows big when it pulls up (t+4.3 to t+5.7): 3 moments, e.g. t+4.5: shows 38% as big as the kanji (needs ≥ 6)
+  PASS the learner sees the dog: 14 moments, e.g. t+0: 100% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 14 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the learner sees the bus at the stop (t+4.3 to t+5.7): 3 moments, e.g. t+4.5: 84% visible (needs ≥ 70)
+  PASS nothing passes through the dog: 14 moments, e.g. t+0: nothing passes into it
+
+## The whole loop, every 0.5 s from t+0 to t+6.5 (numbers only; the T ids differ from moment to moment)
+
+  - t+3 to t+6.5 (worst at t+3): mesh red #d8402f: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.06u)
+  - t+3 to t+6.5 (worst at t+3): mesh white/black #cfe6f2/#24262b: SUNK INTO mesh red #d8402f (gap -0.25u)
+
+## t+0.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model shiba: size 0.16 x 0.45 x 0.61, centre [0.4, 0.23, 0.16], bottom 0, top 0.45
+  T2 mesh sign (grey/blue #8a8f98/#2a6adb): size 0.2 x 0.65 x 0.05, centre [0.75, 0.32, 0.06], bottom 0, top 0.65
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model shiba: touches the ground line (bottom of the kanji)
+  T2 mesh sign (grey/blue #8a8f98/#2a6adb): touches the ground line (bottom of the kanji)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model shiba: 100% visible; shows 29% as big as the kanji
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+3.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model shiba: size 0.16 x 0.45 x 0.61, centre [0.4, 0.23, 0.16], bottom 0, top 0.45
+  T2 mesh sign (grey/blue #8a8f98/#2a6adb): size 0.2 x 0.65 x 0.05, centre [0.75, 0.32, 0.06], bottom 0, top 0.65
+  T3 mesh red #d8402f: size 0.56 x 0.19 x 0.17, centre [1.12, 0.15, -0.18], bottom 0.06, top 0.25
+  T4 mesh white/black #cfe6f2/#24262b: size 0.58 x 0.25 x 0.2, centre [1.12, 0.13, -0.18], bottom 0, top 0.25
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model shiba: touches the ground line (bottom of the kanji)
+  T2 mesh sign (grey/blue #8a8f98/#2a6adb): touches the ground line (bottom of the kanji)
+  T3 mesh red #d8402f: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.06u)
+  T4 mesh white/black #cfe6f2/#24262b: SUNK INTO T3 mesh red #d8402f (gap -0.25u)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model shiba: 100% visible; shows 29% as big as the kanji
+  the bus2 (1 piece): 94% visible (6% behind other things (props, labels)); shows 43% as big as the kanji; its top turned -4° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T3 mesh red #d8402f: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.06u)
+  - T4 mesh white/black #cfe6f2/#24262b: SUNK INTO T3 mesh red #d8402f (gap -0.25u)
+
+## t+4.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model shiba: size 0.16 x 0.45 x 0.61, centre [0.51, 0.23, 0.16], bottom 0, top 0.45
+  T2 mesh sign (grey/blue #8a8f98/#2a6adb): size 0.2 x 0.65 x 0.05, centre [0.75, 0.32, 0.06], bottom 0, top 0.65
+  T3 mesh red #d8402f: size 0.56 x 0.19 x 0.17, centre [0.95, 0.15, -0.18], bottom 0.06, top 0.25
+  T4 mesh white/black #cfe6f2/#24262b: size 0.58 x 0.25 x 0.2, centre [0.95, 0.13, -0.18], bottom 0, top 0.25
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model shiba: touches the ground line (bottom of the kanji)
+  T2 mesh sign (grey/blue #8a8f98/#2a6adb): touches the ground line (bottom of the kanji)
+  T3 mesh red #d8402f: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.06u)
+  T4 mesh white/black #cfe6f2/#24262b: SUNK INTO T3 mesh red #d8402f (gap -0.25u)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model shiba: 100% visible; shows 29% as big as the kanji
+  the bus2 (1 piece): 84% visible (8% behind other things (props, labels), 8% behind T1 model shiba); shows 38% as big as the kanji; its top turned -4° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T3 mesh red #d8402f: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.06u)
+  - T4 mesh white/black #cfe6f2/#24262b: SUNK INTO T3 mesh red #d8402f (gap -0.25u)
+
+## t+5.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model shiba: size 0.16 x 0.45 x 0.61, centre [0.4, 0.23, 0.16], bottom 0, top 0.45
+  T2 mesh sign (grey/blue #8a8f98/#2a6adb): size 0.2 x 0.65 x 0.05, centre [0.75, 0.32, 0.06], bottom 0, top 0.65
+  T3 mesh red #d8402f: size 0.56 x 0.19 x 0.17, centre [0.95, 0.15, -0.18], bottom 0.06, top 0.25
+  T4 mesh white/black #cfe6f2/#24262b: size 0.58 x 0.25 x 0.2, centre [0.95, 0.13, -0.18], bottom 0, top 0.25
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model shiba: touches the ground line (bottom of the kanji)
+  T2 mesh sign (grey/blue #8a8f98/#2a6adb): touches the ground line (bottom of the kanji)
+  T3 mesh red #d8402f: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.06u)
+  T4 mesh white/black #cfe6f2/#24262b: SUNK INTO T3 mesh red #d8402f (gap -0.25u)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model shiba: 100% visible; shows 29% as big as the kanji
+  the bus2 (1 piece): 92% visible (8% behind other things (props, labels)); shows 42% as big as the kanji; its top turned -4° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T3 mesh red #d8402f: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.06u)
+  - T4 mesh white/black #cfe6f2/#24262b: SUNK INTO T3 mesh red #d8402f (gap -0.25u)
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/091b-matsu-build/overview.jpg
+    1. the whole scene from front, t+0.5 (t0.5-scene-front.jpg)
+    2. the whole scene from right, t+0.5 (t0.5-scene-right.jpg)
+    3. what the learner sees, t+0.5 (t0.5-learner.jpg)
+    4. the whole scene from front, t+3.5 (t3.5-scene-front.jpg)
+    5. the whole scene from right, t+3.5 (t3.5-scene-right.jpg)
+    6. what the learner sees, t+3.5 (t3.5-learner.jpg)
+    7. the whole scene from front, t+4.5 (t4.5-scene-front.jpg)
+    8. the whole scene from right, t+4.5 (t4.5-scene-right.jpg)
+    9. what the learner sees, t+4.5 (t4.5-learner.jpg)
+    10. the whole scene from front, t+5.5 (t5.5-scene-front.jpg)
+    11. the whole scene from right, t+5.5 (t5.5-scene-right.jpg)
+    12. what the learner sees, t+5.5 (t5.5-learner.jpg)
+  plans/qwen/renders/091b-matsu-build/faults.jpg
+    1. fault 1 from front (t+3.5): T3 mesh red #d8402f: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.06u) (fault1-front-t3.5.jpg)
+    2. fault 1 from right (t+3.5): T3 mesh red #d8402f: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.06u) (fault1-right-t3.5.jpg)
+    3. fault 2 from front (t+3.5): T4 mesh white/black #cfe6f2/#24262b: SUNK INTO T3 mesh red #d8402f (gap -0.25u) (fault2-front-t3.5.jpg)
+    4. fault 2 from right (t+3.5): T4 mesh white/black #cfe6f2/#24262b: SUNK INTO T3 mesh red #d8402f (gap -0.25u) (fault2-right-t3.5.jpg)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1410590 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
