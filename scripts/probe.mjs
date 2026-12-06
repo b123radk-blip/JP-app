@@ -15,7 +15,8 @@
 //     "choices": ["a bus", "nothing arrives", "a dog", "a train"], "answer": "a bus", "t": [1.5, 4, 6.5] }
 //   (t a list: a strip, the moments in order, numbered 1, 2, 3 on the picture.) Never put the card's word or meaning in
 //   the question; choices are things a child might really think it is, the answer one of them.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, rmSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
 import { spawn, execSync } from 'node:child_process';
 import { launch, serve, watchPage } from './lib/browser.mjs';
 
@@ -39,24 +40,25 @@ if (arg('--scene')) {
 }
 const { base, server } = await serve(), browser = await launch();
 const pics = [];
+let fatal = null;
 try {
-  const page = await browser.newPage({ viewport: { width: 900, height: 720 }, deviceScaleFactor: 2 }), why = watchPage(page);
+  // seat pixels (deviceScaleFactor 1): what the learner really gets, not a blow-up of it
+  const page = await browser.newPage({ viewport: { width: 900, height: 720 }, deviceScaleFactor: 1 }), why = watchPage(page);
   await page.goto(`${base}?preview=1&cards=${id}&card=${id}&t=0${recipe ? `&recipe=${encodeURIComponent(JSON.stringify(recipe))}` : ''}`);
-  await page.waitForFunction((i) => window.__app?.ready === true && window.__app.info().player?.id === i, id, { timeout: 90000 })
-    .catch((e) => { console.log(why(`card ${id} never got ready: ${e.message}`)); process.exit(2); });
-  await page.evaluate(() => { window.__app.app.screen.update = () => {}; for (const e of document.querySelectorAll('#ui, #footer')) e.style.display = 'none'; });
-  const end = await page.evaluate(() => window.__app.info().player.strokesEnd);
-  const shot = async (dt, file) => {
-    const clip = await page.evaluate(async (t) => {
+  const ready = await page.waitForFunction((i) => window.__app?.ready === true && window.__app.info().player?.id === i, id, { timeout: 90000 })
+    .then(() => true, (e) => { fatal = why(`card ${id} never got ready: ${e.message}`); return false; });
+  if (ready) {
+    await page.evaluate(() => { window.__app.app.screen.update = () => {}; for (const e of document.querySelectorAll('#ui, #footer')) e.style.display = 'none'; });
+    const end = await page.evaluate(() => window.__app.info().player.strokesEnd);
+    // where the scene's shown meshes land on the screen at one moment (word, label, story panel and buttons hidden)
+    const measure = (dt) => page.evaluate(async (t) => {
       const THREE = await import('three');
       const app = window.__app, { kit } = app.app; app.seek(t);
       const vg = kit.scene.getObjectByName('vignette'); if (!vg) return { error: 'this card has no scene' };
-      // the word, the label, the story panel and the buttons out of the picture; the sky, the ground and the scene stay
       let card = vg; while (card.parent && !card.parent.children.some((c) => c.name === 'meaning')) card = card.parent;
       for (const c of card.parent?.children ?? []) if (c !== card) c.visible = false;
       kit.scene.traverse((o) => { if (o.name === 'glyph' || /^preview-|^exit$/.test(o.name)) o.visible = false; });
       kit.scene.updateMatrixWorld(true);
-      // crop: the scene's shown meshes, projected, padded
       const W = innerWidth, H = innerHeight, xs = [], ys = [], v = new THREE.Vector3(), box = new THREE.Box3();
       const shown = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
       vg.traverse((o) => {
@@ -67,28 +69,37 @@ try {
           xs.push((v.x + 1) / 2 * W); ys.push((1 - v.y) / 2 * H);
         }
       });
-      kit.renderer.render(kit.scene, kit.camera);
       if (!xs.length) return { error: 'nothing of the scene shows' };
-      const x0 = Math.max(0, Math.min(...xs)), x1 = Math.min(W, Math.max(...xs)), y0 = Math.max(0, Math.min(...ys)), y1 = Math.min(H, Math.max(...ys));
-      const pad = 0.08 * Math.max(x1 - x0, y1 - y0), x = Math.max(0, x0 - pad), y = Math.max(0, y0 - pad);
-      return { x, y, width: Math.min(W, x1 + pad) - x, height: Math.min(H, y1 + pad) - y };
+      return { x0: Math.max(0, Math.min(...xs)), x1: Math.min(W, Math.max(...xs)), y0: Math.max(0, Math.min(...ys)), y1: Math.min(H, Math.max(...ys)), W, H };
     }, end + dt);
-    if (clip.error) { console.log(`ERROR: ${clip.error}`); process.exit(2); }
-    await page.waitForTimeout(50);
-    return (await page.screenshot({ clip, type: 'png' })).toString('base64');
-  };
-  for (const [i, p] of probes.entries()) {
-    if (bad[i]) { pics.push(null); continue; }
-    const ts = [p.t].flat(), imgs = [];
-    for (const t of ts) imgs.push(await shot(t, null));
-    // one picture: the moments side by side, numbered in order (no other text on it)
-    const sheet = await browser.newPage({ viewport: { width: 400 * ts.length, height: 400 } });
-    await sheet.setContent(`<body style="margin:0;background:#222;display:flex;gap:6px">${imgs.map((b, k) => `<div style="position:relative;flex:1"><img src="data:image/png;base64,${b}" style="width:100%;display:block">${ts.length > 1 ? `<span style="position:absolute;left:6px;top:4px;color:#fff;background:#000a;font:bold 22px sans-serif;padding:0 6px">${k + 1}</span>` : ''}</div>`).join('')}</body>`);
-    const file = `${OUT}/probe-${i + 1}.png`;
-    await sheet.screenshot({ path: file, fullPage: true }); await sheet.close();
-    pics.push(file);
+    for (const [i, p] of probes.entries()) {
+      if (bad[i] || fatal) { pics.push(null); continue; }
+      const ts = [p.t].flat(), boxes = [];
+      for (const t of ts) { const b = await measure(t); if (b.error) { fatal = b.error; break; } boxes.push(b); }
+      if (fatal) { pics.push(null); continue; }
+      // ONE square crop for every moment (the union of the boxes, padded): each moment at the same scale and place
+      const { W, H } = boxes[0], x0 = Math.min(...boxes.map((b) => b.x0)), x1 = Math.max(...boxes.map((b) => b.x1));
+      const y0 = Math.min(...boxes.map((b) => b.y0)), y1 = Math.max(...boxes.map((b) => b.y1));
+      const side = Math.min(W, H, Math.max(64, Math.ceil(Math.max(x1 - x0, y1 - y0) * 1.2))), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      const clip = { x: Math.max(0, Math.min(W - side, Math.floor(cx - side / 2))), y: Math.max(0, Math.min(H - side, Math.floor(cy - side / 2))), width: side, height: side };
+      const imgs = [];
+      for (const t of ts) {
+        await page.evaluate((tt) => { const a = window.__app; a.seek(tt); a.app.kit.renderer.render(a.app.kit.scene, a.app.kit.camera); }, end + t);
+        await page.waitForTimeout(30);
+        imgs.push((await page.screenshot({ clip, type: 'png' })).toString('base64'));
+      }
+      // one picture, the moments side by side, numbered in order (no other text); a tile is the seat crop, shown at
+      // least 224 px (the model's eye needs that many pixels; enlarging adds no detail the seat does not have)
+      const tile = Math.max(224, side), gap = 6;
+      const sheet = await browser.newPage({ viewport: { width: tile * ts.length + gap * (ts.length - 1), height: tile } });
+      await sheet.setContent(`<body style="margin:0;background:#222;display:flex;gap:${gap}px">${imgs.map((b, k) => `<div style="position:relative;width:${tile}px;height:${tile}px;flex:none"><img src="data:image/png;base64,${b}" style="width:${tile}px;height:${tile}px;display:block">${ts.length > 1 ? `<span style="position:absolute;left:4px;top:2px;color:#fff;background:#000a;font:bold 16px sans-serif;padding:0 4px">${k + 1}</span>` : ''}</div>`).join('')}</body>`);
+      const file = `${OUT}/probe-${i + 1}.png`;
+      await sheet.screenshot({ path: file }); await sheet.close();
+      pics.push(file);
+    }
   }
 } finally { await browser.close(); server?.close?.(); }
+if (fatal) { console.log(`ERROR: ${fatal}`); process.exit(2); }
 
 // ---- 2. the questions, to a model that sees only the picture
 const seeded = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; };
@@ -126,9 +137,14 @@ if (!has('--dry')) {
   if (!M) { console.log(`no model ${key} in scripts/qwen-models.json`); process.exit(2); }
   const flags = M.pi.split(' ').filter(Boolean), th = arg('--thinking');
   if (th) { const i = flags.indexOf('--thinking'); if (i >= 0) flags[i + 1] = th; else flags.push('--thinking', th); }
-  ask = async (text, tag) => {
-    const pf = `${OUT}/${tag}.prompt.md`; writeFileSync(pf, text);
-    const r = await run(process.env.PI_CMD || 'pi', [...flags, '--session-dir', `.cache/pi-sessions/probe-${id}-${tag}`, '-p', `@${pf}`, 'Go.'], 5 * 60000);
+  // the model sees a copy of the picture under a random name and a fresh session each time: no file name, folder or
+  // earlier answer can tell it what the thing is (the out folder is named after the object or the scene)
+  ask = async (p, opts, tag, img) => {
+    const tok = randomBytes(6).toString('hex'), anon = `.cache/probe-anon/img-${tok}.png`, sess = `.cache/probe-anon/session-${tok}`;
+    mkdirSync('.cache/probe-anon', { recursive: true }); copyFileSync(img, anon);
+    const pf = `.cache/probe-anon/prompt-${tok}.md`, text = prompt(p, anon, opts); writeFileSync(pf, text); writeFileSync(`${OUT}/${tag}.prompt.md`, text);
+    const r = await run(process.env.PI_CMD || 'pi', [...flags, '--session-dir', sess, '-p', `@${pf}`, 'Go.'], 5 * 60000);
+    for (const f of [anon, pf, sess]) rmSync(f, { recursive: true, force: true });
     writeFileSync(`${OUT}/${tag}.log`, r.out);
     if (/ECONNREFUSED|fetch failed|Connection error/i.test(r.out) && !lastJson(r.out)) return { error: 'the model server is not answering' };
     return lastJson(r.out) ?? { error: r.timedOut ? 'timed out' : 'no JSON answer' };
@@ -143,15 +159,21 @@ for (const [i, p] of probes.entries()) {
   for (let k = 0; k < ASKS; k++) {
     const opts = [...shuffle(p.choices, r), 'unclear: I cannot tell from the picture'];
     if (k && opts.slice(0, -1).join() === got[k - 1]?.order) opts.splice(0, opts.length - 1, ...[...opts.slice(0, -1)].reverse());
-    const v = await ask(prompt(p, pics[i].replace(/\\/g, '/'), opts), `p${i + 1}-a${k + 1}`);
+    const v = await ask(p, opts, `p${i + 1}-a${k + 1}`, pics[i]);
     if (v.error) { got.push({ said: `(${v.error})`, ok: false, why: '' }); if (/not answering/.test(v.error)) { console.log(`ERROR: ${v.error} (start the model server)`); process.exit(2); } continue; }
-    const idx = L.indexOf(String(v.answer).trim().toUpperCase()[0]), said = opts[idx] ?? `(${v.answer})`;
+    // the choice's own words, or its letter alone ("B", "(B)", "B."), or the letter with that choice's words ("B. a shoe");
+    // anything else is no answer ("a brick" is not A)
+    const raw = String(v.answer ?? '').trim(), norm = (x) => x.toLowerCase().replace(/[.\s]+$/, '').trim();
+    let idx = opts.findIndex((o) => norm(o) === norm(raw));
+    const lt = raw.match(/^\(?([A-Pa-p])\)?[.):]?\s*(.*)$/);
+    if (idx < 0 && lt) { const k = L.indexOf(lt[1].toUpperCase()); if (k < opts.length && (!lt[2] || norm(lt[2]) === norm(opts[k]))) idx = k; }
+    const said = opts[idx] ?? `(not a choice: ${raw})`;
     got.push({ said, ok: said === p.answer, why: v.why ?? '', order: opts.slice(0, -1).join() });
   }
   const ok = got.length > 0 && got.every((x) => x.ok);
   const say = got.map((x) => `"${x.said}"${x.why ? ` (${String(x.why).slice(0, 160)})` : ''}`).join('; then ');
   res.push([ok, label, ok ? `answered "${p.answer}" ${got.length === 1 ? 'once' : `all ${got.length} times`}, choices shuffled (${pics[i]})`
-    : `asked "${p.probe}" with the word hidden, the model said ${say}; wanted "${p.answer}" (look at ${pics[i]}: make the ${p.answer.replace(/^(a|an|the) /, '')} unmistakable from the learner's seat: its outline, its size, what it does, then run probe again)`]);
+    : `asked "${p.probe}" with the word hidden, the model said ${say}; wanted "${p.answer}" (look at ${pics[i]}: ${/^(yes|no)$/i.test(p.answer) ? `at the learner's seat this does not show (${label}): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows` : `make the ${p.answer.replace(/^(a|an|the) /, '')} unmistakable from the learner's seat: its outline, its size, what it does`}, then run probe again)`]);
 }
 const out = [`## Picture questions: ${res.filter((x) => x[0]).length} of ${res.length} PASS (the word hidden; a model that sees only the picture)`, '', ...res.map(([ok, l, w]) => `  ${ok ? 'PASS' : 'FAIL'} ${l}: ${w}`), ''];
 console.log(out.join('\n'));

@@ -42,7 +42,8 @@ export function mergeColored(list) {
   return out;
 }
 // one static prop: [[geometry, colour], ...] -> a mesh (1 draw call)
-export const solidProp = (list, glow) => { const m = new THREE.Mesh(mergeColored(list), kitMaterial(glow)); m.frustumCulled = false; return m; };
+// extra: material options, e.g. { roughness: 0.85 } for cloth and wood, { roughness: 0.2, metalness: 0.3 } for glass and metal
+export const solidProp = (list, glow, extra) => { const m = new THREE.Mesh(mergeColored(list), kitMaterial(glow, extra)); m.frustumCulled = false; return m; };
 
 // A bone rig. bones: [{ name, parent?, at? (0..1 along the parent, default its end), off? [x,y,z] (extra offset in the
 // parent's space), rest? [rx,ry,rz], len, r (segment radius; 0 = no segment), r2? (radius at the far end), color,

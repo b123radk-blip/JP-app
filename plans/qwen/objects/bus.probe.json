@@ -4,16 +4,29 @@
   "probe": "What is this object?",
   "choices": [
    "a bus",
-   "a car",
-   "a house",
-   "a box",
-   "a fridge"
+   "a van",
+   "a train carriage",
+   "a shipping container",
+   "a house"
   ],
   "answer": "a bus",
   "t": [
    0.05,
-   0.9,
-   2.0
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "windows on both long sides",
+  "probe": "The pictures show the same vehicle from its two long sides. Are there windows along the long side in BOTH pictures?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "t": [
+   0.05,
+   4.0
   ]
  }
 ]

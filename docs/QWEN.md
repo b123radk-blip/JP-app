@@ -116,6 +116,20 @@ moments), twice with the choices reordered; both must give the planned answer. P
 watcher asks them once every measured goal passes, and a wrong answer goes back to the builder like a failing goal.
 A queue file with `Task: probe` and lines `Probe: <card> [scene] <probes.json>` asks them of finished cards (no builder);
 `Wait: all` makes a task wait until nothing else is left in the queue.
+The model gets a copy of the picture under a random name in a fresh session (folder names such as `shoe-r1` or
+`q-polish` gave the answer away before 2026-12-06), at seat pixels (one square crop shared by every moment, at least
+224 px a tile), and its answer counts only as a letter or a choice's own words. Yes/no questions about a thing's tells
+("can you see laces?") are probes with the choices `yes` and `no`.
+
+## Object tasks (2026-12-06)
+
+`Task: object` makes ONE thing for the library `src/effects/pieces/objects/` (lines Object, Card, Size, Budget, Yaw,
+Probe, Opts). `scripts/object-check.mjs <name>` measures it (size, resting, centred, draw calls, at most 8000
+triangles, the colours that really show: each colour's share of its pixels, drawn flat, as the card shows it and from
+the back; `--opts '{"on":1}'` for a state) and draws `.cache/object/<name>/views.png`. Parts kit
+`src/effects/pieces/object-parts.js`: outlines `S.poly S.roundRect S.arch`, `P.row P.mirror P.wheel P.laces`, `decal`
+(a painted face). The watcher fails a round in which Qwen did not open views.png after its last change, checks `Opts`
+(must pass and change at least 8% of the look), then asks the probe file's questions with the object turning.
 
 ## Numbers instead of pictures (2026-12-04)
 
