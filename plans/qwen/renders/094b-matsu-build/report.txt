@@ -1,0 +1,92 @@
+# Inspection of card w1410590
+
+## Goals: 8 of 8 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the bus that comes shows big (t+4.6 to t+6.3): 4 moments, e.g. t+5: shows 51% as big as the kanji (needs ≥ 15)
+  PASS the learner sees her: 18 moments, e.g. t+0: 100% visible (needs ≥ 85)
+  PASS the learner sees the word: 18 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS she stays at the stop while she waits (t+0.2 to t+3.4): 7 moments, e.g. t+0.5: at [0.02, -0.01, -0.06] from 0.28,0.28,-0.08
+  PASS she lifts her hand to look at her watch (t+1.3 to t+2.3): 3 moments, e.g. t+1.5: at [0.04, -0.09, 0.26] from gal2 right shoulder
+  PASS her right hand goes up beside her head (t+5.2 to t+6.2): 3 moments, e.g. t+5.5: at [-0.05, 0.2, 0.16] from gal2 right shoulder
+  PASS her left hand goes up beside her head too (t+5.4 to t+6.1): 3 moments, e.g. t+5.5: at [0.09, 0.24, -0.04] from gal2 left shoulder
+  PASS nothing passes into her: 18 moments, e.g. t+0: nothing passes into it
+
+## The whole loop, every 0.5 s from t+0 to t+7.5 (numbers only; the T ids differ from moment to moment)
+
+  no measured faults at any moment
+
+## t+1.8 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.49 x 0.91 x 0.59, centre [0.35, 0.45, -0.03], bottom 0, top 0.91
+  T2 mesh road (dark brown #474d57): size 1.2 x 0.06 x 0.3, centre [1.1, 0.03, 0.28], bottom 0, top 0.06
+  T3 mesh grey #8b95a1: size 0.04 x 0.46 x 0.04, centre [0.62, 0.23, -0.12], bottom 0, top 0.46
+  T4 mesh blue #2f6fb5: size 0.18 x 0.11 x 0.06, centre [0.62, 0.51, -0.1], bottom 0.46, top 0.57
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh road (dark brown #474d57): touches the ground line (bottom of the kanji)
+  T3 mesh grey #8b95a1: touches the ground line (bottom of the kanji)
+  T4 mesh blue #2f6fb5: is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.26,0.45,0.16]: nearest own body part right shoulder 0.28u away; nearest other thing T4 mesh blue #2f6fb5 0.36u away
+  T1 model gal2 left hand at [0.41,0.27,-0.24]: nearest own body part left knee 0.15u away; nearest other thing T3 mesh grey #8b95a1 0.21u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 100% visible; shows 80% as big as the kanji
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+5.6 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.47 x 0.94 x 0.47, centre [0.31, 0.47, -0.1], bottom 0, top 0.94
+  T2 mesh road (dark brown #474d57): size 1.2 x 0.06 x 0.3, centre [1.1, 0.03, 0.28], bottom 0, top 0.06
+  T3 mesh grey #8b95a1: size 0.04 x 0.46 x 0.04, centre [0.62, 0.23, -0.12], bottom 0, top 0.46
+  T4 mesh blue #2f6fb5: size 0.18 x 0.11 x 0.06, centre [0.62, 0.51, -0.1], bottom 0.46, top 0.57
+  T5 mesh bus (red #d8402f): size 0.54 x 0.18 x 0.16, centre [1.05, 0.21, 0.28], bottom 0.11, top 0.3
+  T6 mesh bus (white/black #cfe6f2/#24262b): size 0.56 x 0.24 x 0.19, centre [1.05, 0.18, 0.28], bottom 0.06, top 0.3
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh road (dark brown #474d57): touches the ground line (bottom of the kanji)
+  T3 mesh grey #8b95a1: touches the ground line (bottom of the kanji)
+  T4 mesh blue #2f6fb5: is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T5 mesh bus (red #d8402f): in the air on purpose (an effect: a star, a heart)
+  T6 mesh bus (white/black #cfe6f2/#24262b): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.16,0.75,0.08]: nearest own body part right shoulder 0.26u away; nearest other thing T4 mesh blue #2f6fb5 0.44u away
+  T1 model gal2 left hand at [0.44,0.78,-0.26]: nearest own body part head (middle) 0.19u away; nearest other thing T4 mesh blue #2f6fb5 0.26u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 100% visible; shows 79% as big as the kanji
+  the bus (1 piece): 100% visible; shows 51% as big as the kanji; its top turned -5° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/094b-matsu-build/overview.jpg
+    1. the whole scene from front, t+1.8 (t1.8-scene-front.jpg)
+    2. the whole scene from right, t+1.8 (t1.8-scene-right.jpg)
+    3. what the learner sees, t+1.8 (t1.8-learner.jpg)
+    4. the whole scene from front, t+5.6 (t5.6-scene-front.jpg)
+    5. the whole scene from right, t+5.6 (t5.6-scene-right.jpg)
+    6. what the learner sees, t+5.6 (t5.6-learner.jpg)
+  plans/qwen/renders/094b-matsu-build/held.jpg
+    1. mesh blue #2f6fb5: is on model gal2 (worn or held: check it sits right in the close-ups) (from front, t+1.8) (held-1-front-t1.8.jpg)
+    2. mesh blue #2f6fb5: is on model gal2 (worn or held: check it sits right in the close-ups) (from left, t+1.8) (held-2-left-t1.8.jpg)
+    3. mesh blue #2f6fb5: is on model gal2 (worn or held: check it sits right in the close-ups) (from right, t+1.8) (held-3-right-t1.8.jpg)
+  (no fault close-ups: no measured faults)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1410590 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
