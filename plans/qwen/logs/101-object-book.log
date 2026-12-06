@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.3 min
+
+Done. Summary of what I built:
+
+**`src/effects/pieces/objects/book.js`** — a hardback book, 1 draw call in both states:
+- **Shut:** crimson cover (rounded slabs, slightly smaller than the pages), darker round spine at -x with two gold bands, pale cream page block standing proud at the fore edge and top (so the pale edges show at seat size), and a gold title frame on the front cover so the gold tell shows from the card view.
+- **Open (`opts.open`):** a spread facing the learner — two white page panels with five dark text lines each, hinged on a central gold spine, with the halves tented 0.17 rad toward the viewer so the open state keeps its depth (the door's picture-book cheat, keeping every state inside the 0.08 × 0.117 × 0.016 u box, since the size check runs on both states).
+
+**Rounds (3 look-and-fix):**
+1. Bands stuck out like hinge knuckles → slimmed.
+2. Gold dropped under the colour floor shut + open state failed size (0.154 × 0.004) → added the title frame, rebuilt open as a tented spread.
+3. Text lines were buried inside the page slabs (z bug) → moved proud of the page fronts.
+
+**Final checks:** all PASS in both states (shut: 0.084 × 0.117 × 0.019, 1 mesh, 3 colours with second at 14.5%; open: 0.085 × 0.112 × 0.012, 4 colours). `npm test` clean. Committed both the object and the report (`plans/qwen/done/101-object-book.md`), not pushed.
+
+What's left (in the report): the page-top overhang is an exaggeration that reads slightly slab-like from above, the spine bands could still read as tabs from dead front, and intermediate open values weren't visually checked.
