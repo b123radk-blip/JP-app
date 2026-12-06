@@ -56,15 +56,15 @@ Body turn: 0° faces the learner, **+° turns her toward +x** (so −45° turns 
 | s | what happens | where things end up |
 |---|---|---|
 | 0.0 – 0.9 | `Idle`: she stands facing the learner and looks at you, the camera held out at her chest in her right hand, her left hand at her side | camera `(0.68, 0.70, 0.16)` turn 0 pitch 12; right hand `(0.68, 0.52, 0.16)` (just under it, clear of its box), left hand `(0.90, 0.53, 0.10)`; the dog stands still at +20° |
-| 0.9 – 1.3 | her left hand comes up under the camera and her right hand slides round to its side: two hands on it | hands `(0.66, 0.55, 0.10)` and `(0.77, 0.60, 0.11)` |
-| 0.9 – 1.7 | **she turns to the dog and raises the camera to her eye**: her body turns 0° → −45°, the camera swings up and tips down (pitch 12° → 38°, y 0.70 → 0.76) | camera `(0.673, 0.76, 0.051)` turn −45 pitch 38 — the lens line passes over the dog's back at `(0.42, 0.48, 0.30)` |
+| 0.9 – 1.7 | **she turns to the dog and raises the camera to her eye**: her body turns 0° → −45°, the camera swings up and tips down (pitch 12° → 38°, y 0.70 → 0.76); her right hand slides round to its side while her **left hand stays at her side** — the camera is fully aimed before the left hand comes up, so no hand ever crosses a swinging camera | camera `(0.673, 0.76, 0.051)` turn −45 pitch 38 — the lens line passes over the dog's back at `(0.42, 0.48, 0.30)`; right hand `(0.638, 0.578, 0.016)` on its side |
+| 1.7 – 2.1 | **her left hand cups it from under**: it rises from her side to the camera's underside only once the camera is still at her eye | left hand `(0.71, 0.578, 0.086)`, palm on the underside |
 | 1.7 – 3.0 | **she holds it steady and aims**: nothing moves but a breath (a goal checks the camera is still) | — |
-| 3.0 – 3.35 | **the click**: her right thumb presses — the camera dips 0.025 and comes back, both hands with it | camera back at `(0.673, 0.76, 0.051)` |
+| 3.0 – 3.35 | **the click**: her right thumb presses — the camera dips 0.025 and comes back, **both hands dip with it** (right `(0.636, 0.556, 0.016)`, left `(0.708, 0.556, 0.086)` over 3.0 – 3.15), so the camera never sinks towards a still palm | camera back at `(0.673, 0.76, 0.051)` |
 | 3.30 – 3.70 | **the flash**: `pop(flash, ...)` — the burst scales 0 → 1 → 0 at the lens's front (`bump(v, 3.3, 0.4)`) | the flash is out of sight outside 3.30 – 3.70 |
 | 3.5 – 5.6 | **the dog is pleased**: its clip goes `idle` → `dance` at 3.5 and back to `idle` at 5.6 (`poseBlend` over 0.25 s, never a hard switch); it turns from +20° to +70° (to look at her) between 3.8 and 4.6 and back between 5.0 and 5.6 | the dog never leaves its spot on the ground |
 | 3.66 – 4.4 | **the photograph appears**: `pop(photo, ...)` at `(0.38, 0.86, 0.30)`, then it drifts up 0.07 to y 0.93 by 5.0 and stays | — |
 | 4.4 – 5.8 | `Idle`, she keeps the camera at her eye and looks at the dog; the print hangs above the dog | — |
-| 5.8 – 6.6 | **she lowers the camera and turns back to the learner**: her left hand comes off the camera and eases back to her side (0.90, 0.53, 0.10), the body turns −45° → 0°, the camera swings back down to `(0.68, 0.70, 0.16)` pitch 12 with her right hand under it (0.68, 0.52, 0.16) | — |
+| 5.8 – 6.6 | **she lowers the camera and turns back to the learner**: her left hand comes off the camera at 5.8 and eases back to her side (0.90, 0.53, 0.10), the body turns −45° → 0°, the camera swings back down to `(0.68, 0.70, 0.16)` pitch 12 with her right hand under it (0.68, 0.52, 0.16) | — |
 | 6.5 – 6.9 | **the print shrinks away** where it is (`pop` 1 → 0); it stays out of sight 6.9 – 8.0 (it is out of sight at t = 0 too, so the loop closes) | — |
 | 6.9 – 8.0 | `Idle` exactly as at the start: the camera at her chest facing the learner, her right hand under it | — |
 
@@ -88,11 +88,13 @@ step(t) {
   camera.position.set(lerp(0.68, 0.673, k) * u, (lerp(0.70, 0.76, k) - press) * u, lerp(0.16, 0.051, k) * u);
   camera.rotation.set(lerp(12, 38, k) * D, lerp(0, -45, k) * D, 0);
   // her hands: `grip` puts the palm's surface against the camera and never inside it. The right hand takes it from under
-  // at rest and rides its side while she aims; the left comes up under it at 0.9 and drops away at 5.8.
+  // at rest and rides its side while she aims; the left cups under it at 1.7 — only once the camera is still at her eye,
+  // so it never crosses a swinging camera — dips with it on the click, and drops away at 5.8. Both grips follow the
+  // camera's live middle every frame, so the hands dip and come back with the press by themselves.
   const mid = camera.position.clone(), toward = mid.clone().sub(a.at('chest')).normalize();
   const R = 0.06 * u;
   a.grip('R', mid, toward, R, 1);                                                      // on it the whole loop
-  a.grip('L', mid, toward, R, between(v, 0.9, 1.3) * (1 - between(v, 5.8, 6.4)));
+  a.grip('L', mid, toward, R, between(v, 1.7, 2.1) * (1 - between(v, 5.8, 6.4)));
   // the flash and the print
   pop(flash, between(v, 3.3, 3.45) * (1 - between(v, 3.55, 3.7)), 0.60 * u, 0.68 * u, 0.12 * u);
   const shown = between(v, 3.66, 4.0) * (1 - between(v, 6.5, 6.9));
@@ -122,18 +124,20 @@ step(t) {
   `node scripts/inspect.mjs w1298790 --goals plans/qwen/qplans/064-toru/goals.json --loop 8 --times 0.5,1.5,3.4,4.5
   --out plans/qwen/renders/064-toru` and `node scripts/orbit.mjs w1298790 --times 0.5,2.5,4.5 --out
   plans/qwen/renders/064-toru.jpg`.
-- **What the blockout cannot show, and what the builder must do.** On the blockout each hand is a *point* that reaches a
-  place, so `gal3 PASSES INTO camera` shows up there: a point hand parked where its palm touches a slanted camera puts
-  some of its skin inside the camera's box — and a `touches` goal (skin within 0.01u of the surface) and a `clear` goal
-  (no skin point inside the box) cannot both hold for one hand and one prop, and `plan-lint` will not let a `clear` goal
-  cover only part of the loop ("a fist inside a held thing shows up exactly while it is held"). So this plan carries the
-  three `touches` goals on the camera and **no `clear gal3` goal** — the hands are on the camera for most of the loop.
-  What the blockout therefore still lists is `gal3 PASSES INTO camera` at t 1.25 – 1.5 and t 3.25 (13 skin points near
-  FistL): the left hand arriving on the slanted camera and the thumb's press, i.e. the blockout's point hands, not the
-  built pose. `clear dog` is kept (whole loop, PASS). The built scene must not: `a.grip` rests the palm's **surface** on the
-  camera, so after building the whole-loop fault list must have **no** `gal3 PASSES INTO camera` line at any moment. If
-  one shows, `measure` her hands and the camera (`what: "gal3 right hand,left hand,camera"`) at the failing moment and
-  pull the grip out (a bigger `r`, or `toward` more from the side) — never sink the fist in — and look at `held.jpg`.
+- **How the layout keeps the hands out of the camera.** The blockout's hands are the real fist paddles reaching for a
+  place, so a hand crossing the camera while it swings, or a still palm the camera dips towards, puts skin points inside
+  it (`gal3 PASSES INTO camera`). The layout avoids both: the left hand stays at her side while the camera swings up to
+  her eye (0.9 – 1.7) and cups from under only once it is still (1.7 – 2.1), and on the click **both** hands dip with
+  the camera (3.0 – 3.15) instead of one moving and one not. The blockout's whole-loop fault list is now **empty**.
+  The plan still carries the three `touches` goals on the camera and **no `clear gal3` goal**: a `touches` goal (skin
+  within 0.02u of the surface) and a `clear` goal (no skin point inside the box) cannot both hold for one hand and one
+  prop, and `plan-lint` will not let a `clear` goal cover only part of the loop ("a fist inside a held thing shows up
+  exactly while it is held") — the hands are on the camera for most of the loop. `clear dog` is kept (whole loop,
+  PASS). The built scene must hold the same line: `a.grip` rests the palm's **surface** on the camera and follows its
+  live middle every frame, so after building the whole-loop fault list must have **no** `gal3 PASSES INTO camera` line
+  at any moment. If one shows, `measure` her hands and the camera (`what: "gal3 right hand,left hand,camera"`) at the
+  failing moment and pull the grip out (a bigger `r`, or `toward` more from the side) — never sink the fist in — and
+  look at `held.jpg`.
 - **Why no `faces` goal on the print.** `faces` measures a thing's own up axis against the learner, i.e. it is for a
   top you look down on (a pond, a table). The print stands upright with its picture on the face turned at the learner,
   so what carries it is `big` (19%) and `visible` (100%).
@@ -144,11 +148,12 @@ step(t) {
   t 0: that is on purpose — the burst pops *at the lens*, so it is meant to overlap the camera for the 0.4 s it is shown
   (3.30 – 3.70), and `flies` only silences FLOATS ABOVE, not PASSES INTO. It is hidden the rest of the loop, and in the
   built scene it is a burst, not a solid: nothing to sink into.
-- **What the plan check said (2026-06, planner round).** `node scripts/plan-check.mjs w1298790
-  plans/qwen/qplans/064-toru/layout.json --goals plans/qwen/qplans/064-toru/goals.json --times 1.5,2.5,3.4,4.5`:
-  **25 of 25 PASS**, every reach OK (0.16 – 0.26u against her 0.28u arm), **no snaps**, the loop closes, nothing slides,
-  every held move has the body in it. `plan-lint`: **0 errors**, 1 warning (the flash inside the camera's box, answered
-  above). The one line left in the fault list is the blockout's point hands inside the camera, explained above.
+- **What the plan check said (planner round 2).** `node scripts/plan-check.mjs w1298790
+  plans/qwen/qplans/064-toru/layout.json --goals plans/qwen/qplans/064-toru/goals.json --times 1.5,2.5,3.25`:
+  **25 of 25 PASS**, every reach OK (0.16 – 0.28u against her 0.28u arm), **no snaps**, the loop closes, nothing slides,
+  every held move has the body in it, and the whole-loop fault list is **empty** (round 1's `gal3 PASSES INTO camera`
+  at t 1.25 – 1.5 and 3.25 is gone: the left hand now cups after the camera is still and dips with it on the click,
+  answered above). `plan-lint`: **0 errors**, 1 warning (the flash inside the camera's box, answered above).
 - Ask at the end: would a child who has never seen 撮る guess "take a photograph" from the scene alone — a camera at her
   eye, aimed at a dog, a flash, and a picture of the dog? If the camera reads as a phone or a box, make it chunkier
   (a bigger lens and a flash unit on top) rather than moving it.

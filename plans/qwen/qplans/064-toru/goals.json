@@ -9,7 +9,7 @@
   {"goal": "she turns to the dog to aim at it", "turns": "gal3", "min": 30, "t": [0.9, 1.7]},
   {"goal": "her right hand takes the camera off her chest first", "touches": "camera", "by": "gal3 right hand", "within": 0.02, "t": [1.3, 1.8]},
   {"goal": "her right hand holds the camera by its side at her eye", "touches": "camera", "by": "gal3 right hand", "within": 0.02, "t": [1.9, 3.0]},
-  {"goal": "her left hand cups it from under too", "touches": "camera", "by": "gal3 left hand", "within": 0.02, "t": [1.9, 5.6]},
+  {"goal": "her left hand cups it from under too", "touches": "camera", "by": "gal3 left hand", "within": 0.02, "t": [2.2, 5.6]},
   {"goal": "the camera is at her eye, not out in the air", "point": "gal3 head (middle)", "near": "camera", "within": 0.24, "t": [1.9, 5.7]},
   {"goal": "the camera stays steady while she aims and holds it", "still": "camera", "max": 0.02, "maxTurn": 4, "t": [3.4, 5.7]},
   {"goal": "the dog holds still for the photograph", "still": "dog", "max": 0.01, "maxTurn": 3, "t": [1.9, 3.0]},

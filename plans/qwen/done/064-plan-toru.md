@@ -35,20 +35,32 @@ The scene is unlike every other card in the batch: no cup or table (置く), no 
 
 ## Last plan-check Goals line
 
-`## Goals the layout can check: 25 of 25 PASS` — every reach OK (0.16 – 0.26 u against her measured 0.28 u arm),
-**no snaps**, the loop closes on itself, nothing slides, every long move of the held camera has the body in it.
-`plan-lint`: **0 errors**, 1 warning (the flash burst is inside the camera's box while it is shown — on purpose, and
-answered in plan.md).
+`## Goals the layout can check: 25 of 25 PASS` — every reach OK (0.16 – 0.28 u against her measured 0.28 u arm),
+**no snaps**, the loop closes on itself, nothing slides, every long move of the held camera has the body in it, and the
+whole-loop fault list is **empty**. `plan-lint`: **0 errors**, 1 warning (the flash burst is inside the camera's box
+while it is shown — on purpose, and answered in plan.md).
+
+## Rounds
+
+- **Round 1:** wrote the plan, goals and layout; 25 of 25 PASS but the blockout listed one fault, `gal3 PASSES INTO
+  camera` at t 1.25 – 1.5 and 3.25 (13 skin points near FistL), explained but not fixed.
+- **Round 2 (the watcher's fault):** fixed it in the layout instead of only explaining it. The left hand no longer
+  crosses the camera while it swings — it stays at her side until the camera is still at her eye (reach 0 – 1.7 at her
+  side, then 1.7 – 3.0 to the cup point, arriving ~2.1) — and on the click it **dips with the camera** (3.0 – 3.15 to
+  `(0.708, 0.556, 0.086)`, like the right hand) instead of staying still under a dipping camera. The left `touches`
+  goal window moved to t 2.2 – 5.6 (reach start + ramp), and plan.md's beat table, kit-call sketch (`a.grip('L', ...,
+  between(v, 1.7, 2.1) ...)`) and notes were updated to match. plan-lint 0 errors; plan-check **25 of 25 PASS, no
+  measured faults at any moment**.
 
 ## What could still look unnatural (for the builder)
 
-1. **`gal3 PASSES INTO camera` on the blockout** at t 1.25 – 1.5 and t 3.25 (13 skin points near FistL): a blockout hand
-   is a point with a skin sphere, and a `touches` goal (skin within 0.01 u of the surface) and a `clear` goal (no skin
-   point inside the box) cannot both hold for one hand and one prop — which is also why `plan-lint` refuses a `clear`
-   goal over part of the loop, so this plan carries the three `touches` goals and no `clear gal3`. The built scene must
-   have **no** `gal3 PASSES INTO camera` line at any moment: `a.grip` rests the palm's surface on the camera. If it still
-   shows, the trick from plan 063 is the fix — carry the hand with a chain of quarter-point reaches that ride the
-   camera's side along its own path instead of one fixed point.
+1. **Hands on the camera** — the blockout's round-1 fault `gal3 PASSES INTO camera` is gone (the left hand cups only
+   after the camera is still and dips with it on the click). The plan carries the three `touches` goals and no
+   `clear gal3` because a `touches` goal (skin within 0.02 u of the surface) and a `clear` goal (no skin point inside
+   the box) cannot both hold for one hand and one prop, and `plan-lint` refuses a `clear` goal over part of the loop.
+   The built scene must keep it that way: `a.grip` rests the palm's surface on the camera and follows its live middle
+   every frame, so the fault list must stay empty after building; if a line shows, pull the grip out (bigger `r`, or
+   `toward` more from the side) — never sink the fist in — and look at `held.jpg`.
 2. **The camera must read as a camera, not a phone or a box** at 7% of the kanji's size: keep the lens sticking out and
    the flash unit on top (that is what the layout's `make` does); if it does not read, make it chunkier rather than
    moving it.
