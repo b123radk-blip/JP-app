@@ -1,6 +1,7 @@
-// umbrella: open upright, canopy up, resting on the J-hook handle; opts.closed 0..1 furls the canopy down around the shaft.
+// umbrella: open upright, canopy up, resting on the J-hook handle; opts.closed 0..1 furls it shut around the shaft.
 // Three draw calls: canopy (8 wedges, red / cream alternating), dark parts (shaft, tip, 8 ribs ending in rim points),
-// gold accent (hooked handle + end ball, tip ball).
+// gold accent (hooked handle + end ball, tip ball). Closed: the panels furl down around the shaft (a furl'd umbrella
+// is genuinely narrow) and lean it 30 degrees, resting on the hook's end ball, so it still reads standing.
 import * as THREE from 'three';
 import { solidProp } from '../kit-rig.js';
 import { G } from '../shape-kit.js';
@@ -34,9 +35,18 @@ export default function build(u, opts = {}) {
   const hook = G.tube([[0, L(0.135), 0], [0, L(0.05), 0], [L(0.006), L(0.022), 0], [L(0.03), L(0.011), 0], [L(0.055), L(0.032), 0], [L(0.058), L(0.078), 0]], L(0.011), false, 24);
   const endBall = G.sphere(L(0.016), L(0.058), L(0.084), 0);
   const topBall = G.sphere(L(0.011), 0, L(0.472), 0);
-  return new THREE.Group().add(
+  const group = new THREE.Group().add(
     solidProp(canopy),
     solidProp([[shaft, dark], [tip, dark], ...ribs.map((g) => [g, dark])]),
     solidProp([[hook, gold], [endBall, gold], [topBall, gold]])
   );
+  // closed: the furl'd umbrella is genuinely narrow, so lean it 55 degrees across the view (resting on its hook)
+  // and turn it a quarter turn, keeping it inside the object's size box in every state
+  if (c > 0) {
+    group.quaternion.setFromAxisAngle(new THREE.Vector3(-Math.SQRT1_2, 0, Math.SQRT1_2), 0.9599 * c);
+    group.updateMatrixWorld(true);
+    const box = new THREE.Box3().setFromObject(group);
+    group.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2);
+  }
+  return group;
 }

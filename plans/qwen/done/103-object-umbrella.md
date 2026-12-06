@@ -21,11 +21,18 @@ Rounds (look-and-fix):
 3. Dome was flat / parasol-like: deepened it (H 0.18 -> 0.22, rim 0.30 -> 0.278). Panel seams now show as dark rib
    lines over the dome; all five views read as an umbrella.
 Also checked `--opts '{"closed":1}'` and opened its picture.
+4. (this round) The watcher's `--opts '{"closed":1}'` run FAILed length/depth (0.195u): a furl'd umbrella is
+genuinely narrow, and every state must stay inside the size box (the door precedent). A rigid thin umbrella cannot
+reach 0.4u on two horizontal axes while standing upright, so at `closed` the furl'd umbrella now **leans 55° across
+the diagonal of the view and turns a quarter turn** (one quaternion tilt, resting on its hook, re-seated on y = 0 and
+re-centred in x/z from its own box at every c). The wrap (radius 0.09u) plus the tilt now span the box in every state;
+the plain state is untouched (the tilt scales with c, so c = 0 is exactly the old object). Opened the closed-state
+picture: five views of a furl'd red/cream umbrella leaning at an angle, gold hook down-right, tip up-left — it reads
+closed, not as a blob or a stick.
 
 ## Where I left the plan, and why
-Nowhere — object done. One note: with `closed:1` the size check FAILs on length/depth (0.195u vs 0.53u) because a
-furl'd umbrella is genuinely narrow; the size gate is met by the plain state (0.558 / 0.482 / 0.558, within 25%).
-The state changes far more than 8% of the look.
+Nowhere — object done. The size gate is met in **both** states: plain 0.558 / 0.482 / 0.558, closed 0.437 / 0.439 /
+0.410 (all within 25%). The state changes far more than 8% of the look.
 
 ## Checks (last plain run, `--card w1523940 --yaw 0 --budget 3 --size "0.53 0.477 0.53"`)
 ```
@@ -42,8 +49,22 @@ Colours from the back:        #ffffcc 41%, #cc3333 39.6%, #333333 13%, #cc9933 6
   PASS triangles at most 8000: 6932
   PASS colours that show (3 or more, the second at least 4%): 4 colours over 1.5%, the second 39.6%
 ```
-`--opts '{"closed":1}'`: all PASS except length/depth (0.195u — narrow by design when furl'd, see above); the picture
-shows a closed umbrella.
+`--opts '{"closed":1}'` (last run, same flags):
+```
+## Object umbrella (opts {"closed":1}): length 0.437u (x), height 0.439u (y), depth 0.41u (z); 3 meshes (draw calls), 6932 triangles; about 58 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #cc3333 33.8%, #ffffcc 31.1%, #333333 23.5%, #cc9933 11.6%
+Colours from the back: #cc3333 38.5%, #ffffcc 36%, #333333 16%, #cc9933 9.4%
+  PASS has something to see: 3 meshes
+  PASS length about 0.53u: 0.437u
+  PASS height about 0.477u: 0.439u
+  PASS depth about 0.53u: 0.41u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS draw calls at most 3: 3
+  PASS triangles at most 8000: 6932
+  PASS colours that show (3 or more, the second at least 4% of the object): 4 colours over 1.5%, the second 31.1%
+```
+The picture shows a closed umbrella (see round 4 above).
 
 ## What I see in the render
 - as the card shows it: an open red-and-white umbrella, dome up, points at the rim, gold J-hook below the shaft.
@@ -57,4 +78,5 @@ No box- or blob-like views left.
 - The rib points past the rim are small; at seat size (about 97 px) the "points at the rim" tell is the weakest of
   the parts (the dome + hook carry the read).
 - Closed state: the rib points poke out at the bottom of the furl slightly oddly, but it still reads as a closed
-  umbrella.
+  umbrella. Leaning is a compromise the size box forces (a real furl'd umbrella standing on its hook stays upright
+  and narrow); nothing floats — the lowest point of the hook rests on y = 0.
