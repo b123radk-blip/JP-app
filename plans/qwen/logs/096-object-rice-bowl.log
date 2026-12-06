@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.0 min
+
+Done. Committed on the current branch (not pushed).
+
+**What I built** — `src/effects/pieces/objects/rice-bowl.js`, 3 draw calls, real size, resting on y = 0:
+1. **bowl** — a 30-way lathe: foot ring, curved belly flaring to a wide shallow rim, lip folded back down the inside; indigo glaze + dark foot.
+2. **rice** — a second lathe heaped 0.013u above the rim, plus 40 squashed grain bumps in five rings standing out of it.
+3. **chopsticks** — two tapered sticks along x (0.115u, overhanging the rim each side), lacquered square ends at −x, laid a little above one another so both show at yaw 0.
+
+**Rounds** (5): first build's rice was a thin white lens and the lacquer bands read as a rolling pin → heaped higher, thinned; bowl too deep → lowered the rim; then the mound's flank poked through the bowl wall (white 39%) → pulled back inside; then at yaw 0 the two sticks superimposed into one bar → offset in y; final picture checked after the last change.
+
+**Last check** (all PASS): length 0.115u, height 0.037u, depth 0.068u, 3 meshes, 4596 tris, 5 colours over 1.5% (second 20.9%). `npm test`: 87 pass / 0 fail, content + recipe checks ok.
+
+Report at `plans/qwen/done/096-object-rice-bowl.md`, including what still looks wrong (the upper stick floats by design; the bowl is shallow because the heap must fit under 0.037u; the grain bumps look slightly like polka dots from above).
