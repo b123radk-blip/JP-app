@@ -18,3 +18,4 @@ import obj_shower_column from './shower-column.js'; OBJECTS['shower-column'] = o
 import obj_teacup from './teacup.js'; OBJECTS['teacup'] = obj_teacup;
 import obj_rice_bowl from './rice-bowl.js'; OBJECTS['rice-bowl'] = obj_rice_bowl;
 import obj_kettle from './kettle.js'; OBJECTS['kettle'] = obj_kettle;
+import obj_chair from './chair.js'; OBJECTS['chair'] = obj_chair;
