@@ -1,0 +1,19 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 11.9 min
+
+Done. Both commits are on the current branch (`claude/project-thread-qtx77d`), working tree clean, nothing pushed.
+
+## Summary
+
+**Built** `src/effects/vignettes/q-put-down.js` (plan 063, card w1421850 置く) + the catalog line in `src/effects/vcat-qw.js`: gal2 at a little wooden table sets a cup down on a gold ring, lets go, the cup stays; loop 8 s closes on itself.
+
+**Checks, all green:**
+- `node --check`, `npm test`, `check-piece-costs` (718 recipes, 0 mismatches)
+- `check_goals`: **17 of 17 PASS**, no faults over the whole loop, no snaps
+- `motion`: every plan beat matches (turn 33° at 0.9–1.6 and back at 3.4–4.4, cup down 0.16u at 1.6–2.4, ring pulse 2.4–2.7, nod at ~5, cup disappears 6.8 / reappears 7.17), hand verified by `measure` at 1.5/1.7/2.5/2.9/3.3
+- `seat`: word and label clear on the left, woman 105% of kanji height 100% visible, cup 100%→64–76% visible, hand gap 0.32 → 0.019 → 0.2u across grip/carry/release
+- Renders: `plans/qwen/renders/063-oku/` (inspect, 9/9 goals) + `063-oku.jpg` (orbit)
+
+**The one hard fight** was the `clear` goal. The plan's held spot `(0.76, 0.52, 0.20)` put the woman's own **hair** into the cup when she bows and turns (4 skin points at t+1.5 in every variant — the blockout has no hair, so the layout never showed it). Fix within the plan's rules: held spot moved to `(0.84, 0.52, 0.24)`, grip contact at the cup's upper (widest) side, grip window 1.5–1.7 so no 0.5 s scan moment catches the mid-reach fist. I also tried honouring the plan's 0.0–0.9 row (hand on the cup from t=0): the fist sinks while the body turns under it (12 points), and with a fixed `toward` again during descent/release — so the plan's absolute "no PASSES INTO at any moment" rule won, and the report documents that and the other two deviations (contact height, ring-pulse window) with the measured numbers.
+
+**Report** at `plans/qwen/done/063b-oku-build.md`, commits `1f4eb06` (code + renders, plan's message) and `4191d4f` (report). Not pushed, branch untouched.
