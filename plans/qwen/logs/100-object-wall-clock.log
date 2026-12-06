@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.8 min
+
+Done. Two commits on the current branch (not pushed):
+
+**`src/effects/pieces/objects/wall-clock.js`** — rebuilt from the stub as one `solidProp` (1 draw call, 2128 tris):
+- red rim cylinder (R 0.0795u), resting on y = 0, 0.159 × 0.159 × 0.031u (within the 25% depth limit)
+- white face with 12 black ticks (12/3/6/9 bigger), thick hour + long minute hands positioned from `opts.h`/`opts.m` (plain state 10:10), red centre cap
+- the same face mirrored to the back plus a dark winding key below the centre, so it reads from every side
+
+**Look-and-fix rounds (3, each with the picture opened):**
+1. Front/side/above read; the back was a plain red disc → mirrored face + winding key; depth then FAILed at 0.038u → pulled the face stack in, thinned the rim → 0.031u PASS.
+2. Minute hand thin at seat size → thickened both hands.
+3. All five views read; also verified `--opts '{"h":3,"m":30}'` moves the hands correctly, then re-rendered the plain state as the final picture.
+
+Final check: all 9 lines PASS; colours white 56% / red 35% / black 9% front, and 55/35/10 from the back. Report at `plans/qwen/done/100-object-wall-clock.md`. What still could be better: ticks rather than numerals, and nothing clock-like from a pure side angle (true of real clocks too).
