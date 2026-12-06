@@ -44,3 +44,40 @@ picture question: Picture questions: 2 of 2 PASS (the word hidden; a model that 
   FAIL has what a real one doesn't: side stub: a small pale-gold cylindrical protrusion on the right side near the top, attached to nothing
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "a tan rounded box with a tall arched handle, like a retro radio or handbag")
+## Round 2: Qwen fixes the bag2
+pi (basalt): 0 after 9.7 min.
+```
+## Object bag2: length 0.212u (x), height 0.16u (y), depth 0.076u (z); 3 meshes (draw calls), 2280 triangles; about 69 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #996633 71.6%, #663333 21.8%, #ffffcc 5.2%, #ffcc33 1.3%
+Colours from the back: #996633 100%
+  PASS has something to see: 3 meshes
+  PASS length about 0.212u: 0.212u
+  PASS height about 0.159u: 0.16u
+  PASS depth about 0.08u: 0.076u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0.003u
+  PASS draw calls at most 3: 3
+  PASS triangles at most 8000: 2280
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 21.8%
+```
+object-check (exit 0): 0 FAIL
+Watcher: Qwen did not open views.png after its last change
+```
+## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+  PASS reads as a bag: answered "a bag" all 2 times, choices shuffled (plans/qwen/objects/out/bag2-r2/probe-1.png)
+  PASS its tell shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/bag2-r2/probe-2.png)
+```
+picture question: Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+```
+## Describe it: PASS (a fresh model described the five views without the brief: "a brown handbag with a tall arched handle")
+  seen: body: wide soft-edged rounded rectangular box, tan brown with darker shading on lower/left edges
+  seen: front inset panel: dark rounded rectangle with thin cream border, centred on the front face
+  seen: clasp: single small round gold dot in the centre of the front panel
+  seen: handle: thin tan arched tube spanning above the top of the body, attached near both upper corners
+  seen: side profile: narrow rounded column; handle reads as a thin flat blade
+  seen: back: plain, no panel or dot
+  odd: handle is round from the front but looks paper-thin like a flat blade from the side
+  odd: no visible opening, stitching, or attachment points where the handle joins the body
+  odd: the lone gold dot on an otherwise empty outlined panel is the only decoration
+```
+Describe it: PASS (a fresh model described the five views without the brief: "a brown handbag with a tall arched handle")
