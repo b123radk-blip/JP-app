@@ -1,0 +1,46 @@
+# Loop: 107-object-bag2.md
+
+Model: basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high; repair rounds --thinking high.
+
+Started 2026-12-06T22:46:48.116Z at c396b2c.
+
+## Round 1: Qwen makes the bag2
+pi (basalt): 0 after 0.7 min.
+```
+## Object bag2: length 0.212u (x), height 0.171u (y), depth 0.084u (z); 3 meshes (draw calls), 2264 triangles; about 69 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #996633 59.9%, #663333 27.2%, #ffffcc 10.5%, #ffcc33 2.4%
+Colours from the back: #996633 100%
+  PASS has something to see: 3 meshes
+  PASS length about 0.212u: 0.212u
+  PASS height about 0.159u: 0.171u
+  PASS depth about 0.08u: 0.084u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0.007u
+  PASS draw calls at most 3: 3
+  PASS triangles at most 8000: 2264
+  PASS colours that show (3 or more, the second at least 4% of the object): 4 colours over 1.5%, the second 27.2%
+```
+object-check (exit 0): 0 FAIL
+```
+## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+  PASS reads as a bag: answered "a bag" all 2 times, choices shuffled (plans/qwen/objects/out/bag2-r1/probe-1.png)
+  PASS its tell shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/bag2-r1/probe-2.png)
+```
+picture question: Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+```
+## Describe it: FAIL (a fresh model described the five views without the brief: "a tan rounded box with a tall arched handle, like a retro radio or handbag")
+  seen: body: wide short rounded-corner box, matte tan/brown, centred in all views
+  seen: handle: thin smooth brown arch rising from the back corners over the top
+  seen: front slot: long horizontal recessed band with a cream/ivory rounded rim on the front face
+  seen: recess interior: flat darker brown panel inside the cream rim
+  seen: knob: flat yellow-gold disc centred in the front slot
+  seen: side stub: small pale-gold cylindrical protrusion on the right side near the top, no panel leading to it
+  seen: back: plain featureless rounded brown surface
+  odd: gold knob on the side with nothing it belongs to
+  odd: handle attached at the back while the front carries all details
+  odd: front opening is empty except for a lone yellow disc
+  odd: wide-shallow proportions don't match any single real object
+  FAIL looks like something else: the strap rises from the back corners over the top instead of leaving the bag's top corners
+  FAIL has what a real one doesn't: side stub: a small pale-gold cylindrical protrusion on the right side near the top, attached to nothing
+```
+Describe it: FAIL (a fresh model described the five views without the brief: "a tan rounded box with a tall arched handle, like a retro radio or handbag")
