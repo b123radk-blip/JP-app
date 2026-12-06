@@ -1,0 +1,23 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.7 min
+
+Done. Task 076 is complete and committed (not pushed):
+
+**Commits**
+- `9e7e76c Qwen plans 磨く (task 076)` — the three plan files
+- `0b8b513 Qwen report: 076-plan-migaku` — the report
+
+**Files**
+- `plans/qwen/qplans/076-migaku/plan.md` — scene `q-polish2` for 磨く (w1523940)
+- `plans/qwen/qplans/076-migaku/goals.json` — 8 goals
+- `plans/qwen/qplans/076-migaku/layout.json` — the checked blockout
+- `plans/qwen/done/076-plan-migaku.md` — the report
+
+**The scene (picked from three scored ideas, #2 wins at 11):** a magic white cloth floats onto a dusty brown shoe on a little wooden stool, scrubs it in three back-and-forth strokes along its length, flips a full 360°, and the shoe turns glossy dark under a golden sparkle burst — then everything returns to its start by t = 6 (loop 6 s). No person, so no IK, no reach faults; the word is never covered.
+
+**Checks, all clean before committing**
+- `plan_lint`: **0 errors**, 1 WARN — lint's centre-vs-centre heuristic calls the flying cloth "inside the shoe's box"; the plan explains it (cloth bottom y 0.40, shoe top y 0.38, a deliberate 0.02u rubbing gap).
+- `plan_check`: **12 of 12 PASS**, no snaps, loop closes, whole-loop faults **empty**; the shoe shows 12% (min 9), kanji 100% visible, strokes 0.10–0.20u legs, flip 360°.
+- `seat.jpg` at t+2.0 and t+4.0: word and label clear, scene right of the word in frame, cloth on the shoe then mid-flip.
+
+**Honest caveats (in the report):** the cloth moving by itself is magic by design (`flies` + `moves` userData); the three-box shoe must read as a shoe mostly by silhouette — the plan tells the builder it may round the toe without moving anything else; the gloss lerp and sparkles are plan words, not measurable goals. Nothing hit the 4-try stop.
