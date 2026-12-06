@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.2 min
+
+Done — planned as the planner, no scene code written, nothing pushed.
+
+**Files (committed, working tree clean):**
+- `plans/qwen/qplans/068-kakeru/plan.md`
+- `plans/qwen/qplans/068-kakeru/goals.json`
+- `plans/qwen/qplans/068-kakeru/layout.json`
+- `plans/qwen/done/068-plan-kakeru.md` (report)
+
+**The scene (`q-hang-up`, loop 7 s):** a woman (`gal`, ADULT) at x 0.44 carries a red coat low at her left front, turns +35° to a wooden coat rack at x 0.98 with a brass peg, lifts the coat's collar ring up over the peg's ball (0.33u up), drops it onto the peg (the collar at y 0.675, the ball above it), lets go — the coat **hangs and swings** (roll ±16° decaying about the peg, 1.7–3.9 s) while she watches and nods — then she takes hold again, lifts it off and brings it back down to the pose it started from, so the loop closes.
+
+**Checks (real output):**
+- `plan-check`: **17 of 17 PASS**, every reach OK (0.18–0.24u against a 0.28u arm), no snaps, the loop closes, nothing slides, every held move has the body in it.
+- `plan-lint`: **0 errors, 0 warnings** (the first pass had an `unheld` ERROR — the coat moved while no reach was on it; fixed by keying both hand reaches `to: "collar"`).
+
+**Honest gaps, all stated in plan.md and the report:** the hand-on-collar contact cannot be measured on a blockout (I tried three reach placements; the skin stayed 0.06–0.19u from a ring 0.032u thick, and a ring's bounding box has its hole in it so no `clear` goal can hold), so the goals measure the collar on the peg, the hand off while it hangs, the moves and the swings, and the plan makes the `grip` contact the builder's job with `measure`/`held.jpg`. The remaining plan-check faults are the coat's boxes overlapping the rack's arm and the coat hanging in the air on the peg — explained in the plan rather than tuned away.
