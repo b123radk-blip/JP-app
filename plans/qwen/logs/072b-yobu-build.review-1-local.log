@@ -1,0 +1,20 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+All checks are complete. Verdict by the rubric's table, with the real numbers:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Loop clean? | 19/19 PASS, 0 faults every 0.5 s | ✓ |
+| Beats on time? | right hand up 1.2–1.5 (plan 1.2–1.6), down 2.4–2.7; head turns 57° at 0.4–0.9, back 59° at 7.4–7.9 (the one long look window); dog left 0.21u at 2.63–4.57, turn + right 0.22u at 6.3–7.9; voice arcs pop in their windows and travel right 0.03u | ✓ all within 0.2 s |
+| Smooth / loop closes? | `Snaps: none` through the wrap and the strokes finishing | ✓ |
+| Key thing big? | dog 56.5–58.9% of the kanji's height (box area ~18.5%), burst goal 7% ≥ 5 | ✓ |
+| Hidden? | gal2 / dog / word 99–100% visible at all 16 moments | ✓ |
+| Blob? | the 40–47% box overlaps (voice2 over the dog, sparkle over her raised-arm box) are bounding-box only — sparkle renders 100% at 23.4% of the kanji's height, arcs are meant to fly to the dog's head | ✓ |
+| Eyes? | 77–78% during both calls; 50% at t+0.5 mid-look — the plan explicitly makes face-seeing no goal | ✓ |
+| Held / worn? | none (nothing held, worn or touched) | ✓ |
+| Code slips? | 0 errors, 0 warnings | ✓ |
+| Plan numbers? | feet 0.34 / 1.02, turn 270→450→270, arcs 0.54/0.68/0.82 with +0.06 drift, burst (0.80, 0.66); the drift moved from `k` to a linear rise, disclosed and justified (the ≥0.03 goal came from the layout's linear keys; total drift still 0.06u) | ✓ |
+
+The two API translations in the report (`between` argument order, the five-segment `poseBlend` chain for idle→walk→gesture→idle→walk→idle) match the plan's own words and the motion check confirms no clip switch snaps. Nothing left to fix.
+
+{"decision": "approve", "summary": "All 19 goals pass with no faults, no snaps and a clean loop; beats land within 0.2 s of the plan (hands to mouth at 1.2/5.7, trots at 2.6/6.8, burst 4.72–5.08), the dog reads at 56–59% of the kanji and the burst at 7%, and everyone is 99–100% visible. The two disclosed deviations (linear arc drift instead of k-driven, five-segment poseBlend chain) preserve the plan's numbers and goals.", "fixes": []}
