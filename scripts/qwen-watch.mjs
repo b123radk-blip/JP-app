@@ -423,12 +423,16 @@ async function planTask(name, plan, M, t0, base, rec, say) {
   if (build && md && gl && !existsSync(`${Q}/${build}`)) {
     const head = `> **Build from Qwen's own plan** (planning task ${name}${seen.length ? '; that task broke its blind' : ''}). Build it exactly as written. Do not look at any other plan, report or loop record for this card.\n\n`;
     let text = readFileSync(md, 'utf8');
-    for (const [k, v] of [['Model', M.name], ['Reviewer', 'local']]) if (!new RegExp(`^${k}:`, 'm').test(text)) text = text.replace(/^(Card:.*)$/m, `$1\n${k}: ${v}`);
+    // watcher lines go after "Card:"; a plan.md without one (094) got none of them and its build ran on the default model
+    const card0 = plan.match(/^Card:\s*(\S+)/m)?.[1] ?? plan.match(/\(card (\w+)\)/)?.[1];
+    if (!/^Card:/m.test(text) && card0) text = `Card: ${card0}\n${text}`;
+    const addLine = (t, k, v) => /^Card:/m.test(t) ? t.replace(/^(Card:.*)$/m, `$1\n${k}: ${v}`) : `${k}: ${v}\n${t}`;
+    for (const [k, v] of [['Model', M.name], ['Reviewer', 'local']]) if (!new RegExp(`^${k}:`, 'm').test(text)) text = addLine(text, k, v);
     // the plan's objects: new ones are made first (object tasks), and the build waits for them
     const of = `${dirname(md)}/objects.json`;
     let objs = []; try { if (existsSync(of)) objs = JSON.parse(readFileSync(of, 'utf8')); } catch { objs = []; }
     const waits = Array.isArray(objs) && objs.length ? queueObjects(objs, text, M, build, say) : [];
-    if (waits.length) text = text.replace(/^(Card:.*)$/m, `$1\nWait: ${waits.join(', ')}`);
+    if (waits.length) text = addLine(text, 'Wait', waits.join(', '));
     const used = Array.isArray(objs) ? objs.filter((o) => o?.name).map((o) => o.name) : [];
     const objHead = used.length ? `> **Objects:** ${used.map((n) => `\`${n}\``).join(', ')} come from the object library: \`import { OBJECTS } from '../pieces/objects/index.js'\`, then \`OBJECTS['${used[0]}'](u * scale, opts)\` gives the ready Object3D (resting on its origin, length along x, front toward +z; its parts keep their mesh names). Place, turn and move it as the layout does; never draw your own version of it, never change its file. Count its meshes in the scene's draw calls.\n\n` : '';
     writeFileSync(`${Q}/${build}`, head + objHead + text);

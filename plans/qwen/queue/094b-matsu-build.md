@@ -1,3 +1,6 @@
+Card: w1410590
+Model: basalt
+Reviewer: local
 > **Build from Qwen's own plan** (planning task 094-plan-matsu.md; that task broke its blind). Build it exactly as written. Do not look at any other plan, report or loop record for this card.
 
 > **Objects:** `bus2` come from the object library: `import { OBJECTS } from '../pieces/objects/index.js'`, then `OBJECTS['bus2'](u * scale, opts)` gives the ready Object3D (resting on its origin, length along x, front toward +z; its parts keep their mesh names). Place, turn and move it as the layout does; never draw your own version of it, never change its file. Count its meshes in the scene's draw calls.
