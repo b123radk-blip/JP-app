@@ -108,7 +108,7 @@ const fixPrompt = (name, round, why, plan = '') => `Read plans/qwen/README.md (y
 // the watcher's own checks, after Qwen stops: npm test, then the goals (numbers only)
 // A planning task (a queue file with "Task: plan"): Qwen writes a plan, goals and a layout for a card, as Opus does
 // (plans/haiku/PLANNING.md), and checks them with plan-check; nobody builds anything. Output: the files the task names.
-const planTaskPrompt = (name) => `Read plans/qwen/README.md (your standing rules), then the skill plan-a-card (how to plan, the checks, and the kit facts plans got wrong before), then the task plans/qwen/queue/${name}, and do exactly what it says: you are the planner this time, not the builder. Write no scene code. Work in the skill's four stages (story and beats; layout checked with the tool plan_check; goals from the checked numbers; code notes), each checked before the next. Try any kit call you are unsure of with the tool kit_try. Before you commit, the tool plan_lint must show 0 errors and plan_check no FAIL, no TOO FAR reach, no snap. Finish with the files the task asks for, committed. Do not push.\n`;
+const planTaskPrompt = (name, minutes = 30) => `Read plans/qwen/README.md (your standing rules), then the skill plan-a-card (how to plan, the checks, and the kit facts plans got wrong before), then the task plans/qwen/queue/${name}, and do exactly what it says: you are the planner this time, not the builder. Write no scene code. Work in the skill's four stages (story and beats; layout checked with the tool plan_check; goals from the checked numbers; code notes), each checked before the next. Try any kit call you are unsure of with the tool kit_try. Before you commit, the tool plan_lint must show 0 errors and plan_check no FAIL, no TOO FAR reach, no snap. You have about ${minutes} minutes: write every output file early (rough is fine) and commit, then improve them; if one goal still fails after 4 tries of the same kind, stop tuning it and say in plan.md what fails and why. Finish with the files the task asks for, committed. Do not push.\n`;
 const planFixPrompt = (name, why) => `Round 2 of the planning task plans/qwen/queue/${name} (read it again; the skill plan-a-card too). The watcher checked your files and found these problems:\n\n${why}\n\nFix the plan, goals and layout (all three must keep agreeing), run plan-lint and plan-check again until plan-lint shows 0 errors and plan-check no FAIL, update your report, and commit. Write no scene code. Do not push.\n`;
 // files a blind task may not open: each "Blind:" pattern (a regular expression) against every path or command Qwen used
 function peeks(sd, plan, own = '') {
@@ -124,7 +124,7 @@ function peeks(sd, plan, own = '') {
 }
 async function planTask(name, plan, M, t0, base, rec, say) {
   say('## Qwen plans');
-  let r = await runPi(name, 1, planTaskPrompt(name), M.first, M);
+  let r = await runPi(name, 1, planTaskPrompt(name, Math.round(M.first / 60000)), M.first, M);
   if (r.code !== 0 && r.ms < 3 * 60000 && /ECONNREFUSED|ECONNRESET|Connection error|fetch failed|ENOTFOUND/i.test(r.out)) { try { git(`reset -q --hard ${base}`); } catch {} return SERVER_DOWN; }
   mkdirSync(L, { recursive: true }); mkdirSync(D, { recursive: true }); mkdirSync(LOOP, { recursive: true });
   const status = r.timedOut ? 'timed out' : r.code ?? r.signal ?? r.error;

@@ -7,6 +7,9 @@ description: Plan a card's scene for a builder (plan.md, goals.json, layout.json
 
 A plan is done when a builder who reads only it builds a scene that reads at a glance and passes every goal.
 Work in 4 stages. Finish each stage's check before you start the next.
+**Save early:** write plan.md, goals.json and layout.json in Stage 1-2 (rough is fine) and improve them after; a run
+that times out with no plan.md is lost. **Don't grind:** if one goal still fails after 4 tries of the same kind,
+stop tuning it: say in plan.md what fails and why, and go on (a builder or Opus settles it).
 
 ## Stage 1: story and beats (plan.md)
 - **Child test, one sentence:** what is on screen *is* the meaning (glasses on his face, dust onto the pan).
@@ -23,6 +26,9 @@ Run `plan_check` (card, layout, goals) after every change. Fix every FAIL, TOO F
 (PASSES INTO, SUNK INTO, FLOATS ABOVE) before Stage 3.
 - **Real shapes:** anything that goes into, onto or through something (key, fish, broom, cup, glasses, dustpan) is
   `"make": "return solidProp([[G.box(...), color], ...])"`, not a box. Examples: `plans/qwen/layouts/examples/`.
+- **Worn things are ready-made:** glasses are `"make": "return spectacles(who('grandpa'))"` (sized from his eyes; parts
+  lensL lensR rims hingeL hingeR arms) with `"worn": { "by": "grandpa", "on": "eyes", "t": [[on, off]] }` (list the
+  person first). Hats: `"worn": { "by": .., "on": "head", "r": .. }`. Never design glasses by hand or key them onto a face.
   - Keys: `[t, x, y, z, turn, pitch, roll]` in degrees. Roll spins about the thing's own z, so build a key along z.
   - `"pivot": "middle"` for things that pitch about their body (a leaping fish: nose up, then nose down).
   - `"hidden": [[from, to]]` while it is out of sight (scale 0, under the water).
@@ -41,7 +47,6 @@ Run `plan_check` (card, layout, goals) after every change. Fix every FAIL, TOO F
 | Timing of a hand goal | from the reach's start + 0.4 s to the reach's end |
 | No fist inside a thing | `{ "clear": "<who>" }` over the whole loop (no `t`) |
 | Over the eyes / on the head | `{ "sees": "<who> eyes", "min": 60 }` / `{ "fits": "<hat>", "on": "<who>", "min": 90 }` |
-| Two parts, not one blob | `{ "apart": ["lensL", "lensR"], "min": 0.5 }` |
 | A top that must show | `{ "faces": "<thing>", "min": 20 }` |
 | Something rests on a surface | `rests` allows 0.02u: start it 0.01u into the surface, keep all bobbing under 0.025u |
 Copy the verb template's goals with your names and beats. Every name a goal uses appears in plan.md as the mesh's

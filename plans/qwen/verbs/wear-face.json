@@ -1,8 +1,7 @@
 [
- { "goal": "wear-face: the eyes show through it while it is worn", "sees": "<who> eyes", "min": 60, "t": [3, 4] },
- { "goal": "wear-face: two lenses, not one blob", "apart": ["lensL", "lensR"], "min": 0.5, "t": [3, 4] },
- { "goal": "wear-face: a hand is on it while it goes on", "touches": "<thing>", "by": "<who> right hand", "within": 0.02, "t": [1.5, 2.8] },
- { "goal": "wear-face: it comes up to the face", "moves": "<thing>", "dir": "up", "min": 0.15, "t": [1.5, 2.8] },
- { "goal": "wear-face: it stays on the face while worn", "still": "<thing>", "max": 0.03, "t": [3, 4] },
- { "goal": "wear-face: it shows big", "big": "<thing>", "min": 5 }
+ {"goal": "wear-face: the eyes show through it while it is worn", "sees": "<who> eyes", "min": 60, "t": [3, 4]},
+ {"goal": "wear-face: a hand is on it while it goes on", "touches": "<thing>", "by": "<who> right hand", "within": 0.02, "t": [1.5, 2.8]},
+ {"goal": "wear-face: it comes up to the face", "moves": "<thing>", "dir": "up", "min": 0.15, "t": [1.5, 2.8]},
+ {"goal": "wear-face: it stays on the face while worn", "still": "<thing>", "max": 0.03, "t": [3, 4]},
+ {"goal": "wear-face: it shows (real glasses on a face are about 2-3% of the kanji: kit spectacles(a) at size 1)", "big": "<thing>", "min": 2}
 ]

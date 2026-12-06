@@ -82,7 +82,7 @@ if (sizes.reach.length) out.push('## The reaches (in the middle of each window: 
 
 // 2. and 3. the goals and faults over the whole loop (inspect.mjs on the layout)
 // names the layout has: things, models and the parts a made thing names (x.name = '...')
-const madeNames = (code) => (typeof code === 'string' ? [...code.matchAll(/\.name\s*=\s*['"`]([^'"`]+)['"`]/g)].map((m) => m[1]) : []);
+const madeNames = (code) => (typeof code === 'string' ? [...code.matchAll(/\.name\s*=\s*['"`]([^'"`]+)['"`]/g)].map((m) => m[1]).concat(/spectacles\(/.test(code) ? ['glasses', 'lensL', 'lensR', 'rims', 'hingeL', 'hingeR', 'arms'] : []) : []);
 const names = things.flatMap((t) => [t.name, t.model, ...madeNames(t.make)].filter(Boolean).map((n) => n.toLowerCase()));
 // inspect, motion, seat and the learner's view run at the same time (about the slowest one instead of their sum)
 const MOTION = (g) => g.moves != null || g.turns != null || g.still != null || g.tilt != null || g.strokes != null || g.in != null;

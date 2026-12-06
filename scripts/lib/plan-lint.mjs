@@ -174,7 +174,7 @@ export function lint(plan, goals, layout, { loop: loopIn, meaning = '', verbs = 
 
   // ---- seen from the seat ----
   if (!goals.some((g) => g.big)) say('error', 'big', 'no `big` goal: nothing makes sure the thing that carries the meaning shows big enough', 'add { "big": "<the key thing>", "min": 8 } (15+ for the main object)');
-  for (const g of goals) if (g.big && (g.min ?? 0) < 5) say('warn', 'big', `"${g.goal}" asks only ${g.min}% of the kanji's size: a couple of pixels from the seat`, 'use at least 5 (a held prop about 8, the main thing 15+)');
+  for (const g of goals) if (g.big && (g.min ?? 0) < 5 && !(/^wear-face:/.test(g.goal ?? '') && (g.min ?? 0) >= 2)) say('warn', 'big', `"${g.goal}" asks only ${g.min}% of the kanji's size: a couple of pixels from the seat`, 'use at least 5 (a held prop about 8, the main thing 15+)');
   for (const m of models) if (!goals.some((g) => g.visible === m)) say('warn', 'visible', `no \`visible\` goal for ${m}`, `{ "visible": "${m}", "min": 85 }`);
   if (/\.onEyes\(|glasses|spectacles|goggles/i.test(text) && !goals.some((g) => g.sees && /eyes/.test(g.sees))) say('error', 'worn', 'something sits over the eyes but no `sees: "<who> eyes"` goal', '{ "sees": "<who> eyes", "min": 60 } while it is worn');
   if (/\.wear\(|\bhat\b|\bcap\b|helmet/i.test(text) && !goals.some((g) => g.fits)) say('error', 'worn', 'something is worn on a head but there is no `fits` goal', '{ "fits": "<hat>", "on": "<who>", "min": 90 }');

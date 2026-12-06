@@ -30,6 +30,11 @@
 // it faces you, about its own x after the turn; roll about its own z, applied first: build a thing that spins about its
 // long axis, like a key turning in a lock, with that axis along z). `pivot`: "middle" (turn about the middle of its
 // shape, e.g. a fish leaping) or [x, y, z] in u from its origin.
+// Worn things: `"worn": { "by": "grandpa", "on": "eyes", "t": [[3, 5]], "out": 0.024 }` puts the thing on his eyes
+// (a.onEyes, turned with his head) inside each window, easing in from its keyed place and back out over the ramp; "on":
+// "head" with "r" (rim radius in heights) seats a hat (a.wear). Give the person before the thing. Sized from the person:
+// `"make": "return spectacles(who('grandpa'))"` (kit-worn.js: rings round his measured eyes, panes, arms; parts lensL
+// lensR rims hingeL hingeR arms; about 3% of the kanji from the seat, so a `big` goal on glasses asks min 3).
 import * as THREE from 'three';
 import { acts } from './timeline.js';
 import { actor } from './model-kit.js';
@@ -39,6 +44,7 @@ import { many } from '../pieces/kit-things.js';
 import * as PROPS from '../pieces/kit-props.js';
 import * as THINGS from '../pieces/kit-things.js';
 import { ADULT, TEEN, KID } from './q-common.js';
+import { spectacles } from './kit-worn.js';
 
 const SIZES = { ADULT, TEEN, KID }, D = Math.PI / 180, w = new THREE.Vector3(), w2 = new THREE.Vector3();
 const K = { ...PROPS, ...THINGS };
@@ -62,24 +68,27 @@ function clipAt(th, v) {
 }
 
 // a layout thing from kit code ("make"): the same names a scene has, returning an Object3D (or its meshes added to `out`)
-function makeThing(th, u) {
-  const out = new THREE.Group(), names = ['THREE', 'G', 'solidProp', 'merge', 'mesh', 'solid', 'many', 'K', 'u', 'D', 'out'];
+// who(model): a model listed earlier in the layout (for things sized from a person: spectacles(who('grandpa')))
+function makeThing(th, u, who) {
+  const out = new THREE.Group(), names = ['THREE', 'G', 'solidProp', 'merge', 'mesh', 'solid', 'many', 'K', 'u', 'D', 'out', 'who', 'spectacles'];
   // eslint-disable-next-line no-new-func
-  const made = new Function(...names, th.make)(THREE, G, solidProp, merge, mesh, solid, many, K, u, D, out);
+  const made = new Function(...names, th.make)(THREE, G, solidProp, merge, mesh, solid, many, K, u, D, out, who, spectacles);
   if (made && made !== out) out.add(made);
   return out;
 }
 
 function blockout(ctx, spec, stage) {
   const u = stage.u, B = stage.box, group = new THREE.Group(), loop = spec.loop ?? 7, ramp = spec.ramp ?? 0.4;
+  const actors = {}, who = (name) => { const a = actors[name]; if (!a) throw new Error(`who('${name}'): list the model ${name} before this thing`); return a; };
   const list = (spec.things ?? []).map((th) => {
     let a = null, obj;
     if (th.model) {
       a = actor(th.model, (SIZES[th.h] ?? th.h ?? ADULT) * u);
+      actors[th.name ?? th.model] ??= a; actors[th.model] ??= a;
       obj = a.group;
     } else if (th.make) {
       // a real shape from kit code: the code returns an Object3D built around its own origin (or its pivot)
-      obj = makeThing(th, u);
+      obj = makeThing(th, u, who);
     } else {
       const c = colour(th.color), geo = th.box ? G.box(th.box[0] * u, th.box[1] * u, th.box[2] * u, 0, th.box[1] * u / 2, 0)
         : th.cyl ? G.cyl(th.cyl[0] * u, th.cyl[0] * u, th.cyl[1] * u, 0, th.cyl[1] * u / 2, 0) : G.sphere((th.ball ?? 0.05) * u, 0, (th.ball ?? 0.05) * u, 0);
@@ -130,6 +139,19 @@ function blockout(ctx, spec, stage) {
           if (b.t && (v < b.t[0] || v > b.t[1])) continue;
           const whole = !b.t || (b.t[0] < 0.05 && b.t[1] > loop - 0.05), f = whole || ramp <= 0 ? 1 : Math.min(ease((v - b.t[0]) / ramp), ease((b.t[1] - v) / ramp));
           a.bow((b.k ?? 1) * f);
+        }
+        // things this person wears: onto the eyes (a.onEyes) or the head (a.wear) inside their windows, easing in from and
+        // out to their keyed place over the ramp, after the bows and before the hands (a hand can reach a worn thing)
+        for (const it of list) {
+          const wn = it.th.worn; if (!wn || (wn.by ?? '') !== (th.name ?? th.model) && wn.by !== th.model) continue;
+          for (const [w0, w1] of wn.t ?? [[0, loop]]) {
+            if (v < w0 || v > w1) continue;
+            const whole = w0 < 0.05 && w1 > loop - 0.05, f = whole || ramp <= 0 ? 1 : Math.min(ease((v - w0) / ramp), ease((w1 - v) / ramp));
+            const p0 = it.holder.position.clone(), q0 = it.holder.quaternion.clone();
+            if (wn.on === 'head') a.wear(it.holder, group, (wn.r ?? 0.1), { sink: wn.sink ?? 0 }); else a.onEyes(it.holder, group, { out: wn.out ?? 0.024 });
+            it.holder.position.lerpVectors(p0, it.holder.position.clone(), f); it.holder.quaternion.slerpQuaternions(q0, it.holder.quaternion.clone(), f);
+            it.holder.updateMatrixWorld(true);
+          }
         }
         const hs = th.hands ?? [], side = (h) => h.side ?? 'R';
         for (const hd of hs) {
