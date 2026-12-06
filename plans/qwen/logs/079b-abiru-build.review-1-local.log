@@ -1,0 +1,20 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+All rubric rows settled by numbers:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Loop faults | 13 of 13 PASS, "no measured faults at any moment" | ✓ |
+| Beats on time | flinch 1.2–1.7 (chest+hand 11°); hand path from 1.8/1.9 (L 0.5u); payoff R up 0.18u at 3.2–4.0, L up 0.14u at 3.0–4.0; head look-up turn 79° at 2.0–2.4, back 5.2–6.5; idle 6–7 | ✓ |
+| Snaps | none, loop closes | ✓ |
+| Big enough | gal2 135–141% of kanji height (box area 32–47%); water 88–101% of kanji height | ✓ |
+| Hidden | person 100%, kanji 100% visible; scene (x ≥ 68.9) clear of kanji (ends 65.7); nothing under the label (person bottom y 42.3 vs label top 47.6) | ✓ |
+| Blobs | pole overlaps person 90% on picture — the fixture behind her, as planned; water on her 75–83% — the meaning | ✓ |
+| Eyes | idle moments 74/80/72% seen; during 2.0–5.6 only 7–23%, but that window is the plan's own design (head tipped back under the pouring water, no `sees` goal in the plan); not a prop hiding the face | ✓ (as designed) |
+| Pool | water spread x 0.18u (plan ≈0.2), lined-up ≤ 0.41, 22 droplets | ✓ |
+| Code | 0 errors, 0 warnings | ✓ |
+| Plan numbers | hands hit the waypoints exactly (R at t+2.5 = (0.52, 0.70, 0.12) = plan's shoulder point; t+3.6/4.4 at the beat midpoints); pole z −0.42 vs the table's −0.30 is the fix the plan itself prescribes ("move the shower back"), head disc follows with the fixture (z −0.02 vs 0.10), water-over-head goal still PASSes | ✓ |
+
+The builder's one deviation is exactly the remedy the plan prescribes, explained in the report; the hands-on-face proximity at the payoff is the builder's own note for Opus and stays inside the joints check with the face clear at idle. The right hand's travel not showing on the beat timeline is a tool threshold artifact — `measure` confirms the hand rides the plan's path point for point.
+
+{"decision": "approve", "summary": "All 13 checks PASS with no faults or snaps; the beats (flinch 1.2-1.7, washing path 1.8-5.6, arms-up payoff 3.2-4.0, look-up 2.0-5.6) land on the plan's times, the hands hit the plan's waypoints exactly, and the water sprays over her head (88-101% of kanji height, spread 0.18u, unlined). The only deviation, pole z -0.42 instead of -0.30, is the fix the plan itself prescribes and is explained in the report.", "fixes": []}
