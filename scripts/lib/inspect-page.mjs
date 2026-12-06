@@ -106,9 +106,16 @@ export async function measure({ t, cam, watch = [] }) {
   };
   const support = solid.map((a) => {
     // the points it stands on: a model's lowest skin points (its soles), a mesh's bottom middle
-    const feet = a.kind === 'model' ? skin(a).pts.slice().sort((x, y) => x.y - y.y).slice(0, 12) : [new THREE.Vector3((a.box.min.x + a.box.max.x) / 2, a.box.min.y, (a.box.min.z + a.box.max.z) / 2)];
+    // (a mesh shaped like an L or a T, such as a shower column with its arm out, has nothing under its box's middle:
+    // 093's arm hung over the girl and the column "sank into" her; so a mesh uses its lowest vertex when no other
+    // object is between, i.e. the middle only for a mesh with real geometry there)
+    // (the middle of its lowest vertices: a base plate's centre, not its rim)
+    const lowV = () => { const vs = []; for (const m of (meshesOf.get(a) ?? own(a))) { if (m.isInstancedMesh || m.isSkinnedMesh) continue; const pa = m.geometry?.attributes?.position; if (!pa) continue; const step = Math.max(1, Math.floor(pa.count / 600)); for (let i = 0; i < pa.count; i += step) vs.push(V().fromBufferAttribute(pa, i).applyMatrix4(m.matrixWorld)); } if (!vs.length) return null; const lo = Math.min(...vs.map((v) => v.y)), low = vs.filter((v) => v.y < lo + 0.01 * u); const c = low.reduce((s, v) => s.add(v), V()).multiplyScalar(1 / low.length); c.low = true; return c; };
+    const mid = new THREE.Vector3((a.box.min.x + a.box.max.x) / 2, a.box.min.y, (a.box.min.z + a.box.max.z) / 2);
+    const feet = a.kind === 'model' ? skin(a).pts.slice().sort((x, y) => x.y - y.y).slice(0, 12) : [mid, ...(a.kind === 'mesh' ? [lowV()].filter(Boolean) : [])];
     // (a model looks from 0.3u above its soles, to find a floor its feet sank into; a mesh from its own middle)
-    const from = (p) => a.kind === 'model' ? p.y + 0.3 * u : (a.box.min.y + a.box.max.y) / 2;
+    // (a mesh's lowest-vertex point looks from just above itself: from the middle the ray met the column's own pipe)
+    const from = (p) => a.kind === 'model' ? p.y + 0.3 * u : p.low ? p.y + 0.03 * u : (a.box.min.y + a.box.max.y) / 2;
     // a small thing on a person (a moustache, a hat, a cup in the hand) is worn or held, not standing anywhere
     const carrier = carrierOf(a);
     if (carrier) return { id: a.id, text: `${label(a)}: carried or worn by ${label(carrier)} (it moves with them: check it sits right in the close-ups)`, gap: 0, point: a.box.getCenter(V()).toArray(), fault: false };

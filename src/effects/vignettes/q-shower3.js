@@ -9,9 +9,9 @@
 // the puddle as it shrinks away (hidden from 6.4); the loop ends where it started. The puddle grows while the water
 // falls (1.9-5.4) and shrinks away by 6.4. IK and the gaze work in world space, so the plan's effect-local points go
 // through group.localToWorld (W, lookW); the plan's Chest turn is the rig's Torso (there is no Chest bone). The
-// column's base stands at x 0.95 (moved right from the plan's 1.14 to keep the head over the water at x 0.56 while
-// clearing the girl's body from the dark rim band's bounding box); the girl at x 0.20 (moved left from 0.47) to
-// keep her outside that box. Hands raised further forward (z 0.14/0.15) so they don't block the eyes from the seat.
+// column's base stands at x 0.75, not the plan's 1.14: its gooseneck reaches 0.19u toward -x, so the head lands at
+// x 0.56 over the girl and the water (the plan's head at 0.55); a base at 1.14 would leave the head at 0.95, away
+// from the water, and the shrugging fist would clip the head's rim band.
 import * as THREE from 'three';
 import { acts, bump, inOut, rand } from './timeline.js';
 import { between } from './helpers.js';
@@ -31,7 +31,7 @@ function shower3(ctx, spec, stage) {
   const vR = new THREE.Vector3(), vL = new THREE.Vector3();
   const who = actor('gal2', ADULT * u);
   const pipe = OBJECTS['shower-column'](u); pipe.name = 'pipe';
-  pipe.position.set(X(0.95), floor, 0.05 * u); pipe.rotation.y = -99 * DEG;  // its arm reaches over the girl toward -x
+  pipe.position.set(X(0.75), floor, 0.05 * u); pipe.rotation.y = -99 * DEG;  // its arm reaches over the girl toward -x
   const water = many(DROP(0.05 * u, 0x8fd4ff), 30, 0.5); water.name = 'water'; water.userData.flies = true;
   const puddle = solidProp([[G.cyl(0.16 * u, 0.16 * u, 0.018 * u, 0, 0.009 * u, 0), 0x5aa7c4]], 0.4); puddle.name = 'puddle';
   puddle.position.set(X(0.5), floor, 0.02 * u);                            // under where the water lands
@@ -51,25 +51,25 @@ function shower3(ctx, spec, stage) {
       const hop = (0.025 * sh + 0.012 * bump(v, 2.9, 0.4) + 0.012 * bump(v, 5.6, 0.4)) * u;
       lookW.copy(lookL); group.localToWorld(lookW);
       who.pose('Idle', t);
-      who.group.position.set(X(0.2), floor + hop, 0.05 * u);               // feet at x 0.2, z 0.05, turned 6°
+      who.group.position.set(X(0.47), floor + hop, 0.05 * u);               // feet at x 0.47, z 0.05, turned 6°
       who.group.rotation.y = 6 * DEG;
       who.alive(v, { loop, look: lookW, lookK: inOut(v, 0.8, 0.4, 1.7, 0.3), seed: 1 });
       who.turn('Torso', 0.12 * sh, 0, 0);                                   // the flinch: shoulders hunch
       who.turn('Head', 0.1 * sh - 0.15 * k2, 0, 0);                         // head tucks at the cold, tips back while enjoying it
       // 0.8-3.5 both hands rise toward the head, wide of her face so the water and her eyes stay clear; a little wider
       // and higher while she enjoys it (2.6-3.5)
-      who.handTo('R', W(0.3 - 0.06 * k2, 0.8 + 0.05 * k2, 0.14, vR), k1);
-      who.handTo('L', W(0.5 + 0.06 * k2, 0.8 + 0.05 * k2, 0.15, vL), k1);
+      who.handTo('R', W(0.3 - 0.06 * k2, 0.86 + 0.05 * k2, 0.09, vR), k1);
+      who.handTo('L', W(0.68 + 0.06 * k2, 0.86 + 0.05 * k2, 0.1, vL), k1);
       // 3.5-4.7 she washes her hair: hands at her head sides, elbows out, small scrub circles
-      const k3 = inOut(v, 3.5, 0.4, 4.0, 0.3), sc = 0.01 * k3;
-      who.handTo('R', W(0.35 + Math.sin(v * 8) * sc, 0.72 + Math.cos(v * 8) * sc, 0, vR), k3, { out: 0.9, down: 0.5 });
-      who.handTo('L', W(0.45 + Math.sin(v * 8 + 2.1) * sc, 0.72 + Math.cos(v * 8 + 2.1) * sc, 0, vL), k3, { out: 0.9, down: 0.5 });
+      const k3 = inOut(v, 3.5, 0.4, 4.3, 0.4), sc = 0.01 * k3;
+      who.handTo('R', W(0.42 + Math.sin(v * 8) * sc, 0.72 + Math.cos(v * 8) * sc, 0, vR), k3, { out: 0.9, down: 0.5 });
+      who.handTo('L', W(0.59 + Math.sin(v * 8 + 2.1) * sc, 0.72 + Math.cos(v * 8 + 2.1) * sc, 0, vL), k3, { out: 0.9, down: 0.5 });
       // 4.7-5.2 she shakes her head: two shakes
       who.turn('Head', 0, 0.3 * Math.sin((v - 4.7) * 12) * inOut(v, 4.7, 0.1, 5.0, 0.2), 0);
       // 6.0-6.4 she wrings her hair dry (a short reach up and down), 6.4-6.6 a small shrug
       const k4 = inOut(v, 6.0, 0.15, 6.25, 0.15);
-      who.handTo('R', W(0.35, 0.72, 0, vR), k4, { out: 0.9, down: 0.5 });
-      who.handTo('L', W(0.45, 0.72, 0, vL), k4, { out: 0.9, down: 0.5 });
+      who.handTo('R', W(0.42, 0.72, 0, vR), k4, { out: 0.9, down: 0.5 });
+      who.handTo('L', W(0.59, 0.72, 0, vL), k4, { out: 0.9, down: 0.5 });
       const k5 = 0.5 * inOut(v, 6.4, 0.1, 6.5, 0.1);
       if (k5 > 0) {
         who.handTo('R', who.local(-0.32, 0.55, 0.18, vR), k5, { out: 0.9, down: 0.9 });
