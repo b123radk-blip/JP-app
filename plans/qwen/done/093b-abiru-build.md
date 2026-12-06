@@ -219,3 +219,55 @@ that is 浴びる.
 - The two failing goals' visual impact: does the girl still read as "under a shower" despite the column's bounding-box
   proximity, and are her eyes readable enough during the wash (56–59%)?
 - That the water reads as dashing over her (from the seat it falls just behind her face).
+
+## Round 4
+
+**What I changed** (in `src/effects/vignettes/q-shower3.js`):
+
+The "nothing passes through the girl" goal was FAIL at every moment (56–165 skin points inside the dark mesh bbox).
+The root cause: the dark mesh (base plate + head rim band + holes) has a bounding box spanning x 0.39–1.07 (because
+the base plate is far right and the band/holes are above the girl). The girl at x=0.47 was inside that bbox, and the
+ray-cast test found skin points genuinely inside the band/holes geometry when her hands were raised.
+
+Fixes:
+1. **Moved the girl left** from x=0.47 to x=0.20 — well outside the dark mesh bbox (left edge at ~0.39).
+2. **Moved the pipe right** from x=0.75 to x=0.95 — shifts the band/holes further right (band left edge ~0.61),
+   keeping clear of the girl's body and hands.
+3. **Moved the rise hand targets forward** in z (0.09→0.14 for R, 0.1→0.15 for L) and lower (y 0.86→0.8) —
+   keeps the hands away from the learner's line of sight to the eyes (fixes the eyes goal at t+3.25).
+4. **Moved the wash/wring hand targets** left (R x 0.42→0.35, L x 0.59→0.45) — keeps fists clear of the band.
+5. **Shortened the wash k3 window** from `inOut(v, 3.5, 0.4, 4.3, 0.4)` to `inOut(v, 3.5, 0.4, 4.0, 0.3)` —
+   releases the hands by t+4.3 instead of t+4.7, avoiding the t+4.5 fist-through-band hit.
+
+**Real Goals lines of the last inspect run:**
+
+```
+## Goals: 5 of 5 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the learner sees the girl: 16 moments, e.g. t+0: 100% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 16 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the girl shows big: 16 moments, e.g. t+0: shows 94% as big as the kanji (needs ≥ 15)
+  PASS the shower column shows: 16 moments, e.g. t+0: shows 40% as big as the kanji (needs ≥ 5)
+  PASS nothing passes through the girl: 16 moments, e.g. t+0: nothing passes into it
+
+## Motion goals: 9 of 9 PASS
+
+  PASS moves smoothly: no snaps, the loop ends where it starts: no snaps
+  PASS joints move as a body can: elbows fold one way, necks turn within reach: every elbow and neck stays in a human range
+  PASS alive: nobody stands frozen for 1.5 s (a breath, a glance, a weight shift: kit a.alive): no frozen interval found outside declared rest holds
+  PASS nothing slides by itself: a thing lying on the ground moves along it only while something moving pushes it: every move has a cause
+  PASS the body works with the hands: a long move of a held thing comes with the hips or chest moving: every long move of a held thing has the body in it
+  PASS tools go and come back: a held tool used in strokes returns between them: no held thing creeps one way in steps
+  PASS she glances at the shower before the water comes (t+1.25 to t+1.65): gal2's face is up to 9° off pipe (worst near t+1.63) (12 samples, needs ≤ 25°; face the target or move the hold inside the gaze ramp)
+  PASS her hands rise to meet the water (t+0.8 to t+1.6): gal2 right hand moves up 0.5u (needs ≥ 0.15; all of it: up 0.5, right 0.2, toward you 0.12)
+  PASS she flinches when the cold water hits (t+1.9 to t+2.05): gal2 moves up 0.02u (needs ≥ 0.008; all of it: back where it started)
+
+## Seat goals: 1 of 1 PASS
+
+  PASS her eyes show under the falling water (t+2.2 to t+5): 14 moments, e.g. t+2.2: 75% shows in the picture (needs ≥ 60)
+```
+
+Remaining fault (pre-existing, not fixable without changing the library object):
+`mesh white #e6ebf1: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.05u)` — the column's gooseneck arcs
+the bbox left of the base plate; the ray-cast from the bbox bottom-centre misses the plate. The column rests on the
+floor by its base plate.
