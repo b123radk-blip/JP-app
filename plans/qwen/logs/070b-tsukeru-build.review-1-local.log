@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+All checks are in. Judging each rubric row against the numbers:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Loop wrong? | 13 of 13 PASS; two whole-loop faults, both the plan's own: knob PASSES INTO (the intended press — the plan says the `clear` goal excepts the knob, "do not chase them", and `touches` measures the palm on the surface) and FLOATS ABOVE 0.05u at t+2.5 (the plan's happy hop, "feet leave the floor on purpose") | pass |
+| Beats on time? | knob up 0.09 at t+1.53–1.87 (plan 1.5–1.9), down at t+3.83–4.17 (plan 3.8–4.2); head turn 21° at t+2.17–2.67, back by t+4.57; nods 2.93–3.6; hop 2.2–2.6; glance 5–5.87; knob the only mover, wall/lamp/bulb still | pass |
+| Snaps? | none, through the wrap | pass |
+| Key thing big? | bulb 12% of the kanji (goal ≥ 8); knob is the plan's own small wall-switch size (0.055×0.10×0.09u) | pass |
+| Hidden? | gal3 100% visible (≥ 85), word 100% (≥ 95); knob-over-gal3 overlap is the hand on the knob; glow overlaps gal3 but sits behind the bulb by design | pass |
+| Held thing right? | palm-to-knob touching, 128 of 475 skin points within 0.01u at t+1.6 (goal ≤ 0.015); no long shaft; the plan's r 0.032·u press | pass |
+| Code slips? | 0 errors, 0 warnings | pass |
+| Plan numbers kept? | wall (1.09, 0.65, −0.27), knob (1, 0.62/0.71, −0.17), bulb (1, 1.045, −0.04), glow (1, 1.00, −0.145), sparkle (1, 1.045, 0.16), gal3 at (0.76, 0, 0.10) — all as the plan gives; catalog line `pdc('gal3') + 6` with `['gal3']` as dictated; the one deviation (world-space conversion for `grip`) is forced and matches q-polish's precedent | pass |
+
+The halo is present only inside its window (glow on the picture at 2.5/3.2/4.3 shrinking, gone by 5.5), the sparkle's listed boxes at t+0.5/1.7 are scale-0 (nothing rendered), the light is a pure function of `v` (lit 1.9–4.2), and the loop closes on the same Idle pose with the knob down. The story reads: dark bulb → palm pushes the red knob up → yellow bulb with halo and star pop → head turns up, nods, hops → knob down, light out, one last glance. Nothing to fix.
+
+{"decision": "approve", "summary": "Built exactly as the plan dictates: 13 of 13 goals PASS, no snaps, all beats within 0.03-0.07 s of the plan, plan sizes and positions kept, palm touching the knob (128 of 475 skin points within 0.01u), and the only faults are the plan's intended press and hop. The one code deviation (group.localToWorld on the grip centre) is a forced world-space fix consistent with the plan's own touch requirement.", "fixes": []}
