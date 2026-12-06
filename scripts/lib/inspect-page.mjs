@@ -131,7 +131,10 @@ export async function measure({ t, cam, watch = [] }) {
       // inside its box, and really inside its surface: a ray straight up crosses the surface an odd number of times
       const box = b.box.clone().expandByScalar(-0.005 * u), mb = meshesOf.get(b) ?? own(b);
       // (a sole pressed a hair into the floor doesn't count: only points deeper than 0.03u)
-      const inside = pts.filter((p) => { if (!box.containsPoint(p)) return false; rc.set(p, UP); rc.far = 10; const h = mb.flatMap((m) => rc.intersectObject(m, false)); return h.length % 2 === 1 && Math.min(...h.map((x) => x.distance)) > 0.03 * u; });
+      // (and a ray straight down too: a mesh that isn't closed, such as an open ring or a lathe band above a head, is crossed
+      // once going up from anything under it; 093's girl under a shower head counted as inside it)
+      const odd = (p, dir) => { rc.set(p, dir); rc.far = 10; const h = mb.flatMap((m) => rc.intersectObject(m, false)); return h.length % 2 === 1 ? h : null; };
+      const inside = pts.filter((p) => { if (!box.containsPoint(p)) return false; const h = odd(p, UP); return h && Math.min(...h.map((x) => x.distance)) > 0.03 * u && odd(p, DOWN); });
       // its own things (worn, carried): only a hand inside counts (held things rest against the palm, not in the fist)
       const mine = carrierOf(b) === a, hits = mine ? inside.filter((p) => /^(Fist|hand)/.test(boneAt(p))) : inside;
       if (hits.length < 4) continue;
