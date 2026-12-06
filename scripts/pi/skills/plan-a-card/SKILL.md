@@ -14,13 +14,21 @@ stop tuning it: say in plan.md what fails and why, and go on (a builder or Opus 
 ## Stage 1: ideas, then story and beats (plan.md)
 - **Three ideas first** (a section `## Ideas` in plan.md): three really different ways to show the meaning, and **at
   least one with no person** (an animal, an object or nature doing it: a cat waiting by its empty bowl, a kettle that
-  boils, a flower opening); start that one with `- [no person]` (plan_lint looks for it). Each idea names who or what
+  boils, a flower opening); mark that one `[no person]` (plan_lint looks for it). Each idea names who or what
   acts, the cue, and the visible result. Score each 0-3 on: *instant* (a child gets it at a glance), *story* (something changes: a
   start, a turn, a payoff), *life* (someone or something reacts: a jump, a wag, a glance, a smile), *new* (not a person
   standing and doing the plain action), *sense* (every actor does what it would really do, for a reason a child
   knows: an animal acts like that animal, a thing is used for what it is for; 0 = it makes no sense in real life).
-  Write `Scores: instant N, story N, life N, new N, sense N = total` for each, then `**Pick: idea N**` (the highest
-  total, sense at least 2; plan_lint checks both). A fresh judge then scores your three ideas without your scores; if
+  Write the section in exactly this form (plan_lint reads it; any other form, such as one free "score 9", is an ERROR):
+  ```
+  ## Ideas
+  1. <who acts, the cue, the visible result>. Scores: instant N, story N, life N, new N, sense N = total
+  2. [no person] <...>. Scores: instant N, story N, life N, new N, sense N = total
+  3. <...>. Scores: instant N, story N, life N, new N, sense N = total
+
+  **Pick: idea N**
+  ```
+  Three numbered lines, nothing else in the list; the pick is the highest total with sense at least 2 (both checked). A fresh judge then scores your three ideas without your scores; if
   it rates another idea 2 or more higher, or your pick low on sense, the plan comes back to you.
 - **Payoff:** a line `Payoff: <second>: <what happens>`: the moment the meaning lands (the bus finally comes and he
   jumps; the light comes on and the cat blinks). Something reacts to it, 0.15-0.55 s after it, and the result stays on
