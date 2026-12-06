@@ -1,0 +1,19 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+Review complete. My rubric table against the measured numbers:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Loop problems | 17 of 17 PASS, no measured faults at any moment | pass |
+| Beats on time | turn 33° at 0.9–1.6; chest roll in ~1.2–1.6, out 2.43–2.77; cup moves 1.6–2.4; ring pulse confirmed by seat map (spot box 6.2→6.9→6.2 across 2.5–3.0, inside the plan's 2.4–2.75); let-go by 3.6 (gap 0.234u, `beyond` 0.26u ≥ 0.12); turn back 3.4–4.4; one nod at 4.87–5.23/5.87–6.23; cup hidden 6.8, pops back 7.15–7.5 (shrink start 0.1 s later than the plan's 6.4 — within the 0.2 s tolerance) | pass |
+| Smooth, loops | Snaps: none, ends where it starts | pass |
+| Key thing big enough | cup box area 4.2–4.8% held / 18.9–20.8% of kanji height on the table (rubric floor ~4% held, main thing ~15%); table 11.6% | pass |
+| Hidden | woman 100%, word 100%, cup 64–100% visible; overlaps with gal2's box are the plan's own framing | pass |
+| Flat top edge-on | −5° table top — the plan explicitly leaves the tilted-top variant to Opus; shape + upright cup + pulse carry the reading | pass (by plan) |
+| Worn/held thing | `touches` 63 of 475 skin points within 0.01u at 1.7; `clear` passes all 16 moments; grip r = 0.11u as the plan says | pass |
+| Code slips | 0 errors, 0 warnings; catalog line `pdc('gal2') + 3`, `['gal2']`, plan's description | pass |
+| Plan numbers kept | held cup at (0.84, 0.52, 0.24) vs plan's (0.76, 0.52, 0.20): 0.08u/0.04u off but the report gives the measured reason (hair sinks into the cup at the plan's spot; every plan-suggested pull tried and measured), and the plan's own absolute rule ("no `gal2 PASSES INTO cup` at any moment") wins — the plan's 0.0–0.9 row (hand on the cup from t 0) is the only beat dropped, dropped because building it failed `clear` at t+1.5 in every grip-window variant the builder tried | pass |
+
+The one visible consequence — the cup waits at chest height with the hand at her side until 1.5, then takes hold one beat before the descent — is the documented, measured resolution of a plan-internal conflict (hand-on-cup-from-0 vs the no-sink rule), not a build error; the descent, pulse, let-go and nod all land on the plan's windows, and a child still reads "cup down on a marked place, hands off, it stays".
+
+{"decision": "approve", "summary": "All 17 goals PASS with no faults, no snaps and a clean code check; beats land within tolerance and the plan's numbers are kept except the documented, measured-corrected held cup position (0.08u out to clear her hair) that the plan's own no-sink absolute rule forces.", "fixes": []}
