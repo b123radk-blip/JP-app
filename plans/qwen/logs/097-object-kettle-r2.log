@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.4 min
+
+Done. Summary of the round:
+
+**Problem:** with `{"steam":1}` only 3.3% of the object's colours changed (needs ≥ 8%) — the steam wisps were tiny spheres (r 0.003–0.007u) hugging the spout tip.
+
+**Fix** (`src/effects/pieces/objects/kettle.js`, steam mesh only): rebuilt the plume as 8 puffs, radius 0.0135u shrinking to 0.006u, rising to y 0.139 with a slight wobble. Height went 0.136u → 0.145u, still inside the 25% rule (ceiling 0.146u); draw calls still 3, triangles 4882.
+
+**Checked both states, pictures opened after every change:**
+- Steam state: white is now **9.5%** of the card view's pixels (9.2% from the back) — the plume reads as bold cartoon steam in all five views; all goals PASS.
+- Plain state: unchanged (white gone, spout is a thin silver pipe), 2 meshes, all PASS.
+- The two states are now unmistakably different objects at a glance.
+
+**Report** `plans/qwen/done/097-object-kettle.md` updated with round 6, the real last check lines for both states, and the one honest note: the plume can no longer grow taller (0.145u of the 0.146u ceiling), only bolder.
+
+Committed as `85a2f6b7`, not pushed.
