@@ -17,3 +17,4 @@ import obj_shoe3 from './shoe3.js'; OBJECTS['shoe3'] = obj_shoe3;
 import obj_shower_column from './shower-column.js'; OBJECTS['shower-column'] = obj_shower_column;
 import obj_teacup from './teacup.js'; OBJECTS['teacup'] = obj_teacup;
 import obj_rice_bowl from './rice-bowl.js'; OBJECTS['rice-bowl'] = obj_rice_bowl;
+import obj_kettle from './kettle.js'; OBJECTS['kettle'] = obj_kettle;
