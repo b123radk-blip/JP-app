@@ -1,0 +1,24 @@
+[
+  { "goal": "sweep: the broom handle leans at a sweeping slant (35-60° off the floor), not upright", "tilt": "handle", "min": 35, "max": 60, "t": [1, 5] },
+  { "goal": "sweep: the broom head makes at least 3 strokes out and back along the floor, each 0.12-0.35u", "strokes": "bristles", "min": 3, "len": [0.12, 0.35], "t": [1, 5] },
+  { "goal": "sweep: most of the dust ends on the pan", "in": "dust", "of": "dustpan", "min": 80, "t": [5, 5.3] },
+
+  { "goal": "the man reads as a person sweeping, not a small figure", "big": "guy2", "min": 35 },
+  { "goal": "the man is whole in the learner's picture", "visible": "guy2", "min": 85 },
+  { "goal": "the word 掃除 itself stays in view", "visible": "kanji", "min": 95 },
+  { "goal": "the broom head reads as a broom", "big": "bristles", "min": 3 },
+  { "goal": "the broom head shows", "visible": "bristles", "min": 70, "t": [0.5, 7.5] },
+  { "goal": "the pan shows beside the sweep", "visible": "dustpan", "min": 70, "t": [0.5, 7.5] },
+  { "goal": "the dust pile shows before it is swept up", "visible": "dust", "min": 50, "t": [0.5, 4.5] },
+  { "goal": "the dust on the pan shows", "visible": "dust", "min": 40, "t": [5, 6.5] },
+  { "goal": "his face is turned to the learner and nothing covers it", "sees": "guy2 face", "min": 60, "t": [1, 6] },
+  { "goal": "his right hand is on the broom's handle the whole time", "touches": "handle", "by": "guy2 right hand", "within": 0.04, "t": [0.5, 7.5] },
+
+  { "goal": "the bristles go out to the left, pushing", "moves": "bristles", "min": 0.12, "dir": "left", "t": [1.0, 1.55] },
+  { "goal": "the bristles come back to the start", "moves": "bristles", "min": 0.1, "dir": "right", "t": [1.55, 2.05] },
+  { "goal": "the dust is carried left by the bristles on the first stroke", "moves": "dust", "min": 0.1, "dir": "left", "t": [0.9, 1.9] },
+  { "goal": "the dust stays put between the strokes", "still": "dust", "max": 0.01, "t": [2.2, 4.3] },
+  { "goal": "the pan never moves", "still": "dustpan", "max": 0.01, "t": [0, 8] },
+  { "goal": "the man stays where he is", "still": "guy2 hips", "max": 0.03, "t": [0, 8] },
+  { "goal": "the dust ends in the pan, not on the floor", "offset": "dust", "from": "dustpan", "x": [-0.1, 0.1], "y": [0, 0.2], "t": [5.3, 6.5] }
+]
