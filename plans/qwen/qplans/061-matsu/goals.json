@@ -1,0 +1,15 @@
+[
+  {"goal": "the bus-stop sign shows big", "big": "sign", "min": 12},
+  {"goal": "the white bus mark on the board shows too", "big": "busMark", "min": 5},
+  {"goal": "the learner sees the boy", "visible": "guy2", "min": 85},
+  {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95},
+  {"goal": "he turns to look up the road the first time", "turns": "guy2", "min": 25, "t": [0.9, 1.9]},
+  {"goal": "his left hand comes up to his brow to look far", "moves": "guy2 left hand", "dir": "up", "min": 0.08, "t": [0.9, 1.5]},
+  {"goal": "he turns to look up the road again", "turns": "guy2", "min": 25, "t": [3.3, 4.2]},
+  {"goal": "he shrugs: his right hand goes out and up", "moves": "guy2 right hand", "dir": "up", "min": 0.06, "t": [4.7, 5.3]},
+  {"goal": "and his left hand too", "moves": "guy2 left hand", "dir": "up", "min": 0.06, "t": [4.7, 5.3]},
+  {"goal": "at the end he turns and lifts his hand: the bus is coming", "turns": "guy2", "min": 25, "t": [6.2, 6.8]},
+  {"goal": "his left hand lifts beside his head at the end", "moves": "guy2 left hand", "dir": "up", "min": 0.06, "t": [6.3, 6.9]},
+  {"goal": "he never leaves the stop: his hips stay within 0.12u of where he waits", "point": "guy2 hips", "near": [0.72, 0.23, -0.02], "within": 0.12},
+  {"goal": "nothing passes through the boy (hands at his brow and out, never in him)", "clear": "guy2"}
+]
