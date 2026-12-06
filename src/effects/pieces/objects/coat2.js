@@ -43,7 +43,7 @@ export default function build(u, opts = {}) {
       [DS(S.roundRect(L(0.084), L(0.022), L(0.008), L(0.072), L(0.206)), 0.044, 0.2), DARK],
       [DS(S.roundRect(L(0.044), L(0.026), L(0.008), L(0.149), L(0.112))), CREAM],
     ], 'x'),
-    [G.torus(L(0.022), L(0.0068)).translate(0, L(0.432), 0), DARK],
+    [G.torus(L(0.023), L(0.007)).translate(0, L(0.431), 0), CREAM],
   ], 0.45, { roughness: 0.8 });
   const g = new THREE.Group();
   g.add(back, cloth, det);
