@@ -463,14 +463,23 @@ async function doPlan(name) {
 function push(name, rec) {
   writeFileSync(`${LOOP}/${bare(name)}.md`, `${rec.join('\n')}\n`);
   commitLeftovers(`Qwen loop: ${name}`);
-  try { git(`push -q origin ${BRANCH}`); } catch (e) { log(`push failed: ${e.stderr?.toString().trim() || e.message}`); }
+  try { git(`push -q origin ${BRANCH}`); } catch (e) {
+    // someone pushed to the branch meanwhile (new tools, a queued plan): merge theirs, then push again
+    try { sync(); git(`push -q origin ${BRANCH}`); log('push: merged the branch\'s new commits first'); }
+    catch (e2) { log(`push failed: ${e2.stderr?.toString().trim() || e2.message}`); }
+  }
+}
+// pull the branch; when this PC has commits it hasn't pushed yet (a failed push), merge instead of stopping for good
+function sync() {
+  try { git(`pull -q --no-rebase --no-edit origin ${BRANCH}`); }
+  catch (e) { try { git('merge --abort'); } catch {} throw new Error(`the pull could not merge (a conflict: fix it by hand): ${e.stderr?.toString().trim() || e.message}`); }
 }
 
 async function pass() {
   dropReserved();
   if (git('status --porcelain --untracked-files=no')) { log('the repo has uncommitted changes: skipping (commit or undo them first)'); return; }
   if (git('rev-parse --abbrev-ref HEAD') !== BRANCH) { git(`fetch origin ${BRANCH}`); git(`checkout ${BRANCH}`); }
-  git(`pull --ff-only origin ${BRANCH}`);
+  sync();
   // the pull brought a new watcher: run the new one in this window instead (no Ctrl+C and restart needed)
   if (readFileSync(SELF, 'utf8') !== SELF_TEXT) {
     log('the watcher itself was updated by the pull: restarting with the new version');
