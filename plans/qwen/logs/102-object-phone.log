@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.1 min
+
+Done and committed (not pushed).
+
+**`src/effects/pieces/objects/phone.js`** — 2 draw calls, 1262 triangles, 0.039 x 0.08 x 0.006 u (target 0.037 x 0.08 x 0.005), resting on y = 0:
+- solidProp: a light metal edge slab with a thinner dark glass slab on it (the metal shows as a light border round the front, sides and back), a side button on each edge, and a back camera module (light plate, dark lens in a silver ring, small flash).
+- decal screen face: off = dark blue-black glass with two diagonal shines and a punch-hole camera dot at the top; `opts.on` = bright pale-blue screen, status marks, text bars, a big **green call button** (r 0.0098 u) with a white handset, a smaller red decline button, a home bar.
+
+Look-and-fix rounds (picture opened after each change):
+1. Numbers failed first — the decal pixel-scale helper was a number, not a function (`U is not a function`); then only two colours showed (both dark) → added the light metal edge.
+2. On state: handset glyph and the two back lenses both read as eyes → one lens + flash on a lighter plate, handset lobes merged into the bar, bigger green button.
+3. Off state quantised to pure black → tinted the screen `#121a24`.
+
+Report: `plans/qwen/done/102-object-phone.md` (includes the real last check lines and what still looks weak: the handset glyph is only a few pixels at seat size, the side view carries no detail).
