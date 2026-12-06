@@ -113,3 +113,4 @@ hard one. Videos: project files qwen-loop/qwen4/*-27b-xhigh-high.mp4.
 | 2026-12-06 17:50 | 088-object-bus2 | basalt | OBJECT DONE | - | 1 | 1.9 | 0 |
 | 2026-12-06 17:51 | 089-object-tv2 | basalt | OBJECT DONE | - | 1 | 0.7 | 0 |
 | 2026-12-06 18:05 | 090-object-shoe3 | basalt | OBJECT DONE | - | 1 | 1.1 | 0 |
+| 2026-12-06 18:22 | 091-plan-matsu | basalt | PLANNED, build 091b-matsu-build queued | - | 1 | 4.4 | 0 |
