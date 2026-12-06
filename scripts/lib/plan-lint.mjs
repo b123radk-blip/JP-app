@@ -76,6 +76,7 @@ export function lint(plan, goals, layout, { loop: loopIn, meaning = '', verbs = 
   else if (Number(payoff[1]) > loop) say('error', 'payoff', `the payoff at ${payoff[1]} s is past the ${loop} s loop`, 'move the payoff inside the loop, with at least 0.4 s after it to see it');
   const people = (layout?.things ?? []).filter((t) => t.model && PEOPLE.test(t.model));
   if (people.length && !/\.alive\s*\(/.test(code)) say('error', 'alive', `the plan never tells the builder to call a.alive for ${people.map((t) => t.model).join(', ')}: people stand frozen`, 'in the code notes: `who.alive(v, { loop, look, lookK })` right after pose(), every frame');
+  if (!goals.some((g) => g.probe != null)) say('warn', 'probe', 'no picture question: nothing asks whether the scene reads without its word', '{ "probe": "What is hanging on the peg?", "choices": ["a coat", "a bucket", "a bag"], "answer": "a coat", "t": 2.5 } (the key thing, and the payoff as a strip of moments; never the word in the question)');
   if (people.length && !goals.some((g) => g.looks)) say('warn', 'looks', 'no `looks` goal for any actor', '{ "looks": "<who>", "at": "<the thing>", "t": [a, b] } for the main action');
   for (const g of goals) if (g.t && (g.t[1] > loop + 0.01 || g.t[0] < 0)) say('error', 'times', `goal "${g.goal}" has t ${g.t} outside the ${loop} s loop`, 'move its window inside the loop');
   for (const th of things) {

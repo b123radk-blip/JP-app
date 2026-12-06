@@ -1,0 +1,17 @@
+[
+ {
+  "goal": "the lamp lights up",
+  "probe": "What changes from picture 1 to picture 2?",
+  "choices": [
+   "a light bulb turns on",
+   "a door opens",
+   "the person leaves",
+   "nothing changes"
+  ],
+  "answer": "a light bulb turns on",
+  "t": [
+   1.0,
+   2.9
+  ]
+ }
+]

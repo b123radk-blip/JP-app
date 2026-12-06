@@ -1,0 +1,19 @@
+[
+ {
+  "goal": "the bus really comes",
+  "probe": "What arrives during this animation?",
+  "choices": [
+   "a bus",
+   "nothing arrives",
+   "a dog",
+   "a train"
+  ],
+  "answer": "a bus",
+  "t": [
+   0.8,
+   2.6,
+   4.4,
+   6.2
+  ]
+ }
+]

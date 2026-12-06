@@ -1,0 +1,159 @@
+// Picture questions: does the scene read without its word? The card is rendered from the learner's seat with the kanji,
+// the meaning label and the buttons hidden, cropped to the scene; a local vision model that never sees the plan, the
+// word or the code gets that picture (or a strip of 2-4 moments in order) and ONE question with a few choices plus
+// "unclear". Asked twice with the choices in two different orders: PASS only if both answers are the planned one.
+// Numbers can't say "this reads as a shoe"; this asks a fresh pair of eyes the one question a child would face.
+//
+//   node scripts/probe.mjs <card id> --goals g.json --model basalt   (the goals file's probe goals; exit 1 on a FAIL)
+//   node scripts/probe.mjs <card id> --probes p.json --scene q-wait  (a list of probes; --scene: the card with that
+//     vignette type instead of its own; --recipe r.json: another recipe)
+//   --dry: pictures only (.cache/probe/<card>/), no model; --asks 1: ask once; --thinking low: the model's thinking
+// Probe goal (in a plan's goals file, next to the others; times in seconds after the strokes, like every goal):
+//   { "goal": "the thing on the stand reads as a shoe", "probe": "What is the object on the wooden stand?",
+//     "choices": ["a shoe", "a box", "a loaf of bread", "a stone"], "answer": "a shoe", "t": 2 }
+//   { "goal": "the bus really comes", "probe": "What arrives during this animation?",
+//     "choices": ["a bus", "nothing arrives", "a dog", "a train"], "answer": "a bus", "t": [1.5, 4, 6.5] }
+//   (t a list: a strip, the moments in order, numbered 1, 2, 3 on the picture.) Never put the card's word or meaning in
+//   the question; choices are things a child might really think it is, the answer one of them.
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { spawn, execSync } from 'node:child_process';
+import { launch, serve, watchPage } from './lib/browser.mjs';
+
+const arg = (k, d = null) => { const i = process.argv.indexOf(k); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : d; };
+const has = (k) => process.argv.includes(k), WIN = process.platform === 'win32';
+const id = process.argv[2];
+if (!id || id.startsWith('--')) { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n')); process.exit(id ? 2 : 0); }
+const PROBE_GOAL = (g) => g && g.probe != null;
+const probes = (arg('--goals') ? JSON.parse(readFileSync(arg('--goals'), 'utf8')) : arg('--probes') ? JSON.parse(readFileSync(arg('--probes'), 'utf8')) : []).filter(PROBE_GOAL);
+if (!probes.length) { console.log('## Picture questions: none in the goals file'); process.exit(0); }
+const bad = probes.map((p) => !Array.isArray(p.choices) || p.choices.length < 2 ? 'needs "choices" (2 or more)' : p.choices.length > 14 ? 'at most 14 choices' : !p.choices.includes(p.answer) ? '"answer" must be one of the choices' : p.t == null ? 'needs "t" (a second or a list of 2-4)' : [p.t].flat().length > 4 ? 'at most 4 moments' : null);
+const OUT = arg('--out', `.cache/probe/${id}`), ASKS = Number(arg('--asks', 2));
+mkdirSync(OUT, { recursive: true });
+
+// ---- 1. the pictures
+let recipe = arg('--recipe') ? JSON.parse(readFileSync(arg('--recipe'), 'utf8')) : null;
+if (arg('--scene')) {
+  recipe ??= JSON.parse(readFileSync(`content/cards/${id}.json`, 'utf8')).effect;
+  const v = typeof recipe.vignette === 'string' ? { type: recipe.vignette } : { ...recipe.vignette };
+  recipe = { ...recipe, vignette: { ...v, type: arg('--scene') } };
+}
+const { base, server } = await serve(), browser = await launch();
+const pics = [];
+try {
+  const page = await browser.newPage({ viewport: { width: 900, height: 720 }, deviceScaleFactor: 2 }), why = watchPage(page);
+  await page.goto(`${base}?preview=1&cards=${id}&card=${id}&t=0${recipe ? `&recipe=${encodeURIComponent(JSON.stringify(recipe))}` : ''}`);
+  await page.waitForFunction((i) => window.__app?.ready === true && window.__app.info().player?.id === i, id, { timeout: 90000 })
+    .catch((e) => { console.log(why(`card ${id} never got ready: ${e.message}`)); process.exit(2); });
+  await page.evaluate(() => { window.__app.app.screen.update = () => {}; for (const e of document.querySelectorAll('#ui, #footer')) e.style.display = 'none'; });
+  const end = await page.evaluate(() => window.__app.info().player.strokesEnd);
+  const shot = async (dt, file) => {
+    const clip = await page.evaluate(async (t) => {
+      const THREE = await import('three');
+      const app = window.__app, { kit } = app.app; app.seek(t);
+      const vg = kit.scene.getObjectByName('vignette'); if (!vg) return { error: 'this card has no scene' };
+      // the word, the label, the story panel and the buttons out of the picture; the sky, the ground and the scene stay
+      let card = vg; while (card.parent && !card.parent.children.some((c) => c.name === 'meaning')) card = card.parent;
+      for (const c of card.parent?.children ?? []) if (c !== card) c.visible = false;
+      kit.scene.traverse((o) => { if (o.name === 'glyph' || /^preview-|^exit$/.test(o.name)) o.visible = false; });
+      kit.scene.updateMatrixWorld(true);
+      // crop: the scene's shown meshes, projected, padded
+      const W = innerWidth, H = innerHeight, xs = [], ys = [], v = new THREE.Vector3(), box = new THREE.Box3();
+      const shown = (o) => { for (let p = o; p; p = p.parent) if (!p.visible) return false; return true; };
+      vg.traverse((o) => {
+        if (!(o.isMesh || o.isSkinnedMesh || o.isInstancedMesh) || !shown(o)) return;
+        box.setFromObject(o); if (box.isEmpty()) return;
+        for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+          v.set(x, y, z).project(kit.camera); if (v.z > 1 || Math.abs(v.x) > 1.6 || Math.abs(v.y) > 1.6) continue;
+          xs.push((v.x + 1) / 2 * W); ys.push((1 - v.y) / 2 * H);
+        }
+      });
+      kit.renderer.render(kit.scene, kit.camera);
+      if (!xs.length) return { error: 'nothing of the scene shows' };
+      const x0 = Math.max(0, Math.min(...xs)), x1 = Math.min(W, Math.max(...xs)), y0 = Math.max(0, Math.min(...ys)), y1 = Math.min(H, Math.max(...ys));
+      const pad = 0.08 * Math.max(x1 - x0, y1 - y0), x = Math.max(0, x0 - pad), y = Math.max(0, y0 - pad);
+      return { x, y, width: Math.min(W, x1 + pad) - x, height: Math.min(H, y1 + pad) - y };
+    }, end + dt);
+    if (clip.error) { console.log(`ERROR: ${clip.error}`); process.exit(2); }
+    await page.waitForTimeout(50);
+    return (await page.screenshot({ clip, type: 'png' })).toString('base64');
+  };
+  for (const [i, p] of probes.entries()) {
+    if (bad[i]) { pics.push(null); continue; }
+    const ts = [p.t].flat(), imgs = [];
+    for (const t of ts) imgs.push(await shot(t, null));
+    // one picture: the moments side by side, numbered in order (no other text on it)
+    const sheet = await browser.newPage({ viewport: { width: 400 * ts.length, height: 400 } });
+    await sheet.setContent(`<body style="margin:0;background:#222;display:flex;gap:6px">${imgs.map((b, k) => `<div style="position:relative;flex:1"><img src="data:image/png;base64,${b}" style="width:100%;display:block">${ts.length > 1 ? `<span style="position:absolute;left:6px;top:4px;color:#fff;background:#000a;font:bold 22px sans-serif;padding:0 6px">${k + 1}</span>` : ''}</div>`).join('')}</body>`);
+    const file = `${OUT}/probe-${i + 1}.png`;
+    await sheet.screenshot({ path: file, fullPage: true }); await sheet.close();
+    pics.push(file);
+  }
+} finally { await browser.close(); server?.close?.(); }
+
+// ---- 2. the questions, to a model that sees only the picture
+const seeded = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return () => ((h = Math.imul(h ^ (h >>> 15), 2246822507) ^ Math.imul(h ^ (h >>> 13), 3266489909)) >>> 0) / 4294967296; };
+const shuffle = (a, r) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const L = 'ABCDEFGHIJKLMNOP';
+const prompt = (p, file, opts) => `Open the picture ${file} with your read tool and look at it carefully. Use no other tool and read no other file: the answer must come from the picture alone.
+${[p.t].flat().length > 1 ? `\nThe picture shows ${[p.t].flat().length} moments of one short animation, in order, numbered 1 to ${[p.t].flat().length}.\n` : '\nThe picture is one moment of a short animation.\n'}
+Question: ${p.probe}
+Choices:
+${opts.map((o, k) => `${L[k]}. ${o}`).join('\n')}
+
+Pick what you really see, not what would make sense. End your answer with one line of JSON: {"answer": "<one letter>", "why": "<what in the picture shows it, one sentence>"}
+`;
+function run(cmd, args, ms) {
+  return new Promise((ok) => {
+    const out = [], p = spawn(cmd, args, { shell: WIN && !/\.exe$/i.test(cmd), stdio: ['ignore', 'pipe', 'pipe'] }); let timedOut = false;
+    p.stdout.on('data', (d) => out.push(d)); p.stderr.on('data', (d) => out.push(d));
+    const timer = setTimeout(() => { timedOut = true; try { if (WIN) execSync(`taskkill /pid ${p.pid} /T /F`, { stdio: 'ignore' }); else p.kill(); } catch {} }, ms);
+    p.on('error', (e) => out.push(Buffer.from(`\n${e.message}\n`)));
+    p.on('close', (code) => { clearTimeout(timer); ok({ code, timedOut, out: Buffer.concat(out).toString('utf8') }); });
+  });
+}
+function lastJson(txt) {
+  for (let end = txt.lastIndexOf('}'); end >= 0; end = txt.lastIndexOf('}', end - 1)) {
+    let depth = 0;
+    for (let i = end; i >= 0; i--) {
+      if (txt[i] === '}') depth++; else if (txt[i] === '{' && --depth === 0) { try { const v = JSON.parse(txt.slice(i, end + 1)); if (v && 'answer' in v) return v; } catch {} break; }
+    }
+  }
+  return null;
+}
+let ask = null;
+if (!has('--dry')) {
+  const key = arg('--model', 'basalt'), M = JSON.parse(readFileSync('scripts/qwen-models.json', 'utf8')).models[key];
+  if (!M) { console.log(`no model ${key} in scripts/qwen-models.json`); process.exit(2); }
+  const flags = M.pi.split(' ').filter(Boolean), th = arg('--thinking');
+  if (th) { const i = flags.indexOf('--thinking'); if (i >= 0) flags[i + 1] = th; else flags.push('--thinking', th); }
+  ask = async (text, tag) => {
+    const pf = `${OUT}/${tag}.prompt.md`; writeFileSync(pf, text);
+    const r = await run(process.env.PI_CMD || 'pi', [...flags, '--session-dir', `.cache/pi-sessions/probe-${id}-${tag}`, '-p', `@${pf}`, 'Go.'], 5 * 60000);
+    writeFileSync(`${OUT}/${tag}.log`, r.out);
+    if (/ECONNREFUSED|fetch failed|Connection error/i.test(r.out) && !lastJson(r.out)) return { error: 'the model server is not answering' };
+    return lastJson(r.out) ?? { error: r.timedOut ? 'timed out' : 'no JSON answer' };
+  };
+}
+const res = [];
+for (const [i, p] of probes.entries()) {
+  const label = p.goal ?? p.probe;
+  if (bad[i]) { res.push([false, label, `the probe ${bad[i]}`]); continue; }
+  if (!ask) { res.push([true, label, `picture ${pics[i]} (--dry: not asked)`]); continue; }
+  const r = seeded(`${id}|${p.probe}`), got = [];
+  for (let k = 0; k < ASKS; k++) {
+    const opts = [...shuffle(p.choices, r), 'unclear: I cannot tell from the picture'];
+    if (k && opts.slice(0, -1).join() === got[k - 1]?.order) opts.splice(0, opts.length - 1, ...[...opts.slice(0, -1)].reverse());
+    const v = await ask(prompt(p, pics[i].replace(/\\/g, '/'), opts), `p${i + 1}-a${k + 1}`);
+    if (v.error) { got.push({ said: `(${v.error})`, ok: false, why: '' }); if (/not answering/.test(v.error)) { console.log(`ERROR: ${v.error} (start the model server)`); process.exit(2); } continue; }
+    const idx = L.indexOf(String(v.answer).trim().toUpperCase()[0]), said = opts[idx] ?? `(${v.answer})`;
+    got.push({ said, ok: said === p.answer, why: v.why ?? '', order: opts.slice(0, -1).join() });
+  }
+  const ok = got.length > 0 && got.every((x) => x.ok);
+  const say = got.map((x) => `"${x.said}"${x.why ? ` (${String(x.why).slice(0, 160)})` : ''}`).join('; then ');
+  res.push([ok, label, ok ? `answered "${p.answer}" ${got.length === 1 ? 'once' : `all ${got.length} times`}, choices shuffled (${pics[i]})`
+    : `asked "${p.probe}" with the word hidden, the model said ${say}; wanted "${p.answer}" (look at ${pics[i]}: make the ${p.answer.replace(/^(a|an|the) /, '')} unmistakable from the learner's seat: its outline, its size, what it does, then run probe again)`]);
+}
+const out = [`## Picture questions: ${res.filter((x) => x[0]).length} of ${res.length} PASS (the word hidden; a model that sees only the picture)`, '', ...res.map(([ok, l, w]) => `  ${ok ? 'PASS' : 'FAIL'} ${l}: ${w}`), ''];
+console.log(out.join('\n'));
+writeFileSync(`${OUT}/report.txt`, out.join('\n'));
+process.exit(res.every((x) => x[0]) ? 0 : 1);

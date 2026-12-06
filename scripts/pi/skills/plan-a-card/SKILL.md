@@ -62,11 +62,17 @@ Run `plan_check` (card, layout, goals) after every change. Fix every FAIL, TOO F
 | Timing of a hand goal | from the reach's start + 0.4 s to the reach's end |
 | No fist inside a thing | `{ "clear": "<who>" }` over the whole loop (no `t`) |
 | Over the eyes / on the head | `{ "sees": "<who> eyes", "min": 60 }` / `{ "fits": "<hat>", "on": "<who>", "min": 90 }` |
+| It reads without the word | `{ "probe": "<question>", "choices": [..], "answer": "<one of them>", "t": 2 }` (or a strip `[a, b, c]`) |
 | Someone watches the action | `{ "looks": "<who>", "at": "<thing>", "t": [a, b], "max": 30 }` |
 | A top that must show | `{ "faces": "<thing>", "min": 20 }` |
 | Something rests on a surface | `rests` allows 0.02u: start it 0.01u into the surface, keep all bobbing under 0.025u |
 **Cause and result:** give the cause one goal and its visible result another (the switch moves AND the lamp lights;
 she waves AND a bus drives in). A goal that would still pass with the cause taken away proves nothing: add the result.
+**Picture questions** (the builder's scene is shown to a model that sees only the picture, the word hidden, and must
+pick your answer twice with the choices reordered): one for the key thing (`"probe": "What is on the wooden stand?",
+"choices": ["a shoe", "a box", "a loaf of bread", "a stone"], "answer": "a shoe", "t": 2`) and one for the payoff as a
+strip (`"t": [1.5, 3.2, 4.5]`, "What arrives?", "What changes from picture 1 to picture 3?"). Never the word or its
+meaning in the question; the wrong choices are what a weak build could really look like (a box for a shoe).
 Copy the verb template's goals with your names and beats. Every name a goal uses appears in plan.md as the mesh's
 name (`lensL.name = 'lensL'`). Then run `plan_check` again with the goals.
 

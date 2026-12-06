@@ -107,6 +107,16 @@ The watcher runs it after `inspect --goals` and counts its goals and snaps; Qwen
 tb, k)` (ease from one clip into another instead of switching in a frame), `inOut(v, at, dur, until, back)` and
 `rand(i, k)` in timeline.js. Skill `animate-beats` explains them; the watcher points Qwen at it on every build.
 
+## Picture questions (2026-12-06)
+
+Numbers can't say "that reads as a shoe", and the local reviewer approved a shoe made of boxes, a coat like a bucket and
+a shower with almost no water. `scripts/probe.mjs` renders the card from the learner's seat with the word, label and
+buttons hidden and asks the plan's local model one multiple-choice question about that picture (or a numbered strip of
+moments), twice with the choices reordered; both must give the planned answer. Plans add them as `probe` goals; the
+watcher asks them once every measured goal passes, and a wrong answer goes back to the builder like a failing goal.
+A queue file with `Task: probe` and lines `Probe: <card> [scene] <probes.json>` asks them of finished cards (no builder);
+`Wait: all` makes a task wait until nothing else is left in the queue.
+
 ## Numbers instead of pictures (2026-12-04)
 
 The local models are strong at code and maths and weak at reading pictures, so every judgment a reviewer used to make

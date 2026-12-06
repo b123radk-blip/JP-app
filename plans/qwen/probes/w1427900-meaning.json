@@ -1,0 +1,25 @@
+[
+ {
+  "goal": "reads as sticking something up on a wall (貼る)",
+  "probe": "Which of these best says what is happening in this short animation?",
+  "choices": [
+   "waiting for something",
+   "calling out to someone",
+   "putting something down",
+   "taking a photo",
+   "sticking something up on a wall",
+   "polishing something",
+   "a flower blooming",
+   "hanging something up",
+   "taking a shower",
+   "switching on a light"
+  ],
+  "answer": "sticking something up on a wall",
+  "t": [
+   0.8,
+   2.6,
+   4.4,
+   6.2
+  ]
+ }
+]

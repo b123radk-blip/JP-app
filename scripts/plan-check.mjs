@@ -112,6 +112,7 @@ if (goalsFile) {
   let pass = 0, fail = 0, later = 0;
   const rows = goals.map((g) => {
     if (missing(g).length) { later++; return `  BUILD ${g.goal}: names something the blockout doesn't have (${missing(g).join(', ')}); checked once built`; }
+    if (g.probe != null) { later++; return `  BUILD ${g.goal ?? g.probe}: a picture question (scripts/probe.mjs), asked once built`; }
     const l = lineOf(g);
     if (!l && MOTION(g)) { fail++; return `  FAIL ${g.goal}: no motion result for a declared target; check its name and rerun motion.mjs with the goals file`; }
     if (!l) { later++; return `  BUILD ${g.goal}: no measurement on the layout (${MOTION(g) ? 'motion' : SEAT(g) ? 'seat' : 'inspect'} check gave no line); checked once built`; }
