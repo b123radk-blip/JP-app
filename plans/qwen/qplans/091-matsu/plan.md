@@ -15,9 +15,10 @@ is in words, with **goals** in `plans/qwen/qplans/091-matsu/goals.json`, a check
 
 1. [no person] **A shiba waits for the bus at a bus stop.** A shiba stands beside a little bus-stop sign on the road,
    head turned down the empty street, weight shifting, ears pricked — waiting. A red city bus (library object `bus2`)
-   pulls up from the right and stops in front of it; the dog leaps (two hops) and its tail whips. Scores: instant 3
-   (a dog waiting by the roadside is *the* picture of waiting), story 3 (wait, wait — then the bus comes), life 3
-   (the glance down the road, the leap, the tail), new 3 (an animal acting, not a person standing) = **12**.
+   pulls up from the right and stops in front of it; the dog darts up to it (two excited dashes along the ground) and
+   its tail whips. Scores: instant 3 (a dog waiting by the roadside is *the* picture of waiting), story 3 (wait, wait
+   — then the bus comes), life 3 (the glance down the road, the dash, the tail), new 3 (an animal acting, not a person
+   standing) = **12**.
 2. **A woman waits for the bus (a person).** She checks her watch, shifts her weight, cranes down the road; the bus
    pulls up and she hops and waves. Scores: instant 3, story 3, life 2, new 1 (a person standing and doing the plain
    action) = **9**.
@@ -27,13 +28,13 @@ is in words, with **goals** in `plans/qwen/qplans/091-matsu/goals.json`, a check
 
 **Pick: idea 1 (the shiba).** Highest total, and it needs no new object: the bus is in the library, the dog is a
 Quaternius model. A child who has never seen the word sees a dog that has been standing at the roadside watching the
-empty street, and then the thing it watched for arrives and it jumps: someone waited, and the waiting ended.
+empty street, and then the thing it watched for arrives and it runs up to it: someone waited, and the waiting ended.
 
-Payoff: 4.2: the bus pulls up and stops in front of the dog; 0.2 s later (4.4) the dog leaps with joy (two hops, 4.35 to
-4.9), and the stopped bus with the delighted dog stays on screen until 5.7.
+Payoff: 4.2: the bus pulls up and stops in front of the dog; 0.15 s later (4.35) the dog darts up to it with joy (two
+ground dashes, 4.35 to 4.9), and the stopped bus with the delighted dog stays on screen until 5.7.
 
 **Child test:** what is on screen *is* the meaning — a dog stands waiting beside a bus-stop sign, staring down the
-empty road; a bus finally pulls up and stops in front of it, and the dog jumps.
+empty road; a bus finally pulls up and stops in front of it, and the dog runs up to it.
 
 **Verb:** none of the verb templates (sweep, hand-over, wear-face, wear-head, unlock-open, leap, eat-drink) fits "wait";
 the scene is a wait-then-arrival reaction, so no `Verb:` line. The motion goals carry the beats.
@@ -77,8 +78,10 @@ the scene is a wait-then-arrival reaction, so no `Verb:` line. The motion goals 
 - 2.8 to 4.2: **the bus comes.** The bus appears off the picture at x 2.3 (hidden ends at 2.6; it pops in off-view) and
   drives in decelerating (ease out), stopping with its middle at x 0.95, z −0.18 at 4.2. The dog's head tracks it (the
   look target switches to the bus at 3.2).
-- **Payoff 4.2:** the bus stops in front of the dog. 4.35 to 4.9 the dog **leaps**: two hops, its group 0.05u up by
-  4.5 and back by 4.62, 0.045u up by 4.74 and back by 4.86 (ease each with `bump`, not linear). 4.4 to 5.2
+- **Payoff 4.2:** the bus stops in front of the dog. 4.35 to 4.9 the dog **darts up to it**: two excited dashes along
+  the ground, its group x 0.40 → 0.51 by 4.52 and back to 0.40 by 4.64, then 0.40 → 0.50 by 4.76 and back to 0.40 by
+  4.88 (ease each with `bump`, not linear). **The dog's feet stay on the ground** (no y keys): a leaping dog reports
+  FLOATS ABOVE in the fault scan and reads as floating, so the joy is the dashes plus the poseBlend below. 4.4 to 5.2
   `poseBlend('idle', t, 'gesture-positive', 0.3, k)` and back by 5.8 — the tail and ears whip with joy.
 - 4.9 to 5.8: the dog stands by the sign looking at the stopped bus; the bus waits (`still`).
 - 5.8 to 6.8: the bus pulls away the way it came (back out to the right, x 0.95 → 2.3, ease in), hidden again from
@@ -86,7 +89,7 @@ the scene is a wait-then-arrival reaction, so no `Verb:` line. The motion goals 
   bus may not drive on past the word (it would cover the kanji); easing it back out of the picture is the loop-safe
   exit — it reads as the bus pulling off.
 - 6.8 to 7: the dog is `idle` looking down the road again, exactly as at t = 0: the loop closes. Every moved thing
-  (the dog's hops, the looks, the bus) is back at its t = 0 place by the loop's end.
+  (the dog's dashes, the looks, the bus) is back at its t = 0 place by the loop's end.
 
 ## Objects
 
@@ -95,23 +98,24 @@ The sign is a layout shape (post + disc); the dog is a model; nothing new needs 
 
 ## Skills
 
-`animate-beats` (the beats, the loop closing, the hop easing), `pose-a-person` (the shiba's clips, the look, the
+`animate-beats` (the beats, the loop closing, the dash easing), `pose-a-person` (the shiba's clips, the look, the
 poseBlend), `read-from-the-seat` (how it reads).
 
 ## Goals and checks
 
 - After every change: `check_goals` with card w1410590, goals `plans/qwen/qplans/091-matsu/goals.json`, loop 7.
-- Cause and result: the bus driving in (`moves bus2 … dir left`) is the cause; the dog's leap (`moves shiba … dir up`,
-  windowed on the rise 4.35–4.52, the hops' way up — a net measure, so the window must end before the dog lands) and
-  the bus standing at the stop (`still bus2`) are the result — neither passes with the other taken away.
+- Cause and result: the bus driving in (`moves bus2 … dir left`) is the cause; the dog's dash (`moves shiba … dir
+  right`, windowed on the first dash's way out 4.35–4.55 — a net measure, so the window must end at the dash's far
+  end, before the dog darts back) and the bus standing at the stop (`still bus2`) are the result — neither passes with
+  the other taken away.
 - The two `probe` goals are the picture questions: one on the key thing at the stop (its window `[4.5, 4.75]` is the
-  stop with the dog mid-leap — `inspect` reads a goal's `t[1]`, so a single-moment `[4.6]` would crash it), one strip
+  stop with the dog mid-dash — `inspect` reads a goal's `t[1]`, so a single-moment `[4.6]` would crash it), one strip
   over the payoff.
-- **Why the whole-loop list shows one fault, on purpose:** `model shiba: FLOATS ABOVE the ground line (gap 0.05u)` at
-  t+4.5 to t+4.75 is the leap — the dog is in the air by design (like a bird mid-flight). It is the only fault and the
-  plan wants it; everything else must be clean.
+- **No faults, by design:** the dog's joy stays on the ground (dashes along x, no y keys), so the whole-loop fault
+  scan reports nothing — the dog's feet rest on the kerb line at every moment. Do not turn the payoff into a leap:
+  a leaping dog reports FLOATS ABOVE (gap > 0.02u) and the fault scan fails it.
 - The checked layout passes 13 of 13 goals (`plan_check`: the dog shows 29% as big as the kanji, the bus 42% and
-  92% visible at the stop, the bus moves left 1.35u and stands still, the dog leaps 0.04u up, no snaps, every move
+  92% visible at the stop, the bus moves left 1.35u and stands still, the dog dashes 0.11u right, no snaps, every move
   caused). The two `probe` goals are BUILD until the scene exists.
 - **Why there is no `looks` goal:** the goals-file `looks` key is checked by `motion.mjs`, but `inspect.mjs` (which
   `plan_check` also runs) does not filter it and reports "unknown goal", so a `looks` goal would FAIL `plan_check`.
