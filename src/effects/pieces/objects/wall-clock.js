@@ -11,20 +11,20 @@ export default function build(u, opts = {}) {
   const L = (x) => x * u, R = 0.0795, cy = R;                       // rim radius, centre height
   const h = ((opts.h ?? 10) % 12) + (opts.m ?? 10) / 60, mA = (opts.m ?? 10) * 6;
   // body: the red rim (short cylinder, axis along z)
-  const body = [[G.cyl(L(R), L(R), L(0.016), 0, L(cy), 0, Math.PI / 2, 0, 0, 40), 0xd9342b]];
+  const body = [[G.cyl(L(R), L(R), L(0.012), 0, L(cy), 0, Math.PI / 2, 0, 0, 40), 0xd9342b]];
   // one side of the face: a white disc proud of the rim, 12 ticks (12/3/6/9 long and thick), the two hands from the
   // centre and a red cap; then the same, mirrored to the back, so it reads as a clock from every side
   const face = () => [
-    [G.cyl(L(0.0645), L(0.0645), L(0.004), 0, L(cy), L(0.008), Math.PI / 2, 0, 0, 40), 0xf7f4ec],
+    [G.cyl(L(0.0645), L(0.0645), L(0.004), 0, L(cy), L(0.007), Math.PI / 2, 0, 0, 40), 0xf7f4ec],
     ...Array.from({ length: 12 }, (_, i) => {
-      const a = (i * Math.PI) / 6, big = i % 3 === 0, r = 0.053, len = big ? 0.017 : 0.011, wd = big ? 0.0075 : 0.005;
-      return [G.box(L(wd), L(len), L(0.004), L(Math.sin(a) * r), L(cy + Math.cos(a) * r), L(0.011), -a), 0x1c1c22];
+      const a = (i * Math.PI) / 6, big = i % 3 === 0, r = 0.0555, len = big ? 0.016 : 0.010, wd = big ? 0.008 : 0.0055;
+      return [G.box(L(wd), L(len), L(0.003), L(Math.sin(a) * r), L(cy + Math.cos(a) * r), L(0.0105), -a), 0x1c1c22];
     }),
-    ...[[0.033, 0.011, (h * 30 * Math.PI) / 180], [0.050, 0.008, (mA * Math.PI) / 180]].map(([len, wd, ang]) => {
-      const g = G.box(L(wd), L(len + 0.012), L(0.004), 0, L((len - 0.012) / 2), L(0.012));
+    ...[[0.042, 0.015, (h * 30 * Math.PI) / 180], [0.058, 0.015, (mA * Math.PI) / 180]].map(([len, wd, ang]) => {
+      const g = G.box(L(wd), L(len + 0.010), L(0.004), 0, L((len - 0.010) / 2), L(0.013));
       g.rotateZ(-ang); g.translate(0, L(cy), 0); return [g, 0x1c1c22];
     }),
-    [G.cyl(L(0.007), L(0.007), L(0.004), 0, L(cy), L(0.0135), Math.PI / 2, 0, 0, 12), 0xd9342b],
+    [G.cyl(L(0.0085), L(0.0085), L(0.005), 0, L(cy), L(0.0135), Math.PI / 2, 0, 0, 12), 0xd9342b],
   ];
   // the winding key on the back: a stubby shaft below the centre with a round ring hanging from it
   const key = [
