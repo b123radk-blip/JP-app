@@ -29,3 +29,4 @@ import obj_wall_clock2 from './wall-clock2.js'; OBJECTS['wall-clock2'] = obj_wal
 import obj_teacup2 from './teacup2.js'; OBJECTS['teacup2'] = obj_teacup2;
 import obj_bag2 from './bag2.js'; OBJECTS['bag2'] = obj_bag2;
 import obj_teacup3 from './teacup3.js'; OBJECTS['teacup3'] = obj_teacup3;
+import obj_bag3 from './bag3.js'; OBJECTS['bag3'] = obj_bag3;
