@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 5.0 min
+
+Done — planned, checked, committed (not pushed).
+
+**The scene (`q-shower3`, loop 7.5 s):** a teen girl beside a shower pipe pushes its red valve **up** → water pours down **over her head and body** → she flinches back, hand up under the stream, shivers, shakes her head → the valve back **down**, she stands dripping. The card's own sentence is さっとシャワーを浴びた, so this is the meaning in one picture, with cause and result as separate goals.
+
+**Three ideas** (scored in `plan.md`): [no person] a shiba shaking off a downpour (10); the shower (**11, picked**); a girl tipping a bucket over her head (11 on score, but the measured arm — 0.23u, reaching to y 0.69 — made it TOO FAR by 0.2u with the bucket where her head is, so it was dropped).
+
+**Files** `plans/qwen/qplans/092-abiru/`: `plan.md` (ideas, payoff, beats with seconds, sizes/colours/names, kit calls, Skills, commit line), `goals.json` (18 measurable goals incl. two picture probes), `layout.json` (blockout), `objects.json` (empty on purpose — shower, valve, drops and puddle are small kit shapes, described fully).
+
+**Checks**
+- `plan-lint`: **0 errors**, 2 warnings, both explained in the plan (no `looks` goal because inspect doesn't filter it; water drops inside the puddle's box, both hidden before t+1.6).
+- `plan_check`: **18 of 18 goals PASS** (2 probes BUILD until built), no snap, faults list empty, every reach inside the arm (0.16–0.18u against 0.23u).
+
+**Left open honestly** (in the report): the head-shake beat has no goal (the blockout can't turn a head), the water must stay sparse or she measures 31% visible, and `inspect.mjs` crashes on a probe goal with a single-number `t` — the plan tells the builder to write probe `t` as a list.
