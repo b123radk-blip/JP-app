@@ -1,0 +1,243 @@
+# Inspection of card w1297210
+
+## Goals: 5 of 5 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the open flower shows big (t+1.5 to t+6.8): 12 moments, e.g. t+1.5: shows 18% as big as the kanji (needs ≥ 15)
+  PASS the learner sees the word: 17 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the learner sees the open flower (t+1.5 to t+6.8): 12 moments, e.g. t+1.5: 100% visible (needs ≥ 70)
+  PASS the bud waits closed on its stem (t+0 to t+1): 3 moments, e.g. t+0: 0u apart (needs ≤ 0.1)
+  PASS the open flower stays on its stem (t+1.4 to t+6.8): 12 moments, e.g. t+1.5: 0u apart (needs ≤ 0.1)
+
+## The whole loop, every 0.5 s from t+0 to t+7.5 (numbers only; the T ids differ from moment to moment)
+
+  no measured faults at any moment
+
+## t+0.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh soil (brown #6b4a2f): size 0.84 x 0.07 x 0.28, centre [1.05, 0.03, 0], bottom 0, top 0.07
+  T2 mesh stem (green/green #4aae50/#3f9a45): size 0.19 x 0.62 x 0.04, centre [1.05, 0.37, -0.03], bottom 0.06, top 0.68
+  T3 mesh yellow #ffd23e: size 0.12 x 0.12 x 0.08, centre [1.05, 0.65, 0.03], bottom 0.59, top 0.71
+  T4 mesh petal (pink #ff7aa8): size 0.04 x 0.06 x 0.19, centre [1.02, 0.63, 0.18], bottom 0.6, top 0.66
+  T5 mesh petal (pink #ff7aa8): size 0.05 x 0.06 x 0.18, centre [1.04, 0.61, 0.18], bottom 0.59, top 0.64
+  T6 mesh petal (pink #ff7aa8): size 0.05 x 0.05 x 0.19, centre [1.05, 0.62, 0.18], bottom 0.59, top 0.65
+  T7 mesh petal (pink #ff7aa8): size 0.04 x 0.06 x 0.19, centre [1.07, 0.63, 0.18], bottom 0.6, top 0.66
+  T8 mesh petal (pink #ff7aa8): size 0.05 x 0.04 x 0.19, centre [1.06, 0.65, 0.18], bottom 0.63, top 0.66
+  T9 mesh petal (pink #ff7aa8): size 0.05 x 0.04 x 0.19, centre [1.04, 0.64, 0.18], bottom 0.62, top 0.66
+  T10 mesh bud (green #3f9a45): size 0.19 x 0.17 x 0.04, centre [1.05, 0.68, -0.06], bottom 0.6, top 0.76
+  T11 mesh budL (pink/green #ff7aa8/#3f9a45): size 0.07 x 0.37 x 0.07, centre [0.74, 0.24, 0.05], bottom 0.06, top 0.43
+  T12 mesh budR (pink/green #ff7aa8/#3f9a45): size 0.07 x 0.31 x 0.07, centre [1.38, 0.22, -0.03], bottom 0.06, top 0.37
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh soil (brown #6b4a2f): touches the ground line (bottom of the kanji)
+  T2 mesh stem (green/green #4aae50/#3f9a45): touches T1 mesh soil (brown #6b4a2f)
+  T3 mesh yellow #ffd23e: is high in the air above T1 mesh soil (brown #6b4a2f) (gap 0.52u)
+  T4 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T5 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T6 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T7 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T8 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T9 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T10 mesh bud (green #3f9a45): is high in the air above T1 mesh soil (brown #6b4a2f) (gap 0.53u)
+  T11 mesh budL (pink/green #ff7aa8/#3f9a45): touches T1 mesh soil (brown #6b4a2f)
+  T12 mesh budR (pink/green #ff7aa8/#3f9a45): touches T1 mesh soil (brown #6b4a2f)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  the bloom (1 piece): 100% visible; shows 9% as big as the kanji; its top turned -3° toward you (0 = edge-on, 90 = facing you)
+  the stem (1 piece): 88% visible (9% behind the bloom, 3% behind other things (props, labels)); shows 7% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the bud (3 pieces): 97% visible (3% behind other things (props, labels)); shows 14% as big as the kanji; its top turned -6° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+2 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh soil (brown #6b4a2f): size 0.84 x 0.07 x 0.28, centre [1.05, 0.03, 0], bottom 0, top 0.07
+  T2 mesh stem (green/green #4aae50/#3f9a45): size 0.19 x 0.62 x 0.04, centre [1.05, 0.37, -0.03], bottom 0.06, top 0.68
+  T3 mesh yellow #ffd23e: size 0.12 x 0.12 x 0.08, centre [1.06, 0.69, 0.03], bottom 0.63, top 0.75
+  T4 mesh petal (pink #ff7aa8): size 0.18 x 0.06 x 0.07, centre [1.2, 0.68, 0.08], bottom 0.65, top 0.71
+  T5 mesh petal (pink #ff7aa8): size 0.1 x 0.15 x 0.09, centre [1.13, 0.81, 0.1], bottom 0.73, top 0.88
+  T6 mesh petal (pink #ff7aa8): size 0.1 x 0.14 x 0.1, centre [0.99, 0.8, 0.11], bottom 0.73, top 0.88
+  T7 mesh petal (pink #ff7aa8): size 0.18 x 0.05 x 0.07, centre [0.91, 0.68, 0.08], bottom 0.66, top 0.71
+  T8 mesh petal (pink #ff7aa8): size 0.1 x 0.16 x 0.06, centre [0.98, 0.56, 0.07], bottom 0.48, top 0.64
+  T9 mesh petal (pink #ff7aa8): size 0.1 x 0.16 x 0.06, centre [1.13, 0.56, 0.07], bottom 0.48, top 0.64
+  T10 mesh bud (green #3f9a45): size 0.19 x 0.17 x 0.04, centre [1.06, 0.72, -0.06], bottom 0.64, top 0.8
+  T11 mesh budL (pink/green #ff7aa8/#3f9a45): size 0.07 x 0.37 x 0.07, centre [0.74, 0.25, 0.05], bottom 0.06, top 0.43
+  T12 mesh budR (pink/green #ff7aa8/#3f9a45): size 0.07 x 0.31 x 0.07, centre [1.38, 0.21, -0.03], bottom 0.06, top 0.37
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh soil (brown #6b4a2f): touches the ground line (bottom of the kanji)
+  T2 mesh stem (green/green #4aae50/#3f9a45): touches T1 mesh soil (brown #6b4a2f)
+  T3 mesh yellow #ffd23e: is high in the air above T1 mesh soil (brown #6b4a2f) (gap 0.56u)
+  T4 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T5 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T6 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T7 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T8 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T9 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T10 mesh bud (green #3f9a45): is high in the air above T1 mesh soil (brown #6b4a2f) (gap 0.57u)
+  T11 mesh budL (pink/green #ff7aa8/#3f9a45): touches T1 mesh soil (brown #6b4a2f)
+  T12 mesh budR (pink/green #ff7aa8/#3f9a45): touches T1 mesh soil (brown #6b4a2f)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  the bloom (1 piece): 100% visible; shows 26% as big as the kanji; its top turned -3° toward you (0 = edge-on, 90 = facing you)
+  the stem (1 piece): 85% visible (12% behind the bloom, 3% behind other things (props, labels)); shows 6% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the bud (3 pieces): 95% visible (5% behind other things (props, labels)); shows 13% as big as the kanji; its top turned -6° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+3.4 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh soil (brown #6b4a2f): size 0.84 x 0.07 x 0.28, centre [1.05, 0.03, 0], bottom 0, top 0.07
+  T2 mesh stem (green/green #4aae50/#3f9a45): size 0.19 x 0.62 x 0.04, centre [1.04, 0.37, -0.03], bottom 0.06, top 0.68
+  T3 mesh yellow #ffd23e: size 0.12 x 0.12 x 0.08, centre [1.04, 0.69, 0.03], bottom 0.64, top 0.75
+  T4 mesh petal (pink #ff7aa8): size 0.19 x 0.05 x 0.04, centre [1.19, 0.69, 0.05], bottom 0.67, top 0.72
+  T5 mesh petal (pink #ff7aa8): size 0.1 x 0.16 x 0.06, centre [1.11, 0.82, 0.07], bottom 0.74, top 0.9
+  T6 mesh petal (pink #ff7aa8): size 0.11 x 0.15 x 0.07, centre [0.96, 0.82, 0.08], bottom 0.74, top 0.9
+  T7 mesh petal (pink #ff7aa8): size 0.19 x 0.05 x 0.04, centre [0.89, 0.69, 0.05], bottom 0.66, top 0.72
+  T8 mesh petal (pink #ff7aa8): size 0.1 x 0.17 x 0.03, centre [0.97, 0.56, 0.04], bottom 0.48, top 0.64
+  T9 mesh petal (pink #ff7aa8): size 0.11 x 0.16 x 0.04, centre [1.12, 0.56, 0.05], bottom 0.48, top 0.64
+  T10 mesh bud (green #3f9a45): size 0.19 x 0.17 x 0.04, centre [1.04, 0.73, -0.06], bottom 0.64, top 0.81
+  T11 mesh budL (pink/green #ff7aa8/#3f9a45): size 0.07 x 0.37 x 0.07, centre [0.74, 0.24, 0.05], bottom 0.06, top 0.43
+  T12 mesh budR (pink/green #ff7aa8/#3f9a45): size 0.07 x 0.31 x 0.07, centre [1.38, 0.22, -0.03], bottom 0.06, top 0.38
+  T13 mesh glit (yellow #ffe060): size 0.16 x 0.15 x 0.02, centre [1.04, 0.69, 0.09], bottom 0.62, top 0.77
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh soil (brown #6b4a2f): touches the ground line (bottom of the kanji)
+  T2 mesh stem (green/green #4aae50/#3f9a45): touches T1 mesh soil (brown #6b4a2f)
+  T3 mesh yellow #ffd23e: is high in the air above T1 mesh soil (brown #6b4a2f) (gap 0.57u)
+  T4 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T5 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T6 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T7 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T8 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T9 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T10 mesh bud (green #3f9a45): is high in the air above T1 mesh soil (brown #6b4a2f) (gap 0.57u)
+  T11 mesh budL (pink/green #ff7aa8/#3f9a45): touches T1 mesh soil (brown #6b4a2f)
+  T12 mesh budR (pink/green #ff7aa8/#3f9a45): touches T1 mesh soil (brown #6b4a2f)
+  T13 mesh glit (yellow #ffe060): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  the bloom (1 piece): 88% visible (12% behind other things (props, labels)); shows 24% as big as the kanji; its top turned -3° toward you (0 = edge-on, 90 = facing you)
+  the stem (1 piece): 94% visible (3% behind other things (props, labels), 3% behind the bloom); shows 7% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the bud (3 pieces): 88% visible (12% behind other things (props, labels)); shows 12% as big as the kanji; its top turned -5° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+4.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh soil (brown #6b4a2f): size 0.84 x 0.07 x 0.28, centre [1.05, 0.03, 0], bottom 0, top 0.07
+  T2 mesh stem (green/green #4aae50/#3f9a45): size 0.19 x 0.62 x 0.04, centre [1.05, 0.37, -0.03], bottom 0.06, top 0.68
+  T3 mesh yellow #ffd23e: size 0.12 x 0.12 x 0.08, centre [1.05, 0.69, 0.03], bottom 0.64, top 0.75
+  T4 mesh petal (pink #ff7aa8): size 0.19 x 0.05 x 0.04, centre [1.2, 0.69, 0.05], bottom 0.66, top 0.72
+  T5 mesh petal (pink #ff7aa8): size 0.11 x 0.16 x 0.06, centre [1.13, 0.82, 0.07], bottom 0.74, top 0.9
+  T6 mesh petal (pink #ff7aa8): size 0.1 x 0.16 x 0.07, centre [0.98, 0.82, 0.08], bottom 0.74, top 0.9
+  T7 mesh petal (pink #ff7aa8): size 0.19 x 0.05 x 0.04, centre [0.9, 0.69, 0.05], bottom 0.67, top 0.72
+  T8 mesh petal (pink #ff7aa8): size 0.11 x 0.17 x 0.03, centre [0.97, 0.56, 0.04], bottom 0.48, top 0.64
+  T9 mesh petal (pink #ff7aa8): size 0.1 x 0.17 x 0.04, centre [1.13, 0.56, 0.05], bottom 0.48, top 0.64
+  T10 mesh bud (green #3f9a45): size 0.19 x 0.17 x 0.04, centre [1.05, 0.73, -0.06], bottom 0.64, top 0.81
+  T11 mesh budL (pink/green #ff7aa8/#3f9a45): size 0.07 x 0.37 x 0.07, centre [0.74, 0.25, 0.05], bottom 0.06, top 0.43
+  T12 mesh budR (pink/green #ff7aa8/#3f9a45): size 0.07 x 0.31 x 0.07, centre [1.38, 0.21, -0.03], bottom 0.06, top 0.37
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh soil (brown #6b4a2f): touches the ground line (bottom of the kanji)
+  T2 mesh stem (green/green #4aae50/#3f9a45): touches T1 mesh soil (brown #6b4a2f)
+  T3 mesh yellow #ffd23e: is high in the air above T1 mesh soil (brown #6b4a2f) (gap 0.57u)
+  T4 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T5 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T6 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T7 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T8 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T9 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T10 mesh bud (green #3f9a45): is high in the air above T1 mesh soil (brown #6b4a2f) (gap 0.57u)
+  T11 mesh budL (pink/green #ff7aa8/#3f9a45): touches T1 mesh soil (brown #6b4a2f)
+  T12 mesh budR (pink/green #ff7aa8/#3f9a45): touches T1 mesh soil (brown #6b4a2f)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  the bloom (1 piece): 100% visible; shows 28% as big as the kanji; its top turned -3° toward you (0 = edge-on, 90 = facing you)
+  the stem (1 piece): 88% visible (9% behind the bloom, 3% behind other things (props, labels)); shows 7% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the bud (3 pieces): 97% visible (3% behind other things (props, labels)); shows 14% as big as the kanji; its top turned -6° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+6 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh soil (brown #6b4a2f): size 0.84 x 0.07 x 0.28, centre [1.05, 0.03, 0], bottom 0, top 0.07
+  T2 mesh stem (green/green #4aae50/#3f9a45): size 0.19 x 0.62 x 0.04, centre [1.05, 0.37, -0.03], bottom 0.06, top 0.68
+  T3 mesh yellow #ffd23e: size 0.12 x 0.12 x 0.08, centre [1.04, 0.69, 0.03], bottom 0.63, top 0.75
+  T4 mesh petal (pink #ff7aa8): size 0.18 x 0.05 x 0.06, centre [1.19, 0.69, 0.08], bottom 0.66, top 0.71
+  T5 mesh petal (pink #ff7aa8): size 0.1 x 0.15 x 0.09, centre [1.11, 0.81, 0.1], bottom 0.74, top 0.88
+  T6 mesh petal (pink #ff7aa8): size 0.1 x 0.15 x 0.09, centre [0.97, 0.81, 0.1], bottom 0.73, top 0.88
+  T7 mesh petal (pink #ff7aa8): size 0.18 x 0.06 x 0.06, centre [0.9, 0.68, 0.08], bottom 0.65, top 0.71
+  T8 mesh petal (pink #ff7aa8): size 0.1 x 0.16 x 0.05, centre [0.97, 0.56, 0.06], bottom 0.47, top 0.64
+  T9 mesh petal (pink #ff7aa8): size 0.1 x 0.16 x 0.06, centre [1.12, 0.56, 0.07], bottom 0.48, top 0.64
+  T10 mesh bud (green #3f9a45): size 0.19 x 0.17 x 0.04, centre [1.04, 0.72, -0.06], bottom 0.64, top 0.81
+  T11 mesh budL (pink/green #ff7aa8/#3f9a45): size 0.07 x 0.37 x 0.07, centre [0.74, 0.24, 0.05], bottom 0.06, top 0.43
+  T12 mesh budR (pink/green #ff7aa8/#3f9a45): size 0.07 x 0.31 x 0.07, centre [1.38, 0.22, -0.03], bottom 0.06, top 0.37
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh soil (brown #6b4a2f): touches the ground line (bottom of the kanji)
+  T2 mesh stem (green/green #4aae50/#3f9a45): touches T1 mesh soil (brown #6b4a2f)
+  T3 mesh yellow #ffd23e: is high in the air above T1 mesh soil (brown #6b4a2f) (gap 0.56u)
+  T4 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T5 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T6 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T7 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T8 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T9 mesh petal (pink #ff7aa8): in the air on purpose (an effect: a star, a heart)
+  T10 mesh bud (green #3f9a45): is high in the air above T1 mesh soil (brown #6b4a2f) (gap 0.57u)
+  T11 mesh budL (pink/green #ff7aa8/#3f9a45): touches T1 mesh soil (brown #6b4a2f)
+  T12 mesh budR (pink/green #ff7aa8/#3f9a45): touches T1 mesh soil (brown #6b4a2f)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  the bloom (1 piece): 100% visible; shows 27% as big as the kanji; its top turned -3° toward you (0 = edge-on, 90 = facing you)
+  the stem (1 piece): 91% visible (6% behind the bloom, 3% behind other things (props, labels)); shows 7% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the bud (3 pieces): 97% visible (3% behind other things (props, labels)); shows 13% as big as the kanji; its top turned -5° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/067-saku/overview.jpg
+    1. the whole scene from front, t+0.5 (t0.5-scene-front.jpg)
+    2. the whole scene from right, t+0.5 (t0.5-scene-right.jpg)
+    3. what the learner sees, t+0.5 (t0.5-learner.jpg)
+    4. the whole scene from front, t+2 (t2-scene-front.jpg)
+    5. the whole scene from right, t+2 (t2-scene-right.jpg)
+    6. what the learner sees, t+2 (t2-learner.jpg)
+    7. the whole scene from front, t+3.4 (t3.4-scene-front.jpg)
+    8. the whole scene from right, t+3.4 (t3.4-scene-right.jpg)
+    9. what the learner sees, t+3.4 (t3.4-learner.jpg)
+    10. the whole scene from front, t+4.5 (t4.5-scene-front.jpg)
+    11. the whole scene from right, t+4.5 (t4.5-scene-right.jpg)
+    12. what the learner sees, t+4.5 (t4.5-learner.jpg)
+  plans/qwen/renders/067-saku/overview-2.jpg
+    13. the whole scene from front, t+6 (t6-scene-front.jpg)
+    14. the whole scene from right, t+6 (t6-scene-right.jpg)
+    15. what the learner sees, t+6 (t6-learner.jpg)
+  (no fault close-ups: no measured faults)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1297210 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
