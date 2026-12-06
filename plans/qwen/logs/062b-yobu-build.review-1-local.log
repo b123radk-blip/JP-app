@@ -1,0 +1,21 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+I reviewed the plan, the builder's report, the full scene file (`src/effects/vignettes/q-call.js`), and the fresh numbers from `review_numbers` (card w1266440, goals `plans/qwen/goals/062b-yobu-build.json`, t 1.2/2.2/3.6/5).
+
+**Checklist from the rubric, with the real numbers:**
+
+| Question | Number | Verdict |
+|---|---|---|
+| Loop clean? | All checks 20 of 20 PASS; no measured faults at any of 16 moments; code check 0 errors 0 warnings | pass |
+| Beats on time? | cup 0.9–1.5 (up 0.4/0.39), body turn 10° at 1.03–1.5, head lead 2.43, body turn 140° at 2.5–3.3, wave 1 goal 3.3–3.8, beckon 4.2–4.7, wave 2 5.3–5.8, return 139° at 6.33–7.27, boy back 7° by 6.27 | pass (left hand's descent tails to 3.83 vs the plan's 3.6, but that is the plan's own torso return at 3.0–3.5 carrying it, the movement already spans the whole window, and the builder documented it — not a snap, no goal measures it) |
+| Smooth / loop closes? | Snaps: none, through the wrap | pass |
+| Key thing big enough? | voice arcs 25.7% of kanji height at t+2.2 (goal 7% vs ≥5); boy box area 15–21%, girl 18–19.5% | pass |
+| Hidden? | boy 85.5–88.3% visible, girl 79.9–82.7%, word 100%; arcs overlap the girl 58% at t+2.2 which is the plan's own "she loses 5% behind the arcs"; label at y 47.6–53.9 clear of everyone | pass |
+| Faces / blob? | no flat-top props; heads 0.78u apart, boxes apart on the picture | pass |
+| Plan numbers kept? | cup points measured (0.42, 0.63, 0.15 / 0.4, 0.62, 0.16) at t+2.2, arcs stay left of x 1.0, feet never leave their spots (0.07–0.09u) | pass |
+
+The builder's two documented fixes (world-space `handTo` via `Wp`, and `inOut`'s 5th argument being a duration not an end time) are exactly the plan's own numbers corrected to make the plan's code run; both are consistent with `q-wait` and the measured result matches the plan's stated hand positions. npm test passed, cost check 0 mismatches.
+
+Nothing fails; no fixes needed.
+
+{"decision": "approve", "summary": "All 20 goals pass with no faults, no snaps and 0 code warnings; every plan beat lands within its window and the measured positions match the plan's numbers. The two deviations (world-space handTo, inOut durations) are documented fixes to the plan's own code, and the 0.23 s late left-hand settle is the plan's own torso return carrying it.", "fixes": []}
