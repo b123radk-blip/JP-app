@@ -1,0 +1,14 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.1 min
+
+Done. Plan 072b (呼ぶ, card w1266440) is built, checked and committed — not pushed, as the rules say.
+
+**What I built** (`src/effects/vignettes/q-call2.js` + the catalog line in `src/effects/vcat-qw.js`): the schoolgirl calls her dog — hand cupped to her mouth twice, three white voice arcs fly from her mouth to the dog, it answers with `gesture-positive` under a gold burst while she throws both hands up, trots over, turns round when she calls again, trots home and turns back, closing the 8 s loop. She watches the dog the whole time via one long `alive` look window, exactly the plan's fix for the head snap.
+
+**Rounds:**
+- Round 1 as written: **18 of 19 PASS** — only FAIL was the voice drift (0.02u vs the ≥ 0.03 goal), because the plan's `x = base + 0.06*k` rides the *eased* pop amount while the goal was measured from the layout's *linear* keys. Fixed within the plan's numbers (drift on a linear rise across each visible window, same 0.06u and places): **19 of 19 PASS**.
+- Two API translations noted in the report: the snippet's `between(v, at, dur)` calls converted to `helpers.js`' `(v0, start, end)` semantics, and the dog's clip chain written as one continuous five-segment `poseBlend` so no clip ever switches in one frame.
+
+**Final checks:** `node --check` clean, `npm test` 79 pass / 0 fail, `check-piece-costs` `0 cost mismatches`, motion `Snaps: none` with every beat on the plan's timeline, full inspect exit 0 with `Goals: 9 of 9 PASS` and no measured faults, seat numbers all clear (gal2 ~88% and dog ~57% of the kanji, both 100% visible, burst 23% at the payoff).
+
+Report: `plans/qwen/done/072b-yobu-build.md`; renders in `plans/qwen/renders/072-yobu.jpg` and `plans/qwen/renders/072-yobu/`. What the user should check in a headset: none of the headset-specific behaviour is new here, but the hand-cupped-to-mouth read from the actual seat is worth a look (the numbers say the fist stays off her face).
