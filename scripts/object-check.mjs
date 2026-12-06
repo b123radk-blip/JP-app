@@ -10,6 +10,7 @@
 //   object's options, a state such as switched on; --show: draw it k times bigger in the pictures, for small real-size
 //   things such as a cup: the numbers stay the object's own size)
 import { readFileSync, mkdirSync } from 'node:fs';
+import { boundKeys, validBounds } from './lib/object-review-io.mjs';
 import { launch, serve, watchPage } from './lib/browser.mjs';
 
 const arg = (k, d = null) => { const i = process.argv.indexOf(k); return i > 0 && process.argv[i + 1] != null ? process.argv[i + 1] : d; };
@@ -20,6 +21,14 @@ const size = arg('--size') ? arg('--size').split(/[\s,]+/).map(Number) : null;
 const OUT = arg('--out', `.cache/object/${name}`); mkdirSync(OUT, { recursive: true });
 let opts = {};
 try { opts = arg('--opts') ? JSON.parse(arg('--opts')) : {}; } catch (e) { console.log(`ERROR: --opts is not JSON: ${e.message}`); process.exit(2); }
+let bounds = null;
+if (arg('--bounds') !== null) {
+  try { bounds = JSON.parse(arg('--bounds')); } catch { /* diagnostic below */ }
+  if (!validBounds(bounds) || !Object.keys(opts).length) {
+    console.log('ERROR: --bounds needs nonempty --opts and ordered [min,max] in u for len,h,d,cx,cz');
+    process.exit(2);
+  }
+}
 const maxTris = Number(arg('--tris', 8000)), show = Number(arg('--show', 1)) || 1;
 const effect = { ...JSON.parse(readFileSync(`content/cards/${card}.json`, 'utf8')).effect, vignette: { type: 'object-view', name, yaw, opts, center: true, show } };
 const { base, server } = await serve(), browser = await launch();
@@ -125,9 +134,14 @@ async function measureAll(page, errors) {
   lines.push(`## Object ${name}${Object.keys(opts).length ? ` (opts ${JSON.stringify(opts)})` : ''}: length ${m.len}u (x), height ${m.h}u (y), depth ${m.d}u (z); ${m.meshes} mesh${m.meshes === 1 ? '' : 'es'} (draw calls), ${m.tris} triangles; about ${shares.card.px} px wide at the learner's seat`,
     `Colours as the card shows it (share of the object's pixels, drawn flat): ${say(shares.card)}`, `Colours from the back: ${say(shares.back)}`, '');
   fail(m.meshes >= 1 && m.tris > 0 && !m.empty, 'has something to see', m.meshes ? `${m.meshes} meshes` : 'no visible mesh (return the meshes you built)');
-  if (size) ['length', 'height', 'depth'].forEach((k, i) => { const got = [m.len, m.h, m.d][i], want = size[i]; if (want > 0) fail(Math.abs(got - want) <= 0.25 * want, `${k} about ${want}u`, `${got}u${Math.abs(got - want) > 0.25 * want ? (got > 0 ? ` (scale that axis by ${(want / got).toFixed(2)})` : ' (nothing there)') : ''}`); });
+  if (bounds) for (const key of boundKeys) {
+    const [lo, hi] = bounds[key], value = m[key];
+    fail(value >= lo && value <= hi, `state ${key} within [${lo},${hi}]u`,
+      `${value}u (adjust the moving part or its pivot; preserve fixed supports)`);
+  }
+  if (size && !bounds) ['length', 'height', 'depth'].forEach((k, i) => { const got = [m.len, m.h, m.d][i], want = size[i]; if (want > 0) fail(Math.abs(got - want) <= 0.25 * want, `${k} about ${want}u`, `${got}u${Math.abs(got - want) > 0.25 * want ? (got > 0 ? ` (scale that axis by ${(want / got).toFixed(2)})` : ' (nothing there)') : ''}`); });
   fail(Math.abs(m.bottom) <= 0.01, 'rests on y = 0', `bottom at ${m.bottom}u${Math.abs(m.bottom) > 0.01 ? ` (move everything by ${-m.bottom}u in y)` : ''}`);
-  fail(Math.abs(m.cx) <= 0.03 && Math.abs(m.cz) <= 0.03, 'centred on its origin (x and z)', `middle at x ${m.cx}u, z ${m.cz}u`);
+  if (!bounds) fail(Math.abs(m.cx) <= 0.03 && Math.abs(m.cz) <= 0.03, 'centred on its origin (x and z)', `middle at x ${m.cx}u, z ${m.cz}u`);
   fail(m.meshes <= budget, `draw calls at most ${budget}`, `${m.meshes}${m.meshes > budget ? ' (merge parts of one material: solidProp([[geometry, colour], ...]) is one mesh)' : ''}`);
   fail(m.tris <= maxTris, `triangles at most ${maxTris}`, `${m.tris}${m.tris > maxTris ? ' (fewer curve segments: G.slab(shape, depth, bevel, { curveSegments: 8 }), lower seg on cylinders and lathes)' : ''}`);
   const cs = big(shares.card), second = shares.card.list[1]?.[1] ?? 0;

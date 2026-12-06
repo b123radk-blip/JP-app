@@ -60,33 +60,24 @@ A thing reads by its **outline** first, then by a few parts in **different colou
 2. **Three to five parts in contrasting colours:** sole dark / upper brown / laces white; coat red / buttons gold /
    sleeves separated by a dark gap; bus yellow / windows pale blue / wheels black. object-check prints each colour's
    share of the pixels as the card shows it: three colours must show, the second at least 4%. At the seat the whole
-   object is only 50-130 px wide: a part shows only if it is at least about a tenth of the object's size, a line
-   (a lace, a seam) at least 0.014u thick, standing 0.008u out of the body.
+   object is only 50-130 px wide: a part shows only if it is at least about a tenth of the object's size, a line (a lace, a seam) at least 0.014u thick at Show 1 (divide by Show for a small thing), standing 0.008u out of the body. Judge thin lines by their width in pixels in the named view; log it.
 3. **The tell:** the one feature that says what it is and nothing else (laces and a heel; sleeves and buttons; a row of
    windows and wheels; a screen with a stand). Make it big and bright.
 4. **Depth:** parts sit slightly in front of the body (+0.005 u), never inside it; round the edges (bevel 0.15-0.3).
 5. **Every side:** the pictures turn it (card view, three-quarter, side, back). Side details on the far side too
    (`P.mirror`), unless the real back is plain (a TV, a coat's back). object-check prints the back's colours.
-6. **States:** if the task has `Opts:` (a TV switched on), run the check with `--opts '{"on":1}'` and look at that
-   picture too; the state must change at least 8% of how it looks.
+6. **States.** Read the named option, its moving part, fixed support and physical bounds. A state may change the outline. Only legacy tasks use the global 8% palette rule. Preserve the rigid dimensions of the moving parts.
 
-## The loop (at least 3 times)
-1. Build. 2. Run the task's `object-check` command. 3. **Open the picture it names with your read tool** and look at
-every view. 4. Write in one line what a child would call it in each view, and what still looks like a box or a blob.
-5. Fix the biggest of those. Numbers come last: size within 25%, resting on y = 0, draw calls within the budget.
-## Tell and details, fair angles
-The task says which part is the **tell** (what the card depends on: it must read at the learner's seat, 50-130 px, from
-every side; exaggerate it like a picture book if needed) and which are **details** (right when seen up close, and seen
-from where a person would really notice them). When a yes/no picture question about a part fails, the watcher asks it
-again on a 2x close-up: still "no" means the part is missing or wrong (fix it). "Yes" up close means it is only too
-small at the seat. For a tell: make it bigger, bolder, prouder of the body. For a detail, ask yourself honestly: would a
-person notice this on the real thing from those angles? If yes, make it bigger. If no (laces from straight beside a
-shoe, a TV's buttons from the front), write `plans/qwen/objects/out/<name>-angles.json`:
-`{ "<the question's goal>": { "yaw": 30, "tilt": 45, "why": "laces sit on top: seen from above and in front" } }`
-(yaw in degrees from the card's view, tilt 0-60 looking down). The watcher then asks that question from there, at seat
-size, and it must show. It is not a way out: from the angle you name, the part must be plain.
+## Build and inspect
 
-The watcher checks that you opened the picture after your last change. Then it asks a model that sees only the
-picture, at the learner's seat size, from the front, three-quarter and back-three-quarter, "what is this object?"
-(the choices include look-alikes: a slipper for a shoe, a van for a bus) and yes/no questions about the tells ("can
-you see laces?"). Write your report from what you really did: the real last check lines, pasted.
+1. Write down the default dimensions, fixed support and the one feature each question can see in its named view.
+2. Build once. From the project root run `node scripts/object-verify.mjs "<task path>"`. It checks geometry in both states when the task supplies options.
+3. Open the generated plain and option views after the last edit. Check the outline from the card camera and the placement of each detail from the declared view. Keep one-sided decoration on its intended surface.
+4. For a measured defect, fix its named part and repeat the check. Stop editing once the numbers and views meet the brief. Record the last results and any unresolved issue in the report.
+
+The watcher repeats the measurements and asks the anonymous picture questions twice with different choice orders. A yes/no detail may use a declared overhead view. The card tell must read in the card view at the evaluation scale. A 2x render samples the same direction. It cannot establish what is behind an opaque wall. A tool failure calls for an evaluator rerun on the same source.
+
+**A detail that fails from the turning view** (laces seen from straight beside a shoe): if a person would not notice it
+from there on the real thing either, write `plans/qwen/objects/out/<name>-angles.json`:
+`{ "<the question's goal>": { "yaw": 30, "tilt": 45, "why": "laces sit on top: seen from above and in front" } }`.
+The watcher then asks that question from there; the part must be plain from that view. Only after such a failure.

@@ -70,7 +70,8 @@ what is really there, as if to someone who cannot see it.
 End with one line of JSON: {"looks": "<a few words>", "parts": ["<part: shape, colour, where>", ...], "odd": ["...", ...]}
 `, views);
 const seen = lastJson(look.out, 'looks');
-if (!seen) { console.log(`ERROR: the describer gave no JSON (${look.timedOut ? 'timed out' : `exit ${look.code}`})`); process.exit(2); }
+if (look.code !== 0 || look.timedOut || typeof seen?.looks !== 'string' || !seen.looks.trim() ||
+    ![seen.parts, seen.odd].every(a => Array.isArray(a) && a.every(x => typeof x === 'string'))) { console.log(`ERROR: the describer gave no valid completed JSON (${look.timedOut ? 'timed out' : `exit ${look.code}`})`); process.exit(2); }
 // 2. compare
 const cmp = await ask('compare', `You check a 3D object against its brief. Use no tool and read no file: judge only the text below.
 
@@ -94,7 +95,8 @@ brief names them. When nothing is clearly wrong, all three lists are empty.
 End with one line of JSON: {"missing": [...], "extra": [...], "wrong": [...]}
 `);
 const v = lastJson(cmp.out, 'missing');
-if (!v) { console.log(`ERROR: the comparison gave no JSON (${cmp.timedOut ? 'timed out' : `exit ${cmp.code}`})`); process.exit(2); }
+if (cmp.code !== 0 || cmp.timedOut || ![v?.missing, v?.extra, v?.wrong].every(a =>
+    Array.isArray(a) && a.every(x => typeof x === 'string' && x.trim()))) { console.log(`ERROR: the comparison gave no valid completed JSON (${cmp.timedOut ? 'timed out' : `exit ${cmp.code}`})`); process.exit(2); }
 const items = [...(v.wrong ?? []).map((x) => `looks like something else: ${x}`), ...(v.extra ?? []).map((x) => `has what a real one doesn't: ${x}`), ...(v.missing ?? []).map((x) => `missing: ${x}`)];
 const out = [`## Describe it: ${items.length ? 'FAIL' : 'PASS'} (a fresh model described the five views without the brief: "${seen.looks}")`,
   ...(seen.parts ?? []).map((p) => `  seen: ${p}`), ...(seen.odd ?? []).map((p) => `  odd: ${p}`),

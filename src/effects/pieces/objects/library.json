@@ -127,7 +127,8 @@
   "k": 1,
   "opts": {
    "steam": 1
-  }
+  },
+  "replacedBy": "teacup2"
  },
  "kettle": {
   "what": "a stovetop kettle seen from the side, spout toward +x",
@@ -189,7 +190,8 @@
    0.3,
    0.05
   ],
-  "k": 1
+  "k": 1,
+  "replacedBy": "wall-clock2"
  },
  "book": {
   "what": "a hardback book standing up, cover toward +z, spine at -x; opts.open 0..1 opens it to a spread of pages",

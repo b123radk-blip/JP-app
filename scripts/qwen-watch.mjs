@@ -23,6 +23,8 @@
 //   --calibrate plans/qwen/calibrate.json [--review-model qwen4]: test the local reviewer on old builds Opus judged, then exit.
 // A plan names its card on a line "Card: <id>" (or "(card <id>)" in its title) and may add inspect flags on a line
 // "Inspect: --loop 9". Without a card or goals file the watcher can't check goals and goes straight to the review.
+import { describeEvidence } from './lib/object-review-io.mjs';
+import { objectProbes } from './lib/object-probes.mjs';
 import { execSync, spawn, spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, unlinkSync, rmSync } from 'node:fs';
 import { ideasOf } from './lib/plan-rules.mjs';
@@ -186,72 +188,21 @@ function looked(sd, obj) {
   }
   return { edited: lastEdit >= 0, ok: lastLook > lastEdit };
 }
-// the colour shares object-check prints for the card view -> how much of the look two states share
-const shareOf = (out) => Object.fromEntries([...(out.match(/^Colours as the card shows it[^:]*: (.*)$/m)?.[1] ?? '').matchAll(/(#[0-9a-f]{6}) ([\d.]+)%/g)].map((m) => [m[1], Number(m[2])]));
-const objectPrompt = (name, obj, check, minutes) => `Read plans/qwen/README.md (your standing rules), then the skill make-an-object, then the task plans/qwen/queue/${name}. You make ONE object, ${obj}, in the file src/effects/pieces/objects/${obj}.js (a stub is there) and nothing else: no scene, no plan, no other file except your report. Work in the skill's loop: sketch the outline from the task's description, build it, run \`${check}\`, OPEN the picture it names with your read tool and look at every view, write down what still looks like a box or a blob, fix that, again. At least 3 rounds of look-and-fix before you stop. You have about ${minutes} minutes: get a first version committed early. Finish with a short report in plans/qwen/done/${name} (what the object is made of, the last check lines, what still looks wrong) and commit. Do not push.\n`;
+const objectPrompt = (name, obj, check, minutes) => `Read plans/qwen/README.md (your standing rules), then the skill make-an-object, then the task plans/qwen/queue/${name}. You make ONE object, ${obj}, in the file src/effects/pieces/objects/${obj}.js (a stub is there) and nothing else: no scene, no plan, no other file except your report. Read the task's probes. Sketch the silhouette, fixed support, and one measurable feature at the named view. Build, run \`${check}\` for the plain AND option state, and open the resulting views for each. Check the main outline at the card view and each detail at its assigned angle. Change geometry only for a named defect and record the measured before/after. After a clean final check, open the final pictures and stop editing. The watcher repeats that same measurement, then runs the blind shuffled questions (both answers must agree), then a blind five-view description and comparison. A tool error needs a rerun on unchanged geometry. You have about ${minutes} minutes: get a first version committed early. Finish with a short report in plans/qwen/done/${name} (what the object is made of, the last check lines, what still looks wrong) and commit. Do not push.\n`;
 const objectFixPrompt = (name, obj, check, why) => `Next round of the object task plans/qwen/queue/${name} (read it again, and the skill make-an-object). The watcher checked src/effects/pieces/objects/${obj}.js and found:\n\n${why}\n\nFix the object (only that file, plus plans/qwen/objects/out/${obj}-angles.json if a line above offers it), run \`${check}\` and look at the picture after each change, update your report plans/qwen/done/${name}, and commit. Do not push.\n`;
-// The object task's picture questions. Asked at the learner's seat with the object turning; a yes/no question about a
-// part that fails is asked again on a 2x close-up: still "no" -> the part is missing; "yes" -> it is there but too small
-// at the seat. Then the probe's "kind" decides: "tell" (the default; what the card depends on) must show at the seat,
-// so Qwen exaggerates it; "detail" may say where a person would really notice it: Qwen writes
-// plans/qwen/objects/out/<obj>-angles.json { "<goal>": { "yaw": deg, "tilt": 0-60, "why": "..." } } and the next round
-// asks that question from there (still at seat size; it must show).
 // a small real-size thing (a cup is 0.05u) is drawn bigger in its pictures and questions: its longest side about 0.4u
 const showFor = (sz) => { const m = Math.max(...sz.filter((x) => x > 0)); return m > 0 && m < 0.25 ? Math.round(0.4 / m * 2) / 2 : 1; };
-async function objectProbes(obj, card, yaw, probeFile, M, round, rec, say, show = 1) {
-  const all = JSON.parse(readFileSync(probeFile, 'utf8')), dir = `.cache/object/${obj}`, out = `plans/qwen/objects/out/${obj}-r${round}`;
-  const angFile = `plans/qwen/objects/out/${obj}-angles.json`, yn = (p) => p.choices?.length === 2 && p.choices.every((c) => /^(yes|no)$/i.test(c));
-  let ang = {}; try { if (existsSync(angFile)) ang = JSON.parse(readFileSync(angFile, 'utf8')); } catch { say(`Watcher: ${angFile} is not JSON (ignored)`); }
-  mkdirSync(dir, { recursive: true });
-  const base = JSON.parse(readFileSync(`content/cards/${card}.json`, 'utf8')).effect;
-  const recipe = (v, f) => { writeFileSync(f, JSON.stringify({ ...base, vignette: { type: 'object-view', name: obj, center: true, show, ...v } })); return f; };
-  const spinR = recipe({ yaw: Number(yaw), spin: true }, `${dir}/probe-recipe.json`);
-  const ask = async (list, rcp, o, extra = []) => {
-    writeFileSync(`${dir}/probes-now.json`, JSON.stringify(list));
-    const pr = await run(process.execPath, ['scripts/probe.mjs', card, '--probes', `${dir}/probes-now.json`, '--recipe', rcp, '--model', M.name, '--out', o, ...extra], { ms: 15 * 60000 });
-    if (/not answering/.test(pr.out)) return SERVER_DOWN;
-    const pl = pr.out.split(/\r?\n/).filter((l) => /^## Picture|^\s+(PASS|FAIL) /.test(l));
-    rec.push('```', ...pl, '```');
-    return { pl, code: pr.code, out: pr.out, failed: (p) => pl.some((l) => l.trim().startsWith(`FAIL ${p.goal ?? p.probe}:`)) };
-  };
-  const probs = [];
-  // every question first with the object turning; a detail that fails there and has a named angle is asked from that
-  // angle (the angle is a fallback, never a way around the turning check)
-  const fails = [];
-  const r = await ask(all, spinR, out); if (r === SERVER_DOWN) return r;
-  say(`picture question: ${r.pl[0]?.replace(/^## /, '') ?? `no result (exit ${r.code})`}`);
-  if (!r.pl.length) probs.push(`probe.mjs gave no result: ${tail(r.out, 8)}`);
-  for (const p of all) {
-    if (!r.failed(p)) continue;
-    const line = r.pl.find((l) => l.trim().startsWith(`FAIL ${p.goal ?? p.probe}:`)).trim();
-    if (!(yn(p) && p.kind === 'detail' && ang[p.goal])) { fails.push([p, line, spinR, null]); continue; }
-    const a = ang[p.goal], tilt = Math.max(0, Math.min(60, Number(a.tilt) || 0)), y = Number(a.yaw) || 0;
-    const rcp = recipe({ yaw: y, tilt }, `${dir}/probe-angle.json`), one = { ...p, t: 0.05 };
-    const ra = await ask([one], rcp, `${out}-angle`); if (ra === SERVER_DOWN) return ra;
-    say(`picture question from Qwen's angle (yaw ${y}, tilt ${tilt}, "${String(a.why ?? '').slice(0, 120)}"): ${ra.failed(one) ? 'FAIL' : 'PASS'} ${p.goal}`);
-    if (ra.failed(one)) fails.push([one, ra.pl.find((l) => /^\s+FAIL/.test(l)).trim(), rcp, { y, tilt }]);
-  }
-  for (const [p, full, rcp, at] of fails) {
-    if (!yn(p)) { probs.push(`picture question ${full}`); continue; }
-    const line = full.replace(/ \(look at (\S+): .*then run probe again\)$/, ' (picture $1)');   // the watcher says what to do
-    const z = await ask([p], rcp, `${out}-zoom`, ['--zoom', '2']); if (z === SERVER_DOWN) return z;
-    const there = !z.failed(p);
-    say(`close-up (2x) of "${p.goal}": ${there ? 'it is there, only too small at the seat' : 'not there even up close'}`);
-    if (!there) probs.push(`picture question ${line}. Asked again on a 2x close-up, still not seen: the part is missing or does not look like itself; build it so it shows`);
-    else if (p.kind !== 'detail') probs.push(`picture question ${line}. On a 2x close-up the model DOES see it: it is there but too small at the learner's seat. It is this object's tell (what the card depends on), so exaggerate it the way a picture book does: thicker, bigger, brighter, standing out of the body, until it shows at seat size`);
-    else if (at) probs.push(`picture question ${line}. You said a person notices it from yaw ${at.y}, tilt ${at.tilt}; from there at seat size it still does not show (on a 2x close-up it does): make it bigger or bolder, or name a fairer angle in ${angFile}`);
-    else probs.push(`picture question ${line}. On a 2x close-up the model DOES see it: it is there but too small at the learner's seat from these moments. Ask yourself: would a person notice this part on a real ${obj.replace(/\d+$/, '')} from these angles? If yes, make it bigger or bolder. If no (laces are hardly seen from straight beside a shoe), write ${angFile} as {"${p.goal}": {"yaw": <degrees, 0 = as the card shows it>, "tilt": <0-60, looking down>, "why": "<one sentence>"}}: the view where a person would notice it. The watcher then asks this question from that view at seat size, and it must show there`);
-  }
-  return probs;
-}
 async function objectTask(name, plan, M, t0, base, rec, say) {
-  const val = (k) => plan.match(new RegExp(`^${k}:\\s*(.+?)\\s*$`, 'm'))?.[1];
+  const val = (k) => plan.match(new RegExp(`^${k}:[ \\t]*(.+?)[ \\t]*$`, 'm'))?.[1]?.trim();
   const obj = val('Object'), card = val('Card') ?? 'w1523940', size = val('Size'), budget = val('Budget') ?? '4', yaw = val('Yaw') ?? '0', probe = val('Probe'), opts = val('Opts');
   // Real: its real size in metres (the library keeps it; scenes place it at 1 m = 0.53u, the size it is built at);
   // Show: small real-size things (a cup) are drawn k times bigger in the pictures and questions, never in the numbers
   const real = val('Real'), show = val('Show') ?? '1';
   if (!obj || !/^[a-z][a-z0-9-]*$/.test(obj)) return 'NOT DONE: the task needs "Object: <name>" (lowercase letters, digits, -)';
   if (opts) { try { JSON.parse(opts); } catch { return 'NOT DONE: the task\'s "Opts:" line is not JSON'; } }
+  const verifyArgs = ['scripts/object-verify.mjs', `${Q}/${name}`];
+  const preflight = await run(process.execPath, [...verifyArgs, '--lint'], { ms: 30000 });
+  if (preflight.code !== 0) return `NOT DONE: fix the object task: ${tail(preflight.out, 4)}`;
   const file = `src/effects/pieces/objects/${obj}.js`, idx = 'src/effects/pieces/objects/index.js', fn = `obj_${obj.replace(/-/g, '_')}`;
   if (!existsSync(file)) {
     writeFileSync(file, `// ${obj}: made by the object task ${name} (replace this stub)\nimport * as THREE from 'three';\nimport { solidProp } from '../kit-rig.js';\nimport { G } from '../shape-kit.js';\nimport { S, P, decal } from '../object-parts.js';\n\nexport default function build(u, opts = {}) {\n  return solidProp([[G.box(0.3 * u, 0.1 * u, 0.1 * u, 0, 0.05 * u, 0), 0x888888]]);\n}\n`);
@@ -259,8 +210,7 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
     if (!ix.includes(`OBJECTS['${obj}']`)) writeFileSync(idx, `${ix.trimEnd()}\nimport ${fn} from './${obj}.js'; OBJECTS['${obj}'] = ${fn};\n`);
     git(`add ${file} ${idx}`); git(`commit -q -m "Object task ${bare(name)}: stub for ${obj}"`);
   }
-  const check = `node scripts/object-check.mjs ${obj} --card ${card} --yaw ${yaw} --budget ${budget}${size ? ` --size "${size}"` : ''}${show !== '1' ? ` --show ${show}` : ''}`;
-  const ocArgs = ['scripts/object-check.mjs', obj, '--card', card, '--yaw', yaw, '--budget', budget, ...(size ? ['--size', size] : []), ...(show !== '1' ? ['--show', show] : [])];
+  const check = `node scripts/object-verify.mjs "${Q}/${name}"`;
   let why = null, outcome = null;
   for (let round = 1; round <= 3 && !outcome; round++) {
     const roundBase = git('rev-parse HEAD').trim();
@@ -278,28 +228,20 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
     const g = guard(name, base); if (g) say(`Watcher: ${g}.`);
     // the watcher's own checks: the numbers, then the picture question (the object turning, the word hidden)
     const probs = [];
-    const oc = await run(process.execPath, ocArgs, { ms: 5 * 60000 });
-    const ol = oc.out.split(/\r?\n/).filter((l) => /^## Object|^Colours |^\s+(PASS|FAIL) /.test(l));
-    rec.push('```', ...ol, '```'); say(`object-check (exit ${oc.code}): ${ol.filter((l) => /FAIL/.test(l)).length} FAIL`);
-    if (oc.code === 2 || !ol.length) probs.push(`object-check could not run: ${tail(oc.out, 8)}`);
-    probs.push(...ol.filter((l) => /^\s+FAIL/.test(l)).map((l) => `object-check ${l.trim()}`));
-    // a state (Opts): it must pass too, and change at least 8% of how the object looks
-    if (opts && !probs.length) {
-      const oc2 = await run(process.execPath, [...ocArgs, '--opts', opts, '--out', `.cache/object/${obj}-opts`], { ms: 5 * 60000 });
-      const ol2 = oc2.out.split(/\r?\n/).filter((l) => /^## Object|^Colours as|^\s+(PASS|FAIL) /.test(l));
-      rec.push('```', ...ol2, '```');
-      if (oc2.code === 2 || !ol2.length) probs.push(`object-check --opts '${opts}' could not run: ${tail(oc2.out, 8)}`);
-      probs.push(...ol2.filter((l) => /^\s+FAIL/.test(l)).map((l) => `object-check with opts ${opts}: ${l.trim()}`));
-      const a = shareOf(oc.out), b = shareOf(oc2.out), diff = [...new Set([...Object.keys(a), ...Object.keys(b)])].reduce((t, k) => t + Math.abs((a[k] ?? 0) - (b[k] ?? 0)), 0) / 2;
-      say(`opts ${opts}: ${diff.toFixed(1)}% of the look changes`);
-      if (ol2.length && diff < 8) probs.push(`object-check with opts ${opts}: only ${diff.toFixed(1)}% of the object's colours change between the plain object and opts ${opts} (at least 8%: the state must show from the seat; run \`${check} --opts '${opts}'\` and open .cache/object/${obj}/views.png)`);
-    }
+    const measured = await run(process.execPath, verifyArgs, { ms: 11 * 60000 });
+    rec.push('```', measured.out.trim(), '```');
+    const fixes = measured.out.split(/\r?\n/).filter(l => l.startsWith('FIX '));
+    if (measured.timedOut || (measured.code !== 1 && measured.code !== 0) ||
+        (measured.code === 1 && !fixes.length) || (measured.code === 0 && !/^VERIFY COMPLETE:/m.test(measured.out)))
+      return `NOT DONE: evaluation incomplete for ${obj}: ${tail(measured.out, 4)}`;
+    probs.push(...fixes);
     // did it look at its own pictures after its last change? (only the picture tells a shoe from a box)
     const lk = looked(r.sd, obj); let lookProb = null;
     if (lk?.edited && !lk.ok) { say('Watcher: Qwen did not open views.png after its last change'); if (round < 3) lookProb = (`you did not open .cache/object/${obj}/views.png after your last change to ${file}: run \`${check}\`, open the picture with your read tool, and check every line of the task's "What it must have" against each view`); }
     if (probe && !probs.length) {
-      const pq = await objectProbes(obj, card, yaw, probe, M, round, rec, say, Number(show) || 1);
+      const pq = await objectProbes({ run, tail, SERVER_DOWN }, obj, card, yaw, probe, M, round, rec, say, Number(show) || 1, opts ? JSON.parse(opts) : null);
       if (pq === SERVER_DOWN) return SERVER_DOWN;
+      if (pq.toolError) return `NOT DONE: evaluation incomplete for ${obj}: ${pq.toolError}`;
       probs.push(...pq);
     }
     // "describe it": a fresh model says in its own words what the five views show, a second one compares that with this
@@ -309,6 +251,7 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
       if (/not answering/.test(dr.out)) return SERVER_DOWN;
       const dl = dr.out.split(/\r?\n/).filter((l) => /^## Describe|^\s+(seen|odd|FAIL)/.test(l)); rec.push('```', ...dl, '```');
       say(dl[0]?.replace(/^## /, '') ?? `describe it: no result (exit ${dr.code})`);
+      if (!describeEvidence(dr)) return `NOT DONE: evaluation incomplete for ${obj}: rerun describe on the same views (${tail(dr.out, 4)})`;
       if (dr.code === 1) probs.push(...dl.filter((l) => /^\s+FAIL/.test(l)).map((l) => `describe it: a fresh model looked at your five views without the brief, said "${(dl[0].match(/: "(.*)"\)$/) ?? [])[1] ?? '?'}", and comparing that with the brief found it ${l.trim().replace(/^FAIL /, '')}. Make the part look like what the brief means, the way a picture book draws it (read the brief's words as a child would see the real thing, not literally)`));
     }
     if (lookProb) probs.push(lookProb);
@@ -333,7 +276,7 @@ function queueObjects(objs, plan, M, build, say) {
     if (existsSync(`${Q}/${f}`)) { files.push(f); continue; }
     const probes = (o.probes ?? []).map((p) => ({ ...p, t: p.t ?? (p.choices?.length === 2 ? 0.85 : T) }));
     mkdirSync('plans/qwen/objects', { recursive: true }); writeFileSync(pf, JSON.stringify(probes, null, 1) + '\n');
-    const sz = (o.size ?? []).map(Number), dets = (o.details ?? []).filter(Boolean), show = showFor(sz), shw = show > 1 ? ` --show ${show}` : '';
+    const sz = (o.size ?? []).map(Number), dets = (o.details ?? []).filter(Boolean), show = showFor(sz);
     writeFileSync(`${Q}/${f}`, `# Object task: ${o.name} (for the card ${card}, planned in ${bare(build)})
 
 Task: object
@@ -344,7 +287,7 @@ Size: ${sz.join(' ')}
 ${Array.isArray(o.real) ? `Real: ${o.real.join(' ')}\n` : ''}${show > 1 ? `Show: ${show}\n` : ''}Budget: ${o.budget ?? 3}
 Yaw: ${o.yaw ?? 0}
 Probe: ${pf}
-${o.opts ? `Opts: ${JSON.stringify(o.opts)}\n` : ''}What: ${String(o.what ?? '').replace(/\n/g, ' ')}
+${o.opts ? `Opts: ${JSON.stringify(o.opts)}\n` : ''}${o.stateCheck ? `StateCheck: ${JSON.stringify(o.stateCheck)}\n` : ''}What: ${String(o.what ?? '').replace(/\n/g, ' ')}
 
 **You make one object and nothing else**: \`src/effects/pieces/objects/${o.name}.js\` (skill make-an-object; parts kit
 \`src/effects/pieces/object-parts.js\`). No scene, no plan. Focus everything on making it read at a glance from the learner's seat.
@@ -354,10 +297,10 @@ ${o.opts ? `Opts: ${JSON.stringify(o.opts)}\n` : ''}What: ${String(o.what ?? '')
 **What it must have** (the parts a child recognises it by):
 ${(o.mustHave ?? []).map((x) => `- ${x}`).join('\n')}
 
-**Tell and details:** the tell is ${o.tell}: it must read at the learner's seat from every side (exaggerate it like a picture book if it does not).${dets.length ? ` Details (right up close, and seen where a person would really notice them; see the skill: fair angles): ${dets.join('; ')}.` : ''}
+**Tell and details:** the tell is ${o.tell}: it must read in the declared card view. Check each detail from the view named in its probe.${dets.length ? ` Details (right up close, and seen where a person would really notice them; see the skill: fair angles): ${dets.join('; ')}.` : ''}
 
-**Size:** about ${sz[0]}u long (x), ${sz[1]}u tall (y), ${sz[2]}u deep (z), within 25%. At most ${o.budget ?? 3} draw calls.${o.opts ? ` Options: ${JSON.stringify(o.opts)} (check that state too: \`--opts '${JSON.stringify(o.opts)}'\`).` : ''}
-**Check:** \`node scripts/object-check.mjs ${o.name} --card ${card} --yaw ${o.yaw ?? 0} --budget ${o.budget ?? 3} --size "${sz.join(' ')}"${shw}\`, then open
+**Size:** about ${sz[0]}u long (x), ${sz[1]}u tall (y), ${sz[2]}u deep (z), within 25%. At most ${o.budget ?? 3} draw calls.${o.opts ? ` Options: ${JSON.stringify(o.opts)} (checked by object-verify).` : ''}
+**Check:** \`node scripts/object-verify.mjs "${Q}/${f}"\`, then open
 \`.cache/object/${o.name}/views.png\` and look at every view. After you finish, the watcher shows the object (turning) to a
 model that sees only the picture and asks what it is, and yes/no questions about its tell and details.
 `);
@@ -499,7 +442,7 @@ const checkText = (c) => [c.testOk ? 'npm test: passed' : `npm test FAILED:\n\`\
   c.goalsOk == null ? '' : `${c.goalsLine}\n${c.goalLines.join('\n')}${c.inspectTail ? `\n\`\`\`\n${c.inspectTail}\n\`\`\`` : ''}`].filter(Boolean).join('\n\n');
 
 // files neither agent may change: the plan, its goals, and the measuring code
-const PROTECTED = (name) => [`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/lib/realism.mjs', 'scripts/lib/body.mjs', 'plans/qwen/verbs/sweep.json', 'plans/qwen/verbs/index.json', ...['hand-over', 'wear-face', 'wear-head', 'unlock-open', 'leap', 'eat-drink'].map((v) => `plans/qwen/verbs/${v}.json`), 'scripts/plan-lint.mjs', 'scripts/lib/plan-lint.mjs', 'scripts/plan-check.mjs', 'scripts/kit-try.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts', 'scripts/probe.mjs', 'scripts/object-check.mjs', 'scripts/describe-object.mjs', 'src/effects/pieces/objects/library.json', 'scripts/lib/object-lint.mjs', 'src/effects/pieces/object-parts.js', 'src/effects/pieces/shape-kit.js', 'src/effects/vignettes/object-view.js', ...(existsSync(`${Q}/${name}`) ? [readFileSync(`${Q}/${name}`, 'utf8').match(/^Probe:\s*(\S+\.json)\s*$/m)?.[1]].filter(Boolean) : [])];
+const PROTECTED = (name) => [`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/lib/realism.mjs', 'scripts/lib/body.mjs', 'plans/qwen/verbs/sweep.json', 'plans/qwen/verbs/index.json', ...['hand-over', 'wear-face', 'wear-head', 'unlock-open', 'leap', 'eat-drink'].map((v) => `plans/qwen/verbs/${v}.json`), 'scripts/plan-lint.mjs', 'scripts/lib/plan-lint.mjs', 'scripts/plan-check.mjs', 'scripts/kit-try.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts', 'scripts/probe.mjs', 'scripts/object-check.mjs', 'scripts/object-verify.mjs', 'scripts/lib/object-probes.mjs', 'scripts/lib/object-review-io.mjs', 'scripts/pi/skills/make-an-object/SKILL.md', 'scripts/describe-object.mjs', 'src/effects/pieces/objects/library.json', 'scripts/lib/object-lint.mjs', 'src/effects/pieces/object-parts.js', 'src/effects/pieces/shape-kit.js', 'src/effects/vignettes/object-view.js', ...(existsSync(`${Q}/${name}`) ? [readFileSync(`${Q}/${name}`, 'utf8').match(/^Probe:\s*(\S+\.json)\s*$/m)?.[1]].filter(Boolean) : [])];
 function guard(name, base) {
   const changed = PROTECTED(name).filter((f) => { try { return git(`diff --name-only ${base} -- "${f}"`) !== ''; } catch { return false; } });
   if (!changed.length) return '';

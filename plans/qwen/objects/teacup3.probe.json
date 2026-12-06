@@ -1,0 +1,69 @@
+[
+ {
+  "goal": "identity",
+  "probe": "What is this object?",
+  "choices": [
+   "a cup",
+   "a vase",
+   "a candle",
+   "a flower pot"
+  ],
+  "answer": "a cup",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ],
+  "view": "spin"
+ },
+ {
+  "goal": "cup-outline",
+  "probe": "Does a pale band run around the top of the vessel?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.05,
+  "view": "card",
+  "state": "plain"
+ },
+ {
+  "goal": "tea-surface",
+  "probe": "Is a green surface visible within the circular opening?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "detail",
+  "t": 0.05,
+  "view": "above",
+  "state": "plain"
+ },
+ {
+  "goal": "steam-off",
+  "probe": "Do thin pale strands rise above the opening?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "no",
+  "t": 0.05,
+  "view": "card",
+  "state": "plain"
+ },
+ {
+  "goal": "steam-on",
+  "probe": "Do thin pale strands rise above the opening?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "t": 0.05,
+  "view": "card",
+  "state": "opts"
+ }
+]

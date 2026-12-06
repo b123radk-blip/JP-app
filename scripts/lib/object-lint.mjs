@@ -18,6 +18,7 @@
 // real size (scale = the library's k). Any other size needs "scaleWhy" in objects.json (the reason a person would
 // accept: "the key is the whole story, shown 4x like a picture book"). 091's bus was a fifth of its size to fit the frame.
 export const M_PER_U = 0.53;
+import { checkPair } from './object-review-io.mjs';
 const NAME = /^[a-z][a-z0-9-]*$/, yn = (p) => p.choices?.length === 2 && p.choices.every((c) => /^(yes|no)$/i.test(c));
 
 export function lintObjects(objects, layout, { library = {}, meaning = '' } = {}) {
@@ -39,16 +40,21 @@ export function lintObjects(objects, layout, { library = {}, meaning = '' } = {}
     if (lib) { say('error', 'objects', `${n} is already in the library (${lib.what})`, `reuse it ("library": true), or give the new object another name`); continue; }
     const need = (ok, what, fix) => { if (!ok) say('error', 'objects', `${n}: ${what}`, fix); };
     need(typeof o.what === 'string' && o.what.length > 20, 'needs "what": what it is and how it is seen (which way its front and length point)', 'e.g. "a straw broom seen from the side, handle up (+y), bristles fanning out at the bottom"');
-    need(Array.isArray(o.real) && o.real.length === 3 && o.real.every((x) => x > 0), 'needs "real": its real size [length, height, depth] in metres', 'e.g. a broom [0.3, 1.3, 0.08]');
-    need(Array.isArray(o.size) && o.size.length === 3 && o.size.every((x) => x > 0 && x < 12), 'needs "size": [length x, height y, depth z] in u', `its real size in u: real x ${M_PER_U} (an adult 1.7 m is 0.9u)`);
+    need(Array.isArray(o.real) && o.real.length === 3 && o.real.every((x) => Number.isFinite(x) && x > 0), 'needs "real": its real size [length, height, depth] in metres', 'e.g. a broom [0.3, 1.3, 0.08]');
+    need(Array.isArray(o.size) && o.size.length === 3 && o.size.every((x) => Number.isFinite(x) && x > 0 && x < 12), 'needs "size": [length x, height y, depth z] in u', `its real size in u: real x ${M_PER_U} (an adult 1.7 m is 0.9u)`);
     if (Array.isArray(o.real) && Array.isArray(o.size) && !why) {
-      const k = Math.max(...o.size) / (Math.max(...o.real) * M_PER_U);
-      if (k < 0.8 || k > 1.25) say('error', 'scale', `${n}: size ${JSON.stringify(o.size)}u is ${k.toFixed(2)}x its real size ${JSON.stringify(o.real)} m (real x ${M_PER_U} = ${JSON.stringify(o.real.map((x) => +(x * M_PER_U).toFixed(3)))}u)`, `build it at its real size; if the card needs it bigger or smaller, say why in "scaleWhy" (too big for the frame is not a reason: show the part that matters, cut off at the edge)`);
+      for (const [i, axis] of ['x', 'y', 'z'].entries()) {
+        const expected = o.real[i] * M_PER_U, k = o.size[i] / expected;
+        if (k < 0.8 || k > 1.25) say('error', 'scale', `${n}: ${axis} is ${o.size[i]}u; real size calls for ${expected.toFixed(3)}u`,
+          `set size[${i}] to ${expected.toFixed(3)} or explain the staging scale in scaleWhy`);
+      }
     }
     need(typeof o.tell === 'string' && o.tell.length > 5, 'needs "tell": the one feature that says what it is, which must read at the learner\'s seat', 'e.g. "the fan of yellow bristles bound to a long handle"');
     need(Array.isArray(o.mustHave) && o.mustHave.length >= 3, 'needs "mustHave": 3-5 parts a child recognises it by', 'parts with their colours and where they sit');
     if (o.budget != null && !(o.budget >= 1 && o.budget <= 4)) say('error', 'objects', `${n}: budget ${o.budget}`, 'draw calls 1-4 (each solidProp is one)');
     const ps = Array.isArray(o.probes) ? o.probes : [];
+    if (o.stateCheck && (!o.opts || !checkPair(o.stateCheck, ps))) say('error', 'state', `${n}: invalid state contract`,
+      'give five bounds plus matched plain/no and opts/yes probes for the same cue at the card camera');
     const id = ps.filter((p) => !yn(p));
     need(id.some((p) => p.choices?.length >= 4 && p.choices.includes(p.answer)), 'needs an identity question in "probes": "What is this object?" with 4-6 choices (look-alikes: things a weak version would look like) and the answer among them', 'e.g. a broom: a mop, a rake, a paintbrush, a torch');
     for (const p of ps) {
