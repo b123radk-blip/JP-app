@@ -87,3 +87,44 @@ the object, and no number in my code fixes both (lowering the bus 0.06u would si
 instead). The blockout avoided exactly these by marking the bus `flies`; the plan's built-scene instruction is only
 `userData.moves`, so I left it and report it here for Opus to decide (marking the two bus meshes `flies` would clear
 the scan but would label a grounded bus "in the air on purpose"). Visually the bus sits on its wheels in every view.
+
+## Round 2
+
+The watcher's reviewer answered the report's open question: mark the bus's meshes `flies` after all, exactly as
+q-hang-up.js does for the hanging coat.
+
+### What I changed
+
+- `src/effects/vignettes/q-wait3.js`: the bus creation now walks its two child meshes and flags each one:
+
+  ```js
+  const bus = OBJECTS['bus2'](u * 0.75);
+  for (const m of bus.children) m.userData.flies = true;            // the body box rides up on its wheels and the details mesh is mounted on the body: the box overlap is the object's design
+  busG.add(bus);
+  ```
+
+  Nothing else touched: the bus is not moved or scaled, `busG.userData.moves` stays, and the fault scan's two
+  bus lines (T3 FLOATS ABOVE, T4 SUNK INTO) go away because the meshes themselves now carry `userData.flies`.
+
+### Checks (real last lines)
+
+- `node --check src/effects/vignettes/q-wait3.js`: printed nothing (SYNTAX-OK).
+- `npm test`: `ℹ tests 83 / ℹ pass 82`, content check ok (855 cards), `recipe check ok` (0 pairs ≥ 0.72).
+- `node scripts/check-piece-costs.mjs vignette "^q-wait3$"`: `731 recipes, 0 cost mismatches`.
+- `check_goals` (goals `plans/qwen/qplans/091-matsu/goals.json`, loop 7): `## All checks: 13 of 13 PASS (with motion,
+  seat and code checks)`; whole loop every 0.5 s: `no measured faults at any moment`; Snaps: `none: everything moves
+  smoothly, through the wrap and the strokes finishing`; Motion goals 7 of 7 PASS; code check `0 errors, 0 warnings`.
+- `node scripts/inspect.mjs w1410590 --loop 7 --times 0.5,3.5,4.5,5.5 --goals … --quick`: `## Goals: 6 of 6 PASS`,
+  and at every moment: `No measured faults.` The Goals lines of this run:
+
+```
+PASS the dog shows big: 14 moments, e.g. t+0: shows 29% as big as the kanji (needs ≥ 8)
+PASS the bus shows big when it pulls up (t+4.3 to t+5.7): 3 moments, e.g. t+4.5: shows 38% as big as the kanji (needs ≥ 6)
+PASS the learner sees the dog: 14 moments, e.g. t+0: 100% visible (needs ≥ 85)
+PASS the learner sees the kanji: 14 moments, e.g. t+0: 100% visible (needs ≥ 95)
+PASS the learner sees the bus at the stop (t+4.3 to t+5.7): 3 moments, e.g. t+4.5: 84% visible (needs ≥ 70)
+PASS nothing passes through the dog: 14 moments, e.g. t+0: nothing passes into it
+```
+
+No pictures re-taken this round: the only change is a `userData.flies` flag, and the numbers (check_goals and the
+quick inspect) confirm both faults are gone with everything else unchanged.
