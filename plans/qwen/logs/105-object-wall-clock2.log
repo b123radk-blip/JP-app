@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.6 min
+
+Done. Both commits are in, nothing pushed.
+
+**What was built** (`src/effects/pieces/objects/wall-clock2.js`, one draw call, 1556 triangles):
+- Red case disc + red torus rim (~0.1 of the radius thick), white face disc on the front only, plain red back
+- 12 black ticks, 12/3/6/9 twice as long; thick hour bar at 10, thin minute bar at 2, red cap over the centre
+- `opts.h` / `opts.m` turn the hands (verified numerically: at 3:00 the minute tip sits at 0.85R toward +x)
+
+**Three look-and-fix rounds:**
+1. Build → check → front reads well, but the back was a grey disc and ticks were thin.
+2. Made the case red (whole clock reads red from every side), ticks 0.0075u wide.
+3. Lengthened ticks (0.021/0.010u), re-checked, opened the picture again, verified opts.
+
+**Last check:** every line PASS — size 0.159 × 0.159 × 0.032u (depth 18% over target, within 25%), rests on y = 0, 1 draw call, 3 colours (white 65.7%, red 24.2%, black 10%).
+
+**Report:** `plans/qwen/done/105-object-wall-clock2.md`, including the two things left as-is because the brief's numbers ask for them (minute tip at 0.85R passes the ticks' outer end; hour bar looks stubby at 64 px seat size).
