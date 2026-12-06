@@ -7,14 +7,14 @@ Inspect: --loop 7
 
 ## Ideas
 
-1. **Dad photographs the girl; the flash makes her jump.** A man stands in profile holding a chunky dark camera with
-   both hands. A woman stands a little toward the learner, facing him. He **raises the camera and aims it at her**; she
-   raises both hands and poses; **the shutter clicks — a white-gold star flash pops at the lens** — and she **jumps for
-   joy**, twice, hands still up. He lowers the camera and they stand easy again. *instant 3* (a person holding a
-   camera-box-with-a-lens up, a flash popping, the subject jumping: a child reads "taking a photograph" with no
-   guessing), *story 3* (raise → aim → pose → **flash** → jump → lower), *life 3* (she poses and jumps and watches him
-   the whole time, he watches her), *new 1* (a person with a camera is the plain action — the marked beat is the flash
-   and the jump it causes). **Total 10 — picked.**
+1. **Dad photographs the girl; the flash makes her throw her hands up.** A man stands in profile holding a chunky dark
+   camera with both hands. A woman stands a little toward the learner, facing him. He **raises the camera and aims it
+   at her**; **the shutter clicks — a white-gold star flash pops at the lens** — and she **throws both hands up in
+   delight**, feet planted. He lowers the camera and they stand easy again. *instant 3* (a person holding a
+   camera-box-with-a-lens up, a flash popping, the subject's hands flying up: a child reads "taking a photograph"
+   with no guessing), *story 3* (raise → aim → **flash** → hands up → lower), *life 3* (her hands fly up at the flash
+   and she watches him the whole time, he watches her), *new 1* (a person with a camera is the plain action — the
+   marked beat is the flash and the hands-up it causes). **Total 10 — picked.**
 2. **No person: a camera on a little tripod photographs a chick.** A tripod-held camera faces a chick posing in front
    of it; the flash pops, the chick does `gesture-positive` and dances. *instant 2* (a tripod reads less surely than
    hands holding a camera, and "the chick dances" is not yet "someone took a photo"), *story 2*, *life 3* (the chick
@@ -27,18 +27,18 @@ Inspect: --loop 7
 Idea 1 wins: 撮る is an action someone does **to** something, and the only way a child sees "take a photograph" in one
 glance is the camera up, the flash, and the subject's reaction to it.
 
-Payoff: 3.6 s: the **flash pops at the lens** and the girl **jumps for joy** at once — the picture was taken, and she
-loves it.
+Payoff: 3.6 s: the **flash pops at the lens** and the girl **throws both hands up in delight** at once — the picture
+was taken, and she loves it.
 
 **Child test:** what is on screen *is* the meaning — a person holds a camera-box with a lens up at another person, a
-star-flash goes off at the lens, and the person being photographed jumps.
+star-flash goes off at the lens, and the person being photographed throws both hands up in delight.
 
 No `Verb:` — `plans/qwen/verbs/index.json` has no verb for photographing (sweep, hand-over, wear-face, wear-head,
 unlock-open, leap, eat-drink); nothing here is a stroke, a handing over, a wearing or a jump **by** the actor.
 
 Skills: pose-a-person (the two `handTo`/`grip` holds, `a.alive` with one long `look` each — never `a.nod` alone),
 hold-a-prop (the palms against the camera's sides, never the fist inside it; `grip`'s `toward` is a world **unit
-vector**), animate-beats (the raise, the hold, the flash and the two hops all back at the t = 0 pose by t = 7, no clip
+vector**), animate-beats (the raise, the hold, the flash and the hands-up all back at the t = 0 pose by t = 7, no clip
 switch in one frame), read-from-the-seat (the camera must read big; nobody hides behind the other).
 
 ## Code
@@ -52,9 +52,9 @@ switch in one frame), read-from-the-seat (the camera must read big; nobody hides
   the flash (1 dc, the kit `burst`), and the models `['guy', 'gal2']`, so
   `node scripts/check-piece-costs.mjs vignette "^q-photo2$"` says `0 cost mismatches` (set the dc to what the cost
   check wants). The description, for example: `撮る (guy, gal2): a man raises a chunky camera with both hands and aims
-  it at a woman posing beside him; a white-gold star flash pops at the lens and she jumps for joy; he lowers the
-  camera and they stand easy again`.
-- Imports: `THREE`; `acts`, `inOut`, `between`, `bump` from `./timeline.js`; `actor` from `./model-kit.js`; `ADULT`,
+  it at a woman beside him; a white-gold star flash pops at the lens and she throws both hands up in delight; he
+  lowers the camera and they stand easy again`.
+- Imports: `THREE`; `acts`, `inOut`, `between` from `./timeline.js`; `actor` from `./model-kit.js`; `ADULT`,
   `pop` from `./q-common.js`; `G` from `../pieces/shape-kit.js`; `solidProp` from `../pieces/kit-rig.js`; `burst` from
   `../pieces/kit-things.js`. No new helpers (`const D = Math.PI / 180` locally).
 
@@ -74,8 +74,10 @@ switch in one frame), read-from-the-seat (the camera must read big; nobody hides
 - **The man's arms are short** (arm 0.27u at `ADULT`; his shoulders sit at y 0.53): every reach below is 0.17–0.26u
   from a shoulder, all marked OK by `plan_check`; **don't move the people or raise the camera above y 0.56** — at
   y 0.66 his head brushed the camera's top corner (round 2 fault, fixed by lowering it).
-- Clear ground: only the two people's feet touch the floor; the camera and the flash are in the air on purpose (the
-  flash is `flies`; the camera is held — never add a `rests` goal on it).
+- Clear ground: only the two people's feet touch the floor — **she never leaves it** (her reaction is her hands,
+  never a hop: the fault scan reads any sole over 0.02u above the ground at its 0.25 s samples as FLOATS ABOVE, and
+  the watcher fails the plan on that line whatever this plan says); the camera and the flash are in the air on purpose
+  (the flash is `flies`; the camera is held — never add a `rests` goal on it).
 
 ## Timing (loop 7 s; nothing moves while the strokes draw; every change is back where it started by t = 7)
 
@@ -84,9 +86,8 @@ switch in one frame), read-from-the-seat (the camera must read big; nobody hides
 | 0.0 – 1.0 | `Idle`: he holds the camera at rest with both hands at its sides, she stands facing him; both start looking at each other (the looks ease in 0.4–0.8) | camera `(0.86, 0.40, 0.02)`, hands `(0.933, 0.40, 0.192)` / `(0.827, 0.40, -0.152)` |
 | 1.0 – 1.6 | **the raise**: the camera goes up 0.14 to chest-chin height and he aims it at her; his hands ride it up (grip on the live middle every frame) | camera `(0.86, 0.54, 0.02)` |
 | 1.6 – 2.4 | hold, aimed at her (the camera is dead still 1.6–4.6) | — |
-| 2.4 – 2.8 | **the pose**: she raises both hands toward him, L at `(0.45, 0.76, 0.10)`, R at `(0.31, 0.76, 0.34)`; held to 5.4, eased out by 5.8 | her hands up |
 | 3.45 – 4.15 | **the flash**: the star pop at the lens — k up 3.45–3.6, full 3.6–3.95, gone by 4.15 | `flash` at `(0.69, 0.56, 0.06)` |
-| 3.7 – 4.5 | **the jump**: she jumps for joy, twice — 0.06u up 3.7–4.1, 0.045u up 4.15–4.5 (smooth `bump`s on her group y; her hands stay up) | her feet leave the floor by 0.06 |
+| 3.6 – 4.0 | **the hands-up**: at the flash she throws both hands up in delight — L eases to `(0.45, 0.76, 0.10)`, R to `(0.31, 0.76, 0.34)` over the reach's 0.4 s; held to 5.4, eased out by 5.8; her feet stay planted | her hands up, feet on the ground |
 | 4.6 – 5.2 | **the lower**: the camera goes back down 0.14 to rest; his hands ride it down | camera `(0.86, 0.40, 0.02)` |
 | 5.2 – 7.0 | `Idle` exactly as at t = 0 (her hands down by 5.8, the looks over by 6.2, the flash hidden), so the loop ends where it began | — |
 
@@ -115,12 +116,11 @@ step(t) {
   const camC = TMP2.set(0.86 * u, floor + camY * u, 0.02 * u);
   him.grip('L', camC, DIR_L, 0.13 * u, 1);                              // DIR_L = (-0.292, 0, -0.956): a UNIT vector, hand -> camera middle
   him.grip('R', camC, DIR_R, 0.13 * u, 1);                              // DIR_R = (0.292, 0, 0.956)
-  // the girl: pose, look at him, hands up for the pose, and the two hops
+  // the girl: pose, look at him, and the hands-up at the flash
   her.pose('Idle', t);
   her.group.position.set(0.38 * u, floor, 0.22 * u);
-  her.group.position.y = floor + 0.06 * bump(v, 3.7, 0.4) + 0.045 * bump(v, 4.15, 0.35);   // the two hops
   her.alive(v, { loop, look: TMP3.set(0.98 * u, floor + 0.7 * u, 0.02 * u), lookK: inOut(v, 0.4, 0.4, 5.8, 0.4) });
-  const kPose = inOut(v, 2.4, 0.4, 5.4, 0.4);
+  const kPose = inOut(v, 3.6, 0.4, 5.4, 0.4);   // the hands-up: up 3.6-4.0 with the flash, held, down by 5.8
   her.handTo('L', TMP4.set(0.45 * u, floor + 0.76 * u, 0.10 * u), kPose);
   her.handTo('R', TMP5.set(0.31 * u, floor + 0.76 * u, 0.34 * u), kPose);
 }
@@ -139,30 +139,30 @@ step(t) {
 - The flash is a kit `pop` of `burst` (already `flies`), never a hand-written fade; it sits in front of the lens tip
   (the tip is at `(0.772, camY + 0.015, 0.047)`) and clear of both people's hands at every moment (the plan_check
   whole-loop scan found nothing inside it).
-- She touches nothing else; nothing is worn; the only things off the ground are the camera (held), the flash (flies)
-  and her two hops (meant).
+- She touches nothing else; nothing is worn; the only things off the ground are the camera (held) and the flash
+  (flies) — she never leaves the floor.
 
 ## Goals and checks (Stage 3 — taken from the checked layout)
 
 - The goals are in `plans/qwen/qplans/074-toru/goals.json`; the checked layout is
   `plans/qwen/qplans/074-toru/layout.json`. `plan_check` gives **23 of 23 PASS, no snaps, no reach TOO FAR**, and the
-  whole-loop fault list has exactly **one** entry, which the plan wants (below). The numbers the goals were taken
-  from:
+  whole-loop fault list is **empty** (below). The numbers the goals were taken from:
   - the camera shows **7%** of the kanji (goal ≥ 5) and is **87%** visible (goal ≥ 25 — it drops to ~28% while the
     flash covers it at the payoff, which is why the goal is 25, not 40); he is **94%** visible, she **100%**, the word
     **100%** (goals ≥ 85 / ≥ 95);
+  - her left hand rises **0.49u** at the flash (goal ≥ 0.2, measured over 3.6–4.2 — the reach eases her hand up over
+    its first 0.4 s, so the window is the ease-in plus a little hold);
   - the flash shows **8%** at t+3.75 (goal ≥ 5);
   - the raise moves the camera **up 0.14u** (goal ≥ 0.12, measured over 1.0–1.6), the lower **down 0.14u** (goal ≥
-    0.12, over 4.6–5.2), and the camera is **dead still (0u)** while she jumps (goal ≤ 0.02, over 1.8–4.5);
-  - her jump moves her **up 0.06u** (goal ≥ 0.04, measured over 3.7–3.9 — over a whole hop the net is zero, so the
-    window is one hop);
+    0.12, over 4.6–5.2), and the camera is **dead still (0u)** while the flash goes off and she reacts (goal ≤ 0.02, over 1.8–4.5);
   - both his hands **touch** the camera at rest (0.008u from skin to surface), while it is up (0.005–0.016u) and back
     at rest at the end (0.009u) (goals ≤ 0.04); every reach is 0.17–0.26u from a shoulder against his 0.27u arm —
     all OK;
   - `clear: guy`, `clear: gal2` and `clear: camera` pass at all 31 moments: nothing passes into anybody.
-- **The one whole-loop fault is the jump and it stays.** At t+4 to t+4.25 the scan lists `gal2 FLOATS ABOVE the
-  ground line (gap 0.03u)` — that is her second hop's peak: a jump is meant to leave the ground. Do not "fix" it by
-  flattening the hop; the builder should expect exactly this line from `inspect`/`check_goals` during 3.7–4.5.
+- **The whole-loop fault list is empty.** Round 2 had her jump off the ground (two hops, peaks 0.06u / 0.045u); the
+  fault scan reads any sole more than 0.02u above the ground line at its 0.25 s samples as FLOATS ABOVE, and the
+  watcher fails the plan on that line whatever this plan says — so the reaction is now her **hands** flying up at the
+  flash with her feet planted, and there is nothing to flag. Do not bring the hops back.
 - **There is no `looks` goal, on purpose.** The looks are required (he watches her from the raise to the lower, she
   watches him) and they are in the **layout**: `"looks": [{ "at": "guy"/"gal2", "t": [0.4, 6.2] }]` — **one** long
   window each; overlapping look windows snapped the head in plan 072. `scripts/lib/goals.mjs` calls a `looks` goal
@@ -177,7 +177,9 @@ step(t) {
 - Rounds that got here (so the builder knows what not to undo): round 1 held the camera at y 0.74 with the fists 0.105
   from its middle — TOO FAR reaches, 25–164 skin points inside the camera and his head through it; round 2 lowered
   and narrowed it and still had 5 head points in at y 0.56 with a viewfinder hump — **the hump is gone and the up
-  height is 0.54, not higher**. If `clear: camera` or `clear: guy` complains after building, `measure` the two at the
+  height is 0.54, not higher**; round 3 replaced the girl's two ground hops (a FLOATS ABOVE fault the watcher fails
+  the plan on) with the hands-up reaction at the flash — **her feet never leave the floor**. If `clear: camera` or
+  `clear: guy` complains after building, `measure` the two at the
   failing moment (`what: "guy hands,camera"`) and move the fists out along `DIR_L`/`DIR_R` (raise `r` to 0.14 * u),
   never the camera up.
 - When every goal passes, run the usual checks from the README: `node --check` on the files you changed, `npm test`,
@@ -185,8 +187,8 @@ step(t) {
   `overview.jpg` (does the camera read as a camera, and does the flash land on the girl?) and `held.jpg`:
   `node scripts/inspect.mjs w1298790 --goals plans/qwen/qplans/074-toru/goals.json --loop 7 --times 0.5,1.4,2.8,3.8,5.0,6.5 --out plans/qwen/renders/074-toru`.
   Then the orbit render: `node scripts/orbit.mjs w1298790 --times 1.4,2.8,3.8 --out plans/qwen/renders/074-toru.jpg`.
-  Ask yourself: would a child see him **take her photograph** — camera up, flash, she jumps?
+  Ask yourself: would a child see him **take her photograph** — camera up, flash, she throws her hands up?
 
 ## Commit
 
-`撮る: a man raises his camera, the flash pops and the girl he photographs jumps for joy (plan 074)`, then the report as the README says. Paste the last Goals lines, and add one line per round: what you changed, and the N of M PASS you got.
+`撮る: a man raises his camera, the flash pops and the girl he photographs throws her hands up in delight (plan 074)`, then the report as the README says. Paste the last Goals lines, and add one line per round: what you changed, and the N of M PASS you got.
