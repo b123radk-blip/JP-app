@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.8 min
+
+Done and committed (not pushed). Summary:
+
+**`src/effects/pieces/objects/teacup2.js`** — a Japanese yunomi:
+- One lathe cup: near-straight walls slightly wider at the rim, real hollow with rim and inner wall, ~8% wall thickness
+- Two-tone glaze split at 2/3 height: deep blue lower, cream top third + inside
+- Narrow unglazed clay foot ring, resting on y = 0
+- Flat pale-green tea disc 0.15 of the height below the rim
+- `opts.steam`: three wavy tubes spread in x **and** z, kept within the size tolerance (height 0.06u with steam)
+
+**4 look-and-fix rounds:** flower-pot flare → wider base; steam height FAIL → wisps lowered; steam blob in side view → z-spread (and caught a missing `* u` that had blown the length); final base + steam states both fully PASS.
+
+Report at `plans/qwen/done/106-object-teacup2.md`, committed as `6d863f94`.
+
+What still looks imperfect: the tea only shows from above (inherent to it being inside the cup), and the steam wisps are short due to the height budget with steam on.
