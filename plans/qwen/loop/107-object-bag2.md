@@ -104,3 +104,4 @@ object-check (exit 0): 0 FAIL
   PASS its tell shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/bag2-r3/probe-2.png)
 ```
 picture question: Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture)
+## Outcome: NOT DONE: 1 problems after 3 rounds (12.4 min, 0 Opus calls)
