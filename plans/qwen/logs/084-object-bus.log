@@ -1,0 +1,19 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.4 min
+
+Done. Committed as `b8ce69bf` on the current branch, not pushed.
+
+**What I built** — `src/effects/pieces/objects/bus.js`, 3 draw calls (budget 4):
+1. **Body**: one bevelled slab of the bus's side profile (vertical front, rounded roof/rear), city-bus red, 0.23 u deep.
+2. **Glass & trim**: 4 pale windows, tall glass door with divider near the front, windscreen, rear window, yellow destination-sign strip, dark bumpers, headlights, tail lights.
+3. **Running gear**: two dark tyres with grey hubs, half under the body.
+
+**Rounds** (4 look-and-fix, opening `views.png` each time):
+- R1: numbers passed but a cream "roof band" read as a white slab floating above the roof.
+- R2: lowering it didn't help; a red-recolor test run proved the slab *was* the band — the slab's bevelled sides curve in near the roof edge, so standoff boxes float.
+- R3: deleted the band, lowered the sign — floating gone, every view reads as a bus.
+- R4: wider windscreen, slightly bigger lights.
+
+**Final check**: all PASS — length 0.769 u, height 0.33 u, depth 0.295 u (within 25% of 0.75/0.34/0.26), rests on y = 0, 3 draw calls, 9 colours.
+
+Report written to `plans/qwen/done/084-object-bus.md`; remaining weakness noted there: the roof is plain red from above (no budget left for a vent), and the "back"-labelled view is the plainest angle.
