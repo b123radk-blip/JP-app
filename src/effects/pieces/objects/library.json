@@ -241,5 +241,19 @@
   "opts": {
    "closed": 1
   }
+ },
+ "bag": {
+  "what": "a shoulder bag seen from the front (+z): body, flap and a strap rising over it",
+  "size": [
+   0.212,
+   0.159,
+   0.08
+  ],
+  "real": [
+   0.4,
+   0.3,
+   0.15
+  ],
+  "k": 1
  }
 }
