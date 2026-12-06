@@ -1,0 +1,16 @@
+[
+ {"goal": "the bag shows big", "big": "bag", "min": 8},
+ {"goal": "the star pop shows above the bag at the payoff", "big": "sparkle", "min": 5, "t": [3.4, 3.95]},
+ {"goal": "she lifts the bag up off the ground and carries it toward the table", "moves": "bag", "dir": "up", "min": 0.2, "t": [1.0, 1.8]},
+ {"goal": "she lowers the bag onto the table top", "moves": "bag", "dir": "down", "min": 0.1, "t": [1.8, 2.6]},
+ {"goal": "the bag stays on the table while she takes her hand away, straightens up and nods", "still": "bag", "max": 0.008, "t": [2.7, 4.7]},
+ {"goal": "she brings the bag back down to her side at the end of the loop", "moves": "bag", "dir": "down", "min": 0.15, "t": [5.7, 6.4]},
+ {"goal": "her left hand holds the bag by its handle while she carries and sets it down", "touches": "bag", "by": "gal2 left hand", "within": 0.02, "t": [0.4, 2.6]},
+ {"goal": "her hand is off the bag once it is on the table", "point": "gal2 left hand", "near": "bag", "beyond": 0.05, "t": [3.6, 4.6]},
+ {"goal": "the bag sits over the middle of the table top", "offset": "bag", "from": [0.56, 0.18, -0.05], "x": [-0.08, 0.04], "y": [0.06, 0.16], "z": [-0.06, 0.12], "t": [2.7, 4.7]},
+ {"goal": "the learner sees the girl", "visible": "gal2", "min": 85},
+ {"goal": "the word is in view", "visible": "kanji", "min": 95},
+ {"goal": "the bag reads", "visible": "bag", "min": 60},
+ {"goal": "nothing passes into her", "clear": "gal2", "except": ["bag"]},
+ {"goal": "nothing passes into the table", "clear": "table"}
+]
