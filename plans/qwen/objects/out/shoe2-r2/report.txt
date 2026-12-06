@@ -1,0 +1,4 @@
+## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as a shoe: answered "a shoe" all 2 times, choices shuffled (plans/qwen/objects/out/shoe2-r2/probe-1.png)
+  PASS its laces show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/shoe2-r2/probe-2.png)
