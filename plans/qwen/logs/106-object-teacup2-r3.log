@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.8 min
+
+Done — committed (not pushed). Summary of the round:
+
+**Why it failed:** I measured the actual scene, not guessed:
+- The probe moments (0.05/0.85/4.9 s) all fall *before* the strokes end (5.08 s), so the spin never starts — every question is asked at **yaw 0, dead front**.
+- The seat camera (y 1.4, looking level) sits **~7° below the rim plane**, because the cup stands at the kanji's bottom (world y ≈ 1.456). From there an upright cup's interior is geometrically invisible — that's why both the seat and the 2× close-up said "no". And `teacup2-angles.json` can't help: the watcher only consults it for `kind: "detail"` questions; this tell is `kind: "tell"`.
+
+**The fix** (`src/effects/pieces/objects/teacup2.js`):
+- The cup now **leans 27° toward the viewer** — the picture-book way of showing contents — so the tea plane is seen at a ~20° grazing angle: a clear green ellipse inside the mouth. I tried 24° first, but the tea was only a far-edge sliver; 27° shows it plainly.
+- The lean is **baked into the geometry** (not a mesh rotation): a rotated mesh's bounding box inflates by H·sinθ on both axes and blew the depth budget (0.061u FAIL). Baked, the AABB is tight.
+- Retuned for the lean's footprint: rim 0.046u wide (a wide mouth lowers the angle the lean must beat), cup 0.040u tall, base 0.0145u → 0.046/0.051/0.048u, all PASS.
+- Steam wisps rebuilt to rise off the leaning mouth in gentle S-curves (r 0.0015u, 8 segments, top 0.055u) after the first attempt looked like marshmallows on the tea; white = 11.2% (≥ 8% requirement).
+
+**Verified:** base and steam states all-PASS on `object-check`, looked at every view, and actually asked the model (basalt, seat size, the watcher's own recipe): **"reads as a cup" PASS ×2, "its tell shows" PASS ×2** — the previously failing question now answers "yes". Report `plans/qwen/done/106-object-teacup2.md` updated with the round-6 diagnosis, the real check lines, and the one thing still odd (the deliberate lean shows in the side view).
