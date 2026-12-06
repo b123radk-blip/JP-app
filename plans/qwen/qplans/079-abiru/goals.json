@@ -1,0 +1,9 @@
+[
+ {"goal": "the person shows big", "big": "gal2", "min": 12},
+ {"goal": "the learner sees the person", "visible": "gal2", "min": 85},
+ {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95},
+ {"goal": "the water pours down right over her head", "offset": "water", "from": "gal2 head (middle)", "x": [-0.16, 0.16], "y": [-0.05, 0.5]},
+ {"goal": "she throws her right arm up into the water", "moves": "gal2 right hand", "min": 0.15, "dir": "up", "t": [3.2, 4.0]},
+ {"goal": "her left arm rises too", "moves": "gal2 left hand", "min": 0.1, "dir": "up", "t": [3.0, 4.0]},
+ {"goal": "nothing passes through her (the water on her is the point)", "clear": "gal2", "except": ["water"]}
+]
