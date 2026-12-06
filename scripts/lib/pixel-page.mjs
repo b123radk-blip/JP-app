@@ -7,7 +7,9 @@
 //  - touches: the least distance from the skin of a person's hand (the skin points the hand bone moves) to the
 //    triangles of a named prop, in u, and which way the prop would have to move to meet the hand. Fist centres and
 //    boxes (inspect's "near") miss a hand beside a slanted broom handle; this doesn't.
-export async function pixelTruth({ times, cam, sees = [], touches = [] }) {
+// need (optional, one per time): { sees: [...], touches: [index ...] } measured at that moment only (goals outside their
+// window skip the renders); null measures everything
+export async function pixelTruth({ times, cam, sees = [], touches = [], need = null }) {
   const THREE = await import('three');
   const app = window.__app, { kit } = app.app, V = () => new THREE.Vector3(), R = kit.renderer, out = [];
   const player = app.app.screen?.player, lc = (s) => String(s).toLowerCase(), r1 = (v) => Math.round(v * 10) / 10, r3 = (v) => Math.round(v * 1000) / 1000;
@@ -17,7 +19,8 @@ export async function pixelTruth({ times, cam, sees = [], touches = [] }) {
   const size = R.getSize(new THREE.Vector2()), FW = size.x, FH = size.y, N = 192;
   const rt = new THREE.WebGLRenderTarget(N, N), buf = new Uint8Array(N * N * 4);
   let now = null;
-  for (const t of times) {
+  for (const [ti, t] of times.entries()) {
+  const nd = need?.[ti];
     if (now == null || !player?.advance || t < now) app.seek(t); else player.advance(t - now);
     now = t;
     kit.camera.position.fromArray(cam.pos); kit.controls.target.fromArray(cam.target); kit.controls.update();
@@ -60,7 +63,7 @@ export async function pixelTruth({ times, cam, sees = [], touches = [] }) {
       return [(x0 + x1) / 2 - s / 2, (y0 + y1) / 2 - s / 2, s, s];
     };
     const seen = [];
-    for (const want of sees) {
+    for (const want of nd ? sees.filter((x) => nd.sees.includes(x)) : sees) {
       const w = lc(want), m = w.match(/^(.*) (eyes|face)$/), body = m && bodyOf(m[1]);
       let meshes = [], pts = [], paint = null;
       if (body) {
@@ -87,7 +90,7 @@ export async function pixelTruth({ times, cam, sees = [], touches = [] }) {
 
     // --- touches: hand skin to prop triangles
     const touch = [];
-    for (const q of touches) {
+    for (const q of nd ? touches.filter((_, i) => nd.touches.includes(i)) : touches) {
       const mm = lc(q.by).match(/^(.*) (right hand|left hand)$/), body = mm && bodyOf(mm[1]), x = find(q.thing);
       if (!body || !x) { touch.push({ ...q, error: !mm ? `"${q.by}" must be "<person> right hand" or "<person> left hand"` : !body ? `${mm[1]} is not in the scene` : `${q.thing} is not in the scene` }); continue; }
       let bone = null; body.traverse((b) => { if (!bone && b.isBone && HAND[mm[2]].includes(b.name)) bone = b; });

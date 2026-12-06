@@ -49,10 +49,16 @@ try {
   const times = arg('--times') ?? arg('--t'), show = times ? list(times).map(Number) : [0.5, Math.round(loop * 5) / 10];
   const check = []; if (goals.length) { for (let dt = 0; dt < loop - 1e-9; dt += 0.25) check.push(Math.round(dt * 100) / 100); for (const g of goals) if (g.t) check.push(g.t[0], Math.round((g.t[0] + g.t[1]) * 50) / 100, g.t[1]); }
   const all = [...new Set([...show, ...check])].sort((a, b) => a - b);
-  const r = await page.evaluate(seatMap, { times: all.map((d) => end + d), cam, sees, pools });
+  // a goal's rays, pixels and skin are measured only inside its window (its ends included); printed moments get everything
+  const inWin = (g, dt) => !g.t || (dt >= g.t[0] - 1e-6 && dt <= g.t[1] + 1e-6), cliSees = list(arg('--sees')), cliTouch = list(arg('--touches')).length;
+  const need = all.map((dt) => show.includes(dt) ? null : {
+    sees: [...cliSees, ...goals.filter((g) => g.sees && inWin(g, dt)).map((g) => g.sees)],
+    touches: touches.map((q, i) => i).filter((i) => i < cliTouch || goals.some((g) => g.touches && inWin(g, dt) && g.touches === touches[i].thing && g.by === touches[i].by)),
+  });
+  const r = await page.evaluate(seatMap, { times: all.map((d) => end + d), cam, sees, pools, need });
   if (r.error) { console.log(`ERROR: ${r.error}`); process.exit(2); }
   // what the picture really shows (pixels) and where hands really meet props (skin to surface): see lib/pixel-page.mjs
-  const px = await page.evaluate(pixelTruth, { times: all.map((d) => end + d), cam, sees, touches });
+  const px = await page.evaluate(pixelTruth, { times: all.map((d) => end + d), cam, sees, touches, need });
   if (px.error) { console.log(`ERROR: ${px.error}`); process.exit(2); }
   r.moments.forEach((m, i) => { m.px = px.moments[i].seen; m.touch = px.moments[i].touch; });
   r.moments.forEach((m, i) => { m.dt = all[i]; m.aspect = 900 / 720; });

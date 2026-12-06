@@ -2,13 +2,15 @@
 // scene as the learner sees it, in numbers. For each moment: every person or animal, every named prop, the kanji and
 // the meaning label as a box on the picture (0-100 from the left and from the top), how far it is from the camera, its
 // faces / eyes and named things seen or covered (rays from the seat), and the spots of every pool of many things (rain).
-export async function seatMap({ times, cam, sees = [], pools = [] }) {
+// need (optional, one per time, as in pixel-page.mjs): { sees: [...] } ray-cast only those at that moment
+export async function seatMap({ times, cam, sees = [], pools = [], need = null }) {
   const THREE = await import('three');
   const app = window.__app, { kit } = app.app, V = () => new THREE.Vector3();
   const player = app.app.screen?.player, out = [];
   const lc = (s) => String(s).toLowerCase();
   let now = null;
-  for (const t of times) {
+  for (const [ti, t] of times.entries()) {
+    const nd = need?.[ti];
     if (now == null || !player?.advance || t < now) app.seek(t); else player.advance(t - now);
     now = t;
     kit.camera.position.fromArray(cam.pos); kit.controls.target.fromArray(cam.target); kit.controls.update();
@@ -70,7 +72,7 @@ export async function seatMap({ times, cam, sees = [], pools = [] }) {
       return { pct: n ? Math.round(100 * seenN / n) : 0, by, spots: n, veiled };
     };
     const seen = [];
-    for (const want of sees) {
+    for (const want of nd ? sees.filter((x) => nd.sees.includes(x)) : sees) {
       const w = lc(want), m = w.match(/^(.*) (eyes|face)$/), body = m && bodies.find((b) => lc(b.userData.model ?? 'kit person') === m[1]);
       if (body) {
         // the eyes: the lower part of the Face mesh (its painted eyes; the brows are above), measured up the head (so a bow

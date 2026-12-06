@@ -9,7 +9,9 @@
 // gesture) set apart as BUILD (they can only be checked once built); 3. the measured faults; 4. a picture from the
 // learner's seat at --times (<out>/seat.jpg). A plan is ready when every goal it can check passes.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { spawnSync } from 'node:child_process';
+import { spawn } from 'node:child_process';
+// a child script, run alongside the others (each opens its own browser): { status, stdout, stderr } like spawnSync
+const child = (args) => new Promise((ok) => { const c = spawn('node', args), o = [], e = []; c.stdout.on('data', (d) => o.push(d)); c.stderr.on('data', (d) => e.push(d)); c.on('close', (status) => ok({ status, stdout: Buffer.concat(o).toString('utf8'), stderr: Buffer.concat(e).toString('utf8') })); });
 import { launch, serve, watchPage } from './lib/browser.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -82,16 +84,23 @@ if (sizes.reach.length) out.push('## The reaches (in the middle of each window: 
 // names the layout has: things, models and the parts a made thing names (x.name = '...')
 const madeNames = (code) => (typeof code === 'string' ? [...code.matchAll(/\.name\s*=\s*['"`]([^'"`]+)['"`]/g)].map((m) => m[1]) : []);
 const names = things.flatMap((t) => [t.name, t.model, ...madeNames(t.make)].filter(Boolean).map((n) => n.toLowerCase()));
-const ins = spawnSync('node', ['scripts/inspect.mjs', id, '--recipe', recipeFile, '--scan', '0.25', '--loop', LOOP, '--times', times, '--quick', '--out', `${OUT}/inspect`, ...(goalsFile ? ['--goals', goalsFile] : [])], { encoding: 'utf8', maxBuffer: 64 << 20 });
+// inspect, motion, seat and the learner's view run at the same time (about the slowest one instead of their sum)
+const MOTION = (g) => g.moves != null || g.turns != null || g.still != null || g.tilt != null || g.strokes != null || g.in != null;
+const SEAT = (g) => g.sees != null || g.apart != null || g.spread != null || g.under != null || g.touches != null;
+const goalsList = goalsFile ? JSON.parse(readFileSync(goalsFile, 'utf8')) : [];
+writeFileSync(`${OUT}/look-recipes.json`, JSON.stringify({ [`${id}~plan`]: effect }));
+const [ins, moRun, seRun, lk] = await Promise.all([
+  child(['scripts/inspect.mjs', id, '--recipe', recipeFile, '--scan', '0.25', '--loop', LOOP, '--times', times, '--quick', '--out', `${OUT}/inspect`, ...(goalsFile ? ['--goals', goalsFile] : [])]),
+  goalsFile ? child(['scripts/motion.mjs', id, '--recipe', recipeFile, '--goals', goalsFile, '--loop', LOOP]) : null,
+  goalsList.some(SEAT) ? child(['scripts/seat.mjs', id, '--recipe', recipeFile, '--goals', goalsFile, '--times', '0']) : null,
+  child(['scripts/look.mjs', `${id}~plan`, '--recipes', `${OUT}/look-recipes.json`, '--times', times, '--out', `${OUT}/seat.jpg`]),
+]);
 const report = ins.stdout ?? '', lines = report.split('\n');
 if (goalsFile) {
-  const goals = JSON.parse(readFileSync(goalsFile, 'utf8'));
+  const goals = goalsList;
   // the blockout moves (keys, pitch / roll, reaches easing in), so motion goals and the realism rules are checked on it
   // too (scripts/motion.mjs), and seat goals (sees, apart, touches ...) on its real shapes (scripts/seat.mjs)
-  const MOTION = (g) => g.moves != null || g.turns != null || g.still != null || g.tilt != null || g.strokes != null || g.in != null;
-  const SEAT = (g) => g.sees != null || g.apart != null || g.spread != null || g.under != null || g.touches != null;
-  const mo = spawnSync('node', ['scripts/motion.mjs', id, '--recipe', recipeFile, '--goals', goalsFile, '--loop', LOOP], { encoding: 'utf8', maxBuffer: 64 << 20 });
-  const se = goals.some(SEAT) ? spawnSync('node', ['scripts/seat.mjs', id, '--recipe', recipeFile, '--goals', goalsFile, '--times', '0'], { encoding: 'utf8', maxBuffer: 64 << 20 }) : null;
+  const mo = moRun, se = seRun;
   const all = [...lines, ...(mo.stdout ?? '').split('\n'), ...(se?.stdout ?? '').split('\n')].filter((l) => /^ {2}(PASS|FAIL) /.test(l));
   const lineOf = (g) => all.find((l) => l.slice(7).startsWith(`${g.goal}:`) || l.slice(7).startsWith(`${g.goal} (t+`));
   const refs = (g) => [g.point, g.near, g.offset, g.from, g.visible, g.big, g.faces, g.rests, g.on, g.fits, g.clear, g.count, g.moves, g.turns, g.still, g.tilt, g.strokes, g.in, g.of, g.sees, g.touches, g.by, ...[g.apart ?? []].flat()]
@@ -118,8 +127,6 @@ if (loopAt >= 0) out.push('## Faults measured over the whole loop', '', ...lines
 if (ins.status && !report.includes('## Goals')) out.push('inspect.mjs failed:', report.slice(-2000), ins.stderr?.slice(-2000) ?? '');
 
 // 4. the learner's view
-writeFileSync(`${OUT}/look-recipes.json`, JSON.stringify({ [`${id}~plan`]: effect }));
-const lk = spawnSync('node', ['scripts/look.mjs', `${id}~plan`, '--recipes', `${OUT}/look-recipes.json`, '--times', times, '--out', `${OUT}/seat.jpg`], { encoding: 'utf8' });
 out.push(`The learner's view at t+${times.split(',').join(', t+')}: ${lk.status ? `(look.mjs failed: ${lk.stdout}${lk.stderr})` : `${OUT}/seat.jpg`}`, `Full inspection numbers: ${OUT}/inspect/report.txt`);
 writeFileSync(`${OUT}/report.txt`, out.join('\n') + '\n');
 console.log(out.join('\n'));
