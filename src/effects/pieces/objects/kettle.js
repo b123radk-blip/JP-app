@@ -15,9 +15,9 @@ export default function build(u, opts = {}) {
   //    and the dark arched handle over the top with its ends sunk into the shoulders
   const body = G.lathe(prof([[0, 0.006], [0.028, 0.006], [0.038, 0.012], [0.0425, 0.030], [0.0425, 0.038],
     [0.037, 0.054], [0.028, 0.068], [0.022, 0.073]]), L(cx), 0, 0, 0, 0, 0, 28);
-  const spoutA = -0.40;   // the spout's tilt from vertical, toward +x; base sunk in the front, tip high and fine
-  const spout = G.cyl(L(0.0135), L(0.0056), L(0.086), L(0.040), L(0.054), 0, 0, 0, spoutA, 16);
-  const flare = G.cyl(L(0.0060), L(0.0092), L(0.0085), L(0.0570), L(0.0950), 0, 0, 0, spoutA, 14);
+  const spoutA = -0.39;   // the spout's tilt from vertical, toward +x; base sunk in the front, tip high and fine
+  const spout = G.cyl(L(0.0135), L(0.0056), L(0.094), L(0.0415), L(0.058), 0, 0, 0, spoutA, 16);
+  const flare = G.cyl(L(0.0060), L(0.0092), L(0.0085), L(0.0600), L(0.1040), 0, 0, 0, spoutA, 14);
   const handle = G.tube([[0.016, 0.048], [0.017, 0.084], [-0.014, 0.110], [-0.045, 0.084], [-0.046, 0.048]].map(([x, y]) => [L(x), L(y)]), L(0.0058), false, 24);
   const shell = solidProp([[body, red], [G.cyl(L(0.030), L(0.033), L(0.009), L(cx), L(0.0045), 0, 0, 0, 0, 24), dark],
     [spout, silver], [flare, cream], [handle, dark]], 0.34, { roughness: 0.24 });
@@ -30,14 +30,13 @@ export default function build(u, opts = {}) {
   const group = new THREE.Group().add(shell, lid);
   // 3. steam (opts.steam): two wisps rising from the spout tip and thinning away
   if (opts.steam === 1) {
-    const wisp = (dx, s, topY) => {
-      const p = (k) => [L(0.056 + dx + s * 0.0022 * Math.sin(k * 1.3)), L(0.092 + ((topY - 0.092) * k) / 4), L(0.002 * Math.cos(k * 1.6))];
-      return [[G.tube([p(0), p(1), p(2)], L(0.0030), false, 12), steamC],
-        [G.tube([p(2), p(3), p(4)], L(0.0019), false, 10), steamC],
-        [G.sphere(L(0.0020), ...p(4)), steamC]];
-    };
-    group.add(solidProp([...wisp(-0.006, -1, 0.128), ...wisp(0.007, 1, 0.136)], 0.8,
-      { roughness: 0.9, transparent: true, opacity: 0.85, depthWrite: false }));
+    // puffs: a column of soft spheres rising out of the spout tip, wobbling a little and shrinking away
+    const puffs = [];
+    for (let i = 0; i < 6; i++) {
+      const k = i / 5;
+      puffs.push([G.sphere(L(0.0068 - 0.0038 * k), L(0.0605 + 0.005 * Math.sin(i * 1.7) * k), L(0.107 + 0.026 * k), L(0.0025 * Math.cos(i * 1.9))), steamC]);
+    }
+    group.add(solidProp(puffs, 0.8, { roughness: 0.9, transparent: true, opacity: 0.85, depthWrite: false }));
   }
   return group;
 }
