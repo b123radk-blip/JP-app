@@ -1,0 +1,3 @@
+## Picture questions: 0 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  FAIL identity: asked "What is this object?" with the word hidden, the model said "a shoulder bag" (The rounded, soft-looking body with a single arched handle and a flap-and-clasp front reads as a shoulder bag, not a hard suitcase, woven basket, or metal toolb); then "a hard suitcase" (The object is a rigid rounded case with a hard arched top handle and a front clasp band, keeping its solid box shape as it rotates.); wanted "a shoulder bag" (look at plans/qwen/objects/out/bag3-r3-view1/probe-1.png: make the shoulder bag unmistakable from the learner's seat: its outline, its size, what it does, then run probe again)
