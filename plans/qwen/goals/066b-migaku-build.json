@@ -1,0 +1,15 @@
+[
+  {"goal": "the shoe being polished shows big", "big": "shoe", "min": 12},
+  {"goal": "the stand it rests on shows", "big": "stand", "min": 8},
+  {"goal": "the learner sees the girl", "visible": "gal3", "min": 85},
+  {"goal": "the learner sees the word", "visible": "kanji", "min": 95},
+  {"goal": "her left hand holds the cloth from the start", "touches": "cloth", "by": "gal3 left hand", "within": 0.03, "t": [0.5, 1.1]},
+  {"goal": "the cloth makes at least 3 strokes out and back along the shoe", "strokes": "cloth", "min": 3, "len": [0.08, 0.45], "t": [1.2, 4.5]},
+  {"goal": "a stroke goes right along the shoe", "moves": "cloth", "dir": "right", "min": 0.07, "t": [1.5, 1.9]},
+  {"goal": "the shoe never moves on the stand", "still": "shoe", "max": 0.02, "t": [0, 8]},
+  {"goal": "the shoe rests on the stand", "rests": "shoe", "on": "stand", "t": [5, 8]},
+  {"goal": "sparkles shine over the shoe once it is polished", "count": "spark", "near": "shoe", "within": 0.4, "min": 2, "t": [4.2, 6.2]},
+  {"goal": "the sparkles show", "visible": "spark1", "min": 40, "t": [4.2, 6.2]},
+  {"goal": "her fist never sinks into the shoe, the stand or the cloth", "clear": "gal3"},
+  {"goal": "she never leaves her spot: her foot stays on it", "point": "gal3 right foot", "near": [0.55, 0.01, 0.06], "within": 0.18}
+]
