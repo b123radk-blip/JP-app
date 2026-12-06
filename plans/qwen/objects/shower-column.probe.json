@@ -1,0 +1,30 @@
+[
+ {
+  "goal": "reads as a shower column",
+  "probe": "What is this object?",
+  "choices": [
+   "a shower column",
+   "a street lamp",
+   "a flagpole",
+   "a microphone stand",
+   "a watering can"
+  ],
+  "answer": "a shower column",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "the head shows",
+  "probe": "Does a wide round head face down at the top of the pipe?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.85
+ }
+]
