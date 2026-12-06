@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.3 min
+
+Done. Both commits are in (not pushed):
+
+**`e16df81` 待つ: a boy waits at the bus stop and the bus comes at last (plan 061)** — the scene + catalog line + renders
+**`4e8c39a` Qwen report: 061b-matsu-build.md**
+
+What happened:
+
+- **Built the scene** exactly as the plan's kit-call block says: `guy2` at TEEN height at the kerb, the `sign` group (post, blue board, white `busMark`, dark windows all in front of the board), the `road` strip with dashes, loop 8, four beats with the plan's targets.
+- **Three numbers in the plan's own code needed fixing** (its goals/beat table are the last word, and `check_goals` failed 5 motion goals, 3 code errors and 1 snap as written):
+  1. `handTo` targets must be **world** space — the effect group sits at the kanji's height, so the plan's effect-space `P()` points made the hands never leave his sides (measured y 0.28 vs brow 0.62). Added `group.localToWorld` conversion, as `q-borrow`/`q-pour`/`kit-try` all do.
+  2. `inOut`'s 5th argument is the descent **duration**, not its end time — the plan wrote end times there, so beats never returned before the loop (code check: "back at 0 only at 9.1/11.1/14.1 s"; wrap snap 0.18u). Converted to durations ending at each beat's time.
+  3. The lift needed a hold for the bobs: `inOut(v, 6.3, 0.4, 6.9, 0.5)` (up 6.3→6.7, hold 6.7→6.9, down 6.9→7.4); bobs measured (hand y 0.54→0.55), under the 0.025u cap.
+- **Final state**: `check_goals` 17 of 17 PASS (6 seat/visible goals + 11 motion goals), snaps `none`, no faults over the whole loop; `npm test` pass 78/fail 0, recipe check ok; `check-piece-costs` 0 mismatches; orbit + inspect renders committed; seat numbers confirm a child sees the kanji, the label, the bus-stop sign (104% of kanji height) and the boy (82–85%) beside a road, with the hand-up payoff at the end.
+
+The report at `plans/qwen/done/061b-matsu-build.md` pastes the real check output, the six-view render reading, and explains the two non-fault flags (board decorations "in the air", sign "on guy2" by proximity only).
