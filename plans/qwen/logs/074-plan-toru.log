@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.2 min
+
+Done. Task 074 complete — planned, checked, committed (not pushed).
+
+**What I planned** (`plans/qwen/qplans/074-toru/`):
+- **Scene `q-photo2` for 撮る "to take (a photograph)"**: a man (`guy`, turn −73°) holds a chunky dark camera with both hands and raises it to aim at a woman (`gal2`, turn +70°) posing beside him; a white-gold star **flash pops at the lens** (3.45–4.15 s) and she **jumps for joy** twice (3.7–4.5 s); he lowers the camera and the 7 s loop closes on its start.
+- Three ideas scored in plan.md (one person-free: a tripod camera photographing a chick; one hand-only); idea 1 won on *instant* clarity. No verb template matches 撮る.
+
+**Checks, all green before committing:**
+- `plan_lint`: **0 errors, 1 warning** (the missing `looks` goal — `goals.mjs` FAILs unknown `looks` goals, so the looks live in the layout as one long window per person, explained in plan.md).
+- `plan_check`: **23 of 23 PASS, no snaps, no TOO FAR reach**; the single whole-loop fault (`gal2 FLOATS ABOVE`, gap 0.03 at t+4) is the peak of her meant jump — plan.md tells the builder to expect exactly that line.
+- `kit_try` verified the uncertain call: `grip`'s `toward` is a world **unit vector** (hand → thing); with `r = 0.13·u` his fists land at the camera's two sides, skin ~0.01–0.03u off the surface.
+
+**Rounds it took** (documented in plan.md so the builder doesn't undo them): round 1 held the camera at eye height with fists 0.105 from its middle — TOO FAR reaches and fists/head inside the camera; round 3 fixed it by lowering the up-height to y 0.54, dropping the viewfinder hump, narrowing the body to 0.24u and moving the fists out to 0.18 from the middle.
+
+**Commits:** `e01962f Qwen plans 撮る (task 074)` (plan.md, goals.json, layout.json) and `f5c4e88 Qwen report: 074-plan-toru` (the idea, why a child gets it, what could still look unnatural — chest-height hold instead of eye-level, profile faces, fist clearance — and the verbatim final Goals lines).
