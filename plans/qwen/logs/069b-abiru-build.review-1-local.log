@@ -1,0 +1,20 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+All checks are in. The rubric table against the numbers:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 15 of 15 PASS; "no measured faults at any moment" | ✓ |
+| Beats on time? | hands up 0.48/0.49u at t+0.8–1.2; head tips 14° t+1.33–1.87, back 15° t+4.9–5.47 (the plan says the sampled tip reads a few ° under 17° from the ease); water shown 44 at t+1.5–4, 0 at t+0.5 and 5.5; hands down 0.48u t+5.4–5.8 | ✓ all on the plan's windows |
+| Smooth, loop closes? | Snaps: none, "through the wrap and the strokes finishing" | ✓ |
+| Key thing big enough? | stand 34.1% box area (goal ≥6); sHead 22.5% of the kanji's height; gal2 137–139% of the kanji's height | ✓ |
+| Hidden? | kanji and gal2 100% visible; water overlaps gal2 44–63% on the picture — it is water *on* her, as the goal requires | ✓ |
+| Flat top edge-on? | no flat-top prop in this plan | n/a |
+| Two things one blob? | water spread x 0.16u, z 0.15u, lined up 0.04–0.32 (< 0.6) | ✓ |
+| Face/eyes? | no faces goal in this plan; the head tip is checked on the motion timeline as the plan prescribes | ✓ |
+| Plan numbers kept? | column ±0.08 around (0.64, 0.02), hand targets (0.42/0.82, 0.76, 0.12) reached (0.48u up, clear goal PASSes whole loop), drops stop at 0.97 = the layout's checked height, 0.01u over her hair | ✓ (the three deviations are conversions inside the plan's own numbers, all explained in the report and confirmed by the checks) |
+| Code slips | 0 errors, 0 warnings; catalog line `VM(pdc('gal2') + 3, ..., ['gal2'])` as the plan says | ✓ |
+
+No question needs a picture. The scene matches the plan beat for beat with every measurable check passing.
+
+{"decision": "approve", "summary": "15 of 15 goals PASS with no faults, no snaps and the loop closes; every beat lands in its plan window (hands up 0.8-1.2, head tip 1.3-2.0 and back by 5.5, water on 1.5-4 shown 44 drops spread over her head and off at both ends, hands down 5.4-5.8). The builder's three deviations (between-convention conversion, world-space handTo targets, stop height 0.97) stay inside the plan's own numbers and are confirmed by the measurements.", "fixes": []}
