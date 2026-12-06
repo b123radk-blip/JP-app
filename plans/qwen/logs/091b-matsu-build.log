@@ -1,0 +1,14 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.6 min
+
+Done. Both commits are in, working tree clean, nothing pushed.
+
+**Built:** `src/effects/vignettes/q-wait3.js` (shiba waits at the bus-stop sign, red library bus2 pulls in and stops at the payoff, two ground dashes, bus eases back out, loop closes) and its catalog line in `src/effects/vcat-qw.js` (`VM(9, …, ['shiba'])`: shiba 6 + bus2 2 + sign 1 dc).
+
+**Checks:** `node --check` clean; `npm test` 82 pass / 0 fail; `check-piece-costs` 0 mismatches; `check_goals` 13 of 13 PASS (6 seat + 7 motion goals, no snaps); `motion` timeline matches every plan beat; `seat` shows kanji 100%, dog 100%, bus 84–92% at the stop, all right of the kanji; orbit + inspect renders committed.
+
+**Two plan/reality conflicts, measured with kit-try and left documented in the report rather than improvised:**
+1. The shiba has no `gesture-positive` clip (that's the Kenney cube dog's) and no lowercase `idle` — the clip is `Idle` the whole loop; the joy is the two dashes plus the body turn.
+2. `a.alive`/`lookAt` need the human rig (shiba has no `FistR`), so the call is a no-op: the head never turns down the road or tracks the bus; the lean is the plan's own group-turn keys.
+
+**Faults left (explained in the report):** the bus2 object's two-mesh construction trips the scan (`red body FLOATS ABOVE 0.06u` — it rides on its wheels; `details SUNK INTO body` — windows/bumpers mounted on it). The plan's code instruction is only `userData.moves`, and no number fixes both, so it's reported for Opus (the blockout used `flies` for the same exemption).
