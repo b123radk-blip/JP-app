@@ -1,0 +1,12 @@
+[
+ {"goal": "the flower shows big once it is open", "big": "flower", "min": 15, "t": [3.1, 6.2]},
+ {"goal": "the pink bud shows before the peck", "big": "bud", "min": 5, "t": [0.2, 1.8]},
+ {"goal": "the bud comes back before the loop ends", "big": "bud", "min": 5, "t": [6.7, 7.8]},
+ {"goal": "the sparkle pops when the flower opens", "big": "sparkle", "min": 5, "t": [2.7, 3.2]},
+ {"goal": "the chick leans in to peck the bud", "moves": "chick", "dir": "left", "min": 0.05, "t": [1.9, 2.5]},
+ {"goal": "the chick fidgets while it waits", "moves": "chick", "dir": "up", "min": 0.01, "t": [0.6, 0.75]},
+ {"goal": "the chick hops in surprise when the flower opens", "moves": "chick", "dir": "up", "min": 0.01, "t": [2.95, 3.05]},
+ {"goal": "the learner sees the chick", "visible": "chick", "min": 85},
+ {"goal": "the word is in view", "visible": "kanji", "min": 95},
+ {"goal": "nothing passes into the chick", "clear": "chick"}
+]
