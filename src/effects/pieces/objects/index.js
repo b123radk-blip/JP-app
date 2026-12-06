@@ -11,3 +11,4 @@ import bus from './bus.js'; OBJECTS['bus'] = bus;
 import tv from './tv.js'; OBJECTS['tv'] = tv;
 import obj_shoe2 from './shoe2.js'; OBJECTS['shoe2'] = obj_shoe2;
 import obj_coat2 from './coat2.js'; OBJECTS['coat2'] = obj_coat2;
+import obj_bus2 from './bus2.js'; OBJECTS['bus2'] = obj_bus2;
