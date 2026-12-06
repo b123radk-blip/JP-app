@@ -45,8 +45,8 @@ export default function build(u, opts = {}) {
 
   // fittings: gold knob (rose + stem + ball) on both faces at hand height, three dark hinge barrels on the hinge edge
   const xk = lw / 2 - 0.05, yk = 0.55, knob = [
-    [G.cyl(L(0.026), L(0.026), L(0.006), L(xk), L(yk), L(zf + 0.001), Math.PI / 2, 0, 0, 16), 0xf4c445],
-    [G.cyl(L(0.009), L(0.009), L(0.010), L(xk), L(yk), L(zf + 0.006), Math.PI / 2, 0, 0, 10), 0xf4c445],
+    [G.cyl(L(0.032), L(0.032), L(0.006), L(xk), L(yk), L(zf + 0.001), Math.PI / 2, 0, 0, 16), 0xf4c445],
+    [G.cyl(L(0.010), L(0.010), L(0.010), L(xk), L(yk), L(zf + 0.006), Math.PI / 2, 0, 0, 10), 0xf4c445],
     [G.sphere(L(0.014), L(xk), L(yk), L(zf + 0.008)), 0xf4c445],
   ];
   const hinges = P.row(3, [-lw / 2 + 0.004, 0.16, 0], [-lw / 2 + 0.004, lh - 0.10, 0],
