@@ -27,7 +27,9 @@ function wait3Scene(ctx, spec, stage) {
     [G.box(0.12 * u, 0.03 * u, 0.028 * u, 0, 0.55 * u, 0.012 * u), 0xf4f6f8]], 0.4);
   sign.name = 'sign'; sign.position.set(B.maxX + 0.75 * u, floor, 0.06 * u);
   const busG = new THREE.Group(); busG.name = 'bus2';
-  busG.add(OBJECTS['bus2'](u * 0.75));
+  const bus = OBJECTS['bus2'](u * 0.75);
+  for (const m of bus.children) m.userData.flies = true;            // the body box rides up on its wheels and the details mesh is mounted on the body: the box overlap is the object's design
+  busG.add(bus);
   busG.userData.moves = 'its wheels drive it in and out';            // the vehicle moves by itself (realism)
   group.add(dog.group, sign, busG);
   const loop = 7;
