@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.0 min
+
+Done and committed (`51ef2d94`), not pushed.
+
+**What I built** — `src/effects/pieces/objects/umbrella.js`, 3 draw calls:
+1. **Canopy**: 8 sphere wedges, alternating red `#d63a2f` / cream `#f2ede1`, deep dome with 8 ribs (`G.poly` tubes over the surface) ending past the rim in drooping points
+2. **Dark parts**: shaft, tip cone, ribs
+3. **Gold accent**: fat J-hook handle (rests on y = 0), end ball, tip ball
+
+`opts.closed` 0..1 lerps the dome parameters (theta sweep 77° → 146°, radius 0.265 → 0.09) so the panels furl down around the shaft — verified with `--opts '{"closed":1}'`.
+
+**Rounds** (4 look-and-fix passes): round 1 exposed a units bug (rib/hook coordinates missing `* u`, object measured 1.9u long); round 2 thickened the spiky rim points; round 3 deepened the flat parasol-like dome. Final picture reads as an umbrella from all five views.
+
+**Last check lines**: all PASS — 0.558 × 0.482 × 0.558 u (target 0.53 / 0.477 / 0.53), rests at 0.001u, 3 draw calls, 6932 triangles, 4 colours (second 39.6%). Only the closed state's length/depth "FAIL" is inherent (a furl'd umbrella is 0.195u narrow by design), noted in the report.
+
+**Report** written to `plans/qwen/done/103-object-umbrella.md`; remaining nit: the rim points are the weakest tell at seat size (~97 px), though the dome + hook carry the read.
