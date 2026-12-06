@@ -33,14 +33,19 @@ export default function tv(u, opts = {}) {
   ];
   // on: a bright sun top left, two green hills along the bottom
   const sun = lit ? G.cyl(L(0.030), L(0.030), L(0.005), L(-0.10), L(0.235), L(0.026), Math.PI / 2, 0, 0, 24) : null;
-  const hills = lit ? [
-    G.sphere(L(0.11), L(-0.06), L(0.055), L(0.0255), 1.5, 0.95, 0.06),
-    G.sphere(L(0.075), L(0.105), L(0.055), L(0.0255), 1.4, 0.8, 0.06),
-  ] : [];
+  // flat-bottomed domes, kept inside the screen's outline
+  const hill = (cx, rx, ry) => {
+    const s = new THREE.Shape();
+    s.moveTo(L(cx - rx), L(0.0725));
+    s.absellipse(L(cx), L(0.0725), L(rx), L(ry), 0, Math.PI);
+    s.lineTo(L(cx - rx), L(0.0725));
+    return G.slab(s, L(0.006), 0.1).translate(0, 0, L(0.0255));
+  };
+  const hills = lit ? [hill(-0.065, 0.105, 0.08), hill(0.095, 0.08, 0.055)] : [];
   const light = G.box(L(0.013), L(0.007), L(0.005), L(0.194), L(0.0585), L(0.020), 0);
   return new THREE.Group().add(
-    solidProp([[frame, 0x24272d], [feet[0], 0x33373e], [feet[1], 0x33373e], [feet[2], 0x33373e], [feet[3], 0x33373e]]),
-    solidProp([[scr, mix(0x30353b, 0x8fd0f6)], ...shine.map((g) => [g, 0x4d545c]),
+    solidProp([[frame, 0x101216], [feet[0], 0x33373e], [feet[1], 0x33373e], [feet[2], 0x33373e], [feet[3], 0x33373e]]),
+    solidProp([[scr, mix(0x3a4149, 0x8fd0f6)], ...shine.map((g) => [g, 0x565e68]),
       ...(sun ? [[sun, 0xffd94a]] : []), ...hills.map((g) => [g, mix(0x58b862, 0x4fc26a)]),
       [light, mix(0xe04535, 0x4ad06a)]], 0.32 + 0.5 * k)
   );
