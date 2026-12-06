@@ -1,0 +1,14 @@
+[
+  {"goal": "the cup she puts down shows big", "big": "cup", "min": 6, "t": [0, 6.5]},
+  {"goal": "the table it goes on shows big", "big": "table", "min": 8},
+  {"goal": "the learner sees the woman", "visible": "gal2", "min": 85},
+  {"goal": "the learner sees the word", "visible": "kanji", "min": 95},
+  {"goal": "her left hand holds the cup by its side while she lowers it", "touches": "cup", "by": "gal2 left hand", "within": 0.02, "t": [1.7, 2.9]},
+  {"goal": "the cup goes down onto the table", "moves": "cup", "dir": "down", "min": 0.08, "t": [1.6, 2.6]},
+  {"goal": "the cup stays on the table while her hand goes away and she looks at it", "still": "cup", "max": 0.02, "maxTurn": 5, "t": [2.9, 6.3]},
+  {"goal": "the cup rests flat on the table top, on the gold ring", "rests": "cup", "on": "table", "t": [3.4, 6.4]},
+  {"goal": "the cup lands in the middle of the ring", "offset": "cup", "from": "spot", "x": [-0.06, 0.06], "z": [-0.06, 0.06], "t": [2.7, 6.4]},
+  {"goal": "her hand leaves the cup: it is placed, not held", "point": "gal2 left hand", "near": "cup", "beyond": 0.12, "t": [3.3, 6.3]},
+  {"goal": "she turns toward the table to put it down", "turns": "gal2", "min": 20, "t": [0.9, 1.6]},
+  {"goal": "she never leaves her spot: her foot stays on it", "point": "gal2 right foot", "near": [0.42, 0.01, 0.1], "within": 0.12}
+]
