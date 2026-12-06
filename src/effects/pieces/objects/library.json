@@ -159,5 +159,22 @@
    0.45
   ],
   "k": 1
+ },
+ "door": {
+  "what": "a house door in its frame, front +z, hinges on the left (-x); opts.open 0..1 swings it open inward",
+  "size": [
+   0.477,
+   1.06,
+   0.053
+  ],
+  "real": [
+   0.9,
+   2,
+   0.1
+  ],
+  "k": 1,
+  "opts": {
+   "open": 1
+  }
  }
 }
