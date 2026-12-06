@@ -256,7 +256,8 @@
    0.3,
    0.15
   ],
-  "k": 1
+  "k": 1,
+  "replacedBy": "bag3"
  },
  "rice-bowl": {
   "what": "a rice bowl heaped with white rice, a pair of chopsticks laid across the top, bowl centred, chopsticks along x",
@@ -319,5 +320,20 @@
   "opts": {
    "steam": 1
   }
+ },
+ "bag3": {
+  "what": "a tan handbag seen from the front (+z): soft rounded body, darker front flap with a gold button, one arched strap handle over the top",
+  "size": [
+   0.212,
+   0.159,
+   0.08
+  ],
+  "real": [
+   0.4,
+   0.3,
+   0.15
+  ],
+  "k": 1,
+  "note": "added by hand: task 109 ended NOT DONE only on the shoulder-bag/suitcase vote; it reads as a handbag"
  }
 }
