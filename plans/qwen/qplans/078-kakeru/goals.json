@@ -1,0 +1,13 @@
+[
+ {"goal": "her hand takes the coat off the hook", "touches": "coat", "by": "gal2 left hand", "within": 0.025, "t": [2.35, 2.8]},
+ {"goal": "she lifts the coat off the hook", "moves": "coat", "dir": "up", "min": 0.04, "t": [2.35, 2.8]},
+ {"goal": "the coat hangs on the hook at the start", "big": "coat", "min": 8, "t": [0.1, 1.9]},
+ {"goal": "she shows the coat while she holds it", "big": "coat", "min": 8, "t": [2.9, 3.3]},
+ {"goal": "she hangs the coat back on the hook", "moves": "coat", "dir": "down", "min": 0.04, "t": [3.35, 3.6]},
+ {"goal": "her hand takes the coat again", "touches": "coat", "by": "gal2 left hand", "within": 0.025, "t": [6.15, 6.6]},
+ {"goal": "the coat swings while she holds it", "turns": "coat", "min": 8, "t": [6.6, 7.15]},
+ {"goal": "she hangs the coat back once more", "moves": "coat", "dir": "down", "min": 0.04, "t": [7.15, 7.55]},
+ {"goal": "the learner sees the girl", "visible": "gal2", "min": 85},
+ {"goal": "the word is in view", "visible": "kanji", "min": 95},
+ {"goal": "nothing passes through the girl", "clear": "gal2"}
+]
