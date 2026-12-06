@@ -36,6 +36,6 @@ export const QW = {
   'q-bloom2': VM(9, // the chick model (dc 5; pdc() has no chick) + the stem, the bud, the flower and the sparkle (1 each)
     '咲く (chick): a chubby chick fidgets beside a pink bud on its stem, leans in and pecks it — the bud pops open into a big flower, six pink petals round a gold centre, with a sparkle above; the chick hops back in surprise and dances; the petals fold back into the bud and the loop begins again', ['chick']),
   'q-hang-up2': VM(pdc('gal2') + 3, '掛ける (gal2): a girl takes a blue coat off a wall hook, lifts it to show it and hangs it back — the coat swings on the hook; she does it once more and the swing settles', ['gal2']),
-  'q-shower2': VM(1, '浴びる: (a stub until Qwen builds it from its plan 079; the builder writes the real line)', []),
+  'q-shower2': VM(pdc('gal2') + 3, '浴びる (gal2): a woman stands under a standing shower, water dashing down from the head over her head and body the whole loop; she flinches at the cold, then throws both arms up into the water, head tipped back, and washes happily', ['gal2']),
   'q-switch-on2': VM(1, 'つける: (a stub until Qwen builds it from its plan 080; the builder writes the real line)', []),
 };
