@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.9 min
+
+Done. Summary:
+
+**What I built** — `src/effects/pieces/objects/tv.js`, one object, two draw calls:
+1. **Body**: near-black rounded frame (wide, thin) on two grey feet with short necks under the ends.
+2. **Screen**: a proud 16:9 slab. Off: dark grey with two faint diagonal shine strips. On (`opts.on >= 0.5`): sky-blue screen (colour lerped with `opts.on`), yellow sun, two flat-bottomed green hills, glow raised 0.32 → 0.82. Power light in the bottom-right frame corner: red off, green on (lerped).
+
+**Loop** (3 rounds, each with a picture opened and looked at):
+1. First build read as a TV but the bezel was weak (frame ≈ screen tone) — committed early.
+2. Darkened the frame / lightened the screen; then tested the **on** state by temporarily flipping the default: the sphere hills hung below the frame (green at the feet, past side/back views) — replaced them with elliptical-domed shapes sized inside the screen.
+3. Final look at both states: clean in every view; only nit is a tiny green speck from the power light edge-on in the side view.
+
+**Checks**: object-check all PASS (0.42 × 0.30 × 0.10 u, bottom on y = 0, centred, 2/3 draw calls, 6 colours); `npm test` ends `recipe check ok`.
+
+**Commits** (not pushed): `4de95ab2` first version, `9dce19a1` bezel + hill fixes, `35a2bb44` report at `plans/qwen/done/085-object-tv.md`.
