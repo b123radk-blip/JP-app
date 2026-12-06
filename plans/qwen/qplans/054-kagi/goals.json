@@ -1,0 +1,83 @@
+[
+  {
+    "goal": "unlock-open: the key goes into the lock",
+    "moves": "key",
+    "dir": "away",
+    "min": 0.08,
+    "t": [
+      1.0,
+      1.8
+    ]
+  },
+  {
+    "goal": "unlock-open: the key turns in the lock",
+    "turns": "key",
+    "min": 60,
+    "t": [
+      1.8,
+      2.6
+    ]
+  },
+  {
+    "goal": "unlock-open: the key stays in the lock while it turns",
+    "still": "key",
+    "max": 0.02,
+    "maxTurn": 120,
+    "t": [
+      1.9,
+      2.5
+    ]
+  },
+  {
+    "goal": "unlock-open: the door swings open",
+    "turns": "door",
+    "min": 60,
+    "t": [
+      3.8,
+      4.8
+    ]
+  },
+  {
+    "goal": "unlock-open: the door is shut again by the end",
+    "still": "door",
+    "max": 0.02,
+    "t": [
+      6.9,
+      8
+    ]
+  },
+  {
+    "goal": "unlock-open: a hand is on the key the whole time",
+    "touches": "key",
+    "by": "guy3 right hand",
+    "within": 0.02
+  },
+  {
+    "goal": "unlock-open: the key's tip is in the lock, not through the man",
+    "clear": "key",
+    "except": [
+      "guy3",
+      "door"
+    ]
+  },
+  {
+    "goal": "the key shows big",
+    "big": "key",
+    "min": 8
+  },
+  {
+    "goal": "the door shows big",
+    "big": "door",
+    "min": 15
+  },
+  {
+    "goal": "the learner sees the man",
+    "visible": "guy3",
+    "min": 85
+  },
+  {
+    "goal": "the learner sees the kanji",
+    "visible": "kanji",
+    "min": 95
+  }
+]
