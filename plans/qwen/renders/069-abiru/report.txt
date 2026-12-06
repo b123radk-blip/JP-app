@@ -1,0 +1,175 @@
+# Inspection of card w1547450
+
+## Goals: 6 of 6 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the water is over her, not somewhere else (t+1.7 to t+5): 8 moments, e.g. t+2: 1 of 1 water within 0.5u of gal2 (needs ≥ 1)
+  PASS her head is right under the shower head: 15 moments, e.g. t+0: at [-0.02, 0.15, -0.05] from gal2 top of the head
+  PASS nothing passes through her (the stand and the drops stay off her body): 15 moments, e.g. t+0: nothing passes into it
+  PASS the learner sees her: 15 moments, e.g. t+0: 100% visible (needs ≥ 80)
+  PASS the learner sees the word: 15 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the shower stand shows big: 15 moments, e.g. t+0: shows 36% as big as the kanji (needs ≥ 6)
+
+## The whole loop, every 0.5 s from t+0 to t+6.5 (numbers only; the T ids differ from moment to moment)
+
+  no measured faults at any moment
+
+## t+0.5 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.38 x 0.94 x 0.42, centre [0.66, 0.47, -0.03], bottom 0, top 0.94
+  T2 mesh pipe (grey #9fb2bd): size 0.35 x 1.17 x 0.07, centre [0.81, 0.59, -0.05], bottom 0, top 1.18
+  T3 mesh sHead (beige #c8d2da): size 0.15 x 0.12 x 0.15, centre [0.64, 1.08, -0.05], bottom 1.02, top 1.14
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh pipe (grey #9fb2bd): touches the ground line (bottom of the kanji)
+  T3 mesh sHead (beige #c8d2da): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.51,0.27,-0.01]: nearest own body part right knee 0.14u away; nearest other thing T2 mesh pipe (grey #9fb2bd) 0.13u away
+  T1 model gal2 left hand at [0.81,0.27,-0.01]: nearest own body part left knee 0.14u away; nearest other thing T2 mesh pipe (grey #9fb2bd) 0.01u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 100% visible; shows 95% as big as the kanji
+  the shower (1 piece): 100% visible; shows 36% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the sHead (1 piece): 100% visible; shows 6% as big as the kanji; its top turned -14° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+1.5 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.51 x 0.95 x 0.44, centre [0.61, 0.47, -0.02], bottom 0, top 0.94
+  T2 mesh pipe (grey #9fb2bd): size 0.35 x 1.17 x 0.07, centre [0.81, 0.59, -0.05], bottom 0, top 1.18
+  T3 mesh sHead (beige #c8d2da): size 0.15 x 0.12 x 0.15, centre [0.64, 1.08, -0.05], bottom 1.02, top 1.14
+  T4 pool water (blue #7fd0ff): size 0.18 x 0.07 x 0.18, centre [0.64, 0.99, 0.02], bottom 0.96, top 1.02
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh pipe (grey #9fb2bd): touches the ground line (bottom of the kanji)
+  T3 mesh sHead (beige #c8d2da): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.42,0.76,0.12]: nearest own body part eyes 0.23u away; nearest other thing T2 mesh pipe (grey #9fb2bd) 0.25u away
+  T1 model gal2 left hand at [0.82,0.76,0.12]: nearest own body part eyes 0.17u away; nearest other thing T2 mesh pipe (grey #9fb2bd) 0.13u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 100% visible; shows 96% as big as the kanji
+  the shower (1 piece): 94% visible (6% behind other things (props, labels)); shows 34% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the sHead (1 piece): 62% visible (38% behind other things (props, labels)); shows 3% as big as the kanji; its top turned -14° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+2.6 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.51 x 0.95 x 0.43, centre [0.63, 0.49, -0.02], bottom 0.02, top 0.97
+  T2 mesh pipe (grey #9fb2bd): size 0.35 x 1.17 x 0.07, centre [0.81, 0.59, -0.05], bottom 0, top 1.18
+  T3 mesh sHead (beige #c8d2da): size 0.15 x 0.12 x 0.15, centre [0.64, 1.08, -0.05], bottom 1.02, top 1.14
+  T4 pool water (blue #7fd0ff): size 0.2 x 0.09 x 0.2, centre [0.64, 0.99, 0.02], bottom 0.95, top 1.04
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh pipe (grey #9fb2bd): touches the ground line (bottom of the kanji)
+  T3 mesh sHead (beige #c8d2da): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.42,0.76,0.12]: nearest own body part eyes 0.24u away; nearest other thing T2 mesh pipe (grey #9fb2bd) 0.26u away
+  T1 model gal2 left hand at [0.82,0.76,0.12]: nearest own body part eyes 0.17u away; nearest other thing T2 mesh pipe (grey #9fb2bd) 0.13u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 100% visible (0% behind other things (props, labels)); shows 95% as big as the kanji
+  the shower (1 piece): 93% visible (7% behind other things (props, labels)); shows 34% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the sHead (1 piece): 52% visible (48% behind other things (props, labels)); shows 3% as big as the kanji; its top turned -14° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+4 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.51 x 0.94 x 0.43, centre [0.62, 0.47, -0.02], bottom 0, top 0.94
+  T2 mesh pipe (grey #9fb2bd): size 0.35 x 1.17 x 0.07, centre [0.81, 0.59, -0.05], bottom 0, top 1.18
+  T3 mesh sHead (beige #c8d2da): size 0.15 x 0.12 x 0.15, centre [0.64, 1.08, -0.05], bottom 1.02, top 1.14
+  T4 pool water (blue #7fd0ff): size 0.2 x 0.09 x 0.2, centre [0.64, 0.99, 0.02], bottom 0.95, top 1.04
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh pipe (grey #9fb2bd): touches the ground line (bottom of the kanji)
+  T3 mesh sHead (beige #c8d2da): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.42,0.76,0.12]: nearest own body part eyes 0.24u away; nearest other thing T2 mesh pipe (grey #9fb2bd) 0.26u away
+  T1 model gal2 left hand at [0.82,0.76,0.12]: nearest own body part eyes 0.17u away; nearest other thing T2 mesh pipe (grey #9fb2bd) 0.13u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 100% visible; shows 95% as big as the kanji
+  the shower (1 piece): 92% visible (8% behind other things (props, labels)); shows 33% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the sHead (1 piece): 48% visible (52% behind other things (props, labels)); shows 3% as big as the kanji; its top turned -14° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+5.5 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.73 x 0.95 x 0.49, centre [0.62, 0.47, 0], bottom 0, top 0.94
+  T2 mesh pipe (grey #9fb2bd): size 0.35 x 1.17 x 0.07, centre [0.81, 0.59, -0.05], bottom 0, top 1.18
+  T3 mesh sHead (beige #c8d2da): size 0.15 x 0.12 x 0.15, centre [0.64, 1.08, -0.05], bottom 1.02, top 1.14
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh pipe (grey #9fb2bd): touches the ground line (bottom of the kanji)
+  T3 mesh sHead (beige #c8d2da): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.34,0.63,0.15]: nearest own body part right shoulder 0.28u away; nearest other thing T2 mesh pipe (grey #9fb2bd) 0.34u away
+  T1 model gal2 left hand at [0.92,0.65,0.17]: nearest own body part left shoulder 0.27u away; nearest other thing T2 mesh pipe (grey #9fb2bd) 0.18u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 100% visible; shows 97% as big as the kanji
+  the shower (1 piece): 94% visible (6% behind T1 model gal2); shows 34% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the sHead (1 piece): 100% visible; shows 6% as big as the kanji; its top turned -14° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/069-abiru/overview.jpg
+    1. the whole scene from front, t+0.5 (t0.5-scene-front.jpg)
+    2. the whole scene from right, t+0.5 (t0.5-scene-right.jpg)
+    3. what the learner sees, t+0.5 (t0.5-learner.jpg)
+    4. the whole scene from front, t+1.5 (t1.5-scene-front.jpg)
+    5. the whole scene from right, t+1.5 (t1.5-scene-right.jpg)
+    6. what the learner sees, t+1.5 (t1.5-learner.jpg)
+    7. the whole scene from front, t+2.6 (t2.6-scene-front.jpg)
+    8. the whole scene from right, t+2.6 (t2.6-scene-right.jpg)
+    9. what the learner sees, t+2.6 (t2.6-learner.jpg)
+    10. the whole scene from front, t+4 (t4-scene-front.jpg)
+    11. the whole scene from right, t+4 (t4-scene-right.jpg)
+    12. what the learner sees, t+4 (t4-learner.jpg)
+  plans/qwen/renders/069-abiru/overview-2.jpg
+    13. the whole scene from front, t+5.5 (t5.5-scene-front.jpg)
+    14. the whole scene from right, t+5.5 (t5.5-scene-right.jpg)
+    15. what the learner sees, t+5.5 (t5.5-learner.jpg)
+  (no fault close-ups: no measured faults)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1547450 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]

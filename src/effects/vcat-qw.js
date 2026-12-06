@@ -25,6 +25,6 @@ export const QW = {
   'q-polish': VM(pdc('gal3') + 6, '磨く (gal3): a girl bends over a big brown shoe on a little wooden stand and polishes it with a white cloth, three strokes back and forth; the shoe turns shiny and golden sparkles rise off it while she looks at it and nods; the shine fades and the loop begins again', ['gal3']),
   'q-bloom': VM(13, '咲く: a time-lapse bloom beside the word — a closed pink bud on its stem opens six petals around a gold centre (they swing out on hinges, the flower lifting a little), a sparkle pops once, it holds while two smaller buds stay closed, then the petals fold back up and the loop begins again', []),
   'q-hang-up': VM(pdc('gal') + 5, '掛ける (gal): a woman with a red coat turns to a little wooden coat rack, lifts its collar over the brass peg and lets go; the coat hangs from the peg and swings while she watches, then she lifts it off again and brings it back down', ['gal']),
-  'q-shower': VM(1, '浴びる: (a stub until Qwen builds it from its plan 069; the builder writes the real line)', []),
+  'q-shower': VM(pdc('gal2') + 3, '浴びる (gal2): a woman stands under a shower stand while water pours from the shower head onto her head; she throws both hands up, tips her face back into the water and bounces happily, then the water stops and she is Idle again', ['gal2']),
   'q-switch-on': VM(1, 'つける: (a stub until Qwen builds it from its plan 070; the builder writes the real line)', []),
 };
