@@ -80,6 +80,11 @@ Register the scene in `vignettes/index.js` and its catalog entry where the plan 
 - Effects that fly on purpose (stars, hearts, bursts): `burst(u)`, `stars(u)`, `heart(u)` from `pieces/kit-things.js`.
   Show one with `pop(mesh, k, x, y, z)` from `q-common.js`. Don't write your own fade or pop.
 - Labels and speech: `label(u, text, bg)` and `speech(u, text)` from `q-common.js`.
+- **Library objects** (the plan's objects.json; list in `src/effects/pieces/objects/library.json`): `import { OBJECTS }
+  from '../pieces/objects/index.js'`, then `const shoe = OBJECTS['shoe3'](u * scale, opts)` once at setup: a finished
+  Object3D resting on its origin, length along x, front +z, parts named. Put it in a Group, move and turn the Group as
+  the layout's keys say; `.name` it as the goals do. Never draw your own version, never edit its file (an object task
+  made and checked it). Its meshes count in the scene's draw calls (the catalog line).
 
 ## Timing helpers
 

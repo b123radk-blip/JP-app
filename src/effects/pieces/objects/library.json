@@ -1,0 +1,12 @@
+{
+  "_about": "The object library at a glance, for planners: what each object is, its size in u [length x, height y, depth z] (scale it with OBJECTS[name](u * k)), its options, and whether a newer version replaces it. The watcher adds a line when an object task is done.",
+  "shoe3": { "what": "a lace-up shoe seen from the side, toe +x; criss-cross laces on top (best seen from above / three-quarter)", "size": [0.34, 0.14, 0.13] },
+  "coat2": { "what": "a red coat on a hanger loop, front +z: collar, lapels, gold buttons, sleeves with cuffs, pockets", "size": [0.36, 0.46, 0.08] },
+  "bus2": { "what": "a red city bus seen from the side, front +x: windows on both sides, door, big wheels", "size": [0.77, 0.34, 0.27] },
+  "tv2": { "what": "a flat TV on a stand, screen +z; opts.on 0..1 lights a picture (sky, sun, hills) and the power light", "size": [0.42, 0.32, 0.12], "opts": { "on": "0..1" } },
+  "shoe": { "what": "older shoe (laces hard to see)", "size": [0.34, 0.14, 0.12], "replacedBy": "shoe3" },
+  "shoe2": { "what": "older shoe (laces as white bumps)", "size": [0.35, 0.16, 0.13], "replacedBy": "shoe3" },
+  "coat": { "what": "older coat", "size": [0.37, 0.46, 0.09], "replacedBy": "coat2" },
+  "bus": { "what": "older bus (no windows on the far side)", "size": [0.77, 0.33, 0.3], "replacedBy": "bus2" },
+  "tv": { "what": "older TV", "size": [0.42, 0.3, 0.1], "replacedBy": "tv2" }
+}

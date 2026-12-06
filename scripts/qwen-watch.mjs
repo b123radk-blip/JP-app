@@ -25,7 +25,7 @@
 // "Inspect: --loop 9". Without a card or goals file the watcher can't check goals and goes straight to the review.
 import { execSync, spawn, spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, unlinkSync } from 'node:fs';
-import { resolve as resolvePath } from 'node:path';
+import { resolve as resolvePath, dirname } from 'node:path';
 
 const BRANCH = process.env.QWEN_BRANCH || 'claude/project-thread-qtx77d', Q = 'plans/qwen/queue', D = 'plans/qwen/done', L = 'plans/qwen/logs', LOOP = 'plans/qwen/loop';
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; }, has = (k) => process.argv.includes(k);
@@ -256,10 +256,58 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
     }
     if (lookProb) probs.push(lookProb);
     commitLeftovers(`Object task ${name}: round ${round} checks`);
-    if (!probs.length) outcome = `OBJECT DONE (round ${round})`;
+    if (!probs.length) {
+      outcome = `OBJECT DONE (round ${round})`;
+      // into the library's list for planners (what it is, its size), when the task says what it is
+      const what = val('What'), lf = 'src/effects/pieces/objects/library.json';
+      if (what && size && existsSync(lf)) { const lib = JSON.parse(readFileSync(lf, 'utf8')); lib[obj] = { what, size: size.split(/[\s,]+/).map(Number), ...(opts ? { opts: JSON.parse(opts) } : {}) }; writeFileSync(lf, JSON.stringify(lib, null, 1) + '\n'); git(`add ${lf}`); git(`commit -q -m "Object library: ${obj} (${bare(name)})"`); }
+    }
     else { why = probs.join('\n'); push(name, rec); }
   }
   return outcome ?? `NOT DONE: ${why?.split('\n').length ?? 0} problems after 3 rounds`;
+}
+// A plan's objects.json (beside plan.md): each new object becomes an object task that runs before the build (the build
+// waits for them), with the plan's brief, tell, details and picture questions. Returns the queue files written.
+function queueObjects(objs, plan, M, build, say) {
+  const card = plan.match(/^Card:\s*(\S+)/m)?.[1], lib = existsSync('src/effects/pieces/objects/library.json') ? JSON.parse(readFileSync('src/effects/pieces/objects/library.json', 'utf8')) : {};
+  const T = [0.05, 0.85, 4.9], files = [];
+  for (const o of objs.filter((x) => x && !x.library && /^[a-z][a-z0-9-]*$/.test(x.name ?? '') && !lib[x.name])) {
+    const f = `${bare(build)}-obj-${o.name}.md`, pf = `plans/qwen/objects/${o.name}.probe.json`;
+    if (existsSync(`${Q}/${f}`)) { files.push(f); continue; }
+    const probes = (o.probes ?? []).map((p) => ({ ...p, t: p.t ?? (p.choices?.length === 2 ? 0.85 : T) }));
+    mkdirSync('plans/qwen/objects', { recursive: true }); writeFileSync(pf, JSON.stringify(probes, null, 1) + '\n');
+    const sz = (o.size ?? []).map(Number), dets = (o.details ?? []).filter(Boolean);
+    writeFileSync(`${Q}/${f}`, `# Object task: ${o.name} (for the card ${card}, planned in ${bare(build)})
+
+Task: object
+Object: ${o.name}
+Card: ${card}
+Model: ${M.name}
+Size: ${sz.join(' ')}
+Budget: ${o.budget ?? 3}
+Yaw: ${o.yaw ?? 0}
+Probe: ${pf}
+${o.opts ? `Opts: ${JSON.stringify(o.opts)}\n` : ''}What: ${String(o.what ?? '').replace(/\n/g, ' ')}
+
+**You make one object and nothing else**: \`src/effects/pieces/objects/${o.name}.js\` (skill make-an-object; parts kit
+\`src/effects/pieces/object-parts.js\`). No scene, no plan. Focus everything on making it read at a glance from the learner's seat.
+
+**What it is:** ${o.what}${o.role ? ` In the card's scene: ${o.role}.` : ''}
+
+**What it must have** (the parts a child recognises it by):
+${(o.mustHave ?? []).map((x) => `- ${x}`).join('\n')}
+
+**Tell and details:** the tell is ${o.tell}: it must read at the learner's seat from every side (exaggerate it like a picture book if it does not).${dets.length ? ` Details (right up close, and seen where a person would really notice them; see the skill: fair angles): ${dets.join('; ')}.` : ''}
+
+**Size:** about ${sz[0]}u long (x), ${sz[1]}u tall (y), ${sz[2]}u deep (z), within 25%. At most ${o.budget ?? 3} draw calls.${o.opts ? ` Options: ${JSON.stringify(o.opts)} (check that state too: \`--opts '${JSON.stringify(o.opts)}'\`).` : ''}
+**Check:** \`node scripts/object-check.mjs ${o.name} --card ${card} --yaw ${o.yaw ?? 0} --budget ${o.budget ?? 3} --size "${sz.join(' ')}"\`, then open
+\`.cache/object/${o.name}/views.png\` and look at every view. After you finish, the watcher shows the object (turning) to a
+model that sees only the picture and asks what it is, and yes/no questions about its tell and details.
+`);
+    git(`add ${Q}/${f} ${pf}`); files.push(f);
+  }
+  if (files.length) say(`Watcher: queued ${files.length} object task${files.length > 1 ? 's' : ''} before the build: ${files.join(', ')}`);
+  return files;
 }
 async function planTask(name, plan, M, t0, base, rec, say) {
   say('## Qwen plans');
@@ -331,7 +379,14 @@ async function planTask(name, plan, M, t0, base, rec, say) {
     const head = `> **Build from Qwen's own plan** (planning task ${name}${seen.length ? '; that task broke its blind' : ''}). Build it exactly as written. Do not look at any other plan, report or loop record for this card.\n\n`;
     let text = readFileSync(md, 'utf8');
     for (const [k, v] of [['Model', M.name], ['Reviewer', 'local']]) if (!new RegExp(`^${k}:`, 'm').test(text)) text = text.replace(/^(Card:.*)$/m, `$1\n${k}: ${v}`);
-    writeFileSync(`${Q}/${build}`, head + text);
+    // the plan's objects: new ones are made first (object tasks), and the build waits for them
+    const of = `${dirname(md)}/objects.json`;
+    let objs = []; try { if (existsSync(of)) objs = JSON.parse(readFileSync(of, 'utf8')); } catch { objs = []; }
+    const waits = Array.isArray(objs) && objs.length ? queueObjects(objs, text, M, build, say) : [];
+    if (waits.length) text = text.replace(/^(Card:.*)$/m, `$1\nWait: ${waits.join(', ')}`);
+    const used = Array.isArray(objs) ? objs.filter((o) => o?.name).map((o) => o.name) : [];
+    const objHead = used.length ? `> **Objects:** ${used.map((n) => `\`${n}\``).join(', ')} come from the object library: \`import { OBJECTS } from '../pieces/objects/index.js'\`, then \`OBJECTS['${used[0]}'](u * scale, opts)\` gives the ready Object3D (resting on its origin, length along x, front toward +z; its parts keep their mesh names). Place, turn and move it as the layout does; never draw your own version of it, never change its file. Count its meshes in the scene's draw calls.\n\n` : '';
+    writeFileSync(`${Q}/${build}`, head + objHead + text);
     mkdirSync('plans/qwen/goals', { recursive: true }); writeFileSync(`plans/qwen/goals/${bare(build)}.json`, readFileSync(gl, 'utf8'));
     git(`add ${Q}/${build} plans/qwen/goals/${bare(build)}.json`); git(`commit -q -m "Queue build ${bare(build)} from Qwen's plan (${bare(name)})"`);
     say(`Watcher: queued the build ${build} from this plan.`);
@@ -381,7 +436,7 @@ const checkText = (c) => [c.testOk ? 'npm test: passed' : `npm test FAILED:\n\`\
   c.goalsOk == null ? '' : `${c.goalsLine}\n${c.goalLines.join('\n')}${c.inspectTail ? `\n\`\`\`\n${c.inspectTail}\n\`\`\`` : ''}`].filter(Boolean).join('\n\n');
 
 // files neither agent may change: the plan, its goals, and the measuring code
-const PROTECTED = (name) => [`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/lib/realism.mjs', 'scripts/lib/body.mjs', 'plans/qwen/verbs/sweep.json', 'plans/qwen/verbs/index.json', ...['hand-over', 'wear-face', 'wear-head', 'unlock-open', 'leap', 'eat-drink'].map((v) => `plans/qwen/verbs/${v}.json`), 'scripts/plan-lint.mjs', 'scripts/lib/plan-lint.mjs', 'scripts/plan-check.mjs', 'scripts/kit-try.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts', 'scripts/probe.mjs', 'scripts/object-check.mjs', 'src/effects/pieces/object-parts.js', 'src/effects/pieces/shape-kit.js', 'src/effects/vignettes/object-view.js', ...(existsSync(`${Q}/${name}`) ? [readFileSync(`${Q}/${name}`, 'utf8').match(/^Probe:\s*(\S+\.json)\s*$/m)?.[1]].filter(Boolean) : [])];
+const PROTECTED = (name) => [`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/lib/realism.mjs', 'scripts/lib/body.mjs', 'plans/qwen/verbs/sweep.json', 'plans/qwen/verbs/index.json', ...['hand-over', 'wear-face', 'wear-head', 'unlock-open', 'leap', 'eat-drink'].map((v) => `plans/qwen/verbs/${v}.json`), 'scripts/plan-lint.mjs', 'scripts/lib/plan-lint.mjs', 'scripts/plan-check.mjs', 'scripts/kit-try.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts', 'scripts/probe.mjs', 'scripts/object-check.mjs', 'src/effects/pieces/objects/library.json', 'scripts/lib/object-lint.mjs', 'src/effects/pieces/object-parts.js', 'src/effects/pieces/shape-kit.js', 'src/effects/vignettes/object-view.js', ...(existsSync(`${Q}/${name}`) ? [readFileSync(`${Q}/${name}`, 'utf8').match(/^Probe:\s*(\S+\.json)\s*$/m)?.[1]].filter(Boolean) : [])];
 function guard(name, base) {
   const changed = PROTECTED(name).filter((f) => { try { return git(`diff --name-only ${base} -- "${f}"`) !== ''; } catch { return false; } });
   if (!changed.length) return '';

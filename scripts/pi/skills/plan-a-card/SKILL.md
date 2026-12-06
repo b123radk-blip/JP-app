@@ -36,10 +36,28 @@ stop tuning it: say in plan.md what fails and why, and go on (a builder or Opus 
   - Every moved or turned thing is back at its t = 0 place and pose by the loop's end. A thing that cannot come back
     (pushed dust, a diving fish) shrinks to nothing and grows back during the rest.
 
+## Stage 1b: the objects (objects.json)
+The things the card depends on (the shoe being polished, the coat being hung, the bus that comes) are made one at a time
+by object tasks BEFORE the build, each checked alone and asked about by a model that sees only its picture. Write
+`objects.json` beside plan.md (format and rules: the top of `scripts/lib/object-lint.mjs`; plan_lint checks it):
+- **Reuse first:** read `src/effects/pieces/objects/library.json`. A thing that is there: `{ "name": "shoe3",
+  "library": true, "role": "..." }` (not the `replacedBy` ones).
+- **A new object:** `"library": false`, `what` (what it is and which way it faces: length along x, front toward +z),
+  `size` [x, y, z] in u, `budget` (draw calls), `yaw` (how the scene turns it), `opts` (a state, e.g. `{ "on": 1 }`),
+  `tell` (THE feature that says what it is: it must read at the learner's seat from every side), `mustHave` (3-5
+  parts a child recognises it by, with colours), `details` (right up close, seen from where a person notices them),
+  `probes`: "What is this object?" with 4-6 look-alike choices (what a weak version would look like: a broom -> a
+  mop, a rake, a paintbrush) and a yes/no question about the tell (`"kind": "tell"`); a detail's question `"kind":
+  "detail"`. Never the card's word or meaning in a question.
+- Only things worth it: what the meaning rests on, or what a box would ruin. A stool, a wall, a pebble stay layout
+  shapes. People are models, never objects.
+- **In the layout** place each one with `"object": "<name>"` (`"scale"`, `"opts"` if needed). A new object also gets
+  `"box": <its size>` so plan_check can measure it until it is made; size and box agree.
+
 ## Stage 2: layout (layout.json), then plan_check
 Run `plan_check` (card, layout, goals) after every change. Fix every FAIL, TOO FAR reach, snap and fault
 (PASSES INTO, SUNK INTO, FLOATS ABOVE) before Stage 3.
-- **Real shapes:** anything that goes into, onto or through something (key, fish, broom, cup, glasses, dustpan) is
+- **Real shapes:** library objects first (`"object"`). Anything else that goes into, onto or through something (key, fish, broom, cup, glasses, dustpan) is
   `"make": "return solidProp([[G.box(...), color], ...])"`, not a box. Examples: `plans/qwen/layouts/examples/`.
 - **Worn things are ready-made:** glasses are `"make": "return spectacles(who('grandpa'))"` (sized from his eyes; parts
   lensL lensR rims hingeL hingeR arms) with `"worn": { "by": "grandpa", "on": "eyes", "t": [[on, off]] }` (list the

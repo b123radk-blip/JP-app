@@ -37,6 +37,9 @@
 // "head" with "r" (rim radius in heights) seats a hat (a.wear). Give the person before the thing. Sized from the person:
 // `"make": "return spectacles(who('grandpa'))"` (kit-worn.js: rings round his measured eyes, panes, arms; parts lensL
 // lensR rims hingeL hingeR arms; about 3% of the kanji from the seat, so a `big` goal on glasses asks min 3).
+// Library objects: `"object": "shoe3"` places the ready object (src/effects/pieces/objects/, list in library.json;
+// `"scale": 1.2`, `"opts": {"on": 1}`), resting on its origin like a made thing. An object the plan's objects.json still
+// has to make (not in the library yet) stands in as its `box` [x, y, z] (its planned size) until it is built.
 import * as THREE from 'three';
 import { acts } from './timeline.js';
 import { actor } from './model-kit.js';
@@ -47,6 +50,7 @@ import * as PROPS from '../pieces/kit-props.js';
 import * as THINGS from '../pieces/kit-things.js';
 import { ADULT, TEEN, KID } from './q-common.js';
 import { spectacles } from './kit-worn.js';
+import { OBJECTS } from '../pieces/objects/index.js';
 
 const SIZES = { ADULT, TEEN, KID }, D = Math.PI / 180, w = new THREE.Vector3(), w2 = new THREE.Vector3();
 const K = { ...PROPS, ...THINGS };
@@ -89,6 +93,8 @@ function blockout(ctx, spec, stage) {
       actors[th.name ?? th.model] ??= a; actors[th.model] ??= a;
       obj = a.group;
       if (th.name) obj.userData.actorName = th.name;
+    } else if (th.object && OBJECTS[th.object]) {
+      obj = OBJECTS[th.object](u * (th.scale ?? 1), th.opts ?? {});
     } else if (th.make) {
       // a real shape from kit code: the code returns an Object3D built around its own origin (or its pivot)
       obj = makeThing(th, u, who);
@@ -99,7 +105,8 @@ function blockout(ctx, spec, stage) {
     }
     if (!th.model) {
       obj.name = th.name ?? 'prop';
-      obj.traverse((m) => { if (m.isMesh) { if (!th.make || !m.name) m.name = obj.name; if (th.flies) m.userData.flies = true; } });
+      const own = th.make || (th.object && OBJECTS[th.object]);   // made things and objects keep their parts' names
+      obj.traverse((m) => { if (m.isMesh) { if (!own || !m.name) m.name = obj.name; if (th.flies) m.userData.flies = true; } });
       if (th.flies) obj.userData.flies = true;
     }
     // the holder is what moves and turns; the thing sits in it so that its pivot is the holder's origin

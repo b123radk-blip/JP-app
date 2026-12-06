@@ -200,14 +200,14 @@ export function lint(plan, goals, layout, { loop: loopIn, meaning = '', verbs = 
     const best = props.filter((o) => o !== th && !o.flies).map((o) => [o, Math.min(...ts.map((v) => gapAt(th, o, v)))]).sort((a, b) => a[1] - b[1])[0];
     return best && best[1] < 0.05 ? best[0] : null;
   };
-  for (const th of props) if (!th.make && SHAPED.test(th.name ?? '') && th.keys) say(closeTo(th) ? 'error' : 'warn', 'shape', `${th.name} is a plain ${th.box ? 'box' : th.cyl ? 'cylinder' : 'ball'} in the layout${closeTo(th) ? ` and comes within 0.05u of ${closeTo(th).name}` : ''}: a box can't show a tip going into a lock, a tail dipping into water or a rim at a mouth`, `build it with "make" (kit code for the real shape, e.g. a shaft, a bow and teeth) and give its keys a pitch / roll when it tilts: plan-check then measures the real shape`);
+  for (const th of props) if (!th.make && !th.object && SHAPED.test(th.name ?? '') && th.keys) say(closeTo(th) ? 'error' : 'warn', 'shape', `${th.name} is a plain ${th.box ? 'box' : th.cyl ? 'cylinder' : 'ball'} in the layout${closeTo(th) ? ` and comes within 0.05u of ${closeTo(th).name}` : ''}: a box can't show a tip going into a lock, a tail dipping into water or a rim at a mouth`, `build it with "make" (kit code for the real shape, e.g. a shaft, a bow and teeth) and give its keys a pitch / roll when it tilts: plan-check then measures the real shape`);
   for (const m of things.filter((t) => t.model && t.keys)) {
     const tilts = m.keys.some((k) => k[5] || k[6]), leaps = Math.max(...m.keys.map((k) => k[2])) - Math.min(...m.keys.map((k) => k[2])) > 0.15 && !/guy|gal|grandpa|granny|kid|boy|girl|man|woman/i.test(m.model);
     if (leaps && !tilts) say('warn', 'shape', `${m.model} leaves the ground but never pitches: a leaping animal tilts nose up, then nose down`, 'add pitch to its keys ([t, x, y, z, turn, pitch]) and "pivot": "middle" so it turns about its body');
   }
   for (const th of props) {
     const [w, h, d] = size(th);
-    if (!th.make && CONTAINER.test(th.name ?? '') && (h < 0.04 || h < 0.15 * Math.min(w, d))) say('error', 'container', `${th.name} is ${r2(w)} x ${h} x ${r2(d)}: a flat tile, not a ${th.name}, from the seat`, 'give it walls (a floor plate, a back and two low sides, a handle) and say so in the plan');
+    if (!th.make && !th.object && CONTAINER.test(th.name ?? '') && (h < 0.04 || h < 0.15 * Math.min(w, d))) say('error', 'container', `${th.name} is ${r2(w)} x ${h} x ${r2(d)}: a flat tile, not a ${th.name}, from the seat`, 'give it walls (a floor plate, a back and two low sides, a handle) and say so in the plan');
   }
   for (const m of code.matchAll(/G\.torus\(\s*([\d.]+)\s*\*\s*(gu|u)\s*,\s*([\d.]+)\s*\*\s*(gu|u)/g)) {
     if (+m[3] < 0.01) say('warn', 'thin', `G.torus tube ${m[3]} * ${m[4]} is under 0.01u thick: about 2 px from the seat`, 'make wire 0.011-0.015u thick');

@@ -135,6 +135,13 @@ yes = only too small at the seat. Then the probe's `kind`: `tell` (default) must
 `detail` may be moved to a fair angle that Qwen names in `plans/qwen/objects/out/<obj>-angles.json`
 (`{goal: {yaw, tilt, why}}`), where it is asked again at seat size and must pass.
 
+Plans name their objects: `objects.json` beside plan.md lists what the card depends on, reused from the library
+(`src/effects/pieces/objects/library.json`) or new (brief, size, tell, mustHave, details, probes; rules
+`scripts/lib/object-lint.mjs`, run by plan-lint). The layout places them with `"object": name` (new ones with their
+planned `box` until made; blockout uses the real library object). After a clean plan with `Build:`, the watcher queues
+one object task per new object (`<build>-obj-<name>.md`) and the build waits for them (`Wait:`); its prompt says to
+use `OBJECTS[name](u)`. A finished object task adds itself to library.json.
+
 ## Numbers instead of pictures (2026-12-04)
 
 The local models are strong at code and maths and weak at reading pictures, so every judgment a reviewer used to make

@@ -1,5 +1,6 @@
 // plan-lint: a plan read against itself and against what makes a card read, before anyone builds it (no browser, ~ms).
-//   node scripts/plan-lint.mjs <plan.md> [--goals g.json] [--layout l.json]
+//   node scripts/plan-lint.mjs <plan.md> [--goals g.json] [--layout l.json] [--objects o.json]
+// objects.json beside plan.md (the things the card depends on: library or made first) is checked too.
 // goals.json and layout.json default to the files beside plan.md, else the ones the plan names. Each line is an ERROR
 // (the scene built as written fails or reads wrong) or a WARN (look again), with a fix. Exit 1 on any ERROR.
 // Run it with plan-check: plan-check measures the layout on the real models, plan-lint checks words, goals and layout
@@ -8,6 +9,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { lint } from './lib/plan-lint.mjs';
+import { lintObjects, libraryOf } from './lib/object-lint.mjs';
 
 const args = process.argv.slice(2), arg = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
 if (!args[0] || args.includes('--help')) { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n')); process.exit(0); }
@@ -21,7 +23,11 @@ const meaning = cardFile && existsSync(cardFile) ? JSON.parse(readFileSync(cardF
 const verbs = read('plans/qwen/verbs/index.json') ?? {}, verbGoals = Object.fromEntries(Object.entries(verbs).map(([v, { file }]) => [v, read(`plans/qwen/verbs/${file}`) ?? []]));
 const loop = +(plan.match(/--loop\s+([\d.]+)/)?.[1] ?? 8);
 const res = lint(plan, goals, layout, { loop, meaning, verbs, verbGoals });
-console.log(`# plan-lint ${planPath}${goalsPath ? ` + ${goalsPath}` : ' (no goals)'}${layoutPath ? ` + ${layoutPath}` : ' (no layout)'}`);
+// objects.json beside plan.md: the things the card depends on (library or to be made first), checked with the layout
+const objPath = arg('--objects') ?? (existsSync(join(dir, 'objects.json')) ? join(dir, 'objects.json') : null);
+if (objPath) { let o; try { o = JSON.parse(readFileSync(objPath, 'utf8')); } catch (e) { o = null; res.push({ level: 'error', rule: 'objects', msg: `${objPath} is not JSON: ${e.message}` }); } if (o) res.push(...lintObjects(o, layout, { library: libraryOf(read('src/effects/pieces/objects/library.json')), meaning })); }
+else if ((layout?.things ?? []).some((th) => th.object)) res.push({ level: 'error', rule: 'objects', msg: 'the layout places library objects but there is no objects.json beside plan.md', fix: 'write objects.json (format: scripts/lib/object-lint.mjs)' });
+console.log(`# plan-lint ${planPath}${goalsPath ? ` + ${goalsPath}` : ' (no goals)'}${layoutPath ? ` + ${layoutPath}` : ' (no layout)'}${objPath ? ` + ${objPath}` : ''}`);
 for (const r of res) console.log(`${r.level.toUpperCase()} ${r.rule}: ${r.msg}${r.fix ? `\n    -> ${r.fix}` : ''}`);
 const e = res.filter((r) => r.level === 'error').length;
 console.log(`plan-lint: ${e} error${e === 1 ? '' : 's'}, ${res.length - e} warning${res.length - e === 1 ? '' : 's'}`);
