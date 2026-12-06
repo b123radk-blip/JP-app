@@ -1,0 +1,15 @@
+[
+ {"goal": "the dog shows big", "big": "dog", "min": 10},
+ {"goal": "the dog is seen when it waits and when it comes", "visible": "dog", "min": 70},
+ {"goal": "the learner sees the schoolgirl", "visible": "gal2", "min": 85},
+ {"goal": "the word is in view", "visible": "kanji", "min": 95},
+ {"goal": "the joy burst pops above the dog at the payoff", "big": "sparkle", "min": 5, "t": [4.75, 5.05]},
+ {"goal": "the dog waits at its spot while she gets ready", "still": "dog", "max": 0.03, "t": [0.3, 1.1]},
+ {"goal": "the dog trots over when she calls", "moves": "dog", "dir": "left", "min": 0.15, "t": [2.7, 4.5]},
+ {"goal": "the dog trots home when she calls again", "moves": "dog", "dir": "right", "min": 0.12, "t": [6.9, 7.5]},
+ {"goal": "the dog stops in front of her, not inside her", "point": "dog", "near": "gal2 hips", "beyond": 0.1, "t": [4.8, 6.2]},
+ {"goal": "the voice travels from her mouth to the dog", "moves": "voice2", "dir": "right", "min": 0.03, "t": [1.9, 2.4]},
+ {"goal": "nothing passes into the schoolgirl", "clear": "gal2"},
+ {"goal": "nothing passes into the dog", "clear": "dog"},
+ {"goal": "she never leaves her spot", "point": "gal2 hips", "near": [0.34, 0.30, 0.14], "within": 0.15}
+]
