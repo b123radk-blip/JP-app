@@ -101,15 +101,20 @@ if (goalsFile) {
   // the blockout moves (keys, pitch / roll, reaches easing in), so motion goals and the realism rules are checked on it
   // too (scripts/motion.mjs), and seat goals (sees, apart, touches ...) on its real shapes (scripts/seat.mjs)
   const mo = moRun, se = seRun;
-  const all = [...lines, ...(mo.stdout ?? '').split('\n'), ...(se?.stdout ?? '').split('\n')].filter((l) => /^ {2}(PASS|FAIL) /.test(l));
-  const lineOf = (g) => all.find((l) => l.slice(7).startsWith(`${g.goal}:`) || l.slice(7).startsWith(`${g.goal} (t+`));
+  const lineOf = (g) => {
+    const report = MOTION(g) ? mo.stdout : SEAT(g) ? se?.stdout : ins.stdout;
+    return (report ?? '').split('\n').find(l => /^ {2}(PASS|FAIL) /.test(l) &&
+      (l.slice(7).startsWith(`${g.goal}:`) || l.slice(7).startsWith(`${g.goal} (t+`)));
+  };
   const refs = (g) => [g.point, g.near, g.offset, g.from, g.visible, g.big, g.faces, g.rests, g.on, g.fits, g.clear, g.count, g.moves, g.turns, g.still, g.tilt, g.strokes, g.in, g.of, g.sees, g.touches, g.by, g.looks, g.at, ...[g.apart ?? []].flat()]
     .filter((x) => typeof x === 'string' && !['kanji', 'ground'].includes(x.toLowerCase())).map((x) => x.toLowerCase().split(' ')[0]);
   const missing = (g) => refs(g).filter((n) => !names.some((m) => m === n || m.includes(n) || n.includes(m)));
   let pass = 0, fail = 0, later = 0;
   const rows = goals.map((g) => {
     if (missing(g).length) { later++; return `  BUILD ${g.goal}: names something the blockout doesn't have (${missing(g).join(', ')}); checked once built`; }
+    if (g.probe != null) { later++; return `  BUILD ${g.goal ?? g.probe}: a picture question (scripts/probe.mjs), asked once built`; }
     const l = lineOf(g);
+    if (!l && MOTION(g)) { fail++; return `  FAIL ${g.goal}: no motion result for a declared target; check its name and rerun motion.mjs with the goals file`; }
     if (!l) { later++; return `  BUILD ${g.goal}: no measurement on the layout (${MOTION(g) ? 'motion' : SEAT(g) ? 'seat' : 'inspect'} check gave no line); checked once built`; }
     if (l.startsWith('  PASS')) pass++; else fail++;
     return l;
@@ -130,3 +135,18 @@ if (ins.status && !report.includes('## Goals')) out.push('inspect.mjs failed:', 
 out.push(`The learner's view at t+${times.split(',').join(', t+')}: ${lk.status ? `(look.mjs failed: ${lk.stdout}${lk.stderr})` : `${OUT}/seat.jpg`}`, `Full inspection numbers: ${OUT}/inspect/report.txt`);
 writeFileSync(`${OUT}/report.txt`, out.join('\n') + '\n');
 console.log(out.join('\n'));
+// Exit 1 can mean a completed measurement with a failed goal. BUILD goals
+// may legitimately be absent. A crashed/missing evaluator is different.
+const required = [[ins, goalsFile ? /^## Goals:/m : /\S/, 'inspect'],
+  ...(moRun ? [[moRun, /^## Motion goals:/m, 'motion']] : []),
+  ...(seRun ? [[seRun, /^## Seat goals:/m, 'seat']] : [])];
+for (const [run, summary, name] of required) {
+  if (![0, 1].includes(run.status) || !summary.test(run.stdout ?? '')) {
+    console.log(`  FAIL ${name} did not finish: inspect ${OUT}/report.txt, fix the input or process, then rerun plan-check`);
+    process.exitCode = 2;
+  }
+}
+if (lk.status !== 0) {
+  console.log(`  FAIL learner render missing: rerun look.mjs and restore ${OUT}/seat.jpg`);
+  process.exitCode = 2;
+}

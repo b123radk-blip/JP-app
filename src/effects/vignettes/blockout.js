@@ -81,13 +81,14 @@ function makeThing(th, u, who) {
 
 function blockout(ctx, spec, stage) {
   const u = stage.u, B = stage.box, group = new THREE.Group(), loop = spec.loop ?? 7, ramp = spec.ramp ?? 0.4;
-  const actors = {}, who = (name) => { const a = actors[name]; if (!a) throw new Error(`who('${name}'): list the model ${name} before this thing`); return a; };
+  const actors = Object.create(null), who = (name) => { const a = actors[name]; if (!a) throw new Error(`who('${name}'): list the model ${name} before this thing`); return a; };
   const list = (spec.things ?? []).map((th) => {
     let a = null, obj;
     if (th.model) {
       a = actor(th.model, (SIZES[th.h] ?? th.h ?? ADULT) * u);
       actors[th.name ?? th.model] ??= a; actors[th.model] ??= a;
       obj = a.group;
+      if (th.name) obj.userData.actorName = th.name;
     } else if (th.make) {
       // a real shape from kit code: the code returns an Object3D built around its own origin (or its pivot)
       obj = makeThing(th, u, who);
@@ -120,6 +121,12 @@ function blockout(ctx, spec, stage) {
     if (Array.isArray(to)) { group.localToWorld(out.set(B.maxX + to[0] * u, B.minY + to[1] * u, to[2] * u)); return true; }
     return false;
   };
+  const cast = list.filter(it => it.a);
+  const windowK = (t, v) => {
+    if (!t || (t[0] < 0.05 && t[1] > loop - 0.05)) return 1;
+    if (v < t[0] || v > t[1]) return 0;
+    return ramp <= 0 ? 1 : Math.min(ease((v - t[0]) / ramp), ease((t[1] - v) / ramp));
+  };
   group.userData.blockout = list;   // for scripts/plan-check.mjs (model sizes, reaches)
   group.userData.target = target;
   return {
@@ -134,29 +141,33 @@ function blockout(ctx, spec, stage) {
         if (th.hidden) obj.visible = !th.hidden.some(([a, b]) => v >= a && v <= b);
       }
       group.updateWorldMatrix(true, true);
-      for (const { th, a } of list) {
-        if (!a) continue;
+      // Reset the whole cast first. Sampling a peer must never use its previous frame.
+      const gazes = cast.map(({ th, a }, seed) => {
         const [clip, s, hold] = clipAt(th, v); a.pose(clip, s, !hold);
-        // alive (kit a.alive) unless "alive": false; "looks": [{ "at": "<thing>" or [x, y, z], "t": [from, to] }] turn the
-        // head toward a thing, easing in and out over the ramp, as a built scene would
-        if (th.alive !== false) {
-          let look = null, lookK = 0;
-          for (const lk of th.looks ?? []) {
-            if (lk.t && (v < lk.t[0] || v > lk.t[1])) continue;
-            const whole = !lk.t || (lk.t[0] < 0.05 && lk.t[1] > loop - 0.05), f = whole || ramp <= 0 ? 1 : Math.min(ease((v - lk.t[0]) / ramp), ease((lk.t[1] - v) / ramp));
-            const p = new THREE.Vector3(); if (target(lk.at, p)) { look = p; lookK = f; }
-          }
-          a.alive(v, { loop, look, lookK, seed: list.indexOf(list.find((x) => x.a === a)) });
-        }
+        const lk = (th.looks ?? []).findLast(l => windowK(l.t, v) > 0);
+        const k = lk ? windowK(lk.t, v) : 0;
+        if (th.alive !== false) a.alive(v, { loop, seed, glanceK: 1 - k });
         for (const b of th.bows ?? []) {                 // a bow eases in and out over the ramp, like a built one
           if (b.t && (v < b.t[0] || v > b.t[1])) continue;
           const whole = !b.t || (b.t[0] < 0.05 && b.t[1] > loop - 0.05), f = whole || ramp <= 0 ? 1 : Math.min(ease((v - b.t[0]) / ramp), ease((b.t[1] - v) / ramp));
           a.bow((b.k ?? 1) * f);
         }
+        return { lk, k, a, enabled: th.alive !== false };
+      });
+      // Snapshot both heads before either turns. Hands can then reach any worn item.
+      const directions = gazes.map(({ lk, enabled }) => {
+        if (!lk || !enabled) return null;
+        const point = new THREE.Vector3(), peer = actors[lk.at]?.node('Head');
+        if (peer) return peer.getWorldPosition(point);
+        if (target(lk.at, point)) return point;
+        throw new Error(`looks target "${lk.at}" is absent: use a model name, named prop or [x,y,z]`);
+      });
+      gazes.forEach(({ a, k }, i) => { if (directions[i]) a.lookAt(directions[i], k); });
+      for (const { th, a } of cast) {
         // things this person wears: onto the eyes (a.onEyes) or the head (a.wear) inside their windows, easing in from and
         // out to their keyed place over the ramp, after the bows and before the hands (a hand can reach a worn thing)
         for (const it of list) {
-          const wn = it.th.worn; if (!wn || (wn.by ?? '') !== (th.name ?? th.model) && wn.by !== th.model) continue;
+          const wn = it.th.worn; if (!wn || actors[wn.by] !== a) continue;
           for (const [w0, w1] of wn.t ?? [[0, loop]]) {
             if (v < w0 || v > w1) continue;
             const whole = w0 < 0.05 && w1 > loop - 0.05, f = whole || ramp <= 0 ? 1 : Math.min(ease((v - w0) / ramp), ease((w1 - v) / ramp));
@@ -166,6 +177,8 @@ function blockout(ctx, spec, stage) {
             it.holder.updateMatrixWorld(true);
           }
         }
+      }
+      for (const { th, a } of cast) {
         const hs = th.hands ?? [], side = (h) => h.side ?? 'R';
         for (const hd of hs) {
           // a reach eases in over `ramp` seconds from the hand's last place (or the clip's pose) and eases back out

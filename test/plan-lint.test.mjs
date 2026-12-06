@@ -28,3 +28,12 @@ test('plan-lint: a key as a plain box, a leaping fish that never tilts', () => {
   const r = lint("'key'", [{ big: 'key', min: 8 }, { visible: 'fishOrange' }], lay).filter((x) => x.rule === 'shape');
   assert.equal(r.length, 2, JSON.stringify(r));
 });
+
+test('plan-lint: Ideas at the end, a [no person] idea, "Payoff: 3.2 s:" and a payoff past the loop', () => {
+  const lay = { loop: 6, things: [] }, has = (plan, rule) => lint(plan, [], lay).filter((x) => x.rule === rule).map((x) => x.msg);
+  const ideas = '## Ideas\n- a girl waits\n- a boy waits\n- [no person] a cat waits by its bowl\n';
+  assert.deepEqual(has(`Payoff: 3.2 s: the bus comes\n${ideas}`, 'ideas'), []);
+  assert.deepEqual(has(`Payoff: 3.2 s: the bus comes\n${ideas}`, 'payoff'), []);
+  assert.ok(has(`Payoff: 3 s: x\n## Ideas\n- a\n- b\n- c\n`, 'ideas').some((m) => /no person/.test(m)));
+  assert.ok(has(`Payoff: 7: too late\n${ideas}`, 'payoff').some((m) => /past/.test(m)));
+});

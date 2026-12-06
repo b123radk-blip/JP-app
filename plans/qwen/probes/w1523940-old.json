@@ -1,0 +1,14 @@
+[
+ {
+  "goal": "the thing on the stand reads as a shoe",
+  "probe": "What is the object on the wooden stand?",
+  "choices": [
+   "a shoe",
+   "a box",
+   "a loaf of bread",
+   "a stone"
+  ],
+  "answer": "a shoe",
+  "t": 1.5
+ }
+]

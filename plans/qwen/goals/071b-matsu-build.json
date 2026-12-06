@@ -1,0 +1,15 @@
+[
+ {"goal": "the traffic light shows big", "big": "light", "min": 15},
+ {"goal": "the green lamp reads as a lamp of its own", "big": "lampGreen", "min": 5},
+ {"goal": "the star burst pops above the light", "big": "sparkle", "min": 5, "t": [3.4, 4.0]},
+ {"goal": "she stands beside the light, not in it", "point": "gal2 hips", "near": "light", "beyond": 0.05},
+ {"goal": "she stays at the kerb while the light is red", "still": "gal2", "max": 0.03, "t": [0.4, 1.2]},
+ {"goal": "she fidgets at the red light: a little hop", "moves": "gal2", "dir": "up", "min": 0.01, "t": [1.35, 1.53]},
+ {"goal": "she jumps for joy when the light turns green", "moves": "gal2", "dir": "up", "min": 0.02, "t": [3.3, 3.62]},
+ {"goal": "she watches the red light while she waits", "looks": "gal2", "at": "lampRed", "max": 30, "t": [0.6, 1.0]},
+ {"goal": "she watches the green lamp when it comes on", "looks": "gal2", "at": "lampGreen", "max": 30, "t": [3.6, 4.4]},
+ {"goal": "the learner sees the girl", "visible": "gal2", "min": 85},
+ {"goal": "the word is in view", "visible": "kanji", "min": 95},
+ {"goal": "nothing passes into her", "clear": "gal2"},
+ {"goal": "nothing passes into the light", "clear": "light"}
+]

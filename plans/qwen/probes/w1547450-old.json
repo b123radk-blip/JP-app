@@ -1,0 +1,17 @@
+[
+ {
+  "goal": "water falls on her",
+  "probe": "What is happening to the woman?",
+  "choices": [
+   "water is pouring down onto her",
+   "she is standing in light rain",
+   "nothing is falling on her",
+   "she is splashing in a puddle"
+  ],
+  "answer": "water is pouring down onto her",
+  "t": [
+   2.5,
+   3.5
+  ]
+ }
+]

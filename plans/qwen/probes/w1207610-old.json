@@ -1,0 +1,17 @@
+[
+ {
+  "goal": "the thing on the rack reads as a coat",
+  "probe": "What is hanging on the stand?",
+  "choices": [
+   "a coat",
+   "a bucket",
+   "a bag",
+   "a towel"
+  ],
+  "answer": "a coat",
+  "t": [
+   2.5,
+   3.5
+  ]
+ }
+]

@@ -12,17 +12,17 @@ export async function track({ times }) {
   // the parts to follow, found again at every moment (a scene may add or swap things); keyed by the object itself
   function parts(holder) {
     const out = [];
-    const add = (o, name, kind, flies) => out.push({ o, name, kind, flies });
+    const add = (o, name, kind, flies, actor = null) => out.push({ o, name, kind, flies, actor });
     const walk = (o, path) => {
       for (const c of o.children) {
         if (c.isBone || c.isLight || c.isCamera) continue;
         if (c.userData.model || c.userData.kitPerson) {
           let skinned = !!c.userData.kitPerson; if (!skinned) c.traverse((m) => { if (m.isSkinnedMesh) skinned = true; });
-          const who = c.userData.model ?? 'kit person';
+          const who = c.userData.actorName ?? c.userData.model ?? 'kit person';
           add(c, who, skinned ? 'body' : 'model', false);
           if (skinned) {
             const bone = {}; c.traverse((b) => { if (b.name) bone[b.name] ??= b; });
-            for (const [mark, names] of Object.entries(BONES)) { const b = names.map((n) => bone[n]).find(Boolean); if (b) add(b, `${who} ${mark}`, 'bone', false); }
+            for (const [mark, names] of Object.entries(BONES)) { const b = names.map((n) => bone[n]).find(Boolean); if (b) add(b, `${who} ${mark}`, 'bone', false, c); }
           }
           // props hung on a person (a cup on a hand bone) are followed on their own
           walk({ children: c.userData.model ? c.children.slice(1) : [c.children[0], ...c.children.slice(3)].filter(Boolean) }, path);
@@ -58,17 +58,18 @@ export async function track({ times }) {
     const origin = holder.parent.localToWorld(new THREE.Vector3(info.right, info.floor, 0));
     const row = [];
     const fade = new Map();
-    for (const x of parts(holder)) {
+    const measured = parts(holder);
+    for (const x of measured) {
       // a bone shows when its body shows
       if (x.kind === 'body' || x.kind === 'model' || x.kind === 'thing' || x.kind === 'mesh' || x.kind === 'group') fade.set(x.name, faded(x.kind === 'body' || x.kind === 'model' ? x.o.children[0] ?? x.o : x.o));
       let id = tracks.get(x.o);
       if (id == null) {
-        id = tracks.size; tracks.set(x.o, id); if (!x.mesh) x.o.userData.__trackId = id;
+        id = tracks.size; tracks.set(x.o, id);
         // held: inside a person or animal (carried, worn, hung on a bone); self: it moves on its own on purpose
         // (userData.moves = 'a spring shuts it', ...); parent: the nearest followed thing it hangs on (it moves with it)
         let held = false, self = null, parent = null;
-        for (let a = x.mesh ? x.mesh : x.o.parent; a; a = a.parent) { if (a.userData.model || a.userData.kitPerson) held = true; self ??= a.userData.moves ?? null; if (parent == null && a.userData.__trackId != null) parent = a.userData.__trackId; }
-        tracks[id] = { name: x.name, kind: x.kind, flies: x.flies, snaps: !x.mesh && !!x.o.userData.snaps, held: x.kind !== 'body' && x.kind !== 'bone' && held, self: (x.mesh ? null : x.o.userData.moves) ?? self, parent };
+        for (let a = x.mesh ? x.mesh : x.o.parent; a; a = a.parent) { if (a.userData.model || a.userData.kitPerson) held = true; self ??= a.userData.moves ?? null; if (parent == null && tracks.has(a)) parent = tracks.get(a); }
+        tracks[id] = { actorId: tracks.get(x.actor) ?? null, name: x.name, kind: x.kind, flies: x.flies, snaps: !x.mesh && !!x.o.userData.snaps, held: x.kind !== 'body' && x.kind !== 'bone' && held, self: (x.mesh ? null : x.o.userData.moves) ?? self, parent };
       }
       if (x.mesh) {
         // a heap piece: its centre and size from the instance matrix, its box a ball round it
@@ -96,28 +97,31 @@ export async function track({ times }) {
     // forearm folds toward the front of the upper arm as in the bind pose: arms down, palms in), the neck's turn against
     // the chest, and where the head faces (a unit vector in the scene's axes)
     const body = [];
-    for (const x of parts(holder)) {
+    for (const x of measured) {
       if (x.kind !== 'body' || !x.o.userData.model) continue;
       const bone = {}; let sk = null; x.o.traverse((b) => { if (b.name) bone[b.name] ??= b; if (b.isSkinnedMesh && !sk) sk = b; });
       if (!sk || !bone.Head || !bone.UpperArmR) continue;
-      const gq = x.o.getWorldQuaternion(Q()), fwd = V().set(0, 0, 1).applyQuaternion(gq);
-      const bindQ = (b) => { const i = sk.skeleton.bones.indexOf(b); if (i < 0) return null; const m = sk.skeleton.boneInverses[i].clone().invert().premultiply(sk.matrixWorld); const qq = Q(); m.decompose(V(), qq, V()); return qq; };
+      const rest = x.o.userData.rigRest;
+      const bindQ = (b) => rest?.[b.name] && Q().fromArray(rest[b.name]);
       const P = (b) => b.getWorldPosition(V()), WQ = (b) => b.getWorldQuaternion(Q());
       const arm = (sd) => {
         const up = bone[`UpperArm${sd}`], lo = bone[`LowerArm${sd}`], fi = bone[`Fist${sd}`]; if (!up || !lo || !fi) return null;
         const S0 = P(up), E0 = P(lo), W0 = P(fi), ua = E0.clone().sub(S0).normalize(), fa = W0.clone().sub(E0).normalize();
         const bend = Math.acos(Math.max(-1, Math.min(1, ua.dot(fa)))) * 180 / Math.PI;
-        const bq = bindQ(up); if (!bq) return [Math.round(bend), 0];
-        const foldL = fwd.clone().applyQuaternion(bq.clone().invert()), fold = foldL.applyQuaternion(WQ(up)); fold.addScaledVector(ua, -fold.dot(ua));
+        const bq = bindQ(up); if (!bq) return [Math.round(bend), null];
+        const foldL = V().set(0, 0, 1).applyQuaternion(bq.clone().invert()), fold = foldL.applyQuaternion(WQ(up)); fold.addScaledVector(ua, -fold.dot(ua));
         const bd = fa.clone().addScaledVector(ua, -fa.dot(ua));
-        const off = fold.lengthSq() < 1e-8 || bd.lengthSq() < 1e-8 ? 0 : Math.acos(Math.max(-1, Math.min(1, fold.normalize().dot(bd.normalize())))) * 180 / Math.PI;
-        return [Math.round(bend), Math.round(off)];
+        const off = fold.lengthSq() < 1e-8 || bd.lengthSq() < 1e-8 ? null : Math.acos(Math.max(-1, Math.min(1, fold.normalize().dot(bd.normalize())))) * 180 / Math.PI;
+        return [Math.round(bend), off == null ? null : Math.round(off)];
       };
-      const hb = bindQ(bone.Head), hf = hb ? fwd.clone().applyQuaternion(hb.clone().invert()).applyQuaternion(WQ(bone.Head)) : fwd.clone();
-      const chest = bone.Torso ?? bone.Abdomen, cb = chest && bindQ(chest), cf = cb ? fwd.clone().applyQuaternion(cb.clone().invert()).applyQuaternion(WQ(chest)) : fwd.clone();
-      const neck = Math.round(Math.acos(Math.max(-1, Math.min(1, hf.clone().normalize().dot(cf.clone().normalize())))) * 180 / Math.PI);
+      const chest = bone.Torso ?? bone.Abdomen;
+      const headRest = bindQ(bone.Head), chestRest = chest && bindQ(chest);
+      const headTurn = headRest && WQ(bone.Head).multiply(headRest.invert());
+      const chestTurn = chestRest && WQ(chest).multiply(chestRest.invert());
+      const hf = headTurn && V().set(0, 0, 1).applyQuaternion(headTurn);
+      const neck = headTurn && chestTurn ? Math.round(headTurn.angleTo(chestTurn) * 180 / Math.PI) : null;
       const hp = P(bone.Head);
-      body.push({ id: tracks.get(x.o), who: x.name, R: arm('R'), L: arm('L'), neck, head: [(hp.x - origin.x) / u, (hp.y - origin.y) / u, (hp.z - origin.z) / u].map((v) => +v.toFixed(4)), face: hf.normalize().toArray().map((v) => +v.toFixed(3)) });
+      body.push({ id: tracks.get(x.o), who: x.name, R: arm('R'), L: arm('L'), neck, head: [(hp.x - origin.x) / u, (hp.y - origin.y) / u, (hp.z - origin.z) / u].map((v) => +v.toFixed(4)), face: hf?.normalize().toArray() ?? null });
     }
     samples.push({ t, row, body });
   }

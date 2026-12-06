@@ -150,11 +150,13 @@ async function planTask(name, plan, M, t0, base, rec, say) {
     const probs = []; faults = [];
     if (card && lay && gl && existsSync(lay) && existsSync(gl)) {
       const pc = await run(process.execPath, ['scripts/plan-check.mjs', card, lay, '--goals', gl], { ms: 5 * 60000 });
-      const lines = pc.out.split(/\r?\n/).filter((l) => /^\s*(PASS|FAIL|BUILD)\b|^## Goals|^\s*- t\+/.test(l)).slice(0, 60);
+      const lines = pc.out.split(/\r?\n/).filter((l) => /^\s*(PASS|FAIL|BUILD)\b|^## Goals|^\s*- t\+/.test(l));
       say(`plan-check (exit ${pc.code}): ${lines.filter((l) => /^\s*PASS/.test(l)).length} PASS, ${lines.filter((l) => /^\s*FAIL/.test(l)).length} FAIL, ${lines.filter((l) => /^\s*BUILD/.test(l)).length} BUILD`);
-      rec.push('```', ...lines, '```');
-      if (pc.code !== 0 && !lines.some((l) => /^## Goals/.test(l))) probs.push(`plan-check could not run on the layout (exit ${pc.code}): ${tail(pc.out, 8)}`);
+      rec.push('```', ...lines.slice(0, 60), '```');
+      // exit 2: an evaluator (inspect, motion, seat, look) did not finish; exit 1 alone can be a goal FAIL
+      if (pc.code === 2 || (pc.code !== 0 && !lines.some((l) => /^## Goals/.test(l)))) probs.push(`plan-check could not run on the layout (exit ${pc.code}): ${tail(pc.out, 8)}`);
       probs.push(...lines.filter((l) => /^\s*FAIL/.test(l)).map((l) => `plan-check ${l.trim()}`));
+      probs.push(...pc.out.split(/\r?\n/).filter((l) => /TOO FAR by /.test(l)).map((l) => `plan-check reach ${l.trim()} (move the target or the person by that much and rerun plan_check)`));
       faults.push(...lines.filter((l) => /^\s*- t\+.*(PASSES INTO|SUNK INTO|FLOATS ABOVE)/.test(l) && !/its own/.test(l)).map((l) => `plan-check fault ${l.trim()} (fix the layout, or say in the plan why the built scene won't have it)`));
     }
     if (md && existsSync(md)) {
@@ -162,6 +164,7 @@ async function planTask(name, plan, M, t0, base, rec, say) {
       const ls = pl.out.split(/\r?\n/).filter((l) => /^(ERROR|WARN) |^ {4}-> |^plan-lint:/.test(l));
       say(`plan-lint: ${ls.at(-1)?.replace(/^plan-lint:\s*/, '') ?? `exit ${pl.code}`}`);
       rec.push('```', ...ls, '```');
+      if (!ls.some((l) => /^plan-lint:/.test(l)) || (pl.code !== 0 && !ls.some((l) => /^ERROR /.test(l)))) probs.push(`plan-lint did not finish (exit ${pl.code}): ${tail(pl.out, 4)}`);
       ls.forEach((l, i) => { if (/^ERROR /.test(l)) probs.push(`plan-lint ${l}${/^ {4}->/.test(ls[i + 1] ?? '') ? `\n${ls[i + 1]}` : ''}`); });
     }
     return probs;
@@ -196,7 +199,7 @@ async function planTask(name, plan, M, t0, base, rec, say) {
   }
   return `PLANNED${seen.length ? ' (blind broken)' : ''}${build ? `, build ${bare(build)} queued` : ''}`;
 }
-async function check(name, plan) {
+async function check(name, plan, modelKey = null) {
   const goals = `plans/qwen/goals/${bare(name)}.json`, card = plan.match(/^Card:\s*(\S+)/m)?.[1] ?? plan.match(/\(card (\w+)\)/)?.[1];
   const extra = (plan.match(/^Inspect:\s*(.+)$/m)?.[1] ?? '').split(/\s+/).filter(Boolean);
   const t = await run('npm', ['test'], { ms: 10 * 60000 }), testOk = t.code === 0 && !/FAILED/.test(t.out);
@@ -217,15 +220,29 @@ async function check(name, plan) {
   const head = ih && [`## Goals: ${pass} of ${total} PASS`, pass, total];
   // (a code check error makes pass < total; a code check that could not run at all (exit 2) fails too)
   const lintOk = li.code !== 2 && /^## Code check/m.test(li.out);
-  const goalsOk = !!head && head[1] === head[2] && g.code === 0 && !!mh && mo.code === 0 && (!se || (!!sh && se.code === 0)) && lintOk && codeErr.length === 0;
-  return { ...res, goalsOk, ok: testOk && goalsOk, goalsLine: head ? head[0] : `inspect gave no Goals result (exit ${g.code}${g.timedOut ? ', timed out' : ''})`, goalLines: [...lines, ...snaps.map((l) => `  SNAP ${l.trim().slice(2)}`)],
+  let goalsOk = !!head && head[1] === head[2] && g.code === 0 && !!mh && mo.code === 0 && (!se || (!!sh && se.code === 0)) && lintOk && codeErr.length === 0;
+  // picture questions (scripts/probe.mjs): only once every measured goal passes (they take a model call each); the
+  // plan's own local model answers from the picture alone, the word hidden
+  let probeLine = null;
+  if (goalsOk && gl.some((x) => x.probe != null)) {
+    const pr = await run(process.execPath, ['scripts/probe.mjs', card, '--goals', goals, '--model', modelKey ?? DEFAULT_MODEL, '--out', `.cache/qwen-check/${bare(name)}/probe`], { ms: 20 * 60000 });
+    const ph = pr.out.match(/## Picture questions: (\d+) of (\d+) PASS/);
+    if (/the model server is not answering/.test(pr.out)) probeLine = '(picture questions skipped: the model server is not answering)';
+    else {
+      lines.push(...pr.out.split(/\r?\n/).filter((l) => /^\s+(PASS|FAIL) /.test(l)).map((l) => l.replace(/^(\s+)(PASS|FAIL) /, '$1$2 picture question: ')));
+      if (ph && head) { head[1] += Number(ph[1]); head[2] += Number(ph[2]); head[0] = `## Goals: ${head[1]} of ${head[2]} PASS`; }
+      goalsOk = !!ph && ph[1] === ph[2] && pr.code === 0;
+      if (!ph) probeLine = `probe.mjs gave no result (exit ${pr.code}):\n${tail(pr.out, 10)}`;
+    }
+  }
+  return { ...res, goalsOk, ok: testOk && goalsOk, goalsLine: head ? head[0] : `inspect gave no Goals result (exit ${g.code}${g.timedOut ? ', timed out' : ''})`, goalLines: [...lines, ...snaps.map((l) => `  SNAP ${l.trim().slice(2)}`), ...(probeLine ? [probeLine] : [])],
     inspectTail: !ih ? tail(g.out, 20) : !mh ? `motion.mjs gave no result (exit ${mo.code}${mo.timedOut ? ', timed out' : ''}):\n${tail(mo.out, 10)}` : se && !sh ? `seat.mjs gave no result (exit ${se.code}):\n${tail(se.out, 10)}` : !lintOk ? `scene-lint.mjs could not check the code (exit ${li.code}):\n${tail(li.out, 10)}` : '' };
 }
 const checkText = (c) => [c.testOk ? 'npm test: passed' : `npm test FAILED:\n\`\`\`\n${c.test}\n\`\`\``,
   c.goalsOk == null ? '' : `${c.goalsLine}\n${c.goalLines.join('\n')}${c.inspectTail ? `\n\`\`\`\n${c.inspectTail}\n\`\`\`` : ''}`].filter(Boolean).join('\n\n');
 
 // files neither agent may change: the plan, its goals, and the measuring code
-const PROTECTED = (name) => [`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/lib/realism.mjs', 'scripts/lib/body.mjs', 'plans/qwen/verbs/sweep.json', 'plans/qwen/verbs/index.json', ...['hand-over', 'wear-face', 'wear-head', 'unlock-open', 'leap', 'eat-drink'].map((v) => `plans/qwen/verbs/${v}.json`), 'scripts/plan-lint.mjs', 'scripts/lib/plan-lint.mjs', 'scripts/plan-check.mjs', 'scripts/kit-try.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts'];
+const PROTECTED = (name) => [`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/lib/realism.mjs', 'scripts/lib/body.mjs', 'plans/qwen/verbs/sweep.json', 'plans/qwen/verbs/index.json', ...['hand-over', 'wear-face', 'wear-head', 'unlock-open', 'leap', 'eat-drink'].map((v) => `plans/qwen/verbs/${v}.json`), 'scripts/plan-lint.mjs', 'scripts/lib/plan-lint.mjs', 'scripts/plan-check.mjs', 'scripts/kit-try.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts', 'scripts/probe.mjs'];
 function guard(name, base) {
   const changed = PROTECTED(name).filter((f) => { try { return git(`diff --name-only ${base} -- "${f}"`) !== ''; } catch { return false; } });
   if (!changed.length) return '';
@@ -353,6 +370,25 @@ async function localReview(name, base, c, round, plan, { tag = null, model = nul
   return { ...v, who: `local ${M.name}` };
 }
 
+// "Task: probe": picture questions on built cards, no builder. Lines `Probe: <card> [scene] <probes.json>` (scene: the card
+// with that vignette type instead of its own); the report (each card's answers) is the task's done file.
+async function probeTask(name, plan, M, say) {
+  const rows = [], out = [`# Picture questions: ${name}`, '', `Model: ${M.name} (${M.label}); the word, label and buttons hidden; each question asked twice with the choices reordered.`, ''];
+  let pass = 0, total = 0;
+  for (const m of plan.matchAll(/^Probe:\s*(\S+)(?:\s+(q-[\w-]+))?\s+(\S+\.json)\s*$/gm)) {
+    const [, card, scene, file] = m, tag = `${card}${scene ? `-${scene}` : ''}`;
+    const r = await run(process.execPath, ['scripts/probe.mjs', card, '--probes', file, ...(scene ? ['--scene', scene] : []), '--model', M.name, '--out', `plans/qwen/probes/out/${bare(name)}/${tag}`], { ms: 30 * 60000 });
+    if (/not answering/.test(r.out)) return SERVER_DOWN;
+    const h = r.out.match(/## Picture questions: (\d+) of (\d+) PASS/);
+    if (h) { pass += Number(h[1]); total += Number(h[2]); }
+    say(`probe ${tag}: ${h ? `${h[1]} of ${h[2]} PASS` : `no result (exit ${r.code})`}`);
+    out.push(`## ${tag}`, '', ...(h ? r.out.split(/\r?\n/).filter((l) => /^\s+(PASS|FAIL) /.test(l)) : ['```', tail(r.out, 12), '```']), '');
+  }
+  out.splice(3, 0, `**${pass} of ${total} PASS**`, '');
+  mkdirSync(D, { recursive: true }); writeFileSync(`${D}/${name}`, out.join('\n') + '\n');
+  return `PROBED: ${pass} of ${total} PASS`;
+}
+
 let reviewOff = has('--no-review') ? 'turned off (--no-review)' : null;
 
 const SERVER_DOWN = 'waiting: the model server is not running';
@@ -365,6 +401,7 @@ async function doPlan(name) {
     mkdirSync(D, { recursive: true }); writeFileSync(`${D}/${name}`, `# NOT DONE (written by qwen-watch)\n\nThe plan's model can't run: ${M.error}.\n`);
     rec[2] = `Model: ${planModel(plan)}: ${M.error}.`; outcome = `NOT DONE: ${M.error}`;
   }
+  if (!outcome && /^Task:\s*probe\b/m.test(plan)) { outcome = await probeTask(name, plan, M, say); if (outcome === SERVER_DOWN) return SERVER_DOWN; ran = 1; }
   if (!outcome && /^Task:\s*plan\b/m.test(plan)) {
     outcome = await planTask(name, plan, M, t0, base, rec, say);
     if (outcome === SERVER_DOWN) return SERVER_DOWN;
@@ -393,7 +430,7 @@ async function doPlan(name) {
     await run(process.execPath, ['scripts/qtool.mjs', 'restore'], { ms: 60000 });   // a try_value cut off mid-way: put its file back
     commitLeftovers(`Qwen (${M.name}): ${name}: round ${round} pi log and anything left uncommitted`);
     const g = guard(name, base); if (g) say(`Watcher: ${g}.`);
-    lastCheck = { ...(await check(name, plan)), model: M.label };
+    lastCheck = { ...(await check(name, plan, M.name)), model: M.label };
     say(`Watcher's checks: ${lastCheck.testOk ? 'npm test passed' : 'npm test FAILED'}; ${lastCheck.goalsOk == null ? 'no goals to check' : lastCheck.goalsLine}`);
     if (lastCheck.goalLines?.length) rec.push('```', ...lastCheck.goalLines, '```');
     if (lastCheck.inspectTail) rec.push('```', lastCheck.inspectTail, '```');
@@ -426,21 +463,35 @@ async function doPlan(name) {
 function push(name, rec) {
   writeFileSync(`${LOOP}/${bare(name)}.md`, `${rec.join('\n')}\n`);
   commitLeftovers(`Qwen loop: ${name}`);
-  try { git(`push -q origin ${BRANCH}`); } catch (e) { log(`push failed: ${e.stderr?.toString().trim() || e.message}`); }
+  try { git(`push -q origin ${BRANCH}`); } catch (e) {
+    // someone pushed to the branch meanwhile (new tools, a queued plan): merge theirs, then push again
+    try { sync(); git(`push -q origin ${BRANCH}`); log('push: merged the branch\'s new commits first'); }
+    catch (e2) { log(`push failed: ${e2.stderr?.toString().trim() || e2.message}`); }
+  }
+}
+// pull the branch; when this PC has commits it hasn't pushed yet (a failed push), merge instead of stopping for good
+function sync() {
+  try { git(`pull -q --no-rebase --no-edit origin ${BRANCH}`); }
+  catch (e) { try { git('merge --abort'); } catch {} throw new Error(`the pull could not merge (a conflict: fix it by hand): ${e.stderr?.toString().trim() || e.message}`); }
 }
 
 async function pass() {
   dropReserved();
   if (git('status --porcelain --untracked-files=no')) { log('the repo has uncommitted changes: skipping (commit or undo them first)'); return; }
   if (git('rev-parse --abbrev-ref HEAD') !== BRANCH) { git(`fetch origin ${BRANCH}`); git(`checkout ${BRANCH}`); }
-  git(`pull --ff-only origin ${BRANCH}`);
+  sync();
   // the pull brought a new watcher: run the new one in this window instead (no Ctrl+C and restart needed)
   if (readFileSync(SELF, 'utf8') !== SELF_TEXT) {
     log('the watcher itself was updated by the pull: restarting with the new version');
     const r = spawnSync(process.execPath, process.argv.slice(1), { stdio: 'inherit' });
     process.exit(r.status ?? 0);
   }
-  const todo = existsSync(Q) ? readdirSync(Q).filter((f) => f.endsWith('.md') && !existsSync(`${D}/${f}`)).sort() : [];
+  // "Wait: a.md, b.md": a task runs only once those are done; "Wait: all": only when nothing else is left to run (builds
+  // a plan queues run on a later pass, so this is how a task goes after them)
+  const waitOf = (f) => (readFileSync(`${Q}/${f}`, 'utf8').match(/^Wait:\s*(.+)$/m)?.[1] ?? '').split(/[,\s]+/).filter(Boolean);
+  const open = existsSync(Q) ? readdirSync(Q).filter((f) => f.endsWith('.md') && !existsSync(`${D}/${f}`)).sort() : [];
+  const rest = open.filter((f) => !waitOf(f).includes('all'));
+  const todo = open.filter((f) => { const w = waitOf(f); return w.includes('all') ? !rest.length : w.every((x) => existsSync(`${D}/${x}`)); });
   for (const name of todo) { log(`Qwen (${planModel(readFileSync(`${Q}/${name}`, 'utf8'))}) starts ${name}`); const o = await doPlan(name); if (o === SERVER_DOWN) return; log(`${name}: ${o}`); }
 }
 

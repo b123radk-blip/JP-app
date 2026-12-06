@@ -37,3 +37,14 @@ A plan names its verb (`Verb: sweep`) and its goals file then has the verb's goa
 - `in`: how many of a heap's pieces end up over a container (dust on the pan).
 When one fails, read the numbers it gives (the angle range, the stroke legs, the %), change the one value behind it,
 and run `check_goals` again.
+
+## Reacting, waiting, things without people
+Write the chain in one line first: "she checks the empty road, the bus drives in, she turns and waves". Each link is a
+named thing that visibly changes in a time window, and each gets a goal.
+- **React:** the response starts 0.15-0.55 s after its cue (a head turn toward it, a lean back, a jump) and the result
+  holds at least 0.4 s. A reaction with no cue on screen reads as random.
+- **Wait:** waiting shows as checking: look at the wrist or the road, look away, look again, a weight shift, a sigh
+  (chest up and down). Then the thing waited for really arrives, and the person responds.
+- **Animal, object or plant:** use the model's own clips or a hinged part (petals open on hinges, a lid lifts on its
+  back edge, a tail sways). Give it a support, hinge or path; check its before and after size or angle with a goal.
+  A person watching is optional.
