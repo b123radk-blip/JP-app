@@ -1,0 +1,18 @@
+[
+ {"goal": "hand-over: the girl's palm is on the book while she holds it out", "touches": "book", "by": "gal2 left hand", "within": 0.015, "t": [2.0, 2.95]},
+ {"goal": "hand-over: the boy's palm is on it before the girl lets go (both hold it 0.3 s or more)", "touches": "book", "by": "guy2 right hand", "within": 0.015, "t": [2.4, 3.1]},
+ {"goal": "hand-over: it waits still while it changes hands", "still": "book", "max": 0.02, "t": [2.4, 3.0]},
+ {"goal": "hand-over: it goes from the girl to the boy", "moves": "book", "dir": "right", "min": 0.15, "t": [1, 4.2]},
+ {"goal": "hand-over: no fist inside the book, girl", "clear": "gal2"},
+ {"goal": "hand-over: no fist inside the book, boy", "clear": "guy2"},
+ {"goal": "hand-over: the book shows big", "big": "book", "min": 8, "t": [0, 6.8]},
+ {"goal": "the book shows", "visible": "book", "min": 70, "t": [0, 6.8]},
+ {"goal": "the book is back in the girl's hand at the end", "big": "book", "min": 8, "t": [7.75, 8]},
+ {"goal": "the learner sees the girl", "visible": "gal2", "min": 85},
+ {"goal": "the learner sees the boy while he asks", "visible": "guy2", "min": 80, "t": [0, 3.4]},
+ {"goal": "the learner sees the boy while he hugs the book (the book covers part of him)", "visible": "guy2", "min": 50, "t": [4.2, 8]},
+ {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95},
+ {"goal": "the boy hugs the book with his right hand", "touches": "book", "by": "guy2 right hand", "within": 0.015, "t": [4.35, 5.8]},
+ {"goal": "the boy hugs the book with both hands", "touches": "book", "by": "guy2 left hand", "within": 0.015, "t": [4.35, 5.8]},
+ {"goal": "the book ends against the boy's chest", "offset": "book", "from": "guy2 chest", "x": [-0.06, 0.06], "y": [-0.12, 0.10], "z": [-0.02, 0.18], "t": [4.2, 6.6]}
+]
