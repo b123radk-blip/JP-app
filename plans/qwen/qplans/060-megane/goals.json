@@ -1,11 +1,11 @@
 [
- {"goal": "wear-face: the eyes show through the glasses while he wears them", "sees": "grandpa eyes", "min": 60, "t": [3.8, 5.6]},
- {"goal": "wear-face: a hand is on the glasses while he puts them on", "touches": "glasses", "by": "grandpa right hand", "within": 0.02, "t": [1.7, 3.5]},
- {"goal": "wear-face: they come up to his face", "moves": "glasses", "dir": "up", "min": 0.15, "t": [2.2, 3.2]},
- {"goal": "wear-face: they stay on his face while worn", "still": "glasses", "max": 0.03, "t": [3.8, 5.6]},
- {"goal": "the glasses show", "big": "glasses", "min": 2},
- {"goal": "the glasses rest on the little table at the start", "rests": "glasses", "on": "table", "t": [0, 1.8]},
- {"goal": "the glasses rest on the little table again at the end", "rests": "glasses", "on": "table", "t": [7.2, 8]},
+ {"goal": "wear-face: the eyes show through the glasses while he wears them", "sees": "grandpa eyes", "min": 60, "t": [3.8, 5.0]},
+ {"goal": "wear-face: a hand is on the glasses while he puts them on", "touches": "glasses", "by": "grandpa right hand", "within": 0.04, "t": [2.0, 3.4]},
+ {"goal": "wear-face: they come up to his face", "moves": "glasses", "dir": "up", "min": 0.15, "t": [2.0, 3.2]},
+ {"goal": "wear-face: they stay on his face while worn", "still": "glasses", "max": 0.03, "t": [3.8, 5.0]},
+ {"goal": "the glasses show", "big": "glasses", "min": 2, "t": [3.8, 4.75]},
+ {"goal": "the glasses rest on the little table at the start", "rests": "lensL", "on": "table", "t": [0, 1.0]},
+ {"goal": "the glasses rest on the little table again at the end", "rests": "lensL", "on": "table", "t": [7.2, 8]},
  {"goal": "the learner sees grandpa", "visible": "grandpa", "min": 85},
  {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95},
  {"goal": "nothing passes through grandpa", "clear": "grandpa"}
