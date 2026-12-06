@@ -1,0 +1,13 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.8 min
+
+Done. Both commits are in, nothing pushed.
+
+**`src/effects/pieces/objects/teacup3.js`** — a yunomi in 3 draw calls:
+1. **cup** (one `solidProp`): narrow dark foot ring, indigo outside lathe up to a glaze line at 0.036 u, then the cream part over that line, across the rim (outer r 0.0215 / inner 0.0181 → 0.0034 u wall = 0.08 of the width) and down the inside to a floor — a real hollow.
+2. **tea**: one flat 0.0008 u-thick pale-green disc at rim − 0.15 H, never domed.
+3. **steam** (only `opts.steam`): three wavy 0.0012 u tubes rising from the opening; the vessel keeps its size.
+
+**Final check** (`node scripts/object-verify.mjs plans/qwen/queue/108-object-teacup3.md`): every line PASS in both states — 0.043 × 0.052 × 0.043 u, 2 meshes plain / 3 with steam, 1048 / 2488 tris, state `h` 0.077 u in [0.049,0.085], `cx`/`cz` 0, bottom 0 — ending `VERIFY COMPLETE: geometry passed; paired blind state questions still required`.
+
+One geometry change after the first run: the steam strands read as near-straight sticks at the card view (5 points, w 0.0030 u) → 7 points, `sin(t·2.4π)·w·(0.3+0.7t)`, w 0.0045 u; height 0.076 → 0.077 u, tris 2104 → 2488, bounds and draw calls unchanged. Report in `plans/qwen/done/108-object-teacup3.md`; the one thing I'd flag is that the steam is opaque white tubes, so at seat size it reads as solid curls rather than vapour.
