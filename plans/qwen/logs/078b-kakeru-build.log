@@ -1,0 +1,20 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.3 min
+
+Done. The scene is built, all checks pass, and both commits are made (not pushed).
+
+## Summary
+
+Built the 掛ける "to hang up" scene (card `w1207610`, scene `q-hang-up2`) exactly as plan 078b specified.
+
+**What it does:** a girl (`gal2`) stands beside a wooden wall with a blue coat on a brass hook. She takes the coat off by its left sleeve, lifts it to show it, and hangs it back — the coat swings on the hook (the payoff, +14°/−12° settling to 0). She does it a second time and the swing settles, her eyes tracking the coat the whole loop. Loop 8s, closes at rest.
+
+**Rounds (N of M PASS):** 4/5 → 13/17 → 16/17 → **17/17 PASS**. Key fixes along the way: dropped `a.hold` (it fought the scripted coat position), fixed the waypoint coordinate transform (was missing the `B.maxX`/`B.minY` offset — that's why the hand was 0.38u off), rewrote the hand's window model so back-to-back windows chain without a snap, and corrected the swing bump timing so the coat rests on the hook at pitch 0 through the loop (which also cleared a peg-floats fault).
+
+**Final checks:** `npm test` pass 79 / fail 0; cost check `0 cost mismatches`; `motion` snaps `none`, 6/6 motion goals PASS; `inspect` **5 of 5 goals PASS, no measured faults at any moment**. Touches 0.015u, both lifts 0.06u up, both hangs down 0.05–0.06u, swing 12°, girl and kanji 100% visible.
+
+**Renders:** `plans/qwen/renders/078-kakeru.jpg` (orbit) and the inspect sheets. From the learner's seat the kanji and the girl+coat both read clearly on the right — take-off-show-hang-swing lands as "hung up."
+
+**Two honest notes (no change made):** I used `a.handTo` + `a.twist` on the scripted coat rather than `a.grip` + `a.hold` (hold would drag the coat off its scripted place); the fist still rests 0.011–0.021u off the sleeve face. And `gal2` eyes show 16–18% (self-occluded by her hand/hair as she turns toward the coat) — no `sees`/`faces` goal exists for her, and the plan wants the gaze tracked, so I left it.
+
+Commits `掛ける: ...` and `Qwen report: 078b-kakeru-build` are on the branch, **not pushed**.
