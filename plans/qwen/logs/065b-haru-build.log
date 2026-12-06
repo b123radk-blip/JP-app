@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.2 min
+
+Done. Both commits are in (not pushed), working tree clean.
+
+**What was built** — plan 065, card 貼る (`w1427900`), scene `q-stick-up`:
+- `src/effects/vignettes/q-stick-up.js`: the stub replaced with the scene — `gal2` beside a little plaster wall section; she turns 0°→45°, the white poster with the red sun rides her palm's grip up onto the wall, she bows in and smooths it down the edge, lets go, straightens, nods; the poster shrinks away and pops back into her hand so the loop closes. One `grip` on the poster's live middle, `pop` for the seam, `flies` on the note so the vertical-wall float isn't a fault.
+- `src/effects/vcat-qw.js`: `VM(pdc('gal2') + 2, ...)` with `['gal2']`.
+
+**Three deliberate number changes from the plan's snippet**, all inside its own repair guidance (explained in the report):
+1. `slide` gated by `press` — the snippet's formula put the palm 0.05u high at rest and jumped the hand 0.05u at the loop seam, contradicting the plan's own beat table and layout keys.
+2. `toward` sideways (+x) — the chest-based vector went diagonal at the 45° turn (press missed by 0.036, fist sank in the carry).
+3. `r` 0.12 → 0.14 — the plan's "a bigger `r`" fix; the tilted paddle was clipping the note and wall even with the fist middle on target.
+
+**Final state**: `check_goals` 17 of 17 PASS (Goals 9 of 9, motion 7 of 7, seat 1 of 1, code 0 errors), whole loop no faults, snaps none; `npm test` 78 pass / 0 fail; piece costs 0 mismatches; inspect exit 0 with no measured faults; orbit and inspect sheets rendered to `plans/qwen/renders/065-haru*` and looked at. Report at `plans/qwen/done/065b-haru-build.md`, committed as `Qwen report: 065b-haru-build.md`.
