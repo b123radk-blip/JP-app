@@ -28,6 +28,31 @@ height tolerance (0.06u with steam on) leaves no room to grow upward: radius 0.0
 of 4, wider waves (+-0.0032u in x, +-0.002u in z), top held at 0.0597u. Steam white went 4.9% -> 9.6% of the
 card view (8.9% from the back) and the three squiggles still read as steam over the rim in all five views.
 
+## Round 6 (watcher: the tea tell failed twice — "unclear"/"no" at the seat, still "no" on the 2x close-up)
+Measured why: the probe moments (0.05 / 0.85 / 4.9 s) all fall BEFORE the strokes end (5.08 s), so the spin has not
+started — every question is asked at yaw 0, dead front — and the seat camera (y 1.4, looking level) sits ~7° BELOW
+the rim plane because the cup stands at the kanji's bottom (world y ≈ 1.456). An upright cup hides its inside
+completely from there: no angle of the disc can be seen, which is why both the seat and the close-up said "no".
+(`teacup2-angles.json` cannot help: the watcher only consults it for `kind: "detail"` questions; this tell is
+`kind: "tell"` and must show at the seat.)
+
+Fix — the picture-book lean: the cup now leans toward the viewer 27° (baked into the geometry, NOT a mesh
+rotation, so the object's bounding box stays its true size — a rotated mesh's AABB inflates by H·sinθ on both
+axes and blew the depth budget). With the mouth tilted 27° and the camera 7° below, the tea plane is seen at a
+~20° grazing angle: a clear green ellipse inside the mouth. Geometry retuned for the lean's footprint: rim
+0.046u wide (the wide mouth lowers the angle the lean must beat), cup 0.040u tall, base 0.0145u — all three
+axes land at 0.046 / 0.051 / 0.048u, all PASS. The steam wisps were rebuilt to rise off the leaning mouth in
+gentle S-curves (r 0.0015u, 8 segments, top 0.055u) after the first attempt looked like marshmallows on the tea.
+
+Tried 24° first: the tea was a thin sliver at the far edge — too weak for a yes/no question; 27° shows it
+plainly. Verified by actually asking the model (basalt, seat size, the watcher's own recipe):
+
+```
+## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+  PASS reads as a cup: answered "a cup" all 2 times, choices shuffled
+  PASS its tell shows: answered "yes" all 2 times, choices shuffled
+```
+
 ## Last check lines (base state, `node scripts/object-check.mjs teacup2 --card w1523940 --yaw 0 --budget 3 --size "0.042 0.048 0.042" --show 8.5`)
 ```
 Colours as the card shows it (share of the object's pixels, drawn flat): #336699 55.5%, #ffffcc 36.4%, #cc9966 8%
@@ -41,29 +66,40 @@ Colours as the card shows it (share of the object's pixels, drawn flat): #336699
   PASS triangles at most 8000: 672
   PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 36.4%
 ```
-Steam state (`--opts '{"steam":1}'`), re-run after the round-5 change — all PASS:
+Colours as the card shows it (share of the object's pixels, drawn flat): #ffffcc 54%, #336699 32.1%, #99cc66 9.8%, #cc9966 4.2%
+Colours from the back: #336699 51%, #ffffcc 31.5%, #cc9966 17.4%
+  PASS has something to see: 1 meshes
+  PASS length about 0.042u: 0.046u
+  PASS height about 0.048u: 0.051u
+  PASS depth about 0.042u: 0.048u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS draw calls at most 3: 1
+  PASS triangles at most 8000: 672
+  PASS colours that show (3 or more, the second at least 4% of the object): 4 colours over 1.5%, the second 32.1%
 ```
-## Object teacup2 (opts {"steam":1}): length 0.042u (x), height 0.06u (y), depth 0.042u (z); 2 meshes (draw calls), 2976 triangles; about 59 px wide at the learner's seat
-Colours as the card shows it (share of the object's pixels, drawn flat): #336699 50%, #ffffcc 33.1%, #ffffff 9.6%, #cc9966 7.3%
-Colours from the back: #336699 50.4%, #ffffcc 33.3%, #ffffff 8.9%, #cc9966 7.4%
+Steam state (`--opts '{"steam":1}'`), re-run after the round-6 change — all PASS:
+```
+Colours as the card shows it (share of the object's pixels, drawn flat): #ffffcc 47.3%, #336699 30.8%, #ffffff 11.2%, #99cc66 6.7%, #cc9966 4%
+Colours from the back: #336699 50.8%, #ffffcc 31.3%, #cc9966 17.4%, #ffffff 0.6%
   PASS has something to see: 2 meshes
-  PASS length about 0.042u: 0.042u
-  PASS height about 0.048u: 0.06u
-  PASS depth about 0.042u: 0.042u
+  PASS length about 0.042u: 0.046u
+  PASS height about 0.048u: 0.055u
+  PASS depth about 0.042u: 0.048u
   PASS rests on y = 0: bottom at 0u
   PASS centred on its origin (x and z): middle at x 0u, z 0u
   PASS draw calls at most 3: 2
   PASS triangles at most 8000: 2976
-  PASS colours that show (3 or more, the second at least 4% of the object): 4 colours over 1.5%, the second 33.1%
+  PASS colours that show (3 or more, the second at least 4% of the object): 5 colours over 1.5%, the second 30.7%
 ```
 
 ## Fair angles
-`plans/qwen/objects/out/teacup2-angles.json`: the tea tell ("can you see green tea inside it, below the rim?") is
-asked at yaw 0, tilt 45 — a flat disc under the rim is hidden by the near wall from a dead side view, as on a real
-cup; from above and three-quarter front the whole green surface shows.
+`plans/qwen/objects/out/teacup2-angles.json` is stale and unused: the tea tell is `kind: "tell"`, and the watcher
+only consults the angles file for `kind: "detail"` questions. The lean itself is the fix — the tea shows at the
+seat from the front (and from above in the object-check views), which is where the question is asked.
 
 ## What still looks wrong
-- The tea is only visible from above (it is inside the cup, as the brief demands); from a dead side view the tell
-  is the tall handle-less two-tone silhouette alone.
-- The steam wisps are short (limited by the height tolerance with steam on) and now fairly thick, so from above
-  they look a little like foam on the tea rather than fine wisps; the trade buys the 8% state change.
+- The cup leans 27° toward the viewer on purpose: from the side view it reads as a tilted cup (the picture-book
+  way of showing contents — an upright cup's tea can never be seen from this camera). If the describe check ever
+  calls the lean strange, the alternative is a sliver of tea at 24°, which the yes/no question then doubts.
+- The steam wisps are short (the 0.06u height tolerance leaves ~0.015u above the leaning rim).
