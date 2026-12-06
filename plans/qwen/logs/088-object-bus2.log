@@ -1,0 +1,14 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.7 min
+
+Done. Three commits, not pushed, only `bus2.js` and the report touched.
+
+**What bus2 is** (`src/effects/pieces/objects/bus2.js`, 2 draw calls, 4436 tris):
+- Red body: one rounded side-profile slab, long and low, chamfered front-top so the roof curves into the windscreen face.
+- One details mesh: five pale side windows (mirrored to the far side), big pale windscreen, a door with pale glass over a dark panel and a wide dark mullion, dark destination strip with a yellow route line, two yellow headlights, dark bumpers, a small pale back window, a grey roof pod, and four `P.wheel` wheels centred on the body's bottom edge (half below).
+
+**Key find during the loop:** the first version's windows were invisible — `G.slab`'s bevel keeps the *outermost* faces full-size (side surface at z 0.110, not 0.088), so details placed at 0.084–0.100 were buried inside the body. Raycasting the surface fixed it; after that every view reads as a bus.
+
+**Final check:** all 9 lines PASS (0.772 × 0.34 × 0.265u, rests on y=0, 2 draw calls, 4 colours with the second at 24.3%).
+
+**Report:** `plans/qwen/done/088-object-bus2.md` — includes what still could be better (thin destination strip at seat size, proud wheels, plain back).
