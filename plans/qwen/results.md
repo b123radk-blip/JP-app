@@ -61,3 +61,4 @@ hard one. Videos: project files qwen-loop/qwen4/*-27b-xhigh-high.mp4.
 | 2026-12-06 03:00 | 056-plan-kariru | basalt | PLANNED | - | 1 | 15.6 | 0 |
 | 2026-12-06 03:08 | 057-plan-souji | basalt | PLANNED | - | 1 | 7.8 | 0 |
 | 2026-12-06 04:02 | 058-plan-megane | basalt | PLANNED | - | 1 | 53.4 | 0 |
+| 2026-12-06 04:28 | 059-plan-kagi | basalt | PLANNED | - | 1 | 26.3 | 0 |
