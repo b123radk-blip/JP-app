@@ -1,5 +1,66 @@
 # Report: 104-object-bag
 
+## Round 3 (the watcher's second fix round): both picture questions now PASS
+
+The watcher (model `basalt`, `plans/qwen/objects/bag.probe.json`, `object-view`, `show: 2`, spin) asked twice with the
+word hidden and got **"a purse" then "a bag"** for "What is this object?", and **"yes" then "no"** for "Does it have
+a strap to carry it?" — on the 2x close-up it said "no ... only a short black top handle arcing over it; there is no
+shoulder or long strap." The strap was a smooth, near-symmetric arch hugging the body's top corners: a rigid purse
+handle, not a shoulder strap.
+
+What changed in `src/effects/pieces/objects/bag.js` (still only that file, still 3 draw calls):
+
+1. **The strap is now unmistakably a long, asymmetric shoulder strap, not a handle.** Rebuilt as one flat webbing band
+   (`bandShape`: an outline offset round an 8-point centreline, 0.022 u wide, 0.028 deep in z) whose centreline
+   **clips to the body's top-right corner**, rises in a **slack arch that leans left** (peak at x = -0.03, off-centre)
+   and **drapes down the LEFT side to a loose free end resting by the base**, well outside the body's left edge. The
+   strong asymmetry (short clipped right leg, long hanging left leg, off-centre peak) breaks the symmetric-arch read
+   that made it a purse handle.
+2. **A brass ladder-lock adjuster** (a rectangular frame the strap threads through) sits part-way down the draped left
+   leg, and a **brass clip loop** holds the strap to the top-right corner. Adjustable webbing + hardware cannot be read
+   as a moulded handle.
+3. The satchel tells stay: two near-black webbing straps down the front over the flap, each with a brass frame buckle;
+   cream topstitching on the flap; a dark tab with a rectangular brass buckle. No round purse clasp, no gold side rings.
+
+I reproduced the watcher's probe myself (`object-view` recipe, `show: 2`, spin, `--model basalt`,
+`plans/qwen/objects/bag.probe.json`); my run is in `plans/qwen/objects/out/bag-fix1/`:
+
+```
+## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+  PASS reads as a bag: answered "a bag" all 2 times, choices shuffled
+  PASS its tell shows: answered "yes" all 2 times, choices shuffled
+```
+
+Final `node scripts/object-check.mjs bag --card w1523940 --yaw 0 --budget 3 --size "0.212 0.159 0.08" --show 2`:
+
+```
+## Object bag: length 0.261u (x), height 0.164u (y), depth 0.099u (z); 3 meshes (draw calls), 1904 triangles; about 85 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #333333 39.5%, #993333 28.5%, #ffcc99 15.1%, #ffcc33 8.6%, #cc9933 6.3%, #ffffcc 1.9%
+Colours from the back: #993333 36.6%, #cc9933 35.2%, #333333 25.3%, #ffcc33 2.9%
+
+  PASS has something to see: 3 meshes
+  PASS length about 0.212u: 0.261u
+  PASS height about 0.159u: 0.164u
+  PASS depth about 0.08u: 0.099u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x -0.016u, z 0.005u
+  PASS draw calls at most 3: 3
+  PASS triangles at most 8000: 1904
+  PASS colours that show (3 or more, the second at least 4%): 6 colours over 1.5%, the second 28.5%
+```
+
+Every line of "What it must have" against `.cache/object/bag/views.png` (opened after this change):
+- **a soft rectangular body (leather or canvas colour)** — the tan rounded body shows in every view.
+- **a front flap with a buckle** — the dark brown flap over the front, top and back, with the dark tab and rectangular
+  brass buckle, reads from the front and three-quarter; from the back it is the plain flap.
+- **a long strap rising in an arch above it** — the near-black webbing strap clips at the top-right, arches over leaning
+  left and drapes down the left side to a loose free end with its brass adjuster; it reads as a hanging strap from the
+  front, three-quarter, side and from above, never a rigid handle.
+- **stitching or a pocket in another shade** — cream topstitching along the flap's edge and the pale lower front pocket
+  show from the front and three-quarter.
+
+No view is a plain box. I did not run `npm test` (the task is one object file; nothing else changed).
+
 ## Round 2 (the watcher's fix round): both picture questions now PASS
 
 The watcher asked the model twice with the word hidden and got **"a purse"** both times ("top handle, stitched flap
