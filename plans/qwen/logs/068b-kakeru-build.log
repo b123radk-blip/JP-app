@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.9 min
+
+Done. Plan 068b (掛ける, card w1207610, scene `q-hang-up`) is built, checked, rendered, committed and reported — not pushed, per the rules.
+
+**What was built:** the stub `src/effects/vignettes/q-hang-up.js` now plays the plan's story: the woman turns +35° to the rack, lifts the red coat's collar over the brass peg's ball, lets go, watches it swing (pitch 16°→−14°→9°→−5°→2°→0, decaying), nods, then lifts it off and brings it back down — the loop closes exactly where it started. The catalog line in `vcat-qw.js` is `VM(pdc('gal') + 5, ..., ['gal'])`.
+
+**Final numbers:** `check_goals` 17 of 17 PASS, all 8 goals PASS, no measured faults at any moment, no snaps; `npm test` clean; cost check `0 cost mismatches`; orbit and inspect renders committed.
+
+**Deviations from the plan's literal numbers** (all in the report, each fixing a measured fault or a broken expression):
+- The plan's nod expression had a stray argument that could never nod; used `inOut(v, 2.5, 0.4, 2.9, 0.4)`.
+- The plan's grip-k formula snapped at the loop wrap and put the hand off the collar at the start; replaced with `1 - between(v,1.6,2.0) + between(v,3.9,4.3)` (same windows).
+- Added the plan's own resting-hand reach to (0.54, 0.38, 0.24) while the coat hangs — Idle alone left the fist 0.02u from it (goal FAIL).
+- `toward` made purely lateral plus `grip(..., { down: 0.2 })` — the plan's fix guidance — to keep the forearm and elbow out of the coat's sleeves.
+- `userData.flies` on each coat mesh (the fault scan reads it per mesh), and catalog dc +5 not +4 (the coat is 3 meshes; built cost 15).
+
+One note for the reviewer: the coat doesn't appear in the motion tool's beat timeline because kit props with `flies` are excluded from it; its beats were verified through the motion goals instead (all at the plan's times and directions).
