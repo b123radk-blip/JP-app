@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.0 min
+
+Done. Plan 076b built, checked and reported; both commits are in, nothing pushed.
+
+**What was built**
+- `src/effects/vignettes/q-polish2.js` — the scene exactly as the plan writes it: stool + dusty shoe + hovering cloth (three `solidProp`s), a golden `burst` sparkle, the 16-key cloth path walked piecewise with `smooth`, one full 360° flip at 3.4–4.4 s, the shoe's three boxes lerped dusty→glossy→dusty with a small emissive lift. One forced deviation, noted in the report: the plan's Imports line says `between`/`smooth` come from `timeline.js`, but neither is exported there — imported from `helpers.js` / `pieces/util.js` instead.
+- `src/effects/vcat-qw.js` — catalog line rewritten as `VM(4, ...)` per the plan.
+
+**Checks (all clean on the first round)**
+- `check_goals`: **12 of 12 PASS** — goals 5/5, motion goals 7/7 (3 back-and-forth strokes with legs 0.14–0.2u, full 360° flip, shoe drift 0u), code check 0 errors, snaps `none`.
+- `npm test` pass 79 / fail 0, recipe check ok; piece costs `0 cost mismatches`.
+- `motion` + `measure`: every beat matches the plan's table (the flying cloth is skipped by the motion timeline by design, so its beats were held against the plan with `measure` at the key seconds).
+- `seat`: kanji 100% visible, scene well inside the picture right of the kanji, nothing under the meaning label.
+- `inspect` (exit 0): `no measured faults at any moment`, no POSSIBLE FAULTS section; orbit and learner renders committed. The one oddity (shoe "67% visible") is the hovering cloth counted as covering it at scrub moments — explained in the report.
+
+**Report** committed as `plans/qwen/done/076b-migaku-build.md` (`Qwen report: 076b-migaku-build`), including the headset items the user must check (gloss readability, scrub-vs-drift, sparkle size).
