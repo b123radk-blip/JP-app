@@ -1,0 +1,20 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+Filled-in table (numbers from `review_numbers`, `measure`, and the one picture):
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | `All checks: 12 of 12 PASS`; whole loop every 0.5 s: "no measured faults at any moment" | pass |
+| Beats when the plan says? | `measure` on the cloth's origin: t+1.1 → x 0.68, bottom 0.40 (origin 0.415); scrub legs x 0.82/0.62/0.82/0.62/0.82 at t1.5/1.9/2.3/2.7/3.1, back to 0.72 at 3.4, bottom steady 0.40; lift top 0.61 at t3.9 (mid-flip), origin 0.62 at 4.4; back to origin 0.47 at 5.3 and 6. Gloss: mid #543820 at 3.9, glossy #241608/#3a2412 at 4.4–5.3, #332418 at 5.65, dusty #6a4a30 at 6 | pass (all within 0.01u) |
+| Smooth and looping? | Snaps: none through the wrap; rotation.x = 2π at t6 = quaternion-identical to t0; spark `bump(3.6,1.0)` = 0 by t4.6 so it is invisible at the seam | pass |
+| Key thing big enough? | shoe 12% of the kanji's height (goal min 9), 3.7% box area; the plan gives the 9 and argues why 15 would stop reading as a shoe | pass (plan's own number) |
+| Hidden? | kanji 100% visible; scene box x 68–78, y 30–46 on the picture, clear of the meaning label (label x 31.7–68.3); the only overlap is the hovering cloth over the shoe's top during the scrub, which is the point | pass |
+| Flat top edge-on? | no `faces` goal in the plan; nothing horizontal is the meaning | n/a |
+| Two things one blob? | stool and cloth boxes never overlap in the seat map; shoe (y 37.2–40.4) and cloth (y 34.6–37.1) stay separate | pass |
+| Worn/held thing? | no hands in the plan | n/a |
+| Code slips | `Code check: 0 errors, 0 warnings`; `mergeColored` puts each box's 24 verts in list order, so the 3×24 colour loop hits sole/upper/toe correctly (measured colours confirm); `solidProp`'s `kitMaterial` gives `material.userData.glow`, so the emissive line is real | pass |
+| Plan numbers kept? | positions, sizes, colours, timing all as written. Only deviation: `between` (helpers.js) and `smooth` (util.js) — timeline.js exports neither, so the plan's Imports line was wrong and the builder's substitution is correct | pass |
+
+The seat picture at t+4 shows the little scene beside the kanji: wood stool, dark glossy shoe on it, white cloth lifted above, tiny gold star — small but uncluttered and inside the frame; the plan chose that size on purpose. The one thing not set is `cloth.userData.moves` (the plan's props table mentions it, the Code section does not), which has no measured effect — `flies` already exempts it from the slide rule, which passes.
+
+{"decision": "approve", "summary": "Built exactly as plan 076b writes it: 12 of 12 goals PASS, no faults or snaps over the loop, and every beat measured on the cloth's origin matches the KEYS within 0.01u (scrub legs 0.82/0.62 at t1.5-3.1, 360° flip by t4.4, gloss back to dusty at t6). The only deviation is importing `between`/`smooth` from helpers.js and util.js because timeline.js does not export them, which is correct.", "fixes": []}
