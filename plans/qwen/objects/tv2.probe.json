@@ -1,0 +1,29 @@
+[
+ {
+  "goal": "reads as a television",
+  "probe": "What is this object?",
+  "choices": [
+   "a television",
+   "a picture frame",
+   "a microwave oven",
+   "a window",
+   "a box"
+  ],
+  "answer": "a television",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "it stands on feet or a stand",
+  "probe": "Does this object stand on a stand or small feet?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "t": 0.05
+ }
+]

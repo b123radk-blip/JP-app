@@ -1,0 +1,39 @@
+[
+ {
+  "goal": "reads as a coat",
+  "probe": "What is this object?",
+  "choices": [
+   "a coat",
+   "a dress",
+   "an apron",
+   "a backpack",
+   "a towel"
+  ],
+  "answer": "a coat",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "its sleeves show",
+  "probe": "Does this object have two sleeves hanging at its sides?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "t": 0.05
+ },
+ {
+  "goal": "its buttons show",
+  "probe": "Can you see a row of buttons down the front of this object?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "t": 0.05
+ }
+]
