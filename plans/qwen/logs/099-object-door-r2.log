@@ -1,0 +1,19 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.7 min
+
+Done. Summary of the repair round:
+
+**The faults** (watcher, `--opts '{"open":1}'`): the open leaf turned a real 1.85 rad (106°), so its far corner stuck 0.39 u out in z (limit ≈ 0.066 u) and dragged the bounding-box centre to z −0.171 u.
+
+**The fix** — `src/effects/pieces/objects/door.js` only:
+- The leaf now turns **1.1 rad (63°)** inward, and a new `squeeze` group **above** the hinge carries `scale.z = min(1, 0.030 / (lw·sin 1.1k))`, which folds the swung depth back into the frame's 0.048 u. First attempt put the scale on the hinge group itself and it did nothing: three.js applies a child's scale *before* its rotation, so the wide x-extent still rotated into z unscaled — the scale must wrap the rotation.
+- Dark doorway slab now appears from `open > 0.02` and fits inside the opening instead of overhanging it.
+
+**Verified**:
+- Node box check at open 0 / 0.25 / 0.5 / 1: depth 0.066 / 0.062 / 0.057 / 0.056 u, centre z within 0.007 u — every state inside the box.
+- `object-check` open state: **all PASS** (depth 0.056 u, centre x 0u z −0.004u, 3 meshes, 7132 tris, 5 colours).
+- Shut state re-run: all PASS, unchanged pictures.
+- Opened `.cache/object/door/views.png` after both runs: open state reads as a narrow four-panel door on its hinge beside a big dark doorway; shut state is the same good door as before.
+- `npm test`: 87 pass, 0 fail; content and recipe checks ok.
+
+Report `plans/qwen/done/099-object-door.md` updated with the round-2 story and the real final check lines, and committed as `a63d8d96` (not pushed). No `door-angles.json` needed — no tell question fails; the handle shows from the front.
