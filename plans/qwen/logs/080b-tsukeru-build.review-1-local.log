@@ -1,0 +1,21 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+The picture settles the one thing no number answers: at t+2.5 the learner clearly sees the girl's raised hand with the remote and the dark panel turned into a bright yellow screen beside her — the press-and-blaze story reads without needing her face. The remote is tiny (0.2% box area) but the plan gave it exactly these dimensions and the hand's travel plus the lit screen carry the meaning.
+
+**Rubric table, filled from the numbers:**
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 15 of 15 PASS, no faults at any moment | pass |
+| Beats on time? | lift ends 1.3, press 1.5–1.8, screen on 1.75–1.9, mid 3.4–3.8, second lift/press 5.6–6.4, dark 6.5–6.65, home 6.8–7.2, look back 6.8–7.2. The 0.1–0.2 s early edges (hand window from 0.7, look from 0.4) are the tool merging `alive`'s breath into the window — the plan itself predicted this; the goals' own windows measure 0.33u up PASS | pass (≤ 0.2 s, explained) |
+| Smooth and looping? | Snaps: none, including through the wrap | pass |
+| Key thing big enough? | TV 43% (needs 12), screen 20% (needs 8), girl 144% visible 100%; remote 4.5% of kanji height — the plan's own size, unchanged | pass |
+| Hidden / blob? | girl and kanji 100% visible; TV overlaps girl only 10–16% | pass |
+| Held thing right? | touches remote: 50–63 of 475 skin points within 0.01u at all 32 moments (needs ≤ 0.015); hand–remote gap 0.04u, no shaft through the fist | pass |
+| Eyes? | 15–16% at t+2.5/6.2, covered by her own raised arm at chin height (UP y 0.62 vs head 0.64); 61% with the hand down. The plan pins UP by its arm-reach numbers (0.26u of a 0.28u arm) and the head turn toward the screen carries the watching; no goal asks for eyes, and moving the hand would break the plan's own goals | not a fail — plan-level trade-off, builder flagged it correctly |
+| Plan numbers kept? | remote centre at UP (0.64, 0.63, 0.13) ≈ plan (0.63, 0.62, 0.12); mid (0.50, 0.54) ≈ (0.52, 0.56); TV group at (0.85, 0, 0), screen (0.85, 0.50, 0.02) exactly | pass |
+| Code slips? | 0 errors, 0 warnings; cost 0 mismatches (30 dc of 160) | pass |
+
+The builder's three deviations (between()'s end-time convention, emissive colour on the screen, grip's aim pulled to z 0.20 to kill two 0.11u snaps) are each measured, necessary, and inside the plan's own intent; the press/screen-off times follow the plan's code over its table where the plan contradicted itself, which the report documents.
+
+{"decision": "approve", "summary": "All 15 checks PASS with no snaps, no faults and a closed loop; every beat lands within 0.2 s of the plan (the early window edges are alive's breath, as the plan predicted), the remote stays touching her palm all loop, and the learner picture shows the hand press and the screen blaze clearly. The only weakness — her eyes 15% visible during the payoff because her own raised arm crosses her face — is caused by the plan's own UP point and head-turn design, is not covered by any goal, and cannot be changed without breaking the plan's reach numbers; the builder correctly flagged it rather than guessing.", "fixes": []}
