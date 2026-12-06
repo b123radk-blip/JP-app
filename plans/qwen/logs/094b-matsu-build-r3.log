@@ -1,0 +1,12 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.7 min
+
+Done. Round 3 is complete, both commits in, nothing pushed.
+
+**The fix** (`src/effects/vignettes/q-wait3.js` only): the `moves` goal samples the bus track at exactly t+3.4, and the motion page nulls a track whose **centre** projects past NDC 1.05 (picture x > 102.5). Round 2 parked the bus centre at bx 2.15 (picture ≈ 106) there → "hidden". Round 2's "mutually exclusive" conclusion missed one option: the bus can *drive in at the picture's edge* before 3.4 instead of being fully off-frame at 3.4.
+
+- Parked off-frame at bx 2.4 (nose at picture ≈ 104.7), gate moved to `v > 2.79`.
+- New `creep: [2.8, 0.6, 'in']` eases 2.4 → 1.85 (the plan's first key) — the nose crosses picture x 100 at ≈ v 3.26, so the bus appears at the frame edge like a vehicle entering, never pops over the road (seat-verified: box 101.3–117.3 at t+2.9–3.2, nothing rendered).
+- `enter: [3.4, 0.6, 'out']` then runs 1.85 → 1.3, `stop` keeps the overshoot to 1.05; both halves cover the same distance in the same time, so speed matches at 3.4 (no jerk).
+
+**Results**: `try_value` and the final `check_goals` both say **19 of 19 PASS** (`FAIL → PASS the bus comes along the road to the stop: bus moves left 0.8u`), 0 faults over the loop, Snaps `none`, `npm test` pass, 0 cost mismatches, orbit + inspect re-rendered with `no measured faults at any moment`. The deviation (entry starting at 2.8 off-frame instead of the plan's 3.4) and its reasoning are in the report's Round 3 section, committed as `Qwen report: 094b-matsu-build round 3`.

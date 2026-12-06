@@ -1,8 +1,8 @@
 // 待つ (to wait): a woman waits at a bus stop while the road is empty, then the thing she waited for comes. Loop 8 s:
 // 0-0.9 she stands at the sign looking up the empty road; 0.9-2.3 her right hand goes up to her watch, head tipped down;
-// 3.4-4.4 the red bus comes in from the right along the road (x 1.85 -> 1.3 -> 1.05, easing out, a small overshoot at the
-// stop); 4.5-6.4 it stands at the sign while she turns her body to it (18 -> 42 degrees, 4.6-5.2), brings both hands up
-// beside her face (4.8-6.3) and tips her head toward it; 6.5-7.15 the bus drives on out to the right and she turns back;
+// 2.8-4.4 the red bus drives in from off-frame at the picture's right edge along the road (x 2.4 -> 1.85 -> 1.3 -> 1.05,
+// easing out, a small overshoot at the stop); 4.5-6.4 it stands at the sign while she turns her body to it (18 -> 42 degrees, 4.6-5.2),
+// brings both hands up beside her face (4.8-6.3) and tips her head toward it; 6.5-7.15 the bus drives on out to the right and she turns back;
 // 7.1-8 the road is empty again — the loop closes where it began.
 //   待つ: a woman waits at a bus stop and the bus comes
 import * as THREE from 'three';
@@ -35,12 +35,12 @@ function wait3(ctx, spec, stage) {
     group,
     step(t) {
       const A = acts(ctx, t, loop), v = A.u < 0 ? 0 : A.v;
-      const T = timeline(v, { arrive: [3.4, 0.15, 'out'], enter: [3.55, 0.45, 'out'], stop: [4.0, 0.4, 'back'], away: [6.5, 0.65, 'in'],
+      const T = timeline(v, { creep: [2.8, 0.6, 'in'], enter: [3.4, 0.6, 'out'], stop: [4.0, 0.4, 'back'], away: [6.5, 0.65, 'in'],
         turnTo: [4.6, 0.5], turnBack: [6.4, 0.7] });
       // the bus: in from the right, a small overshoot as it stops at the sign, then on out to the right
-      const bx = lerp(lerp(lerp(2.15, 1.85, T.arrive), 1.3, T.enter), 1.05, T.stop) + 1.1 * T.away, bz = 0.28 - 0.04 * T.away;
+      const bx = lerp(lerp(lerp(2.4, 1.85, T.creep), 1.3, T.enter), 1.05, T.stop) + 1.1 * T.away, bz = 0.28 - 0.04 * T.away;
       bus.position.set(B.maxX + bx * u, floor + 0.06 * u, bz * u);
-      bus.visible = v > 3.39 && v < 7.2;
+      bus.visible = v > 2.79 && v < 7.2;   // parked off-frame until 2.8: it drives in at the picture's edge instead of popping over the road
       // she never goes anywhere: still at the stop, turned a little toward the road, more toward the bus at the payoff
       who.pose('Idle', t);
       who.group.position.set(B.maxX + 0.28 * u, floor, -0.08 * u);
