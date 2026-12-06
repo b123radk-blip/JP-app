@@ -106,3 +106,4 @@ hard one. Videos: project files qwen-loop/qwen4/*-27b-xhigh-high.mp4.
 | 2026-12-06 14:53 | 081-probe-new10 | basalt | PROBED | - | 1 | 2.3 | 0 |
 | 2026-12-06 17:09 | 082-object-shoe | basalt | OBJECT DONE | - | 1 | 2.8 | 0 |
 | 2026-12-06 17:10 | 083-object-coat | basalt | OBJECT DONE | - | 1 | 0.9 | 0 |
+| 2026-12-06 17:12 | 084-object-bus | basalt | OBJECT DONE | - | 1 | 1.6 | 0 |
