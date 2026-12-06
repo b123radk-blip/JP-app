@@ -1,0 +1,13 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.8 min
+
+Done. Both commits are in, nothing pushed, working tree clean.
+
+**What I did, in the skill's four stages:**
+
+1. **Story and beats** (`plans/qwen/qplans/055-ike/plan.md`) — 池 "pond": a round pond tilted 28° toward the learner (water disc + dirt rim, one `solidProp`), a duck floating and bobbing on it, an orange fish that swims under the surface, leaps out in an arc (apex 0.3u above the water), splashes back in, and three ripple rings spread from the entry point; a startled duck drifts back and settles; loop 8 s, closes on itself. No verb template (池 is a noun), so no `Verb:` line; `Skills:` line names animate-beats, pose-a-person, read-from-the-seat, fix-a-failing-goal.
+2. **Layout** (`layout.json`) checked with `plan_check`, iterated twice. The first run caught a real trap: `G.torus(..., 0, 0.05*u, 0).rotateX(...)` translates *before* rotating, so the rim's lift became a sideways shift and sank the pond 0.05u into the ground — now rotate-flat-then-lift, rim touches ground. Also moved the fish's launch/entry inboard (its 0.42u body no longer pokes through the rim) and moved splash/rings with it.
+3. **Goals** (`goals.json`) from the checked numbers — 10 goals (pond `big` 15 / `faces` 20, duck offset-on-water, kanji visible, fish visible + up/down arc moves, duck drift + two stills). The duck's `visible` goal became an `offset` goal: the duck model is static (no skinned mesh, mesh named `base`), so the seat watcher has no entry for it by name — explained in the plan.
+4. **Code notes + checks** — kit calls with the same seconds/positions as the layout; fixed two helper misuses I found writing them (`inOut` for the fish grow-back would ramp down again before the loop end → `between`; `'inOut'` isn't a valid `timeline` ease → `'smooth'`).
+
+**Final checks:** `plan_lint: 0 errors, 5 warnings` (each warning answered in plan.md, as lint instructs); `plan_check`: **`Goals the layout can check: 14 of 14 PASS`**, no snaps, loop closes; the only faults left are the fish-in-water / fish-in-air ones the plan explicitly wants and explains. Committed as `Qwen plans 池 (task 055)` and the report as `Qwen report: 055-plan-ike` (`plans/qwen/done/055-plan-ike.md`), which also lists what could still look unnatural (linear leap arc, toy-like duck drift, ring fade).
