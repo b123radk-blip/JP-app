@@ -1,0 +1,14 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.3 min
+
+Done. Plan 062b (呼ぶ, card w1266440, scene `q-call`) is built, checked, rendered and committed — not pushed.
+
+**What I built** (`src/effects/vignettes/q-call.js` + the catalog line in `src/effects/vcat-qw.js`): the boy at (0.4, 0, 0.12) facing 40°→52° cups both hands at his mouth and tips in while five gold `voice` arcs travel from x 0.58 to 0.88 and fade; the girl at (1.12, 0, −0.28) facing 160° whips her head round at 2.4, turns her body 160°→20° by 3.3, waves twice (3.3–4.7, 5.3–6.3) with the 0.9 s sine, and he beckons at 4.2–6.0; everything is back at the start pose by 7.3 so the loop closes.
+
+**Two fixes inside the plan's own code** (both are the same fixes plan 061/q-wait documented, reported in the report):
+1. `handTo` aims in **world** space — the plan's `P()` points are effect-space, so the hands never left their sides. Added `Wp = group.localToWorld(P(...))` + `group.updateWorldMatrix` before the reaches, exactly as `q-wait.js` does. The hands then land exactly on the plan's points (measured: right hand (0.42, 0.63, 0.15) at t+2.2).
+2. `inOut`'s 5th argument is the descent **duration**, not its end time — the plan's end times (6.6, 7.2, 7.3, 4.7, 6.3) made five beats snap at the wrap. Converted to durations so each descent ends at the plan's beat time.
+
+**Checks, all passing:** `node --check` clean; `npm test` `fail 0`, `recipe check ok`; `check-piece-costs` `0 cost mismatches`; `check_goals` **20 of 20 PASS**, no snaps, no faults over the whole loop; the motion timeline matches the plan's beat table line by line; orbit + inspect renders written (`plans/qwen/renders/062b-yobu-build.jpg`, `plans/qwen/renders/062-yobu/`); seat numbers confirm the read (boy 86–88% of the kanji's height, girl 80–83% far right, arcs 25.7% at t+2.2, girl 95% visible with 5% behind the arcs as the plan says).
+
+Commits: `aeae7ad` (code + renders) and `50931cf` (report at `plans/qwen/done/062b-yobu-build.md`). Nothing left uncommitted.
