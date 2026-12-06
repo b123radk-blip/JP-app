@@ -1,0 +1,18 @@
+[
+  {"goal": "the sound waves show big", "big": "voice", "min": 5, "t": [1.6, 3.2]},
+  {"goal": "the learner sees the boy who calls", "visible": "guy2", "min": 85},
+  {"goal": "the learner sees the friend he calls to", "visible": "gal2", "min": 55},
+  {"goal": "the learner sees the word", "visible": "kanji", "min": 95},
+  {"goal": "he lifts both hands to his mouth to shout", "moves": "guy2 right hand", "dir": "up", "min": 0.08, "t": [0.9, 1.4]},
+  {"goal": "and his other hand too", "moves": "guy2 left hand", "dir": "up", "min": 0.08, "t": [0.9, 1.4]},
+  {"goal": "his hands stay cupped at his mouth while he calls", "point": "guy2 right hand", "near": [0.42, 0.63, 0.15], "within": 0.1, "t": [1.4, 3.1]},
+  {"goal": "she turns round at his call", "turns": "gal2", "min": 60, "t": [2.4, 3.3]},
+  {"goal": "she answers: her hand comes up beside her head", "moves": "gal2 right hand", "dir": "up", "min": 0.06, "t": [3.3, 3.8]},
+  {"goal": "he beckons her over: his hand comes out to chest height", "moves": "guy2 right hand", "dir": "up", "min": 0.05, "t": [4.2, 4.7]},
+  {"goal": "she waves back", "moves": "gal2 right hand", "dir": "up", "min": 0.05, "t": [5.3, 5.8]},
+  {"goal": "he never leaves his spot: his foot stays on it", "point": "guy2 right foot", "near": [0.4, 0.01, 0.12], "within": 0.12},
+  {"goal": "she never leaves her spot: her foot stays on it", "point": "gal2 right foot", "near": [1.12, 0.01, -0.28], "within": 0.12},
+  {"goal": "the two are far apart: he is calling across to her", "point": "guy2 head (middle)", "near": "gal2 head (middle)", "beyond": 0.6},
+  {"goal": "nothing passes through the boy", "clear": "guy2"},
+  {"goal": "nothing passes through the girl", "clear": "gal2"}
+]
