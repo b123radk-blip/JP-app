@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.3 min
+
+Done. Plan 070b (つける, card w1610400) is built, checked, rendered and reported — both commits made, nothing pushed.
+
+**What I built** (`src/effects/vignettes/q-switch-on.js` + the catalog line in `vcat-qw.js`): the woman (`gal3`) stands at the switch the whole loop; she pushes the red knob up (1.5–1.9), the bulb above lights yellow with a halo pop and a star burst (1.9), turns her head up, hops and nods; pushes the knob back down (3.8–4.2), the light goes out; one last glance at the dark bulb (5.0–5.9); Idle at both ends. Loop 7, no snaps.
+
+**Rounds:**
+- Round 1: 12 of 13 PASS — the `touches` goal failed because the plan's sketch passed the knob's *group-space* position to `a.grip`, which wants **world** space (the effect group carries `position.y = Y.kanji`). The hand sat 0.4u away.
+- Round 2: one fix, `group.localToWorld` on the grip centre (exactly what `q-polish.js` does) → **13 of 13 PASS**.
+
+**Checks:** `node --check` clean; `npm test` `fail 0`, recipe check ok; `check-piece-costs` `0 cost mismatches`; motion snaps `none` and every beat matches the plan's beat list within ±0.2 s; seat confirms the halo/sparkle windows and sizes; orbit and full inspect rendered to `plans/qwen/renders/070-tsukeru*`.
+
+**Inspection faults left (both meant, per the plan):** the fist's skin points inside the knob — the intended palm press (`clear: gal3` excepts the knob and PASSes; `held.jpg` shows the palm against the face, never inside); the FLOATS ABOVE at t+2.5 — the happy hop, whose feet leave the floor on purpose.
+
+Report at `plans/qwen/done/070b-tsukeru-build.md`, committed as `Qwen report: 070b-tsukeru-build.md`.
