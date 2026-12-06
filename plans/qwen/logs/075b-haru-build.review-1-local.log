@@ -1,0 +1,19 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+All numbers are in. Filling the rubric table:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 12 of 12 PASS, no faults over the whole loop (t+0…6.5) | pass |
+| Beats when the plan says? | left hand up 0.7–1.9 (plan 0.7–1.1 rise), turn 22° at 0.8–1.17, pat bump at 2.1 (plan 1.9–2.5), down 2.1–3.1, turn back 2.23–2.73 (plan →0 by 2.8), head nod 4.2–5, idle at both ends | pass (all ≤0.2 s off, right way) |
+| Moves smoothly / loops? | Snaps: none, through the wrap | pass |
+| Key thing big enough? | poster 36% of the kanji (`big` ≥15 PASS; plan expected ~35%), 46.8% of kanji height, box area 8.7% | pass |
+| Hidden? | poster 76–91% visible (girl's arm covers the rest at the press — that is the story); gal2 100%, kanji 100% | pass (rubric: key thing ≥70%) |
+| Eyes visible? | gal2 eyes 66–81% (≥60) | pass |
+| Held thing right? | no held prop; touches 0.013u ≤ 0.015 at t+1.1–2.6 | pass |
+| Code slips? | 0 errors, 0 warnings in `q-stick-up2.js` | pass |
+| Plan numbers kept? | girl (0.45,0,0.08), wall (0.88,0,-0.16), poster (0.82,0.64,-0.12), 22° turn, 0.26 rad nod, py 0.78→0.50 — all match the plan | pass |
+
+The three builder deviations are each justified by the plan itself: `group.localToWorld` (handTo aims in world space — the plan's raw point was 0.27u short; matches q-call.js's own pattern), contact z −0.075→−0.071 (the plan's own note says to pull the point toward the learner if PASSES INTO shows), and withdraw `until` 2.2→2.55 (the plan's own touches window runs to t+2.6, so its `k` was self-contradictory). The catalog `+2` instead of the plan's `+3`: the plan's own arithmetic (girl 6 + wall 1 + poster 1 = 8 = pdc+2) contradicts its `+3`, and `check-piece-costs` requires 0 mismatches, which the builder verified — the plan's number is a typo, the check is the ground truth, and `npm test` passed.
+
+{"decision": "approve", "summary": "All 12 goals PASS with no faults, no snaps, and a closed 7 s loop; beats match the plan within 0.2 s, the poster shows 76-91% visible and 36% as big as the kanji, and the hand-to-poster touch is 0.013u. The three numeric deviations (localToWorld, contact z -0.071, withdraw until 2.55) and the catalog +2 are each forced by the plan's own numbers or checks and are correctly documented.", "fixes": []}
