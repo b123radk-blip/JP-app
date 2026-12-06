@@ -1,0 +1,3 @@
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as taking a shower (浴びる): answered "taking a shower" all 2 times, choices shuffled (plans/qwen/probes/out/081-probe-new10/w1547450-q-shower2/probe-1.png)

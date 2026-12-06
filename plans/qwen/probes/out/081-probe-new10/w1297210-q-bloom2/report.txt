@@ -1,0 +1,3 @@
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as a flower blooming (咲く): answered "a flower blooming" all 2 times, choices shuffled (plans/qwen/probes/out/081-probe-new10/w1297210-q-bloom2/probe-1.png)

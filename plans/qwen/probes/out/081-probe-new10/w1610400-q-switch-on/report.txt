@@ -1,0 +1,3 @@
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  PASS the lamp lights up: answered "a light bulb turns on" all 2 times, choices shuffled (plans/qwen/probes/out/081-probe-new10/w1610400-q-switch-on/probe-1.png)

@@ -1,0 +1,3 @@
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as switching on a light (つける): answered "switching on a light" all 2 times, choices shuffled (plans/qwen/probes/out/081-probe-new10/w1610400-q-switch-on2/probe-1.png)

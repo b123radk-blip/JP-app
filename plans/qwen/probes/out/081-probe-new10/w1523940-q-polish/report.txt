@@ -1,0 +1,3 @@
+## Picture questions: 0 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  FAIL the thing on the stand reads as a shoe: asked "What is the object on the wooden stand?" with the word hidden, the model said "a box" (The objects on the stand are straight-sided brown rectangular blocks with sharp edges and flat tops, which look like boxes rather than bread, a shoe, or a stone); then "a box" (On the wooden stand there is a brown rectangular carton with a lighter flap/label panel on top, the shape of a cardboard box.); wanted "a shoe" (look at plans/qwen/probes/out/081-probe-new10/w1523940-q-polish/probe-1.png: make the shoe unmistakable from the learner's seat: its outline, its size, what it does, then run probe again)

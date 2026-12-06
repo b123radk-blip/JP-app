@@ -1,0 +1,3 @@
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  PASS water falls on her: answered "water is pouring down onto her" all 2 times, choices shuffled (plans/qwen/probes/out/081-probe-new10/w1547450-q-shower/probe-1.png)

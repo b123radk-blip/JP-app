@@ -1,0 +1,3 @@
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as calling out to someone (呼ぶ): answered "calling out to someone" all 2 times, choices shuffled (plans/qwen/probes/out/081-probe-new10/w1266440-q-call2/probe-1.png)
