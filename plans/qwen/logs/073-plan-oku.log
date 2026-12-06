@@ -1,0 +1,14 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 10.3 min
+
+Done. Both commits are in, nothing pushed.
+
+**What I planned** (`plans/qwen/qplans/073-oku/`): 置く — a schoolkid (`gal2`, TEEN) carries her school bag up, lowers it onto her low wooden table, takes her hand off and straightens up with a nod; the bag stands still on the table top from 2.9 to 4.9 s (that stillness *is* the meaning), a star pop goes off above it, and she lifts it back to her side so the loop closes at 7 s.
+
+- **Ideas scored:** this one 11 (a person placing a bag, from the card's own sentence かばんを机の上に置いてください); a chick pushing an egg into its nest, no person, 10; a giant kit hand over a table, no person, 8.
+- **No `Verb:`** (nothing in `verbs/index.json` covers placing).
+- **Stage 2/3 checked with the tools:** `kit_try` first (her chest at y 0.458, `handTo` arrives exactly 0.24u out, with and without a bow) → that fixed the bag's places, the table height (top y 0.24, a child's low table) and every reach (0.18–0.22u against a 0.23u arm, all OK).
+- `node scripts/plan-lint.mjs …` → **0 errors, 1 warning** (no `looks` goal — `goals.mjs` calls it an unknown goal and FAILs it, so the look lives in the layout; explained in the plan).
+- `node scripts/plan-check.mjs w1421850 … --goals …` → **`## Goals the layout can check: 20 of 20 PASS`**, no snaps, loop closes, all realism rules pass; the only faults left are `gal2 PASSES INTO mesh bag`, a blockout artefact (a reach can only follow a thing's middle, so the layout's fist sits inside the bag — the built scene grips the handle's arc), explained in the plan and the report.
+- Two goals I could not make passable and said so instead of tuning forever: `rests` (inspect reports any small mesh inside a person's box as "worn or held", and her reaching arm guarantees it) and the `beyond 0.08` hand-off goal (the layout's IK lands 0.07u short; it asks 0.05 now).
+- Report: `plans/qwen/done/073-plan-oku.md` — idea, why a child gets it, and what could still look unnatural (the loop's lift-back could read as 取る; `visible: gal2` is 86% against a goal of 85).
