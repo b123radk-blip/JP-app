@@ -1,0 +1,17 @@
+model qwen4 (Qwen 4 35B A3B (qwen4-local)): pi --provider qwen4-local --model qwen4-35b-a3b --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 16.2 min
+
+Task 051 complete. Both commits are in, working tree clean, nothing pushed.
+
+**Files written:**
+- `plans/qwen/qplans/051-kariru/plan.md` — the story (boy bows and asks → girl hands the book over → he hugs it to his chest → it shrinks out of his arms and grows back in hers: the whole loan of 借りる), the people/book table with measured model facts, the beat table over the 8 s loop, kit-call code notes (grips on live edge points, bows via `inOut`, the shrink/grow return), and the commit line.
+- `plans/qwen/qplans/051-kariru/goals.json` — 20 goals: all 7 `hand-over` template goals with real names/beats, plus visibility (girl ≥ 85%, boy ≥ 80% asking / ≥ 50% hugging, kanji ≥ 95%, book ≥ 70% and big), both hug touches, and the book-against-chest `offset`.
+- `plans/qwen/qplans/051-kariru/layout.json` — the checked blockout: girl (ADULT) at x 0.36, boy (KID) at x 0.75, book carried palm-to-palm with the boy's right hand under it for the hand-over and both palms on its side faces for the hug, hidden 6.85–7.45 while it returns.
+
+**Checks:**
+- `plan_lint`: **0 errors, 0 warnings**
+- `plan_check`: **20 of 20 PASS**, no snaps, no TOO FAR reach; the single remaining fault (`guy2 52% visible` during the hug) is intended and covered by an explicit ≥ 50% goal — explained in both the plan and the report.
+
+Key fixes along the way: the boy's fist mesh extends ~0.05u in the reach direction, so grips were placed by measured spread (palm under the book's right part for the hand-over, side faces for the hug); the book's path got a waypoint in front of the boy's head; and the boy's right-hand reach was chained to 3.9 s so the book is never unsupported mid-loop (which also cleared the lint's "held thing moving with no hand" rule).
+
+Report committed at `plans/qwen/done/051-plan-kariru.md` with the final Goals line and the two repair rounds.
