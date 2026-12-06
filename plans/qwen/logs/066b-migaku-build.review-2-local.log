@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+Round 2 verified against the rubric:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Loop clean | 17 of 17 PASS, whole-loop faults 0, snaps none | pass |
+| Beats on time | head tip in 1.03–1.4 / out 3.7–4.07, nod 5.5–6.2; cloth out 1.2–3.87 (strokes inside), back 4.3–4.7; spark goals 4.2–6.2 | pass |
+| Key thing big | shoe 15.5% of kanji height (goal ≥ 12), stand 21.7% | pass |
+| Hidden | girl 97–100%, kanji 100%, sparkles 100% visible over the shoe at t+5 | pass |
+| Held thing | palm-to-cloth touching at every sampled moment (21–87/475 skin points), grip r = 0.05u | pass |
+| Strokes | 3 out-and-back, legs 0.09u (the plan's own checked layout value 0.855→0.945; merged legs 0.39/0.24 as the plan's note predicted) | pass |
+| Round-1 fix (F1) | `git diff` of the round-2 commit: only the DULL/SHINE constants and comments changed, exactly the directed multiplier `0xffffff → 0xa8a094`. Sampled from the updated renders: shoe at rest RGB (97,72,54) warm medium brown vs the stand (128,101,74); polished (66,49,40) — a visible ~30% darkening of brown, not black | pass |
+| Code / cost | code check 0 errors 0 warnings; catalog line `VM(pdc('gal3') + 6, ..., ['gal3'])`; npm test passed (watcher) | pass |
+
+The loop closes (t+7.9 seat map equals t+0.5, hand still touching), no snaps through the wrap, and the shine now reads as the plan's dull→shiny brown ratio (0xa8a094's linear channels ≈ the 0x8a5a30→0x5a3418 ratios). Nothing left to fix.
+
+{"decision": "approve", "summary": "Round 2 implemented the directed colour-multiplier fix and nothing else: the shoe now renders its designed medium brown at rest (sampled RGB 97,72,54 vs the stand's 128,101,74) and darkens visibly when polished (66,49,40) instead of reading near-black. All 17 goals pass with no snaps, no faults, and every beat on time.", "fixes": []}
