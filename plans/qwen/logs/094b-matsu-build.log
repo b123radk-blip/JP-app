@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.3 min
+
+Done. Both commits are in, working tree clean, nothing pushed.
+
+## Summary
+
+**Built 094b-matsu-build** (待つ, card `w1410590`) exactly from the plan and its layout:
+
+- **`src/effects/vignettes/q-wait3.js`** — the scene: gal2 (ADULT) stands at the bus-stop sign, `Idle` + `alive` all loop; head watches the road (0.4–3.4) then the bus (3.9–6.4); watch glance (right hand to (0.26, 0.45, 0.17), head tip with `inOut`, never the kit's sine nod); the bus (`OBJECTS['bus2']`, scaled 0.72, nose leading left, `flies`) comes in 3.4–4.4 with an ease-out and small overshoot, stands at the stop, she turns 18°→42° and lifts both hands beside her face (4.6–6.4), then it drives on and the loop closes at 7.1–8.0. Road, post and tilted sign at the layout's numbers; `road.name = 'road'`, `bus.name = 'bus'`.
+- **`src/effects/vcat-qw.js`** — real catalog line `VM(pdc('gal2') + 5, ...)`; the card's recipe already matched the plan, untouched.
+
+**Two documented deviations** (both numbers inside the plan's own code, tried with `try_value` first): ADULT 0.9u instead of the cast line's "1.0u" (the layout and every measured number use ADULT), and the bus's drive-away extended from +0.07u to +1.1u so it actually leaves the frame before hiding at 7.2 (the layout's keys left it at picture x 80–92 — a visible pop; the plan's beat says "out of frame").
+
+**Results:** all 19 checks PASS (8 seat/offset + 11 motion incl. both `looks`, `moves`, `still`, `turns` goals), snaps none, 0 faults over the whole loop, `npm test` and `0 cost mismatches`. Every plan beat matches the motion timeline ±0.2 s. The two `probe` goals are left to the watcher's vision model. Report at `plans/qwen/done/094b-matsu-build.md`.
+
+What the user must check in a headset (nobody can test that from here): the bus reading as *the thing waited for* at the seat distance, and the watch-hand height on the real model.
