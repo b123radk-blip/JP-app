@@ -8,7 +8,7 @@
   "pos": ["v1", "vt"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:indoor", "vignette": { "type": "q-hang-up" } },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:indoor", "vignette": { "type": "q-hang-up2" } },
   "sentences": [
     {
       "segments": [ { "text": "コートをハンガーに" }, { "text": "掛", "reading": "か" }, { "text": "けておきなさい。" } ],

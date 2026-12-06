@@ -7,6 +7,9 @@ description: Pose a person or animal model (clips, turning, reaching, bending, s
 
 ## Order every frame
 1. `a.pose(clip, t)` FIRST (only clips listed for that model in docs/MODELS.md).
+1b. `a.alive(v, { loop, look, lookK, seed })` right after it: breath, weight shift, glances, and the head turned toward
+   `look` (a world point: what the person watches; lookK 0..1, ease it with the beat). The motion check FAILS a
+   person frozen for 1.5 s and a `looks` goal measures where the face points. Give each person its own seed.
 2. Then position and turn: `a.group.position.set(...)`, `a.group.rotation.y` (0 faces the viewer, `-Math.PI/2` faces
    left toward the kanji).
 3. Then bends and reaches: `a.turn('Abdomen'|'Torso'|'Head', ax, ay, az)` (+ax tips forward), `a.handTo`, `a.grip`,
@@ -28,3 +31,9 @@ animate-beats).
 ## When a pose fails
 `measure` the two body points the goal names at the failing moment. Move the person or target by the measured gap.
 Don't add bone turns the plan didn't ask for; report it instead.
+
+## Bodies bend like bodies
+- Elbows are hinges: the kit's reaches fold them the one way an elbow folds. The motion check FAILS an elbow folding
+  sideways or backward, folded past 155°, or a head turned more than 75° from the chest. When it fails: put the target
+  in front of the body, lower it, or turn the whole person (`a.group.rotation.y`) toward it.
+

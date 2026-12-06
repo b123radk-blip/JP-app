@@ -30,6 +30,8 @@
 // it faces you, about its own x after the turn; roll about its own z, applied first: build a thing that spins about its
 // long axis, like a key turning in a lock, with that axis along z). `pivot`: "middle" (turn about the middle of its
 // shape, e.g. a fish leaping) or [x, y, z] in u from its origin.
+// People are alive (kit a.alive: breath, weight shift, glances) unless "alive": false; a model's `looks`: [{ "at": "cup"
+// or [x, y, z], "t": [from, to] }] turns its head toward that (easing in and out over the ramp): goal `looks`.
 // Worn things: `"worn": { "by": "grandpa", "on": "eyes", "t": [[3, 5]], "out": 0.024 }` puts the thing on his eyes
 // (a.onEyes, turned with his head) inside each window, easing in from its keyed place and back out over the ramp; "on":
 // "head" with "r" (rim radius in heights) seats a hat (a.wear). Give the person before the thing. Sized from the person:
@@ -135,6 +137,17 @@ function blockout(ctx, spec, stage) {
       for (const { th, a } of list) {
         if (!a) continue;
         const [clip, s, hold] = clipAt(th, v); a.pose(clip, s, !hold);
+        // alive (kit a.alive) unless "alive": false; "looks": [{ "at": "<thing>" or [x, y, z], "t": [from, to] }] turn the
+        // head toward a thing, easing in and out over the ramp, as a built scene would
+        if (th.alive !== false) {
+          let look = null, lookK = 0;
+          for (const lk of th.looks ?? []) {
+            if (lk.t && (v < lk.t[0] || v > lk.t[1])) continue;
+            const whole = !lk.t || (lk.t[0] < 0.05 && lk.t[1] > loop - 0.05), f = whole || ramp <= 0 ? 1 : Math.min(ease((v - lk.t[0]) / ramp), ease((lk.t[1] - v) / ramp));
+            const p = new THREE.Vector3(); if (target(lk.at, p)) { look = p; lookK = f; }
+          }
+          a.alive(v, { loop, look, lookK, seed: list.indexOf(list.find((x) => x.a === a)) });
+        }
         for (const b of th.bows ?? []) {                 // a bow eases in and out over the ramp, like a built one
           if (b.t && (v < b.t[0] || v > b.t[1])) continue;
           const whole = !b.t || (b.t[0] < 0.05 && b.t[1] > loop - 0.05), f = whole || ramp <= 0 ? 1 : Math.min(ease((v - b.t[0]) / ramp), ease((b.t[1] - v) / ramp));

@@ -60,6 +60,8 @@ Register the scene in `vignettes/index.js` and its catalog entry where the plan 
 - `a.pose(clip, t)` first. Each model has its own clips (docs/MODELS.md lists them; most people have `Idle`, `Walk`,
   `Run`, `SitDown`, `Victory`, `PickUp`). Use only a clip that row lists.
 - Turn the whole person: `a.group.rotation.y` (0 faces the viewer; `-Math.PI / 2` faces left, toward the kanji).
+- Alive: `a.alive(v, { loop, look: worldPoint, lookK })` right after `pose()` every frame (breath, weight shift, glances,
+  head toward what matters). Nobody may stand frozen 1.5 s; elbows and necks must stay in a human range (motion check).
 - Reach: `a.handTo('R', worldPoint, k)`. Point in the person's own frame: `a.local(x, y, z)` (in heights, x to its
   left, z to its front).
 - Hold a thing: `a.grip('R', centre, toward, r, k)` then `a.hold(prop, 'R', group, r)` (skill `hold-a-prop`).

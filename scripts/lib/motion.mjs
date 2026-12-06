@@ -2,12 +2,13 @@
 // length and seam, the beat timeline and motion goals. Input: { tracks: [{ name, kind, flies, snaps }], samples: [{ dt,
 // row: [[id, x, y, z, qx, qy, qz, qw, scale, shown]] }] }, lengths in u, dt in seconds after the last stroke.
 import { realism, realGoal, REAL_GOAL } from './realism.mjs';
+import { bodyRules, looksGoal, BODY_GOAL } from './body.mjs';
 const r2 = (v) => Math.round(v * 100) / 100, r1 = (v) => Math.round(v * 10) / 10;
 const lc = (s) => String(s).toLowerCase();
 const angle = (a, b) => { const d = Math.abs(a[3] * b[3] + a[4] * b[4] + a[5] * b[5] + a[6] * b[6]); return 2 * Math.acos(Math.min(1, d)) * 180 / Math.PI; };
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 const HEX = /(^|\/)#[0-9a-f]{6}$/;
-export const MOTION_GOAL = (g) => g && (g.moves != null || g.turns != null || g.still != null || REAL_GOAL(g));
+export const MOTION_GOAL = (g) => g && (g.moves != null || g.turns != null || g.still != null || REAL_GOAL(g) || BODY_GOAL(g));
 
 // per track: a list as long as the samples, each [x, y, z, qx, qy, qz, qw, scale] or null (absent or hidden)
 function series(r) {
@@ -178,6 +179,7 @@ export function analyse(r, { loop = null, maxLoop = 12, goals = [], step = 1 / 3
     return ids.find((k) => lc(T[k].name) === n) ?? ids.find((k) => T[k].kind === 'bone' && lc(T[k].name).endsWith(` ${n}`)) ?? ids.find((k) => lc(T[k].name).includes(n));
   };
   for (const g of mg) {
+    if (BODY_GOAL(g)) { res.push(looksGoal(g, r, S, T, dts, find, at)); continue; }
     const name = g.moves ?? g.turns ?? g.still ?? g.tilt ?? g.strokes ?? g.in, k = find(name), label = `${g.goal ?? JSON.stringify(g)}${g.t ? ` (t+${g.t[0]} to t+${g.t[1]})` : ''}`;
     if (!g.t) { res.push([false, label, 'a motion goal needs "t": [from, to]']); continue; }
     if (REAL_GOAL(g)) { res.push(realGoal(g, T, S, dts, find, at, B)); continue; }
@@ -203,6 +205,7 @@ export function analyse(r, { loop = null, maxLoop = 12, goals = [], step = 1 / 3
   if (goals.length) {
     const real = realism(T, S, B, dts, { step, from, to });
     res.unshift(...real.res);
+    res.unshift(...bodyRules(r, S, T, dts, { from, to }));
     res.unshift([!uniqueSnaps.length, 'moves smoothly: no snaps, the loop ends where it starts', uniqueSnaps.length ? `${uniqueSnaps.length} snap${uniqueSnaps.length > 1 ? 's' : ''} (listed above)` : 'no snaps']);
     out.push(`## Motion goals: ${res.filter((x) => x[0]).length} of ${res.length} PASS`, '', ...res.map(([ok, l, w]) => `  ${ok ? 'PASS' : 'FAIL'} ${l}: ${w}`), '');
   }

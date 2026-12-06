@@ -8,7 +8,7 @@
   "pos": ["v1", "vt"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:indoor", "vignette": { "type": "q-shower" } },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:indoor", "vignette": { "type": "q-shower2" } },
   "sentences": [
     {
       "segments": [ { "text": "さっとシャワーを" }, { "text": "浴", "reading": "あ" }, { "text": "びた。" } ],

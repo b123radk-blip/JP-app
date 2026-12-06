@@ -42,6 +42,9 @@ export function actor(name, h, { tint = SKIN } = {}) {
   // the head's rest turn in the actor's frame (landmarks on the head follow it from there)
   const headRest = new THREE.Quaternion();
   if (ok) { refresh(); bones.Head.getWorldQuaternion(headRest).premultiply(g.getWorldQuaternion(qa).invert()); }
+  // the way each elbow folds, in its upper arm's own frame: at rest (arms down, palms in) the forearm folds forward
+  const fold = {};
+  if (ok) for (const sd of ['R', 'L']) fold[sd] = axis(0, 0, 1).clone().applyQuaternion(bones[`UpperArm${sd}`].getWorldQuaternion(new THREE.Quaternion()).invert());
   // the head's turn since its rest pose, in world space (nods, shakes, bows, the actor's own turn excluded)
   const headTurn = (out) => { const rest = q3.copy(g.getWorldQuaternion(qa)).multiply(headRest); return bones.Head.getWorldQuaternion(out).multiply(rest.invert()); };
 
@@ -77,6 +80,14 @@ export function actor(name, h, { tint = SKIN } = {}) {
       const cosA = (la * la + dist * dist - lb * lb) / (2 * la * dist), sinA = Math.sqrt(Math.max(0, 1 - cosA * cosA));
       const Ew = S.clone().add(n.clone().multiplyScalar(la * cosA)).add(pole.multiplyScalar(la * sinA));
       aim(up, v2.copy(E).sub(S), v3.copy(Ew).sub(S));
+      // a real elbow is a hinge: roll the upper arm about itself so its forearm folds the way an elbow can (never sideways
+      // or backward), toward where the hand must go
+      const ua = Ew.clone().sub(S).normalize(), want = S.clone().add(d).sub(Ew);
+      want.addScaledVector(ua, -want.dot(ua));
+      if (want.lengthSq() > 1e-10) {
+        const cur = fold[side].clone().applyQuaternion(up.getWorldQuaternion(q2)); cur.addScaledVector(ua, -cur.dot(ua));
+        if (cur.lengthSq() > 1e-10) turnWorld(up, q1.setFromAxisAngle(ua, Math.atan2(ua.dot(new THREE.Vector3().crossVectors(cur, want)), cur.dot(want))));
+      }
       lo.getWorldPosition(E); fist.getWorldPosition(W);
       aim(lo, v2.copy(W).sub(E), v3.copy(S).add(d).sub(E));
       if (k < 1) { up.quaternion.slerpQuaternions(s0, up.quaternion.clone(), k); lo.quaternion.slerpQuaternions(l0, lo.quaternion.clone(), k); }
@@ -116,7 +127,8 @@ export function actor(name, h, { tint = SKIN } = {}) {
       const p = a.palm(side, new THREE.Vector3()), d = toward.clone();
       p.addScaledVector(f, -p.dot(f)); d.addScaledVector(f, -d.dot(f));
       if (p.lengthSq() < 1e-8 || d.lengthSq() < 1e-8) return;
-      const ang = Math.atan2(f.dot(v2.crossVectors(p, d)), p.dot(d)) * k;
+      // (a forearm and wrist turn about 100° each way from the rest, palm-in, at most)
+      const ang = THREE.MathUtils.clamp(Math.atan2(f.dot(v2.crossVectors(p, d)), p.dot(d)), -1.75, 1.75) * k;
       turnWorld(lo, q1.setFromAxisAngle(f, ang / 2)); turnWorld(fist, q1.setFromAxisAngle(f, ang / 2));
       refresh();
     },
@@ -208,6 +220,25 @@ export function actor(name, h, { tint = SKIN } = {}) {
       a.handTo('R', a.local(-apart / 2, y, z), k); a.handTo('L', a.local(apart / 2, y, z), k);
     },
     // bow (お辞儀): the back and head tip forward; hands stay at the sides
+    // alive: what a living person does all the time, on top of any clip: breathes (the chest rises and falls), shifts
+    // weight (the hips sway), glances about, and LOOKS at what matters: look = a world point (the cup she sets down, the
+    // friend he calls) turns the head (and a little of the chest) toward it, up to 70° aside and 35° up or down, amount
+    // lookK (0..1: ease it in and out with the beat). loop: the scene's loop (every sway repeats a whole number of times
+    // in it, so the loop closes); seed: a different rhythm per person. Call it right after pose(), before bows, reaches
+    // and grips (they start from where it leaves the body), and before onEyes / wear.
+    alive(t, { loop = 8, look = null, lookK = 1, seed = 0, k = 1 } = {}) {
+      if (!ok || k <= 0) return;
+      const w = (period, ph = 0) => Math.sin(2 * Math.PI * (t / (loop / Math.max(1, Math.round(loop / period))) + ph + seed * 0.37));
+      a.turn('Torso', 0.035 * k * w(3.2));                                   // a breath
+      a.turn('Hips', 0, 0.04 * k * w(loop, 0.25), 0.035 * k * w(loop / 2, 0.1));   // weight from foot to foot
+      const free = look ? 1 - lookK : 1;
+      a.turn('Head', 0.05 * k * w(5.3, 0.6) * free, 0.14 * k * w(loop / 1.5, 0.3) * free);   // glances
+      if (look && lookK > 0) {
+        const hp = bones.Head.getWorldPosition(new THREE.Vector3()), d = look.clone().sub(hp).applyQuaternion(g.getWorldQuaternion(qa).invert());
+        const yaw = THREE.MathUtils.clamp(Math.atan2(d.x, d.z), -1.22, 1.22), pitch = THREE.MathUtils.clamp(-Math.atan2(d.y, Math.hypot(d.x, d.z)), -0.6, 0.6);
+        a.turn('Torso', 0, 0.25 * yaw * lookK); a.turn('Head', pitch * lookK, 0.75 * yaw * lookK);
+      }
+    },
     bow(k) { a.turn('Abdomen', 0.55 * k); a.turn('Torso', 0.4 * k); a.turn('Head', 0.2 * k); },
     nod(k, t = 0) { a.turn('Head', 0.28 * k * Math.max(0, Math.sin(t * 7))); },
     shake(k, t = 0) { a.turn('Head', 0, 0.45 * k * Math.sin(t * 9)); },

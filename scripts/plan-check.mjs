@@ -85,7 +85,7 @@ if (sizes.reach.length) out.push('## The reaches (in the middle of each window: 
 const madeNames = (code) => (typeof code === 'string' ? [...code.matchAll(/\.name\s*=\s*['"`]([^'"`]+)['"`]/g)].map((m) => m[1]).concat(/spectacles\(/.test(code) ? ['glasses', 'lensL', 'lensR', 'rims', 'hingeL', 'hingeR', 'arms'] : []) : []);
 const names = things.flatMap((t) => [t.name, t.model, ...madeNames(t.make)].filter(Boolean).map((n) => n.toLowerCase()));
 // inspect, motion, seat and the learner's view run at the same time (about the slowest one instead of their sum)
-const MOTION = (g) => g.moves != null || g.turns != null || g.still != null || g.tilt != null || g.strokes != null || g.in != null;
+const MOTION = (g) => g.moves != null || g.turns != null || g.still != null || g.tilt != null || g.strokes != null || g.in != null || g.looks != null;
 const SEAT = (g) => g.sees != null || g.apart != null || g.spread != null || g.under != null || g.touches != null;
 const goalsList = goalsFile ? JSON.parse(readFileSync(goalsFile, 'utf8')) : [];
 writeFileSync(`${OUT}/look-recipes.json`, JSON.stringify({ [`${id}~plan`]: effect }));
@@ -103,7 +103,7 @@ if (goalsFile) {
   const mo = moRun, se = seRun;
   const all = [...lines, ...(mo.stdout ?? '').split('\n'), ...(se?.stdout ?? '').split('\n')].filter((l) => /^ {2}(PASS|FAIL) /.test(l));
   const lineOf = (g) => all.find((l) => l.slice(7).startsWith(`${g.goal}:`) || l.slice(7).startsWith(`${g.goal} (t+`));
-  const refs = (g) => [g.point, g.near, g.offset, g.from, g.visible, g.big, g.faces, g.rests, g.on, g.fits, g.clear, g.count, g.moves, g.turns, g.still, g.tilt, g.strokes, g.in, g.of, g.sees, g.touches, g.by, ...[g.apart ?? []].flat()]
+  const refs = (g) => [g.point, g.near, g.offset, g.from, g.visible, g.big, g.faces, g.rests, g.on, g.fits, g.clear, g.count, g.moves, g.turns, g.still, g.tilt, g.strokes, g.in, g.of, g.sees, g.touches, g.by, g.looks, g.at, ...[g.apart ?? []].flat()]
     .filter((x) => typeof x === 'string' && !['kanji', 'ground'].includes(x.toLowerCase())).map((x) => x.toLowerCase().split(' ')[0]);
   const missing = (g) => refs(g).filter((n) => !names.some((m) => m === n || m.includes(n) || n.includes(m)));
   let pass = 0, fail = 0, later = 0;

@@ -92,7 +92,34 @@ export async function track({ times }) {
     const byId = new Map(row.map((r) => [r[0], r])), sum = new Map();
     for (const r of row) { const tr = tracks[r[0]]; if (tr.kind === 'bit' && tr.parent != null) { const a = sum.get(tr.parent) ?? [0, 0, 0, 0]; a[0] += r[1]; a[1] += r[2]; a[2] += r[3]; a[3]++; sum.set(tr.parent, a); } }
     for (const [h, a] of sum) { const r = byId.get(h); if (r) { r[1] = +(a[0] / a[3]).toFixed(4); r[2] = +(a[1] / a[3]).toFixed(4); r[3] = +(a[2] / a[3]).toFixed(4); } }
-    samples.push({ t, row });
+    // the people's joints (scripts/lib/body.mjs): each elbow's bend and how far it folds off the way an elbow can (the
+    // forearm folds toward the front of the upper arm as in the bind pose: arms down, palms in), the neck's turn against
+    // the chest, and where the head faces (a unit vector in the scene's axes)
+    const body = [];
+    for (const x of parts(holder)) {
+      if (x.kind !== 'body' || !x.o.userData.model) continue;
+      const bone = {}; let sk = null; x.o.traverse((b) => { if (b.name) bone[b.name] ??= b; if (b.isSkinnedMesh && !sk) sk = b; });
+      if (!sk || !bone.Head || !bone.UpperArmR) continue;
+      const gq = x.o.getWorldQuaternion(Q()), fwd = V().set(0, 0, 1).applyQuaternion(gq);
+      const bindQ = (b) => { const i = sk.skeleton.bones.indexOf(b); if (i < 0) return null; const m = sk.skeleton.boneInverses[i].clone().invert().premultiply(sk.matrixWorld); const qq = Q(); m.decompose(V(), qq, V()); return qq; };
+      const P = (b) => b.getWorldPosition(V()), WQ = (b) => b.getWorldQuaternion(Q());
+      const arm = (sd) => {
+        const up = bone[`UpperArm${sd}`], lo = bone[`LowerArm${sd}`], fi = bone[`Fist${sd}`]; if (!up || !lo || !fi) return null;
+        const S0 = P(up), E0 = P(lo), W0 = P(fi), ua = E0.clone().sub(S0).normalize(), fa = W0.clone().sub(E0).normalize();
+        const bend = Math.acos(Math.max(-1, Math.min(1, ua.dot(fa)))) * 180 / Math.PI;
+        const bq = bindQ(up); if (!bq) return [Math.round(bend), 0];
+        const foldL = fwd.clone().applyQuaternion(bq.clone().invert()), fold = foldL.applyQuaternion(WQ(up)); fold.addScaledVector(ua, -fold.dot(ua));
+        const bd = fa.clone().addScaledVector(ua, -fa.dot(ua));
+        const off = fold.lengthSq() < 1e-8 || bd.lengthSq() < 1e-8 ? 0 : Math.acos(Math.max(-1, Math.min(1, fold.normalize().dot(bd.normalize())))) * 180 / Math.PI;
+        return [Math.round(bend), Math.round(off)];
+      };
+      const hb = bindQ(bone.Head), hf = hb ? fwd.clone().applyQuaternion(hb.clone().invert()).applyQuaternion(WQ(bone.Head)) : fwd.clone();
+      const chest = bone.Torso ?? bone.Abdomen, cb = chest && bindQ(chest), cf = cb ? fwd.clone().applyQuaternion(cb.clone().invert()).applyQuaternion(WQ(chest)) : fwd.clone();
+      const neck = Math.round(Math.acos(Math.max(-1, Math.min(1, hf.clone().normalize().dot(cf.clone().normalize())))) * 180 / Math.PI);
+      const hp = P(bone.Head);
+      body.push({ id: tracks.get(x.o), who: x.name, R: arm('R'), L: arm('L'), neck, head: [(hp.x - origin.x) / u, (hp.y - origin.y) / u, (hp.z - origin.z) / u].map((v) => +v.toFixed(4)), face: hf.normalize().toArray().map((v) => +v.toFixed(3)) });
+    }
+    samples.push({ t, row, body });
   }
   const info = [...Array(tracks.size).keys()].map((i) => tracks[i]);
   const loop = kit.scene.getObjectByName('vignette')?.userData.inspect?.loop ?? null;   // what the scene passed to acts()

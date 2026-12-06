@@ -8,7 +8,7 @@
   "pos": ["v5t", "vt", "vi"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:dusk", "vignette": { "type": "q-wait" } },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:dusk", "vignette": { "type": "q-wait2" } },
   "sentences": [
     {
       "segments": [ { "text": "しばらく" }, { "text": "電話", "reading": "でんわ" }, { "text": "を" }, { "text": "切", "reading": "き" }, { "text": "らずにお" }, { "text": "待", "reading": "ま", "base": "ま", "dict": true }, { "text": "ちください。" } ],

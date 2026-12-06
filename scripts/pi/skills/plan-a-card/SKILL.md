@@ -11,13 +11,26 @@ Work in 4 stages. Finish each stage's check before you start the next.
 that times out with no plan.md is lost. **Don't grind:** if one goal still fails after 4 tries of the same kind,
 stop tuning it: say in plan.md what fails and why, and go on (a builder or Opus settles it).
 
-## Stage 1: story and beats (plan.md)
+## Stage 1: ideas, then story and beats (plan.md)
+- **Three ideas first** (a section `## Ideas` in plan.md): three really different ways to show the meaning, and **at
+  least one with no person** (an animal, an object or nature doing it: a cat waiting by its empty bowl, a kettle that
+  boils, a flower opening). Score each 0-3 on: *instant* (a child gets it at a glance), *story* (something changes: a
+  start, a turn, a payoff), *life* (someone or something reacts: a jump, a wag, a glance, a smile), *new* (not a person
+  standing and doing the plain action). Write the scores and pick the highest total; say why in one line.
+- **Payoff:** a line `Payoff: <second>: <what happens>`: the moment the meaning lands (the bus finally comes and he
+  jumps; the light comes on and the cat blinks). Something reacts to it.
 - **Child test, one sentence:** what is on screen *is* the meaning (glasses on his face, dust onto the pan).
 - **Verb:** read `plans/qwen/verbs/index.json`. If the card matches a verb (sweep, hand-over, wear-face, wear-head,
   unlock-open, leap, eat-drink), write `Verb: <verb>` (several: `Verb: a, b`) and plan to meet **every** goal of its
   template. If the scene can't meet one, change the scene.
 - **Beat table:** seconds, who does what, where each moving thing is at the end of each beat.
   - Rest at most 1-1.5 s; the action fills the rest of the loop.
+  - **Alive:** every person calls `a.alive(v, { loop, look, lookK })` right after `pose()` (breath, weight shift,
+    glances; nobody stands frozen 1.5 s: the motion check fails it). Say in the beats what each person LOOKS at
+    (the cup going down, the friend, the bus): layout `"looks": [{ "at": "cup", "t": [a, b] }]` and a `looks` goal.
+    Animals too: a tail, an ear, a head that turns toward what happens.
+  - **Bodies:** elbows fold one way and necks turn about 75° at most (the motion check measures them): reach in front
+    of the body; turn the body toward a thing behind it instead of twisting the arm.
   - Every moved or turned thing is back at its t = 0 place and pose by the loop's end. A thing that cannot come back
     (pushed dust, a diving fish) shrinks to nothing and grows back during the rest.
 
@@ -47,6 +60,7 @@ Run `plan_check` (card, layout, goals) after every change. Fix every FAIL, TOO F
 | Timing of a hand goal | from the reach's start + 0.4 s to the reach's end |
 | No fist inside a thing | `{ "clear": "<who>" }` over the whole loop (no `t`) |
 | Over the eyes / on the head | `{ "sees": "<who> eyes", "min": 60 }` / `{ "fits": "<hat>", "on": "<who>", "min": 90 }` |
+| Someone watches the action | `{ "looks": "<who>", "at": "<thing>", "t": [a, b], "max": 30 }` |
 | A top that must show | `{ "faces": "<thing>", "min": 20 }` |
 | Something rests on a surface | `rests` allows 0.02u: start it 0.01u into the surface, keep all bobbing under 0.025u |
 Copy the verb template's goals with your names and beats. Every name a goal uses appears in plan.md as the mesh's
