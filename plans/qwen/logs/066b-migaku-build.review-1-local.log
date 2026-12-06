@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+Checked against the rubric table, with the real numbers:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Loop clean | 17 of 17 PASS, whole-loop faults 0, snaps none | pass |
+| Beats on time | head down 1.03–1.4, up 3.7–4.07, nod 5.5–6.2; cloth out 1.2–3.87, back 4.3–4.7; spark goals 4.2–6.2 | pass |
+| Key thing big | shoe 14–15.5% of kanji height (goal ≥ 12), stand 21.7% | pass |
+| Hidden | girl 97–100%, kanji 100%; shoe 87–88% shows mid-rub, stand 100%, cloth 74–75% (her own hand, by design) | pass |
+| Held thing | palm-to-cloth touching at all moments (21–64/475 points), grip r = 0.05u = half the cloth's width | pass |
+| Strokes | 3 out-and-back, legs 0.09u (layout's own 0.855→0.945, not the plan text's 0.935 — the builder's reason checks out against `plans/qwen/qplans/066-migaku/layout.json`) | pass |
+| Code / cost | code check 0 errors 0 warnings; `check-piece-costs vignette ^q-polish$` → 718 recipes, 0 mismatches | pass |
+| Plan colours kept | **no** — the shoe renders near-black | fail |
+
+The one measured departure: `solidProp`'s material is `vertexColors: true` with `color` multiplying it, so `shoe.material.color` = dull `0x8a5a30` squares the heel/toe vertex colour. Sampled from the learner renders: shoe pixels at rest average RGB (61, 41, 39) against the stand's (129, 104, 79), and after "polishing" (46, 35, 37) — albedo ≈ `#481a03` dull, `#2d0c01` shiny. The card's key prop reads as a black shoe, not the plan's brown, and the shine step is a darkening of an already-black base. `try_value` with a white→tint multiplier keeps 17 of 17 PASS and 0 faults, so the fix is safe.
+
+{"decision": "fix", "summary": "Every check passes (17 of 17, no snaps, no faults, beats on time) and the build follows the plan, including its checked 0.945 stroke amplitude. One measured visual defect: the shoe's material colour multiplies solidProp's vertex colours, so the plan's brown shoe renders near-black and its dull→shiny step is a darkening of black.", "fixes": [{"id": "F1", "where": "src/effects/vignettes/q-polish.js — the DULL/SHINE constants and the `shoe.material.color.lerpColors(...)` line in step(t)", "problem": "kitMaterial sets color 0xffffff with vertexColors true, so the material colour multiplies the heel/toe vertex colour 0x8a5a30: albedo becomes 0x8a5a30² ≈ #481a03 at rest and #2d0c01 when 'shiny'. Sampled from plans/qwen/renders/066-migaku/t0.5-learner.jpg and t5-learner.jpg in the shoe's box (x 74-81%, y 38-41%): RGB (61,41,39) at rest and (46,35,37) polished, against the stand's (129,104,79) — the plan's 'big brown shoe' reads black, and the shine step is only a darkening of black.", "change": "Make the lerp a multiplier on the vertex colours instead of a second colour: `const DULL = new THREE.Color(0xffffff), SHINE = new THREE.Color(0xa8a094);` and keep the same `lerpColors(DULL, SHINE, between(v,3.9,4.4) * (1 - between(v,6.6,7.4)))`. 0xa8a094's linear channels (0.40/0.35/0.30) are exactly the plan's dull→shine ratios, so at rest the shoe shows its designed 0x8a5a30 brown and at shine it darkens to the plan's 0x5a3418; the vertex colours stay untouched, so the rests/colour reading is unchanged. Verified with try_value: still 17 of 17 PASS, 0 faults, no snaps."}]}
