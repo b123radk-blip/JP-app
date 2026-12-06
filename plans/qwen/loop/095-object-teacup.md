@@ -103,3 +103,4 @@ opts {"steam":1}: 9.2% of the look changes
 ```
 ```
 picture question: no result (exit 2)
+## Outcome: NOT DONE: 2 problems after 3 rounds (3.6 min, 0 Opus calls)

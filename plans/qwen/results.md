@@ -123,3 +123,4 @@ hard one. Videos: project files qwen-loop/qwen4/*-27b-xhigh-high.mp4.
 | 2026-12-06 20:22 | 093b-abiru-build | basalt | NEEDS OPUS | 17/17 | 4 | 61.9 | 0 |
 | 2026-12-06 20:52 | 094b-matsu-build | basalt | APPROVED by local basalt | 21/21 | 3 | 8.7 | 0 |
 | 2026-12-06 21:06 | 093c-abiru-build | basalt | APPROVED by local basalt | 17/17 | 1 | 9.5 | 0 |
+| 2026-12-06 21:36 | 095-object-teacup | basalt | NOT DONE | - | 1 | 3.6 | 0 |
