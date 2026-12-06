@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 9.1 min
+
+All done. Here's a summary of round 4:
+
+**Problem:** The "nothing passes through the girl" goal was FAIL at every moment (56–165 skin points inside the shower column's dark mesh bounding box). The girl standing under the shower head meant her body was always inside the column's bbox (which spans from the base plate far right to the head band/holes above her).
+
+**Fixes applied to `src/effects/vignettes/q-shower3.js`:**
+1. Moved the girl left (x 0.47 → 0.20) — outside the dark mesh bbox
+2. Moved the pipe right (x 0.75 → 0.95) — shifts the head band further right, clear of the girl
+3. Moved rise hand targets forward in z (0.09/0.1 → 0.14/0.15) and lower (y 0.86 → 0.8) — keeps hands out of the eyes' sight line
+4. Moved wash/wring hand targets left (R 0.42→0.35, L 0.59→0.45) — clear of the band
+5. Shortened k3 wash window (`4.3, 0.4` → `4.0, 0.3`) — hands release by t+4.3, avoiding the t+4.5 fist-through-band hit
+
+**Result:** All 15 goals PASS (was 14/15). Only remaining fault is the pre-existing FLOATS artifact (library object bbox issue, not fixable without editing the object).
