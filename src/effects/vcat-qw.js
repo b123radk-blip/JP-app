@@ -17,7 +17,7 @@ export const QW = {
   'q-pond-qp': VM(pdc('fishOrange') + 12, '池 (fishOrange, duck): a round pond tilted toward you; a duck floats and bobs on it, an orange fish leaps out of the water in an arc and splashes back in, and rings of ripples spread', ['fishOrange', 'duck']),
   'q-sweep': VM(pdc('guy2') + 5, '掃除 (guy2): a man sweeps a little pile of dust across the floor with a broom held in both hands, stroke by stroke, into a dustpan', ['guy2']),
   'q-borrow': VM(pdc('gal2', 'guy2') + 2, '借りる (gal2, guy2): a boy asks with open hands; a girl holds out her red book, he takes it from her hand, hugs it to his chest and bows his thanks', ['gal2', 'guy2']),
-  'q-wait': VM(1, '待つ: (a stub until Qwen builds it from its plan 061; the builder writes the real line)', []),
+  'q-wait': VM(pdc('guy2') + 6, '待つ (guy2): a schoolkid waits at a bus stop — a pole with a blue sign carrying a white bus — beside a strip of road; he looks up the road with his hand at his brow, shrugs with both hands out, and at last turns fast and lifts his hand: the bus is coming', ['guy2']),
   'q-call': VM(1, '呼ぶ: (a stub until Qwen builds it from its plan 062; the builder writes the real line)', []),
   'q-put-down': VM(1, '置く: (a stub until Qwen builds it from its plan 063; the builder writes the real line)', []),
   'q-photo': VM(1, '撮る: (a stub until Qwen builds it from its plan 064; the builder writes the real line)', []),

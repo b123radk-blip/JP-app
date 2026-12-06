@@ -1,0 +1,216 @@
+# Inspection of card w1410590
+
+## Goals: 6 of 6 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the bus-stop sign shows big: 19 moments, e.g. t+0: shows 39% as big as the kanji (needs ≥ 12)
+  PASS the white bus mark on the board shows too: 19 moments, e.g. t+0: shows 6% as big as the kanji (needs ≥ 5)
+  PASS the learner sees the boy: 19 moments, e.g. t+0: 97% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 19 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS he never leaves the stop: his hips stay within 0.12u of where he waits: 19 moments, e.g. t+0: 0.07u apart (needs ≤ 0.12)
+  PASS nothing passes through the boy (hands at his brow and out, never in him): 19 moments, e.g. t+0: nothing passes into it
+
+## The whole loop, every 0.5 s from t+0 to t+7.5 (numbers only; the T ids differ from moment to moment)
+
+  no measured faults at any moment
+
+## t+0.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh post (grey #6a7280): size 0.04 x 0.74 x 0.04, centre [0.38, 0.37, 0], bottom 0, top 0.74
+  T2 mesh sign (blue #2f6fd0): size 0.28 x 0.28 x 0.04, centre [0.38, 0.87, 0], bottom 0.73, top 1.01
+  T3 mesh busMark (white #f2f4f8): size 0.21 x 0.13 x 0.01, centre [0.38, 0.86, 0.03], bottom 0.79, top 0.92
+  T4 mesh busGlass (black #1b2430): size 0.18 x 0.03 x 0.01, centre [0.38, 0.9, 0.04], bottom 0.88, top 0.92
+  T5 mesh road (dark brown #59616b): size 0.82 x 0.02 x 0.3, centre [0.71, 0.01, 0.25], bottom 0, top 0.02
+  T6 mesh roadLine (white #f2f4f8): size 0.67 x 0.01 x 0.03, centre [0.71, 0.03, 0.25], bottom 0.02, top 0.03
+  T7 model guy2: size 0.32 x 0.78 x 0.26, centre [0.74, 0.39, -0.1], bottom 0, top 0.78
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh post (grey #6a7280): touches the ground line (bottom of the kanji)
+  T2 mesh sign (blue #2f6fd0): touches T1 mesh post (grey #6a7280)
+  T3 mesh busMark (white #f2f4f8): is high in the air above the ground line (bottom of the kanji) (gap 0.79u)
+  T4 mesh busGlass (black #1b2430): is high in the air above the ground line (bottom of the kanji) (gap 0.88u)
+  T5 mesh road (dark brown #59616b): touches the ground line (bottom of the kanji)
+  T6 mesh roadLine (white #f2f4f8): touches T5 mesh road (dark brown #59616b)
+  T7 model guy2: touches the ground line (bottom of the kanji)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T7 model guy2 right hand at [0.61,0.22,-0.09]: nearest own body part right knee 0.11u away; nearest other thing T1 mesh post (grey #6a7280) 0.22u away
+  T7 model guy2 left hand at [0.86,0.23,-0.09]: nearest own body part left knee 0.12u away; nearest other thing T5 mesh road (dark brown #59616b) 0.28u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T7 model guy2: 97% visible (3% behind other things (props, labels)); shows 56% as big as the kanji
+  the busMark (1 piece): 80% visible (20% behind the sign); shows 6% as big as the kanji; its top turned -12° toward you (0 = edge-on, 90 = facing you)
+  the sign (1 piece): 99% visible (1% behind other things (props, labels)); shows 39% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+1.6 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh post (grey #6a7280): size 0.04 x 0.74 x 0.04, centre [0.38, 0.37, 0], bottom 0, top 0.74
+  T2 mesh sign (blue #2f6fd0): size 0.28 x 0.28 x 0.04, centre [0.38, 0.87, 0], bottom 0.73, top 1.01
+  T3 mesh busMark (white #f2f4f8): size 0.21 x 0.13 x 0.01, centre [0.38, 0.86, 0.03], bottom 0.79, top 0.92
+  T4 mesh busGlass (black #1b2430): size 0.18 x 0.03 x 0.01, centre [0.38, 0.9, 0.04], bottom 0.88, top 0.92
+  T5 mesh road (dark brown #59616b): size 0.82 x 0.02 x 0.3, centre [0.71, 0.01, 0.25], bottom 0, top 0.02
+  T6 mesh roadLine (white #f2f4f8): size 0.67 x 0.01 x 0.03, centre [0.71, 0.03, 0.25], bottom 0.02, top 0.03
+  T7 model guy2: size 0.31 x 0.79 x 0.29, centre [0.68, 0.39, -0.09], bottom 0, top 0.79
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh post (grey #6a7280): touches the ground line (bottom of the kanji)
+  T2 mesh sign (blue #2f6fd0): touches T1 mesh post (grey #6a7280)
+  T3 mesh busMark (white #f2f4f8): is high in the air above the ground line (bottom of the kanji) (gap 0.79u)
+  T4 mesh busGlass (black #1b2430): is high in the air above the ground line (bottom of the kanji) (gap 0.88u)
+  T5 mesh road (dark brown #59616b): touches the ground line (bottom of the kanji)
+  T6 mesh roadLine (white #f2f4f8): touches T5 mesh road (dark brown #59616b)
+  T7 model guy2: touches the ground line (bottom of the kanji)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T7 model guy2 right hand at [0.59,0.23,-0.01]: nearest own body part right knee 0.11u away; nearest other thing T1 mesh post (grey #6a7280) 0.19u away
+  T7 model guy2 left hand at [0.79,0.62,0]: nearest own body part eyes 0.05u away; nearest other thing T2 mesh sign (blue #2f6fd0) 0.29u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T7 model guy2: 97% visible (3% behind other things (props, labels)); shows 52% as big as the kanji
+  the busMark (1 piece): 80% visible (20% behind the sign); shows 6% as big as the kanji; its top turned -12° toward you (0 = edge-on, 90 = facing you)
+  the sign (1 piece): 99% visible (1% behind other things (props, labels)); shows 39% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+4 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh post (grey #6a7280): size 0.04 x 0.74 x 0.04, centre [0.38, 0.37, 0], bottom 0, top 0.74
+  T2 mesh sign (blue #2f6fd0): size 0.28 x 0.28 x 0.04, centre [0.38, 0.87, 0], bottom 0.73, top 1.01
+  T3 mesh busMark (white #f2f4f8): size 0.21 x 0.13 x 0.01, centre [0.38, 0.86, 0.03], bottom 0.79, top 0.92
+  T4 mesh busGlass (black #1b2430): size 0.18 x 0.03 x 0.01, centre [0.38, 0.9, 0.04], bottom 0.88, top 0.92
+  T5 mesh road (dark brown #59616b): size 0.82 x 0.02 x 0.3, centre [0.71, 0.01, 0.25], bottom 0, top 0.02
+  T6 mesh roadLine (white #f2f4f8): size 0.67 x 0.01 x 0.03, centre [0.71, 0.03, 0.25], bottom 0.02, top 0.03
+  T7 model guy2: size 0.28 x 0.78 x 0.28, centre [0.68, 0.39, -0.08], bottom 0, top 0.78
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh post (grey #6a7280): touches the ground line (bottom of the kanji)
+  T2 mesh sign (blue #2f6fd0): touches T1 mesh post (grey #6a7280)
+  T3 mesh busMark (white #f2f4f8): is high in the air above the ground line (bottom of the kanji) (gap 0.79u)
+  T4 mesh busGlass (black #1b2430): is high in the air above the ground line (bottom of the kanji) (gap 0.88u)
+  T5 mesh road (dark brown #59616b): touches the ground line (bottom of the kanji)
+  T6 mesh roadLine (white #f2f4f8): touches T5 mesh road (dark brown #59616b)
+  T7 model guy2: touches the ground line (bottom of the kanji)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T7 model guy2 right hand at [0.6,0.22,0.01]: nearest own body part hips 0.13u away; nearest other thing T1 mesh post (grey #6a7280) 0.2u away
+  T7 model guy2 left hand at [0.77,0.22,-0.16]: nearest own body part left knee 0.12u away; nearest other thing T5 mesh road (dark brown #59616b) 0.33u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T7 model guy2: 98% visible (2% behind other things (props, labels)); shows 47% as big as the kanji
+  the busMark (1 piece): 80% visible (20% behind the sign); shows 6% as big as the kanji; its top turned -12° toward you (0 = edge-on, 90 = facing you)
+  the sign (1 piece): 99% visible (1% behind other things (props, labels)); shows 39% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+5.4 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh post (grey #6a7280): size 0.04 x 0.74 x 0.04, centre [0.38, 0.37, 0], bottom 0, top 0.74
+  T2 mesh sign (blue #2f6fd0): size 0.28 x 0.28 x 0.04, centre [0.38, 0.87, 0], bottom 0.73, top 1.01
+  T3 mesh busMark (white #f2f4f8): size 0.21 x 0.13 x 0.01, centre [0.38, 0.86, 0.03], bottom 0.79, top 0.92
+  T4 mesh busGlass (black #1b2430): size 0.18 x 0.03 x 0.01, centre [0.38, 0.9, 0.04], bottom 0.88, top 0.92
+  T5 mesh road (dark brown #59616b): size 0.82 x 0.02 x 0.3, centre [0.71, 0.01, 0.25], bottom 0, top 0.02
+  T6 mesh roadLine (white #f2f4f8): size 0.67 x 0.01 x 0.03, centre [0.71, 0.03, 0.25], bottom 0.02, top 0.03
+  T7 model guy2: size 0.45 x 0.79 x 0.43, centre [0.72, 0.39, -0.03], bottom 0, top 0.78
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh post (grey #6a7280): touches the ground line (bottom of the kanji)
+  T2 mesh sign (blue #2f6fd0): is on T7 model guy2 (worn or held: check it sits right in the close-ups)
+  T3 mesh busMark (white #f2f4f8): is high in the air above the ground line (bottom of the kanji) (gap 0.79u)
+  T4 mesh busGlass (black #1b2430): is high in the air above the ground line (bottom of the kanji) (gap 0.88u)
+  T5 mesh road (dark brown #59616b): touches the ground line (bottom of the kanji)
+  T6 mesh roadLine (white #f2f4f8): touches T5 mesh road (dark brown #59616b)
+  T7 model guy2: touches the ground line (bottom of the kanji)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T7 model guy2 right hand at [0.54,0.48,0.1]: nearest own body part right shoulder 0.23u away; nearest other thing T1 mesh post (grey #6a7280) 0.17u away
+  T7 model guy2 left hand at [0.9,0.48,0.1]: nearest own body part left shoulder 0.23u away; nearest other thing T5 mesh road (dark brown #59616b) 0.46u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T7 model guy2: 97% visible (3% behind other things (props, labels)); shows 54% as big as the kanji
+  the busMark (1 piece): 80% visible (20% behind the sign); shows 6% as big as the kanji; its top turned -12° toward you (0 = edge-on, 90 = facing you)
+  the sign (1 piece): 99% visible (1% behind other things (props, labels)); shows 39% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+6.8 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh post (grey #6a7280): size 0.04 x 0.74 x 0.04, centre [0.38, 0.37, 0], bottom 0, top 0.74
+  T2 mesh sign (blue #2f6fd0): size 0.28 x 0.28 x 0.04, centre [0.38, 0.87, 0], bottom 0.73, top 1.01
+  T3 mesh busMark (white #f2f4f8): size 0.21 x 0.13 x 0.01, centre [0.38, 0.86, 0.03], bottom 0.79, top 0.92
+  T4 mesh busGlass (black #1b2430): size 0.18 x 0.03 x 0.01, centre [0.38, 0.9, 0.04], bottom 0.88, top 0.92
+  T5 mesh road (dark brown #59616b): size 0.82 x 0.02 x 0.3, centre [0.71, 0.01, 0.25], bottom 0, top 0.02
+  T6 mesh roadLine (white #f2f4f8): size 0.67 x 0.01 x 0.03, centre [0.71, 0.03, 0.25], bottom 0.02, top 0.03
+  T7 model guy2: size 0.31 x 0.78 x 0.35, centre [0.69, 0.39, -0.05], bottom 0, top 0.78
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh post (grey #6a7280): touches the ground line (bottom of the kanji)
+  T2 mesh sign (blue #2f6fd0): touches T1 mesh post (grey #6a7280)
+  T3 mesh busMark (white #f2f4f8): is high in the air above the ground line (bottom of the kanji) (gap 0.79u)
+  T4 mesh busGlass (black #1b2430): is high in the air above the ground line (bottom of the kanji) (gap 0.88u)
+  T5 mesh road (dark brown #59616b): touches the ground line (bottom of the kanji)
+  T6 mesh roadLine (white #f2f4f8): touches T5 mesh road (dark brown #59616b)
+  T7 model guy2: touches the ground line (bottom of the kanji)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T7 model guy2 right hand at [0.59,0.23,0.03]: nearest own body part right knee 0.12u away; nearest other thing T1 mesh post (grey #6a7280) 0.19u away
+  T7 model guy2 left hand at [0.8,0.55,0.06]: nearest own body part eyes 0.11u away; nearest other thing T2 mesh sign (blue #2f6fd0) 0.33u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T7 model guy2: 97% visible (3% behind other things (props, labels)); shows 48% as big as the kanji
+  the busMark (1 piece): 80% visible (20% behind the sign); shows 6% as big as the kanji; its top turned -12° toward you (0 = edge-on, 90 = facing you)
+  the sign (1 piece): 99% visible (1% behind other things (props, labels)); shows 39% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/061-matsu/overview.jpg
+    1. the whole scene from front, t+0.5 (t0.5-scene-front.jpg)
+    2. the whole scene from right, t+0.5 (t0.5-scene-right.jpg)
+    3. what the learner sees, t+0.5 (t0.5-learner.jpg)
+    4. the whole scene from front, t+1.6 (t1.6-scene-front.jpg)
+    5. the whole scene from right, t+1.6 (t1.6-scene-right.jpg)
+    6. what the learner sees, t+1.6 (t1.6-learner.jpg)
+    7. the whole scene from front, t+4 (t4-scene-front.jpg)
+    8. the whole scene from right, t+4 (t4-scene-right.jpg)
+    9. what the learner sees, t+4 (t4-learner.jpg)
+    10. the whole scene from front, t+5.4 (t5.4-scene-front.jpg)
+    11. the whole scene from right, t+5.4 (t5.4-scene-right.jpg)
+    12. what the learner sees, t+5.4 (t5.4-learner.jpg)
+  plans/qwen/renders/061-matsu/overview-2.jpg
+    13. the whole scene from front, t+6.8 (t6.8-scene-front.jpg)
+    14. the whole scene from right, t+6.8 (t6.8-scene-right.jpg)
+    15. what the learner sees, t+6.8 (t6.8-learner.jpg)
+  plans/qwen/renders/061-matsu/held.jpg
+    1. mesh sign (blue #2f6fd0): is on model guy2 (worn or held: check it sits right in the close-ups) (from front, t+5.4) (held-1-front-t5.4.jpg)
+    2. mesh sign (blue #2f6fd0): is on model guy2 (worn or held: check it sits right in the close-ups) (from left, t+5.4) (held-2-left-t5.4.jpg)
+    3. mesh sign (blue #2f6fd0): is on model guy2 (worn or held: check it sits right in the close-ups) (from right, t+5.4) (held-3-right-t5.4.jpg)
+  (no fault close-ups: no measured faults)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1410590 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
