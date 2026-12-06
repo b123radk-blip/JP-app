@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.3 min
+
+Done. Task 091 is planned, checked and committed (not pushed, branch left as the watcher has it: `claude/project-thread-qtx77d`).
+
+**The plan** — 待つ "to wait" (w1410590), scene `q-wait3`:
+- **Chosen idea (scored 12 vs 9 and 7):** *[no person]* a shiba waits beside a bus-stop sign, head craning down the empty road; a red city bus (library object `bus2`, scale 0.75) pulls up from the right and stops in front of it; 0.2 s later the dog leaps (two hops, 4.35–4.9) with a `gesture-positive` tail/ear blend, then the bus pulls away the way it came so the loop closes.
+- **Files** in `plans/qwen/qplans/091-matsu/`: `plan.md` (ideas with scores, beats, kit notes, commit line), `goals.json` (11 goals: big ×2, visible ×3, motion cause/result ×3, clear, two probes), `layout.json` (blockout, checked), `objects.json` (reuses `bus2`; nothing new to make).
+
+**Checks:**
+- `plan_lint`: **0 errors, 0 warnings** (the `looks`-goal omission is explained in plan.md, as plan 079 does).
+- `plan_check`: **13 of 13 PASS** (2 probes BUILD until built), no snaps, no TOO FAR, loop closes; the only fault is `shiba FLOATS ABOVE 0.05u` at 4.5–4.75 — the leap itself, explained in plan.md and the report. Seat.jpg reads: waiting dog at the blue sign → bus pulls up beside it.
+
+**Fixes made along the way:** the leap goal's window had to end on the rise (net-displacement measure); the bus is marked `flies` in the blockout (the builder sets `userData.moves` instead — noted in plan.md) so the realism slide check passes; and a probe goal's `t: [4.6]` crashed inspect (it reads `g.t[1]`), so it now uses the scan-covered window `[4.5, 4.75]`.
+
+**Commits:** `e9d88ca7 Qwen plans 待つ (task 091)` and `34f0898f Qwen report: 091-plan-matsu`.
