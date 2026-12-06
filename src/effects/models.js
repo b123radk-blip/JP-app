@@ -52,6 +52,18 @@ export function createModel(name, { height = null, width = null, glow = CFG.glow
   inner.scale.multiplyScalar(k);
   inner.position.set(-(m.box.min.x + size.x / 2) * k, -m.box.min.y * k, -(m.box.min.z + size.z / 2) * k);
   group.add(inner);
+  // Rest rotations in actor coordinates, before a clip or gesture writes a bone.
+  // Both the solver and the sampler use this convention for this rig.
+  const head = inner.getObjectByName('Head');
+  if (head && inner.getObjectByName('UpperArmR')) {
+    group.updateWorldMatrix(true, true);
+    const rest = {};
+    for (const key of ['Head', 'Torso', 'Abdomen', 'UpperArmR', 'UpperArmL']) {
+      const node = inner.getObjectByName(key);
+      if (node) rest[key] = node.getWorldQuaternion(new THREE.Quaternion()).toArray();
+    }
+    group.userData.rigRest = rest; // group still has identity rotation here
+  }
   const materials = [];
   let dc = 0;
   inner.traverse((o) => {

@@ -14,11 +14,13 @@ stop tuning it: say in plan.md what fails and why, and go on (a builder or Opus 
 ## Stage 1: ideas, then story and beats (plan.md)
 - **Three ideas first** (a section `## Ideas` in plan.md): three really different ways to show the meaning, and **at
   least one with no person** (an animal, an object or nature doing it: a cat waiting by its empty bowl, a kettle that
-  boils, a flower opening). Score each 0-3 on: *instant* (a child gets it at a glance), *story* (something changes: a
+  boils, a flower opening); start that one with `- [no person]` (plan_lint looks for it). Each idea names who or what
+  acts, the cue, and the visible result. Score each 0-3 on: *instant* (a child gets it at a glance), *story* (something changes: a
   start, a turn, a payoff), *life* (someone or something reacts: a jump, a wag, a glance, a smile), *new* (not a person
   standing and doing the plain action). Write the scores and pick the highest total; say why in one line.
 - **Payoff:** a line `Payoff: <second>: <what happens>`: the moment the meaning lands (the bus finally comes and he
-  jumps; the light comes on and the cat blinks). Something reacts to it.
+  jumps; the light comes on and the cat blinks). Something reacts to it, 0.15-0.55 s after it, and the result stays on
+  screen at least 0.4 s inside the loop.
 - **Child test, one sentence:** what is on screen *is* the meaning (glasses on his face, dust onto the pan).
 - **Verb:** read `plans/qwen/verbs/index.json`. If the card matches a verb (sweep, hand-over, wear-face, wear-head,
   unlock-open, leap, eat-drink), write `Verb: <verb>` (several: `Verb: a, b`) and plan to meet **every** goal of its
@@ -63,6 +65,8 @@ Run `plan_check` (card, layout, goals) after every change. Fix every FAIL, TOO F
 | Someone watches the action | `{ "looks": "<who>", "at": "<thing>", "t": [a, b], "max": 30 }` |
 | A top that must show | `{ "faces": "<thing>", "min": 20 }` |
 | Something rests on a surface | `rests` allows 0.02u: start it 0.01u into the surface, keep all bobbing under 0.025u |
+**Cause and result:** give the cause one goal and its visible result another (the switch moves AND the lamp lights;
+she waves AND a bus drives in). A goal that would still pass with the cause taken away proves nothing: add the result.
 Copy the verb template's goals with your names and beats. Every name a goal uses appears in plan.md as the mesh's
 name (`lensL.name = 'lensL'`). Then run `plan_check` again with the goals.
 

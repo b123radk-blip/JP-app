@@ -7,13 +7,18 @@ description: Pose a person or animal model (clips, turning, reaching, bending, s
 
 ## Order every frame
 1. `a.pose(clip, t)` FIRST (only clips listed for that model in docs/MODELS.md).
-1b. `a.alive(v, { loop, look, lookK, seed })` right after it: breath, weight shift, glances, and the head turned toward
-   `look` (a world point: what the person watches; lookK 0..1, ease it with the beat). The motion check FAILS a
-   person frozen for 1.5 s and a `looks` goal measures where the face points. Give each person its own seed.
-2. Then position and turn: `a.group.position.set(...)`, `a.group.rotation.y` (0 faces the viewer, `-Math.PI/2` faces
-   left toward the kanji).
-3. Then bends and reaches: `a.turn('Abdomen'|'Torso'|'Head', ax, ay, az)` (+ax tips forward), `a.handTo`, `a.grip`,
+2. Position and turn the person: `a.group.position.set(...)`, `a.group.rotation.y` (0 faces the viewer,
+   `-Math.PI/2` faces left toward the kanji). Move the things they look at or reach for to this frame's place too.
+3. `a.alive(v, { loop, look, lookK, seed })`: breath, weight shift, glances, and the head turned toward `look` (a world
+   point: what the person watches; lookK 0..1, ease it with the beat). The motion check FAILS a person frozen for 1.5 s
+   and a `looks` goal measures where the face points. Give each person its own seed (fixed, not from a list order
+   that changes).
+   With a bow while watching something: `a.alive(v, { loop, seed, glanceK: 1 - k })`, then `a.bow(..)`, then
+   `a.lookAt(point, k)` so the head aims from where the bow left it.
+4. Then bends and reaches: `a.turn('Abdomen'|'Torso'|'Head', ax, ay, az)` (+ax tips forward), `a.handTo`, `a.grip`,
    gestures (`toMouth sip toEar cupEar shadeEyes wave point holdOut bow nod shake write`, k 0..1).
+5. Last, worn and held things on the final pose: `onEyes`, `wear`, `hold`. A hand that touches worn glasses: put the
+   glasses on first, then solve that hand.
 
 ## Changing clips
 `pose('Walk')` one frame and `pose('Idle')` the next makes the feet and hands jump (the motion check lists it as a snap).

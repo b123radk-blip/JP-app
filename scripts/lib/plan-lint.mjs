@@ -7,12 +7,12 @@
 const POINTS = ['top of the head', 'head (middle)', 'eyes', 'neck', 'right shoulder', 'left shoulder', 'chest', 'hips',
   'right knee', 'left knee', 'right foot', 'left foot', 'right hand', 'left hand', 'face'];
 const NAME_KEYS = ['visible', 'big', 'faces', 'point', 'near', 'offset', 'from', 'touches', 'by', 'moves', 'still', 'turns',
-  'tilt', 'strokes', 'in', 'of', 'clear', 'rests', 'on', 'sees', 'fits', 'count', 'under', 'pool', 'spread'];
+  'tilt', 'strokes', 'in', 'of', 'clear', 'rests', 'on', 'sees', 'fits', 'count', 'under', 'pool', 'spread', 'looks', 'at'];
 const CONTAINER = /pan|bucket|bowl|cup|basket|tray|pot\b|bin\b|dish|vase|glass\b|box/i;
 const HELPERS = ['smooth', 'clamp01', 'inOut', 'between', 'bump', 'timeline', 'lerp', 'rand', 'pop', 'merge', 'mesh',
   'solid', 'burst', 'many', 'wobble', 'tremble', 'flies', 'solidProp', 'poseBlend'];
 const r2 = (v) => Math.round(v * 100) / 100;
-const PEOPLE = /^(guy|gal|grandpa|granny|man|woman|kid|boy|girl)\w*$/i;   // the kit's people (model-kit actor): they get a.alive
+const PEOPLE = /^(?:guy[23]?|gal[23]?|grandpa|grandma|kimono(?:Man)?|doctor(?:Woman)?|chef|suit(?:Man|Woman)|worker)$/;   // the kit's people (model-kit actor): they get a.alive
 
 // [x, y, z, turn] of a layout thing at time v (straight moves between keys, held outside them), as blockout.js does
 export function at(th, v) {
@@ -66,13 +66,17 @@ export function lint(plan, goals, layout, { loop: loopIn, meaning = '', verbs = 
 
   // ---- times: inside the loop; the loop closes ----
   // ---- ideas, payoff, life (brad 2026-12-06: scenes should be interesting and alive, not a person standing still) ----
-  const ideas = text.match(/^#+\s*Ideas\b[\s\S]*?(?=^#+\s)/m)?.[0] ?? '';
+  const ideas = text.split(/^##[ \t]+Ideas[ \t]*\r?$/m)[1]?.split(/^#{1,2}[ \t]+/m)[0] ?? '';
   if (!ideas) say('error', 'ideas', 'no "## Ideas" section: the plan picks the first idea it thought of', 'write three different ideas (at least one with no person: an animal, an object, nature), score each 0-3 on instant / story / life / new, and pick the best');
   else if ((ideas.match(/^\s*(\d+[.)]|[-*])\s+\S/gm) ?? []).length < 3) say('error', 'ideas', 'the Ideas section lists fewer than three ideas', 'three really different ideas, at least one with no person');
-  if (!/^Payoff:\s*\d/m.test(text)) say('error', 'payoff', 'no `Payoff: <second>: <what happens>` line: nothing marks the moment the meaning lands', 'name the payoff moment and what reacts to it');
+  if (ideas && !/^\s*(?:\d+[.)]|[-*])\s+\[no person\]/im.test(ideas))
+    say('error', 'ideas', 'no idea marked [no person]', 'start one idea with "- [no person]" and name the animal, object or plant doing the action');
+  const payoff = text.match(/^Payoff:[ \t]*(\d+(?:\.\d+)?)[ \t]*s?[ \t]*[:\u2014-][ \t]*(\S.*)$/m);
+  if (!payoff) say('error', 'payoff', 'no `Payoff: <second>: <what happens>` line: nothing marks the moment the meaning lands', 'name the payoff moment and what reacts to it');
+  else if (Number(payoff[1]) > loop) say('error', 'payoff', `the payoff at ${payoff[1]} s is past the ${loop} s loop`, 'move the payoff inside the loop, with at least 0.4 s after it to see it');
   const people = (layout?.things ?? []).filter((t) => t.model && PEOPLE.test(t.model));
-  if (people.length && !/\balive\(/.test(text)) say('error', 'alive', `the plan never tells the builder to call a.alive for ${people.map((t) => t.model).join(', ')}: people stand frozen`, 'in the code notes: `who.alive(v, { loop, look, lookK })` right after pose(), every frame');
-  if (people.length && !goals.some((g) => g.looks)) say('warn', 'looks', 'no `looks` goal: nothing checks that the people watch what happens', '{ "looks": "<who>", "at": "<the thing>", "t": [a, b] } for the main action');
+  if (people.length && !/\.alive\s*\(/.test(code)) say('error', 'alive', `the plan never tells the builder to call a.alive for ${people.map((t) => t.model).join(', ')}: people stand frozen`, 'in the code notes: `who.alive(v, { loop, look, lookK })` right after pose(), every frame');
+  if (people.length && !goals.some((g) => g.looks)) say('warn', 'looks', 'no `looks` goal for any actor', '{ "looks": "<who>", "at": "<the thing>", "t": [a, b] } for the main action');
   for (const g of goals) if (g.t && (g.t[1] > loop + 0.01 || g.t[0] < 0)) say('error', 'times', `goal "${g.goal}" has t ${g.t} outside the ${loop} s loop`, 'move its window inside the loop');
   for (const th of things) {
     const nm = th.name ?? th.model, k = th.keys;

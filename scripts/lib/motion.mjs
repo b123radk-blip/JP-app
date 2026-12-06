@@ -179,7 +179,7 @@ export function analyse(r, { loop = null, maxLoop = 12, goals = [], step = 1 / 3
     return ids.find((k) => lc(T[k].name) === n) ?? ids.find((k) => T[k].kind === 'bone' && lc(T[k].name).endsWith(` ${n}`)) ?? ids.find((k) => lc(T[k].name).includes(n));
   };
   for (const g of mg) {
-    if (BODY_GOAL(g)) { res.push(looksGoal(g, r, S, T, dts, find, at)); continue; }
+    if (BODY_GOAL(g)) { res.push(looksGoal(g, r, S, T, dts)); continue; }
     const name = g.moves ?? g.turns ?? g.still ?? g.tilt ?? g.strokes ?? g.in, k = find(name), label = `${g.goal ?? JSON.stringify(g)}${g.t ? ` (t+${g.t[0]} to t+${g.t[1]})` : ''}`;
     if (!g.t) { res.push([false, label, 'a motion goal needs "t": [from, to]']); continue; }
     if (REAL_GOAL(g)) { res.push(realGoal(g, T, S, dts, find, at, B)); continue; }
@@ -202,10 +202,11 @@ export function analyse(r, { loop = null, maxLoop = 12, goals = [], step = 1 / 3
       res.push([dm <= max && am <= mt, label, `${T[k].name} drifts up to ${r2(dm)}u and turns up to ${Math.round(am)}° (needs ≤ ${max}u, ≤ ${mt}°; worst near t+${r2(worst)})`]);
     }
   }
-  if (goals.length) {
+  const joints = bodyRules(r, S, T, dts, { from, to, goals });
+  if (goals.length || joints.length) {
     const real = realism(T, S, B, dts, { step, from, to });
     res.unshift(...real.res);
-    res.unshift(...bodyRules(r, S, T, dts, { from, to }));
+    res.unshift(...joints);
     res.unshift([!uniqueSnaps.length, 'moves smoothly: no snaps, the loop ends where it starts', uniqueSnaps.length ? `${uniqueSnaps.length} snap${uniqueSnaps.length > 1 ? 's' : ''} (listed above)` : 'no snaps']);
     out.push(`## Motion goals: ${res.filter((x) => x[0]).length} of ${res.length} PASS`, '', ...res.map(([ok, l, w]) => `  ${ok ? 'PASS' : 'FAIL'} ${l}: ${w}`), '');
   }

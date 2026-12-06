@@ -150,11 +150,13 @@ async function planTask(name, plan, M, t0, base, rec, say) {
     const probs = []; faults = [];
     if (card && lay && gl && existsSync(lay) && existsSync(gl)) {
       const pc = await run(process.execPath, ['scripts/plan-check.mjs', card, lay, '--goals', gl], { ms: 5 * 60000 });
-      const lines = pc.out.split(/\r?\n/).filter((l) => /^\s*(PASS|FAIL|BUILD)\b|^## Goals|^\s*- t\+/.test(l)).slice(0, 60);
+      const lines = pc.out.split(/\r?\n/).filter((l) => /^\s*(PASS|FAIL|BUILD)\b|^## Goals|^\s*- t\+/.test(l));
       say(`plan-check (exit ${pc.code}): ${lines.filter((l) => /^\s*PASS/.test(l)).length} PASS, ${lines.filter((l) => /^\s*FAIL/.test(l)).length} FAIL, ${lines.filter((l) => /^\s*BUILD/.test(l)).length} BUILD`);
-      rec.push('```', ...lines, '```');
-      if (pc.code !== 0 && !lines.some((l) => /^## Goals/.test(l))) probs.push(`plan-check could not run on the layout (exit ${pc.code}): ${tail(pc.out, 8)}`);
+      rec.push('```', ...lines.slice(0, 60), '```');
+      // exit 2: an evaluator (inspect, motion, seat, look) did not finish; exit 1 alone can be a goal FAIL
+      if (pc.code === 2 || (pc.code !== 0 && !lines.some((l) => /^## Goals/.test(l)))) probs.push(`plan-check could not run on the layout (exit ${pc.code}): ${tail(pc.out, 8)}`);
       probs.push(...lines.filter((l) => /^\s*FAIL/.test(l)).map((l) => `plan-check ${l.trim()}`));
+      probs.push(...pc.out.split(/\r?\n/).filter((l) => /TOO FAR by /.test(l)).map((l) => `plan-check reach ${l.trim()} (move the target or the person by that much and rerun plan_check)`));
       faults.push(...lines.filter((l) => /^\s*- t\+.*(PASSES INTO|SUNK INTO|FLOATS ABOVE)/.test(l) && !/its own/.test(l)).map((l) => `plan-check fault ${l.trim()} (fix the layout, or say in the plan why the built scene won't have it)`));
     }
     if (md && existsSync(md)) {
@@ -162,6 +164,7 @@ async function planTask(name, plan, M, t0, base, rec, say) {
       const ls = pl.out.split(/\r?\n/).filter((l) => /^(ERROR|WARN) |^ {4}-> |^plan-lint:/.test(l));
       say(`plan-lint: ${ls.at(-1)?.replace(/^plan-lint:\s*/, '') ?? `exit ${pl.code}`}`);
       rec.push('```', ...ls, '```');
+      if (!ls.some((l) => /^plan-lint:/.test(l)) || (pl.code !== 0 && !ls.some((l) => /^ERROR /.test(l)))) probs.push(`plan-lint did not finish (exit ${pl.code}): ${tail(pl.out, 4)}`);
       ls.forEach((l, i) => { if (/^ERROR /.test(l)) probs.push(`plan-lint ${l}${/^ {4}->/.test(ls[i + 1] ?? '') ? `\n${ls[i + 1]}` : ''}`); });
     }
     return probs;

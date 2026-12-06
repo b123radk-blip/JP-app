@@ -72,11 +72,21 @@ export function actor(name, h, { tint = SKIN } = {}) {
       const s0 = up.quaternion.clone(), l0 = lo.quaternion.clone();
       const S = up.getWorldPosition(new THREE.Vector3()), E = lo.getWorldPosition(new THREE.Vector3()), W = fist.getWorldPosition(new THREE.Vector3());
       const la = S.distanceTo(E), lb = E.distanceTo(W), T = target.clone(), d = T.clone().sub(S);
-      const dist = THREE.MathUtils.clamp(d.length(), Math.abs(la - lb) + 1e-4, (la + lb) * 0.999);
+      if (!(la > 0 && lb > 0)) return;
+      const maxBend = 155 * Math.PI / 180; // match the existing body check
+      const near = Math.sqrt(la * la + lb * lb + 2 * la * lb * Math.cos(maxBend));
+      const dist = THREE.MathUtils.clamp(d.length(), near, (la + lb) * 0.999);
+      if (d.lengthSq() < 1e-16) d.copy(axis(0, 0, 1));
       d.setLength(dist);
       // elbow: law of cosines, bent toward the pole (out to the side and down)
       const pole = axis(SIDE[side] * out, -down, -0.15).clone(), n = d.clone().normalize();
-      pole.sub(n.clone().multiplyScalar(pole.dot(n))).normalize();
+      pole.addScaledVector(n, -pole.dot(n));
+      if (pole.lengthSq() < 1e-10) {
+        pole.copy(axis(0, 0, 1));
+        if (Math.abs(pole.dot(n)) > 0.9) pole.copy(axis(0, 1, 0));
+        pole.addScaledVector(n, -pole.dot(n));
+      }
+      pole.normalize();
       const cosA = (la * la + dist * dist - lb * lb) / (2 * la * dist), sinA = Math.sqrt(Math.max(0, 1 - cosA * cosA));
       const Ew = S.clone().add(n.clone().multiplyScalar(la * cosA)).add(pole.multiplyScalar(la * sinA));
       aim(up, v2.copy(E).sub(S), v3.copy(Ew).sub(S));
@@ -114,8 +124,14 @@ export function actor(name, h, { tint = SKIN } = {}) {
     grip(side, centre, toward, r, k = 1, opts) {
       if (!ok || k <= 0) return;
       const fist = bones[`Fist${side}`], want = centre.clone().addScaledVector(toward, -(r + FIST_HALF * scale()));
+      const chain = [bones[`UpperArm${side}`], bones[`LowerArm${side}`], fist];
+      const base = chain.map((bone) => bone.quaternion.clone());
       for (let i = 0; i < 2; i++) {                        // the wrist sits a little off the fist's middle: aim twice
         const off = a.fistMid(side, new THREE.Vector3()).sub(fist.getWorldPosition(v3));
+        if (i) {
+          chain.forEach((bone, j) => bone.quaternion.copy(base[j]));
+          refresh();
+        }
         a.handTo(side, want.clone().sub(off), k, opts);
         a.twist(side, toward, k);
       }
@@ -226,18 +242,33 @@ export function actor(name, h, { tint = SKIN } = {}) {
     // lookK (0..1: ease it in and out with the beat). loop: the scene's loop (every sway repeats a whole number of times
     // in it, so the loop closes); seed: a different rhythm per person. Call it right after pose(), before bows, reaches
     // and grips (they start from where it leaves the body), and before onEyes / wear.
-    alive(t, { loop = 8, look = null, lookK = 1, seed = 0, k = 1 } = {}) {
-      if (!ok || k <= 0) return;
+    alive(t, { loop = 8, look = null, lookK = 1, seed = 0, k = 1, glanceK = null } = {}) {
+      if (!ok || k <= 0 || !(loop > 0 && Number.isFinite(loop))) return;
+      k = THREE.MathUtils.clamp(k, 0, 1);
+      lookK = THREE.MathUtils.clamp(lookK, 0, 1);
       const w = (period, ph = 0) => Math.sin(2 * Math.PI * (t / (loop / Math.max(1, Math.round(loop / period))) + ph + seed * 0.37));
       a.turn('Torso', 0.035 * k * w(3.2));                                   // a breath
       a.turn('Hips', 0, 0.04 * k * w(loop, 0.25), 0.035 * k * w(loop / 2, 0.1));   // weight from foot to foot
-      const free = look ? 1 - lookK : 1;
+      const free = glanceK == null ? (look ? 1 - lookK : 1) : THREE.MathUtils.clamp(glanceK, 0, 1);
       a.turn('Head', 0.05 * k * w(5.3, 0.6) * free, 0.14 * k * w(loop / 1.5, 0.3) * free);   // glances
-      if (look && lookK > 0) {
-        const hp = bones.Head.getWorldPosition(new THREE.Vector3()), d = look.clone().sub(hp).applyQuaternion(g.getWorldQuaternion(qa).invert());
-        const yaw = THREE.MathUtils.clamp(Math.atan2(d.x, d.z), -1.22, 1.22), pitch = THREE.MathUtils.clamp(-Math.atan2(d.y, Math.hypot(d.x, d.z)), -0.6, 0.6);
-        a.turn('Torso', 0, 0.25 * yaw * lookK); a.turn('Head', pitch * lookK, 0.75 * yaw * lookK);
-      }
+      if (look && lookK > 0) a.lookAt(look, k * lookK);
+    },
+    // May also be called after a bow and before IK, with the final head position.
+    lookAt(look, amount = 1) {
+      if (!ok || !look || amount <= 0) return;
+      const hp = bones.Head.getWorldPosition(new THREE.Vector3()), d = look.clone().sub(hp).applyQuaternion(g.getWorldQuaternion(qa).invert());
+      if (d.lengthSq() < 1e-14) return;
+      const yaw = THREE.MathUtils.clamp(Math.atan2(d.x, d.z), -1.22, 1.22), pitch = THREE.MathUtils.clamp(-Math.atan2(d.y, Math.hypot(d.x, d.z)), -0.6, 0.6);
+      const direction = new THREE.Vector3(Math.sin(yaw) * Math.cos(pitch),
+        -Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).applyQuaternion(g.getWorldQuaternion(qa));
+      const face = new THREE.Vector3(0, 0, 1).applyQuaternion(headRest.clone().invert())
+        .applyQuaternion(bones.Head.getWorldQuaternion(q2)).normalize();
+      const delta = new THREE.Quaternion().setFromUnitVectors(face, direction);
+      const weight = THREE.MathUtils.clamp(amount, 0, 1);
+      const turn = (part, share) => turnWorld(part, new THREE.Quaternion().slerp(delta, weight * share));
+      if (bones.Torso) turn(bones.Torso, 0.25);
+      turn(bones.Head, bones.Torso ? 0.75 : 1);
+      refresh();
     },
     bow(k) { a.turn('Abdomen', 0.55 * k); a.turn('Torso', 0.4 * k); a.turn('Head', 0.2 * k); },
     nod(k, t = 0) { a.turn('Head', 0.28 * k * Math.max(0, Math.sin(t * 7))); },
