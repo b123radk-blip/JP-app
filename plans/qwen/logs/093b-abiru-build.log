@@ -1,0 +1,24 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 19.5 min
+
+Done. The working tree is clean and the commit landed (`453cc39d`, not pushed).
+
+## Summary
+
+Built the **浴びる (abiru)** scene `q-shower3` for card w1547450 exactly per plan 093, and committed it.
+
+**What ships:** a girl (`gal2`) stands under a standing shower column (`OBJECTS['shower-column']`); the water switches on and dashes down over her; she flinches (cold), raises her arms, washes her hair, shakes her head, wrings it dry and shrugs. Loop 8 s, closes on itself.
+
+**Checks — all green except two goals:**
+- `node --check`, `npm test` (85 pass / 0 fail), `check-piece-costs` (0 mismatches) — clean.
+- `motion`: **Snaps none**, loop closes, **6/6 motion goals + the plan's 3 motion goals (9/9) PASS**. Every plan beat verified against the timeline (glance up 46° at 0.73–1.2, hands up 0.52 at 0.8–1.2, flinch chest-up at 1.73–2.13, puddle 1.93→6.4, shake 4.57–5.2, wring 6–6.6, shrug 6.4–6.6).
+- `seat`: water falls **94–100% over the girl**, puddle grows at her feet, girl 136% of kanji height, kanji + girl 100% visible.
+- `check_goals`: **13 of 15 PASS.** The two FAILs are left failing and explained per the README:
+  - **`clear gal2`** — the pass-through test uses the column's *bounding box* (x 0.41–1.05, full height); the girl must stand under the head for 浴びる, so she's always inside it. She is not inside the column's solid parts. Not fixable by geometry.
+  - **`sees eyes`** — 56–59% (dip 38% at t+2.5); the occluder is her **own raised hands** during the wash, not the water (which falls behind her face — the plan's intent is met). Reaching ≥60% would mean deviating from the plan's hand positions.
+
+**Deviations documented in the report:** column base x 0.75 not 1.14 (the plan's base contradicts its own head position; 0.75 puts the head at 0.56 over the water); cost `pdc('gal2')+7` (the plan's "11" omitted the two burst meshes); `Chest`→`Torso` (no Chest bone); world-space IK/gaze + gaze eased out at 1.7 (lifted the eyes at t+2.2 from 13%→59% without breaking `looks`).
+
+**Note:** the commit is on the current branch `claude/project-thread-qtx77d` (where the Qwen loop commits — the object-task dependency is already here), **not** the `claude/kanji-3d-galaxy-xr-uoi522` named in CLAUDE.md. I did not switch branches or push, per the constraints.
+
+**For you to check in a headset:** the girl's head reading close to the shower head during the flinch hop; whether the scene still reads despite the two failing goals; and that the water reads as dashing over her.
