@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.2 min
+
+Done. Task 097 complete — three commits on `claude/project-thread-qtx77d` (not pushed):
+
+**What the kettle is** (`src/effects/pieces/objects/kettle.js`):
+- Squat lathe body in enamel red on a dark foot ring (belly r 0.0425 → depth exactly 0.085u)
+- Silver tapered spout rising from the front shoulder, ~22° tilt toward +x, cream flared tip
+- Dark arched handle over the top, ends sunk into the shoulders; silver lid dome + gold knob
+- `steam: 1` adds a puffy white sphere column rising from the spout tip (own draw call)
+
+**Process:** 5 look-and-fix rounds, opening `views.png` after every check: fat pipe spout → thin tapered spout → ragged tip → flared ring → raised tip near handle height → claw-like steam strands → puffy steam → enlarged puffs.
+
+**Final checks:** all PASS in both states — plain: 2 dc, 1714 tris, 0.124 × 0.116 × 0.085 u; steam: 3 dc, 4090 tris, 0.136u tall (16% over, within 25%).
+
+**Honest caveats in the report:** the spout hides behind the body from a pure side view (unavoidable with a side spout; the watcher's three question angles all show it), and the steam is only 2.7% of pixels because the spout tip leaves ~0.03u of headroom before the height rule fails.
