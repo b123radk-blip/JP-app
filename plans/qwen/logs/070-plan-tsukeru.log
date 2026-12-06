@@ -1,0 +1,14 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 6.2 min
+
+Done. Task 070 (つける, card w1610400) is planned, checked and committed — nothing pushed.
+
+**Final state**
+- `plans/qwen/qplans/070-tsukeru/{plan.md,goals.json,layout.json}` — commit `4d4a36c`
+- `plans/qwen/done/070-plan-tsukeru.md` — commit `9e26e85`
+- `plan-lint`: **0 errors**, 2 warnings (both explained in plan.md: layout idle — the last beat is a head turn the blockout can't show; lamp box inside wall box — the arm is fixed to the panel and sticks out)
+- `plan_check`: **13 of 13 PASS**, reach OK (0.21u of 0.28u), **no measured faults, no snaps**, seat.jpg read
+
+**The story:** a woman stands at night beside the word, her left hand resting on a wall switch's red knob the whole loop. She pushes it up → the bulb above lights with a halo + star pop, head turns up, nods, hops; pushes it down → light off; one glance at the dark bulb; Idle as started. Loop 7 s, closes on itself.
+
+**Key design decision this round:** the two remaining FAILs (hand arc passing into the wall; bulb hidden) were fixed by geometry + design, not tuning — the halo became a flat disc *behind* the bulb, the switch dropped to chest height, the lamp (arm+cord) became a separate `flies` mesh, and her hand now **rests on the knob for the entire loop** (`grip` k = 1 from the first frame; layout reach t 0–7), which removes the arc entirely — the blockout's hardcoded elbow pole was swinging the fist through the wall mid-reach. The built scene's hand rides the knob via the live grip centre; the plan says so and bounds the palm gap (r 0.030–0.034, touch ≤ 0.015u).
