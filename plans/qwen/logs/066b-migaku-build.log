@@ -1,0 +1,12 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.5 min
+
+Done. Both commits are in (`c3da18c` code + renders, `72bd5d8` report), working tree clean, nothing pushed.
+
+**Summary of the build (plan 066b, card w1523940, scene `q-polish`):**
+
+- **Built** `src/effects/vignettes/q-polish.js` from the plan's kit calls: `gal3` facing the learner, stand + shoe, cloth held by one `grip` (k = 1, palm on its edge all loop), bow/head-down/nod beats, three cosine strokes, dull→shiny material lerp, three staggered sparkle bursts, loop closing on its start. Catalog line in `vcat-qw.js` set to `VM(pdc('gal3') + 6, ..., ['gal3'])`.
+- **Round 1: 16 of 17 PASS** — the `strokes` goal failed because the plan text's 0.08u legs sit exactly on the counter's 0.08 minimum and merge into one stroke. **Round 2: 17 of 17 PASS** after switching to the checked layout's amplitude (0.855 → 0.945); the measured legs (0.39, 0.09×4, 0.24) match the plan's own predicted merged legs exactly.
+- Small forced departures (all in the report): `B.maxX`/`floor` on prop positions (the plan's table and checked blockout use them; its snippet omitted them), `localToWorld` before the grip (grip takes world space, repo convention), and the 0.09 amplitude.
+- **Checks:** `npm test` fail 0; `0 cost mismatches`; motion Snaps `none` with every plan beat on its second; seat `touches` PASS at all four moments; inspect `Goals: 9 of 9 PASS`, no faults, nothing passing into bodies.
+- **One observation for Opus:** the shoe renders darker than the layout's `#8a5a30` because the kit material multiplies vertex colours (the plan's material colour tints the same-brown vertices twice). The shine change is still visible and the sparkles carry the read; the plan says keep the two colours exactly, so I kept them and reported it instead of changing it.
