@@ -1,0 +1,19 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.1 min
+
+Done. Both commits are in, nothing pushed.
+
+## Summary
+
+**Task 080 — planned つける "to turn on; to switch on" (card w1610400), scene `q-switch-on2`**, in the skill's four checked stages:
+
+**Files (committed `6f5401c` "Qwen plans つける (task 080)"):**
+- `plans/qwen/qplans/080-tsukeru/plan.md` — three scored ideas (remote + TV 10; a no-person lantern pull-chain 8; a flashlight 8), payoff at 1.8 s, an 8 s beat table (lift → press → screen blazes with a star pop → watch → second press off → loop closes), the checked layout's numbers, and the kit calls with the same seconds and points.
+- `plans/qwen/qplans/080-tsukeru/goals.json` — 11 goals (big TV 12 / screen 8, visible 85/95, two hand lifts, touches on the remote, two `looks`, two `clear`).
+- `plans/qwen/qplans/080-tsukeru/layout.json` — blockout: TV (base/post/frame/screen), remote (body + red btn), gal2 at ADULT with five chained reaches and a look at the screen.
+
+**Checks:** `plan_lint` 0 errors 0 warnings; `plan_check` — no TOO FAR reach (0.18–0.26u vs her 0.28u arm), no snap, no faults; `motion.mjs` on the layout **10 of 10 PASS**. The two `looks` goals print "unknown goal" FAILs in plan-check's inspect stage — a known tooling artifact (inspect's goals.mjs doesn't know motion goals and the watcher reverts fixes; plan 071 hit it), documented in plan.md and the report.
+
+**Two real findings on the way:** (1) a named mesh must carry its own `.position` — baking the offset into geometry made the `looks` goals measure her face against the TV's *base* (43° off while her face was actually on the screen); (2) her body must stand at 30° toward the TV — at 0° her neck can't cover the screen, at 50° the lift reach goes TOO FAR. Both are written into plan.md for the builder, plus a `kit_try`-verified note that `hold` doesn't aim the remote.
+
+Report committed as `3b89b8d` ("Qwen report: 080-plan-tsukeru") with the last plan-check Goals line and what could still look unnatural.
