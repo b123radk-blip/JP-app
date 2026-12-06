@@ -1,0 +1,3 @@
+## Picture questions: 0 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  FAIL its tell shows: asked "Does it have a strap to carry it?" with the word hidden, the model said "no" (The bag has only a short top handle and empty side rings, with no strap shown anywhere in the picture.); then "no" (The bag has only a solid top handle; the side rings are bare with no strap attached or visible.); wanted "yes" (look at plans/qwen/objects/out/bag-r1-zoom/probe-1.png: at the learner's seat this does not show (its tell shows): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
