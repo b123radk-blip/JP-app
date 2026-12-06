@@ -24,3 +24,4 @@ import obj_wall_clock from './wall-clock.js'; OBJECTS['wall-clock'] = obj_wall_c
 import obj_book from './book.js'; OBJECTS['book'] = obj_book;
 import obj_phone from './phone.js'; OBJECTS['phone'] = obj_phone;
 import obj_umbrella from './umbrella.js'; OBJECTS['umbrella'] = obj_umbrella;
+import obj_bag from './bag.js'; OBJECTS['bag'] = obj_bag;
