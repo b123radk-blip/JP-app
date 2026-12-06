@@ -1,0 +1,4 @@
+## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as a bag: answered "a bag" all 2 times, choices shuffled (plans/qwen/objects/out/bag-r3/probe-1.png)
+  PASS its tell shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/bag-r3/probe-2.png)
