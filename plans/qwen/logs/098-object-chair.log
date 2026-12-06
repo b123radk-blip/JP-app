@@ -1,0 +1,14 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.7 min
+
+Done. Committed as `44fb77f5` (not pushed).
+
+**What I built** — `src/effects/pieces/objects/chair.js`, one mesh / 1 draw call (budget 3), exact size 0.239 × 0.451 × 0.239u:
+- Four square **tapered legs** (4-sided cylinders, wider at the top), the back two running on as uprights with round sphere tops
+- Rounded **seat slab at 0.45 m** with wood rim showing
+- **Three dark slats** with see-through gaps (the tell: a backrest, not a bench), toward −z
+- Fat **red cushion** on the seat; three contrasting colours show from front and back (63% wood / 28% slats / 9% red)
+
+**Rounds** (3, per the skill loop): 1) base version read as a chair everywhere — fixed sharp upright tops and timid cushion; 2) re-looked, tapered the legs — first attempt rotated the leg cylinder about z and tilted them (check FAIL, 0.545u long), fixed to rotate about y; 3) final look: every view reads as a chair, all checks PASS.
+
+**Final check**: all PASS (size, resting at y=0, centred, 1 dc, 2516 tris, 3 colours), `npm test` clean. Report written to `plans/qwen/done/098-object-chair.md`. One thing left as noted there: at the seat the chair is ~39 px wide, so the slats read as one dark band — widening the gaps would eat into the uprights.
