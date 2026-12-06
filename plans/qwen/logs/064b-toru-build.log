@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.2 min
+
+Done. Plan 064b (撮る, card `w1298790`, scene `q-photo`) is built, checked and committed — not pushed, as the rules say.
+
+**What I built** (`src/effects/vignettes/q-photo.js`): the woman (`gal3`) stands right of the word, camera at her chest → turns −45° and raises it to her eye aiming down at the dog → left hand cups under → the click (both hands dip with it) → flash burst at the lens → the dog dances and turns to look at her while the white-framed photograph pops in above it and drifts up → she lowers and turns back, the print shrinks away. Loop 8 s, closes on itself.
+
+**Result: 25 of 25 PASS**, whole-loop faults **none**, snaps **none**; `npm test` 78/0; `check-piece-costs` `0 cost mismatches`; inspect `12 of 12 PASS`, `No measured faults`.
+
+**Deviations from the plan, all forced by its own checks** (detailed in the report):
+1. Catalog dc is `+8`, not `+6` — the plan's parts (camera 1 + print 1 + flash 1 + dog 5) add up to 8; +6 would fail the required cost check.
+2. The plan's y/x numbers needed `floor +` / `B.maxX +` (this card's `B.minY` is −0.4u); without them the camera measured at 1.16u and every touches goal failed.
+3. Grip radius raised to 0.10u (right) / 0.115u (left) from the plan's 0.06u — at 0.06 the fist cut into the camera (`gal3 PASSES INTO camera`, the one fault the plan forbids); touches still pass at 0.006–0.015u.
+4. The dog's idle→dance uses `poseBlend` over the plan's own 0.25 s `d`, not the sketch's hard switch (the plan's prose and animate-beats forbid it).
+5. `userData.flies` set on the print's inner mesh too (the inspector reads per-mesh flags).
+6. Imports trimmed to what the code calls (`between` lives in helpers.js, not timeline.js).
+
+Commits: `873e15c` (scene + catalog + renders) and `e9531db` (report at `plans/qwen/done/064b-toru-build.md`).
