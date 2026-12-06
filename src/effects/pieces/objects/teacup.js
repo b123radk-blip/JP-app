@@ -27,9 +27,9 @@ export default function build(u, opts = {}) {
   const group = new THREE.Group().add(body, top);
   // 3. steam: two wisps in soft S curves rising from the tea, white and translucent, readable from every side
   if (opts.steam === 1) {
-    const wisp = (dx, s) => G.tube([[dx, L(0.044), 0], [dx + L(0.004 * s), L(0.048), L(0.003 * s)],
-      [dx + L(0.005 * s), L(0.052), L(-0.002 * s)], [dx - L(0.002 * s), L(0.056), L(-0.003 * s)],
-      [dx + L(0.001 * s), L(0.059), 0]], L(0.0018), false, 40);
+    const wisp = (dx, s) => G.tube([[dx, L(0.043), 0], [dx + L(0.005 * s), L(0.0465), L(0.003 * s)],
+      [dx + L(0.007 * s), L(0.0505), L(-0.003 * s)], [dx - L(0.003 * s), L(0.0535), L(-0.004 * s)],
+      [dx + L(0.002 * s), L(0.0565), 0]], L(0.0032), false, 40);
     const mist = solidProp([[wisp(-0.006, 1), steamC], [wisp(0.006, -1), steamC]], 0.8,
       { roughness: 0.9, transparent: true, opacity: 0.8, depthWrite: false });
     group.add(mist);
