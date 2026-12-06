@@ -87,7 +87,7 @@ if (look) {
     const at = [];
     for (let dt = 0; dt < LOOP - 1e-9; dt += scan) at.push(Math.round(dt * 100) / 100);
     // a goal whose time falls between two scan moments gets its own moment (its middle), so it is never left unmeasured
-    for (const g of goalList) if (Array.isArray(g.t) && !at.some((x) => x >= g.t[0] && x <= g.t[1])) at.push(Math.round((g.t[0] + g.t[1]) * 50) / 100);
+    for (const g of goalList) if (g.t && !at.some((x) => x >= g.t[0] && x <= g.t[1])) at.push(Math.round((g.t[0] + g.t[1]) * 50) / 100);
     at.sort((a, b) => a - b);
     for (const dt of at) {
       const m = await page.evaluate(measure, { t: end + dt, cam: seat, watch });
