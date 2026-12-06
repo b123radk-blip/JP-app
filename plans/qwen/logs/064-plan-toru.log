@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 7.4 min
+
+Done. Committed locally, not pushed.
+
+**Files** (branch `claude/kanji-3d-galaxy-xr-uoi522`, commits `f6e7990`, `dac511b`):
+- `plans/qwen/qplans/064-toru/plan.md`
+- `plans/qwen/qplans/064-toru/goals.json` (21 goals)
+- `plans/qwen/qplans/064-toru/layout.json` (blockout, loop 8)
+- `plans/qwen/done/064-plan-toru.md` (planner's report)
+
+**The plan** — 撮る: gal3 stands beside the word, turns −45° toward the little dog (`dog` model, h 0.5), raises the camera (`camera`, one `solidProp`) from her chest `(0.68, 0.70, 0.16)` to her eye `(0.673, 0.76, 0.051)` at turn −45° / pitch 38° so the lens points down at the dog, presses (a 0.025 u dip at 3.0), a flash burst pops at the lens 3.30–3.70, the dog goes `idle` → `dance` and turns +20° → +70° to look at her, a white-framed print of the dog pops in above it at 3.66 and shrinks away at 6.5, and she lowers the camera and turns back — everything back where it started at t = 8.
+
+**Checks**
+- `plan_check`: **25 of 25 goals PASS**, every reach 0.16–0.26 u against her measured 0.28 u arm (no TOO FAR), **no snaps**, the loop closes, nothing slides, every held move has the body in it.
+- `plan_lint`: **0 errors**, 1 warning (the flash burst sits inside the camera's box while shown — intentional, answered in plan.md).
+
+**What I could not make clean, and why (recorded in plan.md and the report)**: `gal3 PASSES INTO camera` remains at t 1.25–1.5 and t 3.25 (13 skin points near FistL). A blockout hand is a point plus a skin sphere, so a `touches` goal (skin ≤ 0.01 u from the surface) and a `clear` goal (no skin point inside the box) cannot both hold for the same hand and prop, and plan-lint forbids a `clear` goal over only part of the loop. The plan therefore carries three `touches` goals and no `clear gal3`, keeps `clear dog`, and tells the builder that the built scene must show no such line (`a.grip` rests the palm's surface), with plan 063's quarter-point ride-along reaches named as the fix if it does.
