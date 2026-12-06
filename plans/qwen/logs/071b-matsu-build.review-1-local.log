@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+All numbers check out. Filling the rubric table before the verdict:
+
+| Question | Numbers | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 19 of 19 PASS, no measured faults at any of the 14 moments | ✓ |
+| Beats on time? | red glance head turn t+0.3–0.7 (plan 0.3–0.7); fidget hops t+1.37–2.2 (plan 1.35–2.2); jump up t+3.37–3.5, down t+3.7–3.83 (plan bump 3.35+0.5); hand up t+3.33–3.83 0.34u, back t+4.6–5 (plan 3.5–4.9); final glance t+5.33–6.4 (plan 5.4–5.8 + ease); light "still", lamps only emissive | ✓ all within 0.2 s |
+| Smooth, loops? | Snaps: none, through the wrap | ✓ |
+| Key thing big enough? | light 17.3% box area, 46% by the goal metric (≥15); green lamp 6% (≥5); sparkle 8% at t+3.5 (≥5) | ✓ |
+| Hidden? | gal2 99% visible (≥85), word 100% (≥95) | ✓ |
+| Blobs? | lamp boxes overlap gal2's on picture (up to 57%) but the plan asks 3D clearance (0.29u apart, both `clear` goals PASS) and the green lamp still reads as its own disc | ✓ |
+| Code slips | 0 errors; 1 warning (amber glance `inOut(v, 2.4, 0.4, 2.7, 0.4)` starts back before fully up) — the plan's explicit value, explained in the builder's report | ✓ explained |
+| Plan numbers kept? | girl hips x 0.72–0.75 (plan 0.70), light at 0.40, lamps y 0.92/0.77/0.62 z 0.48, sparkle at [0.4, 1.1, 0.52] — all match | ✓ |
+
+The one deviation from the plan's literal code — the burst `between(v, 3.25, 3.5)` with fade 4.0→4.25 instead of `between(v, 3.25, 0.25)` — is correct: `between` is `(v0 - a) / (b - a)` (helpers.js line 32), so the plan's snippet passed a duration as the end and collapsed the burst to 0 everywhere, and the plan's own goal window [3.4, 4.0] is incompatible with its fall-start 3.85. The builder's fix satisfies both the plan's intent (rise at the payoff, gone after the jump) and its goal, is documented in the header comment and the report, and both burst moments PASS. The jump's FLOATS ABOVE at its peak is the plan's intended `0.03 * bump(v, 3.35, 0.5)` (feet leave the floor on purpose); the whole-loop scan reports no fault.
+
+{"decision": "approve", "summary": "All 19 goals PASS with no snaps and no faults; beats match the plan within 0.2 s and every plan position/size is kept. The only deviation (the burst between-args fix, fade 4.0→4.25) is correct and well-documented: the plan's literal snippet collapsed the burst and its own goal window is incompatible with its fall start, and both burst moments pass.", "fixes": []}
