@@ -1,0 +1,4 @@
+## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture)
+
+  FAIL reads as a bag: asked "What is this object?" with the word hidden, the model said "a toolbox" (The object is a hard rectangular case with a top carry handle and a front latch/plate, which matches a toolbox rather than a soft bag, pillow, or woven basket.); then "a bag" (The object is a rigid rounded body with one arched top handle and a gold clasp plaque on the front, which looks like a handbag.); wanted "a bag" (look at plans/qwen/objects/out/bag2-r3/probe-1.png: make the bag unmistakable from the learner's seat: its outline, its size, what it does, then run probe again)
+  PASS its tell shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/bag2-r3/probe-2.png)
