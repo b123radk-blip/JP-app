@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.5 min
+
+Done. Summary of the repair round:
+
+**Fault:** the watcher found `{"steam":1}` changed only 5.6% of the object's colours (min 8%) — the steam wisps were hair-thin (r 0.0018u).
+
+**Fix** (`src/effects/pieces/objects/teacup.js` only):
+- Steam tubes thickened 0.0018u → 0.0032u, with wider S curves (dx ±0.007u).
+- First attempt broke the height goal (0.066u vs 0.06u limit — the tube radius sticks out past the curve tops), so the curve tops sit at 0.0565u; total height 0.059u, PASS.
+
+**Results (last checks, pictures opened after each change and at the end):**
+- Steam state: all PASS — white steam now 9.3% of the pixels from the front (11.7% from the back), over the 8% needed; 3 draw calls, 2012 triangles.
+- Plain state: all PASS — 2 draw calls, unchanged look (indigo glaze, pale rim, green tea showing, foot ring).
+- In the renders the two wisps read clearly as rising steam from the front, three-quarter, side and back.
+
+No `-angles.json` needed (the steam shows from every side). Report `plans/qwen/done/095-object-teacup.md` updated with a repair-round section and the real check lines; committed as `aead5ece`, not pushed.
