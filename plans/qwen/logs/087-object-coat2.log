@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.2 min
+
+Done. Working tree clean, nothing pushed.
+
+**What I built** — `src/effects/pieces/objects/coat2.js` only (3 draw calls, 6436 tris):
+1. **back**: the whole coat silhouette (collar top, sloping shoulders, rounded sleeve heads, sleeves to the cuffs, hem wider than the shoulders) as one dark slab behind everything, so every seam and the outline read dark.
+2. **cloth**: the red front panel and the two slightly darker sleeves, pulled 0.014u apart so the dark shows through as the armhole seam.
+3. **details**: cream turn-down collar + narrow lapel V, dark front opening with 4 gold buttons, two dark-flapped pockets, cream cuffs, and a cream hanging loop at the top.
+
+**Look-and-fix rounds** (5, each after opening `.cache/object/coat2/views.png`): button row was unscaled (object was 1.17u tall) → fixed; collar/lapels were a cream blob like a shirt → narrowed; cream cuffs + cream pocket flaps merged into a "belt" → sleeves lengthened, pockets raised; pocket flaps turned dark → the front now reads as a coat; dark loop vanished against `sky:indoor` → cream.
+
+**Last check**: all 9 lines PASS — 0.356u × 0.461u × 0.084u, rests on y = 0, 3 draw calls, 6436 triangles, 5 colours with the second at 19%.
+
+**Still weak** (in the report): the side view is a thin bar, the back is one flat dark colour (a plain coat back, per the skill), and the pockets only really show as flaps at the seat's ~50 px. I did not run `npm test` (no other file touched) and did not open `coat.js`.
