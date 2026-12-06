@@ -22,3 +22,4 @@ import obj_chair from './chair.js'; OBJECTS['chair'] = obj_chair;
 import obj_door from './door.js'; OBJECTS['door'] = obj_door;
 import obj_wall_clock from './wall-clock.js'; OBJECTS['wall-clock'] = obj_wall_clock;
 import obj_book from './book.js'; OBJECTS['book'] = obj_book;
+import obj_phone from './phone.js'; OBJECTS['phone'] = obj_phone;
