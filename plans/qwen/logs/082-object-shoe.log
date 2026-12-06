@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.7 min
+
+Done. Summary:
+
+**The object** (`src/effects/pieces/objects/shoe.js`, 3 draw calls):
+- **Body**: dark sole slab (flat bottom, curled toe, taller heel block) + brown upper slab (rounded toe, top line sloping up to a flat-topped ankle collar) — real side-profile `THREE.Shape` outlines.
+- **Accents**: cream toe cap resting on the sole line, dark ankle-opening ellipsoid, thin cream padded rim (torus).
+- **Laces**: four eyelet rows with white criss-cross tubes + dark eyelets, merged into one mesh.
+
+**Loop**: 6 rounds of check→look→fix. Key finds:
+1. A NaN in the laces (missing radius argument) — fixed with a default.
+2. The collar as a separate cylinder read as a "jar on a shoe" — replaced with a continuous hi-top upper.
+3. A triangular **hole through the upper** in side views: `G.slab` bevel 0.28 breaks `ExtrudeGeometry`'s triangulation on the concave instep region (confirmed by raycasting the live scene, 114/240 rays through). Bevel 0.2 is clean.
+4. The toe cap looked like putty — reshaped to rest on the sole line with a smaller bevel.
+
+**Final check**: all 7 lines PASS (0.344×0.14×0.122u, bottom on y=0, 3 meshes, 6 colours); `npm test` passes. Committed `a2a0abb` (object) and `57ef805` (report at `plans/qwen/done/082-object-shoe.md`); not pushed.
