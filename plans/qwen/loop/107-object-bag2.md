@@ -81,3 +81,26 @@ picture question: Picture questions: 2 of 2 PASS (the word hidden; a model that 
   odd: the lone gold dot on an otherwise empty outlined panel is the only decoration
 ```
 Describe it: PASS (a fresh model described the five views without the brief: "a brown handbag with a tall arched handle")
+## Round 3: Qwen fixes the bag2
+pi (basalt): 0 after 1.1 min.
+```
+## Object bag2: length 0.212u (x), height 0.171u (y), depth 0.079u (z); 3 meshes (draw calls), 2596 triangles; about 69 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #996633 73.1%, #663333 22.3%, #ffffcc 4%, #ffcc33 0.7%
+Colours from the back: #996633 100%
+  PASS has something to see: 3 meshes
+  PASS length about 0.212u: 0.212u
+  PASS height about 0.159u: 0.171u
+  PASS depth about 0.08u: 0.079u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0.004u
+  PASS draw calls at most 3: 3
+  PASS triangles at most 8000: 2596
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 22.3%
+```
+object-check (exit 0): 0 FAIL
+```
+## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture)
+  FAIL reads as a bag: asked "What is this object?" with the word hidden, the model said "a toolbox" (The object is a hard rectangular case with a top carry handle and a front latch/plate, which matches a toolbox rather than a soft bag, pillow, or woven basket.); then "a bag" (The object is a rigid rounded body with one arched top handle and a gold clasp plaque on the front, which looks like a handbag.); wanted "a bag" (look at plans/qwen/objects/out/bag2-r3/probe-1.png: make the bag unmistakable from the learner's seat: its outline, its size, what it does, then run probe again)
+  PASS its tell shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/bag2-r3/probe-2.png)
+```
+picture question: Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture)
