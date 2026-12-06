@@ -9,3 +9,4 @@ import shoe from './shoe.js'; OBJECTS['shoe'] = shoe;
 import coat from './coat.js'; OBJECTS['coat'] = coat;
 import bus from './bus.js'; OBJECTS['bus'] = bus;
 import tv from './tv.js'; OBJECTS['tv'] = tv;
+import obj_shoe2 from './shoe2.js'; OBJECTS['shoe2'] = obj_shoe2;
