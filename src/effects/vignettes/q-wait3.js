@@ -35,10 +35,10 @@ function wait3(ctx, spec, stage) {
     group,
     step(t) {
       const A = acts(ctx, t, loop), v = A.u < 0 ? 0 : A.v;
-      const T = timeline(v, { arrive: [3.4, 0.6, 'out'], stop: [4.0, 0.4, 'back'], away: [6.5, 0.65, 'in'],
+      const T = timeline(v, { arrive: [3.4, 0.15, 'out'], enter: [3.55, 0.45, 'out'], stop: [4.0, 0.4, 'back'], away: [6.5, 0.65, 'in'],
         turnTo: [4.6, 0.5], turnBack: [6.4, 0.7] });
       // the bus: in from the right, a small overshoot as it stops at the sign, then on out to the right
-      const bx = lerp(lerp(1.85, 1.3, T.arrive), 1.05, T.stop) + 1.1 * T.away, bz = 0.28 - 0.04 * T.away;
+      const bx = lerp(lerp(lerp(2.15, 1.85, T.arrive), 1.3, T.enter), 1.05, T.stop) + 1.1 * T.away, bz = 0.28 - 0.04 * T.away;
       bus.position.set(B.maxX + bx * u, floor + 0.06 * u, bz * u);
       bus.visible = v > 3.39 && v < 7.2;
       // she never goes anywhere: still at the stop, turned a little toward the road, more toward the bus at the payoff
