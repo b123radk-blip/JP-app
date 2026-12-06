@@ -1,0 +1,13 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.3 min
+
+Done. Task 069 is complete — the plan for 浴びる (w1547450) is written, checked and committed (not pushed).
+
+**Files** (all under `plans/qwen/qplans/069-abiru/`, committed as `Qwen plans 浴びる (task 069)`):
+- **plan.md** — scene `q-shower`: a woman stands under a shower stand (pipe rising from the floor, arm reaching over her head, shower head at y ~1.02 above her head); water (`many(DROP(u), 44)`, named `water`) pours from the head onto her head only — a narrow ±0.08u column so no drop ever falls beside her body. She throws both hands up beside her head (`handTo`, 0.8–1.2), tips her head back 17° (`a.turn('Head', −0.3 * inOut(v, 1.2, 0.8, 4.8, 0.8))`), bounces twice (+0.025u at 2.4 and 3.6), the water stops 5.2–5.5, hands down by 5.8, Idle from 5.8 — the loop closes. Full beat table, kit calls with the same seconds, catalog/cost line (`VM(pdc('gal2') + 3, ...)`, `['gal2']`), Skills and no-Verb lines, commit message.
+- **goals.json** — 11 goals: water spread/count over her, head under the shower head (offset), both hands up (moves) and staying up (still, maxTurn 30), `clear: gal2`, visible gal2/kanji, big shower.
+- **layout.json** — the blockout, checked with the real gal2 model.
+
+**Checks:** `plan-lint` 0 errors, 0 warnings; `plan_check` **15 of 15 PASS**, both reaches within her 0.28u arm, **no faults, no snaps**, loop closes. Fixes found by the tools along the way: drops placed without `*u`, `sHead` FLOATS ABOVE (fixed with `userData.flies`, cantilevered from the arm), `still` goals needing `maxTurn: 30` (fist sway under IK), and the head-tip `turns` goal removed because the blockout can't tip a head bone — the plan tells the builder to verify it on the motion timeline instead (noted in plan.md and the report).
+
+**Report** committed as `Qwen report: 069-plan-abiru` at `plans/qwen/done/069-plan-abiru.md`.
