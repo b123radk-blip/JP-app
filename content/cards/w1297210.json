@@ -8,7 +8,7 @@
   "pos": ["v5k", "vi"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "flower", "particles": ["petals"], "backdrop": "sky:dawn" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:dawn", "vignette": { "type": "q-bloom" } },
   "sentences": [
     {
       "segments": [ { "text": "これらの" }, { "text": "花", "reading": "はな" }, { "text": "は" }, { "text": "春", "reading": "はる" }, { "text": "に" }, { "text": "咲", "reading": "さ" }, { "text": "く。" } ],

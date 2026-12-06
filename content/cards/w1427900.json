@@ -8,7 +8,7 @@
   "pos": ["v5r", "vt"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "stamp", "emblem": "letter", "backdrop": "sky:day" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:day", "vignette": { "type": "q-stick-up" } },
   "sentences": [
     {
       "segments": [ { "text": "この" }, { "text": "手紙", "reading": "てがみ" }, { "text": "に" }, { "text": "切手", "reading": "きって" }, { "text": "を" }, { "text": "貼", "reading": "は" }, { "text": "って" }, { "text": "下", "reading": "くだ" }, { "text": "さい。" } ],

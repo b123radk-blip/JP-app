@@ -8,7 +8,7 @@
   "pos": ["v5k", "vt"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "particles": ["sparks"], "emblem": "shoe", "backdrop": "sky:day" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:day", "vignette": { "type": "q-polish" } },
   "sentences": [
     {
       "segments": [ { "text": "靴", "reading": "くつ" }, { "text": "をよく" }, { "text": "磨", "reading": "みが" }, { "text": "いてくれ。" } ],

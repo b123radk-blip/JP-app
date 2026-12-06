@@ -181,7 +181,20 @@ async function planTask(name, plan, M, t0, base, rec, say) {
     probs = await verify();
   }
   if (probs.length) return `NEEDS OPUS: ${probs.length} problem${probs.length > 1 ? 's' : ''} left (plan-check / plan-lint)`;
-  return missing.length ? `NOT DONE: ${missing.length} output${missing.length > 1 ? 's' : ''} missing or broken` : `PLANNED${seen.length ? ' (blind broken)' : ''}`;
+  if (missing.length) return `NOT DONE: ${missing.length} output${missing.length > 1 ? 's' : ''} missing or broken`;
+  // "Build: <name>.md": a clean plan queues its own build (the plan as the queue file, its goals as the build's goals),
+  // so a card goes plan -> build -> review with nobody in between. It runs next (its name sorts right after this task).
+  const build = plan.match(/^Build:\s*(\S+\.md)\s*$/m)?.[1];
+  if (build && md && gl && !existsSync(`${Q}/${build}`)) {
+    const head = `> **Build from Qwen's own plan** (planning task ${name}${seen.length ? '; that task broke its blind' : ''}). Build it exactly as written. Do not look at any other plan, report or loop record for this card.\n\n`;
+    let text = readFileSync(md, 'utf8');
+    for (const [k, v] of [['Model', M.name], ['Reviewer', 'local']]) if (!new RegExp(`^${k}:`, 'm').test(text)) text = text.replace(/^(Card:.*)$/m, `$1\n${k}: ${v}`);
+    writeFileSync(`${Q}/${build}`, head + text);
+    mkdirSync('plans/qwen/goals', { recursive: true }); writeFileSync(`plans/qwen/goals/${bare(build)}.json`, readFileSync(gl, 'utf8'));
+    git(`add ${Q}/${build} plans/qwen/goals/${bare(build)}.json`); git(`commit -q -m "Queue build ${bare(build)} from Qwen's plan (${bare(name)})"`);
+    say(`Watcher: queued the build ${build} from this plan.`);
+  }
+  return `PLANNED${seen.length ? ' (blind broken)' : ''}${build ? `, build ${bare(build)} queued` : ''}`;
 }
 async function check(name, plan) {
   const goals = `plans/qwen/goals/${bare(name)}.json`, card = plan.match(/^Card:\s*(\S+)/m)?.[1] ?? plan.match(/\(card (\w+)\)/)?.[1];

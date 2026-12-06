@@ -8,7 +8,7 @@
   "pos": ["v5b", "vt"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "speech", "motion": "shove:toward", "backdrop": "sky:day" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:day", "vignette": { "type": "q-call" } },
   "sentences": [
     {
       "segments": [ { "text": "タクシーを" }, { "text": "呼", "reading": "よ" }, { "text": "んで" }, { "text": "下", "reading": "くだ" }, { "text": "さい。" } ],
