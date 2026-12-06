@@ -1,0 +1,28 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.8 min
+
+Committed. Here's the honest summary — **the teacup is not the problem, and I did not change it**:
+
+## What the watcher found vs. what's actually wrong
+The probe error `nothing of the scene shows` comes from the watcher's probe recipe (`object-view`, `center: true`, `size: 8.5`):
+
+- `src/effects/vignettes/index.js` `create()` scales the whole vignette holder by `spec.size` about the kanji's **bottom-right corner** (`maxX, minY`).
+- `object-view.js`'s `center` branch puts the inner holder at the kanji's **middle** — a point that only survives that scaling when `k = 1`. With k = 8.5 the cup lands ~1.7 u left of the kanji (world x −1.75 vs the kanji's −0.05; probe projects it at ndc x ≈ −2.0, the gate is 1.6), so nothing is on screen and probe.mjs bails.
+- Every object probed before (shoe3, coat2, bus2, tv2, shower-column) had `Show: 1`, so the bug never surfaced. The teacup (0.048 u → show 8.5) is the first small object to reach a probe.
+
+## Proof
+- Same probe recipe with `size: 1` → both goals pass.
+- With `object-view.js` patched to `holder.position.set(B.maxX - (B.w / 2) / k, B.minY, 0)` → both goals pass and the picture shows the cup large and centred, clearly a cup with green tea.
+- `teacup.js` unchanged passes everything: both object-check states all-PASS (steam 9.3%/11.7% white ≥ 8%), both `views.png` sheets opened and read.
+
+## What I committed
+Only the updated report `plans/qwen/done/095-object-teacup.md` with the full diagnosis, the numbers, and the one-line patch. I reverted my trial patch because `object-view.js` is on the watcher's PROTECTED list — the guard would put it back anyway, and the prompt limits this round to `teacup.js`.
+
+## What you should do
+Apply this one line in `src/effects/vignettes/object-view.js` yourself (outside the watcher loop), or tell me to and I'll commit it:
+
+```js
+if (spec.center && !spec.at) { const k = spec.size ?? 1; holder.position.set(B.maxX - (B.w / 2) / k, B.minY, 0); }
+```
+
+At `k = 1` it is arithmetically identical to the current line, so nothing changes for big objects. Note the rest of the queue (rice-bowl, kettle, book, phone, bag …) has small objects too — they will all fail their probes the same way until this lands. Nothing pushed.
