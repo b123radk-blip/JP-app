@@ -1,0 +1,30 @@
+[
+ {
+  "goal": "reads as a cup",
+  "probe": "What is this object?",
+  "choices": [
+   "a cup",
+   "a vase",
+   "a candle",
+   "a flower pot",
+   "a tin can"
+  ],
+  "answer": "a cup",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "its tell shows",
+  "probe": "Can you see green tea inside it, below the rim?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "t": 0.85,
+  "kind": "tell"
+ }
+]

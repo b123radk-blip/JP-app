@@ -9,6 +9,11 @@ A thing reads by its **outline** first, then by a few parts in **different colou
 
 ## The file
 `src/effects/pieces/objects/<name>.js`: `export default function build(u, opts = {})` returns an Object3D.
+- **Read the brief as a picture book draws the real thing, never word by word.** A clock's "hands" are thin bars, not
+  human hands; "tea inside a cup" is a flat surface just below the rim, not a dome above it; a "shoulder bag" is soft
+  with a long thin strap, not a box with a handle. When a word could mean two things, build the one you would see on
+  the real object. After the checks, a fresh model describes your five views in its own words and that is compared
+  with the brief: anything it would describe as strange is a fault.
 - Sizes in u (the kanji's height): `0.3 * u`. Origin at the bottom middle: it rests on y = 0, centred on x and z.
 - **Real size:** the task's `Size` is the thing's real size (`Real:` in metres x 0.53: an adult, 1.7 m, is 0.9u). Build
   it at exactly that size, never "bigger so it shows": scenes place it beside people at that size. A small thing (a

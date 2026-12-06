@@ -1,0 +1,30 @@
+[
+ {
+  "goal": "reads as a bag",
+  "probe": "What is this object?",
+  "choices": [
+   "a bag",
+   "a box",
+   "a toolbox",
+   "a basket",
+   "a pillow"
+  ],
+  "answer": "a bag",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "its tell shows",
+  "probe": "Does it have a long thin strap rising high above it?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "t": 0.85,
+  "kind": "tell"
+ }
+]

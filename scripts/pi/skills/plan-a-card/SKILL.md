@@ -56,6 +56,9 @@ by object tasks BEFORE the build, each checked alone and asked about by a model 
   "library": true, "role": "..." }` (not the `replacedBy` ones).
 - **A new object:** `"library": false`, `what` (what it is and which way it faces: length along x, front toward +z),
   `real` [x, y, z] its real size in metres, `size` [x, y, z] in u = real x 0.53 (an adult, 1.7 m, is 0.9u), `budget` (draw calls), `yaw` (how the scene turns it), `opts` (a state, e.g. `{ "on": 1 }`),
+  `mustHave` written in SHAPES, never in words with a second meaning (the object maker is literal: "two hands" became
+  human hands on a clock): each part as geometry, colour and place ("hour hand: a thick black bar from the centre to 0.5
+  of the radius"; "tea: a flat green disc just below the rim, not above it"),
   `tell` (THE feature that says what it is: it must read at the learner's seat from every side), `mustHave` (3-5
   parts a child recognises it by, with colours), `details` (right up close, seen from where a person notices them),
   `probes`: "What is this object?" with 4-6 look-alike choices (what a weak version would look like: a broom -> a
