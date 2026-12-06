@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.2 min
+
+Done — task 067 planned, checked and committed (not pushed).
+
+**What I planned** — `q-bloom` for 咲く "to bloom; to flower" (w1297210): a personless time-lapse beside the word: a soil bed with a green stem carrying a closed pink bud, two smaller **closed side buds** as contrast; the bud's six petals swing ~90° open on individual hinges around a gold centre facing the learner, the flower lifts 0.045u as it opens, a gold star burst pops once at full bloom, then the petals fold back up and the 8 s loop closes exactly (sway is 3 whole cycles per loop). Deliberately unlike 花's `q-flower` (person, pot, scale-based opening, label).
+
+**Files** (commit `Qwen plans 咲く (task 067)`):
+- `plans/qwen/qplans/067-saku/plan.md` — story, prop table with sizes/colours/names, beat table, kit-call sketch, goals/notes, commit line
+- `plans/qwen/qplans/067-saku/goals.json` — 8 goals
+- `plans/qwen/qplans/067-saku/layout.json` — blockout (bud stand-in + hidden windows, since a blockout can't hinge petals)
+
+**Checks:**
+- `plan-check`: **12 of 12 goals PASS** (open flower 27% as big as the kanji, 100% visible; word 100% visible), no snaps, loop closes, **no measured faults** — after two fix rounds: petals pushed clear of the core + `userData.flies` (the support scan can't see hinges), and the head raised to 0.65/0.695 so the core's support ray stays >0.5u above the soil (at 0.60 it FAILed as FLOATS ABOVE — documented in the plan so the builder doesn't lower it)
+- `plan-lint`: **0 errors, 0 warnings**
+- Seat sheet at t+1/t+3/t+5 reads: bud → open flower → open flower, word clear
+
+**Report** committed as `Qwen report: 067-plan-saku` (`plans/qwen/done/067-plan-saku.md`), including what could still look unnatural (stylised spike-bud, the flies-on-petals caveat, sway periodicity, the layout's bud stand-in not to be copied). The build task 067b can be queued; nothing was pushed.
