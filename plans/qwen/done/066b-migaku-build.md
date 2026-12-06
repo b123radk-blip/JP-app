@@ -109,3 +109,52 @@ The plan's closing ask: would a child who has never seen 磨く guess "polish; s
 forth over a shoe, then the shoe darker and golden sparkles rising off it while the girl nods at her work. The
 strokes are 0.4 s a leg with a cosine ease, so they read as three distinct rubs, not one wave; the plan's fallback
 (abdomen riding each stroke) was not needed and not added.
+## Round 2
+
+Fixed F1, the reviewer's one finding. In `src/effects/vignettes/q-polish.js` the shine lerp was a second colour, but
+`kitMaterial` sets the material colour to `0xffffff` with `vertexColors: true`, so the material colour *multiplies* the
+heel/toe vertex colour `0x8a5a30`: the albedo became `0x8a5a30²` ≈ `#481a03` at rest and `#2d0c01` when shiny — the
+plan's "big brown shoe" read black, and the shine step was only a darkening of black. The lerp is now a multiplier on
+the vertex colours:
+
+```js
+const DULL = new THREE.Color(0xffffff), SHINE = new THREE.Color(0xa8a094);
+// step(t), the lerp line itself unchanged:
+shoe.material.color.lerpColors(DULL, SHINE, between(v, 3.9, 4.4) * (1 - between(v, 6.6, 7.4)));
+```
+
+`0xa8a094`'s linear channels (0.40 / 0.35 / 0.30) are exactly the plan's dull→shine ratios, so at rest the shoe shows
+its designed `0x8a5a30` brown and at shine it darkens to the plan's `0x5a3418`; the vertex colours stay untouched, so
+the rests and the colour reading are unchanged. I also updated the file's two comments (the beat line and the lerp's
+comment) so they describe the multiplier, not the old tinted lerp. Nothing else changed — the stroke amplitude, the
+grip, the timing and every other number are exactly as round 1 left them. This closes the "one thing I did not change"
+note from the round-1 report: the shoe now rests at the layout's medium brown (round 1 had kept the plan's colours
+because the plan said to; the reviewer has now directed the multiplier fix, so it is made).
+
+Checks after the change:
+- `node --check src/effects/vignettes/q-polish.js` → printed nothing (`SYNTAX-OK`).
+- `npm test` → `ℹ fail 0`, last lines `recipe check ok` / `deck n5: 855 recipes ... 0 pair(s) at or above 0.72`.
+- `node scripts/check-piece-costs.mjs vignette "^q-polish$"` → `718 recipes, 0 cost mismatches`.
+- `check_goals` (goals `plans/qwen/qplans/066-migaku/goals.json`, loop 8) → `All checks: 17 of 17 PASS (with motion,
+  seat and code checks)`; Snaps `none`; whole-loop faults `no measured faults at any moment`.
+- `motion` (loop 8): shoe still, cloth out 1.2-3.87 (the strokes inside the window) and back 4.3-4.7; Snaps `none`.
+- `node scripts/orbit.mjs w1523940 --times 1.7,3.3,5.0 --out plans/qwen/renders/066-migaku.jpg` → written.
+- `node scripts/inspect.mjs w1523940 --goals ... --loop 8 --times 0.5,1.7,3.3,5.0 --out plans/qwen/renders/066-migaku`
+  → exit 0, `## Goals: 9 of 9 PASS`, `No measured faults` at every moment, `(no fault close-ups: no measured faults)`.
+
+I looked at the new learner renders the fix names: at t+0.5 the shoe on the stand is a medium brown heel-and-toe shoe
+(the reviewer's sampled box now averages warm brown, not the old near-black), and at t+5 the shoe is visibly the darker
+polished brown with the three golden sparkles rising off it — the "big brown shoe turns shiny" read the plan asks for.
+
+Last inspect run's real Goals lines:
+```
+  PASS the shoe being polished shows big: 18 moments, e.g. t+0: shows 14% as big as the kanji (needs ≥ 12)
+  PASS the stand it rests on shows: 18 moments, e.g. t+0: shows 25% as big as the kanji (needs ≥ 8)
+  PASS the learner sees the girl: 18 moments, e.g. t+0: 97% visible (needs ≥ 85)
+  PASS the learner sees the word: 18 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the shoe rests on the stand (t+5 to t+8): 6 moments, e.g. t+5: shoe (brown/dark brown #8a5a30/#3a2a1a): touches T2 mesh stand (brown/brown #8a6a4a/#9a7a56)
+  PASS sparkles shine over the shoe once it is polished (t+4.2 to t+6.2): 4 moments, e.g. t+4.5: 3 of 3 spark within 0.4u of shoe (needs ≥ 2)
+  PASS the sparkles show (t+4.2 to t+6.2): 4 moments, e.g. t+4.5: 100% visible (needs ≥ 40)
+  PASS her fist never sinks into the shoe, the stand or the cloth: 18 moments, e.g. t+0: nothing passes into it
+  PASS she never leaves her spot: her foot stays on it: 18 moments, e.g. t+0: 0.1u apart (needs ≤ 0.18)
+```
