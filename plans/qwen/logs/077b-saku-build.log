@@ -1,0 +1,13 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.9 min
+
+Done. Both commits are in, not pushed, as the rules say.
+
+**What was built** (`src/effects/vignettes/q-bloom2.js`, catalog line in `src/effects/vcat-qw.js`): the 咲く scene exactly per plan 077b — a boneless chick model that fidgets with two hops, switches to `eat` and leans in to peck the pink bud, the bud pops out and the six-petal flower scales in behind the first sparkle, a surprise hop and a step back, `dance`, then the petals fold back into the bud under the second sparkle so the loop closes on itself.
+
+**Checks**: `node --check` clean, `npm test` 79 pass / 0 fail, `check-piece-costs` 0 mismatches, `motion` snaps none and every beat within ±0.2 s of the plan's table, `seat` numbers read well (flower 40% of the kanji, chick never covers it, sparkle above it), final inspect 7 of 7 goals PASS with no faults, orbit and overview renders look at.
+
+**Three deviations from the plan's literal numbers**, all inside its own code and each demanded by a check (detailed in the report):
+1. the flower grows *out of the stalk* (its y eases with its scale so the lowest petal stays at the plan's 0.212) — the fixed centre hung 0.14u above the stem mid-bloom (FLOATS ABOVE at t+3);
+2. the peck lean is 0.06u (x 0.64), the plan's own prescribed fix — its `eat` clip put 4 skin points inside the bud at t+2.3, which the 0.5 s goal sampling missed;
+3. the catalog dc is 9, not `pdc('chick') + 4` = 4 — `pdc()` has no chick entry, and the plan's own success criterion (0 cost mismatches) failed at 4; the chick model costs 5 dc like every other scene counts its models.
