@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.9 min
+
+Done. Both commits are on `claude/project-thread-qtx77d`, nothing pushed.
+
+**What I built** — `src/effects/pieces/objects/shoe2.js`, a side-view lace-up shoe (toe +x, outer side +z, resting on y=0), 3 draw calls:
+1. **Sole**: near-black slab plate along the full length + a higher rounded heel block at the back.
+2. **Upper**: brown 13-point `S.poly` profile (rounded toe, top line sloping up to an ankle collar) as a `G.slab`, with a tan padded-rim torus and a dark squashed-sphere foot opening sunk into the collar.
+3. **Details**: cream toe cap standing slightly proud, white `P.laces` criss-cross tubes with dark eyelets along the instep.
+
+**The loop**: 4 look-and-fix rounds, opening `.cache/object/shoe2/views.png` after each change — fixed the too-straight toe line and thin laces (round 1–2), the small toe cap and blobby eyelets (round 3), and raised the opening/rim so the dark shows from the side (round 4).
+
+**Final check**: all PASS — length 0.352u, height 0.16u, depth 0.13u, 3 meshes, 5534 tris, rests at 0.002u, 5 colours with the second at 31.8%.
+
+**Left as-is (in the report)**: the end-on view is still a rounded slab (uniform-depth `slab` can't taper at the toe), and the laces read as a white band with dark dots at seat size (~57 px). Report at `plans/qwen/done/086-object-shoe2.md`. (Note: an untracked `nul` file exists in the tree — pre-existing trap, not touched.)
