@@ -1,0 +1,12 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "small tan handbag with dark brown arched handle")
+  seen: body: puffy rounded pill shape, light tan, lower half
+  seen: flap: dark chocolate-brown panel over the front top with cream trim along its lower edge and corners
+  seen: clasp: tiny gold dot centred on the flap
+  seen: handle: thin dark-brown arch rising from the top corners with a gap under it
+  seen: side: narrow profile with a small pale lump near the top
+  seen: back: plain smooth tan with no detail
+  odd: handle has no attachment hardware at the corners
+  odd: blank back vs detailed front
+  odd: small unexplained pale shape at the side
+  odd: no bottom seam or feet; it floats
+  FAIL has what a real one doesn't: a small pale lump near the top on the side
