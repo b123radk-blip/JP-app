@@ -1,0 +1,20 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 9.3 min
+
+Plan 073b built, checked and committed (nothing pushed, still on `claude/project-thread-qtx77d`).
+
+**Code**
+- `src/effects/vignettes/q-put-down2.js` — the scene: `gal2` schoolkid (`TEEN * u`, +30°, feet (0.26, 0, 0.18)), a low `solidProp` table (top surface y 0.18) and her `solidProp` bag built about the top of its flap with a gold half-torus handle; the bag's place is a pure function of `v` on the plan's beat table (carry 1.0–1.4, lower 1.8–2.2, stands 2.2–5.3, lift 5.3–5.7, back down 6.0–6.4); `Idle` first every frame, `bow`, one long `alive` look, two `turn('Head')` nods, `grip` of the left hand on the handle's live wire, kit `pop` star at 3.2–4.1.
+- `src/effects/vcat-qw.js` — the catalog line.
+
+**Checks (all real, last lines)**
+- `node --check` both files silent; `npm test` → `pass 79 / fail 0`, content + recipe checks ok.
+- `check-piece-costs.mjs vignette "^q-put-down2$"` → `728 recipes, 0 cost mismatches` (the plan's `+ 5` dc contradicts its own acceptance line — the scene really builds at `+ 3`; kept the check green and said so in the report).
+- `check_goals` → **All checks: 20 of 20 PASS**, 9/9 goals, 10/10 motion, 1/1 seat, `no measured faults at any moment`, snaps `none`.
+- `motion` (loop 7) → no snaps, seam clean; every beat of the plan's table matched (bag up 0.22 at 1–1.4, down 0.13 at 1.8–2.2, **nothing 2.2–5.3**, up 0.13 at 5.3–5.7, down 0.22 at 6–6.4; hand off 2.6–3.33, reach 4.73–5.7; head one long window, no snap).
+- `seat` → girl 87–90% of the kanji and 100% visible, bag 26% and 89–100%, star 27% above the bag at t+3.5, hand **touching** the handle; `scene-lint` 0 errors 0 warnings.
+- `inspect --goals … --loop 7` → `9 of 9 PASS`, no measured faults; orbit sheet rendered.
+
+**Three reading fixes** (each measured, all in the report): world-vs-local points for `look`/`grip`, an `over` waypoint so the reach to the handle stops passing through the bag (faults 3 moments → 0), and the grip on the wire's centre line so the palm actually rests on the handle (35 → 79 skin points in contact); plus the nod raised from 0.18 to 0.3 rad.
+
+Report: `plans/qwen/done/073b-oku-build.md` (commit `6591015`), renders in `plans/qwen/renders/073-oku/` and `073-oku.jpg`. Still to check in a headset: the fist resting on the handle (the user checks that) and her face being only 14–54% turned toward the learner while she bends — no `faces` goal covers it, so I left it.
