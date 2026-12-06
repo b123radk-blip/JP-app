@@ -1,0 +1,8 @@
+[
+ {"goal": "the poster shows big", "big": "poster", "min": 15},
+ {"goal": "the learner sees her", "visible": "gal2", "min": 85},
+ {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95},
+ {"goal": "her left hand presses the poster (skin on its face)", "touches": "poster", "by": "gal2 left hand", "within": 0.015, "t": [1.1, 2.6]},
+ {"goal": "nothing passes through her", "clear": "gal2"},
+ {"goal": "the poster stays stuck on the wall", "still": "poster", "t": [0, 7]}
+]
