@@ -32,7 +32,7 @@ export const QW = {
   'q-put-down2': VM(pdc('gal2') + 3, '置く (gal2): a schoolkid carries her school bag up, lowers it onto her low wooden table, lets go and straightens up with a nod — the bag stays there on the table top; she lifts it back down to her side', ['gal2']),
   'q-photo2': VM(pdc('guy') + pdc('gal2') + 2, '撮る (guy, gal2): a man raises a chunky camera with both hands and aims it at a woman beside him; a white-gold star flash pops at the lens and she throws both hands up in delight; he lowers the camera and they stand easy again', ['guy', 'gal2']),
   'q-stick-up2': VM(pdc('gal2') + 2, '貼る (gal2): a girl presses a red poster flat onto a wall, smooths it down, pats it so it stays stuck, then steps back and nods', ['gal2']),
-  'q-polish2': VM(1, '磨く: (a stub until Qwen builds it from its plan 076; the builder writes the real line)', []),
+  'q-polish2': VM(4, '磨く: a magic cloth floats down, scrubs a dusty shoe on a stool back and forth, flips happily, and the shoe turns shiny with a sparkle burst', []),
   'q-bloom2': VM(1, '咲く: (a stub until Qwen builds it from its plan 077; the builder writes the real line)', []),
   'q-hang-up2': VM(1, '掛ける: (a stub until Qwen builds it from its plan 078; the builder writes the real line)', []),
   'q-shower2': VM(1, '浴びる: (a stub until Qwen builds it from its plan 079; the builder writes the real line)', []),
