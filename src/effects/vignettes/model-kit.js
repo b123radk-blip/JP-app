@@ -49,6 +49,8 @@ export function actor(name, h, { tint = SKIN } = {}) {
     ...m, h, ok,
     // the clip pose; always first
     pose(clip, t, loop) { m.pose(clip, t, loop); if (ok) refresh(); },
+    // two clips mixed (0: clip a, 1: clip b): ease from one clip into the next over ~0.3 s instead of switching in a frame
+    poseBlend(a, ta, b, tb, k, loop) { m.poseBlend(a, ta, b, tb, k, loop); if (ok) refresh(); },
     // a landmark in world space (out: a Vector3); offsets in heights
     at(name, out = new THREE.Vector3(), dx = 0, dy = 0, dz = 0) {
       const o = HEAD[name] ?? BODY[name], s = scale(), gq = g.getWorldQuaternion(qa);

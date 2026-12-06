@@ -1,0 +1,86 @@
+{
+ "title": "10 new cards planned and built by Qwen 4 on Basalt (061-070)",
+ "note": "Qwen planned each card, then built it from its own plan; its local reviewer approved all ten; no Opus. Open with ?preview=1&trial=qwen-new10; Old / New flips to the card's current look.",
+ "cards": {
+  "w1410590": {
+   "material": "ivory",
+   "reveal": "draw",
+   "backdrop": "sky:dusk",
+   "vignette": {
+    "type": "q-wait"
+   }
+  },
+  "w1266440": {
+   "material": "ivory",
+   "reveal": "draw",
+   "backdrop": "sky:day",
+   "vignette": {
+    "type": "q-call"
+   }
+  },
+  "w1421850": {
+   "material": "ivory",
+   "reveal": "draw",
+   "backdrop": "sky:indoor",
+   "vignette": {
+    "type": "q-put-down"
+   }
+  },
+  "w1298790": {
+   "material": "ivory",
+   "reveal": "draw",
+   "backdrop": "sky:day",
+   "vignette": {
+    "type": "q-photo"
+   }
+  },
+  "w1427900": {
+   "material": "ivory",
+   "reveal": "draw",
+   "backdrop": "sky:day",
+   "vignette": {
+    "type": "q-stick-up"
+   }
+  },
+  "w1523940": {
+   "material": "ivory",
+   "reveal": "draw",
+   "backdrop": "sky:day",
+   "vignette": {
+    "type": "q-polish"
+   }
+  },
+  "w1297210": {
+   "material": "ivory",
+   "reveal": "draw",
+   "backdrop": "sky:dawn",
+   "vignette": {
+    "type": "q-bloom"
+   }
+  },
+  "w1207610": {
+   "material": "ivory",
+   "reveal": "draw",
+   "backdrop": "sky:indoor",
+   "vignette": {
+    "type": "q-hang-up"
+   }
+  },
+  "w1547450": {
+   "material": "ivory",
+   "reveal": "draw",
+   "backdrop": "sky:indoor",
+   "vignette": {
+    "type": "q-shower"
+   }
+  },
+  "w1610400": {
+   "material": "ivory",
+   "reveal": "draw",
+   "backdrop": "sky:night",
+   "vignette": {
+    "type": "q-switch-on"
+   }
+  }
+ }
+}
