@@ -49,10 +49,13 @@ Skills: animate-beats, hold-a-prop (the remote rests against her palm), pose-a-p
 - The numbers below are the checked layout `plans/qwen/qplans/080-tsukeru/layout.json`
   (`node scripts/plan-check.mjs w1610400 plans/qwen/qplans/080-tsukeru/layout.json --goals
   plans/qwen/qplans/080-tsukeru/goals.json --times 1.6,2.5,4.5,6.3`): **no TOO FAR reach (0.18–0.26u from the
-  shoulder against her 0.28u arm), no snap, no fault at any moment**, and motion.mjs says **10 of 10 motion goals PASS**
-  (the two `looks` goals print "unknown goal" in plan-check's inspect stage — inspect's goals.mjs does not know
-  motion goals and the watcher forbids changing it (plan 071 hit this too); motion.mjs is the real check: her face is
-  5–7° off the screen, needs ≤ 30). The goals are `plans/qwen/qplans/080-tsukeru/goals.json`.
+  shoulder against her 0.28u arm), no snap, no fault at any moment, no goal FAIL**. The goals are
+  `plans/qwen/qplans/080-tsukeru/goals.json` (9). **Deliberately no `looks` goal:** inspect's `scripts/lib/goals.mjs`
+  is watcher-owned (agents may not change it — `git log scripts/lib/goals.mjs`) and prints "unknown goal" FAIL for
+  the motion-only `looks` goal, so the watching is pinned by the layout instead: `"looks": [{"at": "screen",
+  "t": [0.6, 6.8]}]` on the girl plus the `alive` look below; the builder verifies it with motion.mjs's beat timeline
+  (her head turns to the screen at 0.6 and back at 6.8; round 1 measured her face 5–7° off the screen while the
+  layout tracked it).
 - `src/effects/vignettes/q-common.js` gives `ADULT` (0.9); build the girl with `actor('gal2', ADULT * u)` from
   `model-kit.js`. Measured on the real model at that height: 0.37 wide × 0.93 tall × 0.42 deep facing you; hips 0.28,
   chest 0.46, shoulders 0.55, head bone 0.64, top 0.93; **arm 0.28, her hand reaches up to about y 0.83**.
@@ -134,8 +137,9 @@ girl.hold(remote, 'L', group, 0.012);                              // the remote
   against an arm of 0.28u). Do not raise the lift point above y 0.62: the goals are measured at these points.
 - `between` from `timeline.js` eases 0 → 1 between its two seconds; the crossfades (kU down while kM up, 3.4–3.8 and
   5.6–6.0) always sum to 1, so the hand never jumps. The dips ride on top while the hand is at UP.
-- The `alive` look takes the screen's **middle** (`SCREEN`): her face measures 5–7° off it (needs ≤ 30). Her head
-  nod during a press is `turn('Head', ...)`, not `a.nod` (which can come out ~0, README).
+- The `alive` look takes the screen's **middle** (`SCREEN`) over the layout's window `[0.6, 6.8]`: she watches the
+  screen from the first lift to the last hold (round 1 measured her face 5–7° off it while the layout tracked it).
+  Her head nod during a press is `turn('Head', ...)`, not `a.nod` (which can come out ~0, README).
 - The TV group and its four parts are built once (sizes and colours in the table); nothing about it moves.
 - Imports: `THREE`, `acts`, `inOut`, `bump` from `./timeline.js`, `between` from `./helpers.js`, `actor` from
   `./model-kit.js`, `ADULT`, `pop` from `./q-common.js`, `mesh`, `merge`, `G`, `solid` from
@@ -146,16 +150,19 @@ girl.hold(remote, 'L', group, 0.012);                              // the remote
 
 ## Goals and checks
 
-- The goals file is `plans/qwen/qplans/080-tsukeru/goals.json` (11 goals). While building, after every change run
+- The goals file is `plans/qwen/qplans/080-tsukeru/goals.json` (9 goals). While building, after every change run
   `check_goals` with card w1610400, goals `plans/qwen/qplans/080-tsukeru/goals.json`, loop 8.
 - What they pin down: the TV shows big (43% measured, needs 12) and its screen shows too (20%, needs 8); the girl
   (100%) and the kanji (100%) are in the learner's picture; each lift moves her left hand up at least 0.06u inside its
-  window (measured 0.12 and 0.06); the remote stays against her left hand the whole loop (touches, 0.015); she faces
-  the screen within 30° while she presses and while it stays lit (measured 5–7°); nothing passes into her or the TV.
+  window (measured 0.12 and 0.06); the remote stays against her left hand the whole loop (touches, 0.015); nothing
+  passes into her or the TV.
 - The `moves` goals' windows are the hand's **travel** (the lift's start to +0.4 s), not its hold.
-- The two `looks` goals print "unknown goal" FAILs in plan-check's inspect stage (inspect's goals.mjs does not know
-  them and the watcher reverts any fix — `git log scripts/lib/goals.mjs`); trust `node scripts/motion.mjs w1610400
-  --goals ... --loop 8`, which checks them and says 10 of 10 PASS on the checked layout.
+- The watching ("she watches the screen") is **not** a goal here on purpose: the watcher owns `scripts/lib/goals.mjs`
+  and it fails any `looks` goal as "unknown goal" (plans/qwen/done/071-plan-matsu.md round 2 had the same, the fix
+  there was reverted). Instead the layout carries `"looks": [{"at": "screen", "t": [0.6, 6.8]}]` and the kit call
+  `girl.alive(v, { loop, look: SCREEN, lookK: ... })` carries the turn; check it after building with
+  `node scripts/motion.mjs w1610400 --goals ... --loop 8` — her head's beat timeline must turn to the screen at
+  ~0.6 s, stay there through both presses, and ease back by ~6.8 s.
 - Then the README's checks in order: `node --check src/effects/vignettes/q-switch-on2.js`, `npm test`,
   `node scripts/check-piece-costs.mjs vignette "^q-switch-on2$"`, `node scripts/motion.mjs w1610400 --goals
   plans/qwen/qplans/080-tsukeru/goals.json`, and one full inspect
