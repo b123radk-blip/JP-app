@@ -1,5 +1,62 @@
 # Report: 104-object-bag
 
+## Round 2 (the watcher's fix round): both picture questions now PASS
+
+The watcher asked the model twice with the word hidden and got **"a purse"** both times ("top handle, stitched flap
+and gold clasp rings, the classic look of a purse"), and for "Does it have a strap to carry it?" got **"no"** even on
+the 2x close-up: the strap read as a short handle. I reproduced the watcher's probe myself (`object-view` recipe,
+`show: 2`, spin, `--model basalt`, `plans/qwen/objects/bag.probe.json`) after every change; my runs are in
+`plans/qwen/objects/out/bag-rN-mine/` (r5 is the passing one).
+
+What changed in `src/effects/pieces/objects/bag.js` (still only that file, still 3 draw calls):
+
+1. **The strap is no longer a handle.** It was a thin near-symmetric arch hugging the body, whose legs merged with the
+   dark flap sides, so only the arch showed: a handle. Now it is one wide flat band (0.022 u, `G.slab` of a bezier
+   outline, 0.028 deep in z) in **near-black webbing** (`#2b2622`, clearly a different material from the brown flap):
+   clipped to the body's top-right corner by a **brass clip**, rising in a **slack asymmetric arch** (peak 0.152) and
+   **draping down the left side with its free end resting by the base**, a **brass adjuster** on the draped leg. A
+   loose hanging strap with hardware cannot be read as a moulded handle.
+2. **The purse hardware is gone:** no gold side rings, no round clasp. The buckle is a dark tab with a small
+   **rectangular** brass frame; the only gold left is strap hardware.
+3. **School-satchel tell:** two near-black **webbing straps down the front over the flap**, each closed by a small
+   brass frame buckle at the pocket — the classic satchel, which is a bag, not a purse.
+4. Flap corners squarer (radius 0.012), body 0.098 tall so the arch has room, dark flap-side wraps removed (the sides
+   stay tan so the strap band reads on them).
+
+Probe history (my own runs, same recipe the watcher uses):
+- r2: wide band strap down both sides, charcoal — still "a purse" / "no" (the symmetric arch is a handle).
+- r3: + the two front webbing straps — tell **PASS** ("a dark curved strap is visible arching over the top"),
+  "reads as a bag" split bag/purse ("arched top hand handle — the classic look of a purse").
+- r4 (final geometry): slack draped strap + clip + adjuster — **2 of 2 PASS**:
+  "reads as a bag: answered 'a bag' all 2 times, choices shuffled";
+  "its tell shows: answered 'yes' all 2 times, choices shuffled".
+
+Final `node scripts/object-check.mjs bag --card w1523940 --yaw 0 --budget 3 --size "0.212 0.159 0.08" --show 2`:
+
+```
+## Object bag: length 0.241u (x), height 0.152u (y), depth 0.099u (z); 3 meshes (draw calls), 2036 triangles; about 79 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #333333 37.4%, #993333 31.5%, #ffcc99 17.1%, #ffcc33 7.3%, #cc9933 5.4%, #ffffcc 1.4%
+Colours from the back: #993333 38.5%, #cc9933 36.7%, #333333 23.4%, #ffcc33 1.4%
+
+  PASS has something to see: 3 meshes
+  PASS length about 0.212u: 0.241u
+  PASS height about 0.159u: 0.152u
+  PASS depth about 0.08u: 0.099u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x -0.008u, z 0.005u
+  PASS draw calls at most 3: 3
+  PASS triangles at most 8000: 2036
+  PASS colours that show (3 or more, the second at least 4% of the object): 5 colours over 1.5%, the second 31.5%
+```
+
+And the pictures (`.cache/object/bag/views.png`, opened after the last geometry change): front = a satchel — dark
+flap with cream stitching, two webbing straps with brass buckles, pale pocket, the slack strap over the top with its
+clip and adjuster; three-quarter and side show the draped band and the front straps' depth; the back is the plain
+flap with the arch; from above the band and the front straps show. No view is a plain box. I did not run `npm test`
+(the task is one object file; nothing else changed).
+
+## Round 1 (the original build)
+
 ## What I changed
 `src/effects/pieces/objects/bag.js` only (the stub replaced). Nothing else: no scene, no plan, no other object.
 
