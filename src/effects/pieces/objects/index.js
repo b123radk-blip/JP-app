@@ -8,3 +8,4 @@ export const OBJECTS = {};
 import shoe from './shoe.js'; OBJECTS['shoe'] = shoe;
 import coat from './coat.js'; OBJECTS['coat'] = coat;
 import bus from './bus.js'; OBJECTS['bus'] = bus;
+import tv from './tv.js'; OBJECTS['tv'] = tv;
