@@ -190,5 +190,22 @@
    0.05
   ],
   "k": 1
+ },
+ "book": {
+  "what": "a hardback book standing up, cover toward +z, spine at -x; opts.open 0..1 opens it to a spread of pages",
+  "size": [
+   0.08,
+   0.117,
+   0.016
+  ],
+  "real": [
+   0.15,
+   0.22,
+   0.03
+  ],
+  "k": 1,
+  "opts": {
+   "open": 1
+  }
  }
 }
