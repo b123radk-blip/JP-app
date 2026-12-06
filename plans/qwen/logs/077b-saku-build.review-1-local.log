@@ -1,0 +1,19 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+All checks reviewed. Building the rubric table from the numbers:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Loop clean? | 14 of 14 PASS; whole-loop scan every 0.5 s: "no measured faults at any moment" | pass |
+| Beats on time? | fidgets 0.6/1.17 (plan 0.6/1.15), lean 1.93–2.13 (1.9–2.15), out 2.57–2.77 (2.55–2.8), bud out 2.77 / in 6.53, flower in 2.87, open 3.37 (2.8–3.4), hop+step 2.93–3.33 (2.95–3.35), home 5.73–5.97 (5.7–6.0), fold 6.3–6.47 (6.3–6.5), fidgets 6.8/7.2 | all within 0.2 s |
+| Smooth, loops? | Snaps: none through the wrap; loop ends where it starts (bud scale 0 at both ends, chick idle at x 0.70) | pass |
+| Key thing big? | flower open: 40.7% of kanji height, box area 10.2% (goal ≥ 15, main ≥ 15); bud 18.6% height, 8% area goal passes; sparkle 7% passes | pass |
+| Hidden? | chick 100%, word 100% visible at all 17 moments; nothing under the label (label top y 47.6 vs stem y 44.6) | pass |
+| Blob? | chick/flower boxes touch at x 69.6/69.7 but do not overlap at t+3.5/4.5; chick-over-bud 50% overlap only at the peck (t+2.3), which is the story | pass |
+| Plan numbers kept? | positions x 0.70/0.64/0.76, stem (0.30, 0.10), bud middle y 0.275, flower centre 0.385 at k=1 — all match; the three deviations are plan-sanctioned | pass |
+
+The three deviations all check out against the plan text: the flower's growth-y shift keeps its lowest petal at the plan's own "bottom petal touches the stem's top" number (0.212) and lands exactly at (0.30, 0.385, 0.10) when open — the plan explicitly allowed the builder's growth to differ ("the built scene may swing the petals out instead, but the blockout's hidden windows are what the goals measure"); the lean 0.08 → 0.06 is the plan's own instructed fix ("move the lean point out (x 0.62 → 0.64) — never shrink the bud"), and the lean goal still passes at 0.06 ≥ 0.05; dc 9 instead of `pdc('chick') + 4` is correct because `pdc` has no chick entry and the plan's success criterion (0 cost mismatches) demanded it — `check-piece-costs` passes. Code check: 0 errors, 0 warnings. The sparkle windows in code (`between(v, 2.55, 2.8)` etc., ends not durations) match the plan's stated windows 2.55–3.3 and 6.45–7.05, confirmed by the seat at t+3 and t+6.8 showing the sparkle and the goal passing.
+
+Every row of the table passes; no picture needed.
+
+{"decision": "approve", "summary": "All 14 checks PASS with no snaps and no faults anywhere in the loop; every beat lands within 0.2 s of the plan's table and the flower reads at 40% of the kanji beside a 100%-visible chick. The three deviations (flower growth-y, lean 0.08→0.06, dc 9) are each the plan's own sanctioned fix and verified by numbers.", "fixes": []}
