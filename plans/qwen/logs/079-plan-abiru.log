@@ -1,0 +1,22 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 5.2 min
+
+Done. Both commits are in on `claude/project-thread-qtx77d`, nothing pushed.
+
+## What I planned (task 079, 浴びる "to dash over oneself; to take", card w1547450)
+
+**Idea (picked from 3):** a woman under a standing shower; water dashes down from the head over her; she flinches at the cold, then throws both arms up into the spray and tips her head back. (Scores: shower 11 > dog-in-the-pour 10 > bucket 9; bucket rejected because her arms only reach y≈0.83, below her head at 0.93.)
+
+**Files written & committed:**
+- `plans/qwen/qplans/079-abiru/plan.md` — ideas + scores, payoff, beat table (loop 7 s), people/props with u-coordinates and names, kit calls, `Skills:`/`Verb:` lines, checks, commit line.
+- `plans/qwen/qplans/079-abiru/goals.json` — 7 goals (big/visible×2, water-over-head offset, two `moves` arms-up, `clear`).
+- `plans/qwen/qplans/079-abiru/layout.json` — checked blockout: gal2 + split shower (grounded pole + pole-mounted head) + water stream.
+- `plans/qwen/done/079-plan-abiru.md` — the report.
+
+**Checks (final):**
+- `plan_lint`: **0 errors**, 2 warnings — both explained in plan.md (no `looks` goal because `inspect.mjs` doesn't filter that key so it would FAIL plan_check; the `flies` showerhead box meets the pole box at the bolted joint).
+- `plan_check`: **13 of 13 goals PASS**, **no TOO FAR** reach, **no snaps**, **"no measured faults at any moment."**
+
+**Key fixes along the way:** arm can't reach above y≈0.83 (lowered the up-targets); the merged shower's bounding box overlapped her (split into pole + head); the solid water proxy occluded her and intersected her body (thin stream above the head, marked `flies` — the built scene is the real droplet spray); the `looks` goal key isn't supported by inspect (moved the head-turn into the layout/beats).
+
+**Caveat for the builder/Opus:** the layout's water is a measuring proxy above her head — the built scene must be the full `many()` droplet spray dashing over her, and the two shower pieces must be joined into one fixture.
