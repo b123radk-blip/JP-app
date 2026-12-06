@@ -1,0 +1,8 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a blue-and-cream mug or cup, seen from five angles")
+  seen: body: tapered cylinder, deep blue lower two-thirds and cream upper third, glossy highlight on upper left
+  seen: foot/base: small near-black cylinder protruding below the body
+  seen: rim: cream ring around the opening (visible from above)
+  seen: contents: flat solid light-green disc inside, just below the rim
+  odd: the green interior is a flat perfectly uniform disc, more like paint than liquid
+  odd: the dark foot looks like a separate stub hanging under the cup
+  odd: no handle anywhere, and front/side/back views are identical

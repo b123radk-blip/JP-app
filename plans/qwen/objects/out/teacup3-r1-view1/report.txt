@@ -1,0 +1,3 @@
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  PASS identity: answered "a cup" all 2 times, choices shuffled (plans/qwen/objects/out/teacup3-r1-view1/probe-1.png)

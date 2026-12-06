@@ -1,0 +1,4 @@
+## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+
+  PASS cup-outline: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/teacup3-r1-view2/probe-1.png)
+  PASS steam-off: answered "no" all 2 times, choices shuffled (plans/qwen/objects/out/teacup3-r1-view2/probe-2.png)
