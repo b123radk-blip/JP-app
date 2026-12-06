@@ -302,5 +302,22 @@
   "opts": {
    "steam": 1
   }
+ },
+ "teacup3": {
+  "what": "a Japanese teacup (yunomi): a tall cup with no handle, a little wider at the top, seen from the side; opts.steam 1 adds three wavy steam wisps above it",
+  "size": [
+   0.042,
+   0.048,
+   0.042
+  ],
+  "real": [
+   0.08,
+   0.09,
+   0.08
+  ],
+  "k": 1,
+  "opts": {
+   "steam": 1
+  }
  }
 }
