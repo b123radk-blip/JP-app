@@ -1,0 +1,11 @@
+[
+  {"goal": "the key goes into the lock", "moves": "key", "dir": "away", "min": 0.08, "t": [1, 1.8]},
+  {"goal": "the key turns in the lock", "turns": "key", "min": 60, "t": [1.8, 2.6]},
+  {"goal": "the key stays in the lock while it turns", "still": "key", "max": 0.02, "maxTurn": 120, "t": [1.9, 2.5]},
+  {"goal": "the door swings open", "turns": "door", "min": 60, "t": [3.6, 4.6]},
+  {"goal": "a hand is on the key the whole time", "touches": "key", "by": "guy3 right hand", "within": 0.02},
+  {"goal": "the key's tip is in the lock, not through the door", "clear": "key", "except": ["guy3", "lock"]},
+  {"goal": "the key is shown big when it is held up", "big": "key", "min": 8, "t": [0, 1.0]},
+  {"goal": "the learner sees the person", "visible": "guy3", "min": 85},
+  {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95}
+]
