@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.3 min
+
+Done. Summary of the build of 貼る (card w1427900, scene `q-stick-up2`, plan 075):
+
+**What I built** — replaced the stub `src/effects/vignettes/q-stick-up2.js` with the plan's scene exactly: a `gal2` girl beside a beige `wall` with a constant red `poster` (`flies = true`), turning toward the wall, smoothing her left palm down the poster's face, patting it, withdrawing, turning back and nodding (loop 7 s). Catalog line in `vcat-qw.js`: `VM(pdc('gal2') + 2, ...)` with `['gal2']`.
+
+**Three numeric fixes** (all documented in the report):
+1. `handTo` aims in world space but the scene builds in the effect group's space (offset at the kanji's height) — wrapped the target in `group.localToWorld` (as q-call.js does). This took `touches` from 0.27u short to on-target.
+2. Withdraw `until` 2.2 → 2.55 so the hand stays on the face through the whole `touches` window (t+1.1–2.6).
+3. Contact z −0.075 → −0.071 to stop the fist clipping into the poster at t+2.5.
+4. The plan's catalog `+3` declared 9 dc but the scene builds 8 (girl 6 + wall 1 + poster 1); used `+2` so the cost check passes.
+
+**Final state**: 12 of 12 checks PASS (`Goals: 4 of 4`, motion 7 of 7, seat 1 of 1), no snaps, no whole-loop faults, `npm test` clean, `check-piece-costs` 0 mismatches, orbit + inspect renders committed, motion timeline matches the plan's beats line by line.
+
+**Committed** (not pushed): `8e2af77` (scene + renders) and `d9e0ac0` (report at `plans/qwen/done/075b-haru-build.md`).
