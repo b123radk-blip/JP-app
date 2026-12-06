@@ -128,7 +128,7 @@
   "opts": {
    "steam": 1
   },
-  "replacedBy": "teacup2"
+  "replacedBy": "teacup3"
  },
  "kettle": {
   "what": "a stovetop kettle seen from the side, spout toward +x",
@@ -302,7 +302,8 @@
   "k": 1,
   "opts": {
    "steam": 1
-  }
+  },
+  "replacedBy": "teacup3"
  },
  "teacup3": {
   "what": "a Japanese teacup (yunomi): a tall cup with no handle, a little wider at the top, seen from the side; opts.steam 1 adds three wavy steam wisps above it",
