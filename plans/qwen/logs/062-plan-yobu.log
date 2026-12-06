@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.5 min
+
+Done — planned, checked and committed (not pushed).
+
+**What I planned (card w1266440, 呼ぶ, scene `q-call`):** a boy beside the word cups both hands at his mouth, tips in toward a friend standing far away (0.72u right, 0.4u deeper) with her back turned, and shouts. Five gold arcs of sound travel from his mouth across the gap; her head whips round, then her body turns 160° → 20° to face him and she lifts a hand and waves; he beckons "come here"; everything returns to the start pose at 8 s. No prop is held, nobody walks, so the meaning is carried by the gesture, the arcs and the turn.
+
+**Files (committed as `Qwen plans 呼ぶ (task 062)` + `Qwen report: 062-plan-yobu`):**
+- `plans/qwen/qplans/062-yobu/plan.md` — story, sizes/colours/positions in u, beat table with seconds, the kit calls at the same seconds and points, Skills line, catalog/cost line, commit line
+- `plans/qwen/qplans/062-yobu/goals.json` — 16 goals
+- `plans/qwen/qplans/062-yobu/layout.json` — blockout (two real models + the made arcs)
+- `plans/qwen/done/062-plan-yobu.md` — the short report
+
+**Checks:**
+- `node scripts/plan-lint.mjs plans/qwen/qplans/062-yobu/plan.md` → **0 errors, 0 warnings**
+- `node scripts/plan-check.mjs w1266440 …` → **20 of 20 PASS**, all five reaches OK (0.21/0.23/0.21/0.19/0.18u against an arm of 0.23u), no TOO FAR, no snap, **no fault at any moment**
+
+Things I measured rather than guessed (`kit_try`): the mouth is unreachable by the layout's rule (0.31u from the shoulder), so the cup sits at y 0.63; `a.wave` on gal2 lands 0.35u out, so her answer is a reach plus a hand-drawn wobble. The report lists what could still look unnatural (she never actually comes; her turn swings past "facing +x"; the arcs are the weakest element at 7% of the kanji).
