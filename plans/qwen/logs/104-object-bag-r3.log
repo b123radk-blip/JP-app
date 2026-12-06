@@ -1,0 +1,25 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.2 min
+
+Done. Committed (not pushed).
+
+## What was wrong
+The watcher (model `basalt`) got "a purse" / "no strap, only a short top handle" because the strap was a **smooth, near-symmetric arch hugging the body's top corners** — exactly a rigid purse handle, not a shoulder strap.
+
+## The fix (`src/effects/pieces/objects/bag.js` only, still 3 draw calls)
+Rebuilt the strap as one flat webbing band (`bandShape`: an outline offset round an 8-point centreline) that:
+- **clips to the body's top-right corner** (brass clip loop),
+- rises in a **slack arch leaning left** (peak off-centre at x = −0.03),
+- **drapes down the left side to a loose free end** resting by the base, well outside the body's edge,
+- with a **brass ladder-lock adjuster** part-way down the draped leg.
+
+The strong asymmetry (short clipped right leg, long hanging left leg, off-centre peak) breaks the symmetric-arch read, and the webbing + hardware can't be read as a moulded handle. The satchel tells (two front webbing straps with brass buckles, cream topstitching, dark tab + rectangular buckle, pale pocket) stay.
+
+## Verification
+- **object-check**: all 9 lines PASS (length 0.261u, height 0.164u, depth 0.099u, 3 draw calls, 1904 tris, 6 colours showing).
+- **probe** (reproduced with `basalt`, `show:2`, spin, the task's probe file → `plans/qwen/objects/out/bag-fix1/`): **2 of 2 PASS** — "reads as a bag" → "a bag" (2/2), "its tell shows" → "yes" (2/2).
+- Opened `.cache/object/bag/views.png` after the final change and checked every "What it must have" line against each view (documented in the report).
+
+Report updated at `plans/qwen/done/104-object-bag.md` (Round 3). No `bag-angles.json` needed — the tell shows from every side without a fair-angle fallback. I did not run `npm test` (one object file; nothing else changed).
+
+One thing you must check yourself: nobody can confirm headset/seat behaviour from here, so the watcher's own `basalt` re-run is the real confirmation that the purse/handle read is gone.
