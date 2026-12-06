@@ -61,3 +61,27 @@ picture question: Picture questions: 0 of 2 PASS (the word hidden; a model that 
   FAIL its tell shows: asked "Does it have a strap to carry it?" with the word hidden, the model said "yes" (A dark curved strap arcs over the top of the bag, attached at both sides, clearly meant for carrying it.); then "no" (The bag shows only a short top handle and flap buckles, with no long shoulder strap attached or hanging from it.); wanted "yes" (look at plans/qwen/objects/out/bag-r2-zoom/probe-1.png: at the learner's seat this does not show (its tell shows): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
 ```
 close-up (2x) of "its tell shows": not there even up close
+## Round 3: Qwen fixes the bag
+pi (basalt): 0 after 2.2 min.
+```
+## Object bag: length 0.261u (x), height 0.164u (y), depth 0.099u (z); 3 meshes (draw calls), 1904 triangles; about 85 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #333333 39.5%, #993333 28.5%, #ffcc99 15.1%, #ffcc33 8.6%, #cc9933 6.3%, #ffffcc 1.9%
+Colours from the back: #993333 36.6%, #cc9933 35.2%, #333333 25.3%, #ffcc33 2.9%
+  PASS has something to see: 3 meshes
+  PASS length about 0.212u: 0.261u
+  PASS height about 0.159u: 0.164u
+  PASS depth about 0.08u: 0.099u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x -0.016u, z 0.005u
+  PASS draw calls at most 3: 3
+  PASS triangles at most 8000: 1904
+  PASS colours that show (3 or more, the second at least 4% of the object): 6 colours over 1.5%, the second 28.5%
+```
+object-check (exit 0): 0 FAIL
+```
+## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+  PASS reads as a bag: answered "a bag" all 2 times, choices shuffled (plans/qwen/objects/out/bag-r3/probe-1.png)
+  PASS its tell shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/bag-r3/probe-2.png)
+```
+picture question: Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+## Outcome: OBJECT DONE (round 3) (8.1 min, 0 Opus calls)
