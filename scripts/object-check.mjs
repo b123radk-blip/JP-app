@@ -21,7 +21,7 @@ const OUT = arg('--out', `.cache/object/${name}`); mkdirSync(OUT, { recursive: t
 let opts = {};
 try { opts = arg('--opts') ? JSON.parse(arg('--opts')) : {}; } catch (e) { console.log(`ERROR: --opts is not JSON: ${e.message}`); process.exit(2); }
 const maxTris = Number(arg('--tris', 8000)), show = Number(arg('--show', 1)) || 1;
-const effect = { ...JSON.parse(readFileSync(`content/cards/${card}.json`, 'utf8')).effect, vignette: { type: 'object-view', name, yaw, opts, center: true, size: show } };
+const effect = { ...JSON.parse(readFileSync(`content/cards/${card}.json`, 'utf8')).effect, vignette: { type: 'object-view', name, yaw, opts, center: true, show } };
 const { base, server } = await serve(), browser = await launch();
 let code = 0, fatal = null;
 try {
@@ -45,7 +45,7 @@ async function measureAll(page, errors) {
     const vg = kit.scene.getObjectByName('vignette'), obj = vg?.getObjectByName(name);
     if (!obj) return { error: `no object "${name}" in the scene` };
     const holder = obj.parent; holder.rotation.set(0, 0, 0); holder.updateMatrixWorld(true);
-    const u = vg.userData.inspect.u * vg.getWorldScale(new THREE.Vector3()).y;
+    const u = vg.userData.inspect.u * vg.getWorldScale(new THREE.Vector3()).y * show;
     const box = new THREE.Box3().setFromObject(obj), hp = holder.getWorldPosition(new THREE.Vector3());
     let meshes = 0, tris = 0;
     obj.traverse((o) => {
