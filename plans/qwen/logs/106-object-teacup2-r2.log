@@ -1,0 +1,21 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.7 min
+
+Done. Round 5 of task 106.
+
+**What the watcher flagged:** the `{"steam":1}` state changed only 4.9% of the object's colours (needs ≥ 8%) — the three wisps were 0.0013 u thin, so at the seat (~59 px wide) they were a barely-visible smudge.
+
+**Fix** (only `src/effects/pieces/objects/teacup2.js`): the height tolerance caps the object at 0.06 u with steam on, so there was no room to grow upward — I made the wisps picture-book thick instead of long:
+
+- tube radius 0.0013 u → **0.0025 u**
+- 4 → 6 segments, wider waves (±0.0032 u in x, ±0.002 u in z), top held at 0.0597 u
+- steam white share of the card view **4.9% → 9.6%** (8.9% from the back); first tried a thinner-but-longer variant (r 0.0018 u) and it only reached 7.9%, so I abandoned it
+
+**Checks (final, pasted into the report):**
+- plain: all PASS — 1 mesh, 672 tris, 0.042 × 0.048 × 0.042 u, rests on y = 0, colours #336699 55.5% / #ffffcc 36.4% / #cc9966 8%
+- `--opts '{"steam":1}'`: all PASS — 2 meshes, 2976 tris, height 0.06 u, #ffffff 9.6% (card) / 8.9% (back)
+- Opened `.cache/object/teacup2/views.png` after the last change: every view reads as a tall handle-less two-tone cup (cream top third, deep blue body, tan foot ring), green tea disc from above, three white squiggles over the rim from front / three-quarter / side / back.
+
+**Also added** `plans/qwen/objects/out/teacup2-angles.json`: the tea tell ("can you see green tea inside it, below the rim?") asked at yaw 0, tilt 45 — a flat disc under the rim is hidden by the near wall from a dead side view, exactly as on a real cup.
+
+Report updated in `plans/qwen/done/106-object-teacup2.md`; committed as `3ee02c85`, **not pushed**. Still nothing checked in a headset — the only visible-in-app thing here is the object at 8.5× in the watcher's pictures.
