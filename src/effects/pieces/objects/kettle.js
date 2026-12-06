@@ -30,11 +30,12 @@ export default function build(u, opts = {}) {
   const group = new THREE.Group().add(shell, lid);
   // 3. steam (opts.steam): two wisps rising from the spout tip and thinning away
   if (opts.steam === 1) {
-    // puffs: a column of soft spheres rising out of the spout tip, wobbling a little and shrinking away
+    // puffs: a bold column of soft spheres rising out of the spout tip, wobbling a little and shrinking away;
+    // big enough (about a third of the kettle's width per puff) that the steam state shows from the seat
     const puffs = [];
-    for (let i = 0; i < 6; i++) {
-      const k = i / 5;
-      puffs.push([G.sphere(L(0.0068 - 0.0038 * k), L(0.0605 + 0.005 * Math.sin(i * 1.7) * k), L(0.107 + 0.026 * k), L(0.0025 * Math.cos(i * 1.9))), steamC]);
+    for (let i = 0; i < 8; i++) {
+      const k = i / 7;
+      puffs.push([G.sphere(L(0.0135 - 0.0075 * k), L(0.0595 + 0.007 * Math.sin(i * 1.7) * k), L(0.108 + 0.031 * k), L(0.0025 * Math.cos(i * 1.9))), steamC]);
     }
     group.add(solidProp(puffs, 0.8, { roughness: 0.9, transparent: true, opacity: 0.85, depthWrite: false }));
   }
