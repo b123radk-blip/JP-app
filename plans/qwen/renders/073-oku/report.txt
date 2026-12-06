@@ -1,0 +1,209 @@
+# Inspection of card w1421850
+
+## Goals: 9 of 9 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the bag shows big: 18 moments, e.g. t+0: shows 16% as big as the kanji (needs ≥ 8)
+  PASS the star pop shows above the bag at the payoff (t+3.4 to t+3.95): 2 moments, e.g. t+3.5: shows 7% as big as the kanji (needs ≥ 5)
+  PASS her hand is off the bag once it is on the table (t+3.6 to t+4.6): 3 moments, e.g. t+4: 0.09u apart (needs ≥ 0.05)
+  PASS the bag sits over the middle of the table top (t+2.7 to t+4.7): 5 moments, e.g. t+3: at [-0.02, 0.11, 0.06] from 0.56,0.18,-0.05
+  PASS the learner sees the girl: 18 moments, e.g. t+0: 100% visible (needs ≥ 85)
+  PASS the word is in view: 18 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the bag reads: 18 moments, e.g. t+0: 99% visible (needs ≥ 60)
+  PASS nothing passes into her: 18 moments, e.g. t+0: nothing passes into it
+  PASS nothing passes into the table: 18 moments, e.g. t+0: nothing passes into it
+
+## The whole loop, every 0.5 s from t+0 to t+6.5 (numbers only; the T ids differ from moment to moment)
+
+  no measured faults at any moment
+
+## t+0.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.46 x 0.78 x 0.38, centre [0.32, 0.39, 0.14], bottom 0, top 0.78
+  T2 mesh table (brown/red #8a5f34/#c08a4e): size 0.3 x 0.18 x 0.26, centre [0.56, 0.09, -0.05], bottom 0, top 0.18
+  T3 mesh bag (yellow/blue #e0b040/#3a6ad0): size 0.23 x 0.23 x 0.14, centre [0.5, 0.2, 0.19], bottom 0.08, top 0.31
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh table (brown/red #8a5f34/#c08a4e): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T3 mesh bag (yellow/blue #e0b040/#3a6ad0): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.15,0.22,0.19]: nearest own body part right knee 0.11u away; nearest other thing T3 mesh bag (yellow/blue #e0b040/#3a6ad0) 0.23u away
+  T1 model gal2 left hand at [0.49,0.34,0.15]: nearest own body part left shoulder 0.21u away; nearest other thing T3 mesh bag (yellow/blue #e0b040/#3a6ad0) 0.03u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 100% visible; shows 55% as big as the kanji
+  the bag (1 piece): 99% visible (1% behind T1 model gal2); shows 16% as big as the kanji; its top turned -5° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+1.4 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.48 x 0.78 x 0.3, centre [0.31, 0.39, 0.17], bottom 0, top 0.78
+  T2 mesh table (brown/red #8a5f34/#c08a4e): size 0.3 x 0.18 x 0.26, centre [0.56, 0.09, -0.05], bottom 0, top 0.18
+  T3 mesh bag (yellow/blue #e0b040/#3a6ad0): size 0.23 x 0.23 x 0.14, centre [0.52, 0.42, 0.14], bottom 0.3, top 0.53
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh table (brown/red #8a5f34/#c08a4e): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T3 mesh bag (yellow/blue #e0b040/#3a6ad0): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.15,0.23,0.19]: nearest own body part right knee 0.11u away; nearest other thing T3 mesh bag (yellow/blue #e0b040/#3a6ad0) 0.26u away
+  T1 model gal2 left hand at [0.5,0.54,0.12]: nearest own body part eyes 0.11u away; nearest other thing T3 mesh bag (yellow/blue #e0b040/#3a6ad0) 0u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 96% visible (4% behind the bag); shows 52% as big as the kanji
+  the bag (1 piece): 100% visible; shows 16% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+2.2 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.51 x 0.76 x 0.38, centre [0.34, 0.38, 0.15], bottom 0, top 0.76
+  T2 mesh table (brown/red #8a5f34/#c08a4e): size 0.3 x 0.18 x 0.26, centre [0.56, 0.09, -0.05], bottom 0, top 0.18
+  T3 mesh bag (yellow/blue #e0b040/#3a6ad0): size 0.23 x 0.23 x 0.14, centre [0.54, 0.29, 0.01], bottom 0.17, top 0.4
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh table (brown/red #8a5f34/#c08a4e): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T3 mesh bag (yellow/blue #e0b040/#3a6ad0): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.15,0.23,0.17]: nearest own body part right knee 0.12u away; nearest other thing T2 mesh table (brown/red #8a5f34/#c08a4e) 0.28u away
+  T1 model gal2 left hand at [0.51,0.41,0]: nearest own body part left shoulder 0.19u away; nearest other thing T3 mesh bag (yellow/blue #e0b040/#3a6ad0) 0u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 99% visible (1% behind the bag); shows 53% as big as the kanji
+  the bag (1 piece): 89% visible (10% behind other things (props, labels), 1% behind T1 model gal2); shows 14% as big as the kanji; its top turned -6° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+3.6 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.47 x 0.75 x 0.36, centre [0.3, 0.37, 0.17], bottom 0, top 0.75
+  T2 mesh table (brown/red #8a5f34/#c08a4e): size 0.3 x 0.18 x 0.26, centre [0.56, 0.09, -0.05], bottom 0, top 0.18
+  T3 mesh bag (yellow/blue #e0b040/#3a6ad0): size 0.23 x 0.23 x 0.14, centre [0.54, 0.29, 0.01], bottom 0.17, top 0.4
+  T4 mesh sparkle (yellow #ffe060): size 0.22 x 0.26 x 0.03, centre [0.66, 0.56, -0.02], bottom 0.43, top 0.69
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh table (brown/red #8a5f34/#c08a4e): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T3 mesh bag (yellow/blue #e0b040/#3a6ad0): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T4 mesh sparkle (yellow #ffe060): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.16,0.22,0.19]: nearest own body part right knee 0.12u away; nearest other thing T2 mesh table (brown/red #8a5f34/#c08a4e) 0.28u away
+  T1 model gal2 left hand at [0.34,0.22,0.03]: nearest own body part hips 0.13u away; nearest other thing T2 mesh table (brown/red #8a5f34/#c08a4e) 0.08u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 100% visible; shows 51% as big as the kanji
+  the sparkle (1 piece): 98% visible (2% behind T1 model gal2); shows 7% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the bag (1 piece): 90% visible (10% behind other things (props, labels)); shows 14% as big as the kanji; its top turned -6° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+4.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.34 x 0.78 x 0.39, centre [0.28, 0.39, 0.15], bottom 0, top 0.78
+  T2 mesh table (brown/red #8a5f34/#c08a4e): size 0.3 x 0.18 x 0.26, centre [0.56, 0.09, -0.05], bottom 0, top 0.18
+  T3 mesh bag (yellow/blue #e0b040/#3a6ad0): size 0.23 x 0.23 x 0.14, centre [0.54, 0.29, 0.01], bottom 0.17, top 0.4
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh table (brown/red #8a5f34/#c08a4e): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T3 mesh bag (yellow/blue #e0b040/#3a6ad0): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.15,0.22,0.18]: nearest own body part right knee 0.11u away; nearest other thing T2 mesh table (brown/red #8a5f34/#c08a4e) 0.28u away
+  T1 model gal2 left hand at [0.37,0.23,0.05]: nearest own body part left knee 0.12u away; nearest other thing T3 mesh bag (yellow/blue #e0b040/#3a6ad0) 0.06u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 100% visible; shows 54% as big as the kanji
+  the bag (1 piece): 90% visible (10% behind other things (props, labels)); shows 14% as big as the kanji; its top turned -6° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+5.8 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.43 x 0.79 x 0.38, centre [0.33, 0.39, 0.11], bottom 0, top 0.78
+  T2 mesh table (brown/red #8a5f34/#c08a4e): size 0.3 x 0.18 x 0.26, centre [0.56, 0.09, -0.05], bottom 0, top 0.18
+  T3 mesh bag (yellow/blue #e0b040/#3a6ad0): size 0.23 x 0.23 x 0.14, centre [0.52, 0.42, 0.14], bottom 0.3, top 0.53
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh table (brown/red #8a5f34/#c08a4e): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T3 mesh bag (yellow/blue #e0b040/#3a6ad0): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.16,0.23,0.19]: nearest own body part right knee 0.12u away; nearest other thing T3 mesh bag (yellow/blue #e0b040/#3a6ad0) 0.26u away
+  T1 model gal2 left hand at [0.5,0.53,0.12]: nearest own body part left shoulder 0.19u away; nearest other thing T3 mesh bag (yellow/blue #e0b040/#3a6ad0) 0u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 96% visible (4% behind the bag); shows 52% as big as the kanji
+  the bag (1 piece): 99% visible (1% behind T1 model gal2); shows 16% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/073-oku/overview.jpg
+    1. the whole scene from front, t+0.5 (t0.5-scene-front.jpg)
+    2. the whole scene from right, t+0.5 (t0.5-scene-right.jpg)
+    3. what the learner sees, t+0.5 (t0.5-learner.jpg)
+    4. the whole scene from front, t+1.4 (t1.4-scene-front.jpg)
+    5. the whole scene from right, t+1.4 (t1.4-scene-right.jpg)
+    6. what the learner sees, t+1.4 (t1.4-learner.jpg)
+    7. the whole scene from front, t+2.2 (t2.2-scene-front.jpg)
+    8. the whole scene from right, t+2.2 (t2.2-scene-right.jpg)
+    9. what the learner sees, t+2.2 (t2.2-learner.jpg)
+    10. the whole scene from front, t+3.6 (t3.6-scene-front.jpg)
+    11. the whole scene from right, t+3.6 (t3.6-scene-right.jpg)
+    12. what the learner sees, t+3.6 (t3.6-learner.jpg)
+  plans/qwen/renders/073-oku/overview-2.jpg
+    13. the whole scene from front, t+4.5 (t4.5-scene-front.jpg)
+    14. the whole scene from right, t+4.5 (t4.5-scene-right.jpg)
+    15. what the learner sees, t+4.5 (t4.5-learner.jpg)
+    16. the whole scene from front, t+5.8 (t5.8-scene-front.jpg)
+    17. the whole scene from right, t+5.8 (t5.8-scene-right.jpg)
+    18. what the learner sees, t+5.8 (t5.8-learner.jpg)
+  plans/qwen/renders/073-oku/held.jpg
+    1. mesh table (brown/red #8a5f34/#c08a4e): is on model gal2 (worn or held: check it sits right in the close-ups) (from front, t+0.5) (held-1-front-t0.5.jpg)
+    2. mesh table (brown/red #8a5f34/#c08a4e): is on model gal2 (worn or held: check it sits right in the close-ups) (from left, t+0.5) (held-2-left-t0.5.jpg)
+    3. mesh table (brown/red #8a5f34/#c08a4e): is on model gal2 (worn or held: check it sits right in the close-ups) (from right, t+0.5) (held-3-right-t0.5.jpg)
+    4. mesh bag (yellow/blue #e0b040/#3a6ad0): is on model gal2 (worn or held: check it sits right in the close-ups) (from front, t+0.5) (held-4-front-t0.5.jpg)
+    5. mesh bag (yellow/blue #e0b040/#3a6ad0): is on model gal2 (worn or held: check it sits right in the close-ups) (from left, t+0.5) (held-5-left-t0.5.jpg)
+    6. mesh bag (yellow/blue #e0b040/#3a6ad0): is on model gal2 (worn or held: check it sits right in the close-ups) (from right, t+0.5) (held-6-right-t0.5.jpg)
+  (no fault close-ups: no measured faults)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1421850 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
