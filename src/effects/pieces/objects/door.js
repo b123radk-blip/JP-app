@@ -1,7 +1,10 @@
 // door: a house door in its frame, front to the learner at +z, hinges on the left (-x), resting on y = 0.
-// opts.open (0..1) swings the leaf inward (-z) about its hinge edge, showing the dark doorway behind.
+// opts.open (0..1) swings the leaf inward (-z) about its hinge edge, showing the dark doorway behind. The swing is a
+// picture-book cheat: the leaf turns up to 63 deg but its z scale shrinks with the swing (a real 63 deg swing would
+// stick 0.33 u out in z), so the whole object stays inside its 0.477 x 1.06 x 0.053 u box in every state, and from
+// the front the door reads narrow on its hinge with the dark doorway where its free end was.
 // Three draw calls: the frame (cream posts and top over a near-black doorway), the leaf (warm brown slab with four
-// raised panels, mirrored to both faces), the fittings (gold knob both sides, dark hinge barrels). About 0.477 x 1.06 x 0.066 u.
+// raised panels, mirrored to both faces), the fittings (gold knob both sides, dark hinge barrels).
 import * as THREE from 'three';
 import { solidProp } from '../kit-rig.js';
 import { G } from '../shape-kit.js';
@@ -21,12 +24,17 @@ export default function build(u, opts = {}) {
     [G.box(L(W), L(fh), L(D), 0, L(H - fh / 2), 0), 0xf1e4c8],
     [G.box(L(fw), L(H), L(D), L(-(W - fw) / 2), L(H / 2), 0), 0xf1e4c8],
     [G.box(L(fw), L(H), L(D), L((W - fw) / 2), L(H / 2), 0), 0xf1e4c8],
-    ...(k > 0.5 ? [[G.slab(S.roundRect(L(Wo + 0.02), L(Ho + 0.02), 0.012), L(0.006), 0.15).translate(0, L((Ho + 0.02) / 2), L(-0.029)), 0x150f0a]] : []),
+    ...(k > 0.02 ? [[G.slab(S.roundRect(L(Wo - 0.004), L(Ho - 0.004), 0.012), L(0.006), 0.15).translate(0, L(Ho / 2), L(-0.029)), 0x150f0a]] : []),
   ]));
 
-  // the leaf on its hinge: inner group holds the panels and fittings, centred on the leaf
+  // the leaf on its hinge: a squeeze group (scale.z, ABOVE the turn so it folds the swung depth away) holds the
+  // hinge; an inner group centres the panels and fittings on the leaf
+  const th = 1.1 * k;                                                // swings the free end inward (-z), up to 63 deg
+  const squeeze = new THREE.Group();
+  squeeze.scale.z = Math.min(1, 0.030 / (lw * Math.sin(th) + 1e-9)); // the swing's depth folds away: the box stays
   const leaf = new THREE.Group(); leaf.name = 'leaf';
-  leaf.position.x = L(-Wo / 2); leaf.rotation.y = k * 1.85;          // swings the free end inward (-z)
+  leaf.position.x = L(-Wo / 2); leaf.rotation.y = th;
+  squeeze.add(leaf);
   const inner = new THREE.Group(); inner.position.x = L(lw / 2); leaf.add(inner);
 
   // four raised panels (two columns): a lighter rounded slab with a darker inset standing proud of it, on both faces
@@ -53,6 +61,6 @@ export default function build(u, opts = {}) {
     (x, y) => [G.cyl(L(0.011), L(0.011), L(0.07), L(x), L(y), 0, 0, 0, 0, 10), 0x3a362e]);
   inner.add(solidProp([...P.mirror(knob, 'z'), ...hinges], 0.18));
 
-  root.add(leaf);
+  root.add(squeeze);
   return root;
 }
