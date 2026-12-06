@@ -1,0 +1,13 @@
+[
+ {"goal": "the dog shows big", "big": "shiba", "min": 8},
+ {"goal": "the bus shows big when it pulls up", "big": "bus2", "min": 6, "t": [4.3, 5.7]},
+ {"goal": "the learner sees the dog", "visible": "shiba", "min": 85},
+ {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95},
+ {"goal": "the learner sees the bus at the stop", "visible": "bus2", "min": 70, "t": [4.3, 5.7]},
+ {"goal": "the bus drives in from the road and stops at the dog", "moves": "bus2", "min": 0.6, "dir": "left", "t": [2.8, 4.2]},
+ {"goal": "the bus waits at the stop while the dog reacts", "still": "bus2", "t": [4.3, 5.7]},
+ {"goal": "the dog leaps with joy when the bus stops", "moves": "shiba", "min": 0.04, "dir": "up", "t": [4.35, 4.52]},
+ {"goal": "nothing passes through the dog", "clear": "shiba"},
+ {"goal": "the thing that stops is a bus", "probe": "What stops in front of the dog?", "choices": ["a bus", "a car", "a truck", "a bicycle", "a tram"], "answer": "a bus", "t": [4.5, 4.75]},
+ {"goal": "the payoff: waiting ends, the dog leaps", "probe": "What changes from picture 1 to picture 3?", "choices": ["a bus arrives and the dog leaps with joy", "the dog runs away", "a cat sits down by the sign", "nothing changes"], "answer": "a bus arrives and the dog leaps with joy", "t": [0.5, 3.5, 4.6]}
+]
