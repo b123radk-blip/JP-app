@@ -1,0 +1,30 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+**Review of `w1547450` (浴びる, scene `q-shower3`), round 1**
+
+Numbers first (the rubric table, filled):
+
+| Row | Measured | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | `review_numbers`: 18 of 18 PASS; whole-loop fault scan every 0.5 s: **no measured faults**; cost check re-run here: `731 recipes, 0 cost mismatches` | PASS |
+| Beats on time? | glance rises t+0.2–0.5; left hand to the valve t+0.9–1.3 (up 0.33u, at [0.9, 0.56, 0.03] by t+1.5); valve up in [1.3,1.7] (+0.03u); water on between t+1.5 (0 shown) and t+1.7; puddle appears t+1.93; flinch t+1.83–2.4 (hips away 0.03u); right hand up t+1.83–2.4 and 0.2u from her chest through t+3.1; head shake 2.4–3.9 at 0.45 rad each side (51° peak-to-peak, plan asks ≥30°); valve down 3.9–4.4 (−0.05u); puddle gone at 6.6 | PASS (valve-down is 0.5 s early of the plan's *prose*, on the plan's own `goals.json` window [3.9, 4.45] and checked layout — the prose and the goal contradict each other, and the report says so) |
+| Smooth and loops? | Snaps: `none`, through the wrap; t+7.4 pose = t+0 pose (girl box 6.6×16.2 at x 72.2–78.8 vs 6.7×16.2 at 72.1–78.8, water and puddle gone) | PASS |
+| Key thing big enough? | water `big` 11–18% of the kanji (min 6); girl box area 22–36%; knob 0.3% area / 9.2% of the kanji's height — exactly the plan's own 0.055u lever | PASS |
+| Hidden? | gal2 100% before the water (min 85), 88–93% while it is on her (min 60); kanji 100%; girl's picture box never past x 82.2 | PASS |
+| Flat top edge-on? | no `faces` goal in the plan; the puddle is the plan's own 0.01u slab (a sliver at y 41.1–41.8) | n/a |
+| Two blobs? | water over her is the meaning; she still measures 88–93% visible | PASS |
+| Face / eyes? | `seat --sees gal2 eyes`: 78–82% shows at t+1.5–4.2 (needs ≥60) | PASS |
+| Held thing right? | knob touch 34/475 skin points within 0.01u at t+1.35; the hand tracks the lever down (hand y 0.56 with knob y 0.56 at t+4.1, off by t+4.5) | PASS |
+| Rain spread | 16 drops, spread x 0.18 / y 0.69–0.88 / z 0.15u; lined up x-y 0.07–0.46, x-z 0.14, y-z 0.27–0.58 (all < 0.6) | PASS |
+| Code slips | code check `0 errors, 0 warnings` | PASS |
+| Plan numbers kept? | prop table verbatim (pipe x 0.98 z −0.04 to 0.94, arm 0.28, head disc x 0.71 y 0.93 r 0.055→0.042, knob x 0.92 y 0.5 +0.045, drops x 0.70±0.10 z 0.04±0.08, fall formula, puddle 0.52×0.01×0.32 at 0.66/0.14, hand targets and reaches 0.17/0.2u) | PASS |
+
+The four documented deviations all check out by number, and two I re-measured myself:
+
+- **Drops at 2× the kit DROP** — I ran `try_value` with the size halved: `big water` goes **PASS → FAIL (2–3%, needs 6)**, i.e. the plan's own 0.02u drops cannot meet the plan's own `big` goal. At 2× the pool is 11–18%, the girl stays 88–93% visible and the two probes answer correctly, so the fix is right, not a slackening.
+- **Valve down 3.9–4.4** (not the prose's 4.4–4.9): `goals.json` window [3.9, 4.45] and the checked layout agree with the build; 4.4–4.9 would put the whole move outside the goal.
+- Bump 0.55 s (ends 2.4 as the prose says) and the glance returning to the head at 3.2 by lerp (no target jump; no snap at the wrap) — both within the plan's intent.
+
+One thing I looked at and am not filing: the red knob measures **0–7% visible exactly while her fist is on it** (t+1.3–1.8, t+3.9–4.4; 100% at t+0.3/0.9/5.0). That is the plan's own grip (hand target W(0.9, 0.56, 0.035), touch within 0.015u) — the fist in front of a 0.055u lever — and the valve reads before and after the push, with the water as the cause's result.
+
+{"decision": "approve", "summary": "Every check passes: 18 of 18 goals, no faults over the loop, no snaps, the loop closes on its start pose, and each beat lands within the plan's window (valve up 1.2-1.6, water on 1.6, flinch 1.83-2.4, hand up through 3.1, head shake 2.4-3.9 at 51 deg peak-to-peak, valve down, puddle gone 6.6). The 2x water drops are justified by measurement - at the plan's 0.02u the pool measures 2-3% against the plan's own big>=6 goal - and the girl still measures 88-93% visible with the drops spread, not lined up.", "fixes": []}
