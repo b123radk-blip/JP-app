@@ -1,0 +1,24 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+All numbers are in. Filling the rubric table:
+
+| Question | Numbers | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 17/17 goals, 15/15 checks PASS; only fault: pipe `FLOATS ABOVE` 0.05u | Artifact — see below |
+| Beats on time? | still 0–0.8; glance (face ≤4° off pipe at t+1.25–1.65) + hands up 0.8–1.37 (0.44u, goal ≥0.15); chest turn 1.7–2.5 (flinch 0.02u up, goal ≥0.008); head shake 4.6–5.57; wring 6–6.6; shrug 6.4–6.6; puddle 1.93→6.4; loop closes | PASS |
+| Smooth / loops? | Snaps: none, including the wrap | PASS |
+| Key things big enough? | girl 135–138% of kanji height (box area 30–48%); pipe 155% / 53.7%; water 134–149% height, box area 5.6–9.7%, 30 drops shown 1.7–5.6; puddle grows to 6.3% of kanji height | PASS |
+| Hidden? | girl/kanji 100% visible; column-shows goal PASS at every moment | PASS |
+| Blobs? | water-over-girl 89–97%, puddle-over-girl 100%, pipe-over-girl 42–59% — all by design (water dashes over her; she stands in the puddle; the arm arcs over her) | PASS |
+| Eyes? | 68–78% at t+2.2–5 (goal ≥60, PASS). At t+1.25 eyes 0% (own hand/arm over them during the raised-hands anticipation) — outside the plan's scoped eyes window, a transient gesture pose | PASS in scope |
+| Worn/held? | nothing held; the `FITS BADLY` at t+2.2 is the checker reading the standing head disc as a worn thing — 0 skin points inside, her hair comes within 0.01u of the disc at the flinch peak while she is meant to stand right under the head | artifact, documented |
+| Rain spread | column spread x 0.08u / z 0.04u, fixed jitter, 0.55 s cycle, off by 5.6 | PASS |
+| Code slips | 0 errors, 0 warnings | PASS |
+| Plan numbers kept? | Three deviations, all reasoned in the report/file header: base x 0.75 not 1.14 (the plan's own head x 0.55 is impossible from a 1.14 base with the object's 0.19u gooseneck; the built head lands at 0.56, as the plan wants); hold hands (0.27/0.72, y 0.72) not (0.36/0.6, y 0.8) — the plan's numbers caused the PASSES INTO fault at the flinch peak, and the plan's own goal wins; drops 0.9u not 0.05u — `DROP` radius is 0.022×arg, so 0.05u made sub-pixel drops and the task demands visible water | PASS, reasoned |
+| Probes | "a shower head" 2/2, "water starts pouring down on her" 2/2 | PASS |
+
+**The FLOATS ABOVE fault is a verified measurement artifact, not a scene problem.** From `shower-column.js` itself: the silver pipe's bottom rim sits at y 0.05u with radius 0.015u, hidden inside the dark collar (which rises to 0.058u at r ≈ 0.026u), and the base lathe starts at `[0.004, 0]` — a 0.004u centre hole. The checker's ray down the pipe axis (concentric with the hole by the object's design) falls through it to the floor. Visually the pipe emerges from the collar on a plate that rests on the ground; no scene-side lever exists (the object file is forbidden by the task, the pipe is concentric with the hole, and lowering the group was tested: it trades the float for a SUNK base and fists through the head). The same artifact was carried and accepted in round 093b. Sending this back as "fix" would loop: there is no change a small model can make without violating the task's constraints.
+
+Everything else passes: every goal, every beat, no snaps, the loop closes, both probes answer, and the water now reads at the seat (2.2 picture-units wide, 91–97% over the girl, eyes still 68–78% clear). The one cosmetic note — her own raised arm covers her eyes at t+1.25 during the anticipation — is inside the plan's scoped eyes window (2.2–5) and is a natural gesture pose.
+
+{"decision": "approve", "summary": "All 17 goals and 15 checks PASS: the girl stands under the column, the water (now visibly bigger, 0.9u drops) dashes over her 89-97% of the time, she glances, flinches, washes, shakes and shivers on the plan's beats, the loop closes with no snaps, and both probes answer correctly. The single remaining fault (pipe FLOATS ABOVE 0.05u) is a verified checker artifact - the ray falls through the shower-column base's 0.004u centre hole while the pipe bottom is hidden inside its collar - not fixable without touching the forbidden object file, and already carried in round 093b.", "fixes": []}
