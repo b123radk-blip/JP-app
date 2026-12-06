@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.8 min
+
+Done — two commits, nothing pushed, working tree clean.
+
+**What I built** (`src/effects/pieces/objects/shower-column.js`, 3 draw calls, 3772 tris):
+- **silver**: thin pipe (r 0.015u, y 0.05→0.99), one smooth gooseneck tube arcing forward to y 1.062, a bright collar torus at the junction, the neck into the head.
+- **head**: a wide flat drum 0.30u across × 0.087u thick facing straight down — bright coned underside, dark rim band, shallow steel-blue domed back — with 21 nozzle holes standing out of the downward face.
+- **dark**: flat round base plate on the floor, the rim band, a dark ring low on the pipe, the holes.
+
+**Five look-and-fix rounds**, each ending with me opening `views.png` (and cropping the tiles 3× with PIL for the front view). Round 1 read as a **floor lamp / mic stand** — a probe distractor — so the head became a bolder two-tone drum and the elbow became one smooth arc; later rounds flattened the head, brightened the underside so the holes read dark-on-light, turned the base from a trumpet foot into a flat plate, and made the collar ring read. A thinner-pipe experiment gave no visible gain and made pipe and arm disagree, so it went back.
+
+**Last check** — all PASS: length 0.298u / height 1.079u / depth 0.645u, bottom at 0u, centred, 3 meshes ≤ 3, 3772 ≤ 8000 tris, 4 colours with the second at 35.2%.
+
+**Reported honestly as still weak**: the front view's dark rim can read like a hat brim (the arm is hidden behind the pipe there, since it runs toward the viewer), and the head is at the x ceiling (0.298 of 0.30u) so it cannot grow further without a bigger `size` or turning the object in the scene. No angles file: the probe's head question shows in the front view already, because the seat camera sits below the head.
