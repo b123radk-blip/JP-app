@@ -78,3 +78,48 @@ itself is 0.05 u.)
   tones (pale rim / darker glaze) and a third tone at the bottom could read as a saucer.
 - I did not write `plans/qwen/objects/out/teacup-angles.json` (the task allows only this object file and the report).
   Nothing in the object needs a fair angle: the tell (the green tea) shows from front, three-quarter and back.
+## Round 2 (the watcher: only 1.9% of the colours change with `{"steam":1}`, at least 8%)
+
+The steam was two 0.0026 u wisps: 1.9% of the object's pixels, so the state barely showed. Five changes:
+
+1. **The cup stands 0.046 u now, not 0.050 u** (`ky = 0.92` on the two lathes, the tea disc down to y 0.0433). The plain
+   object was 4% *over* the task's 0.048 u; giving 0.002 u back to the steam bought the wisps a 0.016 u band above the
+   rim instead of 0.011 u, which is the difference between stubby nubs and strands three times taller than they are wide.
+   The plain cup is still a yunomi (0.0396 wide x 0.046 tall, the real 0.08 x 0.09 ratio) and its green tea is a little
+   more visible than before (7.8% of pixels, was 7.9%).
+2. **Four wisps, not two**, spread across the mouth (x -0.0122, -0.0040, 0.0040, 0.0122) and staggered in depth
+   (z -0.0062, 0.0056, -0.0034, 0.0048) so the side view shows them apart instead of one lump.
+3. **Strands, not blobs:** each is a shallow S curve in two tubes, 0.0032 u where it leaves the tea and 0.0020 u at the
+   top, with a small round end (0.0021 u sphere) so no pipe is left open — open ends read as cut shards.
+4. **Four different heights** (tops 0.0524, 0.0566, 0.0572, 0.0530): the tallest in the middle, so the plume's outline
+   rises, instead of a level row of curls.
+5. Between them I tried and rejected: three fat curls with 0.0042 u tubes and round tips (read as whipped cream on the
+   rim), one continuous taper to a fine point (read as shards), and a leaning plume (read as smoke blowing sideways).
+
+Real last lines, plain state:
+
+    ## Object teacup: length 0.039u (x), height 0.046u (y), depth 0.04u (z); 2 meshes (draw calls), 800 triangles; about 55 px wide at the learner's seat
+    Colours as the card shows it (share of the object's pixels, drawn flat): #336666 63.3%, #ffffcc 24.7%, #669933 7.8%, #333366 4.2%
+    Colours from the back: #336666 64.7%, #ffffcc 25.2%, #669933 5.8%, #333366 4.3%
+      PASS height about 0.048u: 0.046u
+      PASS draw calls at most 3: 2
+      PASS colours that show (3 or more, the second at least 4% of the object): 4 colours over 1.5%, the second 24.7%
+
+With `--opts '{"steam":1}'`:
+
+    ## Object teacup (opts {"steam":1}): length 0.039u (x), height 0.059u (y), depth 0.04u (z); 3 meshes (draw calls), 3792 triangles; about 55 px wide at the learner's seat
+    Colours as the card shows it (share of the object's pixels, drawn flat): #336666 56.3%, #ffffcc 22.2%, #ffffff 10.7%, #669933 7%, #333366 3.8%
+    Colours from the back: #336666 56.7%, #ffffcc 22.4%, #ffffff 12.1%, #669933 5%, #333366 3.8%
+      PASS height about 0.048u: 0.059u
+      PASS draw calls at most 3: 3
+      PASS triangles at most 8000: 3792
+
+The white is 10.7% of the pixels against 0% plain and the glaze/rim/tea give up 10.8% between them: **the state changes
+10.8% of the look**, against the 8% the watcher asks for (was 1.9%). The green tea keeps 7% of the pixels, so the tell
+still shows with the steam up.
+
+`npm test` after the change: `tests 88 / pass 87 / fail 0 / skipped 1`, `content check ok: 855 cards`, `recipe check ok`.
+
+What still looks wrong: at the seat (~55 px) the four strands are ~5 px wide, so they read as a small cluster of curls
+rather than a tall plume — that is the height budget (0.059 u against the 0.06 u limit), not the shape. The cup itself
+is 0.046 u against the task's 0.048 u (4% under, the 0.002 u went to the steam); the proportions are the real thing's.
