@@ -1,0 +1,13 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.8 min
+
+Done. Both commits are in on `claude/project-thread-qtx77d` (not pushed):
+
+1. **`1e0464db`** — `src/effects/pieces/objects/bag3.js`: the soft shoulder bag, 3 draw calls:
+   - leather: rounded tan body (`S.roundRect` 0.21 × 0.085, r 0.02) + front bulge panel standing 0.006 u proud + the ONE flat strap band (`G.tube` r 0.00425 squashed to 0.0085 × 0.003), arching corner-to-corner with its crown at y 0.155 and empty space under it
+   - flap + stitch: dark rounded panel over the top half, pale thin stitch tube along its bottom/side edges
+   - button: one gold 0.008 u disc in the flap's middle
+
+2. **Report commit** — `plans/qwen/done/109-object-bag3.md`.
+
+Check results (final run, plain state — the task has no options state): every line PASS, `VERIFY COMPLETE: geometry passed` — 0.21 × 0.159 × 0.088 u, 3 draw calls, 2920 tris, colours 52/39/8/0.2%. `npm test`: 87 pass, 0 fail. The views confirm the tell (long thin arch + flap + button) reads from the card view; the side view shows the strap edge-on as a line, which is what a flat band really does. The first build passed all checks, so no geometry edits were needed — that's recorded in the report along with the two cosmetic notes (slightly handle-like strap at seat scale, depth 0.088 vs 0.08, both within bound/spec).
