@@ -176,5 +176,19 @@
   "opts": {
    "open": 1
   }
+ },
+ "wall-clock": {
+  "what": "a round wall clock, face toward +z; opts.h (0-12) and opts.m (0-60) set the hands",
+  "size": [
+   0.159,
+   0.159,
+   0.027
+  ],
+  "real": [
+   0.3,
+   0.3,
+   0.05
+  ],
+  "k": 1
  }
 }
