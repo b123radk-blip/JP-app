@@ -6,3 +6,4 @@
 // The watcher adds one import line per object task below.
 export const OBJECTS = {};
 import shoe from './shoe.js'; OBJECTS['shoe'] = shoe;
+import coat from './coat.js'; OBJECTS['coat'] = coat;
