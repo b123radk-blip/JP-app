@@ -18,7 +18,7 @@ export const QW = {
   'q-sweep': VM(pdc('guy2') + 5, '掃除 (guy2): a man sweeps a little pile of dust across the floor with a broom held in both hands, stroke by stroke, into a dustpan', ['guy2']),
   'q-borrow': VM(pdc('gal2', 'guy2') + 2, '借りる (gal2, guy2): a boy asks with open hands; a girl holds out her red book, he takes it from her hand, hugs it to his chest and bows his thanks', ['gal2', 'guy2']),
   'q-wait': VM(pdc('guy2') + 6, '待つ (guy2): a schoolkid waits at a bus stop — a pole with a blue sign carrying a white bus — beside a strip of road; he looks up the road with his hand at his brow, shrugs with both hands out, and at last turns fast and lifts his hand: the bus is coming', ['guy2']),
-  'q-call': VM(1, '呼ぶ: (a stub until Qwen builds it from its plan 062; the builder writes the real line)', []),
+  'q-call': VM(pdc('guy2', 'gal2') + 1, '呼ぶ (guy2, gal2): a boy beside the word shouts across the field to a friend far away and turned the other way: he cups both hands round his mouth and tips in while five gold arcs of sound travel away and fade; her head whips round, her body turns to face him, she waves back and he beckons her over, then all go back as they were', ['guy2', 'gal2']),
   'q-put-down': VM(1, '置く: (a stub until Qwen builds it from its plan 063; the builder writes the real line)', []),
   'q-photo': VM(1, '撮る: (a stub until Qwen builds it from its plan 064; the builder writes the real line)', []),
   'q-stick-up': VM(1, '貼る: (a stub until Qwen builds it from its plan 065; the builder writes the real line)', []),
