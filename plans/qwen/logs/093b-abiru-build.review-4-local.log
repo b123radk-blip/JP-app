@@ -1,0 +1,24 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+I have everything I need. Let me lay out the rubric table with the real numbers before the verdict.
+
+**Rubric table (w1547450, round 4, loop 8):**
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 15/15 checks PASS here; watcher 17/17 goals PASS; one fault: `mesh white #e6ebf1 FLOATS ABOVE (gap 0.05u)` — the object alone passes `rests on y = 0` (object-check) and the dark plate's bottom is at y 0 in the scene; the ray from the white gooseneck's bbox bottom-centre (x 0.95) misses the plate. Scan artifact, not a real float. | pass (artifact) |
+| Beats on time? | Timeline matches the plan beat by beat: glance+rise 0.8–1.2 (head 69°, hand up 0.5), chest hunch 1.7–2.5, head returns 1.7–3.67, shake 4.6–5.57, wring 6–6.6, puddle 1.93→6.4. | pass |
+| Smooth / loops? | Snaps: none. | pass |
+| Big enough? | girl 136–138% of kanji height, pipe 156%, water column 134% height. | pass |
+| Hidden? | girl 100%, kanji 100%, pipe visible. | pass |
+| Eyes? | sees goal 60%+: 75/72/70/77/79/71% across t+2.2–5. | pass |
+| Code? | 0 errors, 0 warnings. | pass |
+| Plan numbers kept? | **No.** Plan: head at (0.55, 1.0), water column x 0.56 falling on the girl at x 0.47. Built: pipe base 0.95 → head disc spans x 0.61–0.91 (centre 0.76); water stayed at x 0.52–0.60; girl moved to x 0.20 (head at 0.22). The water falls **0.2u left of the head's rim and 0.32u right of the girl's head** — from empty air, over neither. The report justifies the base move (clear the girl from the dark bbox) but never notes the head no longer sits over the water; the plan's line "the water column lands on her crown" is false in the build. | **fail** |
+
+**Why this cannot be a `fix`:** the geometry is locked. The `clear: gal2` check fails whenever any girl skin point is inside the dark mesh's full-height bbox (band left edge = head − 0.15, plate on the ground) — rounds 1–3 measured 56–123 points at every moment with the girl at the plan's x 0.47. To pass clear the girl must stay left of the band's left edge; the head sits base − 0.19 from the fixed object; so the water (which must be under the head) can never be within ~0.3u of the girl. Round 4's workaround passes all 17 goals and both probes (screen-space overlap 77–100% saves the front view), but in the headset — the actual product — with parallax the column visibly misses both the head and the girl. No in-scene edit a small model can make aligns head–water–girl while keeping `clear` passing; I verified the alternatives (water under head at 0.76 → 0.54 from the girl; girl right → inside the bbox; bigger rotation → object reach is only ~0.19u).
+
+**Why not `approve`:** the plan-numbers row fails (head 0.21u off the plan with the consequence unreported), and the scene's own promise — water dashed over herself — is only true in the flat front view.
+
+**Why `needs_opus`:** the plan's layout fights its own goal. The plan table fixes the girl at x 0.47 under the head at (0.55, 1.0) with the water column at x 0.56 on her, while the goals file demands `clear: gal2` — with the fixed `shower-column` object (head 0.19u left of base, full-height dark bbox) no position of the girl under the head can pass that check. The plan needs a redesign: a source above the girl that is not a standing column beside her (e.g. idea 3's cloud/rain over her, or a wall head above), or an inspector exclusion for "standing under a fixture".
+
+{"decision": "needs_opus", "summary": "All 17 goals pass and the front-view probes read, but Round 4's workaround broke the plan's core geometry: the shower head (x 0.61-0.91) no longer sits over the water column (x 0.52-0.60) and the water falls 0.32u right of the girl's head (x 0.22) — water from empty air over no one. The plan's layout (girl at 0.47 under the head) is incompatible with its own clear:gal2 goal given the fixed shower-column object, so no in-scene fix can align head-water-girl while passing clear.", "fixes": []}

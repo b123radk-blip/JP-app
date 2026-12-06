@@ -120,3 +120,4 @@ hard one. Videos: project files qwen-loop/qwen4/*-27b-xhigh-high.mp4.
 | 2026-12-06 19:10 | 093-plan-abiru | basalt | PLANNED | - | 1 | 23.0 | 0 |
 | 2026-12-06 19:13 | 093b-abiru-build-obj-shower-column | basalt | OBJECT DONE | - | 1 | 1.9 | 0 |
 | 2026-12-06 19:19 | 094-plan-matsu | basalt | PLANNED | - | 1 | 6.2 | 0 |
+| 2026-12-06 20:22 | 093b-abiru-build | basalt | NEEDS OPUS | 17/17 | 4 | 61.9 | 0 |
