@@ -7,10 +7,13 @@ const KEYS = ['instant', 'story', 'life', 'new', 'sense'];
 // the Ideas section: each numbered idea's text and its scores (instant 3, story 2, ... sense 1)
 export function ideasOf(plan) {
   const sec = plan.match(/^##\s*Ideas\b[^\n]*\n([\s\S]*?)(?=^##\s|\n\*\*Pick|^Pick|^Payoff:)/m)?.[1] ?? '';
-  const items = sec.split(/\n(?=\s*\d+[.)]\s)/).filter((x) => /^\s*\d+[.)]\s/.test(x));
+  // top-level items: "1. ...", "- ...", "* ..." (the skill shows "- [no person]"); sub-bullets stay with their idea
+  const items = sec.split(/\n(?=(?:\d+[.)]|[-*])\s)/).filter((x) => /^(?:\d+[.)]|[-*])\s/.test(x.replace(/^\n+/, '')));
   const pick = Number(plan.match(/\*{0,2}Pick:?\*{0,2}:?\s*(?:idea\s*)?(\d)/i)?.[1] ?? NaN);
-  return { pick, ideas: items.map((t) => {
-    const n = Number(t.match(/^\s*(\d+)/)[1]), body = t.split(/\bScores?\b\s*:/i)[0].replace(/^\s*\d+[.)]\s*/, '').trim();
+  return { pick, ideas: items.map((t, i) => {
+    t = t.replace(/^\n+/, '');
+    const n = Number(t.match(/^(\d+)[.)]/)?.[1] ?? t.match(/\bidea\s*(\d)\b/i)?.[1] ?? i + 1);
+    const body = t.split(/\bScores?\b\s*:/i)[0].replace(/^(?:\d+[.)]|[-*])\s*/, '').replace(/^\*{0,2}idea\s*\d\*{0,2}[:.]?\s*/i, '').trim();
     const sc = {}; for (const k of KEYS) { const m = t.match(new RegExp(`\\b${k}\\s*(\\d)`, 'i')); if (m) sc[k] = Number(m[1]); }
     return { n, body, scores: sc, total: KEYS.reduce((s, k) => s + (sc[k] ?? 0), 0) };
   }) };
@@ -20,6 +23,8 @@ export function planRules(plan, goals, results, { meaning = '' } = {}) {
   const out = [], say = (level, rule, msg, fix) => out.push({ level, rule, msg, fix });
   // 1. ideas: five scores each (sense too), the pick is the best total and makes sense
   const { pick, ideas } = ideasOf(plan);
+  if (/^##\s*Ideas\b/m.test(plan) && ideas.filter((i) => Object.keys(i.scores).length).length < 3)
+    say('error', 'ideas', `read ${ideas.length} idea${ideas.length === 1 ? '' : 's'} with ${ideas.filter((i) => Object.keys(i.scores).length).length} scored: the ideas are not in the checked form (one free "score 9" is not five scores), so neither the scores nor the fresh judge can check the pick`, 'under ## Ideas write exactly "1. <idea> Scores: instant N, story N, life N, new N, sense N = total", "2. ...", "3. [no person] ..." (one numbered line each, no other items), then "**Pick: idea N**"');
   if (ideas.length >= 3) {
     const miss = ideas.filter((i) => KEYS.some((k) => i.scores[k] == null));
     if (miss.length) say('error', 'ideas', `idea ${miss.map((i) => i.n).join(', ')} lacks a score for ${KEYS.filter((k) => miss.some((i) => i.scores[k] == null)).join(', ')}`, 'score every idea "Scores: instant N, story N, life N, new N, sense N = total" (sense: does each actor have a real-life reason for what it does?)');

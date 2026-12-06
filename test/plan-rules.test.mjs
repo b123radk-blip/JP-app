@@ -22,3 +22,9 @@ test('picture questions: two, one a strip, no meaning words; warnings answered',
   assert.ok(errs(planRules(plan(1), probes, warn, {})).some((m) => /unanswered/.test(m)));
   assert.deepEqual(errs(planRules(`${plan(1)}\n## Lint notes\n- looks: the dog has no eyes to turn\n`, probes, warn, {})), []);
 });
+
+test('ideas in a free form (bullets, one "score 9") are an error, not a silent pass', () => {
+  const plan = '## Ideas\n- [no person] a cat at a gate — score 9\n- a woman at a bus stop — **13** — picked\n- a red light — 12\n\n## Why\n';
+  const r = planRules(plan, [], []).filter((x) => x.rule === 'ideas');
+  assert.ok(r.some((x) => /not in the checked form/.test(x.msg)));
+});
