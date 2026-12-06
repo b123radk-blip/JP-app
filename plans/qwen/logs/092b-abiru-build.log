@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 6.2 min
+
+Done. Both commits are in, working tree clean, nothing pushed.
+
+**What was built** — `q-shower3` (card w1547450 浴びる, loop 7.5 s): gal2 beside a shower pipe pushes its red valve up (0.9–1.6), water dashes down over her head and body (1.6–4.5, 16 sparse drops), she flinches back and puts a hand up under the stream (1.85–3.2), shakes her head (2.4–3.9), pushes the valve down (3.9–4.4); the puddle grows under her feet and soaks away by 6.6 so the loop closes.
+
+**Verification** (all pasted in the report):
+- `check_goals` / full `inspect --goals`: **18 of 18 PASS** (8 inspect + 3 motion + 1 seat + 6 realism), no faults, no snaps; the 2 `probe` goals are left for the watcher per CLAUDE.md.
+- `motion`: snaps **none**; every plan beat matched on the timeline (±0.2 s, direction) — the merged segments (left hand's returns, head shake) were confirmed by direct `measure` probes (hand at valve t+1.5/3.7/4.2, eyes sweeping ±0.07u during the shake).
+- `seat`: water = 16 drops, spread 0.18/0.69/0.15 u, correlations ≤ 0.27 (a spray, not a line), 116–127% of the kanji's height; girl 88–93% visible under it; hand-touching-knob contact at t+4.2.
+- `npm test` 83/82/0, `check-piece-costs` 0 mismatches, `node --check` clean, orbit render at `plans/qwen/renders/092b-abiru-build.jpg` viewed (six views, no fault).
+
+**Deviations from the plan's words** (all explained in the report): linear knob easing (ease-out would fail the ≥0.03u goal), valve-down at 3.9–4.4 per the checked layout/goals (prose said 4.4–4.9), flinch bump 0.55 s ("back by 2.4" + goal margin), glance returns to the head at ~3.5 instead of 6.0 (avoids the plan's own recorded 117° look-target snap), drops at 2× DROP size (`big water` measured ~4% at plan size, needs 6%), shake amplitude 0.45 rad (the prose's 30° vs its 0.3-rad hint).
+
+**Commits:** `dc217438` (scene + catalog + render, the plan's message) and `3194b26e` (`Qwen report: 092b-abiru-build`). Not pushed — the watcher will.
