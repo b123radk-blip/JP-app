@@ -109,3 +109,4 @@ picture question: ## Picture questions: 0 of 1 PASS (the word hidden; a model th
   PASS strap: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/bag3-r3-view2/probe-1.png)
 ```
 picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 2)
+## Outcome: NOT DONE: 1 problems after 3 rounds (5.0 min, 0 Opus calls)
