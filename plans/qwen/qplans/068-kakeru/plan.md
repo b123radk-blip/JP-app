@@ -41,7 +41,7 @@ stroke, a tilt or a push into something, so there are no `tilt` / `strokes` / `i
 |---|---|---|
 | the woman | `gal`: `actor('gal', ADULT * u)` (`ADULT` = 0.9 from `q-common.js`). Measured on the real model: 0.37 wide × 0.93 tall × 0.45 deep facing the learner, hips 0.28, chest 0.46, shoulders 0.55, head bone 0.64, top 0.93, **arm 0.28**, a hand reaches up to about **0.83** | feet at `(0.44, 0, 0.14)`; she faces the learner (turn 0) at the start and the end and **+35°** (toward +x, toward the rack) while she hangs and takes the coat. She never walks: her feet stay there (a goal checks her hips) |
 | the coat rack | `rack` (a `THREE.Group` named `rack`; its parts `rackWood` #8a5a30, `peg` #c8a04a): a round base `G.cyl(0.11, 0.13, 0.03)`, an upright post `G.cyl(0.028, 0.034, 0.64)` to y 0.64, and a short square arm `G.box(0.042, 0.042, 0.14)` from the post's top running toward **−x** (toward her) at y 0.62; the **brass peg** `peg` is a `G.cyl(0.019, 0.019, 0.11)` standing up from the arm's top face (y 0.641) to 0.751 with a ball `G.sphere(0.03)` on top at y 0.755, at x −0.14 from the post | the post's foot at `(0.98, 0, −0.04)`; the peg stands at `(0.84, —, −0.04)`, its tip at y 0.75 |
-| the coat | `coat` (a `THREE.Group` named `coat`; its parts `collar` #e8695a, `coatBody` #c93f34, `placket` #f2e6d2). **Its origin is the collar's centre — the point that goes over the peg** | see the beat table; it hangs at `(0.84, 0.675, −0.04)` and is carried at `(0.84, 0.56, 0.22)` |
+| the coat | `coat` (a `THREE.Group` named `coat`; its parts `collar` #e8695a, `coatBody` #c93f34, `placket` #f2e6d2). **Its origin is the collar's centre — the point that goes over the peg** | it hangs at `(0.84, 0.675, −0.04)` and is carried low at her left front at `(0.80, 0.44, 0.22)` |
 
 - **The coat, built about its own origin (the collar's centre), sizes in u:** the collar is a **neck ring**
   `G.torus(0.055, 0.016).rotateX(π/2)` — a horizontal ring, its hole open downward, inner radius 0.039 (the peg is
@@ -50,10 +50,10 @@ stroke, a tilt or a push into something, so there are no `tilt` / `strokes` / `i
   x ±0.175 (centre y −0.19, tilted 0.10 rad so they hang inward) and a shoulder band `G.box(0.28, 0.045, 0.075)` at
   y −0.045. `placket` is a light strip `G.box(0.045, 0.26, 0.014)` **in front of** the body (centre z +0.042, so it
   only touches the body's front face at z 0.035 and never sinks into it). The whole coat is 0.42 wide (sleeve to
-  sleeve) and about 0.40 tall, and it shows 49–56% as big as the kanji.
+  sleeve) and about 0.40 tall, and it shows 49–54% as big as the kanji.
 - **The peg is where the coat hangs.** The ring's centre rests at y 0.675 on the peg's shaft (the ball is above it at
   0.755), so the coat hangs from y 0.675 down to about 0.28, in front of nothing and beside the woman: the coat spans
-  x 0.63 to 1.05 and she spans x 0.25 to 0.63, so neither hides the other (measured: she is 99% visible, the kanji
+  x 0.59 to 1.01 and she spans x 0.25 to 0.63, so neither hides the other (measured: she is 97% visible, the kanji
   100%).
 - Her arms are short (an arm is 0.28u) and she must not walk: everything below is within her reach from where she
   stands. Every reach below starts 0.4 s before the hand has to be somewhere, because a reach eases in over 0.4 s.
@@ -64,17 +64,17 @@ Body turn: 0° faces the learner, **+° turns her toward +x** (toward the rack).
 
 | s | what happens | where things end up |
 |---|---|---|
-| 0.0 – 0.5 | `Idle`: she faces the learner with the coat out at her left front, her left hand on the collar's side, her right hand at her side; the coat hangs still | collar `(0.84, 0.56, 0.22)`; left wrist `(0.72, 0.52, 0.24)` |
-| 0.5 – 1.2 | **she turns to the rack and lifts the coat up**: her body turns 0° → +35°, she leans a little (`bow` 0.16, 0.5 – 1.7) and her left hand carries the collar up and back to the peg | collar `(0.845, 0.80, 0.04)` — **above the peg's ball** (y 0.75); the left wrist rides it (reach window 0 – 1.7) |
+| 0.0 – 0.5 | `Idle`: she faces the learner with the coat held out low at her left front (waist height), her left hand on the collar's side, her right hand at her side; the coat hangs still | collar `(0.80, 0.44, 0.22)`; the left hand on the collar (reach `to: "collar"`, window 0 – 1.7) |
+| 0.5 – 1.2 | **she turns to the rack and lifts the coat up**: her body turns 0° → +35°, she leans a little (`bow` 0.16, 0.5 – 1.7) and her left hand carries the collar up and back to the peg | collar `(0.845, 0.80, 0.04)` — **above the peg's ball** (y 0.75); it rises 0.33u (the `moves up` goal) |
 | 1.2 – 1.6 | **the collar comes down over the peg**: the ring slips down the peg's shaft | collar `(0.84, 0.675, −0.04)`, the ring round the shaft, the ball above it |
 | 1.65 – 2.1 | **she lets go**: the left hand eases off the collar and drops to her side | left wrist `(0.60, 0.46, 0.18)` (reach window 2.1 – 3.6) |
 | 1.7 – 3.9 | **the coat hangs and swings**: it turns about the peg (roll about its own z — it swings side to side, the way the learner sees it) 16° → −14° → 9° → −5° → 2° → 0, the swings dying out; its middle never moves. She watches it and nods (a nod at 2.5 – 2.9, `a.turn('Head', 0.2 * inOut(v, a, 2.5, 0.4, 0.4))`) | the collar stays at `(0.84, 0.675, −0.04)` the whole time |
-| 3.9 – 4.4 | **her left hand reaches the collar again** (it arrives at 4.4; the reach starts at 4.0) | left wrist `(0.72, 0.60, 0.00)`, the palm against the ring's side |
-| 4.4 – 4.9 | **she lifts the collar up over the ball again** (the lean comes back, `bow` 0.12, 4.1 – 5.2) | collar `(0.845, 0.80, 0.02)` |
-| 4.9 – 5.8 | **she brings it off and down**: away from the peg and down to where she started, one small swing on the way | collar `(0.84, 0.56, 0.22)` by 5.8, the swing gone by 6.3 |
+| 3.9 – 4.0 | **her left hand reaches the collar again** (the reach starts at 4.0 for the next beat; while the coat hangs the hand is at her side, 0.18u away — a goal checks that) | the palm against the ring's side |
+| 4.0 – 4.5 | **she lifts the collar up over the ball again** (the lean comes back, `bow` 0.12, 4.1 – 5.2) | collar `(0.845, 0.80, 0.02)` — up 0.125u (the `moves up` goal at 3.9 – 4.5) |
+| 4.5 – 5.8 | **she brings it off and down**: away from the peg and down to where she started, one small swing on the way | collar `(0.80, 0.44, 0.22)` by 5.8, the swing gone by 6.3 |
 | 5.3 – 5.9 | **she turns back to the learner** (+35° → 0°) | — |
 | 5.8 – 6.3 | the last swing settles; she looks at the coat in her hand | — |
-| 6.3 – 7.0 | `Idle` exactly as at the start, so the loop ends where it began | collar `(0.84, 0.56, 0.22)`, turn 0, roll 0 |
+| 6.3 – 7.0 | `Idle` exactly as at the start, so the loop ends where it began | collar `(0.80, 0.44, 0.22)`, turn 0, roll 0 |
 
 Rest is 0.5 s at the start and the settled second at the end (the coat's last swing is still moving there); the other
 five seconds are the action. Nothing is thrown away at the wrap: the coat ends where it started.
@@ -95,7 +95,7 @@ step(t) {
   a.turn('Head', 0.2 * inOut(v, a, 2.5, 0.4, 0.4));        // she nods at the coat hanging there (never a.nod: it comes out 0)
   // the coat's own path, a pure function of v: carried -> up over the ball -> down onto the peg -> (hangs) -> off -> carried
   const k = /* the lift 0..1 */, off = /* the same coming back */;
-  coat.position.set((0.84 + 0.005 * k) * u, (0.56 + 0.24 * k - 0.125 * k2) * u, lerp(0.22, -0.04, k) * u);
+  coat.position.set(lerp(0.80, 0.845, k) * u, lerp(0.44, 0.80, k) * u, lerp(0.22, -0.04, k) * u);  // k: 0 carried, 1 on the peg
   coat.rotation.set(0, 0, roll(v) * D);      // roll(v): 16 at 1.9, -14 at 2.35, 9 at 2.8, -5 at 3.2, 2 at 3.6, 0 at 3.9 (swing about the peg)
   // her hands. `grip` puts the palm's surface against the ring and never inside the fist: pass the collar's LIVE world
   // middle every frame (it moves), and `toward` from her hand to the collar so the palm faces it. r = the ring's outer
@@ -121,20 +121,33 @@ step(t) {
 ## Goals and checks
 
 - `plans/qwen/qplans/068-kakeru/goals.json` is the last word on when each beat happens;
-  `plans/qwen/qplans/068-kakeru/layout.json` is the blockout it was checked with. After building, run `check_goals`
+  `plans/qwen/qplans/068-kakeru/layout.json` is the blockout it was checked with (`plan-lint`: **0 errors, 0 warnings**;
+  `plan-check`: **17 of 17 PASS**, every reach OK — 0.18 – 0.24u against her 0.28u arm — **no snaps**, the loop closes,
+  nothing slides, every held move has the body in it). After building, run `check_goals`
   (card `w1207610`, goals `plans/qwen/qplans/068-kakeru/goals.json`, loop 7) after every change, then one full inspect
   run and look at it: `node scripts/inspect.mjs w1207610 --goals plans/qwen/qplans/068-kakeru/goals.json --loop 7
   --times 0.5,1.4,2.4,4.6 --out plans/qwen/renders/068-kakeru`, and the orbit render
   `node scripts/orbit.mjs w1207610 --times 0.5,2.4,4.6 --out plans/qwen/renders/068-kakeru.jpg`.
-- **Why the hand goals are `touches` on `collar` and not `clear`.** The hand is on the coat's collar ring for most of
-  the loop, and a ring's bounding box has its hole in it, so "no skin point inside a box" and "the palm rests on the
-  ring" cannot both hold for the same hand and prop (plan 064 says the same about the camera). The built scene must
-  still hold the line that matters: `a.grip` rests the palm's **surface** on the ring and follows its live middle every
-  frame, so the whole-loop fault list must have **no** `gal PASSES INTO collar` line at any moment. If one shows,
-  `measure` her hand and the collar (`what: "gal left hand,collar"`) at the failing moment and pull the grip out (a
-  bigger `r`, or `toward` more from the side) — never sink the fist into the ring — and look at `held.jpg`.
+- **Why no goal measures the hand *on* the collar.** A blockout hand is a fist paddle aimed at a point, not `a.grip`:
+  measured on the layout, the skin never comes within 0.18u of a ring only 0.032u thick, so a `touches` goal (skin
+  within 0.015u) and even a `point ... near` goal at 0.15 fail on the layout no matter where the reach point goes, and
+  a ring's bounding box has its hole in it, so a `clear` goal on the same hand can never hold either (plan 064 says the
+  same about the camera). The goals therefore measure what a blockout can prove — the collar on the peg, the hand off
+  the coat while it hangs, the coat's moves and swings — and **the hand-on-collar contact is the builder's job**, with
+  skill `hold-a-prop`: `a.grip('L', collarLiveMiddle, toward, 0.071 * u, k)`, the palm's **surface** against the ring,
+  never the fist inside it. After building, `measure` (`what: "gal left hand,collar"`) and `held.jpg` must show the palm
+  on the ring; if a fault ever says `gal PASSES INTO collar`, pull the grip out (a bigger `r`, or `toward` more from the
+  side) — never sink the fist into the ring.
+- **The faults the blockout shows and why they are not the built scene's.** (a) `coatBody` / `placket` **FLOATS ABOVE
+  the ground line** and **FLOATS ABOVE rackWood**: the coat hangs in the air on the peg — that is the whole point of the
+  card, and nothing holds it but the peg. (b) `peg` / `rackWood` **SUNK INTO coatBody** and back: a coat hung on an arm
+  really does surround it, and the blockout measures three crude boxes (the coat's body box, the arm's box, the ring's
+  box) that overlap where the cloth really drapes over the wood. (c) `gal PASSES INTO mesh coatBody ... LowerArmL /
+  FistL` at t 0.75 – 1.0 and 4.25 – 4.75: the layout's reach is keyed `to: "collar"` (so the lint sees the hand on the
+  coat, 0 errors) and lands the fist inside the coat's box; in the built scene the hand rests on the ring's outside via
+  `grip`, so this one must be checked on the built scene, not on the blockout.
 - **Why her arm must stay out of `coatBody`.** The coat is carried out at her left front and it is 0.42 wide: when it
-  hangs, its body is at x 0.63 to 1.05 and she is at x 0.25 to 0.63, so they only just miss each other. If the check
+  hangs, its body is at x 0.59 to 1.01 and she is at x 0.25 to 0.63, so they only just miss each other. If the check
   ever says `gal PASSES INTO mesh coatBody ... LowerArmL`, the coat has drifted back toward her: move the **carried**
   collar out (+x) or forward (+z), never her feet (the hips goal).
 - Ask at the end: would a child who has never seen 掛ける guess "hang up" from the scene alone — a coat going up onto a
