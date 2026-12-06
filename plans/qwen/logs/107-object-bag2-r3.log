@@ -1,0 +1,25 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.1 min
+
+Done. Round 5 of task 107 is built, checked, looked at and committed (not pushed).
+
+**What I found when I opened the picture against each line of "What it must have"** (plus 3x crops of the front / three-quarter / side / above views, and a pixel scan of the side view):
+
+| brief line | what the views showed | fix in `src/effects/pieces/objects/bag2.js` |
+|---|---|---|
+| body: soft rounded slab, tan | ✓ read fine | unchanged |
+| flap on the **top half** | panel sat at 0.40–0.84 of the body → the fresh model called it "an inset panel **centred** on the front" | `flapH = 0.46bh`, `flapCy = 0.70bh` → spans **0.47–0.93**, bottom edge on the body's middle |
+| one small **gold** button | a flat-shaded cylinder → a faceted starburst at the three-quarter view | `G.sphere(0.011u, …, 1, 1, 0.4)` — smooth dome, 0.0009u proud; side-view scan finds **0 flat-gold pixels** |
+| ONE long **thin** strap, 0.04 wide, corners, long arch | 0.004u-thick blade ("paper-thin from the side"), legs stopping in mid-air ("no visible attachment points") | `r = 0.0045u`, `scale.z = 0.62` (0.009u wide = 0.042 of the width, 0.0056u thick); legs now run down the leather to `0.66bh` so both ends sit visibly **on** the leather; apex raised to 0.166u |
+| flap edge proud | barely a line at the side | `flapD = 0.11bd` — the dark flap edge is now the side cue, stitch hairline on it |
+
+Last real check (picture opened after it, `views.png` re-read):
+
+```
+## Object bag2: length 0.212u (x), height 0.171u (y), depth 0.079u (z); 3 meshes (draw calls), 2596 triangles; about 69 px wide at the learner's seat
+Colours as the card shows it: #996633 73.1%, #663333 22.3%, #ffffcc 4%, #ffcc33 0.7%
+Colours from the back: #996633 100%
+  PASS (all 9 lines; height 0.171u vs 0.159u = +7.5%, inside 25%)
+```
+
+Report rewritten at `plans/qwen/done/107-object-bag2.md` (real last check pasted, view-by-view reading, and the one honest leftover: the brief's literal "twice the bag height above it" arch would make the object ~0.25u tall and fail the size target — the `Size:` line would have to grow for that). Commit `a98a2477`; nothing pushed, and no angles file was offered by the task so none written.
