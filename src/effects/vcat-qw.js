@@ -28,6 +28,7 @@ export const QW = {
   'q-shower': VM(pdc('gal2') + 3, '浴びる (gal2): a woman stands under a shower stand while water pours from the shower head onto her head; she throws both hands up, tips her face back into the water and bounces happily, then the water stops and she is Idle again', ['gal2']),
   'q-switch-on': VM(pdc('gal3') + 6, 'つける (gal3): a woman at night pushes a red switch knob up on the wall beside her; the bulb above it lights up yellow with a halo and a star pop, she looks at it and nods; she pushes the knob back down and the light goes out', ['gal3']),
   'q-wait2': VM(pdc('gal2') + 5, '待つ (gal2): a schoolgirl waits at the kerb beside a traffic light with its red lamp lit; she fidgets — two little hops and a head shake — the amber comes on, then the green: a star burst pops there and she jumps and puts a hand up; the light goes back to red', ['gal2']),
+  'q-wait3': VM(1, '(a stub until Qwen builds it from its plan 091; the builder writes the real line)', []),
   'q-call2': VM(pdc('gal2') + 9, '呼ぶ (gal2, dog): a schoolgirl calls her dog — hand cupped to her mouth, white voice arcs fly from her mouth to the dog, which answers with a happy pose, trots over to her, and trots back home when she calls again', ['gal2', 'dog']),
   'q-put-down2': VM(pdc('gal2') + 3, '置く (gal2): a schoolkid carries her school bag up, lowers it onto her low wooden table, lets go and straightens up with a nod — the bag stays there on the table top; she lifts it back down to her side', ['gal2']),
   'q-photo2': VM(pdc('guy') + pdc('gal2') + 2, '撮る (guy, gal2): a man raises a chunky camera with both hands and aims it at a woman beside him; a white-gold star flash pops at the lens and she throws both hands up in delight; he lowers the camera and they stand easy again', ['guy', 'gal2']),
@@ -37,5 +38,6 @@ export const QW = {
     '咲く (chick): a chubby chick fidgets beside a pink bud on its stem, leans in and pecks it — the bud pops open into a big flower, six pink petals round a gold centre, with a sparkle above; the chick hops back in surprise and dances; the petals fold back into the bud and the loop begins again', ['chick']),
   'q-hang-up2': VM(pdc('gal2') + 3, '掛ける (gal2): a girl takes a blue coat off a wall hook, lifts it to show it and hangs it back — the coat swings on the hook; she does it once more and the swing settles', ['gal2']),
   'q-shower2': VM(pdc('gal2') + 3, '浴びる (gal2): a woman stands under a standing shower, water dashing down from the head over her head and body the whole loop; she flinches at the cold, then throws both arms up into the water, head tipped back, and washes happily', ['gal2']),
+  'q-shower3': VM(1, '(a stub until Qwen builds it from its plan 092; the builder writes the real line)', []),
   'q-switch-on2': VM(pdc('gal2') + 8, 'つける (gal2): a girl presses the TV remote\'s red button at night; the dark screen blazes yellow with a star pop, she watches it, and presses it back off', ['gal2']),
 };
