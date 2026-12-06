@@ -1,0 +1,11 @@
+[
+  {"goal": "the TV shows big", "big": "tv", "min": 12},
+  {"goal": "the screen shows too", "big": "screen", "min": 8},
+  {"goal": "the learner sees the girl", "visible": "gal2", "min": 85},
+  {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95},
+  {"goal": "her left hand lifts the remote toward the TV to press it", "moves": "gal2 left hand", "dir": "up", "min": 0.06, "t": [0.9, 1.5]},
+  {"goal": "she lifts the remote a second time to press it again", "moves": "gal2 left hand", "dir": "up", "min": 0.05, "t": [5.6, 6.2]},
+  {"goal": "the remote stays in her left hand the whole loop", "touches": "remote", "by": "gal2 left hand", "within": 0.015},
+  {"goal": "nothing passes through the girl", "clear": "gal2"},
+  {"goal": "nothing passes through the TV", "clear": "tv"}
+]
