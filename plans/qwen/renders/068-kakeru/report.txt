@@ -1,0 +1,175 @@
+# Inspection of card w1207610
+
+## Goals: 8 of 8 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the coat she carries shows big (t+0 to t+1.6): 5 moments, e.g. t+0: shows 30% as big as the kanji (needs ≥ 15)
+  PASS the coat hanging on the peg shows big (t+1.8 to t+4): 6 moments, e.g. t+2: shows 24% as big as the kanji (needs ≥ 15)
+  PASS the learner sees the woman: 17 moments, e.g. t+0: 100% visible (needs ≥ 80)
+  PASS the learner sees the word: 17 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the collar sits on the peg while the coat hangs (t+1.7 to t+4): 6 moments, e.g. t+2: 0u apart (needs ≤ 0.03)
+  PASS her hand is off the coat while it hangs and sways (t+2.3 to t+3.5): 4 moments, e.g. t+2.5: 0.21u apart (needs ≥ 0.12)
+  PASS the coat is back where she started at the end of the loop (t+6.3 to t+7): 1 moments, e.g. t+6.5: 0u apart (needs ≤ 0.04)
+  PASS she never leaves her spot: her hips stay where she stands: 17 moments, e.g. t+0: 0.05u apart (needs ≤ 0.12)
+
+## The whole loop, every 0.5 s from t+0 to t+6.5 (numbers only; the T ids differ from moment to moment)
+
+  no measured faults at any moment
+
+## t+0.5 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal: size 0.46 x 0.94 x 0.44, centre [0.5, 0.47, 0.07], bottom 0, top 0.94
+  T2 mesh rackWood (brown #8a5a30): size 0.41 x 0.5 x 0.22, centre [0.88, 0.25, -0.05], bottom 0, top 0.5
+  T3 mesh peg (orange #c8a04a): size 0.06 x 0.11 x 0.06, centre [0.71, 0.56, -0.05], bottom 0.5, top 0.61
+  T4 mesh collar (orange #e8695a): size 0.13 x 0.03 x 0.13, centre [0.75, 0.42, 0.18], bottom 0.41, top 0.43
+  T5 mesh coatBody (red #c93f34): size 0.33 x 0.26 x 0.06, centre [0.75, 0.19, 0.18], bottom 0.06, top 0.32
+  T6 mesh placket (white #f2e6d2): size 0.04 x 0.22 x 0.01, centre [0.75, 0.19, 0.22], bottom 0.08, top 0.3
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal: touches the ground line (bottom of the kanji)
+  T2 mesh rackWood (brown #8a5a30): touches the ground line (bottom of the kanji)
+  T3 mesh peg (orange #c8a04a): is on T1 model gal (worn or held: check it sits right in the close-ups)
+  T4 mesh collar (orange #e8695a): in the air on purpose (an effect: a star, a heart)
+  T5 mesh coatBody (red #c93f34): in the air on purpose (an effect: a star, a heart)
+  T6 mesh placket (white #f2e6d2): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal right hand at [0.31,0.27,0.08]: nearest own body part right knee 0.14u away; nearest other thing T5 mesh coatBody (red #c93f34) 0.28u away
+  T1 model gal left hand at [0.68,0.44,0.18]: nearest own body part left shoulder 0.19u away; nearest other thing T4 mesh collar (orange #e8695a) 0.01u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal: 100% visible; shows 88% as big as the kanji
+  the collar (1 piece): 88% visible (13% behind T1 model gal); shows 2% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the coat (1 piece): 99% visible (1% behind T1 model gal); shows 30% as big as the kanji; its top turned -6° toward you (0 = edge-on, 90 = facing you)
+  the peg (1 piece): 50% visible (50% behind T1 model gal); shows 1% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+1.4 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal: size 0.47 x 0.94 x 0.45, centre [0.49, 0.47, 0.11], bottom 0, top 0.93
+  T2 mesh rackWood (brown #8a5a30): size 0.41 x 0.5 x 0.22, centre [0.88, 0.25, -0.05], bottom 0, top 0.5
+  T3 mesh peg (orange #c8a04a): size 0.06 x 0.11 x 0.06, centre [0.71, 0.56, -0.05], bottom 0.5, top 0.61
+  T4 mesh collar (orange #e8695a): size 0.13 x 0.03 x 0.13, centre [0.71, 0.57, -0.03], bottom 0.56, top 0.58
+  T5 mesh coatBody (red #c93f34): size 0.33 x 0.26 x 0.06, centre [0.71, 0.34, -0.03], bottom 0.21, top 0.47
+  T6 mesh placket (white #f2e6d2): size 0.04 x 0.22 x 0.01, centre [0.71, 0.34, 0.01], bottom 0.23, top 0.45
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal: touches the ground line (bottom of the kanji)
+  T2 mesh rackWood (brown #8a5a30): touches the ground line (bottom of the kanji)
+  T3 mesh peg (orange #c8a04a): is on T1 model gal (worn or held: check it sits right in the close-ups)
+  T4 mesh collar (orange #e8695a): in the air on purpose (an effect: a star, a heart)
+  T5 mesh coatBody (red #c93f34): in the air on purpose (an effect: a star, a heart)
+  T6 mesh placket (white #f2e6d2): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal right hand at [0.29,0.28,0.14]: nearest own body part right knee 0.14u away; nearest other thing T5 mesh coatBody (red #c93f34) 0.29u away
+  T1 model gal left hand at [0.65,0.55,0.01]: nearest own body part left shoulder 0.14u away; nearest other thing T4 mesh collar (orange #e8695a) 0.01u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal: 100% visible (0% behind the coat); shows 98% as big as the kanji
+  the collar (1 piece): 0% visible (100% behind T1 model gal); shows 0% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the coat (1 piece): 91% visible (9% behind T1 model gal); shows 26% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the peg (1 piece): 0% visible (83% behind T1 model gal, 17% behind other things (props, labels)); shows 0% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+2.4 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal: size 0.42 x 0.94 x 0.43, centre [0.45, 0.47, 0.07], bottom 0, top 0.94
+  T2 mesh rackWood (brown #8a5a30): size 0.41 x 0.5 x 0.22, centre [0.88, 0.25, -0.05], bottom 0, top 0.5
+  T3 mesh peg (orange #c8a04a): size 0.06 x 0.11 x 0.06, centre [0.71, 0.56, -0.05], bottom 0.5, top 0.61
+  T4 mesh collar (orange #e8695a): size 0.13 x 0.04 x 0.13, centre [0.71, 0.53, -0.05], bottom 0.5, top 0.55
+  T5 mesh coatBody (red #c93f34): size 0.33 x 0.27 x 0.1, centre [0.71, 0.3, -0.02], bottom 0.17, top 0.43
+  T6 mesh placket (white #f2e6d2): size 0.04 x 0.22 x 0.04, centre [0.71, 0.3, 0.02], bottom 0.19, top 0.41
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal: touches the ground line (bottom of the kanji)
+  T2 mesh rackWood (brown #8a5a30): touches the ground line (bottom of the kanji)
+  T3 mesh peg (orange #c8a04a): touches T2 mesh rackWood (brown #8a5a30)
+  T4 mesh collar (orange #e8695a): in the air on purpose (an effect: a star, a heart)
+  T5 mesh coatBody (red #c93f34): in the air on purpose (an effect: a star, a heart)
+  T6 mesh placket (white #f2e6d2): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal right hand at [0.31,0.27,0.17]: nearest own body part right knee 0.14u away; nearest other thing T5 mesh coatBody (red #c93f34) 0.28u away
+  T1 model gal left hand at [0.51,0.32,0.19]: nearest own body part hips 0.15u away; nearest other thing T5 mesh coatBody (red #c93f34) 0.17u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal: 100% visible; shows 95% as big as the kanji
+  the collar (1 piece): 67% visible (33% behind other things (props, labels)); shows 2% as big as the kanji; its top turned -17° toward you (0 = edge-on, 90 = facing you)
+  the coat (1 piece): 84% visible (13% behind T1 model gal, 3% behind other things (props, labels)); shows 24% as big as the kanji; its top turned -15° toward you (0 = edge-on, 90 = facing you)
+  the peg (1 piece): 67% visible (17% behind other things (props, labels), 17% behind the collar); shows 1% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+4.6 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal: size 0.46 x 0.93 x 0.45, centre [0.49, 0.46, 0.11], bottom 0, top 0.93
+  T2 mesh rackWood (brown #8a5a30): size 0.41 x 0.5 x 0.22, centre [0.88, 0.25, -0.05], bottom 0, top 0.5
+  T3 mesh peg (orange #c8a04a): size 0.06 x 0.11 x 0.06, centre [0.71, 0.56, -0.05], bottom 0.5, top 0.61
+  T4 mesh collar (orange #e8695a): size 0.13 x 0.03 x 0.13, centre [0.71, 0.63, -0.05], bottom 0.62, top 0.64
+  T5 mesh coatBody (red #c93f34): size 0.33 x 0.26 x 0.06, centre [0.71, 0.4, -0.05], bottom 0.27, top 0.53
+  T6 mesh placket (white #f2e6d2): size 0.04 x 0.22 x 0.01, centre [0.71, 0.4, -0.01], bottom 0.29, top 0.51
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal: touches the ground line (bottom of the kanji)
+  T2 mesh rackWood (brown #8a5a30): touches the ground line (bottom of the kanji)
+  T3 mesh peg (orange #c8a04a): is on T1 model gal (worn or held: check it sits right in the close-ups)
+  T4 mesh collar (orange #e8695a): in the air on purpose (an effect: a star, a heart)
+  T5 mesh coatBody (red #c93f34): in the air on purpose (an effect: a star, a heart)
+  T6 mesh placket (white #f2e6d2): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal right hand at [0.3,0.27,0.15]: nearest own body part right knee 0.14u away; nearest other thing T5 mesh coatBody (red #c93f34) 0.3u away
+  T1 model gal left hand at [0.65,0.6,0]: nearest own body part left shoulder 0.15u away; nearest other thing T4 mesh collar (orange #e8695a) 0.02u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal: 99% visible (1% behind the coat); shows 98% as big as the kanji
+  the collar (1 piece): 22% visible (78% behind T1 model gal); shows 1% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the coat (1 piece): 88% visible (12% behind T1 model gal); shows 25% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the peg (1 piece): 50% visible (33% behind the coat, 17% behind T1 model gal); shows 1% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/068-kakeru/overview.jpg
+    1. the whole scene from front, t+0.5 (t0.5-scene-front.jpg)
+    2. the whole scene from right, t+0.5 (t0.5-scene-right.jpg)
+    3. what the learner sees, t+0.5 (t0.5-learner.jpg)
+    4. the whole scene from front, t+1.4 (t1.4-scene-front.jpg)
+    5. the whole scene from right, t+1.4 (t1.4-scene-right.jpg)
+    6. what the learner sees, t+1.4 (t1.4-learner.jpg)
+    7. the whole scene from front, t+2.4 (t2.4-scene-front.jpg)
+    8. the whole scene from right, t+2.4 (t2.4-scene-right.jpg)
+    9. what the learner sees, t+2.4 (t2.4-learner.jpg)
+    10. the whole scene from front, t+4.6 (t4.6-scene-front.jpg)
+    11. the whole scene from right, t+4.6 (t4.6-scene-right.jpg)
+    12. what the learner sees, t+4.6 (t4.6-learner.jpg)
+  plans/qwen/renders/068-kakeru/held.jpg
+    1. mesh peg (orange #c8a04a): is on model gal (worn or held: check it sits right in the close-ups) (from front, t+0.5) (held-1-front-t0.5.jpg)
+    2. mesh peg (orange #c8a04a): is on model gal (worn or held: check it sits right in the close-ups) (from left, t+0.5) (held-2-left-t0.5.jpg)
+    3. mesh peg (orange #c8a04a): is on model gal (worn or held: check it sits right in the close-ups) (from right, t+0.5) (held-3-right-t0.5.jpg)
+  (no fault close-ups: no measured faults)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1207610 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
