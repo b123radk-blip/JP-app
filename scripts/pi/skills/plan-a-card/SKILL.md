@@ -49,7 +49,9 @@ by object tasks BEFORE the build, each checked alone and asked about by a model 
   `probes`: "What is this object?" with 4-6 look-alike choices (what a weak version would look like: a broom -> a
   mop, a rake, a paintbrush) and a yes/no question about the tell (`"kind": "tell"`); a detail's question `"kind":
   "detail"`. Never the card's word or meaning in a question.
-- Only things worth it: what the meaning rests on, or what a box would ruin. A stool, a wall, a pebble stay layout
+- **Always** the thing the meaning rests on (the bus that comes, the shower the water falls from, the shoe being
+  polished): it is never kit shapes in the layout, however simple it seems (092 drew its shower as five cylinders and
+  the shower read as a thin pole). Also what a box would ruin. A stool, a wall, a pebble stay layout
   shapes. People are models, never objects.
 - **In the layout** place each one with `"object": "<name>"` (`"scale"`, `"opts"` if needed). A new object also gets
   `"box": <its size>` so plan_check can measure it until it is made; size and box agree.

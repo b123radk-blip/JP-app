@@ -58,6 +58,9 @@ export function lintObjects(objects, layout, { library = {}, meaning = '' } = {}
       else if (Array.isArray(o.size) && th.box.some((x, i) => Math.abs(x - o.size[i]) > 0.25 * o.size[i])) say('error', 'objects', `the layout's box for ${th.object} ${JSON.stringify(th.box)} is not its planned size ${JSON.stringify(o.size)}`, 'make them the same (the object is built to objects.json)');
     }
   }
+  // the thing the meaning rests on is always an object (library or made first), never kit shapes drawn in the plan
+  const made = (layout?.things ?? []).filter((th) => th.make && !/spectacles\(/.test(th.make));
+  if (!objects.length && made.length) say('error', 'objects', `objects.json lists nothing, but the layout draws ${made.map((th) => th.name).join(', ')} from kit shapes`, `the thing the card's meaning rests on (${made[0].name}?) is an object: reuse one from library.json or describe a new one, so an object task makes it and a blind model checks it reads; small plain things (a stool, a puddle, drops) may stay layout shapes`);
   for (const n of names) if (!things.some((th) => th.object === n)) say('warn', 'objects', `${n} is listed but the layout never places it`, `place it in layout.json with "object": "${n}"`);
   return out;
 }

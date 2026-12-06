@@ -39,6 +39,6 @@ export const QW = {
     '咲く (chick): a chubby chick fidgets beside a pink bud on its stem, leans in and pecks it — the bud pops open into a big flower, six pink petals round a gold centre, with a sparkle above; the chick hops back in surprise and dances; the petals fold back into the bud and the loop begins again', ['chick']),
   'q-hang-up2': VM(pdc('gal2') + 3, '掛ける (gal2): a girl takes a blue coat off a wall hook, lifts it to show it and hangs it back — the coat swings on the hook; she does it once more and the swing settles', ['gal2']),
   'q-shower2': VM(pdc('gal2') + 3, '浴びる (gal2): a woman stands under a standing shower, water dashing down from the head over her head and body the whole loop; she flinches at the cold, then throws both arms up into the water, head tipped back, and washes happily', ['gal2']),
-  'q-shower3': VM(pdc('gal2') + 4, '浴びる (gal2): a teen girl beside a shower pipe pushes its little red valve up; water dashes down from the head over her head and body, she flinches back from the cold, puts a hand up under the stream and shakes the water off; she pushes the valve down, the puddle soaks away and she stands beside the pipe again', ['gal2']),
+  'q-shower3': VM(1, '(a stub until Qwen builds it from its plan 093; the builder writes the real line)', []),
   'q-switch-on2': VM(pdc('gal2') + 8, 'つける (gal2): a girl presses the TV remote\'s red button at night; the dark screen blazes yellow with a star pop, she watches it, and presses it back off', ['gal2']),
 };
