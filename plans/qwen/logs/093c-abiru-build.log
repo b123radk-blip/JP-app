@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 8.0 min
+
+Done. Both commits are in, not pushed.
+
+**What I did** (plan `093c-abiru-build`, card w1547450, scene `q-shower3`):
+
+1. **Found the real water-visibility bug**: the plan's `DROP(0.05 * u, ...)` gave drops of radius 0.001u — sub-pixel — because `DROP(arg)` scales by `0.022 * arg` (every other scene passes `DROP(u)` or more). Changed to `DROP(0.9 * u, 0xbfe9ff)` at scale 1.15, glow 0.6: ~0.023u bright drops, same 30-drop column, same timing. Seat: pool now 2.2 picture-units wide, 30 shown, her eyes still 70-78% visible under it.
+
+2. **Fixed the one failing goal**: inspect failed "nothing passes through the girl" at t+2.2 (17 skin points — her raised fists reached into the shower-head disc at the flinch-hop peak). Lowered/widened the hold-phase hand targets to `(0.27/0.72, 0.72 + 0.05·k2)`; hands still rise 0.44u (goal wants ≥ 0.15). Now 0 points inside, all goals PASS at 20 moments.
+
+3. **Left and explained two checker artifacts** in the report: the pipe's silver frame FLOATS 0.05u (its bottom is hidden in the base collar; the probe ray falls through the base plate's 0.004u centre hole — lowering the pipe trades it for a sunk base and fists through the head, tested worse; the object file is off-limits), and a FITS BADLY misread of the standing head as a worn thing at the hop peak.
+
+**Checks**: `node --check` clean, `npm test` 86 pass / 0 fail, cost check `0 cost mismatches`, motion snaps `none` with every plan beat on the timeline, seat goals PASS, full inspect Goals 5 of 5 PASS, `check_goals` 15 of 15 PASS. Report at `plans/qwen/done/093c-abiru-build.md`, render at `plans/qwen/renders/093c-abiru-build.jpg`.
+
+**For the user/headset**: nobody has tested in a headset — the water brightness/size at real XR distance is the thing to eyeball, and if Opus wants the float fault gone, the fix belongs in `shower-column.js` (a closed base centre), not in the scene.
