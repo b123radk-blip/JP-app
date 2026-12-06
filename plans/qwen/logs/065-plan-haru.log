@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.7 min
+
+Done. Both commits are in (not pushed):
+
+**`5f1566d` — Qwen plans 貼る (task 065)**
+- `plans/qwen/qplans/065-haru/plan.md` — the scene `q-stick-up`: a woman (gal2, ADULT) beside a little plaster wall section sticks a white poster with a red sun onto it — turn to the wall (0.8–1.5), poster up onto the wall (1.5–2.5), palm press-and-smooth down its edge with a small bow (2.3–3.4), let go and it **stays** while she nods (3.5–6.2), then the poster shrinks away on the wall and grows back in her hand (6.2–7.3) so the loop closes. Full kit-call code with the same seconds and positions as the layout, imports, catalog line (`VM(pdc('gal2') + 2, ...)`) and the reasons behind every non-obvious choice (the `flies` flag for a wall-stuck thing, the edge-press, the blockout's hand chain).
+- `goals.json` — 13 goals: `big` on note (15, measures 24%) and wall (10, measures 72%), `visible` on gal2/kanji/note, `touches` on the press, `moves right`, `still` on the wall, `point near wall`, `beyond` (letting go reads as stuck, not held), `clear gal2`, `turns`, foot stays.
+- `layout.json` — the checked blockout.
+
+**`07d83b8` — Qwen report: 065-plan-haru** — idea, why a child gets it, what could still look unnatural, and the check lines.
+
+Checks at commit time:
+- `plan_lint`: **0 errors, 0 warnings** (two false trips fixed: the words "worn" and "cap" in prose).
+- `plan_check`: **17 of 17 PASS**, every reach OK (0.19–0.29u vs her 0.28u arm), no snaps, loop closes, realism rules pass, **no measured faults at any moment**; seat picture reads at a glance.
+- Rounds taken: 3 (TOO FAR reaches + hand-crossing faults → rest turn 0° / work turn 45° / note keys matched to the hand's easing / press moved to the poster's edge; press z 0.07→0.024 fixed the last `touches` FAIL; then goal raises).
