@@ -42,7 +42,7 @@ held, so there is no `touches` goal and no hold-a-prop skill.)
 |---|---|---|
 | the boy who calls | `guy2`: `actor('guy2', TEEN * u)` (measured 0.78 tall: hips 0.23, chest 0.38, shoulders 0.46, head bone 0.53, top 0.78; **arm 0.23**, his mouth at about (0.45, 0.71, 0.13) while he faces 52°) | feet at `(0.4, 0, 0.12)`; he faces **40°** at rest (three-quarters to the learner, tilted toward her) and **52°** while he calls. He never walks: his feet stay on that spot for the whole loop |
 | the friend far away | `gal2`: `actor('gal2', TEEN * u)` (the same measured body) | feet at `(1.12, 0, -0.28)`: 0.72u further right than him and 0.4u deeper, so she reads as far off. She faces **160°** at rest (her back three-quarters to the learner and to him) and **20°** once she has turned round. She never walks either |
-| the sound arcs | `voice`: one `many()` mesh of 5 copies of `G.torus(0.1*u, 0.013*u, Math.PI*0.75, 0, 0, 0, -Math.PI*0.375)` in gold #ffd75e, glow 0.9, **1 draw call**; `rings.name = 'voice'` and `rings.userData.flies = true` (they are in the air on purpose: without `flies` inspect calls every one FLOATS ABOVE and counts it as passing into a body) | in front of the boy's mouth, at heights 0.53 to 0.79 and z 0.2 to 0.05, from x 0.58 to about 0.95 — they never reach her. From the learner's seat the group shows 8% as big as the kanji (the goal asks 5) |
+| the sound arcs | `voice`: one `many()` mesh of 5 copies of `G.torus(0.1*u, 0.013*u, Math.PI*0.75, 0, 0, 0, -Math.PI*0.375)` in gold #ffd75e, glow 0.9, **1 draw call**; `rings.name = 'voice'` and `rings.userData.flies = true` (they are in the air on purpose: without `flies` inspect calls every one FLOATS ABOVE and counts it as passing into a body) | in front of the boy's mouth, at heights 0.53 to 0.79 and z 0.2 to 0.05, from x 0.58 to about 0.99 — they never reach her. From the learner's seat the group shows 8% as big as the kanji (the goal asks 5) |
 
 Nothing else: no ground, no trees, no bubble, no held thing. Both people are 0.78 tall and about half the kanji's size on
 screen (measured 46-53%), both fully in the picture (the boy 100%, the girl 95% — the 5% she loses is behind the arcs at
@@ -110,7 +110,7 @@ girl.handTo('R', P(0.99 + wob, 0.61, -0.23), wB);                   // …and a 
   from the boy's mouth), `k = f > 0.02 ? (0.55 + 0.7 * f) * Math.min(1, 5 * (1 - f)) * shout : 0` and `rings.commit()`
   every frame (`shout` is `!pre && v > 1.3 && v < 3.2`). This is the same pattern as the rings of sound in
   `q-music.js` (`q-bell-ring`), lines 195 and 209 — copy that shape, not its story.
-- The arcs are 0.1u-radius tori scaled per instance, so the biggest is 0.13u; they stay left of x 0.95, well clear of the
+- The arcs are 0.1u-radius tori scaled per instance, so the biggest is 0.13u; they stay left of x 1.0, well clear of the
   girl at x 1.12, and `flies` keeps inspect from calling them floating or passing into anybody.
 
 ## Goals and checks
