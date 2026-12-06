@@ -56,3 +56,4 @@ hard one. Videos: project files qwen-loop/qwen4/*-27b-xhigh-high.mp4.
 | 2026-12-06 00:04 | 051-plan-kariru | qwen4 | PLANNED | - | 1 | 16.5 | 0 |
 | 2026-12-06 00:35 | 052-plan-souji | qwen4 | NOT DONE | - | 1 | 30.3 | 0 |
 | 2026-12-06 01:03 | 053-plan-megane | qwen4 | PLANNED | - | 1 | 27.8 | 0 |
+| 2026-12-06 01:22 | 054-plan-kagi | qwen4 | PLANNED | - | 1 | 19.9 | 0 |
