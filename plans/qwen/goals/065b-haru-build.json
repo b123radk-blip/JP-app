@@ -1,0 +1,15 @@
+[
+  {"goal": "the note she sticks shows big", "big": "note", "min": 15, "t": [0, 6.3]},
+  {"goal": "the wall it goes on shows big", "big": "wall", "min": 10},
+  {"goal": "the learner sees the woman", "visible": "gal2", "min": 85},
+  {"goal": "the learner sees the word", "visible": "kanji", "min": 95},
+  {"goal": "her left hand presses the note flat on the wall", "touches": "note", "by": "gal2 left hand", "within": 0.02, "t": [2.7, 3.3]},
+  {"goal": "the note goes right up onto the wall", "moves": "note", "dir": "right", "min": 0.2, "t": [1.5, 2.5]},
+  {"goal": "the note stays on the wall while her hand comes off and she looks at it", "still": "note", "max": 0.02, "maxTurn": 3, "t": [2.6, 6.1]},
+  {"goal": "the note is flat against the wall, not floating in front of it", "point": "note", "near": "wall", "within": 0.15, "t": [2.6, 6.1]},
+  {"goal": "the stuck note shows on the wall", "visible": "note", "min": 60, "t": [2.6, 6.1]},
+  {"goal": "her hand leaves the note: it is stuck, not held", "point": "gal2 left hand", "near": "note", "beyond": 0.12, "t": [3.6, 6.1]},
+  {"goal": "her fist never sinks into the note or the wall", "clear": "gal2"},
+  {"goal": "she turns toward the wall to stick it", "turns": "gal2", "min": 25, "t": [0.8, 1.5]},
+  {"goal": "she never leaves her spot: her foot stays on it", "point": "gal2 right foot", "near": [0.70, 0.01, 0.10], "within": 0.12}
+]
