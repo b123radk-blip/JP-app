@@ -65,6 +65,18 @@ A thing reads by its **outline** first, then by a few parts in **different colou
 1. Build. 2. Run the task's `object-check` command. 3. **Open the picture it names with your read tool** and look at
 every view. 4. Write in one line what a child would call it in each view, and what still looks like a box or a blob.
 5. Fix the biggest of those. Numbers come last: size within 25%, resting on y = 0, draw calls within the budget.
+## Tell and details, fair angles
+The task says which part is the **tell** (what the card depends on: it must read at the learner's seat, 50-130 px, from
+every side; exaggerate it like a picture book if needed) and which are **details** (right when seen up close, and seen
+from where a person would really notice them). When a yes/no picture question about a part fails, the watcher asks it
+again on a 2x close-up: still "no" means the part is missing or wrong (fix it). "Yes" up close means it is only too
+small at the seat. For a tell: make it bigger, bolder, prouder of the body. For a detail, ask yourself honestly: would a
+person notice this on the real thing from those angles? If yes, make it bigger. If no (laces from straight beside a
+shoe, a TV's buttons from the front), write `plans/qwen/objects/out/<name>-angles.json`:
+`{ "<the question's goal>": { "yaw": 30, "tilt": 45, "why": "laces sit on top: seen from above and in front" } }`
+(yaw in degrees from the card's view, tilt 0-60 looking down). The watcher then asks that question from there, at seat
+size, and it must show. It is not a way out: from the angle you name, the part must be plain.
+
 The watcher checks that you opened the picture after your last change. Then it asks a model that sees only the
 picture, at the learner's seat size, from the front, three-quarter and back-three-quarter, "what is this object?"
 (the choices include look-alikes: a slipper for a shoe, a van for a bus) and yes/no questions about the tells ("can

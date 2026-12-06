@@ -147,6 +147,58 @@ function looked(sd, obj) {
 const shareOf = (out) => Object.fromEntries([...(out.match(/^Colours as the card shows it[^:]*: (.*)$/m)?.[1] ?? '').matchAll(/(#[0-9a-f]{6}) ([\d.]+)%/g)].map((m) => [m[1], Number(m[2])]));
 const objectPrompt = (name, obj, check, minutes) => `Read plans/qwen/README.md (your standing rules), then the skill make-an-object, then the task plans/qwen/queue/${name}. You make ONE object, ${obj}, in the file src/effects/pieces/objects/${obj}.js (a stub is there) and nothing else: no scene, no plan, no other file except your report. Work in the skill's loop: sketch the outline from the task's description, build it, run \`${check}\`, OPEN the picture it names with your read tool and look at every view, write down what still looks like a box or a blob, fix that, again. At least 3 rounds of look-and-fix before you stop. You have about ${minutes} minutes: get a first version committed early. Finish with a short report in plans/qwen/done/${name} (what the object is made of, the last check lines, what still looks wrong) and commit. Do not push.\n`;
 const objectFixPrompt = (name, obj, check, why) => `Next round of the object task plans/qwen/queue/${name} (read it again, and the skill make-an-object). The watcher checked src/effects/pieces/objects/${obj}.js and found:\n\n${why}\n\nFix the object (only that file), run \`${check}\` and look at the picture after each change, update your report plans/qwen/done/${name}, and commit. Do not push.\n`;
+// The object task's picture questions. Asked at the learner's seat with the object turning; a yes/no question about a
+// part that fails is asked again on a 2x close-up: still "no" -> the part is missing; "yes" -> it is there but too small
+// at the seat. Then the probe's "kind" decides: "tell" (the default; what the card depends on) must show at the seat,
+// so Qwen exaggerates it; "detail" may say where a person would really notice it: Qwen writes
+// plans/qwen/objects/out/<obj>-angles.json { "<goal>": { "yaw": deg, "tilt": 0-60, "why": "..." } } and the next round
+// asks that question from there (still at seat size; it must show).
+async function objectProbes(obj, card, yaw, probeFile, M, round, rec, say) {
+  const all = JSON.parse(readFileSync(probeFile, 'utf8')), dir = `.cache/object/${obj}`, out = `plans/qwen/objects/out/${obj}-r${round}`;
+  const angFile = `plans/qwen/objects/out/${obj}-angles.json`, yn = (p) => p.choices?.length === 2 && p.choices.every((c) => /^(yes|no)$/i.test(c));
+  let ang = {}; try { if (existsSync(angFile)) ang = JSON.parse(readFileSync(angFile, 'utf8')); } catch { say(`Watcher: ${angFile} is not JSON (ignored)`); }
+  mkdirSync(dir, { recursive: true });
+  const base = JSON.parse(readFileSync(`content/cards/${card}.json`, 'utf8')).effect;
+  const recipe = (v, f) => { writeFileSync(f, JSON.stringify({ ...base, vignette: { type: 'object-view', name: obj, center: true, ...v } })); return f; };
+  const spinR = recipe({ yaw: Number(yaw), spin: true }, `${dir}/probe-recipe.json`);
+  const ask = async (list, rcp, o, extra = []) => {
+    writeFileSync(`${dir}/probes-now.json`, JSON.stringify(list));
+    const pr = await run(process.execPath, ['scripts/probe.mjs', card, '--probes', `${dir}/probes-now.json`, '--recipe', rcp, '--model', M.name, '--out', o, ...extra], { ms: 15 * 60000 });
+    if (/not answering/.test(pr.out)) return SERVER_DOWN;
+    const pl = pr.out.split(/\r?\n/).filter((l) => /^## Picture|^\s+(PASS|FAIL) /.test(l));
+    rec.push('```', ...pl, '```');
+    return { pl, code: pr.code, out: pr.out, failed: (p) => pl.some((l) => l.trim().startsWith(`FAIL ${p.goal ?? p.probe}:`)) };
+  };
+  const probs = [];
+  // a detail with a named angle is asked from there, alone; everything else turning
+  const fixed = all.filter((p) => yn(p) && p.kind === 'detail' && ang[p.goal]), turning = all.filter((p) => !fixed.includes(p));
+  const fails = [];
+  if (turning.length) {
+    const r = await ask(turning, spinR, out); if (r === SERVER_DOWN) return r;
+    say(`picture question: ${r.pl[0]?.replace(/^## /, '') ?? `no result (exit ${r.code})`}`);
+    if (!r.pl.length) probs.push(`probe.mjs gave no result: ${tail(r.out, 8)}`);
+    for (const p of turning) if (r.failed(p)) fails.push([p, r.pl.find((l) => l.trim().startsWith(`FAIL ${p.goal ?? p.probe}:`)).trim(), spinR, null]);
+  }
+  for (const p of fixed) {
+    const a = ang[p.goal], tilt = Math.max(0, Math.min(60, Number(a.tilt) || 0)), y = Number(a.yaw) || 0;
+    const rcp = recipe({ yaw: y, tilt }, `${dir}/probe-angle.json`), one = { ...p, t: 0.05 };
+    const r = await ask([one], rcp, `${out}-angle`); if (r === SERVER_DOWN) return r;
+    say(`picture question from your angle (yaw ${y}, tilt ${tilt}): ${r.failed(one) ? 'FAIL' : 'PASS'} ${p.goal}`);
+    if (r.failed(one)) fails.push([one, r.pl.find((l) => /^\s+FAIL/.test(l)).trim(), rcp, { y, tilt }]);
+  }
+  for (const [p, full, rcp, at] of fails) {
+    if (!yn(p)) { probs.push(`picture question ${full}`); continue; }
+    const line = full.replace(/ \(look at (\S+): .*then run probe again\)$/, ' (picture $1)');   // the watcher says what to do
+    const z = await ask([p], rcp, `${out}-zoom`, ['--zoom', '2']); if (z === SERVER_DOWN) return z;
+    const there = !z.failed(p);
+    say(`close-up (2x) of "${p.goal}": ${there ? 'it is there, only too small at the seat' : 'not there even up close'}`);
+    if (!there) probs.push(`picture question ${line}. Asked again on a 2x close-up, still not seen: the part is missing or does not look like itself; build it so it shows`);
+    else if (p.kind !== 'detail') probs.push(`picture question ${line}. On a 2x close-up the model DOES see it: it is there but too small at the learner's seat. It is this object's tell (what the card depends on), so exaggerate it the way a picture book does: thicker, bigger, brighter, standing out of the body, until it shows at seat size`);
+    else if (at) probs.push(`picture question ${line}. You said a person notices it from yaw ${at.y}, tilt ${at.tilt}; from there at seat size it still does not show (on a 2x close-up it does): make it bigger or bolder, or name a fairer angle in ${angFile}`);
+    else probs.push(`picture question ${line}. On a 2x close-up the model DOES see it: it is there but too small at the learner's seat from these moments. Ask yourself: would a person notice this part on a real ${obj.replace(/\d+$/, '')} from these angles? If yes, make it bigger or bolder. If no (laces are hardly seen from straight beside a shoe), write ${angFile} as {"${p.goal}": {"yaw": <degrees, 0 = as the card shows it>, "tilt": <0-60, looking down>, "why": "<one sentence>"}}: the view where a person would notice it. The watcher then asks this question from that view at seat size, and it must show there`);
+  }
+  return probs;
+}
 async function objectTask(name, plan, M, t0, base, rec, say) {
   const val = (k) => plan.match(new RegExp(`^${k}:\\s*(.+?)\\s*$`, 'm'))?.[1];
   const obj = val('Object'), card = val('Card') ?? 'w1523940', size = val('Size'), budget = val('Budget') ?? '4', yaw = val('Yaw') ?? '0', probe = val('Probe'), opts = val('Opts');
@@ -198,15 +250,9 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
     const lk = looked(r.sd, obj); let lookProb = null;
     if (lk?.edited && !lk.ok) { say('Watcher: Qwen did not open views.png after its last change'); if (round < 3) lookProb = (`you did not open .cache/object/${obj}/views.png after your last change to ${file}: run \`${check}\`, open the picture with your read tool, and check every line of the task's "What it must have" against each view`); }
     if (probe && !probs.length) {
-      mkdirSync(`.cache/object/${obj}`, { recursive: true });
-      const effect = { ...JSON.parse(readFileSync(`content/cards/${card}.json`, 'utf8')).effect, vignette: { type: 'object-view', name: obj, yaw: Number(yaw), spin: true, center: true } };
-      writeFileSync(`.cache/object/${obj}/probe-recipe.json`, JSON.stringify(effect));
-      const pr = await run(process.execPath, ['scripts/probe.mjs', card, '--probes', probe, '--recipe', `.cache/object/${obj}/probe-recipe.json`, '--model', M.name, '--out', `plans/qwen/objects/out/${obj}-r${round}`], { ms: 15 * 60000 });
-      if (/not answering/.test(pr.out)) return SERVER_DOWN;
-      const pl = pr.out.split(/\r?\n/).filter((l) => /^## Picture|^\s+(PASS|FAIL) /.test(l));
-      rec.push('```', ...pl, '```'); say(`picture question: ${pl[0]?.replace(/^## /, '') ?? `no result (exit ${pr.code})`}`);
-      if (!pl.length) probs.push(`probe.mjs gave no result: ${tail(pr.out, 8)}`);
-      probs.push(...pl.filter((l) => /^\s+FAIL/.test(l)).map((l) => `picture question ${l.trim()}`));
+      const pq = await objectProbes(obj, card, yaw, probe, M, round, rec, say);
+      if (pq === SERVER_DOWN) return SERVER_DOWN;
+      probs.push(...pq);
     }
     if (lookProb) probs.push(lookProb);
     commitLeftovers(`Object task ${name}: round ${round} checks`);

@@ -7,7 +7,8 @@
 //   node scripts/probe.mjs <card id> --goals g.json --model basalt   (the goals file's probe goals; exit 1 on a FAIL)
 //   node scripts/probe.mjs <card id> --probes p.json --scene q-wait  (a list of probes; --scene: the card with that
 //     vignette type instead of its own; --recipe r.json: another recipe)
-//   --dry: pictures only (.cache/probe/<card>/), no model; --asks 1: ask once; --thinking low: the model's thinking
+//   --dry: pictures only (.cache/probe/<card>/), no model; --asks 1: ask once; --thinking low: the model's thinking;
+//   --zoom 2: a close-up (the same crop, twice the pixels)
 // Probe goal (in a plan's goals file, next to the others; times in seconds after the strokes, like every goal):
 //   { "goal": "the thing on the stand reads as a shoe", "probe": "What is the object on the wooden stand?",
 //     "choices": ["a shoe", "a box", "a loaf of bread", "a stone"], "answer": "a shoe", "t": 2 }
@@ -28,7 +29,7 @@ const PROBE_GOAL = (g) => g && g.probe != null;
 const probes = (arg('--goals') ? JSON.parse(readFileSync(arg('--goals'), 'utf8')) : arg('--probes') ? JSON.parse(readFileSync(arg('--probes'), 'utf8')) : []).filter(PROBE_GOAL);
 if (!probes.length) { console.log('## Picture questions: none in the goals file'); process.exit(0); }
 const bad = probes.map((p) => !Array.isArray(p.choices) || p.choices.length < 2 ? 'needs "choices" (2 or more)' : p.choices.length > 14 ? 'at most 14 choices' : !p.choices.includes(p.answer) ? '"answer" must be one of the choices' : p.t == null ? 'needs "t" (a second or a list of 2-4)' : [p.t].flat().length > 4 ? 'at most 4 moments' : null);
-const OUT = arg('--out', `.cache/probe/${id}`), ASKS = Number(arg('--asks', 2));
+const OUT = arg('--out', `.cache/probe/${id}`), ASKS = Number(arg('--asks', 2)), ZOOM = Math.max(1, Math.min(4, Number(arg('--zoom', 1))));
 mkdirSync(OUT, { recursive: true });
 
 // ---- 1. the pictures
@@ -43,7 +44,8 @@ const pics = [];
 let fatal = null;
 try {
   // seat pixels (deviceScaleFactor 1): what the learner really gets, not a blow-up of it
-  const page = await browser.newPage({ viewport: { width: 900, height: 720 }, deviceScaleFactor: 1 }), why = watchPage(page);
+  // --zoom 2: the same crop with twice the pixels (is the part there at all, or only too small at the seat?)
+  const page = await browser.newPage({ viewport: { width: 900, height: 720 }, deviceScaleFactor: ZOOM }), why = watchPage(page);
   await page.goto(`${base}?preview=1&cards=${id}&card=${id}&t=0${recipe ? `&recipe=${encodeURIComponent(JSON.stringify(recipe))}` : ''}`);
   const ready = await page.waitForFunction((i) => window.__app?.ready === true && window.__app.info().player?.id === i, id, { timeout: 90000 })
     .then(() => true, (e) => { fatal = why(`card ${id} never got ready: ${e.message}`); return false; });
@@ -90,7 +92,7 @@ try {
       }
       // one picture, the moments side by side, numbered in order (no other text); a tile is the seat crop, shown at
       // least 224 px (the model's eye needs that many pixels; enlarging adds no detail the seat does not have)
-      const tile = Math.max(224, side), gap = 6;
+      const tile = Math.max(224, side * ZOOM), gap = 6;
       const sheet = await browser.newPage({ viewport: { width: tile * ts.length + gap * (ts.length - 1), height: tile } });
       await sheet.setContent(`<body style="margin:0;background:#222;display:flex;gap:${gap}px">${imgs.map((b, k) => `<div style="position:relative;width:${tile}px;height:${tile}px;flex:none"><img src="data:image/png;base64,${b}" style="width:${tile}px;height:${tile}px;display:block">${ts.length > 1 ? `<span style="position:absolute;left:4px;top:2px;color:#fff;background:#000a;font:bold 16px sans-serif;padding:0 4px">${k + 1}</span>` : ''}</div>`).join('')}</body>`);
       const file = `${OUT}/probe-${i + 1}.png`;

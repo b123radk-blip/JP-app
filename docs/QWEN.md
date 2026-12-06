@@ -130,6 +130,10 @@ the back; `--opts '{"on":1}'` for a state) and draws `.cache/object/<name>/views
 `src/effects/pieces/object-parts.js`: outlines `S.poly S.roundRect S.arch`, `P.row P.mirror P.wheel P.laces`, `decal`
 (a painted face). The watcher fails a round in which Qwen did not open views.png after its last change, checks `Opts`
 (must pass and change at least 8% of the look), then asks the probe file's questions with the object turning.
+A yes/no question that fails is asked again on a 2x close-up (`probe.mjs --zoom 2`): still no = the part is missing;
+yes = only too small at the seat. Then the probe's `kind`: `tell` (default) must show at the seat (exaggerate);
+`detail` may be moved to a fair angle that Qwen names in `plans/qwen/objects/out/<obj>-angles.json`
+(`{goal: {yaw, tilt, why}}`), where it is asked again at seat size and must pass.
 
 ## Numbers instead of pictures (2026-12-04)
 
