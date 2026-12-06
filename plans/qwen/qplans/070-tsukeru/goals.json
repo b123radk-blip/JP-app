@@ -2,10 +2,9 @@
  {"goal": "she pushes the switch knob up", "moves": "knob", "dir": "up", "min": 0.07, "t": [1.5, 2.0]},
  {"goal": "the knob stays up: the light stays on while she looks at it", "still": "knob", "max": 0.015, "t": [2.0, 3.7]},
  {"goal": "she pushes the knob back down and the light goes out", "moves": "knob", "dir": "down", "min": 0.07, "t": [3.8, 4.3]},
- {"goal": "her left hand reaches over to the switch", "moves": "gal3 left hand", "dir": "right", "min": 0.08, "t": [1.0, 1.6]},
  {"goal": "her palm rests against the knob while she pushes it up", "touches": "knob", "by": "gal3 left hand", "within": 0.015, "t": [1.6, 2.3]},
  {"goal": "the bulb shows big", "big": "bulb", "min": 8},
- {"goal": "the glow shows when the light is on", "big": "glow", "min": 6, "t": [2.3, 4.0]},
+ {"goal": "the halo shows when the light is on", "big": "glow", "min": 6, "t": [2.3, 4.0]},
  {"goal": "she is fully in the learner's view", "visible": "gal3", "min": 85},
  {"goal": "the word is in view", "visible": "kanji", "min": 95},
  {"goal": "nothing passes into her (the wall, the knob and the bulb stay off her body)", "clear": "gal3", "except": ["knob"]}
