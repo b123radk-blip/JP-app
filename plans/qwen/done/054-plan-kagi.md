@@ -1,24 +1,52 @@
-# NOT DONE (written by qwen-watch)
+# 054 — 鍵 (key), card w1260490 — plan report
 
-pi ended (0) after 12.6 min without a report. Last lines of its output:
+**The idea.** A man puts a big brass key into a locked door's lock, turns it, pulls it out, and the
+door swings open into warm light; he brings the key back and the door shuts, so the loop starts over.
 
-```
-Plan 054 is done and committed (not pushed) on the current branch.
+**Why a child gets it.** Everything on screen *is* the meaning: the thing in his hand is a key (bow,
+shaft, teeth), it goes into a keyhole on a door, it turns there, and the door opens. Nothing is a
+symbol for it. The key is the biggest thing moving, it is held in a fist the whole loop, and the door
+is 107% of the kanji's size, so both read at a glance from the learner's seat.
 
-## What's in it
+## What changed in round 2
 
-**`plans/qwen/qplans/054-kagi/plan.md`** — story, child test ("He unlocks the door and opens it"), the `Verb: unlock-open` line, the beat table (t+ seconds), the goal list with the measured numbers, and code notes (guy3 ADULT 0.9 at x +0.84 / turn −18, `Idle`; the key built **along z** with its origin at the bow's centre so the `roll` keys are the turn; `grip('R', keyMiddle, handToKey, 0.105*u, k)` + `hold` so the palm rests on the bow's rim; the door as one `solidProp` with its pivot at the left post; determinism and the check commands).
+The round-1 layout aimed the man's right hand at the key's **bounding-box middle**, which sits behind
+the bow, on the shaft: the fist was inside the key at every moment and, when the key went into the
+lock, his fist and forearm were inside the door too — eight PASSES INTO faults over the loop.
 
-**`layout.json`** — frame post / post / lintel, the warm `beyond` panel, the door (hinged, keys 0 → −68° at 3.8–4.8, back by 7.0), the key (in at 1.0–1.8, roll 78° at 1.8–2.6, out at 3.2–3.8, held out at the chest, returned by 7.0), and guy3 with one right-hand reach on the key for the whole loop.
+- The hand now reaches four **fixed fist points**, each 0.143u to the man's side and 0.045u above the
+  bow's centre of the moment, chained window to window (`0 – 1.0`, `1.0 – 3.2`, `3.2 – 5.6`,
+  `5.6 – 8`), so the palm rests on the bow's rim instead of over the shaft.
+- The man moved from x +0.84 to **x +0.95**: at +0.84 his arm folded (0.09u of a 0.3u arm) and the
+  elbow's swing put his forearm through the key; at +0.95 the reach is 0.15 – 0.21u, nearly straight,
+  and the elbow clears the key. He is still 100% in the picture.
+- The key's travel is now sampled on the reach's own 0.4 s smoothstep (keys at 3.28 / 3.36 / 3.44 /
+  3.52 and 5.68 … 5.92), so the blockout's hand and key travel together the way the built scene's
+  parented key will; the `touches` gap is 0.019u at its worst, inside the 0.02u goal.
+- The layout marks the key `"flies": true`: the blockout cannot parent the key to the hand, so
+  without the flag the support check calls a key held in the air FLOATS ABOVE. In the built scene
+  `a.hold` parents it and it reads as held; the flag changes no other check.
 
-**`goals.json`** — 11 goals: the verb's seven (`moves away` ≥0.08, `turns` ≥60, `still` while turning, the door `turns` ≥60, the door shut again, `touches` ≤0.02, `clear`) with the template's `lock` folded into the door, plus `big` key 8 / door 15, `visible` guy3 85 / kanji 95.
+`node scripts/plan-lint.mjs plans/qwen/qplans/054-kagi/plan.md` → **0 errors, 0 warnings**.
 
-## Checks
+## What could still look unnatural
 
-- `plan_lint`: **0 errors, 0 warnings**.
-- `plan_check` at seven moments: **15 of 15 goals PASS** (key away 0.12u, key turns 78°, door turns 68°, key shows 10% and door 107% of the kanji, guy3 96% visible, kanji 100%), all four reaches OK (0.06–0.17u against a 0.3u arm), **no snaps**, the loop closes, no sliding / unheld / tool-creep.
-- The only faults left are the blockout's own: the man's fist inside the key's volume and inside the lock plate, because the layout aims a fixed point at the key's middle so `touches` measures real contact. The plan tells the builder to grip the bow instead and to expect neither.
+- One arm does everything: the door swings shut with no hand on it (the loop's own device). A builder
+  who wants it honest could have him push it with the key hand on the way back.
+- He stands still in `Idle` the whole loop, so the door's swing has no weight from him. The check's
+  "the body works with the hands" passes, but a small turn of the chest toward the door as it opens
+  would read better.
+- The grip is measured, not built: the layout's fist is 0.019u off the bow's rim. The built scene must
+  use `a.grip` / `a.hold` at 0.105u or the fist will swallow the ring (the user should check this in
+  the headset; nobody can test one from here).
+- The key is small against the door (10% of the kanji's size, the goal's floor is 8): from far away
+  the turn may be hard to see, though the door opening carries the meaning anyway.
 
-Nothing was built — no scene code. Two things only a headset can settle, listed in the plan: that the key stays in the fist while the door swings, and that the fist does not swallow the bow.
+## Last plan-check
 
-```
+`node scripts/plan-check.mjs w1260490 plans/qwen/qplans/054-kagi/layout.json --goals
+plans/qwen/qplans/054-kagi/goals.json`
+
+    Goals the layout can check: 15 of 15 PASS
+    The reaches: guy3 right hand 0.16 / 0.21 / 0.16 / 0.16u from the shoulder, arm 0.3u; OK
+    Faults measured over the whole loop: no measured faults at any moment
