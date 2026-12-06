@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 9.7 min
+
+Done — committed as `269ad5c2`, not pushed. Summary of this repair round:
+
+**Diagnosis of the two failures** (from the brief's words as a child would see them):
+1. **"Strap rises from the back corners over the top"** — two causes: the band's points were baked at `z = fz` and then `scale.z = 0.5` scaled about the mesh origin, dragging the whole band to `z = fz/2` — *inside the body*, so the ends hid behind the top edge; and the arch was narrow (0.04u half-width on a 0.106u half-body), so it never touched the corners and read as a radio handle. A third latent bug: at bevel 0.3 the body's front face shrinks ~0.015u, so the strap ends floated on the rounded top edge instead of the leather.
+2. **"Pale-gold side stub"** — the stitch tube and the proud gold button seen edge-on at the front edge formed a pale sliver in the side view.
+
+**Fixes in `src/effects/pieces/objects/bag2.js`** (only file touched, besides the report):
+- Strap band built at local z = 0, flattened, *then* moved to the front face; arch now spans corner to corner (0.17u wide × 0.09u tall — wider than tall = shoulder strap), ends land on the front face at the top corners.
+- Body bevel 0.3 → 0.15 so front-mounted parts sit on the leather.
+- Flap edge (dark strip, 0.0049u proud) is now the side view's flap cue; stitch and button crown it by <0.001u — pixel-scanned the side view to confirm the pale band is a sub-pixel hairline on the dark flap edge, attached.
+
+**Verification**: `object-check` all PASS (0.212 × 0.16 × 0.076u, 3 draw calls, 2280 tris, rests on y=0, 3 colours over 1.5%); opened all five views plus 3× zooms after every change — front/three-quarter show the corner-leaving arch, flap + stitch + gold button; side shows leather → dark flap edge → hairline stitch; back plain; above reads fine. Report `plans/qwen/done/107-object-bag2.md` rewritten with the rounds, the final check output, and the one standing caveat (the brief's "twice the bag height" arch cannot coexist with the 0.159u ±25% size target).
+
+What you must check in a headset (nothing here verifies it): that at seat size the strap reads as a shoulder strap and the button/stitch hairlines don't turn into noise at 2× draw.
