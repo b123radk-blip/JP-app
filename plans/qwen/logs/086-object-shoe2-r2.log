@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.6 min
+
+Done. Committed `ede6b879` (not pushed).
+
+**What the probe found:** at seat size (~57 px) the laces were a 1.2%-white sliver of thin tubes with oversized dark eyelets on top — "a few tiny dark dots", unrecognisable as laces.
+
+**Fixes in `src/effects/pieces/objects/shoe2.js`** (details mesh only, still 3 draw calls):
+- Replaced `P.laces` with inline laces: tubes **r 0.0085 → 0.013 u** (0.026 u thick, past the 0.014 u line guideline), **pure white** (0xf5f0e4 → 0xffffff), **raised ~0.007 u above the instep line** so the white breaks the top silhouette, and **widened to the full shoe width** (hw 0.046 → 0.052).
+- Decoupled the eyelets: the first try with `P.laces` gave r 0.018 black dots that swallowed the white, so they're now r 0.0075 u.
+- Added a small white knot (squashed sphere + tube) at the front.
+
+**Verified:** object-check all PASS (3 dc, 5962 tris, size 0.352/0.16/0.13 u, resting at 0), white share 1.2% → **7%**, and the views picture (opened after the last change) shows the thick white criss-cross in the card, three-quarter, back and above views. Report `plans/qwen/done/086-object-shoe2.md` updated with the probe round and the real check lines.
+
+The watcher can now re-run the probe on "its laces show".
