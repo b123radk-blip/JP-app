@@ -35,10 +35,11 @@ animate-beats (the cup going down, the ring pulsing, the loop closing). No `Verb
   middle of its top, lets go, and the cup stays there while she straightens up and nods; it goes back to her hand`.
 - The numbers below are the checked layout `plans/qwen/qplans/063-oku/layout.json`, run with
   `node scripts/plan-check.mjs w1421850 plans/qwen/qplans/063-oku/layout.json --goals plans/qwen/qplans/063-oku/goals.json
-  --times 1,2.2,3.5,5.5`: **16 of 16 goals PASS, every reach OK against the arm (0.12 / 0.22 / 0.18 u against an arm of
-  0.28 u), no snap**, and the only fault left is her fist inside the cup while she carries it (t 1.5 – 2.75). Nothing
-  else faults at any moment: the table touches the ground line, the ring touches the table top, the cup touches the
-  table top, and the woman never touches anything but the air.
+  --times 1,1.8,2.2,2.6`: **17 of 17 goals PASS (including `clear` — no fist inside the cup, the table or the ring at
+  any moment), every reach OK against the arm (0.20 / 0.22 / 0.24 / 0.18 u against an arm of 0.28 u), no snap, and no
+  fault at any moment**: the table touches the ground line, the ring touches the table top, the cup touches the table
+  top, her palm rests on the cup's side while she carries it (0.004 u of skin to surface at t 1.7) without sinking in,
+  and the woman never touches anything but the air.
 - Imports: `THREE`; `acts`, `timeline`, `inOut`, `bump` from `./timeline.js`; `between` from `./helpers.js`;
   `actor` from `./model-kit.js`; `ADULT`, `pop` from `./q-common.js`; `G` from `../pieces/shape-kit.js`;
   `solidProp` from `../pieces/kit-rig.js`. No new helpers.
@@ -62,12 +63,12 @@ The cup is **placed by its own path** and her hand is put on it with `grip`, nev
 
 | s | what happens | where things end up |
 |---|---|---|
-| 0.0 – 0.9 | `Idle`: she stands at 12°, the cup in her left hand at chest height, in front of her and just left of the table | cup bottom `(0.76, 0.52, 0.20)`; her left hand at `(0.59, 0.60, 0.20)` |
+| 0.0 – 0.9 | `Idle`: she stands at 12°, the cup in her left hand at chest height, in front of her and just left of the table | cup bottom `(0.76, 0.52, 0.20)`; her left hand on its side at `(0.615, 0.595, 0.20)` |
 | 0.9 – 1.6 | **she turns to the table and looks down at it**: her body turns 12° → 45°, her head tips down toward the table top | 45°, head tipped about 0.25 rad |
-| 1.2 – 1.6 | **her hand takes hold of the cup** (grip `k` 0 → 1 over this window): the palm against the cup's −x side, its middle at the cup's mid-height | hand `(0.71, 0.45, 0.04)` once the cup is on the table |
+| 1.2 – 1.6 | **her hand takes hold of the cup** (grip `k` 0 → 1 over this window): the palm against the cup's −x side, its middle at the cup's mid-height. In the layout the hand is a chain of point reaches that ride the cup's side: `(0.615, 0.595, 0.20)` → `(0.675, 0.515, 0.115)` (at 2.0) → `(0.69, 0.435, 0.03)` (at 2.4) | the palm on the cup's side once it is on the table |
 | 1.2 – 2.8 | **she bends toward the table**: `a.bow(0.3)` in and out over the window (ease 0.4 s inside it) | — |
-| 1.6 – 2.6 | **the cup goes down onto the ring**: its bottom moves `(0.76, 0.52, 0.20)` → `(0.82, 0.45, 0.11)` → `(0.88, 0.36, 0.03)`; **0.16 u down**, 0.12 right, 0.17 away from the learner. Her hand follows it (the grip's live middle) | the cup flat on the ring, 0.03 z from the table's centre |
-| 2.6 – 3.0 | **the ring pulses as it lands**: `spot` scales 1 → 1.12 → 1 (`bump(v, 2.7, 0.35)`), its glow up with it; the cup does not move | — |
+| 1.6 – 2.4 | **the cup goes down onto the ring**: its bottom moves `(0.76, 0.52, 0.20)` → `(0.82, 0.44, 0.115)` (at 2.0) → `(0.88, 0.36, 0.03)`; **0.16 u down**, 0.12 right, 0.17 away from the learner, in two 0.4 s segments so the layout's hand (which eases with smoothstep) rides the cup's side without lagging behind it. Her hand follows it (the grip's live middle) | the cup flat on the ring, 0.03 z from the table's centre |
+| 2.4 – 2.75 | **the ring pulses as it lands**: `spot` scales 1 → 1.12 → 1 (`bump(v, 2.5, 0.35)`), its glow up with it; the cup does not move | — |
 | 2.9 – 3.4 | **she lets go**: the grip `k` 1 → 0, her hand drops back to her side and out of the cup's way | hand `(0.54, 0.40, 0.12)`; the cup stays put |
 | 3.4 – 4.4 | **she straightens up and turns back**: bow 0.3 → 0, body 45° → 12°, her head follows the cup down and then lifts | 12° |
 | 4.4 – 6.3 | `Idle`, she looks at the cup on the table and gives one small nod (`a.turn('Head', 0.2 * inOut(v, a, 4.8, 0.5, 0.5))`); **the cup does not move at all** (a `still` goal covers 2.9 – 6.3) | — |
@@ -92,7 +93,7 @@ step(t) {
   a.group.rotation.y = turn;
   a.bow(0.3 * inOut(v, 1.2, 0.4, 2.4, 0.4));                          // bends toward the table: in 1.2-1.6, out 2.4-2.8
   // the cup's own path (pure function of v): held -> down on the ring -> hidden -> back in the hand
-  const k = between(v, 1.6, 2.6);                                     // 0 while held, 1 once it is on the ring
+  const k = between(v, 1.6, 2.4);                                     // 0 while held, 1 once it is on the ring
   const held = [0.76, 0.52, 0.20], landed = [0.88, 0.36, 0.03];
   cup.position.set(THREE.MathUtils.lerp(held[0], landed[0], k) * u, THREE.MathUtils.lerp(held[1], landed[1], k) * u,
     THREE.MathUtils.lerp(held[2], landed[2], k) * u);
@@ -104,7 +105,7 @@ step(t) {
   const toward = mid.clone().sub(a.at('chest')).normalize();          // from her body to the cup: the palm faces it
   const hold = between(v, 1.2, 1.6) * (1 - between(v, 2.9, 3.4));    // grip in, grip out
   a.grip('L', mid, toward, R, hold);
-  spot.scale.setScalar(1 + 0.12 * bump(v, 2.7, 0.35));
+  spot.scale.setScalar(1 + 0.12 * bump(v, 2.5, 0.35));
 }
 ```
 
@@ -121,20 +122,25 @@ step(t) {
 
 ## Goals and checks
 
-- `plans/qwen/qplans/063-oku/goals.json` is the last word on when each beat happens: 16 goals, and the layout already
-  passes all 16 (`16 of 16 PASS`, no snap). After building, run
+- `plans/qwen/qplans/063-oku/goals.json` is the last word on when each beat happens: 17 goals, and the layout already
+  passes all 17 (`17 of 17 PASS`, no snap, no fault). After building, run
   `check_goals` (card `w1421850`, goals `plans/qwen/qplans/063-oku/goals.json`, loop 8) after every change; then
   `node scripts/inspect.mjs w1421850 --goals plans/qwen/qplans/063-oku/goals.json --loop 8 --times 0.5,2.2,3.6,5.5
   --out plans/qwen/renders/063-oku` and `node scripts/orbit.mjs w1421850 --times 1.2,2.4,3.6 --out
   plans/qwen/renders/063-oku.jpg`.
-- **Why there is no `clear` goal.** It should be there ("no fist inside a thing"), but the layout cannot carry one:
-  `plan-lint` makes a `clear` goal cover the whole loop, and on the blockout her hand is a *point* reach, so a hand that
-  is close enough to the cup to pass the `touches` goal is by definition inside the cup's box while it carries it (the
-  fault above). Built with `grip` the two do not clash: the palm's surface rests on the cup and no skin point is inside
-  it. So the builder checks this by hand instead — read the whole-loop fault list of `inspect.mjs` (or `check_goals`):
-  outside t 1.2 – 3.4 there must be **no** `gal2 PASSES INTO cup` line at all. If one shows inside the carry, the palm is
-  sinking in: `measure` her left hand and the cup (`what: "gal2 left hand,cup"`) and pull the grip out (a bigger `r`, or
-  `toward` more from the side).
+- **Why there is a `clear` goal, and how the layout carries it.** "No fist inside a thing" is measured over the whole
+  loop, and on the blockout her hand is a *point* reach: a hand parked at a fixed point next to a moving cup ends up
+  inside the cup's box (that was the round-1 fault, 49 skin points at t 1.5 – 2.75). The layout now avoids it two ways,
+  and the builder must keep the same idea in the built scene: the hand's reaches are **chained and ride the cup's side**
+  — one reach per 0.4 s segment of the cup's descent, each ending where the next begins, each parked 0.145 u (while she
+  carries it high) or 0.19 u (while it is on the table) from the cup's axis at its mid-height, and the cup's keys carry
+  quarter-point keys at the smoothstep fractions (0.156 / 0.5 / 0.844) so the layout's eased hand neither lags behind
+  nor runs ahead of the cup. The palm's skin stays outside the cup's surface (0.004 u at t 1.7) and the `clear` goal
+  passes at all 35 moments. Built with `grip` it is simpler: the palm's surface rests on the cup and no skin point is
+  inside it. Still, after building read the whole-loop fault list of `inspect.mjs` (or `check_goals`): there must be
+  **no** `gal2 PASSES INTO cup` line at any moment. If one shows inside the carry, the palm is sinking in: `measure`
+  her left hand and the cup (`what: "gal2 left hand,cup"`) and pull the grip out (a bigger `r`, or `toward` more from
+  the side).
 - **What a flat table cannot show, and why the plan leaves it:** from the learner's seat the camera is level with the
   middle of the card, so any horizontal surface is seen almost edge-on — the measured table top is turned **−5°**
   (0 = edge-on) and the ring **−7°**. There is no `faces` goal for that: tilting the table 20°+ toward the learner (the

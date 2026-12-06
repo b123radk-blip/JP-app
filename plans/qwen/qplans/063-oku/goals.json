@@ -9,6 +9,7 @@
   {"goal": "the cup rests flat on the table top, on the gold ring", "rests": "cup", "on": "table", "t": [3.4, 6.4]},
   {"goal": "the cup lands in the middle of the ring", "offset": "cup", "from": "spot", "x": [-0.06, 0.06], "z": [-0.06, 0.06], "t": [2.7, 6.4]},
   {"goal": "her hand leaves the cup: it is placed, not held", "point": "gal2 left hand", "near": "cup", "beyond": 0.12, "t": [3.3, 6.3]},
+  {"goal": "her fist never sinks into the cup, the table or the ring", "clear": "gal2"},
   {"goal": "she turns toward the table to put it down", "turns": "gal2", "min": 20, "t": [0.9, 1.6]},
   {"goal": "she never leaves her spot: her foot stays on it", "point": "gal2 right foot", "near": [0.42, 0.01, 0.1], "within": 0.12}
 ]

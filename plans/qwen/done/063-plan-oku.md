@@ -2,15 +2,51 @@
 
 Planner's report (I wrote the plan; no scene code was written, as the task says).
 
-## What I changed
+## Round 2 (the watcher's fault)
+
+The watcher found `gal2 PASSES INTO cup` (49 skin points near FistL, t 1.5 – 2.75, worst t 2.25): on the blockout her
+hand was one point reach parked at a fixed spot while the cup moved through it. **Fixed in the layout, and the fault
+class is gone:**
+
+- the hand is now a **chain of four point reaches that ride the cup's side**, one per 0.4 s segment of the cup's
+descent, each ending where the next begins: `(0.615, 0.595, 0.20)` → `(0.675, 0.515, 0.115)` → `(0.69, 0.435, 0.03)` →
+`(0.54, 0.40, 0.12)`;
+- the cup's descent (now 1.6 – 2.4, two 0.4 s segments) carries **quarter-point keys at the smoothstep fractions**
+(0.156 / 0.5 / 0.844 of each segment), so the blockout's eased hand neither lags behind nor runs ahead of the cup and
+the palm's skin stays outside the cup's surface the whole carry;
+- the offsets were tuned by measurement: 0.145 u from the cup's axis while she carries it high, 0.19 u while it is on
+the table (the fist's paddle reaches ~0.11 u toward the cup when parked low); the `touches` goal measures 0.004 u of
+skin to surface at t 1.7 and the new **`clear` goal (no fist inside the cup, the table or the ring, whole loop) passes**
+— so plan.md's "why there is no `clear` goal" section is replaced by how the layout carries it, and the plan's beat
+table, kit calls (`between(v, 1.6, 2.4)`, the ring pulse `bump(v, 2.5, 0.35)`) and goals count (17) all say the same
+numbers as the layout.
+
+Last checks after the fix:
+
+```
+$ node scripts/plan-lint.mjs plans/qwen/qplans/063-oku/plan.md
+plan-lint: 0 errors, 0 warnings
+
+$ node scripts/plan-check.mjs w1421850 plans/qwen/qplans/063-oku/layout.json --goals .../goals.json --times 1,2.2,3.5,5.5
+## Goals the layout can check: 17 of 17 PASS
+## Faults measured over the whole loop
+  no measured faults at any moment
+```
+
+Reaches, all OK against her arm of 0.28 u: 0.20 / 0.22 / 0.23 / 0.18 u (the 1.6 – 2.0 reach reports the fist stopping
+0.07 u short of its point — the target is inside the elbow's dead zone, so the hand stops a little before it; the
+touches and clear goals are measured on where the hand really is and pass). No TOO FAR, no snap.
+
+## Round 1: what I changed
 
 Three new files, committed as `Qwen plans 置く (task 063)`:
 
 - `plans/qwen/qplans/063-oku/plan.md` — the story, the people and props with their sizes and positions in u, the beat
   table over the 8 s loop, the kit calls with the same seconds, the Goals-and-checks section, the commit line.
-- `plans/qwen/qplans/063-oku/goals.json` — 16 goals.
+- `plans/qwen/qplans/063-oku/goals.json` — 17 goals (16 in round 1; round 2 added `clear`).
 - `plans/qwen/qplans/063-oku/layout.json` — the blockout of the key moments (the table, the ring, the cup as real
-  `make` shapes, `gal2` with her turn, bow and three chained hand reaches).
+  `make` shapes, `gal2` with her turn, bow and the chained hand reaches; round 2 re-timed the descent to 1.6 – 2.4 and
+  re-chained the hand).
 
 ## The idea in one sentence
 
@@ -38,13 +74,8 @@ hand, so what repeats is holding → down on the place → hands off → it stay
    the cup with it. `seat.jpg` shows it still reads as a small table with a cup on it, and the plan says so in words.
    If Opus wants the surface itself to read, the change is a top tilted about its own x by ~20° with the cup tilted the
    same way — a design decision, left to him.
-2. **The blockout's one fault: her fist inside the cup while she carries it (t 1.5 – 2.75, 49 skin points).** That is
-   the layout's, not the scene's: a layout hand reaches to a *point*, and the point where the palm must be is 0.033 u
-   from the cup's surface, so the fist's box overlaps it. Two attempts to make the layout's hand follow the cup's path
-   with chained reaches made it worse (50 points and one reach TOO FAR by 0.01 u), so I left it and wrote it into
-   plan.md. For the same reason there is **no `clear` goal**: `plan-lint` insists a `clear` goal covers the whole loop,
-   and on the blockout "the hand is on the cup" (`touches`) and "no fist inside the cup" cannot both hold. The plan
-   tells the builder to check that by hand: outside t 1.2 – 3.4 the fault list must have no `gal2 PASSES INTO cup` line.
+2. ~~The blockout's one fault: her fist inside the cup while she carries it~~ — **fixed in round 2** (see above): the
+   hand rides the cup's side in chained reaches and the whole-loop fault list is now empty, so the `clear` goal is in.
 3. The cup leaves her hand, so it cannot come back: it shrinks away on the ring (6.4 – 6.7), is out of sight
    6.7 – 7.15 and pops back into her hand (7.15 – 7.5), the way `q-ponder.js` and `q-try-hats.js` do. A child may read
    that as the cup vanishing; it is the standard way to close such a loop.
@@ -52,7 +83,7 @@ hand, so what repeats is holding → down on the place → hands off → it stay
    hand at (0.718, 0.45, 0.074), 0.156 u from the cup's middle, i.e. the palm resting on its side. If the built scene
    looks like she is hardly bending, the fix is `a.bow(0.4)`, not a new position.
 
-## Checks (the real last lines)
+## Checks (round 1's last lines; round 2's are at the top)
 
 ```
 $ node scripts/plan-lint.mjs plans/qwen/qplans/063-oku/plan.md
@@ -66,9 +97,8 @@ $ node scripts/plan-check.mjs w1421850 plans/qwen/qplans/063-oku/layout.json --g
   - t+1.5 to t+2.75 (worst at t+2.25): model gal2 PASSES INTO mesh cup: 49 skin points inside it, near the bones FistL
 ```
 
-Reaches, all OK against her arm of 0.28 u: 0.12 u (t 0 – 1.2), 0.22 u (t 1.2 – 2.9), 0.18 u (t 2.9 – 8). No TOO FAR,
-no snap. `kit-try` on `a.grip('L', ...)` is quoted above; `pop`, `between`, `inOut`, `bump` all exist where the plan
-says (`helpers.js`, `timeline.js`, `q-common.js`).
+(`kit-try` on `a.grip('L', ...)` is quoted in plan.md; `pop`, `between`, `inOut`, `bump` all exist where the plan
+says (`helpers.js`, `timeline.js`, `q-common.js`).)
 
 ## What I see in the render
 
