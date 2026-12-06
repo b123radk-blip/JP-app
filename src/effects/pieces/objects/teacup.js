@@ -1,5 +1,6 @@
 // teacup: a Japanese yunomi at its real size (0.042 x 0.048 x 0.042 u): a tall handle-less cup a little wider at the
-// rim, a pale rim over a darker indigo glaze, a small foot ring, the green tea surface tilted toward the viewer.
+// rim, a pale rim over a darker indigo glaze, a small foot ring, and green tea poured to the brim so its surface
+// crests the lip and shows from every side.
 // opts.steam: 1 adds two white wisps rising from the tea (its own draw call, transparent).
 import * as THREE from 'three';
 import { solidProp } from '../kit-rig.js';
@@ -22,7 +23,7 @@ export default function build(u, opts = {}) {
   body.name = 'teacup';
   // 2. the foot ring under the base and the tea: tea poured to the brim (as it is in Japan), a flat green surface just
   //    cresting the lip and tipped a little toward the viewer, so its green fills the mouth from every side
-  const teaDisc = G.cyl(L(0.0178), L(0.0178), L(0.004), 0, L(0.0468), 0, -0.05, 0, 0, 24);
+  const teaDisc = G.cyl(L(0.0178), L(0.0178), L(0.004), 0, L(0.0473), 0, -0.03, 0, 0, 24);
   const top = solidProp([[teaDisc, tea],
     [G.cyl(L(0.0090), L(0.0090), L(0.0032), 0, L(0.0016), 0, 0, 0, 0, 20), foot]], 0.5, { roughness: 0.4 });
   const group = new THREE.Group().add(body, top);
@@ -34,7 +35,7 @@ export default function build(u, opts = {}) {
         L(s * 0.0021 * Math.sin(k * 1.4 + 0.8))]);
       return [G.tube(p.slice(0, 3), L(0.0026), false, 20), G.tube(p.slice(2), L(0.0013), false, 20)].map((g) => [g, steamC]);
     };
-    const mist = solidProp([...wisp(-0.006, 1, 0.0125), ...wisp(0.0065, -1, 0.0102)], 0.8,
+    const mist = solidProp([...wisp(-0.006, 1, 0.0112), ...wisp(0.0065, -1, 0.0092)], 0.8,
       { roughness: 0.9, transparent: true, opacity: 0.85, depthWrite: false });
     group.add(mist);
   }
