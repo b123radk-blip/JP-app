@@ -70,3 +70,4 @@ hard one. Videos: project files qwen-loop/qwen4/*-27b-xhigh-high.mp4.
 | 2026-12-06 05:39 | 065-plan-haru | basalt | PLANNED, build 065b-haru-build queued | - | 1 | 3.9 | 0 |
 | 2026-12-06 05:43 | 066-plan-migaku | basalt | PLANNED, build 066b-migaku-build queued | - | 1 | 4.6 | 0 |
 | 2026-12-06 05:47 | 067-plan-saku | basalt | PLANNED, build 067b-saku-build queued | - | 1 | 3.3 | 0 |
+| 2026-12-06 06:09 | 068-plan-kakeru | basalt | PLANNED, build 068b-kakeru-build queued | - | 1 | 21.9 | 0 |
