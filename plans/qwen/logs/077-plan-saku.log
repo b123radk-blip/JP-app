@@ -1,0 +1,13 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.5 min
+
+Done. Both commits are in on the current branch (`claude/project-thread-qtx77d`), nothing pushed.
+
+**What I planned (task 077, 咲く "to bloom; to flower", card w1297210, scene `q-bloom2`):**
+
+- **Idea picked by score (11/12):** a chubby chick fidgets beside a pink bud, leans in and pecks it — the bud pops open into a big six-petal flower with a gold centre and a sparkle; the chick hops back in surprise and dances; the petals fold back into the bud so the loop closes (8 s loop). The peck *causes* the bloom, so the meaning lands as a story. Idea 2 (pure time-lapse) scored 8 because it repeats the old `q-bloom`; idea 3 (girl discovers it) 9.
+- **Files:** `plans/qwen/qplans/077-saku/plan.md`, `goals.json`, `layout.json` — layout with real shapes (`make` solidProps for stem/leaves, bud, flower, `K.burst` sparkle), the chick as a real model with clip keys (`idle`/`eat`/`dance`, no bones, so no gestures/looks).
+- **Checks:** `kit_try` first (chick has no Head/Fist bones → no `looks` goals, clips only); `plan_check` **14 of 14 PASS, no measured faults, no snaps, loop closes**; `plan_lint` **0 errors, 0 warnings**. Fixes along the way: hops capped at 0.02u (anything more is a FLOATS ABOVE fault), lean-in moved out so the beak box stays 0.045u clear of the bud, flower head resting on the stem top instead of sunk into it, leaves moved to the kanji side away from the chick, flower reveal delayed until the chick has backed off, sparkle enlarged to 7% seen.
+- **Report:** `plans/qwen/done/077-plan-saku.md` — idea, why a child gets it, what could still look unnatural (boneless chick clips, the magical fold-back at the loop close, the tight beak clearance), and the last Goals line.
+
+Commits: `888de39 Qwen plans 咲く (task 077)` and `6496ffe Qwen report: 077-plan-saku`.
