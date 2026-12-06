@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.9 min
+
+Done. Round 2 is complete:
+
+**What changed** — `src/effects/vignettes/q-polish.js` only (F1, the reviewer's one finding):
+- `const DULL = new THREE.Color(0xffffff), SHINE = new THREE.Color(0xa8a094);` — the lerp is now a multiplier on the heel/toe vertex colours instead of a second colour, so the material no longer multiplies the `0x8a5a30` brown twice. At rest the shoe shows its designed brown; at shine it darkens by exactly the plan's dull→shine ratios (`0xa8a094`'s linear channels 0.40/0.35/0.30 → the plan's `0x5a3418`).
+- The `lerpColors(...)` line itself is unchanged, as directed. I also updated the file's two comments to describe the multiplier.
+
+**Checks (all rerun):**
+- `node --check` → silent; `npm test` → `fail 0`, `recipe check ok`; piece costs → `0 cost mismatches`
+- `check_goals` → **17 of 17 PASS**, 0 whole-loop faults, no snaps; `motion` timeline matches the plan's beats
+- `inspect` with the goals file (exit 0) → **9 of 9 inspect goals PASS**, no faults; orbit and inspect renders written
+- Looked at the new learner renders the fix names: at t+0.5 the shoe is a medium brown on the stand; at t+5 it is the darker polished brown with the sparkles rising off it
+
+**Commits** (not pushed): `8939ee4 Qwen: 066b-migaku-build round 2` (code + renders) and `b60c576 Qwen report: 066b-migaku-build.md` (Round 2 section appended to `plans/qwen/done/066b-migaku-build.md`, which closes the round-1 report's "one thing I did not change" note, since the reviewer has now directed the fix).
