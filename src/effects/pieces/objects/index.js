@@ -20,3 +20,4 @@ import obj_rice_bowl from './rice-bowl.js'; OBJECTS['rice-bowl'] = obj_rice_bowl
 import obj_kettle from './kettle.js'; OBJECTS['kettle'] = obj_kettle;
 import obj_chair from './chair.js'; OBJECTS['chair'] = obj_chair;
 import obj_door from './door.js'; OBJECTS['door'] = obj_door;
+import obj_wall_clock from './wall-clock.js'; OBJECTS['wall-clock'] = obj_wall_clock;
