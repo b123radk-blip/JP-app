@@ -56,15 +56,15 @@ export default function build(u, opts = {}) {
   // steam: three wavy wisps above the rim
   if (opts.steam) {
     const wisps = [];
-    const spread = [[-0.0075 * u, 0.003 * u], [0, -0.0035 * u], [0.0075 * u, 0.0025 * u]];
+    const spread = [[-0.008 * u, 0.004 * u], [0, -0.004 * u], [0.008 * u, 0.003 * u]];
     for (let i = 0; i < 3; i++) {
       const [x0, z0] = spread[i];
       const pts = [];
-      for (let k = 0; k <= 4; k++) {
-        const y = H * 1.03 + k * 0.0024 * u;
-        pts.push([x0 + Math.sin(k * 1.6 + i * 2.1) * 0.0024 * u, y, z0 + Math.cos(k * 1.4 + i) * 0.0015 * u]);
+      for (let k = 0; k <= 6; k++) {
+        const y = H * 1.0 + k * 0.00165 * u;
+        pts.push([x0 + Math.sin(k * 1.35 + i * 2.1) * 0.0032 * u, y, z0 + Math.cos(k * 1.15 + i) * 0.002 * u]);
       }
-      wisps.push([G.tube(pts, 0.0013 * u), 0xe9e9ee]);
+      wisps.push([G.tube(pts, 0.0025 * u), 0xe9e9ee]);
     }
     group.add(solidProp(wisps, 0.5, { roughness: 0.9 }));
   }
