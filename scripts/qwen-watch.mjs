@@ -170,21 +170,21 @@ async function objectProbes(obj, card, yaw, probeFile, M, round, rec, say) {
     return { pl, code: pr.code, out: pr.out, failed: (p) => pl.some((l) => l.trim().startsWith(`FAIL ${p.goal ?? p.probe}:`)) };
   };
   const probs = [];
-  // a detail with a named angle is asked from there, alone; everything else turning
-  const fixed = all.filter((p) => yn(p) && p.kind === 'detail' && ang[p.goal]), turning = all.filter((p) => !fixed.includes(p));
+  // every question first with the object turning; a detail that fails there and has a named angle is asked from that
+  // angle (the angle is a fallback, never a way around the turning check)
   const fails = [];
-  if (turning.length) {
-    const r = await ask(turning, spinR, out); if (r === SERVER_DOWN) return r;
-    say(`picture question: ${r.pl[0]?.replace(/^## /, '') ?? `no result (exit ${r.code})`}`);
-    if (!r.pl.length) probs.push(`probe.mjs gave no result: ${tail(r.out, 8)}`);
-    for (const p of turning) if (r.failed(p)) fails.push([p, r.pl.find((l) => l.trim().startsWith(`FAIL ${p.goal ?? p.probe}:`)).trim(), spinR, null]);
-  }
-  for (const p of fixed) {
+  const r = await ask(all, spinR, out); if (r === SERVER_DOWN) return r;
+  say(`picture question: ${r.pl[0]?.replace(/^## /, '') ?? `no result (exit ${r.code})`}`);
+  if (!r.pl.length) probs.push(`probe.mjs gave no result: ${tail(r.out, 8)}`);
+  for (const p of all) {
+    if (!r.failed(p)) continue;
+    const line = r.pl.find((l) => l.trim().startsWith(`FAIL ${p.goal ?? p.probe}:`)).trim();
+    if (!(yn(p) && p.kind === 'detail' && ang[p.goal])) { fails.push([p, line, spinR, null]); continue; }
     const a = ang[p.goal], tilt = Math.max(0, Math.min(60, Number(a.tilt) || 0)), y = Number(a.yaw) || 0;
     const rcp = recipe({ yaw: y, tilt }, `${dir}/probe-angle.json`), one = { ...p, t: 0.05 };
-    const r = await ask([one], rcp, `${out}-angle`); if (r === SERVER_DOWN) return r;
-    say(`picture question from your angle (yaw ${y}, tilt ${tilt}): ${r.failed(one) ? 'FAIL' : 'PASS'} ${p.goal}`);
-    if (r.failed(one)) fails.push([one, r.pl.find((l) => /^\s+FAIL/.test(l)).trim(), rcp, { y, tilt }]);
+    const ra = await ask([one], rcp, `${out}-angle`); if (ra === SERVER_DOWN) return ra;
+    say(`picture question from Qwen's angle (yaw ${y}, tilt ${tilt}, "${String(a.why ?? '').slice(0, 120)}"): ${ra.failed(one) ? 'FAIL' : 'PASS'} ${p.goal}`);
+    if (ra.failed(one)) fails.push([one, ra.pl.find((l) => /^\s+FAIL/.test(l)).trim(), rcp, { y, tilt }]);
   }
   for (const [p, full, rcp, at] of fails) {
     if (!yn(p)) { probs.push(`picture question ${full}`); continue; }
