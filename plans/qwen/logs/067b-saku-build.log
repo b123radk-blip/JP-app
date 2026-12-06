@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 8.7 min
+
+Done. Plan 067b (咲く, card `w1297210`, scene `q-bloom`) is built, checked and committed — not pushed.
+
+**Final state**
+- **12 of 12 checks PASS** (5 plan goals, 7 motion goals, snaps `none`, code check 0 errors / 0 warnings), no faults over the whole loop, `npm test` and cost check clean.
+- **Commits:** `f5196d0` (code + renders, plan's message) and `41c8fbd` (`Qwen report: 067b-saku-build.md`; queue file moved to `plans/qwen/done/`).
+
+**Reported deviations** (all in `plans/qwen/done/067b-saku-build.md`):
+1. The plan's θc/θo petal angles are inverted relative to its own prose under its hinge rig — built with the two values swapped, rig and ≈88–92° swing kept; documented in a code comment.
+2. Sparkle `s: 0.3 → 0.15` — at 0.3 the glint hid the open fan (`big` FAIL, 14% vs 15 needed); 0.15 keeps the goal passing and the glint on the flower's face.
+3. Sepals repositioned to `[0, 0.065u, −0.09u]` — the plan's placement was SUNK INTO the gold core.
+4. `bloom` added to the plant before `budL` so the `bud` goal matches the sepal mesh, not the side-bud group.
+
+**Honesty note also in the report:** the `motion` tool's beat timeline skips flying kit parts, so it only showed `bloom: still`; I verified the beats by `measure` at six moments — closed bud → radial fan by t+2 → glint at t+3.4 → fold-back by t+6 → loop closes exactly at t+7.5. Seat tool confirms the kanji is 100% visible at every moment and the bloom 88–100% (88% only during the sparkle peak, by design).
