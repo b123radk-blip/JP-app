@@ -27,6 +27,11 @@ export default function build(u, opts = {}) {
     // the door: pale glass above, dark panel below, both standing out of the side like the windows
     [G.slab(S.roundRect(L(0.068), L(0.115), L(0.012), L(0.295), L(0.243)), L(0.016), 0.18, { curveSegments: 3 }).translate(0, 0, L(0.112)), PALE],
     [G.slab(S.roundRect(L(0.068), L(0.072), L(0.01), L(0.295), L(0.145)), L(0.016), 0.18, { curveSegments: 3 }).translate(0, 0, L(0.112)), DARK],
+    // a wide dark mullion splitting the door glass into two leaves, so the door reads as a door
+    [G.box(L(0.014), L(0.108), L(0.006), L(0.295), L(0.243), L(0.12)), DARK],
+    // a small pale window on the back, and a grey air-conditioning pod on the roof so the top is not one red plane
+    [G.slab(S.roundRect(L(0.15), L(0.075), L(0.015), 0, L(0.24)), L(0.014), 0.15, { curveSegments: 3 }).rotateY(-Math.PI / 2).translate(L(-0.377), 0, 0), PALE],
+    [G.slab(S.roundRect(L(0.22), L(0.10), L(0.03), 0, 0), L(0.014), 0.2, { curveSegments: 3 }).rotateX(-Math.PI / 2).translate(0, L(0.333), 0), 0x8d9298],
     // destination strip above the windscreen with a yellow route line in it; headlights at the front corners;
     // bumpers front and back
     [G.box(L(0.016), L(0.022), L(0.15), L(0.374), L(0.296), 0), DARK],
