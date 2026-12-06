@@ -16,7 +16,7 @@ origin at the bottom middle, front toward +z.
   pockets (a `RED2` bag with a dark flap) at waist height; cream cuffs at the ends of the sleeves; and the hanging loop
   (`G.torus`) in cream at the top, where the scene hooks it.
 
-Colours as the card shows it: red 49.1%, dark red 19%, dark 18.9%, cream 9.5%, gold 3.5%.
+Colours as the card shows it: red 49.1%, dark red 19%, dark 17.4%, cream 11.1%, gold 3.5%.
 
 ## What I changed
 Nothing else: only `src/effects/pieces/objects/coat2.js` (the stub). No scene, no plan, no catalog line.
@@ -39,7 +39,7 @@ Nothing else: only `src/effects/pieces/objects/coat2.js` (the stub). No scene, n
 ```
 node scripts/object-check.mjs coat2 --card w1207610 --yaw 0 --budget 3 --size "0.36 0.46 0.09"
 ## Object coat2: length 0.356u (x), height 0.461u (y), depth 0.084u (z); 3 meshes (draw calls), 6436 triangles; about 50 px wide at the learner's seat
-Colours as the card shows it (share of the object's pixels, drawn flat): #cc3333 49.1%, #993333 19%, #333333 18.9%, #ffffcc 9.5%, #ffcc33 3.5%
+Colours as the card shows it (share of the object's pixels, drawn flat): #cc3333 49.1%, #993333 19%, #333333 17.4%, #ffffcc 11.1%, #ffcc33 3.5%
 Colours from the back: #333333 98.2%, #ffffcc 1.7%, #993333 0.2%
 
   PASS has something to see: 3 meshes
