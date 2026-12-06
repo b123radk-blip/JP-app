@@ -1,11 +1,11 @@
 { "type": "blockout", "loop": 9, "ramp": 0.4, "things": [
   { "name": "glasses",
-    "make": "const g = new THREE.Group(); g.name = 'glasses'; const c = 0.072, R = 0.05, r = 0.016, tl = 0.12, dark = solid(0x30343c); const add = (n, geos) => { const o = mesh(geos.length > 1 ? merge(geos) : geos[0], dark); o.name = n; g.add(o); }; add('rimL', [G.torus(R * u, r * u, Math.PI * 2, c * u, 0, 0)]); add('rimR', [G.torus(R * u, r * u, Math.PI * 2, -c * u, 0, 0)]); add('bridge', [G.box(0.088 * u, r * 1.6 * u, r * 1.6 * u, 0, R * 0.45 * u, 0)]); add('templeL', [G.cyl(r * u, r * u, tl * u, (c + R) * u, r * u, -tl / 2 * u, Math.PI / 2)]); add('templeR', [G.cyl(r * u, r * u, tl * u, -(c + R) * u, r * u, -tl / 2 * u, Math.PI / 2)]); add('hookL', [G.box(r * 1.6 * u, r * 3 * u, r * 2 * u, (c + R) * u, r * 0.6 * u, -(tl + r) * u)]); add('hookR', [G.box(r * 1.6 * u, r * 3 * u, r * 2 * u, -(c + R) * u, r * 0.6 * u, -(tl + r) * u)]); return g;",
-    "keys": [[0, 0.74, 0.3, 0.125], [1, 0.74, 0.3, 0.125], [2.6, 0.671, 0.636, 0.125], [6.8, 0.671, 0.636, 0.125], [8.6, 0.74, 0.3, 0.125], [9, 0.74, 0.3, 0.125]] },
+    "make": "const g = new THREE.Group(); g.name = 'glasses'; const c = 0.086, R = 0.064, r = 0.018, tl = 0.12, dark = solid(0x30343c), glass = solid(0xbcd4e6, 0.12, { transparent: true, opacity: 0.04, depthWrite: false }); const rimL = mesh(G.torus(R * u, r * u, Math.PI * 2, c * u, 0, 0), dark); rimL.name = 'rimL'; g.add(rimL); const rimR = mesh(G.torus(R * u, r * u, Math.PI * 2, -c * u, 0, 0), dark); rimR.name = 'rimR'; g.add(rimR); const lensL = mesh(G.cyl((R - r) * u, (R - r) * u, 0.02 * u, c * u, 0, 0, Math.PI / 2, 0, 0, 24), glass); lensL.name = 'lensL'; g.add(lensL); const lensR = mesh(G.cyl((R - r) * u, (R - r) * u, 0.02 * u, -c * u, 0, 0, Math.PI / 2, 0, 0, 24), glass); lensR.name = 'lensR'; g.add(lensR); const bridge = mesh(G.box(0.05 * u, r * 1.6 * u, r * 1.6 * u, 0, R * 0.45 * u, 0), dark); bridge.name = 'bridge'; g.add(bridge); const templeL = mesh(G.cyl(r * u, r * u, tl * u, (c + R) * u, 0, -tl / 2 * u, Math.PI / 2), dark); templeL.name = 'templeL'; g.add(templeL); const templeR = mesh(G.cyl(r * u, r * u, tl * u, -(c + R) * u, 0, -tl / 2 * u, Math.PI / 2), dark); templeR.name = 'templeR'; g.add(templeR); const hookL = mesh(G.box(r * 1.6 * u, r * 3 * u, r * 2 * u, (c + R) * u, r * 0.6 * u, -(tl + r) * u), dark); hookL.name = 'hookL'; g.add(hookL); const hookR = mesh(G.box(r * 1.6 * u, r * 3 * u, r * 2 * u, -(c + R) * u, r * 0.6 * u, -(tl + r) * u), dark); hookR.name = 'hookR'; g.add(hookR); return g;",
+    "keys": [[0, 0.74, 0.4, 0.13], [1, 0.74, 0.4, 0.13], [2.6, 0.672, 0.635, 0.13], [7, 0.672, 0.635, 0.13], [8.6, 0.74, 0.4, 0.13], [9, 0.74, 0.4, 0.13]] },
   { "model": "grandpa", "h": "ADULT", "keys": [[0, 0.68, 0, 0.05, 0], [9, 0.68, 0, 0.05, 0]], "clips": [[0, "Idle"]],
     "hands": [
       { "side": "L", "to": "hookL", "t": [0, 4.9] },
-      { "side": "R", "to": "hookR", "t": [2.4, 8.2] },
-      { "side": "L", "to": "hookL", "t": [7, 9] }
+      { "side": "R", "to": "hookR", "t": [2.4, 7] },
+      { "side": "L", "to": "hookL", "t": [6.6, 9] }
     ] }
 ]}

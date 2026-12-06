@@ -1,7 +1,7 @@
 [
   { "goal": "wear-face: his eyes show through the lenses while they are on", "sees": "grandpa eyes", "min": 60, "t": [5.4, 6.6] },
-  { "goal": "wear-face: two lenses, not one blob", "apart": ["rimL", "rimR"], "min": 0.2, "t": [5.4, 6.6] },
-  { "goal": "wear-face: a hand is on them while they go on", "touches": "glasses", "by": "grandpa right hand", "within": 0.02, "t": [2.8, 5] },
+  { "goal": "wear-face: two lenses, not one blob", "apart": ["lensL", "lensR"], "min": 0.5, "t": [5.4, 6.6] },
+  { "goal": "wear-face: the right hand is on the right hook while they go up to the face", "touches": "hookR", "by": "grandpa right hand", "within": 0.02, "t": [2.8, 5] },
   { "goal": "wear-face: they come up to the face", "moves": "glasses", "dir": "up", "min": 0.15, "t": [1, 2.6] },
   { "goal": "wear-face: they stay on the face while worn", "still": "glasses", "max": 0.03, "t": [5.4, 6.6] },
   { "goal": "wear-face: they show big", "big": "glasses", "min": 5, "t": [5.4, 6.6] },
