@@ -54,7 +54,9 @@ same Idle pose), read-from-the-seat (the stream must read as water over her, not
   y 1.05), so the head's bottom is at y 1.02. World: the pipe stands at x 0.95, the arm reaches x 0.95 → 0.64, and the
   **shower head hangs at (0.64, 1.02–1.14, −0.05)** — right over her head (her feet are at x 0.62, her head's top at
   about y 0.93). The pipe (x 0.95, r 0.036) is clear of her body (she spans x 0.44–0.80), and the arm is 0.09u above
-  her head, so nothing of the stand passes into her (the `clear` goal checks this over the whole loop).
+  her head, so nothing of the stand passes into her (the `clear` goal checks this over the whole loop). `sHead` also
+  carries `userData.flies = true`: it hangs cantilevered from the pipe's arm with nothing under it, and the checker
+  would otherwise call it FLOATS ABOVE her head (the layout does exactly this, and plan-check then shows no fault).
 - **The water is a narrow stream over her head, and it never falls beside her:** 44 drops (`DROP(u)`, light blue
   #7fd0ff), each a pure function of `v` with its own phase `rand(i, 3)`. A drop starts at y 1.00 under the shower
   head, falls straight down, and **every drop stops at y 0.99 and is gone within 0.1 s** (scale to 0 — a tiny splash
@@ -80,7 +82,7 @@ The stand never moves. The water is a property of the scene, not of her hands.
 |---|---|---|
 | 0.0 – 0.6 | `Idle`: she faces the learner, arms at her sides; **no water yet** | — |
 | 0.8 – 1.2 | **both hands rise** beside her head (`handTo` both hands, k from `between(v, 0.8, 0.4)`): they arrive at (0.42, 0.76, 0.12) and (0.82, 0.76, 0.12) | hands up (the `moves up` goals at 0.8 – 1.8) |
-| 1.2 – 2.0 | **her head tips back into the water**: `a.turn('Head', −0.3 * inOut(v, 1.2, 0.8, 4.8, 0.8))` — back 17°, held from 2.0 to 4.8, forward again 4.8 – 5.6 | head back (the `turns` goal at 1.4 – 4.4) |
+| 1.2 – 2.0 | **her head tips back into the water**: `a.turn('Head', −0.3 * inOut(v, 1.2, 0.8, 4.8, 0.8))` — back 17°, held from 2.0 to 4.8, forward again 4.8 – 5.6 | head back — **no goal measures it** (see below), the builder holds it against the motion timeline |
 | 1.3 – 1.6 | **the water starts**: the drops fade in (`k` above) and pour from the shower head onto her head | water on over her (the `spread` and `count` goals from 1.7) |
 | 2.4 – 2.8 and 3.6 – 4.0 | **two happy bounces in place**: `+0.025 * bump(v, 2.4, 0.4)` and `+0.025 * bump(v, 3.6, 0.4)` added to her group's y (feet leave the floor by 0.025u — on purpose, a hop, not a fault) | — |
 | 1.7 – 4.4 | she holds the pose: hands up, head back, water on her (the `still` goals check the hands stay up) | — |
@@ -94,7 +96,7 @@ Rest is 0.6 s at the start and 1.2 s at the end; the other five seconds are the 
 
 ```js
 const a = actor('gal2', ADULT * u);                    // her feet: (B.maxX + 0.62*u, floor, 0.05*u), turn 0 the whole loop
-const shower = /* the stand above, its pipe's foot at (B.maxX + 0.95*u, floor, -0.05*u) */;
+const shower = /* the stand above, its pipe's foot at (B.maxX + 0.95*u, floor, -0.05*u); sHead.userData.flies = true */;
 const water = many(DROP(u), 44); water.name = 'water'; water.userData.flies = true;   // placed at (B.maxX + 0.64*u, floor, 0.02*u)
 const loop = 7;
 step(t) {
@@ -119,8 +121,12 @@ step(t) {
 - `userData.flies = true` on the **water** only: the drops hang and fall in the air on purpose, so the checker must
   read them as "in the air on purpose", not FLOATS. The stand stands on the ground (no flies).
 - The head tip is `a.turn('Head', ...)`, never `a.nod` (which comes out about 0). Negative tips the head **back**.
-- The `turns` goal measures her head bone: the motion tool tracks it as `gal2 head` (a bone track from `actor`, not a
-  mesh — there is nothing to name for it).
+- **Why the head tip has no `turns` goal:** the blockout cannot tip a head bone (it has no head gestures), so a
+  `turns: "gal2 head"` goal can only ever measure the Idle's ~1° sway and would FAIL on the layout no matter what
+  (plan 019 hit the same wall with hand-on-ring contacts). The builder checks it on the motion beat timeline instead:
+  `gal2 head` tips about 17° between 1.2 and 2.0, holds, and is back to 0 by 5.6.
+- The `still` goals on the hands allow `maxTurn: 30`: the fist's rotation sways with the Idle clip under the IK while
+  its place stays (measured on the layout: 0u drift, up to 27° of fist rotation).
 - Everything is a pure function of `t`: no state between frames, no `Math.random` (the drops' phases come from
   `rand(i, k)`).
 
@@ -129,6 +135,10 @@ step(t) {
 - `plans/qwen/qplans/069-abiru/goals.json` is the last word on when each beat happens;
   `plans/qwen/qplans/069-abiru/layout.json` is the blockout it was checked with (there the water is the 44 drops
   sitting at their stop height over her head, and the hands are reaches, so a hand's exact pose is the builder's job).
+  Checked before handing over: `node scripts/plan-lint.mjs plans/qwen/qplans/069-abiru/plan.md` — **0 errors, 0
+  warnings**; `node scripts/plan-check.mjs w1547450 plans/qwen/qplans/069-abiru/layout.json --goals
+  plans/qwen/qplans/069-abiru/goals.json` — **15 of 15 PASS**, both reaches within her 0.28u arm (0.28 and 0.26),
+  **no faults at any moment**, **no snaps**, the loop closes, nothing slides, every move has the body in it.
 - After building, run `check_goals` (card `w1547450`, goals `plans/qwen/qplans/069-abiru/goals.json`, loop 7) after
   every change, then one full inspect run and look at it:
   `node scripts/inspect.mjs w1547450 --goals plans/qwen/qplans/069-abiru/goals.json --loop 7 --times 0.5,1.5,2.6,4.0,5.5 --out plans/qwen/renders/069-abiru`,
