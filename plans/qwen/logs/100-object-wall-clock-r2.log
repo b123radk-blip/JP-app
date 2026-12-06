@@ -1,0 +1,13 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.5 min
+
+Done. The tell failure was the hairline hands: at seat size the hour hand was 0.011u and the minute hand 0.008u wide — under the 0.014u minimum a line needs to show — so the model saw neither hands pointing from the middle, even 2x up close.
+
+**What I changed** (`src/effects/pieces/objects/wall-clock.js` only):
+- **Hands**: both now 0.015u wide (thicker than the minimum), longer — hour 0.042u, minute 0.058u reaching the tick ring — and pushed proud of the face (0.0065u out, z 0.013), still with the small tail behind the centre.
+- **Room for them**: rim thinned 0.016→0.012u, face disc and ticks pulled back, tick ring moved out to r 0.0555u, centre cap enlarged (R 0.0085u) so the hands plainly start at the cap.
+- No angles file needed: the hands now read in the front, three-quarter **and** back views (the face is mirrored), so the tell question has no fair-angle excuse.
+
+**Checks**: `object-check` all PASS — 0.159 x 0.159 x 0.032u (depth within 25%), 1 draw call, 2128 triangles, 3 colours. Opened `views.png` after both changes: two bold black hands from the red centre cap are obvious in every face-on view (~12 px wide each at seat size).
+
+Report updated in `plans/qwen/done/100-object-wall-clock.md` (round 4 + fresh check lines pasted), committed as `763e5fb9`, not pushed. The watcher's next probe ("Does it have two hands pointing from its middle?") should now answer yes.
