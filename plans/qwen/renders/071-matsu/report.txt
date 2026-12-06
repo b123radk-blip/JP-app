@@ -1,0 +1,202 @@
+# Inspection of card w1410590
+
+## Goals: 8 of 8 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the traffic light shows big: 17 moments, e.g. t+0: shows 46% as big as the kanji (needs ≥ 15)
+  PASS the green lamp reads as a lamp of its own: 17 moments, e.g. t+0: shows 6% as big as the kanji (needs ≥ 5)
+  PASS the star burst pops above the light (t+3.4 to t+4): 3 moments, e.g. t+3.5: shows 8% as big as the kanji (needs ≥ 5)
+  PASS she stands beside the light, not in it: 17 moments, e.g. t+0: 0.29u apart (needs ≥ 0.05)
+  PASS the learner sees the girl: 17 moments, e.g. t+0: 99% visible (needs ≥ 85)
+  PASS the word is in view: 17 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS nothing passes into her: 17 moments, e.g. t+0: nothing passes into it
+  PASS nothing passes into the light: 17 moments, e.g. t+0: nothing passes into it
+
+## The whole loop, every 0.5 s from t+0 to t+6.5 (numbers only; the T ids differ from moment to moment)
+
+  no measured faults at any moment
+
+## t+0.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.34 x 0.79 x 0.36, centre [0.72, 0.39, 0.05], bottom 0, top 0.79
+  T2 mesh light (dark brown #46505c): size 0.24 x 1.02 x 0.13, centre [0.4, 0.51, 0.34], bottom 0, top 1.02
+  T3 mesh lampRed (red #e0303c): size 0.14 x 0.14 x 0.14, centre [0.4, 0.92, 0.48], bottom 0.85, top 0.99
+  T4 mesh lampAmber (orange #f0a020): size 0.14 x 0.14 x 0.14, centre [0.4, 0.77, 0.48], bottom 0.7, top 0.84
+  T5 mesh lampGreen (green #3ec06a): size 0.14 x 0.14 x 0.14, centre [0.4, 0.62, 0.48], bottom 0.55, top 0.69
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh light (dark brown #46505c): touches the ground line (bottom of the kanji)
+  T3 mesh lampRed (red #e0303c): in the air on purpose (an effect: a star, a heart)
+  T4 mesh lampAmber (orange #f0a020): in the air on purpose (an effect: a star, a heart)
+  T5 mesh lampGreen (green #3ec06a): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.62,0.22,0.06]: nearest own body part right knee 0.11u away; nearest other thing T2 mesh light (dark brown #46505c) 0.24u away
+  T1 model gal2 left hand at [0.86,0.23,0.13]: nearest own body part left knee 0.12u away; nearest other thing T2 mesh light (dark brown #46505c) 0.37u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 97% visible (2% behind the light, 1% behind the lampGreen); shows 63% as big as the kanji
+  the lampGreen (1 piece): 100% visible; shows 6% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the light (1 piece): 70% visible (20% behind other things (props, labels), 10% behind the lampGreen); shows 46% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+1.7 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.32 x 0.79 x 0.37, centre [0.74, 0.39, 0.07], bottom 0, top 0.79
+  T2 mesh light (dark brown #46505c): size 0.24 x 1.02 x 0.13, centre [0.4, 0.51, 0.34], bottom 0, top 1.02
+  T3 mesh lampRed (red #e0303c): size 0.14 x 0.14 x 0.14, centre [0.4, 0.92, 0.48], bottom 0.85, top 0.99
+  T4 mesh lampAmber (orange #f0a020): size 0.14 x 0.14 x 0.14, centre [0.4, 0.77, 0.48], bottom 0.7, top 0.84
+  T5 mesh lampGreen (green #3ec06a): size 0.14 x 0.14 x 0.14, centre [0.4, 0.62, 0.48], bottom 0.55, top 0.69
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh light (dark brown #46505c): touches the ground line (bottom of the kanji)
+  T3 mesh lampRed (red #e0303c): in the air on purpose (an effect: a star, a heart)
+  T4 mesh lampAmber (orange #f0a020): in the air on purpose (an effect: a star, a heart)
+  T5 mesh lampGreen (green #3ec06a): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.62,0.23,0.05]: nearest own body part right knee 0.11u away; nearest other thing T2 mesh light (dark brown #46505c) 0.25u away
+  T1 model gal2 left hand at [0.86,0.23,0.11]: nearest own body part left knee 0.11u away; nearest other thing T2 mesh light (dark brown #46505c) 0.38u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 100% visible (0% behind the light); shows 64% as big as the kanji
+  the lampGreen (1 piece): 100% visible; shows 6% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the light (1 piece): 70% visible (20% behind other things (props, labels), 10% behind the lampGreen); shows 46% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+2.8 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.35 x 0.79 x 0.36, centre [0.75, 0.4, 0.05], bottom 0.01, top 0.8
+  T2 mesh light (dark brown #46505c): size 0.24 x 1.02 x 0.13, centre [0.4, 0.51, 0.34], bottom 0, top 1.02
+  T3 mesh lampRed (red #e0303c): size 0.14 x 0.14 x 0.14, centre [0.4, 0.92, 0.48], bottom 0.85, top 0.99
+  T4 mesh lampAmber (orange #f0a020): size 0.14 x 0.14 x 0.14, centre [0.4, 0.77, 0.48], bottom 0.7, top 0.84
+  T5 mesh lampGreen (green #3ec06a): size 0.14 x 0.14 x 0.14, centre [0.4, 0.62, 0.48], bottom 0.55, top 0.69
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh light (dark brown #46505c): touches the ground line (bottom of the kanji)
+  T3 mesh lampRed (red #e0303c): in the air on purpose (an effect: a star, a heart)
+  T4 mesh lampAmber (orange #f0a020): in the air on purpose (an effect: a star, a heart)
+  T5 mesh lampGreen (green #3ec06a): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.62,0.24,0.05]: nearest own body part right knee 0.11u away; nearest other thing T2 mesh light (dark brown #46505c) 0.24u away
+  T1 model gal2 left hand at [0.85,0.24,0.15]: nearest own body part left knee 0.11u away; nearest other thing T2 mesh light (dark brown #46505c) 0.35u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 98% visible (2% behind the light); shows 66% as big as the kanji
+  the lampGreen (1 piece): 100% visible; shows 6% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the light (1 piece): 70% visible (20% behind other things (props, labels), 10% behind the lampGreen); shows 46% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+3.6 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.4 x 0.78 x 0.42, centre [0.75, 0.42, 0.11], bottom 0.03, top 0.81
+  T2 mesh light (dark brown #46505c): size 0.24 x 1.02 x 0.13, centre [0.4, 0.51, 0.34], bottom 0, top 1.02
+  T3 mesh lampRed (red #e0303c): size 0.14 x 0.14 x 0.14, centre [0.4, 0.92, 0.48], bottom 0.85, top 0.99
+  T4 mesh lampAmber (orange #f0a020): size 0.14 x 0.14 x 0.14, centre [0.4, 0.77, 0.48], bottom 0.7, top 0.84
+  T5 mesh lampGreen (green #3ec06a): size 0.14 x 0.14 x 0.14, centre [0.4, 0.62, 0.48], bottom 0.55, top 0.69
+  T6 mesh sparkle (beige #8affc0): size 0.19 x 0.21 x 0.03, centre [0.4, 1.1, 0.52], bottom 0.99, top 1.21
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.03u)
+  T2 mesh light (dark brown #46505c): touches the ground line (bottom of the kanji)
+  T3 mesh lampRed (red #e0303c): in the air on purpose (an effect: a star, a heart)
+  T4 mesh lampAmber (orange #f0a020): in the air on purpose (an effect: a star, a heart)
+  T5 mesh lampGreen (green #3ec06a): in the air on purpose (an effect: a star, a heart)
+  T6 mesh sparkle (beige #8affc0): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.62,0.25,0.05]: nearest own body part right knee 0.12u away; nearest other thing T2 mesh light (dark brown #46505c) 0.24u away
+  T1 model gal2 left hand at [0.91,0.31,0.23]: nearest own body part left knee 0.22u away; nearest other thing T2 mesh light (dark brown #46505c) 0.39u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 98% visible (2% behind the light, 0% behind the lampGreen); shows 62% as big as the kanji
+  the lampGreen (1 piece): 100% visible; shows 6% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the sparkle (1 piece): 100% visible; shows 8% as big as the kanji; its top turned -16° toward you (0 = edge-on, 90 = facing you)
+  the light (1 piece): 70% visible (20% behind other things (props, labels), 10% behind the lampGreen); shows 46% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T1 model gal2: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.03u)
+
+## t+5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.33 x 0.78 x 0.38, centre [0.73, 0.39, 0.08], bottom 0, top 0.78
+  T2 mesh light (dark brown #46505c): size 0.24 x 1.02 x 0.13, centre [0.4, 0.51, 0.34], bottom 0, top 1.02
+  T3 mesh lampRed (red #e0303c): size 0.14 x 0.14 x 0.14, centre [0.4, 0.92, 0.48], bottom 0.85, top 0.99
+  T4 mesh lampAmber (orange #f0a020): size 0.14 x 0.14 x 0.14, centre [0.4, 0.77, 0.48], bottom 0.7, top 0.84
+  T5 mesh lampGreen (green #3ec06a): size 0.14 x 0.14 x 0.14, centre [0.4, 0.62, 0.48], bottom 0.55, top 0.69
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh light (dark brown #46505c): touches the ground line (bottom of the kanji)
+  T3 mesh lampRed (red #e0303c): in the air on purpose (an effect: a star, a heart)
+  T4 mesh lampAmber (orange #f0a020): in the air on purpose (an effect: a star, a heart)
+  T5 mesh lampGreen (green #3ec06a): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.62,0.23,0.05]: nearest own body part right knee 0.12u away; nearest other thing T2 mesh light (dark brown #46505c) 0.25u away
+  T1 model gal2 left hand at [0.86,0.23,0.11]: nearest own body part left knee 0.11u away; nearest other thing T2 mesh light (dark brown #46505c) 0.38u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 99% visible (1% behind the light); shows 64% as big as the kanji
+  the lampGreen (1 piece): 100% visible; shows 6% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the light (1 piece): 70% visible (20% behind other things (props, labels), 10% behind the lampGreen); shows 46% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/071-matsu/overview.jpg
+    1. the whole scene from front, t+0.5 (t0.5-scene-front.jpg)
+    2. the whole scene from right, t+0.5 (t0.5-scene-right.jpg)
+    3. what the learner sees, t+0.5 (t0.5-learner.jpg)
+    4. the whole scene from front, t+1.7 (t1.7-scene-front.jpg)
+    5. the whole scene from right, t+1.7 (t1.7-scene-right.jpg)
+    6. what the learner sees, t+1.7 (t1.7-learner.jpg)
+    7. the whole scene from front, t+2.8 (t2.8-scene-front.jpg)
+    8. the whole scene from right, t+2.8 (t2.8-scene-right.jpg)
+    9. what the learner sees, t+2.8 (t2.8-learner.jpg)
+    10. the whole scene from front, t+3.6 (t3.6-scene-front.jpg)
+    11. the whole scene from right, t+3.6 (t3.6-scene-right.jpg)
+    12. what the learner sees, t+3.6 (t3.6-learner.jpg)
+  plans/qwen/renders/071-matsu/overview-2.jpg
+    13. the whole scene from front, t+5 (t5-scene-front.jpg)
+    14. the whole scene from right, t+5 (t5-scene-right.jpg)
+    15. what the learner sees, t+5 (t5-learner.jpg)
+  plans/qwen/renders/071-matsu/faults.jpg
+    1. fault 1 from front (t+3.6): T1 model gal2: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.03u) (fault1-front-t3.6.jpg)
+    2. fault 1 from right (t+3.6): T1 model gal2: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.03u) (fault1-right-t3.6.jpg)
+  plans/qwen/renders/071-matsu/people.jpg
+    1. T1 gal2 close, from front (t+3.6) (gal2-front-t3.6.jpg)
+    2. T1 gal2 close, from right (t+3.6) (gal2-right-t3.6.jpg)
+
+For a closer look at anything: node scripts/inspect.mjs w1410590 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
