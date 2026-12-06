@@ -1,0 +1,21 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+All checks confirmed. Filling the rubric table:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in loop? | All 12/12 PASS, whole-loop faults empty | ✓ |
+| Beats on time? | measure: petals closed t+1.3 → open radial fan t+2.8; glit present t+3.4 only (in 3.0, gone by 3.9); fold t+5.3→t+6.9 closed; t+7.5 = t+0.5 | ✓ |
+| Smooth, loops? | Snaps: none; loop ends where it starts | ✓ |
+| Key thing big enough? | bloom big 18% ≥ 15; open fan box area 16.5–17.3%, 49–51% of kanji height | ✓ |
+| Hidden? | bloom 100% visible, kanji 100% at all moments | ✓ |
+| Face/eyes? | no person; glit 100% shows at peak | ✓ |
+| Two things one blob? | petals fan radially, sepals behind core, no overlap | ✓ |
+| Worn/held? | none (planted flower) | ✓ |
+| Sparkles? | single gold burst, shown 3.0–3.9 only | ✓ |
+| Code slips? | 0 errors, 0 warnings; `lerp` correctly from q-common.js (has it) | ✓ |
+| Plan numbers kept? | head lift 0.05u (0.65→0.695), sway 0.025 rad, swing ≈88–92°; angle swap and s:0.15 departures justified and measured | ✓ |
+
+The builder's four departures (swapped hinge angles, sparkle s:0.15, moved sepals, add order) are each measured and reasoned in the report; the plan's rig math genuinely maps θ near 0 to the fan and π/2 to the cluster, so the swap is correct. Beats, loop closure, faults, snaps, seat and code all pass. The one honest note — the motion timeline skips `flies` petals — is expected (kit convention), and I verified the petal beats directly with `measure`.
+
+{"decision": "approve", "summary": "12/12 goals PASS, no faults, no snaps, loop closes; petal beats verified by measure (closed→fan 1.2-2.8, sparkle 3.0-3.9, fold 5.2-6.9) and all four departures from the plan are measured and justified. The planted time-lapse bloom reads clearly against the two permanently-closed side buds.", "fixes": []}
