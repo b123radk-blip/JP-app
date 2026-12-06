@@ -115,14 +115,11 @@ const planFixPrompt = (name, why) => `Round 2 of the planning task plans/qwen/qu
 function peeks(sd, plan, own = '') {
   const pats = (plan.match(/^Blind:\s*(.+)$/m)?.[1] ?? '').split(/\s*,\s*/).filter(Boolean).map((x) => new RegExp(x));
   if (!pats.length || !existsSync(sd)) return [];
-  // its own output folder (the "Out:" line) is not a peek either (094 matched its own 094-matsu folder)
-  const own2 = (plan.match(/^Out:\s*(.+)$/m)?.[1] ?? '').split(/[\s,]+/).filter(Boolean).map((x) => x.replace(/\/?[^/]+\.\w+$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const outs = own2.length ? new RegExp(own2.join('|'), 'g') : /$^/g;
   const hits = new Set();
   for (const f of readdirSync(sd).filter((x) => x.endsWith('.jsonl'))) for (const l of readFileSync(`${sd}/${f}`, 'utf8').split(/\r?\n/)) {
     let r; try { r = JSON.parse(l); } catch { continue; }
     // writing its own files, its own report and a `git log --oneline` after its commit are not peeks
-    for (const c of r?.message?.content ?? []) if (c?.type === 'toolCall' && !/^(write|edit)$/i.test(c.name ?? '')) { const a = JSON.stringify(c.arguments ?? {}).replace(/git (log --oneline( -\d+)?|show --stat[^&;|"]*HEAD)/g, '').replace(new RegExp(`plans/qwen/done/${own}`, 'g'), '').replace(outs, '').replace(/git add [^&;|"]*/g, ''); for (const p of pats) { const m = a.match(p); if (m) hits.add(m[0]); } }
+    for (const c of r?.message?.content ?? []) if (c?.type === 'toolCall' && !/^(write|edit)$/i.test(c.name ?? '')) { const a = JSON.stringify(c.arguments ?? {}).replace(/git (log --oneline( -\d+)?|show --stat[^&;|"]*HEAD)/g, '').replace(new RegExp(`plans/qwen/done/${own}`, 'g'), '').replace(/git add [^&;|"]*/g, ''); for (const p of pats) { const m = a.match(p); if (m) hits.add(m[0]); } }
   }
   return [...hits];
 }
