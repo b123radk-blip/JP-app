@@ -1,0 +1,10 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a brown handbag with a tall arched handle")
+  seen: body: wide soft-edged rounded rectangular box, tan brown with darker shading on lower/left edges
+  seen: front inset panel: dark rounded rectangle with thin cream border, centred on the front face
+  seen: clasp: single small round gold dot in the centre of the front panel
+  seen: handle: thin tan arched tube spanning above the top of the body, attached near both upper corners
+  seen: side profile: narrow rounded column; handle reads as a thin flat blade
+  seen: back: plain, no panel or dot
+  odd: handle is round from the front but looks paper-thin like a flat blade from the side
+  odd: no visible opening, stitching, or attachment points where the handle joins the body
+  odd: the lone gold dot on an otherwise empty outlined panel is the only decoration
