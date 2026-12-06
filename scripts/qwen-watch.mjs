@@ -24,7 +24,8 @@
 // A plan names its card on a line "Card: <id>" (or "(card <id>)" in its title) and may add inspect flags on a line
 // "Inspect: --loop 9". Without a card or goals file the watcher can't check goals and goes straight to the review.
 import { execSync, spawn, spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, unlinkSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, unlinkSync, rmSync } from 'node:fs';
+import { ideasOf } from './lib/plan-rules.mjs';
 import { resolve as resolvePath, dirname } from 'node:path';
 
 const BRANCH = process.env.QWEN_BRANCH || 'claude/project-thread-qtx77d', Q = 'plans/qwen/queue', D = 'plans/qwen/done', L = 'plans/qwen/logs', LOOP = 'plans/qwen/loop';
@@ -121,6 +122,48 @@ function peeks(sd, plan, own = '') {
     for (const c of r?.message?.content ?? []) if (c?.type === 'toolCall' && !/^(write|edit)$/i.test(c.name ?? '')) { const a = JSON.stringify(c.arguments ?? {}).replace(/git (log --oneline( -\d+)?|show --stat[^&;|"]*HEAD)/g, '').replace(new RegExp(`plans/qwen/done/${own}`, 'g'), '').replace(/git add [^&;|"]*/g, ''); for (const p of pats) { const m = a.match(p); if (m) hits.add(m[0]); } }
   }
   return [...hits];
+}
+// A fresh judge for the plan's ideas: a short pi session that sees only the card's word and meaning and the three
+// ideas (no scores, no pick, no reasons), and scores each 0-3 on instant / story / life / new / sense. The planner
+// grades its own ideas kindly (091: a dog waiting for a bus scored 3 on everything). Problems when the plan's pick is
+// not the judge's best (by 2 or more) or the judge gives it sense 0-1.
+async function judgeIdeas(md, card, M, say, rec) {
+  const plan = readFileSync(md, 'utf8'), { pick, ideas } = ideasOf(plan);
+  if (ideas.length < 3 || !Number.isFinite(pick)) return [];
+  const c = existsSync(`content/cards/${card}.json`) ? JSON.parse(readFileSync(`content/cards/${card}.json`, 'utf8')) : {};
+  const word = c.word ?? c.kanji ?? card;
+  const text = `You judge ideas for a short looping 3D animation on a flash card that teaches a child the Japanese word ${word} (${c.primaryReading ?? ''}), meaning "${c.meaning ?? ''}". A child who has never seen the word must get the meaning from the animation alone, at a glance. Use no tool and read no file: judge only the text below.
+
+${ideas.map((i) => `Idea ${i.n}: ${i.body.replace(/\s+/g, ' ')}`).join('\n\n')}
+
+Score each idea 0-3 on:
+- instant: a child gets the meaning at a glance
+- story: something changes (a start, a turn, a payoff)
+- life: someone or something reacts (a jump, a wag, a glance)
+- new: not just a person standing and doing the plain action
+- sense: every actor does what it would really do, for a reason a child knows (a cat does not read a newspaper; a fish does not climb a tree for an apple). 0 = the situation makes no sense in real life.
+Be strict and honest; do not favour any idea for its position. End with one line of JSON:
+{"scores": [{"idea": 1, "instant": 0, "story": 0, "life": 0, "new": 0, "sense": 0, "why": "<one sentence on its weakest point>"}, ...]}
+`;
+  const tok = Math.random().toString(36).slice(2, 10), pf = `.cache/judge-${tok}.md`, sd = `.cache/judge-session-${tok}`;
+  mkdirSync('.cache', { recursive: true }); writeFileSync(pf, text);
+  const r = await run(process.env.PI_CMD || 'pi', [...M.pi.split(' ').filter(Boolean), '--session-dir', sd, '-p', `@${pf}`, 'Go.'], { ms: 5 * 60000 });
+  try { rmSync(pf, { force: true }); rmSync(sd, { recursive: true, force: true }); } catch {}
+  let v = null;
+  for (let end = r.out.lastIndexOf('}'); end >= 0 && !v; end = r.out.lastIndexOf('}', end - 1)) {
+    let depth = 0;
+    for (let i = end; i >= 0; i--) { if (r.out[i] === '}') depth++; else if (r.out[i] === '{' && --depth === 0) { try { const x = JSON.parse(r.out.slice(i, end + 1)); if (x?.scores) v = x; } catch {} break; } }
+  }
+  if (!v) { say(`Watcher: the idea judge gave no answer (${r.timedOut ? 'timed out' : `exit ${r.code}`})`); return []; }
+  const K = ['instant', 'story', 'life', 'new', 'sense'], tot = (x) => K.reduce((s, k) => s + (Number(x[k]) || 0), 0);
+  const sc = v.scores.filter((x) => ideas.some((i) => i.n === Number(x.idea)));
+  const lines = sc.map((x) => `idea ${x.idea}: ${K.map((k) => `${k} ${x[k]}`).join(', ')} = ${tot(x)} (${x.why ?? ''})`);
+  rec.push('Idea judge (fresh session, ideas only):', ...lines.map((l) => `- ${l}`)); say(`idea judge: ${lines.join(' | ')}`);
+  const mine = sc.find((x) => Number(x.idea) === pick), ok = sc.filter((x) => Number(x.sense) >= 2), best = ok.sort((a, b) => tot(b) - tot(a))[0];
+  const probs = [];
+  if (mine && Number(mine.sense) <= 1) probs.push(`idea judge: a fresh judge who saw only your three ideas gave your pick, idea ${pick}, sense ${mine.sense} ("${mine.why ?? ''}"): its actors do something they would not really do. Rework the idea so every actor has a real-life reason (or pick another), rescore it in ## Ideas, and change the plan to match`);
+  else if (mine && best && Number(best.idea) !== pick && tot(best) >= tot(mine) + 2) probs.push(`idea judge: a fresh judge who saw only your three ideas scored idea ${best.idea} ${tot(best)} and your pick, idea ${pick}, ${tot(mine)} (${lines.join('; ')}). Plan idea ${best.idea}, or improve idea ${pick} where the judge found it weak and say how in ## Ideas`);
+  return probs;
 }
 // "Task: object": Qwen makes ONE object for the library (src/effects/pieces/objects/<Object>.js), nothing else: it builds,
 // looks at its own pictures (scripts/object-check.mjs) and refines; then the watcher measures it (size, resting, draw
@@ -353,6 +396,8 @@ async function planTask(name, plan, M, t0, base, rec, say) {
       rec.push('```', ...ls, '```');
       if (!ls.some((l) => /^plan-lint:/.test(l)) || (pl.code !== 0 && !ls.some((l) => /^ERROR /.test(l)))) probs.push(`plan-lint did not finish (exit ${pl.code}): ${tail(pl.out, 4)}`);
       ls.forEach((l, i) => { if (/^ERROR /.test(l)) probs.push(`plan-lint ${l}${/^ {4}->/.test(ls[i + 1] ?? '') ? `\n${ls[i + 1]}` : ''}`); });
+      // the ideas, judged by fresh eyes (once the Ideas section itself is complete)
+      if (card && !ls.some((l) => /^ERROR ideas/.test(l))) probs.push(...await judgeIdeas(md, card, M, say, rec));
     }
     return probs;
   };

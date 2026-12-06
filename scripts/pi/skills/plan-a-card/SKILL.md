@@ -17,7 +17,11 @@ stop tuning it: say in plan.md what fails and why, and go on (a builder or Opus 
   boils, a flower opening); start that one with `- [no person]` (plan_lint looks for it). Each idea names who or what
   acts, the cue, and the visible result. Score each 0-3 on: *instant* (a child gets it at a glance), *story* (something changes: a
   start, a turn, a payoff), *life* (someone or something reacts: a jump, a wag, a glance, a smile), *new* (not a person
-  standing and doing the plain action). Write the scores and pick the highest total; say why in one line.
+  standing and doing the plain action), *sense* (every actor does what it would really do, for a reason a child
+  knows: an animal acts like that animal, a thing is used for what it is for; 0 = it makes no sense in real life).
+  Write `Scores: instant N, story N, life N, new N, sense N = total` for each, then `**Pick: idea N**` (the highest
+  total, sense at least 2; plan_lint checks both). A fresh judge then scores your three ideas without your scores; if
+  it rates another idea 2 or more higher, or your pick low on sense, the plan comes back to you.
 - **Payoff:** a line `Payoff: <second>: <what happens>`: the moment the meaning lands (the bus finally comes and he
   jumps; the light comes on and the cat blinks). Something reacts to it, 0.15-0.55 s after it, and the result stays on
   screen at least 0.4 s inside the loop.
@@ -110,5 +114,6 @@ with `kit_try` (`mark('aim', point)` shows how far a reach falls short; `snap` a
 - Name every helper in plan.md's Imports line with its file (`smooth`, `clamp01` from `../pieces/util.js`).
 
 ## Before you commit
-`plan_lint` (`node scripts/plan-lint.mjs <plan.md>`): 0 errors; fix each warning or say in plan.md why it is fine.
+`plan_lint` (`node scripts/plan-lint.mjs <plan.md>`): 0 errors. Every warning is fixed, or answered in a section
+`## Lint notes` with a line `- <rule>: <why it is fine here>` (an unanswered warning is an error).
 `plan_check`: no FAIL, no TOO FAR, no snap, no fault you have not explained. Copy its Goals line into the report.
