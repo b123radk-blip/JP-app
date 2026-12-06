@@ -1,0 +1,32 @@
+[
+ {
+  "goal": "identity",
+  "probe": "What is this object?",
+  "choices": [
+   "a shirt",
+   "a dress",
+   "a flag",
+   "a towel"
+  ],
+  "answer": "a shirt",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ],
+  "view": "spin"
+ },
+ {
+  "goal": "tell",
+  "probe": "Does it have two short sleeves at the top?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.05,
+  "view": "card",
+  "state": "plain"
+ }
+]

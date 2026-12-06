@@ -17,6 +17,7 @@ const arg = (k, d = null) => { const i = process.argv.indexOf(k); return i > 0 &
 const name = process.argv[2];
 if (!name || name.startsWith('--')) { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n')); process.exit(2); }
 const card = arg('--card', 'w1523940'), yaw = Number(arg('--yaw', 0)), budget = Number(arg('--budget', 4));
+// sizes within 25%, or 0.008u (1.5 cm real) for very thin things: an envelope 0.003u deep can't be held to 0.0008u
 const size = arg('--size') ? arg('--size').split(/[\s,]+/).map(Number) : null;
 const OUT = arg('--out', `.cache/object/${name}`); mkdirSync(OUT, { recursive: true });
 let opts = {};
@@ -139,7 +140,7 @@ async function measureAll(page, errors) {
     fail(value >= lo && value <= hi, `state ${key} within [${lo},${hi}]u`,
       `${value}u (adjust the moving part or its pivot; preserve fixed supports)`);
   }
-  if (size && !bounds) ['length', 'height', 'depth'].forEach((k, i) => { const got = [m.len, m.h, m.d][i], want = size[i]; if (want > 0) fail(Math.abs(got - want) <= 0.25 * want, `${k} about ${want}u`, `${got}u${Math.abs(got - want) > 0.25 * want ? (got > 0 ? ` (scale that axis by ${(want / got).toFixed(2)})` : ' (nothing there)') : ''}`); });
+  if (size && !bounds) ['length', 'height', 'depth'].forEach((k, i) => { const got = [m.len, m.h, m.d][i], want = size[i], tol = Math.max(0.25 * want, 0.008); if (want > 0) fail(Math.abs(got - want) <= tol, `${k} about ${want}u`, `${got}u${Math.abs(got - want) > tol ? (got > 0 ? ` (scale that axis by ${(want / got).toFixed(2)})` : ' (nothing there)') : ''}`); });
   fail(Math.abs(m.bottom) <= 0.01, 'rests on y = 0', `bottom at ${m.bottom}u${Math.abs(m.bottom) > 0.01 ? ` (move everything by ${-m.bottom}u in y)` : ''}`);
   if (!bounds) fail(Math.abs(m.cx) <= 0.03 && Math.abs(m.cz) <= 0.03, 'centred on its origin (x and z)', `middle at x ${m.cx}u, z ${m.cz}u`);
   fail(m.meshes <= budget, `draw calls at most ${budget}`, `${m.meshes}${m.meshes > budget ? ' (merge parts of one material: solidProp([[geometry, colour], ...]) is one mesh)' : ''}`);
