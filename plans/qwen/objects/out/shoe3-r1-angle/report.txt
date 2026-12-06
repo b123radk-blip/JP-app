@@ -1,0 +1,3 @@
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  PASS its laces show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/shoe3-r1-angle/probe-1.png)
