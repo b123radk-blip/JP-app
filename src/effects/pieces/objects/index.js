@@ -5,3 +5,4 @@
 // with scripts/object-check.mjs and picture questions; seen alone with the scene type `object-view`.
 // The watcher adds one import line per object task below.
 export const OBJECTS = {};
+import shoe from './shoe.js'; OBJECTS['shoe'] = shoe;
