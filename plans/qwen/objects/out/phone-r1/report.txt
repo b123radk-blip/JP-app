@@ -1,0 +1,4 @@
+## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as a phone: answered "a phone" all 2 times, choices shuffled (plans/qwen/objects/out/phone-r1/probe-1.png)
+  PASS its tell shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/phone-r1/probe-2.png)
