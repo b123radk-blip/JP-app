@@ -1,0 +1,157 @@
+[
+ {
+  "goal": "the learner sees the girl before the water",
+  "visible": "gal2",
+  "min": 85,
+  "t": [
+   0,
+   1.4
+  ]
+ },
+ {
+  "goal": "the learner sees the girl while the water is on her",
+  "visible": "gal2",
+  "min": 60,
+  "t": [
+   2,
+   4.4
+  ]
+ },
+ {
+  "goal": "the learner sees the kanji",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "the water shows big over her",
+  "big": "water",
+  "min": 6,
+  "t": [
+   2,
+   4.4
+  ]
+ },
+ {
+  "goal": "she pushes the valve up",
+  "moves": "knob",
+  "min": 0.03,
+  "dir": "up",
+  "t": [
+   1.3,
+   1.7
+  ]
+ },
+ {
+  "goal": "her left hand holds the valve as she pushes it",
+  "touches": "knob",
+  "by": "gal2 left hand",
+  "within": 0.015,
+  "t": [
+   1.35,
+   1.7
+  ]
+ },
+ {
+  "goal": "nothing passes into the girl (a hand never inside a prop)",
+  "clear": "gal2"
+ },
+ {
+  "goal": "the water comes down over her head and body",
+  "offset": "water",
+  "from": "gal2 head (middle)",
+  "x": [
+   -0.3,
+   0.3
+  ],
+  "y": [
+   -0.7,
+   0.15
+  ],
+  "z": [
+   -0.3,
+   0.3
+  ],
+  "t": [
+   1.9,
+   4.4
+  ]
+ },
+ {
+  "goal": "she flinches back from the cold water",
+  "moves": "gal2 hips",
+  "min": 0.02,
+  "dir": "away",
+  "t": [
+   1.8,
+   2.3
+  ]
+ },
+ {
+  "goal": "her right hand comes up under the water",
+  "point": "gal2 right hand",
+  "near": "gal2 chest",
+  "within": 0.2,
+  "t": [
+   2.4,
+   3.1
+  ]
+ },
+ {
+  "goal": "she closes the valve again",
+  "moves": "knob",
+  "min": 0.03,
+  "dir": "down",
+  "t": [
+   3.9,
+   4.45
+  ]
+ },
+ {
+  "goal": "the puddle is at her feet",
+  "offset": "puddle",
+  "from": "gal2 hips",
+  "x": [
+   -0.3,
+   0.3
+  ],
+  "y": [
+   -0.35,
+   -0.1
+  ],
+  "t": [
+   2.4,
+   4.4
+  ]
+ },
+ {
+  "goal": "reads as water being poured over herself",
+  "probe": "What is the person doing?",
+  "choices": [
+   "standing under water that pours down over her",
+   "washing a car",
+   "watering a plant",
+   "cooking soup"
+  ],
+  "answer": "standing under water that pours down over her",
+  "t": [
+   3,
+   3.2
+  ]
+ },
+ {
+  "goal": "the payoff strip: the water arrives over her",
+  "probe": "What changes from picture 1 to picture 3?",
+  "choices": [
+   "water starts pouring down over her",
+   "she puts on a hat",
+   "she sits down",
+   "a plant gets watered"
+  ],
+  "answer": "water starts pouring down over her",
+  "t": [
+   1,
+   3,
+   4.3
+  ]
+ }
+]
