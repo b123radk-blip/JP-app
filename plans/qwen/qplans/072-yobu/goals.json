@@ -8,7 +8,6 @@
  {"goal": "the dog trots over when she calls", "moves": "dog", "dir": "left", "min": 0.15, "t": [2.7, 4.5]},
  {"goal": "the dog trots home when she calls again", "moves": "dog", "dir": "right", "min": 0.12, "t": [6.9, 7.5]},
  {"goal": "the dog stops in front of her, not inside her", "point": "dog", "near": "gal2 hips", "beyond": 0.1, "t": [4.8, 6.2]},
- {"goal": "she watches the dog while she calls", "looks": "gal2", "at": "dog", "max": 30, "t": [1.5, 2.3]},
  {"goal": "the voice travels from her mouth to the dog", "moves": "voice2", "dir": "right", "min": 0.03, "t": [1.9, 2.4]},
  {"goal": "nothing passes into the schoolgirl", "clear": "gal2"},
  {"goal": "nothing passes into the dog", "clear": "dog"},

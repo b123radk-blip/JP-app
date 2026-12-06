@@ -188,13 +188,14 @@ step(t) {
 ## Goals and checks (Stage 3 — taken from the checked layout)
 
 - The goals are in `plans/qwen/qplans/072-yobu/goals.json`; the checked layout is
-  `plans/qwen/qplans/072-yobu/layout.json`. `plan_lint` gives **0 errors, 0 warnings**, and `plan_check` gives
-  **20 of 20 PASS, no fault at any moment, no snap**, and every reach OK (0.24 / 0.23 / 0.24 / 0.20u against a
-  0.23u arm). The numbers the goals were taken from:
+  `plans/qwen/qplans/072-yobu/layout.json`. `plan_lint` gives **0 errors, 1 warning** (the `looks` one, explained
+  below — the look is in the layout, not in goals.json), and `plan_check` gives **19 of 19 PASS, no fault at any
+  moment, no snap**, and every reach OK (0.22u against a 0.23u arm). The numbers the goals were taken from:
   - the dog shows **73%** of the kanji (goal ≥ 10); the burst **7%** at t+4.75 (goal ≥ 5 at s 0.20 — s 0.14 showed
     only 3% and failed);
-  - her face is **25°** off the dog while she calls (goal ≤ 30°; the layout's look is the point `[1.02, 0.30, 0.02]`,
-    the dog's body at its spot);
+  - her face is **25°** off the dog while she calls (measured with `node scripts/motion.mjs w1266440
+    --recipe <layout effect> --goals <a file holding only the looks goal> --loop 8` — see the `looks` note below;
+    the layout's look is the point `[1.02, 0.30, 0.02]`, the dog's body at its spot);
   - the dog trots **0.20u left** on the first call and **0.19u right** on the second (goals ≥ 0.15 / 0.12); it waits
     **0u** while she gets ready (goal ≤ 0.03); it stops **0.24u** from her hips (goal ≥ 0.1);
   - the voice arc travels **0.03u right** in its window (goal ≥ 0.03); she is 100% visible, the dog 100%, the word
@@ -203,9 +204,19 @@ step(t) {
 - After every change while building: `check_goals` with card w1266440, goals `plans/qwen/qplans/072-yobu/goals.json`,
   loop 8.
 - The `moves` goals are the two trots (`dir left` = towards the kanji, `dir right` = away) and the arc drift;
-  `still` is the dog waiting at its spot; `looks` is her watching the dog while she calls — the layout's look is the
-  one long window 0.4–7.4, and the goal window 1.5–2.3 sits well inside it (the blockout eases a look in and out over
-  its `ramp` of 0.4 s, so a goal that runs to the edge of a window measures a head that is already turning back).
+  `still` is the dog waiting at its spot.
+- **No `looks` goal in goals.json — do not add one.** The look itself is required (she watches the dog from the first
+  call to the last) and it is in the **layout**: `"looks": [{ "at": [1.02, 0.30, 0.02], "t": [0.4, 7.4] }]`, the one
+  long window. `scripts/lib/goals.mjs` — which every `inspect.mjs` / `plan_check` run judges goals.json with, and which
+  knows only `point + near`, `offset + from`, `visible`, `big`, `faces`, `rests`, `count`, `fits` and `clear` — calls a
+  `looks` goal an *unknown goal* and FAILs it at every moment, although `scripts/lib/motion.mjs` measures it fine
+  (`gal2's face is up to 25° off dog (needs ≤ 30°)` at t+1.5–2.3; the head turns 53° toward the dog at t+0.2–0.8 and
+  back at t+7–7.53 in the beat timeline). Those are library files no agent may change, so the watching stays where it
+  can be checked: the layout's `looks`, the beat timeline's `gal2 head` line, and the body rules (`joints move as a
+  body can`, `alive`). This is why `plan_lint`'s warning `no looks goal` is expected here and left standing. While
+  building, run `node scripts/motion.mjs w1266440 --goals <goals.json> --loop 8` and read the `gal2 head` line: the
+  head must be toward the dog from about t+0.8 to about t+7, not frozen and not snapping (four overlapping look
+  windows did snap; the one long one does not).
   The burst's `big` window 4.75–5.05 is where its pop is full size (rises 4.6–4.72, falls 5.08–5.25); a smaller burst
   (s 0.14) showed only 3% of the kanji and failed the min 5 — s 0.20 shows about 8% (as plan 071's did).
 - If `clear: gal2` or `clear: dog` complains, `measure` the two at the failing moment (`what: "gal2 hips,dog"`) and
