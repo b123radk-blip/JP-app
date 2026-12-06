@@ -224,5 +224,22 @@
   "opts": {
    "on": 1
   }
+ },
+ "umbrella": {
+  "what": "an open umbrella standing upright, canopy up; opts.closed 0..1 furls it shut around the shaft",
+  "size": [
+   0.53,
+   0.477,
+   0.53
+  ],
+  "real": [
+   1,
+   0.9,
+   1
+  ],
+  "k": 1,
+  "opts": {
+   "closed": 1
+  }
  }
 }
