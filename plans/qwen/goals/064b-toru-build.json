@@ -1,0 +1,23 @@
+[
+  {"goal": "the camera she holds to her eye shows big", "big": "camera", "min": 5, "t": [1.9, 3.2]},
+  {"goal": "and it still shows while she holds the aim", "big": "camera", "min": 6, "t": [3.8, 5.7]},
+  {"goal": "the dog being photographed shows big", "big": "dog", "min": 10},
+  {"goal": "the learner sees the woman", "visible": "gal3", "min": 82},
+  {"goal": "the learner sees the dog", "visible": "dog", "min": 70},
+  {"goal": "the learner sees the word", "visible": "kanji", "min": 95},
+  {"goal": "the camera swings round to aim at the dog", "moves": "camera", "min": 0.08, "t": [0.9, 1.7]},
+  {"goal": "she turns to the dog to aim at it", "turns": "gal3", "min": 30, "t": [0.9, 1.7]},
+  {"goal": "her right hand takes the camera off her chest first", "touches": "camera", "by": "gal3 right hand", "within": 0.02, "t": [1.3, 1.8]},
+  {"goal": "her right hand holds the camera by its side at her eye", "touches": "camera", "by": "gal3 right hand", "within": 0.02, "t": [1.9, 3.0]},
+  {"goal": "her left hand cups it from under too", "touches": "camera", "by": "gal3 left hand", "within": 0.02, "t": [2.2, 5.6]},
+  {"goal": "the camera is at her eye, not out in the air", "point": "gal3 head (middle)", "near": "camera", "within": 0.24, "t": [1.9, 5.7]},
+  {"goal": "the camera stays steady while she aims and holds it", "still": "camera", "max": 0.02, "maxTurn": 4, "t": [3.4, 5.7]},
+  {"goal": "the dog holds still for the photograph", "still": "dog", "max": 0.01, "maxTurn": 3, "t": [1.9, 3.0]},
+  {"goal": "the dog turns to look at her, pleased", "turns": "dog", "min": 30, "t": [3.8, 4.6]},
+  {"goal": "the flash pops at the lens", "point": "flash", "near": "camera", "within": 0.2, "t": [3.3, 3.7]},
+  {"goal": "the photo of the dog shows big", "big": "photo", "min": 6, "t": [4.0, 6.3]},
+  {"goal": "the learner sees the photo", "visible": "photo", "min": 55, "t": [4.0, 6.3]},
+  {"goal": "the photo rises a little while she looks at it", "moves": "photo", "dir": "up", "min": 0.05, "t": [3.7, 5.0]},
+  {"goal": "nothing passes through the dog", "clear": "dog"},
+  {"goal": "she never leaves her spot: her hips stay where she stands", "point": "gal3 hips", "near": [0.80, 0.28, -0.02], "within": 0.12}
+]
