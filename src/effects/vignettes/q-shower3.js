@@ -51,14 +51,15 @@ function shower3(ctx, spec, stage) {
       const hop = (0.025 * sh + 0.012 * bump(v, 2.9, 0.4) + 0.012 * bump(v, 5.6, 0.4)) * u;
       lookW.copy(lookL); group.localToWorld(lookW);
       who.pose('Idle', t);
-      who.group.position.set(X(0.47), floor + hop, 0.05 * u);               // feet at x 0.47, z 0.05, turned 30°
-      who.group.rotation.y = 30 * DEG;
+      who.group.position.set(X(0.47), floor + hop, 0.05 * u);               // feet at x 0.47, z 0.05, turned 6°
+      who.group.rotation.y = 6 * DEG;
       who.alive(v, { loop, look: lookW, lookK: inOut(v, 0.8, 0.4, 1.7, 0.3), seed: 1 });
       who.turn('Torso', 0.12 * sh, 0, 0);                                   // the flinch: shoulders hunch
       who.turn('Head', 0.1 * sh - 0.15 * k2, 0, 0);                         // head tucks at the cold, tips back while enjoying it
-      // 0.8-3.5 both hands rise toward the head; a little wider and higher while she enjoys it (2.6-3.5)
-      who.handTo('R', W(0.36 - 0.06 * k2, 0.8 + 0.05 * k2, 0.09, vR), k1);
-      who.handTo('L', W(0.6 + 0.06 * k2, 0.8 + 0.05 * k2, 0.1, vL), k1);
+      // 0.8-3.5 both hands rise toward the head, wide of her face so the water and her eyes stay clear; a little wider
+      // and higher while she enjoys it (2.6-3.5)
+      who.handTo('R', W(0.3 - 0.06 * k2, 0.86 + 0.05 * k2, 0.09, vR), k1);
+      who.handTo('L', W(0.68 + 0.06 * k2, 0.86 + 0.05 * k2, 0.1, vL), k1);
       // 3.5-4.7 she washes her hair: hands at her head sides, elbows out, small scrub circles
       const k3 = inOut(v, 3.5, 0.4, 4.3, 0.4), sc = 0.01 * k3;
       who.handTo('R', W(0.42 + Math.sin(v * 8) * sc, 0.72 + Math.cos(v * 8) * sc, 0, vR), k3, { out: 0.9, down: 0.5 });
