@@ -111,13 +111,14 @@ const fixPrompt = (name, round, why, plan = '') => `Read plans/qwen/README.md (y
 const planTaskPrompt = (name) => `Read plans/qwen/README.md (your standing rules), then the skill plan-a-card (how to plan, the checks, and the kit facts plans got wrong before), then the task plans/qwen/queue/${name}, and do exactly what it says: you are the planner this time, not the builder. Write no scene code. Work in the skill's four stages (story and beats; layout checked with the tool plan_check; goals from the checked numbers; code notes), each checked before the next. Try any kit call you are unsure of with the tool kit_try. Before you commit, the tool plan_lint must show 0 errors and plan_check no FAIL, no TOO FAR reach, no snap. Finish with the files the task asks for, committed. Do not push.\n`;
 const planFixPrompt = (name, why) => `Round 2 of the planning task plans/qwen/queue/${name} (read it again; the skill plan-a-card too). The watcher checked your files and found these problems:\n\n${why}\n\nFix the plan, goals and layout (all three must keep agreeing), run plan-lint and plan-check again until plan-lint shows 0 errors and plan-check no FAIL, update your report, and commit. Write no scene code. Do not push.\n`;
 // files a blind task may not open: each "Blind:" pattern (a regular expression) against every path or command Qwen used
-function peeks(sd, plan) {
+function peeks(sd, plan, own = '') {
   const pats = (plan.match(/^Blind:\s*(.+)$/m)?.[1] ?? '').split(/\s*,\s*/).filter(Boolean).map((x) => new RegExp(x));
   if (!pats.length || !existsSync(sd)) return [];
   const hits = new Set();
   for (const f of readdirSync(sd).filter((x) => x.endsWith('.jsonl'))) for (const l of readFileSync(`${sd}/${f}`, 'utf8').split(/\r?\n/)) {
     let r; try { r = JSON.parse(l); } catch { continue; }
-    for (const c of r?.message?.content ?? []) if (c?.type === 'toolCall') { const a = JSON.stringify(c.arguments ?? {}); for (const p of pats) { const m = a.match(p); if (m) hits.add(m[0]); } }
+    // writing its own files, its own report and a `git log --oneline` after its commit are not peeks
+    for (const c of r?.message?.content ?? []) if (c?.type === 'toolCall' && !/^(write|edit)$/i.test(c.name ?? '')) { const a = JSON.stringify(c.arguments ?? {}).replace(/git (log --oneline( -\d+)?|show --stat[^&;|"]*HEAD)/g, '').replace(new RegExp(`plans/qwen/done/${own}`, 'g'), '').replace(/git add [^&;|"]*/g, ''); for (const p of pats) { const m = a.match(p); if (m) hits.add(m[0]); } }
   }
   return [...hits];
 }
@@ -134,10 +135,12 @@ async function planTask(name, plan, M, t0, base, rec, say) {
   if (!existsSync(`${D}/${name}`)) writeFileSync(`${D}/${name}`, `# NOT DONE (written by qwen-watch)\n\npi ended (${status}) after ${mins(r.ms)} min without a report. Last lines of its output:\n\n\`\`\`\n${tail(r.out, 40)}\n\`\`\`\n`);
   commitLeftovers(`Qwen (${M.name}): ${name}: planning pi log and anything left uncommitted`);
   const g = guard(name, base); if (g) say(`Watcher: ${g}.`);
-  const seen = peeks(r.sd, plan); say(seen.length ? `Watcher: BLIND BROKEN: Qwen opened ${seen.join(', ')}` : 'Watcher: blind kept (no forbidden file opened)');
+  const seen = peeks(r.sd, plan, name); say(seen.length ? `Watcher: BLIND BROKEN: Qwen opened ${seen.join(', ')}` : 'Watcher: blind kept (no forbidden file opened)');
   // the outputs: each "Out:" path must exist (and parse, for .json); then plan-check on the layout with the goals
-  const outs = (plan.match(/^Out:\s*(.+)$/m)?.[1] ?? '').split(/\s*,\s*/).filter(Boolean), missing = [];
-  for (const f of outs) { if (!existsSync(f)) { missing.push(`${f} (missing)`); continue; } if (f.endsWith('.json')) { try { JSON.parse(readFileSync(f, 'utf8')); } catch (e) { missing.push(`${f} (not JSON: ${e.message})`); } } }
+  const outs = (plan.match(/^Out:\s*(.+)$/m)?.[1] ?? '').split(/\s*,\s*/).filter(Boolean);
+  let missing = [];
+  const findMissing = () => { missing = []; for (const f of outs) { if (!existsSync(f)) { missing.push(`${f} (missing)`); continue; } if (f.endsWith('.json')) { try { JSON.parse(readFileSync(f, 'utf8')); } catch (e) { missing.push(`${f} (not JSON: ${e.message})`); } } } };
+  findMissing();
   say(missing.length ? `Watcher: outputs wrong: ${missing.join('; ')}` : `Watcher: outputs there: ${outs.join(', ')}`);
   const card = plan.match(/^Card:\s*(\S+)/m)?.[1], lay = outs.find((f) => /layout/.test(f) && f.endsWith('.json')), gl = outs.find((f) => /goals/.test(f) && f.endsWith('.json'));
   const md = outs.find((f) => f.endsWith('.md'));
@@ -165,13 +168,16 @@ async function planTask(name, plan, M, t0, base, rec, say) {
   };
   let probs = await verify();
   // faults the layout shows go to the fix round too, but only goal FAILs, lint ERRORs and a broken check need Opus after it
-  if ((probs.length || faults.length) && !missing.length && !process.env.QWEN_PLAN_ONE_ROUND) {
-    say(`## Round 2: Qwen fixes ${probs.length + faults.length} problem${probs.length + faults.length > 1 ? 's' : ''}`);
-    r = await runPi(name, 2, planFixPrompt(name, [...probs, ...faults].join("\n")), M.first, M);
+  // a missing output (round 1 ran out of time) gets the same one extra round: finish the files first
+  if ((probs.length || faults.length || missing.length) && !process.env.QWEN_PLAN_ONE_ROUND) {
+    const all = [...missing.map((m) => `output ${m}: write it (round 1 ran out of time; read what you already wrote and finish, don't start over)`), ...probs, ...faults];
+    say(`## Round 2: Qwen fixes ${all.length} problem${all.length > 1 ? 's' : ''}`);
+    r = await runPi(name, 2, planFixPrompt(name, all.join("\n")), M.first, M);
     rec.push(`pi round 2 (${M.name}): ${r.timedOut ? 'timed out' : r.code ?? r.signal ?? r.error} after ${mins(r.ms)} min.`);
     commitLeftovers(`Qwen (${M.name}): ${name}: planning round 2 and anything left uncommitted`);
     const g2 = guard(name, base); if (g2) say(`Watcher: ${g2}.`);
-    const seen2 = peeks(r.sd, plan); if (seen2.length) { seen.push(...seen2); say(`Watcher: BLIND BROKEN in round 2: ${seen2.join(', ')}`); }
+    const seen2 = peeks(r.sd, plan, name); if (seen2.length) { seen.push(...seen2); say(`Watcher: BLIND BROKEN in round 2: ${seen2.join(', ')}`); }
+    findMissing(); if (missing.length) say(`Watcher: outputs still wrong: ${missing.join('; ')}`);
     probs = await verify();
   }
   if (probs.length) return `NEEDS OPUS: ${probs.length} problem${probs.length > 1 ? 's' : ''} left (plan-check / plan-lint)`;
