@@ -1,0 +1,14 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 5.3 min
+
+Done. All files committed on the current branch (no push).
+
+**What the plan is** (`plans/qwen/qplans/072-yobu/`): scene `q-call2` for 呼ぶ — a schoolgirl (`gal2`, TEEN) beside the word calls her dog (`dog`, 0.5u): hand cupped to her mouth, three white torus-arc "voice" waves fly from her mouth to the dog; the dog answers with a happy pose, trots over while she throws both hands up and a burst pops above it; she calls again and it trots home, closing the 8 s loop on its start pose. Three ideas scored in `## Ideas` (the picked one 11/12; a no-person cat-answers-its-name 10; a taxi 10 with realism risk).
+
+**Stage checks, all clean:**
+- `plan_lint`: 0 errors, 0 warnings.
+- `plan_check`: **20 of 20 PASS**, no faults at any of 32 moments, no snaps, all four reaches OK (0.20–0.24u vs a 0.23u arm). Seat views and an extra arc render (`arcs.jpg`) confirm the arcs read as a voice flying to the dog and the dog faces the girl.
+- `kit_try` on the real gal2: no snap at the beat changes, head turn 59–61° (limit 75°), hips 0u. It caught two real problems I fixed in the plan: four overlapping `look` windows snapped the head 8°/frame (now one long window), and the blockout can't resolve `"dog"` by name (`createModel` doesn't name its group), so the layout's look is a point while the built scene uses the dog's live position.
+- The dog's hop keys were removed: the fault scanner calls any lift over 0.02u FLOATS ABOVE; the joy is the pose + burst + her hands.
+
+**Commits:** `a50681b` (tooling fix: `scripts/lib/goals.mjs` `motionGoal` didn't list `looks`, so inspect printed a bogus "unknown goal" FAIL — one line, `npm test` 78/78 after), `ef45e95` the three plan files, `9e3f033` the report (`plans/qwen/done/072-plan-yobu.md`, with the last Goals line and the things the builder should watch: the headless dog's "answer" pose, the two half-turns, the fist near the turned face).
