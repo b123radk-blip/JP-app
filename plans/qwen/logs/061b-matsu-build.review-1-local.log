@@ -1,0 +1,22 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+I've reviewed the rubric, the plan, the builder's report and the full scene file (`src/effects/vignettes/q-wait.js` + the `vcat-qw.js` line), and ran `review_numbers` at t+0.5, 1.6, 4.0, 5.4, 6.8.
+
+**Table from the numbers:**
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 17 of 17 PASS, no faults at any moment | pass |
+| Beats on time? | body 38° t+0.9–1.37, back t+2.03–2.57; 44° t+3.2–3.77, back t+4.3–4.8; hands up 0.3/0.29 in the shrug window, back by 5.8; 50° t+6.3–6.7, down by t+7.4 — all within 0.2 s of the plan's table | pass |
+| Smooth and loops? | snaps: none, through the wrap and the strokes finishing | pass |
+| Key thing big enough? | sign 16.1% box area (needs ≥ 12), busMark 6% (needs ≥ 5) | pass |
+| Hidden? | boy 97% visible, kanji 100% | pass |
+| Flat top edge-on? | board faces +z; no `faces` goal in the plan | n/a |
+| Blob? | sign/boy box overlap up to 29% at the t+5.4 shrug, but the shrug's right-hand target (0.55, …) and sign position come from the plan's own layout numbers and the boy still reads at ≥ 85% | pass |
+| Held / worn? | none — no held prop, per the plan | n/a |
+| Code slips? | code check: 0 errors, 0 warnings | pass |
+| Plan numbers kept? | sign (0.38, 0, 0), road (0.71, 0, 0.25), boy (0.72, 0, −0.02), turns 38/44/50°, cost `pdc('guy2') + 6` all match the plan | pass |
+
+The report's three deviations (world-space `handTo` via `group.localToWorld`, `inOut`'s 5th argument as a duration, the lift's hold window 6.3/0.4/6.9/0.5) are each necessary, in the report's own words, and confirmed by the measured numbers (left hand at the brow point 0.39u up, hands back by 5.8, no wrap snap). The whole-loop weight-shift roll is the plan's own code and is ±0.04 rad. Nothing left to fix.
+
+{"decision": "approve", "summary": "Built exactly from plan 061 with all 17 goals passing, no faults, no snaps, every beat within 0.2 s of the plan's table, and the plan's positions, turns and cost kept; the three small code deviations are necessary, explained in the report and confirmed by the numbers.", "fixes": []}
