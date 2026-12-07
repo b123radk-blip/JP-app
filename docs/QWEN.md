@@ -129,3 +129,13 @@ scale that shows it at real size: 1 for new objects; bus2 7.57, shoe3 0.44). pla
 errors when a layout places a library object off its `k` by more than 20%, or a new object's size is off its real size,
 unless its objects.json entry has `scaleWhy`. Too big for the frame is staged, not shrunk. Small things get `Show: k`
 (object-check `--show`, and the picture questions): drawn bigger in the pictures only.
+
+## Read it back (2026-12-07)
+Many misses came from the brief's words, not the building ("two hands" on a clock gave human hands). `node
+scripts/read-back.mjs <object task.md> --model basalt`: a fresh model reads only the brief (no files, no code) and says
+back what it would build, which answer each picture question should get, and every place the words could mean two
+visibly different things; a second fresh session checks the read-back holds every must-have. Exit 1 (BRIEF UNCLEAR) on
+any unclear item, a question it would answer differently from the probe file, or a must-have left out. Queue file
+`Task: readback` with `Brief: <task file>` lines reads a whole batch back before it is built (nothing is built; report
+in plans/qwen/done/); an object task with `Readback: on` reads itself back first and stops as NOT DONE "brief unclear"
+before any building. Task 135 calibrates it on 6 briefs that went wrong and 6 that went right.

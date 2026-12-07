@@ -204,6 +204,19 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
   const verifyArgs = ['scripts/object-verify.mjs', `${Q}/${name}`];
   const preflight = await run(process.execPath, [...verifyArgs, '--lint'], { ms: 30000 });
   if (preflight.code !== 0) return `NOT DONE: fix the object task: ${tail(preflight.out, 4)}`;
+  // read it back: a fresh model says what the brief makes it picture; words with two readings stop the task before
+  // any building (scripts/read-back.mjs; only with a line "Readback: on" until it is calibrated; a read-back that can't
+  // run only gets noted)
+  if (/^Readback:\s*on\b/mi.test(plan)) {
+    const rbk = await run(process.execPath, ['scripts/read-back.mjs', `${Q}/${name}`, '--model', M.name, '--out', `plans/qwen/objects/out/${obj}-readback`], { ms: 12 * 60000 });
+    if (/not answering/.test(rbk.out)) return SERVER_DOWN;
+    say(`Read back: ${rbk.code === 0 ? 'clear' : rbk.code === 1 ? 'BRIEF UNCLEAR' : `could not run (${tail(rbk.out, 1)})`}`);
+    rec.push('```', rbk.out.trim(), '```');
+    if (rbk.code === 1) {
+      mkdirSync(D, { recursive: true }); writeFileSync(`${D}/${name}`, `# BRIEF UNCLEAR (written by qwen-watch)\n\nNothing was built: a fresh model read the brief back and found words with two readings. Fix the brief and requeue.\n\n\`\`\`\n${rbk.out.trim()}\n\`\`\`\n`);
+      return `NOT DONE: brief unclear (${rbk.out.split(/\r?\n/).filter((l) => /^\s+FAIL /.test(l)).length} items; read-back in plans/qwen/objects/out/${obj}-readback)`;
+    }
+  }
   const file = `src/effects/pieces/objects/${obj}.js`, idx = 'src/effects/pieces/objects/index.js', fn = `obj_${obj.replace(/-/g, '_')}`;
   if (!existsSync(file)) {
     writeFileSync(file, `// ${obj}: made by the object task ${name} (replace this stub)\nimport * as THREE from 'three';\nimport { solidProp } from '../kit-rig.js';\nimport { G } from '../shape-kit.js';\nimport { S, P, decal } from '../object-parts.js';\n\nexport default function build(u, opts = {}) {\n  return solidProp([[G.box(0.3 * u, 0.1 * u, 0.1 * u, 0, 0.05 * u, 0), 0x888888]]);\n}\n`);
@@ -443,7 +456,7 @@ const checkText = (c) => [c.testOk ? 'npm test: passed' : `npm test FAILED:\n\`\
   c.goalsOk == null ? '' : `${c.goalsLine}\n${c.goalLines.join('\n')}${c.inspectTail ? `\n\`\`\`\n${c.inspectTail}\n\`\`\`` : ''}`].filter(Boolean).join('\n\n');
 
 // files neither agent may change: the plan, its goals, and the measuring code
-const PROTECTED = (name) => [`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/lib/realism.mjs', 'scripts/lib/body.mjs', 'plans/qwen/verbs/sweep.json', 'plans/qwen/verbs/index.json', ...['hand-over', 'wear-face', 'wear-head', 'unlock-open', 'leap', 'eat-drink'].map((v) => `plans/qwen/verbs/${v}.json`), 'scripts/plan-lint.mjs', 'scripts/lib/plan-lint.mjs', 'scripts/plan-check.mjs', 'scripts/kit-try.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts', 'scripts/probe.mjs', 'scripts/object-check.mjs', 'scripts/object-verify.mjs', 'scripts/lib/object-probes.mjs', 'scripts/lib/object-review-io.mjs', 'scripts/pi/skills/make-an-object/SKILL.md', 'scripts/describe-object.mjs', 'src/effects/pieces/objects/library.json', 'scripts/lib/object-lint.mjs', 'src/effects/pieces/object-parts.js', 'src/effects/pieces/shape-kit.js', 'src/effects/vignettes/object-view.js', ...(existsSync(`${Q}/${name}`) ? [readFileSync(`${Q}/${name}`, 'utf8').match(/^Probe:\s*(\S+\.json)\s*$/m)?.[1]].filter(Boolean) : [])];
+const PROTECTED = (name) => [`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/lib/realism.mjs', 'scripts/lib/body.mjs', 'plans/qwen/verbs/sweep.json', 'plans/qwen/verbs/index.json', ...['hand-over', 'wear-face', 'wear-head', 'unlock-open', 'leap', 'eat-drink'].map((v) => `plans/qwen/verbs/${v}.json`), 'scripts/plan-lint.mjs', 'scripts/lib/plan-lint.mjs', 'scripts/plan-check.mjs', 'scripts/kit-try.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts', 'scripts/probe.mjs', 'scripts/object-check.mjs', 'scripts/object-verify.mjs', 'scripts/lib/object-probes.mjs', 'scripts/lib/object-review-io.mjs', 'scripts/pi/skills/make-an-object/SKILL.md', 'scripts/describe-object.mjs', 'scripts/read-back.mjs', 'src/effects/pieces/objects/library.json', 'scripts/lib/object-lint.mjs', 'src/effects/pieces/object-parts.js', 'src/effects/pieces/shape-kit.js', 'src/effects/vignettes/object-view.js', ...(existsSync(`${Q}/${name}`) ? [readFileSync(`${Q}/${name}`, 'utf8').match(/^Probe:\s*(\S+\.json)\s*$/m)?.[1]].filter(Boolean) : [])];
 function guard(name, base) {
   const changed = PROTECTED(name).filter((f) => { try { return git(`diff --name-only ${base} -- "${f}"`) !== ''; } catch { return false; } });
   if (!changed.length) return '';
@@ -571,6 +584,24 @@ async function localReview(name, base, c, round, plan, { tag = null, model = nul
   return { ...v, who: `local ${M.name}` };
 }
 
+// "Task: readback": read every brief back before a batch is built. Lines `Brief: <object task file>`; nothing is built,
+// the report lists each brief CLEAR or BRIEF UNCLEAR with its items (fix those briefs, then queue the batch).
+async function readbackTask(name, plan, M, say) {
+  const out = [`# Read-back: ${name}`, '', `Model: ${M.name} (${M.label}). A fresh model read each brief (no code, no files) and said back what it would build.`, ''];
+  let clear = 0, total = 0;
+  for (const m of plan.matchAll(/^Brief:\s*(\S+\.md)\s*$/gm)) {
+    const f = m[1], obj = readFileSync(f, 'utf8').match(/^Object:\s*(\S+)/m)?.[1] ?? bare(f);
+    const r = await run(process.execPath, ['scripts/read-back.mjs', f, '--model', M.name, '--out', `plans/qwen/objects/out/${obj}-readback`], { ms: 12 * 60000 });
+    if (/not answering/.test(r.out)) return SERVER_DOWN;
+    total++; if (r.code === 0) clear++;
+    say(`read-back ${obj}: ${r.code === 0 ? 'clear' : r.code === 1 ? 'BRIEF UNCLEAR' : 'could not run'}`);
+    out.push(`## ${f}`, '', '```', r.code === 2 ? tail(r.out, 6) : r.out.trim(), '```', '');
+  }
+  out.splice(3, 0, `**${clear} of ${total} clear**`, '');
+  mkdirSync(D, { recursive: true }); writeFileSync(`${D}/${name}`, out.join('\n') + '\n');
+  return `READ BACK: ${clear} of ${total} clear`;
+}
+
 // "Task: probe": picture questions on built cards, no builder. Lines `Probe: <card> [scene] <probes.json>` (scene: the card
 // with that vignette type instead of its own); the report (each card's answers) is the task's done file.
 async function probeTask(name, plan, M, say) {
@@ -603,6 +634,7 @@ async function doPlan(name) {
     rec[2] = `Model: ${planModel(plan)}: ${M.error}.`; outcome = `NOT DONE: ${M.error}`;
   }
   if (!outcome && /^Task:\s*object\b/m.test(plan)) { outcome = await objectTask(name, plan, M, t0, base, rec, say); if (outcome === SERVER_DOWN) return SERVER_DOWN; ran = 1; }
+  if (!outcome && /^Task:\s*readback\b/m.test(plan)) { outcome = await readbackTask(name, plan, M, say); if (outcome === SERVER_DOWN) return SERVER_DOWN; ran = 1; }
   if (!outcome && /^Task:\s*probe\b/m.test(plan)) { outcome = await probeTask(name, plan, M, say); if (outcome === SERVER_DOWN) return SERVER_DOWN; ran = 1; }
   if (!outcome && /^Task:\s*plan\b/m.test(plan)) {
     outcome = await planTask(name, plan, M, t0, base, rec, say);
