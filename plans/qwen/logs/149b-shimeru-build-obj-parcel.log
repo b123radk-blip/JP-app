@@ -1,0 +1,15 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.6 min
+
+Done. Object built, checked, committed (not pushed).
+
+**`src/effects/pieces/objects/parcel.js`** — 4 draw calls, 1344 triangles:
+- **body**: `#c9a06a` box 0.29×0.20×0.24 on y 0; darker `#a87f4f` flap seam down the middle of the top; two red `#d03040` bands 0.035 wide standing 0.006 off the faces (one along x at z 0, one along z at x +0.125, crossing on top there); plus a pale shipping label on the front face.
+- **`knot`**: squashed ball (0.07 wide, 0.045 tall) with its bottom on the top face at the crossing, plus the bow's two 0.028 loops beside it.
+- **`tailA` / `tailB`**: 0.016×0.008×0.17 red strips along z from the knot, lying on the top then draping over the +z / -z faces.
+
+**Last check:** `VERIFY COMPLETE: geometry passed` — length 0.332u, height 0.245u, depth 0.256u, bottom 0u, middle x +0.015u z 0, 4 dc, colours `#cc9966 72.6% / #cc3333 17% / #ffffcc 10.4%` all PASS.
+
+Only measured defect fixed: the first run failed `colours that show` (2 colours, cardboard + red at 47 px). Adding the pale label took it 83/17 FAIL → 72.6/17/10.4 PASS; no other geometry changed.
+
+Left open (in the report): from the card camera (tilt 0) the knot reads above the top edge but the tails only really read from above — if the blind tell question fails, the angles file is the fix, which I deliberately did not write yet.
