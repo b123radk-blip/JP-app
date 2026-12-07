@@ -83,3 +83,46 @@ VERIFY COMPLETE: geometry passed
 Unresolved: none. The grey rose is 2.1% of the pixels (over the 1.5% floor; the rule only needs the SECOND colour at
 >= 4%, which the dark band is at 7.7%). The rose stays at the brief's size (mouth 0.033u across vs the brief's
 0.12-of-length = 0.029u).
+## Round 3 (watcher: describe-check FAIL — "a lumpy green-and-grey bump on top of the rim" in the side view)
+The blind describer saw, in the side view (down the spout axis), a green-and-grey bump over the tank rim it could not
+explain. It was the spout tip + rose: the brief's "reaching 0.95 of the height" was read literally, so the tip sat at
+0.151u while the tank rim is at 0.127u — the rose stuck out over the rim like a lump on a lid. A picture-book
+watering can (what a child means by the brief) has its spout head coming out about level with the rim, never over the
+top of the handle. Fixes, all in `watering-can-lo.js`:
+- **spout tip lowered**: length recomputed so the tip sits at 0.098u; with the rose the top of the head stays under the
+  rim (0.127u), so the side view shows only the tank — no bump. The spout is also shorter now (0.087u), which brings
+  the whole object's length back to 0.219u vs the brief's 0.239u (was 0.283u).
+- **centred**: with the shorter spout the mass moved forward, so the tank shifted back to `tankX = -0.0515u`; middle
+  x is now -0.010u (PASS, was -0.034u FAIL after the first lowering).
+- **handle strap**: the side view still showed a thin green sliver over the rim — the handle seen exactly end-on. It is
+  now a flat strap (tube 0.008u, stretched 2.2x in z), the kind of bail a real picture-book can has, so end-on it
+  reads as a strap tab rather than a mystery wire.
+- Rose lathe trimmed 1 mm so its top clears the rim.
+
+## Checks (round-3 last run of `node scripts/object-verify.mjs "plans/qwen/queue/152-object-watering-can-lo.md"`)
+```
+## Object watering-can-lo: length 0.219u (x), height 0.162u (y), depth 0.097u (z); 1 mesh (draw calls), 1176 triangles; about 53 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #339933 90%, #336633 7.9%, #999999 2.1%
+Colours from the back: #339933 89.9%, #336633 7.9%, #999999 2.2%
+  PASS has something to see: 1 meshes
+  PASS length about 0.239u: 0.219u
+  PASS height about 0.159u: 0.162u
+  PASS depth about 0.095u: 0.097u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x -0.01u, z 0u
+  PASS draw calls at most 3: 1
+  PASS triangles at most 8000: 1176
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 7.9%
+VERIFY COMPLETE: geometry passed
+```
+
+## What I see in the round-3 render
+- **card view / three-quarter / back**: green tank, band at the base, strap arch on top, spout rising to the grey rose —
+  reads as a watering can; the spout is a little shorter than before but still clearly a spout.
+- **side** (where the bump was): just the tank, the strap tab over the rim and nothing else — the spout head hides
+  behind the tank, exactly like a real can seen end-on.
+- **from above**: tank top, handle strap, spout to the rose — fine.
+
+Deviation from the brief kept: the spout head reaches the tank rim rather than 0.95 of the whole height, on the
+watcher's instruction to read the brief "the way a picture book draws it" — the literal reading put the rose over the
+rim, which the blind describer flagged as a feature a real can doesn't have.
