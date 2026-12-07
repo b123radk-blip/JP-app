@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.2 min
+
+Done — planned, checked and committed (not pushed).
+
+**Files** (`plans/qwen/qplans/132-tsukeru/`): `plan.md`, `goals.json`, `layout.json`, `objects.json`, plus the report `plans/qwen/done/132-plan-tsukeru.md`. Commits: `Qwen plans つける (task 132)`, `Qwen report: 132-plan-tsukeru`.
+
+**The scene (idea 1 of 3, picked at 14):** a woman (`gal3`, ADULT) beside a low wooden desk (`desk`, library) with a flat TV (`tv2`, library, scale 1.2) on it, its screen dark. She reaches out and presses the TV's power button with one finger (aim point (0.585, 0.46, −0.155) — measured to actually touch the surface); at 2.20 s the screen flips to `tv2`'s bright state behind a warm burst, and she takes her hand off, sways, gestures at the picture and nods. A second press at 7.0 s only returns the loop to its start. `tv2`'s `on` is a build-time option, so the plan specifies two instances (dark/bright) with a visibility flip at 2.20 and 7.00, hidden by a burst — no animated material, no editing the object.
+
+**Objects:** both reused from `library.json` (`tv2`, `desk`); nothing new for an object task.
+
+**Checks:**
+- `plan-lint`: **0 errors, 0 warnings** (the idle warning is answered by real beats — her body sway keys between the presses; the `touches` goal sits inside the reach's eased window 2.0-2.5).
+- `plan_check`: **`## Goals the layout can check: 9 of 9 PASS`**, every reach OK (0.25-0.28u against a 0.28u arm, no TOO FAR), `touches` 20/475 skin points within 0.01u, `looks` 49° worst, **no snaps**, the loop closes, all realism lines PASS.
+- One honest FAIL: plan-check's *picture* pass — `inspect.mjs … --goals … --times …` throws inside the app's own kanji reveal (`reveal.js` → `tube.js pointAt`) on this kana-only word card, so no `seat.jpg`/fault list came from it. The same inspect finishes without `--goals`, or with `--scan 0.5` and the goals; the plan tells the builder that workaround. That is a tooling issue, not a plan number.
