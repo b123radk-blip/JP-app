@@ -1,34 +1,41 @@
 {
-  "_about": "Models the Qwen watcher can run (docs/QWEN.md). Pick one with `node scripts/qwen-watch.mjs --model flash` or a plan line `Model: flash`. pi: pi's model flags; repairThinking: --thinking for repair rounds (\"\" keeps pi's); minutes / fixMinutes: time per first / later round (--minutes / --fix-minutes override).",
-  "default": "27b",
-  "models": {
-    "27b": {
-      "label": "Qwen 3.8 27B (quasar, ninfer)",
-      "pi": "--provider ninfer-quasar --model qwen3.8-27b-quasar --thinking medium",
-      "repairThinking": "xhigh",
-      "minutes": 30,
-      "fixMinutes": 15
-    },
-    "flash": {
-      "label": "Qwen 3.8 Flash Next (gyro M quant, strata)",
-      "pi": "--provider strata --model strata --thinking xhigh",
-      "repairThinking": "xhigh",
-      "minutes": 30,
-      "fixMinutes": 15
-    },
-    "qwen4": {
-      "label": "Qwen 4 35B A3B (qwen4-local)",
-      "pi": "--provider qwen4-local --model qwen4-35b-a3b --thinking high",
-      "repairThinking": "high",
-      "minutes": 30,
-      "fixMinutes": 15
-    },
-    "basalt": {
-      "label": "Qwen 4 35B A3B NVFP4 (Basalt)",
-      "pi": "--provider basalt --model Qwen4-35B-A3B --thinking high",
-      "repairThinking": "high",
-      "minutes": 30,
-      "fixMinutes": 15
-    }
+ "_about": "Models the Qwen watcher can run (docs/QWEN.md). Pick one with `node scripts/qwen-watch.mjs --model flash` or a plan line `Model: flash`. pi: pi's model flags; repairThinking: --thinking for repair rounds (\"\" keeps pi's); minutes / fixMinutes: time per first / later round (--minutes / --fix-minutes override).",
+ "default": "27b",
+ "models": {
+  "27b": {
+   "label": "Qwen 3.8 27B (quasar, ninfer)",
+   "pi": "--provider ninfer-quasar --model qwen3.8-27b-quasar --thinking medium",
+   "repairThinking": "xhigh",
+   "minutes": 30,
+   "fixMinutes": 15
+  },
+  "flash": {
+   "label": "Qwen 3.8 Flash Next (gyro M quant, strata)",
+   "pi": "--provider strata --model strata --thinking xhigh",
+   "repairThinking": "xhigh",
+   "minutes": 30,
+   "fixMinutes": 15
+  },
+  "qwen4": {
+   "label": "Qwen 4 35B A3B (qwen4-local)",
+   "pi": "--provider qwen4-local --model qwen4-35b-a3b --thinking high",
+   "repairThinking": "high",
+   "minutes": 30,
+   "fixMinutes": 15
+  },
+  "basalt": {
+   "label": "Qwen 4 35B A3B NVFP4 (Basalt)",
+   "pi": "--provider basalt --model Qwen4-35B-A3B --thinking high",
+   "repairThinking": "high",
+   "minutes": 30,
+   "fixMinutes": 15
+  },
+  "basalt-low": {
+   "label": "Qwen 4 35B A3B NVFP4 (Basalt), thinking low",
+   "pi": "--provider basalt --model Qwen4-35B-A3B --thinking low",
+   "repairThinking": "low",
+   "minutes": 30,
+   "fixMinutes": 15
   }
+ }
 }
