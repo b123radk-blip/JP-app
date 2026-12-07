@@ -1,0 +1,14 @@
+[
+  { "goal": "the umbrella shows big", "big": "umbrella", "min": 10 },
+  { "goal": "the learner sees the man", "visible": "guy2", "min": 85 },
+  { "goal": "the learner sees the kanji", "visible": "kanji", "min": 95 },
+  { "goal": "his left hand holds the umbrella's shaft while he carries it out", "touches": "umbrella", "by": "guy2 left hand", "within": 0.015, "t": [1.4, 2.9] },
+  { "goal": "the umbrella travels from his side to the mat", "moves": "umbrella", "dir": "right", "min": 0.1, "t": [1, 2.7] },
+  { "goal": "the umbrella stands in the middle of the mat", "offset": "umbrella", "from": [0.98, 0.26, 0], "x": [-0.06, 0.06], "y": [0.12, 0.4], "z": [-0.06, 0.06], "t": [3, 5] },
+  { "goal": "the umbrella rests on the mat while he stands back", "rests": "umbrella", "on": "mat", "t": [3, 5] },
+  { "goal": "the umbrella stays where he put it", "still": "umbrella", "max": 0.02, "t": [2.9, 4.4] },
+  { "goal": "no fist inside the umbrella", "clear": "guy2" },
+  { "goal": "he looks at the umbrella he has put down", "looks": "guy2", "at": "umbrella", "t": [3.4, 4.6], "max": 30 },
+  { "goal": "what is standing on the mat", "probe": "What is standing on the round mat?", "choices": ["a closed umbrella", "a broom", "a fishing rod", "a paint brush", "a walking stick"], "answer": "a closed umbrella", "t": 4 },
+  { "goal": "what changes in the three pictures", "probe": "What changes from picture 1 to picture 3?", "choices": ["the umbrella moves from his hand to the mat and stays there", "the umbrella opens over the mat", "he drops the umbrella on the floor", "the umbrella falls over on the mat", "the mat moves away from him"], "answer": "the umbrella moves from his hand to the mat and stays there", "t": [1.2, 2.8, 4.2] }
+]
