@@ -62,6 +62,8 @@ export const QW = {
   'q-play-strings': VM(19, '弾く (gal2, dog): a woman stands holding a guitar — left hand on the neck, right hand over the soundhole. She sweeps her right hand down over the strings again and again, and a golden note pops out of the guitar and floats up with every sweep. A small dog beside her bounces with every sweep, and at the last note the dog leaps for joy while she turns her head to look at it', ['gal2', 'dog']),
   // pdc('gal2') is 6; the desk object 1, the parcel its budget 4, the sparkle burst 1: 12
   'q-tie-up': VM(pdc('gal2') + 1 + 4 + 1, '締める (gal2): a woman beside a wooden desk with a ribbon-wrapped parcel pulls the knot\'s two tails apart — the knot cinches tighter with every pull, and on the big last pull it squeezes down flat and tight with a sparkle; she gives it one testing tug and nods, pleased', ['gal2']),
-  'q-blow': VM(1, '(a stub until Qwen builds it from its plan 150; the builder writes the real line)', []),
+  // pdc('gal2') is 6; the pinwheel object builds in 2 draw calls (its stick, then the blades' hub and four blades merged);
+  // the streaks and the leaves one draw call each: 10. (objects.json budgets the pinwheel at 4; it builds cheaper.)
+  'q-blow': VM(pdc('gal2') + 4, '吹く (gal2): a garden pinwheel stands planted beside the word while a girl beside it leans her body against gusts that sweep past — white streaks, leaves carried off, and its four blades turning round and round, faster with every gust — and on the biggest one she puts her hand up in front of her face against the leaves, then the wind goes, she lowers it and the blades stop where they began', ['gal2']),
   'q-tired': VM(pdc('guy2') + 1, '疲れる (guy2): a tired man stops beside the word, folds forward over his hips and gasps, sags lower until his head hangs; five blue sweat drops flick off his head, arc out toward the word and fall away while he keeps pumping, then he straightens up and stands spent', ['guy2']),
 };
