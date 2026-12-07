@@ -34,7 +34,7 @@ export default function build(u, opts = {}) {
     0.35, { roughness: 0.2 }));
 
   // the curtains: a soft-red slab down each edge, its hem scalloped (three shallow dips) just above the sill
-  const cw = L(0.095), y0 = L(0.055), y1 = L(0.630), dip = L(0.012);
+  const cw = L(0.095), y0 = L(0.060), y1 = L(0.630), dip = L(0.018);
   const curtain = (side) => {
     const xo = side * (L(W / 2 - 0.004)), xi = xo - side * cw, s = new THREE.Shape();   // outer edge, inner edge
     s.moveTo(xo, y1); s.lineTo(xi, y1); s.lineTo(xi, y0);
