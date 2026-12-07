@@ -1,0 +1,14 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.2 min
+
+Done. Both commits are local (not pushed); the working tree is clean.
+
+**What I built** — `src/effects/pieces/objects/desk-lamp.js` only (plus the report):
+- one `solidProp` mesh: flat dark round base (`G.cyl`, r 0.044/0.047, 0.016 tall, at x −0.023), a slim near-vertical lower arm, a grey joint ball at (-0.030, 0.150), an upper arm leaning 25° forward, and a `G.lathe` cone shade (mouth r 0.034, closed top cap) turned 34° from vertical so the wide end faces down-forward, bright red;
+- a second mesh: the pale glowing bulb pushed 0.007u out of the mouth.
+
+**Final check** (`node scripts/object-verify.mjs`, plain state — the task has no `Opts:` line): every line PASS — length 0.136u / height 0.235u / depth 0.094u, 2 draw calls, 1372 triangles, rests at y 0, centred (x −0.001, z 0), 5 colours with the second at 31.3%; `VERIFY COMPLETE: geometry passed`. `npm test`: 87 pass, 0 fail. All five views opened (card, three-quarter, side, back, above) plus 3× crops of the card, three-quarter and above tiles.
+
+**One geometry change**, measured in the report: the first build (committed first) passed too, but its card view read as a pole with a cone hat — shade mouth r 0.030 hanging almost straight down, arm r 0.0105. After enlarging the shade (r 0.034, tilt 34°) and slimming the arm: red 26.7% → 31.3%, silver 39.3% → 33.3%, length/height unchanged, all lines still PASS.
+
+**Left open** (in the report): depth is 0.094u vs the task's 0.106u because the brief's "base 0.6 of the length across" and the depth target pull against each other; and the shade's mouth opening is never visible from a level card view, so the pale bulb is the only cue that a light is inside — a declared overhead angle would be needed if the identity probe fails, which I did not write since the task allows only my object file.
