@@ -1,0 +1,12 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.3 min
+
+Done. The fix and results:
+
+**What was wrong:** the drawer block was one `G.slab(roundRect, bD, 0.15)` — the bevel (0.044u thick, ~38% of the block's height, front inset ~0.02u) rounded the whole front soft, so a fresh model saw a "pillow" instead of a flat rigid wooden front.
+
+**Fix** (`src/effects/pieces/objects/desk.js` only — no angles file needed): rebuilt the drawer the way a picture-book desk draws it — a rigid `G.box` carcass, plus a separate flat drawer-front panel (thin `G.slab`, near-square corners, bevel 0.1) standing a hair proud of the box in the lighter leg wood, with the brass knob on the panel face.
+
+**Check:** `node scripts/object-verify.mjs` — all PASS (0.583 × 0.382 × 0.33u, 1 draw call, 1176 triangles, 3 colours showing). Views opened after the edit: the card view now shows a crisp flat panel front framed by the dark carcass; side/back/above views read correctly.
+
+**Report** updated (`plans/qwen/done/112-object-desk.md`) and committed as `70c2599b` (not pushed).
