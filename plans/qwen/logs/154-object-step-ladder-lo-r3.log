@@ -1,0 +1,13 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.4 min
+
+Done. Round 3 fix for 154-object-step-ladder-lo, committed (not pushed, `6c853ccf`).
+
+**What the probe showed:** the picture question "Can you see several flat steps one above another?" was asked at the level card camera, where the treads (0.045 H thick, flush with the rails) rendered as thin bars between two grey rails — literally a ladder with rungs, both model answers.
+
+**Changes:**
+1. `src/effects/pieces/objects/step-ladder-lo.js` — treads are now 0.085 H thick and overhang the rail span by 1.5 t per side, so head-on they read as thick boards stacked overhanging the side rails (a real step ladder's tread profile), not rungs. A 3 t overhang first passed 0.341 u length (FAIL, over the 25% bound), trimmed to 1.5 t → 0.303 u PASS. `object-verify`: geometry passed, 1 draw call, 168 triangles, 4 colours, second at 20.2%. Views re-checked: card view shows four orange boards overhanging the grey rails; side/three-quarter/back/above unchanged.
+2. `plans/qwen/objects/out/step-ladder-lo-angles.json` (new, allowed only after this failure) — goal `tell` asked at yaw 0, tilt 35: flat horizontal treads can't show their top faces from a level camera (true of a real ladder too); from slightly above they read as steps, as the "from above" view already shows.
+3. Report `plans/qwen/done/154-object-step-ladder-lo.md` updated with the round 3 section, new numbers, and the residual note: if the watcher still wants "flat steps" truly head-on, only a camera above the object or an x-splay of the rails (which the brief doesn't ask for) would do it.
+
+The watcher can now rerun the probe; note that with the angles file in place the `tell` question is asked from tilt 35 rather than level.
