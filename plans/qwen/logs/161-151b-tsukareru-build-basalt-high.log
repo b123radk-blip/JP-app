@@ -1,0 +1,14 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.8 min
+
+Both commits are done. Here's a summary of what was built:
+
+**Scene `q-tired` (card w1483740, 疲れる)** — a tired man stands beside the word, folds forward to pant, sags lower until his head hangs, five blue sweat drops flick off his head and fall away while he keeps pumping, then he straightens up and stands spent. Loop 8 s.
+
+**Four fixes during the build:**
+1. Actor position: `B.maxX + 0.72 * u` (not `0.72 * u` alone) — the plan's `W()` shorthand means "right of the kanji's right edge"
+2. Drop positions: added `group.worldToLocal(S)` — `who.at('over')` returns world coords, but `drops.set()` needs group-local
+3. `slump` loop closure: `between(v, 2.6, 3.4) * (1 - between(v, 5.6, 7.2))` — the plan's version stayed at 1 at v=8, causing a 12° head snap at the wrap
+4. Drop radius: `0.05 * u` (not `0.03 * u`) — the plan's size measured 3% of kanji height, below the 5% goal
+
+**Final results:** 11/11 goals PASS, 6/6 motion goals PASS, no snaps, no faults, `npm test` clean, 0 cost mismatches.
