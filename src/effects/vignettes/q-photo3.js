@@ -1,6 +1,7 @@
 // 撮る "to take (a photograph)" (plan 133, card w1298790): a woman (gal, ADULT) stands beside a low garden wall where
 // a shiba sits on top; she holds the library camera in her right hand up at her eye, aimed down at the dog, and presses
-// its shutter. Beats (loop 8 s): 0-1.2 the aim — the camera is already up at her eye (turn -31°, pitch 22°, at the
+// its shutter. The camera is built at 2.4x its real size, not the plan's 1.8x: from the learner's seat 1.8x read as a
+// dark band at her face (the picture question answered "a telephone"), and at 2.4x its outline and round lens show. Beats (loop 8 s): 0-1.2 the aim — the camera is already up at her eye (turn -31°, pitch 22°, at the
 // shiba), steady, she looks at it (look window 0.2-1.4) and tips forward a little (a.bow(0.12), eased in and out over
 // 0.4 s inside 0.2-2.6); 1.25-1.5 the press — the camera dips 0.004u (her thumb on the red button on its top);
 // 1.60-2.05 the flash — a white burst pops in front of the lens at (0.63, 0.59, 0.08); 1.70-3.4 the shiba turns at the
@@ -32,12 +33,12 @@ function photo3(ctx, spec, stage) {
   dog.group.position.set(B.maxX + 0.50 * u, floor + 0.18 * u, 0.30 * u);            // sits on the wall's top
   const wall = new THREE.Mesh(new THREE.BoxGeometry(0.36 * u, 0.18 * u, 0.24 * u), new THREE.MeshStandardMaterial({ color: 0x8d8577, roughness: 0.9 }));
   wall.name = 'wall'; wall.position.copy(L(0.48, 0.09, 0.28));                      // plain stone box: nothing goes into it, no contact depends on it
-  const cam = OBJECTS['camera'](u * 1.8); cam.name = 'camera'; cam.rotation.order = 'YXZ';   // 0.124 x 0.086 x 0.076, origin bottom middle, lens +z
+  const cam = OBJECTS['camera'](u * 2.4); cam.name = 'camera'; cam.rotation.order = 'YXZ';   // 0.166 x 0.115 x 0.102, origin bottom middle, lens +z (2.4x real: at 1.8x the seat could not tell it from a telephone)
   const photo = OBJECTS['photo1'](u); photo.name = 'photo'; photo.rotation.order = 'YXZ'; photo.traverse((m) => { if (m.isMesh) m.userData.flies = true; });   // 0.17 x 0.22 x 0.006 print, origin bottom middle, picture +z; it hovers in the air on purpose
   const flash = burst(u, { s: 0.05, color: 0xffffff }); flash.name = 'flash';       // burst() already sets userData.flies: it hangs in the air on purpose
   group.add(who.group, dog.group, wall, cam, photo, flash);
   const dogLook = L(0.50, 0.39, 0.30), printLook = L(0.30, 0.57, 0.38), flashAt = L(0.63, 0.59, 0.08);   // the shiba's head bone, the settled print's middle, in front of the lens
-  const reachUp = L(0.75, 0.645, 0.05), reachChest = L(0.80, 0.46, -0.02);   // where the palm rests against the camera's side, up at her eye and low at her chest (the layout's reach points)
+  const reachUp = L(0.772, 0.648, 0.063), reachChest = L(0.826, 0.46, -0.02);   // where the palm rests against the camera's side, up at her eye and low at her chest (the layout's reach points, out with the camera's 2.4x half-width)
   const upToward = new THREE.Vector3(-0.81, 0, -0.59), chestToward = new THREE.Vector3(-1, 0, 0), toward = new THREE.Vector3(), mid = new THREE.Vector3(), w = new THREE.Vector3(), sc = new THREE.Vector3();
   return {
     group,
