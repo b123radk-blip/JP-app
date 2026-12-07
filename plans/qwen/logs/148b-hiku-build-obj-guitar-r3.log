@@ -1,0 +1,11 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.0 min
+
+Done. Fixed the soundhole tell in `src/effects/pieces/objects/guitar.js`:
+
+- **Bigger black hole** (disc radius 0.056 → 0.064u) so the round black centre is a larger share of the body.
+- **Thicker black rim raised proud of the soundboard** (+0.008u) so the roundness reads from any angle, not just flat-on.
+- **Brighter, wider rosette** (#ffd166) around the rim.
+- **Strings spread to the hole's edges** and thinned, so they cross near the rim and leave the black middle bare — at seat size the round soundhole shows between them instead of being hidden by a pale fan.
+
+Kept depth inside the 25% band (0.071u). `object-verify` geometry passes, all five views read as a guitar, and my own probe run (mirroring the watcher) is now **3 of 3 PASS** — soundhole and strings both "yes" every time. Report updated, committed (not pushed).
