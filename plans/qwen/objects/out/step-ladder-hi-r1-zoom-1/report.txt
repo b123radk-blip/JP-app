@@ -1,0 +1,3 @@
+## Picture questions: 0 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  FAIL tell: asked "Can you see several flat steps one above another?" with the word hidden, the model said "no" (The stacked horizontal elements are thin round orange bars on two upright posts (like a ladder or rack), not flat steps.); then "yes" (The ladder has four horizontal rungs stacked one above another between the two vertical rails, which read as flat steps at increasing heights.); wanted "yes" (look at plans/qwen/objects/out/step-ladder-hi-r1-zoom-1/probe-1.png: at the learner's seat this does not show (tell): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
