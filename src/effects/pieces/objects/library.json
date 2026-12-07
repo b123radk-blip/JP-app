@@ -420,5 +420,19 @@
    0.2
   ],
   "k": 1
+ },
+ "envelope": {
+  "what": "a paper envelope standing upright, front (+z) showing its back flap",
+  "size": [
+   0.122,
+   0.064,
+   0.003
+  ],
+  "real": [
+   0.23,
+   0.12,
+   0.006
+  ],
+  "k": 1
  }
 }
