@@ -1,0 +1,8 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "an old skeleton key, gold, seen from five angles")
+  seen: bow: round gold ring at the top
+  seen: shaft: long thin flat gold rod below the ring
+  seen: collar: wider darker brown-gold band where ring meets shaft
+  seen: teeth: three small rectangular brown-gold blocks stacked on one side of the lower shaft
+  odd: teeth are plain square stubs with no cut notches or tip
+  odd: shaft ends flat with no pointed or stepped tip
+  odd: collar looks like a separate cap piece
