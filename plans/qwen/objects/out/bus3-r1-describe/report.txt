@@ -1,0 +1,11 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "cartoon red bus, five views")
+  seen: body: long rounded red box, single mass
+  seen: windows: row of six pale near-white rectangles along the upper side; grey-blue on the shaded side
+  seen: roof: red top with a grey window-like strip seen from above
+  seen: door: tall dark-grey rectangle with two pale vertical lines near one end
+  seen: wheels: two black rounded wheels with grey hubs hanging below the body, one per end
+  seen: yellow nub: tiny yellow shape at the front top corner
+  odd: front is blank red with no windshield, lights or bumper
+  odd: small yellow nub with no clear purpose at the front-top corner
+  odd: no lights, plate or signage anywhere
+  FAIL missing: big front window wrapping round the +x end (the front is blank red)

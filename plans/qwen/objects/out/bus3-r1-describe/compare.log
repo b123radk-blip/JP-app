@@ -1,0 +1,16 @@
+Judging the description against the brief:
+
+**What matches:**
+- Long rounded red box, single mass → body ✓ (colour isn't an issue anyway, and the brief names red which is what it shows)
+- Six pale rectangles along the upper side, grey-blue on the shaded side → the row of 6 windows ✓ (the grey-blue is just shading of the same pale-blue)
+- Tall dark-grey rectangle with two pale vertical lines near one end → the double door with two windows ✓
+- Two black wheels with grey hubs, one per end → ✓
+- Still reads at a glance as "cartoon red bus, five views" → not `wrong`
+
+**The one clear mismatch:**
+- The front is **blank red with no windshield**. The brief requires a big front window wrapping round the +x end — that's absent, and "no windshield" is exactly what a child would notice looking at the front view. This is `missing`.
+
+**Borderline, not listed:**
+- The "tiny yellow nub at the front top corner" is almost certainly the lit sign box, just very small. A real bus does have a sign box there, so it isn't an `extra`; smallness alone is not a clear mismatch a child would flag.
+
+{"missing": ["big front window wrapping round the +x end (the front is blank red)"], "extra": [], "wrong": []}
