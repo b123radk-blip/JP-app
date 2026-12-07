@@ -18,8 +18,8 @@
   "goal": "her finger presses the TV's power button",
   "point": "gal3 right hand",
   "near": [
-   0.568,
-   0.456,
+   0.518,
+   0.418,
    -0.173
   ],
   "within": 0.07,
@@ -73,7 +73,10 @@
    "a microwave"
   ],
   "answer": "a television",
-  "t": 3.2
+  "t": [
+   3.2,
+   3.2
+  ]
  },
  {
   "goal": "the payoff: the dark screen lights up",
