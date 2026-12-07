@@ -1,0 +1,10 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.6 min
+
+Done. Task 129 potted-flower is built, verified and committed (not pushed).
+
+**Summary:**
+- `src/effects/pieces/objects/potted-flower.js`: one draw call, 4448 triangles — terracotta lathe pot (0.35 of height) with a wider rim band, dark brown soil peeking over the rim, green stem to 0.85 of the height with two up-angled flattened-ellipsoid leaves, and a flower head facing +z (8 pink petals around a yellow disc, 0.45 of the width across).
+- One fix round for two named defects: the yellow centre was hidden by the petal inner ends (0.1% -> 3.1% of pixels after moving it forward to z 0.010), and the soil was invisible (raised 0.002, now 2.1%).
+- Final `object-verify`: all 9 checks PASS (0.089 x 0.227 x 0.09 u, within 25%; rests on y=0; centred; 6 colours over 1.5%, second 10.4%); "VERIFY COMPLETE: geometry passed". The five views read correctly — card view shows a flower with petals on a stem coming out of a pot.
+- Report at `plans/qwen/done/129-object-potted-flower.md`; both commits in place, working tree clean.
