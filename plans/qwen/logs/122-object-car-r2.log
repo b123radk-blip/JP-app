@@ -1,0 +1,20 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.9 min
+
+Done. Round 2 on the car object.
+
+**The named fault:** `car-r1-describe` said *"missing: a red light at the back end of the car"*. The old tail lights were 0.04 x 0.08 x 0.14u boxes of bright red on a red body, sunk into the sloping rear face and 0.6% of the card-view pixels — the rear end read as a plain red wall.
+
+**Fix** (`src/effects/pieces/objects/car.js`, the only file touched):
+- a dark (`0x3a3a40`) light panel 0.09 x 0.14 x 0.80u standing proud of the rear face (x −1.075, y 0.33) — a picture-book car's back shows two lights a child can point at, on something that is not the body colour;
+- two red (`0xff2a1a`) lenses 0.04 x 0.10 x 0.20u on it at z ±0.26, standing 0.04u out of the panel;
+- headlights kept as spheres but r 0.055, plus a dark grille strip 0.06 x 0.07 x 0.44u between them (the same describe round also called the nose a plain red face);
+- rear glass trimmed 0.50 → 0.42u wide (the round called it "unusually wide").
+
+**Checks:** `object-verify` geometry passed — length 2.30u (task 2.226u, within 25%), height 0.794u, depth 0.957u, rests on y = 0, centred (x −0.005u), 3 draw calls, 3348 triangles, 5 colours over 1.5% with the second at 14.7%. Opened the five views: the rear tile now shows two red tail lights on the dark panel, and an extra look at the nose (`--yaw -90`) shows the yellow lamps with the dark grille between them.
+
+**Not needed:** `plans/qwen/objects/out/car-angles.json` — the tail lights show in the check's own rear view, so no alternate angle was declared.
+
+Report updated in `plans/qwen/done/122-object-car.md`; committed as `e7a8c89e`, **not pushed**.
+
+What you must check in the headset: nothing here was tested on a device — the describe/picture questions are re-run by the watcher on the committed source.
