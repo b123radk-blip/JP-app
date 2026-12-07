@@ -1,0 +1,8 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a simple cartoon tree: brown trunk with a ball-shaped green canopy")
+  seen: trunk: straight smooth reddish-brown cylinder, bottom-centre, no branches, small notch near its top
+  seen: canopy: 5-6 overlapping spheres, one large light-green ball on top and darker green balls around the front, sides and bottom
+  seen: top view: cluster of separate balls with the thin trunk poking out below, slightly off-centre
+  odd: no leaves or texture at all, just smooth spheres
+  odd: trunk looks thin and may not quite reach the lowest foliage
+  odd: object floats against a plain dark-blue background with no ground or shadow
+  FAIL missing: two short branches at the top of the trunk
