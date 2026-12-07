@@ -173,3 +173,4 @@ hard one. Videos: project files qwen-loop/qwen4/*-27b-xhigh-high.mp4.
 | 2026-12-07 05:06 | 133b-toru-build | basalt | NEEDS OPUS | 22/22 | 3 | 23.1 | 0 |
 | 2026-12-07 05:08 | 135-readback-calibration | basalt | READ BACK | - | 1 | 1.1 | 0 |
 | 2026-12-07 05:19 | 136-plan-neru | basalt | PLANNED, build 136b-neru-build queued | - | 1 | 3.5 | 0 |
+| 2026-12-07 05:59 | 137-plan-nugu | basalt | NEEDS OPUS | - | 1 | 39.2 | 0 |
