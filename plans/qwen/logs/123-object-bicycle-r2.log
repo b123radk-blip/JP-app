@@ -1,0 +1,13 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.8 min
+
+Done. Round 2 fixes, all in `src/effects/pieces/objects/bicycle.js` (no other file; no angles file was offered):
+
+**The two watcher findings and the fix**
+- *Dark rectangles floating beside the bike (side view)*: the pedal boxes sat out at z ±0.112 while the crank arms were drawn in the middle plane, so nothing reached them. Now each crank arm is its own light bar **at its own z** (near +0.105, far −0.105) starting on a grey bottom-bracket axle that runs through the frame, and each ends exactly at its pedal box.
+- *Lumpy grey-black blob instead of a crank with two pedals*: the chainring was a dark disc bigger than the cranks. Now it is a **silver ring (r 0.042)** with a **light chain** back to a small silver cog on the rear hub, and the cranks are **vertical, one pedal up one down** — the near pedal low-forward, the far one high in the open triangle — so both pedals stand against clear sky and are countable at a glance.
+- Bonus: grips became capsules centred on the bar ends (they used to hover beside it) and the bar got a touch thicker.
+
+**Verify (last lines)**: length 0.885 / height 0.524 / depth 0.290 u, 1 draw call, 6468 triangles, all PASS — `VERIFY COMPLETE: geometry passed`. Depth moved 0.264 → 0.290 (target 0.292) because the pedals now sit where a bike's do.
+
+I opened `.cache/object/bicycle/views.png` after every change (plus crops of the bottom bracket, the bar and the end-on view); the report `plans/qwen/done/123-object-bicycle.md` records the rounds, the numbers and what still looks weak (the handlebar is nearly edge-on from the card view, so it reads as two stubs — a side-facing bar can't read as a long bar from both angles). Committed as `05eac213`, not pushed.
