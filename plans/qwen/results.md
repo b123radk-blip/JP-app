@@ -195,3 +195,4 @@ ERROR: the comparison gave no valid completed JSON (exit 0)
 | 2026-12-07 10:38 | 147-plan-noboru | basalt | PLANNED, build 147b-noboru-build queued | - | 1 | 5.6 | 0 |
 | 2026-12-07 10:46 | 148-plan-hiku | basalt | PLANNED, build 148b-hiku-build queued | - | 1 | 7.8 | 0 |
 | 2026-12-07 10:51 | 149-plan-shimeru | basalt | PLANNED, build 149b-shimeru-build queued | - | 1 | 5.0 | 0 |
+| 2026-12-07 11:00 | 150-plan-fuku | basalt | PLANNED, build 150b-fuku-build queued | - | 1 | 9.0 | 0 |
