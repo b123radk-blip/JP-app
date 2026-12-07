@@ -61,7 +61,9 @@ async function ask(tag, text) {   // one fresh session, no files: the text is al
 }
 
 // 1. read it back (the builder's eyes, before any code)
-const qs = probes.map((p, i) => `Q${i + 1}. ${p.probe}  Choices: ${p.choices.map((c) => `"${c}"`).join(', ')}`);
+const opts = val('Opts');
+const when = (p) => [p.state === 'opts' ? `asked of it in its other state ${opts ?? ''}` : opts ? 'asked of it in its plain state (no options)' : '', p.view && p.view !== 'spin' ? `seen ${p.view === 'above' ? 'from above' : 'as the card shows it'}` : ''].filter(Boolean).join(', ');
+const qs = probes.map((p, i) => `Q${i + 1}. ${p.probe}${when(p) ? ` (${when(p)})` : ''}  Choices: ${p.choices.map((c) => `"${c}"`).join(', ')}`);
 const back = await ask('read-back', `You are about to build a 3D object from the brief below, but you build NOTHING now. Use no tool and read no file:
 the brief is all you know. Read it the way a builder who follows every word literally would.
 
