@@ -41,7 +41,7 @@ export const QW = {
   'q-shower3': VM(pdc('gal2') + 7, '浴びる (gal2): a girl stands under a standing shower column; the water dashes down over her head — she flinches at the cold, raises her hands, washes her hair, shakes the drops off and shivers as a puddle grows at her feet and shrinks away', ['gal2']),
   'q-switch-on2': VM(pdc('gal2') + 8, 'つける (gal2): a girl presses the TV remote\'s red button at night; the dark screen blazes yellow with a star pop, she watches it, and presses it back off', ['gal2']),
   'q-polish3': VM(1, '(a stub until Qwen builds it from its plan 130; the builder writes the real line)', []),
-  'q-hang-up3': VM(1, '(a stub until Qwen builds it from its plan 131; the builder writes the real line)', []),
+  'q-hang-up3': VM(pdc('gal3') + 5, '掛ける (gal3): a woman lifts her red coat by the loop of its hanger onto a brass peg on a wooden coat stand, hooks it on and lets go with an empty hand — the coat stays hung and swings on the peg while she watches it settle, then she takes it down again', ['gal3']),
   'q-switch-on3': VM(1, '(a stub until Qwen builds it from its plan 132; the builder writes the real line)', []),
   'q-photo3': VM(1, '(a stub until Qwen builds it from its plan 133; the builder writes the real line)', []),
   'q-put-down3': VM(1, '(a stub until Qwen builds it from its plan 134; the builder writes the real line)', []),
