@@ -1,0 +1,20 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+I ran every check myself. The table, filled with the real numbers:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 14 of 14 PASS; one fault line: `mesh white FLOATS ABOVE grey/dark brown (gap 0.03u)` — the `tv2` object's own screen decal on a vertical bezel, exactly what the plan's Lint notes predict ("do not move the decal"); watcher adds both probes PASS | OK (declared fault) |
+| Beats on time? | look 0.4–1.6 (head turns 73° at 0.4–0.8), reach 1.23–2.0, on-button + screen flip at 2.2, release 2.33–2.97, dip 4.3–4.7 (0.2 rad), glance back 5.4–5.8, bow2 6.13+, flip back at 7.03, loop closes | all within 0.2 s, right way |
+| Smooth? | Snaps: none; loop ends where it starts | PASS |
+| Key thing big? | tv box area 13.5% of the kanji (goal ≥ 12), 56.7% of its height; woman 140% tall | PASS |
+| Hidden? | gal3 100%, kanji 100% visible; desk/tv overlap the word's box 13–18% of their own, on purpose | PASS |
+| Hand on thing? | 0.008u skin-to-surface at 2.1–2.4 (8 of 475 points within 0.01u), 0.215u off before, 0.235u off after | PASS |
+| Code slips? | 0 errors, 0 warnings | PASS |
+| Plan numbers kept? | positions all match (gal3 0.80/−0.12, desk 0.29/−0.16, tv 0.29/0.344/−0.19, aim 0.535/0.42/−0.14); **one deviation**: the flash | see below |
+
+The one real problem: the plan's own flash note says the burst is "s·u wide, so 0.05·u of it is a soft puff, **not a speck**" — but `burst`'s width is `s` × its first argument, so the plan's literal `burst(u * 0.16, { s: 0.05 })` builds a **0.0074u speck** (confirmed in `src/effects/pieces/kit-things.js:62`: `.scale(s * u, ...)` with the passed `u` being `u * 0.16`). The built scene therefore has no visible flash over the 2.20 s flip, the very thing the plan says the puff is for ("a warm flash hides the flip"). The builder followed the literal numbers per the standing rule and reported the contradiction honestly — that was the right call, but the plan's description wins: `burst(u, { s: 0.05 })` measures ~0.046u, the puff the plan describes. This is a one-line, no-guessing fix inside the plan; it changes no draw calls, no goal, no timing (the mesh already carries `userData.flies`).
+
+Everything else — the reach window repair, the catalog cost `pdc('gal3') + 6`, the models list — is sound and cost check passes.
+
+{"decision": "fix", "summary": "All 16 goals pass, beats land on time, no snaps, the hand really touches the button (0.008u) and both probes read correctly; the only flaw is the flash puff, built at the plan's literal numbers as a 0.0074u speck instead of the 0.05u puff the plan's own note describes, so nothing visibly covers the 2.20 s flip.", "fixes": [{"id": "F1", "where": "src/effects/vignettes/q-switch-on3.js, switchOn3 (the flash line)", "problem": "burst(u * 0.16, { s: 0.05 }) measures 0.0074u wide (burst scales by s × its first argument, kit-things.js line 62), a speck; the plan says the flash is \"0.05·u ... a soft puff, not a speck\" and that it hides the flip", "change": "change the first argument to u: const flash = burst(u, { s: 0.05 }); (~0.046u wide). No other change: same position, same pop windows (2.20–2.55, 7.00–7.35), flies stays true; re-run check_goals (all must stay PASS) and the cost check"}]}
