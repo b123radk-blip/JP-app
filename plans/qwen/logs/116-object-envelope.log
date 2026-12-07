@@ -1,0 +1,10 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.1 min
+
+Done. Summary:
+
+**Object** (`src/effects/pieces/objects/envelope.js`, 1 draw call, 1064 tris): a cream slab 0.122u × 0.064u × 0.003u standing on y = 0; two grey 0.005u seam lines from the top corners meeting in a V at 0.55H; a red heart at the V point; a red 0.0183u stamp with a white border top-right; plain cream back.
+
+**Checks:** `object-verify` all PASS (size, rest, centring, 1/3 draw calls, 4 colours with second at 6.9%), `npm test` clean, all five views opened after the final check. One measured geometry change: white border 0.0022u → 0.004u (below the Show 3.5 line-read threshold before; pixel share 1.9% → 3.9%).
+
+**Commits** (not pushed): `Object library: envelope (116-object-envelope)`, the border fix, and `Qwen report: 116-object-envelope` (report at `plans/qwen/done/116-object-envelope.md`). Working tree clean; the watcher can take it from here.
