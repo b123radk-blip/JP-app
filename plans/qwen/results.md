@@ -184,3 +184,7 @@ hard one. Videos: project files qwen-loop/qwen4/*-27b-xhigh-high.mp4.
 | 2026-12-07 07:52 | 140b-wasureru-build | basalt | APPROVED by local basalt | 29/29 | 2 | 32.0 | 0 |
 | 2026-12-07 08:07 | 137b-nugu-build | basalt | APPROVED by local basalt | 23/23 | 2 | 13.6 | 0 |
 | 2026-12-07 08:08 | 141-object-cooking-pot-lo | basalt-low | OBJECT DONE | - | 1 | 0.4 | 0 |
+| 2026-12-07 08:11 | 142-object-fridge-lo | basalt-low | NOT DONE: evaluation incomplete for fridge-lo: rerun describe on the same views ((node:23708) [DEP0190] DeprecationWarning: Passing args to a child process with shell option true can lead to security vulnerabilities, as the arguments are not escaped, only concatenated.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ERROR: the comparison gave no valid completed JSON (exit 0)
+) | - | 1 | 2.3 | 0 |
