@@ -1,0 +1,18 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.7 min
+
+Done. Summary:
+
+**Object** (`src/effects/pieces/objects/guitar.js`, one solidProp / 1 draw call / 3260 tris):
+- Figure-8 honey-wood body (two z-axis discs, r 0.10 / 0.075) lying along x, resting on y = 0
+- Black soundhole (r 0.035) with a light rosette ring in the middle of the big disc
+- Dark brown neck (0.25 long, 0.04 wide) + slightly taller headstock (0.05) at the +x end
+- Dark fret bars every 0.035 across the neck, a bridge 0.06 below the soundhole, six pale ~0.004 strings from bridge over soundhole up the neck
+
+**One measured fix:** the first build's wide string spread (±0.030) made a pale ribbon that hid the soundhole (`#ffcccc 47.9%`, no black share). Narrowing to ±0.021→±0.010 gave `4 colours over 1.5%` with the hole and rosette now showing in the card view.
+
+**Final verify:** all PASS — length 0.515u, height 0.2u, depth 0.065u, rests on y=0, 1 draw call, 3260 triangles; `VERIFY COMPLETE: geometry passed`. No option state exists for this task.
+
+**Known deviations (in the report):** 6 frets instead of 8 (8 × 0.035 = 0.245 span doesn't fit the 0.175 visible neck at the spec's spacing); x-centre sits +0.022u off the origin (check passes).
+
+Both commits are on the branch, nothing pushed.
