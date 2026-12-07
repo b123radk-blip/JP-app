@@ -46,4 +46,9 @@ export const QW = {
   'q-photo3': VM(pdc('gal') + 6 + 2 + 2 + 1 + 1, '撮る (gal, shiba): a woman beside a low garden wall where a shiba sits lifts a camera to her eye, aims it down at the dog and presses its shutter — a white flash pops at the lens and the camera hands up its picture: a printed snapshot of the dog pops out of the camera\'s top, arcs over and hovers beside the dog while the shiba turns at the click; she lowers the camera and looks at the print', ['gal', 'shiba']),
   // pdc() has no shiba (6): the man 6, the dog 6, the wall, the step and the stand 1 each, the umbrella 3
   'q-put-down3': VM(pdc('guy2', 'shiba') + 12, '置く (guy2, shiba): a man at the entryway lifts his closed umbrella out of its round stand by the wooden step by its gold hooked handle, holds it out and looks it over while the house dog hops over to watch, then puts it back tip-down in the stand and lets go — it stays standing there', ['guy2', 'shiba']),
+  'q-sleep': VM(1, '(a stub until Qwen builds it from its plan 136; the builder writes the real line)', []),
+  'q-take-off': VM(1, '(a stub until Qwen builds it from its plan 137; the builder writes the real line)', []),
+  'q-go-out': VM(1, '(a stub until Qwen builds it from its plan 138; the builder writes the real line)', []),
+  'q-stroll': VM(1, '(a stub until Qwen builds it from its plan 139; the builder writes the real line)', []),
+  'q-forget': VM(1, '(a stub until Qwen builds it from its plan 140; the builder writes the real line)', []),
 };

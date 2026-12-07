@@ -8,7 +8,7 @@
   "pos": ["v1", "vi"],
   "kanji": ["51fa"],
   "builtFrom": [{ "k": "出", "m": "exit" }],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "bag", "motion": "drift:right", "backdrop": "sky:morning" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:morning", "vignette": {"type": "q-go-out"} },
   "sentences": [
     {
       "segments": [ { "text": "母", "reading": "はは" }, { "text": "は" }, { "text": "買い物", "reading": "かいもの" }, { "text": "に" }, { "text": "出掛", "reading": "でか" }, { "text": "けました。" } ],

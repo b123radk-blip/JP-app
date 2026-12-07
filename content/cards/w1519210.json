@@ -8,13 +8,7 @@
   "pos": ["v1", "vt"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "motion": "vanish",
-    "emblem": { "type": "question", "color": "#ffd27a" },
-    "backdrop": "sky:dusk"
-  },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:dusk", "vignette": {"type": "q-forget"} },
   "sentences": [
     {
       "segments": [ { "text": "火", "reading": "ひ" }, { "text": "を" }, { "text": "消", "reading": "け" }, { "text": "すのを" }, { "text": "忘", "reading": "わす" }, { "text": "れるな。" } ],

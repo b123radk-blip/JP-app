@@ -8,14 +8,7 @@
   "pos": ["n", "vs", "vi"],
   "kanji": ["6b69"],
   "builtFrom": [{ "k": "歩", "m": "walk" }],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "particles": ["footprints"],
-    "scene": ["tree"],
-    "backdrop": "sky:day",
-    "motion": "walk"
-  },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:day", "vignette": {"type": "q-stroll"} },
   "sentences": [
     {
       "segments": [ { "text": "散歩", "reading": "さんぽ" }, { "text": "に" }, { "text": "行", "reading": "い" }, { "text": "く" }, { "text": "気", "reading": "き" }, { "text": "など" }, { "text": "無", "reading": "な" }, { "text": "い。" } ],

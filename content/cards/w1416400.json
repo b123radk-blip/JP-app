@@ -8,7 +8,7 @@
   "pos": ["v5g", "vt"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "shirt", "motion": "drift:up", "backdrop": "sky:indoor" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:indoor", "vignette": {"type": "q-take-off"} },
   "sentences": [
     {
       "segments": [ { "text": "ここで" }, { "text": "靴", "reading": "くつ" }, { "text": "を" }, { "text": "脱", "reading": "ぬ" }, { "text": "がなければなりませんか。" } ],

@@ -8,7 +8,7 @@
   "pos": ["v1", "vi"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "zzz", "particles": ["motes"], "backdrop": "sky:night" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:night", "vignette": {"type": "q-sleep"} },
   "sentences": [
     {
       "segments": [ { "text": "赤", "reading": "あか" }, { "text": "ちゃんは" }, { "text": "寝", "reading": "ね" }, { "text": "ています。" } ],
