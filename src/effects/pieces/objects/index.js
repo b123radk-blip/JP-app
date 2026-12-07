@@ -34,3 +34,4 @@ import obj_cooking_pot from './cooking-pot.js'; OBJECTS['cooking-pot'] = obj_coo
 import obj_fridge from './fridge.js'; OBJECTS['fridge'] = obj_fridge;
 import obj_desk from './desk.js'; OBJECTS['desk'] = obj_desk;
 import obj_bed from './bed.js'; OBJECTS['bed'] = obj_bed;
+import obj_window from './window.js'; OBJECTS['window'] = obj_window;
