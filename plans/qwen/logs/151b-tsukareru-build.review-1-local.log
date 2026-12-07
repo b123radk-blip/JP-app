@@ -1,0 +1,18 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low)
+
+All checks confirm what the watcher's numbers already said; the rubric table, filled in:
+
+| Question | Numbers | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 17 of 17 PASS, 11/11 goals, no measured faults at any moment | pass |
+| Beats on time? | fold/head moves left 0.15 u t+1.13–3.37 (plan 0.9–3.4), pump jolts t+3.8–5.2 (plan 3.6–5.4), straightens t+5.67–7.4 (plan 5.6–7.2), quiet at both ends | pass (easing shifts ≤ 0.2 s, within the plan's own note that window edges are transitions) |
+| Smooth, loop closes? | Snaps: none, including through the wrap (the builder's slump ease-back fixed the plan's 12.1° seam snap) | pass |
+| Key thing big enough? | man 131–160% of the kanji's height, box area 38–61%; sweat drops 8% of kanji height at t+4 (needs ≥5), pool box 3.1–5.1% area | pass |
+| Hidden? | guy2 100% visible, kanji 100% visible; drops at picture x 70–74.8, in front of the man (z 0.61 vs 0.32), kanji ends at x 65.7 — the picture overlap with guy2 is depth, not occlusion | pass |
+| Code slips | 0 errors, 0 warnings; `npm test` clean, 0 cost mismatches (catalog `pdc('guy2')+1` for the many-pool dc) | pass |
+| Plan numbers kept? | man at x 0.72 u right, −60°, 1.04 u; three deviations (slump ease-back, drop radius 0.03→0.06, shrink 0.55→0.35) all documented in the report as fixes of measured failures (a real seam snap and a failing `big sweat` goal), each ≤ one try | pass |
+| Readability | both probes answered correctly twice: "standing bent forward, out of breath after a long day", "blue drops of sweat" | pass |
+
+The builder stayed inside the plan; every deviation is a check-driven fix with the measurement quoted in the report.
+
+{"decision": "approve", "summary": "17 of 17 checks PASS: no snaps, no faults over the loop, all beats within 0.2 s of the plan, the man shows 131-160% of the kanji's height at 100% visible and both picture probes answer correctly. The three numeric deviations (slump ease-back closing the seam snap, bigger/less-shrinking drops) are documented fixes of measured failures.", "fixes": []}
