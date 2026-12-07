@@ -1,0 +1,17 @@
+A small blocky camera, viewed from five angles.
+
+1. **First glance:** it looks like a cartoon/vintage-style still camera (a retro 35mm camera shape) — a dark rectangular body with a big round lens in front.
+
+2. **Parts:**
+- **Body:** a wide, flat, rounded-corner rectangle, dark charcoal/black, with a slight sheen. The front view shows it as a plain dark slab.
+- **Top strip:** a light silver/grey band running across the upper front of the body, like a metal faceplate; it wraps around the top edge.
+- **Lens:** a large circular lens centred on the front, set in a grey ring; the glass is dark blue with a small white highlight dot (upper-left of the lens in the front view). In the side view the lens sticks out as a grey cylindrical barrel.
+- **Viewfinder hump:** a small dark rectangular block on the top, toward the left in the front view (right in the back view) — looks like a finder/prism housing.
+- **Red button:** a small bright red cylinder/knob on the top edge on the opposite side (right side in the front view) — looks like a shutter button.
+- **Side view:** shows the body is fairly thin, the silver lens barrel protruding from the front.
+- **Back view:** a plain dark rectangle with a subtle recessed outline; no screen or details visible, just the red button peeking over the top edge.
+- **From above:** confirms the flat slab shape, the lens barrel projecting forward and slightly down from the front face, red button on one top corner, hump on the other.
+
+3. **Oddities:** the back has no viewfinder window, screen or dial at all — it's completely blank; the hump doesn't connect to anything on top; the red button sits detached-looking on the top rim; the lens is huge relative to the body and protrudes almost like a snout.
+
+{"looks": "blocky retro cartoon camera", "parts": ["body: wide flat rounded-corner rectangle, dark charcoal/black", "top strip: silver-grey band across the upper front and top edge", "lens: large circular grey ring with dark blue glass and white highlight, centred on front, protruding as a grey barrel in side view", "viewfinder hump: small dark block on top, one side", "shutter button: small bright red cylinder on the top edge, opposite side", "back: plain dark rectangle with faint recessed border"], "odd": ["back is completely blank — no screen, window or dial", "hump has no connection to anything", "lens is oversized and snout-like relative to the body"]}

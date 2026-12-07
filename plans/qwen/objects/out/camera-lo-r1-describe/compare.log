@@ -1,0 +1,10 @@
+Checking the description against the brief:
+
+- Body: black rounded box, wider than tall → described ("wide flat rounded-corner rectangle, dark charcoal/black"). ✓
+- Lens: short thick cylinder, 0.55 of height, front middle, grey ring, dark blue glass, white glint → all described. ✓
+- Viewfinder bump on top left → described ("small dark block on top, one side"). ✓
+- Red button on top right → described. ✓
+- Silver band across top 0.2 of front → described. ✓
+- The "odd" notes (blank back, unattached hump, oversized lens) are either not must-haves or stylistic, not clear mismatches a child would see as a different object; the first-glance read is "camera". ✓
+
+{"missing": [], "extra": [], "wrong": []}

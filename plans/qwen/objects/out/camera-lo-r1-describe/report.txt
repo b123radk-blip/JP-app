@@ -1,0 +1,10 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "blocky retro cartoon camera")
+  seen: body: wide flat rounded-corner rectangle, dark charcoal/black
+  seen: top strip: silver-grey band across the upper front and top edge
+  seen: lens: large circular grey ring with dark blue glass and white highlight, centred on front, protruding as a grey barrel in side view
+  seen: viewfinder hump: small dark block on top, one side
+  seen: shutter button: small bright red cylinder on the top edge, opposite side
+  seen: back: plain dark rectangle with faint recessed border
+  odd: back is completely blank — no screen, window or dial
+  odd: hump has no connection to anything
+  odd: lens is oversized and snout-like relative to the body
