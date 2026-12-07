@@ -1,0 +1,19 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 6.4 min
+
+Done. Plan 148 (弾く, card w1419370) is built, checked, rendered and reported — both commits are in, nothing pushed.
+
+**What was built** — `src/effects/vignettes/q-play-strings.js`: the woman (`gal2`, Idle + alive looking at the guitar) holds the library guitar (rolled 35°, never moved), left hand on the neck the whole loop, right hand sweeping the strings every 0.8 s; six gold notes pop out and float up with each sweep; the dog bounces with every sweep, leaps for joy at the last note (5.7 s and 6.3 s) while she turns her head to look at it. Loop 8.4 s closes exactly.
+
+**Final checks** — `check_goals`: **24 of 24 PASS**, snaps **none**, code check 0 errors/0 warnings; the only whole-loop fault is the dog's FLOATS line at the hop moments, which the plan declares meant. `npm test` passes (90/90, content + recipe ok); `check-piece-costs`: 0 mismatches (catalog line already correct at dc 19 = gal2 6 + dog 5 + guitar 2 + notes 6). Motion timeline matches every plan beat; seat reads as designed (dog 100% visible, notes 14-19% of the kanji while out, guitar crossing her torso as meant).
+
+**Deviations from the plan's text, all goal-verified and recorded in the report:**
+1. `between(v, 7.6, 0.15)` → `between(v, 7.6, 7.75)` — the repo's `between` takes (start, end); the plan's form kept the hand on the strings to the wrap (0.3u snap) and crippled the strums.
+2. Strum amplitude 0.07 → 0.10 u — the goals' down windows run 0.1 s into the return, so 0.07 gives net 0.05 (< 0.06 min); 0.10 still reaches (hand measured at the full target).
+3. Guitar-gaze release eased at 5.55-5.85 instead of 5.8-6.4 — the plan's timing left her face on the guitar (61° off) when the looks-at-the-dog goal opens at 5.95.
+4. Notes placed in group-local space (the plan's `W(…)` is world space; as local positions they flew off the picture).
+5. Gold baked into the NOTE shapes (`tint` only works on instanced meshes, notes are solidProps).
+6. `between` imported from helpers.js (the plan said timeline.js).
+7. `guitar.userData.heldBy` set, as the blockout and q-forget do, so the inspector counts the carried guitar as held.
+
+Report at `plans/qwen/done/162-148b-hiku-build-basalt-high.md`, renders at `plans/qwen/renders/148-hiku.jpg` + `148-hiku/`.
