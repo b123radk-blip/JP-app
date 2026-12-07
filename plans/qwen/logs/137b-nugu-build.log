@@ -1,0 +1,12 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 7.2 min
+
+Done. 脱ぐ (w1416400) built, checked and committed (not pushed).
+
+**What I built** — `src/effects/vignettes/q-take-off.js`: a `guy2` at ADULT height, the straw hat built from the plan's kit shapes sized from his measured head and named `sun-hat`, worn with `who.wear(..., 0.137)` on a helper eased against the plan's key path, `grip`/`hold` on the brim while it is off, `alive` with `glanceK: 0` and the fan `bow`. Catalog line in `src/effects/vcat-qw.js`: `pdc('guy2') + 1` with `['guy2']` (listing the model is also what makes the card load — the stub line left `headR` crashing on a null bone; `+2` mismatched cost because the hat is one merged mesh).
+
+**Numbers I changed after measuring** (only these): every y in the hat's keys is 0.02 up, because the seat `wear` really gives on this head is y 0.90, not the plan's 0.88 (and the 1.8 key 0.02 higher, since the −6° roll made the lift measure 0.04 instead of the plan's 0.05). Two bigger fixes for the `clear` fault (fan height above his shoulder; a grip point at the plan's Timing hand) measured *worse* — hand jump 0.47u/frame and the face covered — so I put them back and wrote them up for Opus.
+
+**Result: 20 of 21 goals PASS**, no snaps, code check clean, costs 0 mismatches, `npm test` green. The one FAIL is `clear`, the goal the plan pre-declared: 5 skin points of the *upper arm* inside the brim at t+3 (his shoulder is level with the brim's plane and inside its 0.25u radius) and the brim 0.04u inside his hair at t+1.5 mid-lift. Judged by hand on `faults.jpg`, `held.jpg` and two close-ups: the fist rests **under** the brim (0.02u, `seat` says touching), never inside the crown.
+
+Report and renders committed: `plans/qwen/done/137b-nugu-build.md`, `plans/qwen/renders/137-nugu.jpg`, `plans/qwen/renders/137-nugu/`.
