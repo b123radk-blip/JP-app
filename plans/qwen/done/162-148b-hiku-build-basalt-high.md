@@ -94,3 +94,64 @@ at t+1.25, t+4.5 and t+6 to t+6.5 — exactly the hop and leap windows. Nothing 
 is `none`, the guitar and its tell are `carried or worn by gal2`, gal2 touches the ground, and the inspection's visible
 lines (gal2 98% visible / 2% behind the guitar, guitar 78%, dog 100%, kanji 100%) are all inside the plan's goals — the
 plan even expected a worse gal2 line (81-87%); she reads more clearly than that.
+## Round 2
+
+The watcher found one FAIL: the probe "what instrument is she holding" — the vision model answered "a guitar" once
+and "a violin" once ("held up under the chin ... the violin playing pose"). Round 1's numbers hid the cause: the
+guitar object **rests on its origin** — its neck runs 0.10 u above the group's position — so at the plan's 35° roll
+the neck and headstock reached y ≈ 0.74 (her chin is ≈ 0.66, head 0.77): the neck literally crossed her face, and
+both hand targets sat ~0.10 u **below** the real neck (the `touches` goal passed only on the guitar's bounding box,
+8-27 skin points). From the seat it read exactly as the model described: a small instrument tucked under the chin.
+
+What I changed (all numbers in the plan's code, all goal-verified):
+
+- **The guitar**: `OBJECTS['guitar'](u * 1.18)` (a little bigger), group at (0.50, 0.37, 0.25) rolled **15°** (was
+  (0.44, 0.50, 0.25) at 35°, scale 1). With the object's real geometry the neck now runs across her chest **0.14 u
+  below her chin** (neck tip (0.79, 0.57), soundhole (0.32, 0.44), body end (0.21, 0.41)) — a guitar held low and
+  flat across the body, not a violin under the chin.
+- **Left hand**: `handTo('L', W(0.64, 0.53, 0.28), 1)` — the point is local (0.15, 0.10) on the neck, so the fist
+  now really wraps the neck's front face (the touch check: 139 of 475 skin points within 0.01 u, was 8-27 on the
+  bounding box; the inspect hand line reads "0 u away ... touching"). Reach from the left shoulder 0.12 u.
+- **Right hand strum**: `W(0.385 - 0.01 s, 0.504 - 0.10 s, 0.315 - 0.005 s)` — over the strings (the hand starts on
+  the treble string line and ends on the bass string line), bottom 0.278 u from the shoulder, inside the 0.28 arm;
+  amplitude stays 0.10 and the strums are fully reached again (down 0.07, was clamped to 0.06 when the target was
+  out of reach).
+- **Gaze point**: `W(0.32, 0.45, 0.29)` (the new soundhole); **notes**: base x 0.27 + 0.02 i, z 0.30 + 0.02 f over
+  the new front face (still x ≤ 0.37, never into her body); the file's beat comment and the guitar comment updated.
+- Probe run locally twice while tuning (`node scripts/probe.mjs w1419370 --goals ... --model basalt`): with the old
+  geometry it answered "a violin" both times; with the new one it answers **"a guitar" both times**.
+
+The final probe:
+
+```
+## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+  PASS what instrument is she holding: answered "a guitar" all 2 times, choices shuffled
+  PASS what changes from picture 1 to picture 3: answered "musical notes float up from the instrument while her hand
+  moves over it" all 2 times, choices shuffled
+```
+
+Checks after the change: `node --check` OK; `npm test` ends `recipe check ok` (0 pairs ≥ 0.72);
+`check-piece-costs` `746 recipes, 0 cost mismatches`; `motion --goals` `Snaps: none`, `Motion goals: 15 of 15 PASS`;
+`check_goals` 24 of 24 PASS; orbit exit 0; inspect exit 0.
+
+The real Goals lines of the last inspect run (`node scripts/inspect.mjs w1419370 --goals plans/qwen/goals/162-148b-hiku-build-basalt-high.json --loop 8.4 --times 0.5,1.4,3.0,5.0,6.1`):
+
+```
+## Goals: 8 of 8 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+  PASS the guitar shows big: 20 moments, e.g. t+0: shows 29% as big as the kanji (needs ≥ 12)
+  PASS the learner sees the woman: 20 moments, e.g. t+0: 91% visible (needs ≥ 80)
+  PASS the learner sees the guitar: 20 moments, e.g. t+0: 96% visible (needs ≥ 60)
+  PASS the learner sees the kanji: 20 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the dog is seen beside her: 20 moments, e.g. t+0: 100% visible (needs ≥ 80)
+  PASS the dog shows big: 20 moments, e.g. t+0: shows 70% as big as the kanji (needs ≥ 8)
+  PASS nothing passes through the woman: 20 moments, e.g. t+0: nothing passes into it
+  PASS nothing passes through the dog: 20 moments, e.g. t+0: nothing passes into it
+```
+
+and from `check_goals` (same goals file, loop 8.4): `## All checks: 24 of 24 PASS (with motion, seat and code
+checks)` — motion 15 of 15, seat 1 of 1 ("her left hand holds the guitar's neck ... touching (139 of 475 skin
+points within 0.01 u)"), code check 0 errors 0 warnings. The whole-loop list carries only the plan's meant line
+("model dog: FLOATS ABOVE ... gap 0.08 u" at the hop/leap windows); faults.jpg is the dog mid-leap at t+6.1 —
+meant. The held close-ups now show the fist wrapped on the neck and the right hand over the strings; the learner's
+seat shows the guitar low across her body with the soundhole and notes clear (gal2 90-91% visible, meant: the
+guitar crosses her torso).
