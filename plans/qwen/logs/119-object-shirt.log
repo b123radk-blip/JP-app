@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.6 min
+
+Done. Summary:
+
+**Built** `src/effects/pieces/objects/shirt.js` — a flat-laid T-shirt standing upright, one draw call, 3816 triangles:
+- Blue (`S.poly`) T outline: torso ±0.085u, sleeves to ±0.1325u angled down, armpits at 0.28u
+- Dark half-disc neck notch on the front top edge only
+- White chest stripe, navy cuffs and bottom hem, details mirrored to the back
+- Exact size 0.265 × 0.373 × 0.027u, resting on y = 0, centred on x/z
+
+**Checks:** `object-verify` passes every line (plain state — no `Opts` in the task). One geometry change after the first round: cuffs thinned from x ±0.113u to ±0.118u so the sleeves read blue with dark tips instead of dark stubs (navy share 14.6% → 13.6%). Final views opened and all five read correctly.
+
+**Committed** (not pushed): `baea31b2` object, `41fd54d9` report at `plans/qwen/done/119-object-shirt.md`.
+
+**Left open:** cuff bands are ~2px at seat scale (the visible compromise between thin bands and dark-looking sleeves), noted in the report.
