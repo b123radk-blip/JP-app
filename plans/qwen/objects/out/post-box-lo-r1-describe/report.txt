@@ -1,0 +1,8 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "bright red post-shaped object with domed cap, like a Japanese mailbox column")
+  seen: body: tall smooth red cylinder
+  seen: cap: red dome slightly wider than the body with a seam at its base
+  seen: slot: small flat black rectangle near the top on one side, slightly protruding
+  seen: base: thin dark grey/black ring at the bottom, slightly wider than the body
+  odd: slot sits higher and looks more like a stub/notch than a real mail opening
+  odd: no markings, door or other detail on the whole surface
+  odd: thin darker seam line floats between dome and body
