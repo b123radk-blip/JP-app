@@ -1,0 +1,3 @@
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  PASS tell: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/step-ladder-lo-r2-zoom-1/probe-1.png)
