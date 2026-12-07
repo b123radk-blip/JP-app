@@ -1,0 +1,42 @@
+[
+ {
+  "goal": "reads as a pinwheel",
+  "probe": "What is this object?",
+  "choices": [
+   "a pinwheel",
+   "a hand fan",
+   "a lollipop",
+   "a weather vane",
+   "a beach ball",
+   "a windmill toy"
+  ],
+  "answer": "a pinwheel",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "the four blades and the hub show",
+  "probe": "Can you see four flat blades arranged round a small round hub at the top of the stick?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.85
+ },
+ {
+  "goal": "the blade colours show",
+  "probe": "Are two of the blades red and two yellow?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "detail",
+  "t": 0.85
+ }
+]
