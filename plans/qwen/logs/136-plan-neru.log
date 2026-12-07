@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.2 min
+
+Done. The plan for 寝る (card w1360010) is complete, checked and committed (not pushed).
+
+**What I planned** (`plans/qwen/qplans/136-neru/`): a man already lying in his library bed — on his side, head on the bed's own pillow, face toward the learner — gives one last yawn, then four Z letters pop in sequence above his head and drift away while he nuzzles into the pillow and lies still breathing. Loop 8 s; every beat returns by t = 8 (Z letters at scale 0 at both ends).
+
+**Stages, each checked before the next:**
+- **Story/beats:** three scored ideas (one `[no person]`: shiba head-down on a cushion), pick idea 1 (13, tie with idea 3, sense 3); payoff = first Z 0.3 s after the yawn ends, sleeping reads 1.6–6.9 s.
+- **Objects:** the bed is the library object `bed` (k 1, real size) — it already carries its own white pillow and blue blanket, so none is drawn by hand; slippers are plain layout boxes.
+- **Layout (plan_check):** two repair rounds. First pass exposed: my extra pillow collided with his head, the body floated above the bed's real mattress level (0.117, not the 0.29 box top), the yawn reach was 0.04 u too far, and the pillow covered his face from the seat (41% vs 60). Fixed with the bed's measured geometry: body axis at y 0.30 (side resting on the blanket top 0.135), feet at x 1.20 so the crown clears the headboard, pillow goal removed, reach retargeted to 0.19 u from the shoulder. Final: **14 of 14 PASS (2 more only once built)**, reach OK, no snaps, **no measured faults at any moment**, seat view reads (kanji 100%, man 93%, bed 49% big, face 82%).
+- **plan_lint:** 0 errors; the single `looks` warning (the only actor is the sleeping man himself — nothing to look at, no watcher) is answered in `## Lint notes`.
+- **Code notes** in plan.md: the whole-group roll (`rotation.set(0, 0, π/2)`, q-bed.js style), `toMouth` yawn, `inOut` nuzzle, named Z labels with `userData.flies`, and the exact bed/pillow/blanket heights so the builder doesn't rediscover them.
+
+Report at `plans/qwen/done/136-plan-neru.md` (committed), flagging for the builder: the mouth is 0.39 u from the right shoulder (past his 0.28 u arm), so the built yawn must use `toMouth`'s clamped IK; the 0.005 u blanket contact and 0.03 u headboard clearance are thin margins.
