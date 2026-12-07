@@ -23,16 +23,21 @@ export default function build(u, opts = {}) {
   // the bridge on the lower body, 0.06 below the soundhole, and six fret bars across the neck's top face
   wood.push([G.box(L(0.024), L(0.085), L(0.014), L(-0.196), L(cy), L(fz + 0.004)), DARK]);
   for (let i = 0; i < 6; i++) wood.push([G.box(L(0.005), L(0.036), L(0.005), L(0.055 + i * 0.035), L(cy), L(0.0165)), FRET]);
-  // the tell: a soundhole about a third of the body's width, sunk into the soundboard and ringed by a bright rosette
-  // that stands out of it, and four strings strung over the hole, up the neck and out to the headstock
+  // the tell, drawn the way a picture book draws it: a hole big and dead black, ringed by a thick black rim and a
+  // bright rosette, both standing out of the soundboard, and four pale strings strung over the hole near its edges
+  // (never over its middle, so at seat size the black still shows between them), up the neck and out to the headstock
   const tell = [
-    [G.cyl(L(0.056), L(0.056), L(0.006), L(bx), L(cy), L(fz + 0.001), Math.PI / 2, 0, 0, 40), BLACK],
-    [G.torus(L(0.07), L(0.011), Math.PI * 2, L(bx), L(cy), L(fz + 0.002)), ROSE],
+    // the hole itself: a black disc just proud of the soundboard, big enough to read but leaving a wood ring
+    [G.cyl(L(0.064), L(0.064), L(0.012), L(bx), L(cy), L(fz + 0.004), Math.PI / 2, 0, 0, 44), BLACK],
+    // a thick black rim round it, standing out of the body: a raised ring reads as depth from any angle
+    [G.torus(L(0.064), L(0.012), Math.PI * 2, L(bx), L(cy), L(fz + 0.008)), BLACK],
+    // and a bright rosette ring outside that rim
+    [G.torus(L(0.077), L(0.011), Math.PI * 2, L(bx), L(cy), L(fz + 0.008)), ROSE],
   ];
-  const sz = L(fz + 0.012);                                                          // the strings' plane, over the rosette
-  // four strings, the two outer ones (the basses) thick, the two inner ones thin: at seat size a bundle of six reads
-  // as one grey band, but a pair of pale lines crossing the black hole and the neck reads as strings
-  for (const [spread, thin] of [[0.036, 0.006], [0.017, 0.0045]]) {
+  const sz = L(fz + 0.017);                                                          // the strings' plane, over the rosette
+  // four strings: the two outer ones (the basses) thicker, the two inner ones thin, spread so they cross near the
+  // hole's edges and leave its black middle bare, so at seat size the round black soundhole still shows between them
+  for (const [spread, thin] of [[0.05, 0.0038], [0.026, 0.003]]) {
     for (const s of [-1, 1]) {
       tell.push([G.poly([[L(-0.192), L(cy + s * spread), sz], [L(-0.075), L(cy + s * spread), sz],
         [L(0.055), L(cy + s * spread * 0.5), sz], [L(0.262), L(cy + s * spread * 0.22), sz]], L(thin)), PALE]);

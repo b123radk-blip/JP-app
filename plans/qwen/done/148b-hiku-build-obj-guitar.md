@@ -1,5 +1,25 @@
 # Report: 148b-hiku-build-obj-guitar.md
 
+## Round 3: the soundhole tell was too small at the seat (FIXED)
+
+The watcher's picture question FAILed: at the learner's seat the soundhole did not read as "a round black soundhole" —
+the model answered "unclear" twice (`plans/qwen/objects/out/guitar-r2-view1/probe-2.png`). A 2x close-up confirmed it
+was there, just too small to see. I exaggerated it the way a picture book does, in `src/effects/pieces/objects/guitar.js`:
+
+- **Bigger black hole:** disc radius 0.056 -> 0.064 u, so the round black centre is a larger share of the body.
+- **Thicker black rim, standing proud:** a black torus (r 0.064, tube 0.012) raised 0.008 u out of the soundboard,
+  so the raised ring reads as depth/roundness from any angle, not just flat-on.
+- **Bright rosette ring** (#ffd166 torus r 0.077) round the rim, brighter and wider than before.
+- **Strings spread to the hole's edges** (±0.05 / ±0.026 u) so they cross near the rim and leave the black middle bare:
+  at seat size the round soundhole shows between them instead of being hidden by a pale fan. Thinner than before (0.0038
+  basses / 0.003 trebles) so they read as pale lines, not a white ribbon.
+- Kept depth within the 25% band: total 0.071u (was 0.080u), the proud rings pulled back to `fz + 0.008` and the string
+  plane to `fz + 0.017`.
+
+Verified myself with `node scripts/probe.mjs w1419370 --probes ... --recipe <guitar object-view> --model basalt`
+(mirroring the watcher): **3 of 3 PASS** — identity "a guitar" all 2, soundhole "yes" all 2, strings "yes" all 2
+(`.cache/probe/guitar-self2/`). Before this change the same self-probe FAILed the soundhole and the strings.
+
 ## What I changed
 `src/effects/pieces/objects/guitar.js` (the stub, replaced): one `solidProp`, one draw call, 3260 triangles.
 - Body: two honey-wood #b5762a discs (axis along z, 0.05 deep) forming the figure-8 lying along x — big disc r 0.10 at
