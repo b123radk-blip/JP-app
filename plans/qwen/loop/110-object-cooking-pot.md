@@ -1,0 +1,49 @@
+# Loop: 110-object-cooking-pot.md
+
+Model: basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high; repair rounds --thinking high.
+
+Started 2026-12-07T00:00:03.350Z at 022d06b.
+
+## Round 1: Qwen makes the cooking-pot
+pi (basalt): 0 after 0.5 min.
+```
+## Object cooking-pot: length 0.17u (x), height 0.095u (y), depth 0.136u (z); 3 meshes (draw calls), 2754 triangles; about 70 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #999999 61.4%, #333333 21.6%, #cccccc 12.4%, #000033 4.6%
+Colours from the back: #999999 61.4%, #333333 21.6%, #cccccc 12.4%, #000033 4.6%
+
+  PASS has something to see: 3 meshes
+  PASS length about 0.17u: 0.17u
+  PASS height about 0.095u: 0.095u
+  PASS depth about 0.127u: 0.136u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS draw calls at most 3: 3
+  PASS triangles at most 8000: 2754
+  PASS colours that show (3 or more, the second at least 4% of the object): 4 colours over 1.5%, the second 21.6%
+
+Pictures: .cache/object/cooking-pot/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS identity: answered "a cooking pot" all 2 times, choices shuffled (plans/qwen/objects/out/cooking-pot-r1-view1/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS tell: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/cooking-pot-r1-view2/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 2)
+```
+## Describe it: FAIL (a fresh model described the five views without the brief: "a squat grey cooking pot with a lid and black knob")
+  seen: body: wide short light-grey cylinder with darker charcoal base band
+  seen: lid: pale near-white slightly domed disc with overhanging rim on top
+  seen: knob: black sphere centred on the lid
+  seen: handles: two small black loop/ring handles on opposite sides
+  seen: side strip: thin vertical dark slit near the top of the body, visible only in the side view
+  odd: a vertical dark mark appears on the body only in the side view
+  odd: handles are flat open loops sitting low on the body
+  odd: very squat proportion, more rice-cooker than pot
+  FAIL has what a real one doesn't: a thin vertical dark slit on the pot body, visible only from the side
+```
+Describe it: FAIL (a fresh model described the five views without the brief: "a squat grey cooking pot with a lid and black knob")
