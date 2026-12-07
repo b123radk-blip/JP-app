@@ -1,0 +1,18 @@
+[
+ { "goal": "the learner sees the woman", "visible": "gal", "min": 85 },
+ { "goal": "the learner sees the shiba", "visible": "shiba", "min": 60 },
+ { "goal": "the learner sees the camera", "visible": "camera", "min": 70 },
+ { "goal": "the learner sees the kanji", "visible": "kanji", "min": 95 },
+ { "goal": "the snapshot shows big enough to read", "big": "photo", "min": 5, "t": [2.4, 6.0] },
+ { "goal": "her hand is on the camera while she aims it", "touches": "camera", "by": "gal right hand", "within": 0.02, "t": [0.4, 2.4] },
+ { "goal": "the camera is steady while she aims it", "still": "camera", "max": 0.02, "t": [0.4, 1.2] },
+ { "goal": "the print comes out of the camera", "point": "photo", "near": "camera", "within": 0.15, "t": [1.8, 2.0] },
+ { "goal": "the shiba turns as the flash goes off", "turns": "shiba", "min": 15, "t": [1.7, 2.4] },
+ { "goal": "her hand lifts the camera up to her eye again at the end", "moves": "gal right hand", "dir": "up", "min": 0.08, "t": [6.9, 7.7] },
+ { "goal": "she turns the camera back to aim at the shiba", "turns": "camera", "min": 25, "t": [6.9, 7.7] },
+ { "goal": "nothing passes through the woman", "clear": "gal" },
+ { "goal": "nothing passes through the shiba", "clear": "shiba" },
+ { "goal": "she watches the snapshot after it appears", "looks": "gal", "at": "photo", "t": [3.6, 6.0], "max": 60 },
+ { "goal": "the camera reads as a camera", "probe": "What is up at the woman's face?", "choices": ["a camera", "a telephone", "a book", "a bowl of rice", "a hairbrush"], "answer": "a camera", "t": [0.8, 0.8] },
+ { "goal": "the payoff: a flash and a printed picture of the dog", "probe": "What changes from picture 1 to picture 3?", "choices": ["a flash goes off and the camera hands up a printed picture of the dog that floats up beside it", "the dog runs away", "the woman puts the camera down on the wall", "the woman gives the dog a bone"], "answer": "a flash goes off and the camera hands up a printed picture of the dog that floats up beside it", "t": [1.0, 2.6, 5.0] }
+]
