@@ -1,0 +1,10 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a toy pinwheel / windmill on a stick")
+  seen: four rounded petal blades: two red (vertical) and two yellow (horizontal), glossy and flat, radiating from the centre
+  seen: central red dome hub surrounded by a white/silver ring, like a pin head
+  seen: long plain light-tan cylindrical stick running down from beneath the rotor
+  seen: edge-on side view shows the rotor is a flat disc with a small white/yellow nub near the hub
+  odd: blades are flat plates, not twisted vanes, so it could not actually spin in wind
+  odd: metal-looking white bezel around the hub is unusual for a simple pinwheel
+  odd: a small extra white/yellow piece visible only in the side view
+  odd: the stick is completely bare with no handle, point or texture
+  FAIL has what a real one doesn't: white/silver ring bezel around the hub
