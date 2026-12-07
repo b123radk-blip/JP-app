@@ -148,3 +148,7 @@ before any building. Task 135 calibrates it on 6 briefs that went wrong and 6 th
   scripts/*.mjs checker) failing with the same lines 4 times in a row, or the same crash in our code twice, ends the
   round at once. Stuck twice on the same lines in one task: the task stops (NEEDS OPUS / NOT DONE) instead of a third
   try.
+
+**Plan on one model, build on another:** a plan task's `Build model: basalt-low` line makes the build it queues and
+that build's object tasks run on that model key (the planning itself uses `Model:`). Object tasks take `Blind:` too
+(regexes of files the task must not open, e.g. an A/B twin); the outcome then says "blind broken".

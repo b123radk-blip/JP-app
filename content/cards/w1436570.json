@@ -8,7 +8,7 @@
   "pos": ["v1", "vt"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "bag", "motion": "pulse", "backdrop": "sky:day" },
+  "effect": {"material": "ivory", "reveal": "draw", "backdrop": "sky:day", "vignette": {"type": "q-tie-up"}},
   "sentences": [
     {
       "segments": [ { "text": "運転手", "reading": "うんてんしゅ" }, { "text": "はベルトを" }, { "text": "締", "reading": "し" }, { "text": "めるべきだ。" } ],

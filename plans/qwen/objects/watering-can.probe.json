@@ -1,0 +1,33 @@
+[
+ {
+  "goal": "identity",
+  "probe": "What is this object?",
+  "choices": [
+   "a watering can",
+   "a teapot",
+   "a kettle",
+   "a fire extinguisher",
+   "a bucket"
+  ],
+  "answer": "a watering can",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ],
+  "view": "spin"
+ },
+ {
+  "goal": "tell",
+  "probe": "Does a long thin spout rise from the bottom of the container to a tip above it?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.05,
+  "view": "card",
+  "state": "plain"
+ }
+]

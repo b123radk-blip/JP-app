@@ -8,13 +8,7 @@
   "pos": ["v5k", "vt"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "emblem": "note",
-    "particles": ["notes"],
-    "backdrop": "sky:twilight"
-  },
+  "effect": {"material": "ivory", "reveal": "draw", "backdrop": "sky:twilight", "vignette": {"type": "q-play-strings"}},
   "sentences": [
     {
       "segments": [ { "text": "誰", "reading": "だれ" }, { "text": "かがピアノを" }, { "text": "弾", "reading": "ひ" }, { "text": "いている。" } ],

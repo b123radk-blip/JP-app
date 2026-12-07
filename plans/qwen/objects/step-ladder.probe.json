@@ -1,0 +1,33 @@
+[
+ {
+  "goal": "identity",
+  "probe": "What is this object?",
+  "choices": [
+   "a step ladder",
+   "a chair",
+   "an easel",
+   "a coat rack",
+   "a table"
+  ],
+  "answer": "a step ladder",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ],
+  "view": "spin"
+ },
+ {
+  "goal": "tell",
+  "probe": "Can you see several flat steps one above another?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.05,
+  "view": "card",
+  "state": "plain"
+ }
+]

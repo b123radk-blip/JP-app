@@ -263,13 +263,15 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
     git(`add ${file} ${idx}`); git(`commit -q -m "Object task ${bare(name)}: stub for ${obj}"`);
   }
   const check = `node scripts/object-verify.mjs "${Q}/${name}"`;
-  let why = null, outcome = null;
+  let why = null, outcome = null; const blindO = [];
   for (let round = 1; round <= 3 && !outcome; round++) {
     const roundBase = git('rev-parse HEAD').trim();
     if (Date.now() - t0 > PLAN) { outcome = `NOT DONE: the task's ${mins(PLAN)} min are used`; break; }
     say(`## Round ${round}: Qwen ${round === 1 ? 'makes' : 'fixes'} the ${obj}`);
     const r = await runPi(name, round, round === 1 ? objectPrompt(name, obj, check, Math.round(M.first / 60000)) : objectFixPrompt(name, obj, check, why), round === 1 ? M.first : M.later, M);
     if (r.stuck) say(`Watcher: stopped Qwen's round early: ${r.stuck}`);
+    // "Blind: <regex>": files this object task must not open (an A/B test's other version)
+    const seenO = peeks(r.sd, plan, name); if (seenO.length) { blindO.push(...seenO); say(`Watcher: BLIND BROKEN: Qwen opened ${seenO.join(', ')}`); }
     if (r.stuckAgain) { outcome = `NOT DONE: stuck twice on the same thing: ${r.stuckLines.join(' / ').slice(0, 300)}`; break; }
     // the server went away: undo only this round (earlier rounds' work stays; the whole task restarts from round 1 later)
     if (r.code !== 0 && r.ms < 3 * 60000 && /ECONNREFUSED|ECONNRESET|Connection error|fetch failed|ENOTFOUND/i.test(r.out)) { try { git(`reset -q --hard ${round === 1 ? base : roundBase}`); } catch {} return SERVER_DOWN; }
@@ -318,7 +320,7 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
     }
     else { why = probs.join('\n'); push(name, rec); }
   }
-  return outcome ?? `NOT DONE: ${why?.split('\n').length ?? 0} problems after 3 rounds`;
+  return `${outcome ?? `NOT DONE: ${why?.split('\n').length ?? 0} problems after 3 rounds`}${blindO.length ? ` (blind broken: ${[...new Set(blindO)].join(', ')})` : ''}`;
 }
 // A plan's objects.json (beside plan.md): each new object becomes an object task that runs before the build (the build
 // waits for them), with the plan's brief, tell, details and picture questions. Returns the queue files written.
@@ -443,10 +445,14 @@ async function planTask(name, plan, M, t0, base, rec, say) {
     if (!/^Card:/m.test(text) && card0) text = `Card: ${card0}\n${text}`;
     const addLine = (t, k, v) => /^Card:/m.test(t) ? t.replace(/^(Card:.*)$/m, `$1\n${k}: ${v}`) : `${k}: ${v}\n${t}`;
     for (const [k, v] of [['Model', M.name], ['Reviewer', 'local']]) if (!new RegExp(`^${k}:`, 'm').test(text)) text = addLine(text, k, v);
+    // "Build model: <key>": the build and its object tasks run on another model than the planning (e.g. plan on high
+    // thinking, build on low)
+    const bm = plan.match(/^Build model:\s*(\S+)/m)?.[1], MB = bm ? { ...M, name: bm } : M;
+    if (bm) text = text.replace(/^Model:.*$/m, `Model: ${bm}`);
     // the plan's objects: new ones are made first (object tasks), and the build waits for them
     const of = `${dirname(md)}/objects.json`;
     let objs = []; try { if (existsSync(of)) objs = JSON.parse(readFileSync(of, 'utf8')); } catch { objs = []; }
-    const waits = Array.isArray(objs) && objs.length ? queueObjects(objs, text, M, build, say) : [];
+    const waits = Array.isArray(objs) && objs.length ? queueObjects(objs, text, MB, build, say) : [];
     if (waits.length) text = addLine(text, 'Wait', waits.join(', '));
     const used = Array.isArray(objs) ? objs.filter((o) => o?.name).map((o) => o.name) : [];
     const objHead = used.length ? `> **Objects:** ${used.map((n) => `\`${n}\``).join(', ')} come from the object library: \`import { OBJECTS } from '../pieces/objects/index.js'\`, then \`OBJECTS['${used[0]}'](u * scale, opts)\` with the layout's scale (the library's k is its real size beside people: an adult 1.7 m is 0.9u) gives the ready Object3D (resting on its origin, length along x, front toward +z; its parts keep their mesh names). Place, turn and move it as the layout does; never draw your own version of it, never change its file. Count its meshes in the scene's draw calls.\n\n` : '';

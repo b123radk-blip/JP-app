@@ -8,7 +8,7 @@
   "pos": ["v1", "vi"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "zzz", "motion": "sink", "backdrop": "sky:dusk" },
+  "effect": {"material": "ivory", "reveal": "draw", "backdrop": "sky:dusk", "vignette": {"type": "q-tired"}},
   "sentences": [
     {
       "segments": [ { "text": "疲", "reading": "つか" }, { "text": "れているので" }, { "text": "休", "reading": "やす" }, { "text": "んだ。" } ],
