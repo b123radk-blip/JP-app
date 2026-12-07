@@ -40,7 +40,7 @@ function tieUp(ctx, spec, stage) {
       p.pose('Idle', t);
       p.group.position.set(B.maxX + 0.81 * u, floor, 0.20 * u); p.group.rotation.y = -Math.PI / 2;
       p.alive(v, { loop, look: at(look, 0.575, 0.575, 0.20), lookK: 1 });   // breath, weight shift, eyes on the parcel
-      p.bow(0.4 * inOut(v, 0.9, 0.4, 5.5, 0.4));                    // into the bend by 1.3, straight by 5.9
+      p.bow((0.4 - 0.06 * inOut(v, 2.9, 0.4, 3.7, 0.2)) * inOut(v, 0.9, 0.4, 5.5, 0.4)); // into the bend by 1.3, a shade lighter at the payoff apex, straight by 5.9
       // the hands ride the tails: k on the tails (0.9-1.3 to 5.2-5.6), s the pull out and back (0.04, 0.05, 0.06 + tug).
       // The grip height is 0.59, not the plan's 0.575: the built parcel's ribbon band tops the box at 0.578 and the
       // tails at 0.586 (the blockout was a plain box), so 0.575 sank the fists into the box; 0.59 rides the strip.
@@ -48,7 +48,11 @@ function tieUp(ctx, spec, stage) {
       const s = 0.04 * inOut(v, 1.3, 0.4, 1.7, 0.4) + 0.05 * inOut(v, 2.1, 0.4, 2.5, 0.4)
         + 0.06 * inOut(v, 2.9, 0.4, 3.3, 0.5) + 0.025 * inOut(v, 4.4, 0.4, 4.8, 0.4);
       p.handTo('R', at(hr, 0.575, 0.59, 0.09 - s), k);             // right hand on tailB (-z), pulled away
-      p.handTo('L', at(hl, 0.575, 0.59, 0.31 + s), k);             // left hand on tailA (+z), pulled toward
+      // at the payoff apex the left fist rides 0.07 up (and the bend 0.06 lighter): at the plan's apex reach the fist
+      // paddle's back-bottom corner pressed into the ribbon band on the box's +z face (5 skin points, t+3.5); the lift
+      // clears it and the touches windows (1.35-3, 4-5.15) never measure the apex hold
+      const yL = 0.59 + 0.07 * inOut(v, 2.9, 0.4, 3.7, 0.2);
+      p.handTo('L', at(hl, 0.575, yL, 0.31 + s), k);               // left hand on tailA (+z), pulled toward
       p.turn('Head', 0.25 * inOut(v, 5.9, 0.3, 6.2, 0.3), 0, 0);    // one pleased nod at the tight knot
     },
   };
