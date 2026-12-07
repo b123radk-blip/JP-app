@@ -1,6 +1,6 @@
 // 撮る "to take (a photograph)" (plan 133, card w1298790): a woman (gal, ADULT) stands beside a low garden wall where
 // a shiba sits on top; she holds the library camera in her right hand up at her eye, aimed down at the dog, and presses
-// its shutter. Beats (loop 8 s): 0-1.2 the aim — the camera is already up at her eye (turn -31°, pitch 36°, at the
+// its shutter. Beats (loop 8 s): 0-1.2 the aim — the camera is already up at her eye (turn -31°, pitch 22°, at the
 // shiba), steady, she looks at it (look window 0.2-1.4) and tips forward a little (a.bow(0.12), eased in and out over
 // 0.4 s inside 0.2-2.6); 1.25-1.5 the press — the camera dips 0.004u (her thumb on the red button on its top);
 // 1.60-2.05 the flash — a white burst pops in front of the lens at (0.63, 0.59, 0.08); 1.70-3.4 the shiba turns at the
@@ -67,7 +67,7 @@ function photo3(ctx, spec, stage) {
       mid.addScaledVector(tw, 0.04 * u);                                                                                             // the fist's centre rides 0.05u outside the point: aim the centre 0.04u in so the palm skin meets the surface
       who.grip('R', group.localToWorld(mid), tw, 0.05 * u * ws, 1);
       who.hold(cam, 'R', group, 0.05 * u * ws);
-      cam.position.copy(L(cx, cy, cz)); cam.rotation.set((36 - 36 * lo) * D, (-31 + 31 * lo) * D, 0);                                 // the camera's own place from the layout's keys
+      cam.position.copy(L(cx, cy, cz)); cam.rotation.set((22 - 22 * lo) * D, (-31 + 31 * lo) * D, 0);                                 // the camera's own place from the layout's keys
       pop(photo, Math.min(P.pin, 1 - P.pout), B.maxX + (0.64 - 0.16 * F.f1 - 0.18 * F.f2) * u, floor + (0.70 - 0.08 * F.f1 - 0.16 * F.f2) * u, (0.05 + 0.19 * F.f1 + 0.14 * F.f2) * u);
       photo.rotation.set((6 * F.f1 + 6 * F.f2) * D, (4 * F.f1 + 4 * F.f2) * D, 0);                                                    // out of the camera's top, over the dog, settled turned 8° pitched 12°
       pop(flash, inOut(v, 1.6, 0.15, 1.75, 0.3), flashAt.x, flashAt.y, flashAt.z);                                                    // the soft puff at the lens: 0 -> 1 by 1.75, back to 0 by 2.05
