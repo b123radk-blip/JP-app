@@ -54,3 +54,4 @@ import obj_polish_cloth from './polish-cloth.js'; OBJECTS['polish-cloth'] = obj_
 import obj_photo1 from './photo1.js'; OBJECTS['photo1'] = obj_photo1;
 import obj_straw_hat from './straw-hat.js'; OBJECTS['straw-hat'] = obj_straw_hat;
 import obj_cooking_pot_lo from './cooking-pot-lo.js'; OBJECTS['cooking-pot-lo'] = obj_cooking_pot_lo;
+import obj_fridge_lo from './fridge-lo.js'; OBJECTS['fridge-lo'] = obj_fridge_lo;
