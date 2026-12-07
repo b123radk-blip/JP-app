@@ -1,0 +1,11 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a small red desk lamp with a grey arm and round black base")
+  seen: base: flat black disc, lowest part the arm rises from
+  seen: arm: slim light-grey rod in two segments joined at a grey ball joint (elbow knob)
+  seen: ball joint: grey sphere at the bend of the arm
+  seen: shade: bright red cone/funnel attached to the upper arm, tilted down
+  seen: bulb: white sphere peeking out of the shade's mouth
+  odd: side view shows a straight pole with the ball floating mid-way and the shade balanced on top, no visible bend
+  odd: bulb is a plain sphere clipped into the shade, no socket
+  odd: shade looks open at the top/back in some views
+  odd: a grey rod appears to poke out above the shade mount
+  odd: no cord or switch anywhere
