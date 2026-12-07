@@ -42,7 +42,7 @@ export const QW = {
   'q-switch-on2': VM(pdc('gal2') + 8, 'つける (gal2): a girl presses the TV remote\'s red button at night; the dark screen blazes yellow with a star pop, she watches it, and presses it back off', ['gal2']),
   'q-polish3': VM(1, '(a stub until Qwen builds it from its plan 130; the builder writes the real line)', []),
   'q-hang-up3': VM(pdc('gal3') + 5, '掛ける (gal3): a woman lifts her red coat by the loop of its hanger onto a brass peg on a wooden coat stand, hooks it on and lets go with an empty hand — the coat stays hung and swings on the peg while she watches it settle, then she takes it down again', ['gal3']),
-  'q-switch-on3': VM(1, '(a stub until Qwen builds it from its plan 132; the builder writes the real line)', []),
+  'q-switch-on3': VM(pdc('gal3') + 6, 'つける (gal3): a woman beside a low wooden desk presses the dark flat TV\'s power button with one finger; the screen lights up at once with a bright sky-and-hills picture while the power light turns red to green, and she takes her hand off, watches the picture and nods', ['gal3']),
   'q-photo3': VM(1, '(a stub until Qwen builds it from its plan 133; the builder writes the real line)', []),
   'q-put-down3': VM(1, '(a stub until Qwen builds it from its plan 134; the builder writes the real line)', []),
 };

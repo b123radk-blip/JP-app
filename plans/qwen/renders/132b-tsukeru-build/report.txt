@@ -1,0 +1,124 @@
+# Inspection of card w1610400
+
+## Goals: 5 of 5 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the TV shows big: 19 moments, e.g. t+0: shows 79% as big as the kanji (needs ≥ 12)
+  PASS the learner sees the woman: 19 moments, e.g. t+0: 100% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 19 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS her finger presses the TV's power button (t+2 to t+2.4): 2 moments, e.g. t+2: 0.04u apart (needs ≤ 0.07)
+  PASS nothing passes through the woman: 19 moments, e.g. t+0: nothing passes into it
+
+## The whole loop, every 0.5 s from t+0 to t+7.5 (numbers only; the T ids differ from moment to moment)
+
+  - t+0 to t+1.5, t+3 to t+6.5 (worst at t+0): mesh white #ffffff: FLOATS ABOVE mesh grey/dark brown #8d929c/#2b2e36 (gap 0.03u)
+
+## t+2.25 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal3: size 0.6 x 0.93 x 0.44, centre [0.74, 0.46, -0.08], bottom 0, top 0.93
+  T2 mesh desk (orange/brown #c99a5b/#9c6b3a): size 0.52 x 0.34 x 0.3, centre [0.29, 0.17, -0.15], bottom 0, top 0.34
+  T3 mesh grey/dark brown #8d929c/#2b2e36: size 0.5 x 0.38 x 0.14, centre [0.29, 0.54, -0.19], bottom 0.34, top 0.73
+  T4 mesh white #ffffff: size 0.47 x 0.26 x 0, centre [0.29, 0.56, -0.16], bottom 0.43, top 0.69
+  T5 mesh yellow #ffe060: size 0 x 0 x 0, centre [0.29, 0.56, -0.16], bottom 0.56, top 0.56
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal3: touches the ground line (bottom of the kanji)
+  T2 mesh desk (orange/brown #c99a5b/#9c6b3a): touches the ground line (bottom of the kanji)
+  T3 mesh grey/dark brown #8d929c/#2b2e36: touches T2 mesh desk (orange/brown #c99a5b/#9c6b3a)
+  T4 mesh white #ffffff: is on T1 model gal3 (worn or held: check it sits right in the close-ups)
+  T5 mesh yellow #ffe060: in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal3 right hand at [0.53,0.42,-0.14]: nearest own body part right shoulder 0.27u away; nearest other thing T3 mesh grey/dark brown #8d929c/#2b2e36 0u away (inside its box: touching or passing through)
+  T1 model gal3 left hand at [1,0.27,-0.11]: nearest own body part left knee 0.14u away; nearest other thing T2 mesh desk (orange/brown #c99a5b/#9c6b3a) 0.45u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal3: 100% visible; shows 137% as big as the kanji
+  the tv (1 piece): 93% visible (4% behind other things (props, labels), 3% behind T1 model gal3); shows 77% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+3.4 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal3: size 0.42 x 0.93 x 0.39, centre [0.82, 0.46, -0.13], bottom 0, top 0.93
+  T2 mesh desk (orange/brown #c99a5b/#9c6b3a): size 0.52 x 0.34 x 0.3, centre [0.29, 0.17, -0.15], bottom 0, top 0.34
+  T3 mesh grey/dark brown #8d929c/#2b2e36: size 0.5 x 0.38 x 0.14, centre [0.29, 0.54, -0.19], bottom 0.34, top 0.73
+  T4 mesh white #ffffff: size 0.47 x 0.26 x 0, centre [0.29, 0.56, -0.16], bottom 0.43, top 0.69
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal3: touches the ground line (bottom of the kanji)
+  T2 mesh desk (orange/brown #c99a5b/#9c6b3a): touches the ground line (bottom of the kanji)
+  T3 mesh grey/dark brown #8d929c/#2b2e36: touches T2 mesh desk (orange/brown #c99a5b/#9c6b3a)
+  T4 mesh white #ffffff: FLOATS ABOVE T3 mesh grey/dark brown #8d929c/#2b2e36 (gap 0.03u)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal3 right hand at [0.77,0.27,-0.28]: nearest own body part hips 0.15u away; nearest other thing T2 mesh desk (orange/brown #c99a5b/#9c6b3a) 0.22u away
+  T1 model gal3 left hand at [0.93,0.27,0]: nearest own body part left knee 0.15u away; nearest other thing T2 mesh desk (orange/brown #c99a5b/#9c6b3a) 0.38u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal3: 100% visible; shows 129% as big as the kanji
+  the tv (1 piece): 96% visible (4% behind other things (props, labels)); shows 79% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T4 mesh white #ffffff: FLOATS ABOVE T3 mesh grey/dark brown #8d929c/#2b2e36 (gap 0.03u)
+
+## t+7.05 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal3: size 0.59 x 0.93 x 0.43, centre [0.74, 0.46, -0.09], bottom 0, top 0.93
+  T2 mesh desk (orange/brown #c99a5b/#9c6b3a): size 0.52 x 0.34 x 0.3, centre [0.29, 0.17, -0.15], bottom 0, top 0.34
+  T3 mesh grey/dark brown #8d929c/#2b2e36: size 0.5 x 0.38 x 0.14, centre [0.29, 0.54, -0.19], bottom 0.34, top 0.73
+  T4 mesh white #ffffff: size 0.47 x 0.26 x 0, centre [0.29, 0.56, -0.16], bottom 0.43, top 0.69
+  T5 mesh yellow #ffe060: size 0 x 0 x 0, centre [0.29, 0.56, -0.16], bottom 0.56, top 0.56
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal3: touches the ground line (bottom of the kanji)
+  T2 mesh desk (orange/brown #c99a5b/#9c6b3a): touches the ground line (bottom of the kanji)
+  T3 mesh grey/dark brown #8d929c/#2b2e36: touches T2 mesh desk (orange/brown #c99a5b/#9c6b3a)
+  T4 mesh white #ffffff: is on T1 model gal3 (worn or held: check it sits right in the close-ups)
+  T5 mesh yellow #ffe060: in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal3 right hand at [0.54,0.42,-0.14]: nearest own body part right shoulder 0.27u away; nearest other thing T3 mesh grey/dark brown #8d929c/#2b2e36 0u away (inside its box: touching or passing through)
+  T1 model gal3 left hand at [1,0.27,-0.1]: nearest own body part left knee 0.14u away; nearest other thing T2 mesh desk (orange/brown #c99a5b/#9c6b3a) 0.44u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal3: 100% visible; shows 135% as big as the kanji
+  the tv (1 piece): 93% visible (4% behind other things (props, labels), 3% behind T1 model gal3); shows 77% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/132b-tsukeru-build/overview.jpg
+    1. the whole scene from front, t+2.25 (t2.25-scene-front.jpg)
+    2. the whole scene from right, t+2.25 (t2.25-scene-right.jpg)
+    3. what the learner sees, t+2.25 (t2.25-learner.jpg)
+    4. the whole scene from front, t+3.4 (t3.4-scene-front.jpg)
+    5. the whole scene from right, t+3.4 (t3.4-scene-right.jpg)
+    6. what the learner sees, t+3.4 (t3.4-learner.jpg)
+    7. the whole scene from front, t+7.05 (t7.05-scene-front.jpg)
+    8. the whole scene from right, t+7.05 (t7.05-scene-right.jpg)
+    9. what the learner sees, t+7.05 (t7.05-learner.jpg)
+  plans/qwen/renders/132b-tsukeru-build/faults.jpg
+    1. fault 1 from front (t+3.4): T4 mesh white #ffffff: FLOATS ABOVE T3 mesh grey/dark brown #8d929c/#2b2e36 (gap 0.03u) (fault1-front-t3.4.jpg)
+    2. fault 1 from right (t+3.4): T4 mesh white #ffffff: FLOATS ABOVE T3 mesh grey/dark brown #8d929c/#2b2e36 (gap 0.03u) (fault1-right-t3.4.jpg)
+  plans/qwen/renders/132b-tsukeru-build/held.jpg
+    1. mesh white #ffffff: is on model gal3 (worn or held: check it sits right in the close-ups) (from front, t+2.25) (held-1-front-t2.25.jpg)
+    2. mesh white #ffffff: is on model gal3 (worn or held: check it sits right in the close-ups) (from left, t+2.25) (held-2-left-t2.25.jpg)
+    3. mesh white #ffffff: is on model gal3 (worn or held: check it sits right in the close-ups) (from right, t+2.25) (held-3-right-t2.25.jpg)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1610400 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
