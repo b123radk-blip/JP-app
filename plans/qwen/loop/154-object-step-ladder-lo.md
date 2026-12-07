@@ -1,0 +1,49 @@
+# Loop: 154-object-step-ladder-lo.md
+
+Model: basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low; repair rounds --thinking low.
+
+Started 2026-12-07T11:15:00.077Z at f015134.
+
+## Round 1: Qwen makes the step-ladder-lo
+pi (basalt-low): 0 after 0.4 min.
+```
+## Object step-ladder-lo: length 0.303u (x), height 0.643u (y), depth 0.387u (z); 1 mesh (draw calls), 196 triangles; about 51 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #cc9933 51.3%, #cccccc 32.4%, #333333 16.3%
+Colours from the back: #cc9933 41.9%, #cccccc 41.3%, #333333 16.8%
+
+  PASS has something to see: 1 meshes
+  PASS length about 0.265u: 0.303u
+  PASS height about 0.636u: 0.643u
+  PASS depth about 0.371u: 0.387u
+  PASS rests on y = 0: bottom at -0.003u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS draw calls at most 2: 1
+  PASS triangles at most 8000: 196
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 32.4%
+
+Pictures: .cache/object/step-ladder-lo/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS identity: answered "a step ladder" all 2 times, choices shuffled (plans/qwen/objects/out/step-ladder-lo-r1-view1/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS tell: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/step-ladder-lo-r1-view2/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 2)
+```
+## Describe it: FAIL (a fresh model described the five views without the brief: "a small orange-and-grey stepladder")
+  seen: side rails: four slender light-grey legs angled into an A-frame, joined at the top
+  seen: steps: five flat orange rectangular treads spanning the front pair, evenly spaced
+  seen: top: a grey apex cap with a black-and-orange bar just below it
+  seen: feet: small dark caps on each leg
+  seen: back: plain rails with the top bar, no steps
+  odd: in side view the orange steps protrude forward past the rails and the rear frame has no steps
+  odd: the black/orange bar at the top is unidentified (handle? tray?)
+  odd: no visible hinge, brace, or rear strut where the frames meet
+  FAIL has what a real one doesn't: a black-and-orange bar just below the top cap that reads as a handle or tray, which a folding step ladder does not have
+```
+Describe it: FAIL (a fresh model described the five views without the brief: "a small orange-and-grey stepladder")
