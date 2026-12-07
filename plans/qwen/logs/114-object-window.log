@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.9 min
+
+Done. Three commits on `claude/kanji-3d-galaxy-xr-uoi522`, nothing pushed.
+
+**What I built** — `src/effects/pieces/objects/window.js` (the only file touched besides the report): a house window at exactly 0.53 × 0.636 × 0.064 u in 3 draw calls / 1644 triangles:
+- one white mesh: frame ring (rounded slab with a hole), the sill projecting 0.0425 u (0.08 of the width) past the frame front, the 4-pane cross, and the diagonal reflection streak in the top-left pane
+- one pale-blue glass slab (roughness 0.2), edges tucked behind the frame
+- one cloth mesh: two soft-red curtains (each 0.18 of the width wide) with scalloped gathered hems above the sill
+
+**The one real bug found**: the first verify failed length 1.767u / height 2.12u while depth passed — the `THREE.Shape` outlines were fed raw coordinates instead of `L(x) = x*u`, so at the word card's u = 0.3 the outlines were 3.33× oversized. Measured per-mesh in the browser to find it, fixed, and the geometry then matched the node measurement exactly.
+
+**One named-defect geometry change** (recorded before/after): the gathered hem — dips deepened 0.012 → 0.018 u and the hem raised to y 0.060 (curve bottom 0.051, clear of the sill top at 0.045), because the wave was ~2 px at seat size.
+
+**Final check** (`node scripts/object-verify.mjs`): all 9 lines PASS — sizes 0.53/0.636/0.064, rests on y=0, centred, 3 draw calls, 1644 tris, 3 colours showing (glass 46.7%, curtains 31.7%, white 21.7%). Opened the final `views.png`: the card view shows four blue panes, the white cross, curtains each side and the streak; the report notes what remains plain (the back has no curtain backs, the side is a thin slab).
+
+Report: `plans/qwen/done/114-object-window.md`. Ready for the watcher's measurement, blind questions and five-view description.
