@@ -1,0 +1,11 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.0 min
+
+Done — fixed `src/effects/pieces/objects/pinwheel.js` and committed (not pushed).
+
+**What the failures were about and what I changed:**
+- *"reads as a windmill toy"* — four **flat** blades in a cross are exactly a windmill's sails. Blades are now folded paper paddles, each tilted 0.5 rad about its own long axis the same way round before being swung into place, so the head cups in a swirl like a real pinwheel.
+- *"only three blades visible"* — the blades sat on the stick's axis and the down blade merged into it. The blades group is now pushed 0.026u out in front of the stick, so the head reads clear from the front and three-quarter.
+- **Bigger/brighter at seat size**: blades reach 0.18 (was 0.15) and are 0.026 thick, deeper-red hub 0.10 across, brighter #e63a4a / #ffd040, white ring now 0.022-thick tube (was a 0.012 hairline).
+
+**Checks:** `object-verify` → all PASS (0.348 × 0.834 × 0.091u, 2 draw calls, 2968 tris, 5 colours with the second at 29.5%); also looked at it 4× (`--show 4`). Report updated in `plans/qwen/done/150b-fuku-build-obj-pinwheel.md`, including the next lever (shorter stick / longer blades) if "four blades show" still fails at seat size — I left that alone since it contradicts the task's stated dimensions. The watcher needs to re-run the probes.
