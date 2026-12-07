@@ -1,0 +1,14 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.9 min
+
+Done. Summary:
+
+**Built** `src/effects/pieces/objects/watering-can-lo.js`: a garden watering can, spout toward +x —
+- green `#3c9a4a` upright tank (0.55 of length across, 0.8 of the height, back half, squashed in z for the 0.095u depth) with a darker green base band,
+- thin green tube spout from the tank's lower front at 40°, tip at 0.95 of the height,
+- grey `#9a9a9a` rose (trumpet cone + disc face) on the tip facing up-forward,
+- green arch handle over the tank top, apex 0.2 of the height above it.
+
+**Checks**: final `object-verify` run passes every line (1 draw call, 1392 tris, 0.296 × 0.187 × 0.097u, rests on y=0, centred, 3 colours showing). Two named FAILs fixed with recorded before/afters: grey-only at 2% → trumpet rose + band → 3 colours (7.7% / 4.2%); length/centre initially over → spout re-aimed and tank shifted back. All five views open and checked: card view reads clearly as a watering can; side view hides the spout edge-on (expected).
+
+**Report** written to `plans/qwen/done/152-object-watering-can-lo.md`, both committed (not pushed). Known residuals noted there: height +18% over spec (within bound, rose pushes the top), and the spout is near the thin-line floor at seat size.
