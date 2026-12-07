@@ -1,0 +1,11 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a flat cream envelope with a heart seal and a red stamp")
+  seen: body: flat thin cream/ivory rectangle, the main face
+  seen: flap lines: two grey diagonal bands from top corners meeting at bottom-centre forming a V
+  seen: heart: small dark-red heart at the V point, lower centre front
+  seen: stamp: dark-red square on a pale square tile, upper right of the front
+  seen: back: plain blank cream rectangle
+  seen: side: thin white edge, almost no thickness
+  odd: the flap V converges at the bottom edge rather than the top, unlike a real envelope
+  odd: back is blank even though the flap seams would normally be there
+  odd: stamp is a featureless red square
+  odd: nearly zero thickness, vanishing in the side view

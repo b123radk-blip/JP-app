@@ -1,0 +1,19 @@
+Five views of a single flat, rectangular object — it looks like an envelope (a letter), with a small red heart and a red square stamp on the front.
+
+1. **First glance:** A cream/off-white envelope with grey fold lines forming a V across the front, a tiny dark-red heart at the point of the V, and a red square patch on the upper right.
+
+2. **Parts:**
+   - **Body:** A flat rectangle, cream/ivory colour, wider than tall, thin like a card. Seen face-on in view 1, slightly tilted in the three-quarter view, and edge-on in the side view (a narrow white strip).
+   - **Fold lines (flap):** Two grey/dark-grey diagonal bands running from the top-left and top-right corners down to the centre-bottom of the front face, meeting in a V — this reads like the folded flap of an envelope seen from the back, or a stylized closure line seen from the front.
+   - **Heart:** A small dark-red heart shape sitting exactly at the point where the two grey lines meet, near the bottom-centre of the front face. It looks like a wax seal or a decorative sticker.
+   - **Red square:** A dark-red square patch on a lighter square tile in the upper-right area of the front face. It looks like a postage stamp — a red block on a white/pale backing plate.
+   - **Back:** Completely plain cream rectangle with no lines, heart, or stamp — a blank back face.
+   - **Side:** Very thin, essentially a flat plane; no thickness detail visible beyond a white edge.
+
+3. **Oddities:**
+   - The flap lines converge into a V ending at the bottom centre, which is unusual: on a real envelope the flap V usually points down from the top, and a V reaching the bottom edge is a stylized choice rather than real envelope geometry.
+   - The back is totally blank while the front carries all the decoration — fine for a card, but odd if meant to be a sealed envelope (the flap seams should be on the back).
+   - The "stamp" is a plain red square on a pale tile with no markings — reads as a stamp only by position and convention.
+   - The object is essentially two flat faces with almost no thickness (paper-thin), so in the side view it nearly disappears.
+
+{"looks": "a flat cream envelope with a heart seal and a red stamp", "parts": ["body: flat thin cream/ivory rectangle, the main face", "flap lines: two grey diagonal bands from top corners meeting at bottom-centre forming a V", "heart: small dark-red heart at the V point, lower centre front", "stamp: dark-red square on a pale square tile, upper right of the front", "back: plain blank cream rectangle", "side: thin white edge, almost no thickness"], "odd": ["the flap V converges at the bottom edge rather than the top, unlike a real envelope", "back is blank even though the flap seams would normally be there", "stamp is a featureless red square", "nearly zero thickness, vanishing in the side view"]}
