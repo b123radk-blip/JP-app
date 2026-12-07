@@ -1,0 +1,17 @@
+[
+ {"goal": "the pinwheel shows big", "big": "pinwheel", "min": 10},
+ {"goal": "the learner sees the girl", "visible": "gal2", "min": 85},
+ {"goal": "the learner sees the pinwheel", "visible": "pinwheel", "min": 60},
+ {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95},
+ {"goal": "her right hand holds the pinwheel's stick the whole time", "touches": "pinwheel", "by": "gal2 right hand", "within": 0.015, "t": [0.1, 7.6]},
+ {"goal": "the blades are still before the wind comes", "still": "blades", "max": 2, "t": [0, 0.8]},
+ {"goal": "the first gust turns the blades", "turns": "blades", "min": 120, "t": [0.9, 1.9]},
+ {"goal": "the big gust whips them round fastest", "turns": "blades", "min": 260, "t": [3.5, 5.0]},
+ {"goal": "the wind is gone and they stand still again", "still": "blades", "max": 2, "t": [6.9, 8.3]},
+ {"goal": "she lifts the pinwheel into the big gust", "moves": "gal2 right hand", "dir": "up", "min": 0.04, "t": [3.6, 4.0]},
+ {"goal": "and lowers it again when the gust passes", "moves": "gal2 right hand", "dir": "down", "min": 0.04, "t": [4.8, 5.4]},
+ {"goal": "she watches the pinwheel turn", "looks": "gal2", "at": "pinwheel", "t": [0.6, 7.4], "max": 30},
+ {"goal": "nothing passes through the girl", "clear": "gal2"},
+ {"goal": "what she is holding up", "probe": "What is the girl holding up?", "choices": ["a pinwheel", "a hand fan", "a lollipop", "a weather vane", "a beach ball"], "answer": "a pinwheel", "t": 2.5},
+ {"goal": "what changes from picture 1 to picture 3", "probe": "What changes from picture 1 to picture 3?", "choices": ["the pinwheel's blades start turning and leaves fly past", "the girl puts the pinwheel down on the ground", "the pinwheel turns into a hand fan", "the girl walks away from the kanji", "the leaves turn into birds"], "answer": "the pinwheel's blades start turning and leaves fly past", "t": [0.5, 2.6, 4.2]}
+]
