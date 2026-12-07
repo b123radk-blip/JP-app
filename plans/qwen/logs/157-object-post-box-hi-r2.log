@@ -1,0 +1,14 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.5 min
+
+Done. Summary of this repair round:
+
+**The fault** (from the describe test): a fresh model saw the slot as "a black rectangular stub sticking out sideways below the dome" — the brief's mail slot should be a flat recess on the front face.
+
+**The fix** in `src/effects/pieces/objects/post-box-hi.js`:
+- Replaced the sharp-cornered `G.box` slot (front 0.011u proud of the curved body, reading as a protruding tab) with a flat rounded panel `G.slab(S.roundRect(slotW, slotH, ...), ...)` whose front stands only ~0.002u proud — flush with the cylinder, like a picture book draws the opening — while its back reaches 0.004u inside the curved surface at the panel's corners, so no gap shows at the rounded edges.
+- Reduced the red ledge over it from 0.005u to 0.003u proud, so the side silhouette shows only a thin lip (as a real pillar box's slot cover does), not a stub.
+
+**Checks**: `object-verify` passes everything (size 0.216 × 0.689 × 0.216u, 1 draw call, 1198 triangles, 4 colours showing, second at 6.4%). Views opened at Show 3 and 8: card view shows a tall red post with a flat black slot; side and three-quarter show no protrusion past the silhouette. No `-angles.json` was needed (the prompt didn't offer one and no goal fails from a turning view).
+
+**Report** updated at `plans/qwen/done/157-object-post-box-hi.md` (fix history, new check numbers, views re-opened), and committed as `2571dc32` — not pushed.
