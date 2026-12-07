@@ -518,5 +518,19 @@
    1.8
   ],
   "k": 1
+ },
+ "train-car": {
+  "what": "one commuter train carriage seen from the side, length along x",
+  "size": [
+   10.6,
+   1.908,
+   1.537
+  ],
+  "real": [
+   20,
+   3.6,
+   2.9
+  ],
+  "k": 1
  }
 }
