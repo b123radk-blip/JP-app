@@ -1,0 +1,12 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.7 min
+
+Done. Both commits are in, nothing pushed.
+
+**Summary of task 123 (bicycle):**
+- **Built** `src/effects/pieces/objects/bicycle.js` (only file touched): one merged `solidProp` — 1 draw call, 6620 triangles — with two thin black torus tyres (0.344u across = 0.65 of the height) with grey hubs, 8 spokes and axles each; a red diamond frame of thin tubes joining both hubs, the seat cluster and the head; grey seat post + black saddle; a red handlebar arcing across z with two black swept-back grips; chainring, two cranks and black pedals at the bottom bracket.
+- **Sketch checked:** wheels rest on y = 0, card view shows the two-ring + triangle-frame tell.
+- **Two bugs found by measurement, not guessing:** `G.torus`'s 3rd argument is `arc` (I had passed the wheel x, giving a degenerate ring at y = 0 → `FAIL rests on y = 0: bottom at -0.014u`); fixed in place, re-ran clean.
+- **Final verify (plain state, the task has no Opts):** `PASS length 0.885u / height 0.524u / depth 0.264u` (targets 0.901/0.53/0.292), `bottom at 0u`, centred, `1 draw call`, `6620 triangles`, 4 colours showing — `VERIFY COMPLETE: geometry passed`.
+- **Views opened:** card view reads as a bicycle instantly; three-quarter, end-on side, back and top all show the expected shapes. Nothing left that would need a geometry change.
+- Report at `plans/qwen/done/123-object-bicycle.md`, committed as `Qwen report: 123-object-bicycle`.
