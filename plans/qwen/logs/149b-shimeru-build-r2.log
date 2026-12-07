@@ -1,0 +1,17 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.5 min
+
+Done. Round 2 summary:
+
+**What was wrong:** the one remaining fault — `gal2 PASSES INTO the parcel mesh: 5 skin points near FistL at t+3.5`. Measured at the payoff apex (t+3.1/3.5/3.7): the left fist at [0.60, 0.58, 0.37] had its back knuckles clipping the parcel box's front-top corner (box x 0.30–0.60, y 0.37–0.58).
+
+**Fix:** one number in `src/effects/vignettes/q-tie-up.js` — her feet stepped from `B.maxX + 0.81 * u` to `+ 0.82 * u` (0.01 u back), which is the plan's own stated fallback for this exact fault. I first tried raising the grip y 0.582 → 0.589 via `try_value`; the fault did not move, so the grip height stays at the plan's number.
+
+**Checks (all real output):**
+- `node --check` clean; `npm test` ok (855 cards, recipe check ok); cost check `0 cost mismatches`
+- `motion`: Snaps none, `Motion goals: 15 of 15 PASS` (all touches still PASS: right 0.004–0.007 u, left touching; last pull now 0.05 u vs 0.04 min)
+- `inspect --goals`: **`## Goals: 5 of 5 PASS`** including `PASS nothing passes through the woman` — no more FAIL
+- Only remaining lines are the two `SUNK INTO` on `tailA`/`tailB` — the parcel object's own ribbon tails draping down its sides (the design; the object file must not change), unchanged from round 1
+- Orbit re-rendered; the 0.01 u step is invisible, story unchanged
+
+**Commits:** `3ee21c3c Qwen: 149b-shimeru-build round 2` and `9fc30344 Qwen report: 149b-shimeru-build round 2` (report extended with a "## Round 2" section). Not pushed, goals file and plan untouched.
