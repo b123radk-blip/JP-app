@@ -1,25 +1,23 @@
 # Inspection of card w1416400
 
-## Goals: 5 of 6 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+## Goals: 6 of 6 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
 
-  PASS the straw hat shows big: 19 moments, e.g. t+0: shows 22% as big as the kanji (needs ≥ 8)
-  PASS wear-head: it fits the head (covers head and hair, centred) (t+5.4 to t+6.6): 3 moments, e.g. t+5.5: covers 100% of the head and hair (needs ≥ 90); hair or head sticks out up to 0u (needs ≤ 0.02); 0.02u off-centre (needs ≤ 0.05)
+  PASS the straw hat shows big: 19 moments, e.g. t+0: shows 19% as big as the kanji (needs ≥ 8)
+  PASS wear-head: it fits the head (covers head and hair, centred) (t+5.4 to t+6.6): 3 moments, e.g. t+5.5: covers 100% of the head and hair (needs ≥ 90); hair or head sticks out up to 0u (needs ≤ 0.02); 0.01u off-centre (needs ≤ 0.05)
   PASS the hat is off his head and held to his left (t+1.9 to t+3.9): 6 moments, e.g. t+2: at [-0.18, 0.12, 0.33] from guy2 head (middle)
-  FAIL nothing passes through the man: fails at t+1.5, t+3 of 19 moments; t+1.5: mesh sun-hat (yellow/brown #e8c96a/#6b4a26): SUNK INTO model guy2 (gap -0.04u); t+3: model guy2 PASSES INTO mesh sun-hat (yellow/brown #e8c96a/#6b4a26): 5 skin points inside it, near the bones UpperArmR
-  PASS the learner sees the man: 19 moments, e.g. t+0: 99% visible (needs ≥ 85)
+  PASS nothing passes through the man: 19 moments, e.g. t+0: nothing passes into it
+  PASS the learner sees the man: 19 moments, e.g. t+0: 97% visible (needs ≥ 85)
   PASS the learner sees the kanji: 19 moments, e.g. t+0: 100% visible (needs ≥ 95)
 
 ## The whole loop, every 0.5 s from t+0 to t+6.5 (numbers only; the T ids differ from moment to moment)
 
-  - t+1.5 (worst at t+1.5): mesh sun-hat (yellow/brown #e8c96a/#6b4a26): SUNK INTO model guy2 (gap -0.04u)
-  - t+3 (worst at t+3): model guy2 PASSES INTO mesh sun-hat (yellow/brown #e8c96a/#6b4a26): 5 skin points inside it, near the bones UpperArmR
-  - t+4.5 (worst at t+4.5): mesh sun-hat (yellow/brown #e8c96a/#6b4a26): FLOATS ABOVE model guy2 (gap 0.03u)
+  no measured faults at any moment
 
 ## t+0.6 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
   T1 model guy2: size 0.38 x 0.94 x 0.32, centre [0.52, 0.47, 0], bottom 0, top 0.94
-  T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): size 0.51 x 0.15 x 0.5, centre [0.51, 0.96, 0], bottom 0.89, top 1.04
+  T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): size 0.51 x 0.15 x 0.5, centre [0.5, 0.93, 0], bottom 0.85, top 1
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
   T1 model guy2: touches the ground line (bottom of the kanji)
@@ -29,74 +27,49 @@ Bodies passing into things (a hand resting ON a thing may show a few points; a h
   none
 
 Worn on a head (a hat should cover the head and hair above its bottom: under 90% means hair or head sticks out, or it sits off-centre):
-  T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) on T1 model guy2's head: covers 100% of the head and hair above its bottom; its middle is 0.02u from the head's middle (sideways); the head and hair are 0.29 wide, 0.32 deep, top at y 0.94
+  T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) on T1 model guy2's head: covers 100% of the head and hair above its bottom; its middle is 0u from the head's middle (sideways); the head and hair are 0.29 wide, 0.32 deep, top at y 0.94
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
-  T1 model guy2 right hand at [0.36,0.27,0.02]: nearest own body part right knee 0.13u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.62u away
-  T1 model guy2 left hand at [0.66,0.28,0.01]: nearest own body part left knee 0.14u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.61u away
+  T1 model guy2 right hand at [0.36,0.27,0.02]: nearest own body part right knee 0.13u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.59u away
+  T1 model guy2 left hand at [0.66,0.28,0.01]: nearest own body part left knee 0.14u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.58u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
-  T1 model guy2: 99% visible (1% behind the sun-hat); shows 74% as big as the kanji
-  the sun-hat (1 piece): 75% visible (25% behind T1 model guy2); shows 21% as big as the kanji; its top turned -16° toward you (0 = edge-on, 90 = facing you)
+  T1 model guy2: 97% visible (3% behind the sun-hat); shows 73% as big as the kanji
+  the sun-hat (1 piece): 71% visible (29% behind T1 model guy2); shows 19% as big as the kanji; its top turned -16° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
 No measured faults. Still look at the pictures: the numbers cannot see everything.
 
-## t+1.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
-
-Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
-  T1 model guy2: size 0.46 x 0.94 x 0.31, centre [0.48, 0.47, 0], bottom 0, top 0.94
-  T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): size 0.51 x 0.14 x 0.5, centre [0.5, 0.97, 0.01], bottom 0.9, top 1.04
-
-What each solid thing rests on (it should touch it, unless it is meant to fly):
-  T1 model guy2: touches the ground line (bottom of the kanji)
-  T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): SUNK INTO T1 model guy2 (gap -0.04u)
-
-Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
-  none
-
-Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
-  T1 model guy2 right hand at [0.31,0.81,0.02]: nearest own body part head (middle) 0.2u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.09u away
-  T1 model guy2 left hand at [0.66,0.28,0]: nearest own body part left knee 0.14u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.62u away
-
-Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
-  T1 model guy2: 99% visible (1% behind the sun-hat); shows 73% as big as the kanji
-  the sun-hat (1 piece): 75% visible (25% behind T1 model guy2); shows 19% as big as the kanji; its top turned -15° toward you (0 = edge-on, 90 = facing you)
-  the kanji: 100% visible
-
-POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
-  - T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): SUNK INTO T1 model guy2 (gap -0.04u)
-
 ## t+1.8 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
-  T1 model guy2: size 0.51 x 0.94 x 0.31, centre [0.45, 0.47, 0], bottom 0, top 0.94
-  T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): size 0.5 x 0.16 x 0.51, centre [0.4, 1.02, 0.04], bottom 0.94, top 1.1
+  T1 model guy2: size 0.52 x 0.94 x 0.31, centre [0.45, 0.47, 0], bottom 0, top 0.94
+  T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): size 0.5 x 0.16 x 0.51, centre [0.4, 1, 0.04], bottom 0.92, top 1.08
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
   T1 model guy2: touches the ground line (bottom of the kanji)
-  T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): FLOATS ABOVE T1 model guy2 (gap 0.05u)
+  T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): FLOATS ABOVE T1 model guy2 (gap 0.03u)
 
 Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
   none
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
-  T1 model guy2 right hand at [0.27,0.79,0.04]: nearest own body part head (middle) 0.25u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.16u away
-  T1 model guy2 left hand at [0.66,0.28,0]: nearest own body part left knee 0.14u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.67u away
+  T1 model guy2 right hand at [0.26,0.78,0.04]: nearest own body part head (middle) 0.25u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.14u away
+  T1 model guy2 left hand at [0.66,0.28,0]: nearest own body part left knee 0.14u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.65u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
   T1 model guy2: 100% visible; shows 74% as big as the kanji
-  the sun-hat (1 piece): 94% visible (6% behind T1 model guy2); shows 26% as big as the kanji; its top turned -16° toward you (0 = edge-on, 90 = facing you)
+  the sun-hat (1 piece): 89% visible (11% behind T1 model guy2); shows 24% as big as the kanji; its top turned -16° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
 POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
-  - T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): FLOATS ABOVE T1 model guy2 (gap 0.05u)
+  - T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): FLOATS ABOVE T1 model guy2 (gap 0.03u)
 
 ## t+2.6 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
-  T1 model guy2: size 0.64 x 0.94 x 0.35, centre [0.38, 0.46, 0.04], bottom 0, top 0.93
-  T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): size 0.5 x 0.15 x 0.51, centre [0.23, 0.6, 0.21], bottom 0.52, top 0.67
+  T1 model guy2: size 0.64 x 0.94 x 0.36, centre [0.38, 0.46, 0.04], bottom 0, top 0.93
+  T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): size 0.5 x 0.15 x 0.51, centre [0.19, 0.6, 0.25], bottom 0.52, top 0.67
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
   T1 model guy2: touches the ground line (bottom of the kanji)
@@ -106,12 +79,12 @@ Bodies passing into things (a hand resting ON a thing may show a few points; a h
   none
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
-  T1 model guy2 right hand at [0.17,0.5,0.15]: nearest own body part right shoulder 0.28u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.02u away
-  T1 model guy2 left hand at [0.66,0.26,0.02]: nearest own body part left knee 0.13u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.32u away
+  T1 model guy2 right hand at [0.18,0.51,0.16]: nearest own body part right shoulder 0.28u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.01u away
+  T1 model guy2 left hand at [0.66,0.26,0.02]: nearest own body part left knee 0.13u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.34u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
-  T1 model guy2: 91% visible (9% behind the sun-hat); shows 67% as big as the kanji
-  the sun-hat (1 piece): 91% visible (9% behind T1 model guy2); shows 23% as big as the kanji; its top turned -11° toward you (0 = edge-on, 90 = facing you)
+  T1 model guy2: 93% visible (7% behind the sun-hat); shows 68% as big as the kanji
+  the sun-hat (1 piece): 92% visible (8% behind T1 model guy2); shows 23% as big as the kanji; its top turned -11° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible (0% behind the sun-hat)
 
 No measured faults. Still look at the pictures: the numbers cannot see everything.
@@ -119,8 +92,8 @@ No measured faults. Still look at the pictures: the numbers cannot see everythin
 ## t+3.4 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
-  T1 model guy2: size 0.64 x 0.93 x 0.34, centre [0.38, 0.46, 0.05], bottom 0, top 0.93
-  T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): size 0.5 x 0.15 x 0.51, centre [0.23, 0.6, 0.21], bottom 0.52, top 0.67
+  T1 model guy2: size 0.64 x 0.93 x 0.35, centre [0.38, 0.46, 0.05], bottom 0, top 0.93
+  T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): size 0.5 x 0.15 x 0.51, centre [0.19, 0.6, 0.25], bottom 0.52, top 0.67
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
   T1 model guy2: touches the ground line (bottom of the kanji)
@@ -130,11 +103,11 @@ Bodies passing into things (a hand resting ON a thing may show a few points; a h
   none
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
-  T1 model guy2 right hand at [0.17,0.5,0.15]: nearest own body part right shoulder 0.28u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.02u away
-  T1 model guy2 left hand at [0.66,0.26,0.03]: nearest own body part left knee 0.13u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.32u away
+  T1 model guy2 right hand at [0.17,0.51,0.16]: nearest own body part right shoulder 0.28u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.02u away
+  T1 model guy2 left hand at [0.66,0.26,0.03]: nearest own body part left knee 0.13u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.34u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
-  T1 model guy2: 92% visible (8% behind the sun-hat); shows 68% as big as the kanji
+  T1 model guy2: 94% visible (6% behind the sun-hat); shows 69% as big as the kanji
   the sun-hat (1 piece): 92% visible (8% behind T1 model guy2); shows 23% as big as the kanji; its top turned -11° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible (0% behind the sun-hat)
 
@@ -143,23 +116,26 @@ No measured faults. Still look at the pictures: the numbers cannot see everythin
 ## t+4.9 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
-  T1 model guy2: size 0.46 x 0.94 x 0.31, centre [0.48, 0.47, 0.01], bottom 0, top 0.94
-  T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): size 0.5 x 0.12 x 0.51, centre [0.5, 0.97, 0.03], bottom 0.91, top 1.03
+  T1 model guy2: size 0.44 x 0.94 x 0.31, centre [0.49, 0.47, 0.01], bottom 0, top 0.94
+  T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): size 0.5 x 0.12 x 0.51, centre [0.5, 0.94, 0.03], bottom 0.88, top 1
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
   T1 model guy2: touches the ground line (bottom of the kanji)
-  T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): touches T1 model guy2
+  T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): worn on T1 model guy2's head (see how it fits)
 
 Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
   none
 
+Worn on a head (a hat should cover the head and hair above its bottom: under 90% means hair or head sticks out, or it sits off-centre):
+  T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) on T1 model guy2's head: covers 100% of the head and hair above its bottom; its middle is 0.07u from the head's middle (sideways); the head and hair are 0.24 wide, 0.31 deep, top at y 0.92
+
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
-  T1 model guy2 right hand at [0.31,0.81,0.04]: nearest own body part head (middle) 0.2u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.11u away
-  T1 model guy2 left hand at [0.66,0.28,0.01]: nearest own body part left knee 0.14u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.64u away
+  T1 model guy2 right hand at [0.3,0.79,0.04]: nearest own body part head (middle) 0.2u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.1u away
+  T1 model guy2 left hand at [0.66,0.28,0.01]: nearest own body part left knee 0.14u away; nearest other thing T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26) 0.61u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
-  T1 model guy2: 99% visible (1% behind the sun-hat); shows 73% as big as the kanji
-  the sun-hat (1 piece): 78% visible (22% behind T1 model guy2); shows 20% as big as the kanji; its top turned -14° toward you (0 = edge-on, 90 = facing you)
+  T1 model guy2: 97% visible (3% behind the sun-hat); shows 73% as big as the kanji
+  the sun-hat (1 piece): 74% visible (26% behind T1 model guy2); shows 19% as big as the kanji; its top turned -13° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
 No measured faults. Still look at the pictures: the numbers cannot see everything.
@@ -183,18 +159,14 @@ Pictures: open these sheets with your read tool (tiles are numbered; each tile's
     14. the whole scene from right, t+4.9 (t4.9-scene-right.jpg)
     15. what the learner sees, t+4.9 (t4.9-learner.jpg)
   plans/qwen/renders/137-nugu/faults.jpg
-    1. fault 1 from front (t+1.5): T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): SUNK INTO T1 model guy2 (gap -0.04u) (fault1-front-t1.5.jpg)
-    2. fault 1 from right (t+1.5): T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): SUNK INTO T1 model guy2 (gap -0.04u) (fault1-right-t1.5.jpg)
-    3. fault 2 from front (t+3): T1 model guy2 PASSES INTO T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): 5 skin points inside it, near the bones UpperArmR (fault2-front-t3.jpg)
-    4. fault 2 from right (t+3): T1 model guy2 PASSES INTO T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): 5 skin points inside it, near the bones UpperArmR (fault2-right-t3.jpg)
-    5. fault 3 from front (t+1.8): T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): FLOATS ABOVE T1 model guy2 (gap 0.05u) (fault3-front-t1.8.jpg)
-    6. fault 3 from right (t+1.8): T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): FLOATS ABOVE T1 model guy2 (gap 0.05u) (fault3-right-t1.8.jpg)
+    1. fault 1 from front (t+1.8): T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): FLOATS ABOVE T1 model guy2 (gap 0.03u) (fault1-front-t1.8.jpg)
+    2. fault 1 from right (t+1.8): T2 mesh sun-hat (yellow/brown #e8c96a/#6b4a26): FLOATS ABOVE T1 model guy2 (gap 0.03u) (fault1-right-t1.8.jpg)
   plans/qwen/renders/137-nugu/held.jpg
-    1. mesh sun-hat (yellow/brown #e8c96a/#6b4a26) on model guy2's head: covers 100% of the head and hair above its bottom; its middle is 0.02u from the head's middle (sideways); the head and hair are 0.29 wide, 0.32 deep, top at y 0.94 (from front, t+0.6) (held-1-front-t0.6.jpg)
-    2. mesh sun-hat (yellow/brown #e8c96a/#6b4a26) on model guy2's head: covers 100% of the head and hair above its bottom; its middle is 0.02u from the head's middle (sideways); the head and hair are 0.29 wide, 0.32 deep, top at y 0.94 (from left, t+0.6) (held-2-left-t0.6.jpg)
-    3. mesh sun-hat (yellow/brown #e8c96a/#6b4a26) on model guy2's head: covers 100% of the head and hair above its bottom; its middle is 0.02u from the head's middle (sideways); the head and hair are 0.29 wide, 0.32 deep, top at y 0.94 (from right, t+0.6) (held-3-right-t0.6.jpg)
+    1. mesh sun-hat (yellow/brown #e8c96a/#6b4a26) on model guy2's head: covers 100% of the head and hair above its bottom; its middle is 0u from the head's middle (sideways); the head and hair are 0.29 wide, 0.32 deep, top at y 0.94 (from front, t+0.6) (held-1-front-t0.6.jpg)
+    2. mesh sun-hat (yellow/brown #e8c96a/#6b4a26) on model guy2's head: covers 100% of the head and hair above its bottom; its middle is 0u from the head's middle (sideways); the head and hair are 0.29 wide, 0.32 deep, top at y 0.94 (from left, t+0.6) (held-2-left-t0.6.jpg)
+    3. mesh sun-hat (yellow/brown #e8c96a/#6b4a26) on model guy2's head: covers 100% of the head and hair above its bottom; its middle is 0u from the head's middle (sideways); the head and hair are 0.29 wide, 0.32 deep, top at y 0.94 (from right, t+0.6) (held-3-right-t0.6.jpg)
   plans/qwen/renders/137-nugu/people.jpg
-    1. T1 guy2 close, from front (t+1.5) (guy2-front-t1.5.jpg)
-    2. T1 guy2 close, from right (t+1.5) (guy2-right-t1.5.jpg)
+    1. T1 guy2 close, from front (t+1.8) (guy2-front-t1.8.jpg)
+    2. T1 guy2 close, from right (t+1.8) (guy2-right-t1.8.jpg)
 
 For a closer look at anything: node scripts/inspect.mjs w1416400 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]

@@ -2,12 +2,13 @@
 // with one hand, fans himself with it twice, and puts it back on. Loop 7 s:
 //   0.0-0.7 rest: Idle, the hat worn on his head, he faces the learner and breathes;
 //   0.7-1.4 his right hand comes up from his side to the brim's right edge and hooks under it (the grip is on by 1.1);
-//   1.4-1.8 the hat comes off his head, up 0.05 and 0.10 toward the kanji, tipped -6° -- the payoff: his bare head shows;
-//   1.8-2.3 it comes down in front of him (0.40, 0.93) -> (0.32, 0.82, 0.38) -> (0.26, 0.52, 0.20), never through his face;
-//   2.3-3.9 two fan strokes, out and back (x 0.26 <-> 0.22, y 0.52, z 0.20-0.21) while he leans into them (bow 0.06);
-//   3.9-4.3 it rises out in front of him (0.22, 0.70, 0.36) -> (0.36, 0.92, 0.30) -> (0.42, 1.00, 0.06), his hand waiting
+//   1.4-1.8 the hat comes off his head, up 0.07 and 0.10 toward the kanji, tipped -6° -- the payoff: his bare head shows;
+//   1.8-2.3 it comes down in front of him (0.40, 0.95) -> (0.32, 0.84, 0.38) -> (0.22, 0.54, 0.24), never through his face;
+//   2.3-3.9 two fan strokes, out and back (x 0.22 <-> 0.18, y 0.54, z 0.24-0.25) while he leans into them (bow 0.06);
+//   3.9-4.3 it rises out in front of him (0.22, 0.72, 0.36) -> (0.36, 0.94, 0.30) -> (0.42, 1.02, 0.06), his hand waiting
 //     under the brim (the arm cannot follow it above y 0.83);
-//   4.3-4.7 it comes down onto his head (0.42, 1.00) -> (0.50, 0.90); 4.7-5.4 wear seats it onto its worn place by 5.2;
+//   4.3-4.7 it comes down onto his head (0.42, 1.02) -> (0.50, 0.90); 4.7-5.4 wear seats it onto its worn place (0.85)
+//     by 5.2;
 //   5.4-5.9 the hand lets go and drops to his side; 5.9-7.0 rest: the hat worn and still, the loop ends where it began.
 // The hat is sized from his measured head (headR + 0.012, brim 1.45x) and never resized; while it is on his head
 // (0-1.4, 5.0-7) wear() seats it every frame and a ramp eases between that place and the keyed path; in his hand the
@@ -20,11 +21,13 @@ import { G } from '../pieces/shape-kit.js';
 import { ADULT } from './q-common.js';
 
 // the hat's path: [t, x, y, z (u from the kanji's right edge, y above the floor), roll (deg)]. Its worn places are the
-// seat wear() really gives on this head (y 0.90, measured), so the plan's 0.88 keys are 0.02 up here.
-const KEYS = [[0, 0.50, 0.90, 0.02, 0], [1.4, 0.50, 0.90, 0.02, 0], [1.8, 0.40, 0.97, 0.04, -6], [2.05, 0.32, 0.84, 0.38, -6],
-  [2.3, 0.26, 0.54, 0.20, -5], [2.7, 0.22, 0.54, 0.21, -4], [3.1, 0.26, 0.54, 0.20, -5], [3.5, 0.22, 0.54, 0.21, -4],
-  [3.9, 0.26, 0.54, 0.20, -5], [4.05, 0.22, 0.72, 0.36, -5], [4.2, 0.36, 0.94, 0.30, -5], [4.3, 0.42, 1.02, 0.06, -4],
-  [4.7, 0.50, 0.92, 0.03, 0], [5.2, 0.50, 0.90, 0.02, 0], [7, 0.50, 0.90, 0.02, 0]];
+// seat wear() really gives on this head (y 0.85 with the sink below, measured), so the plan's 0.88 keys are 0.03 down
+// here; the fan sits 0.04 further out and toward the learner (x 0.18-0.22, z 0.24-0.25) than the plan's, so his upper
+// arm passes clear of the brim's rim instead of through it.
+const KEYS = [[0, 0.50, 0.85, 0.02, 0], [1.4, 0.50, 0.85, 0.02, 0], [1.8, 0.40, 0.95, 0.04, -6], [2.05, 0.32, 0.84, 0.38, -6],
+  [2.3, 0.22, 0.54, 0.24, -5], [2.7, 0.18, 0.54, 0.25, -4], [3.1, 0.22, 0.54, 0.24, -5], [3.5, 0.18, 0.54, 0.25, -4],
+  [3.9, 0.22, 0.54, 0.24, -5], [4.05, 0.22, 0.72, 0.36, -5], [4.2, 0.36, 0.94, 0.30, -5], [4.3, 0.42, 1.02, 0.06, -4],
+  [4.7, 0.50, 0.90, 0.03, 0], [5.2, 0.50, 0.85, 0.02, 0], [7, 0.50, 0.85, 0.02, 0]];
 // walk the keys piecewise, easing each leg with a smoothstep (its speed is 0 at both ends, so every corner is continuous)
 function walk(keys, v) {
   const L = keys[keys.length - 1];
@@ -58,8 +61,10 @@ function takeOff(ctx, spec, stage) {
       who.alive(v, { loop, seed: 5, glanceK: 0 });                    // he breathes and shifts his weight; no glances
       who.group.position.set(X(0.50), floor, 0.10 * u); who.group.rotation.y = 0;
       who.bow(0.06 * inOut(v, 2.3, 0.4, 3.9, 0.4));                   // he leans into the fan strokes, back to 0 by 4.3
-      // where the hat is: worn on his head (0-1.4, 5.0-7) eased between that and the keyed path (1.4-5.0)
-      who.wear(onHead, group, 0.137);
+      // where the hat is: worn on his head (0-1.4, 5.0-7) eased between that and the keyed path (1.4-5.0). It sits 0.04
+      // heights below the place wear() picks by itself: with the brim at the very top of his head only two head points
+      // were above it, so the hat could not be read as worn and its brim counted as sunk into his hair.
+      who.wear(onHead, group, 0.137, { sink: 0.04 });
       const w = 1 - inOut(v, 1.4, 0.35, 5.0, 0.3);
       K.set(X(hx), floor + hy * u, hz * u); K.lerp(onHead.position, w);
       Q.setFromAxisAngle(ZAX, roll * Math.PI / 180); Q.slerp(onHead.quaternion, w);
