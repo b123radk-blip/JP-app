@@ -56,3 +56,4 @@ import obj_straw_hat from './straw-hat.js'; OBJECTS['straw-hat'] = obj_straw_hat
 import obj_cooking_pot_lo from './cooking-pot-lo.js'; OBJECTS['cooking-pot-lo'] = obj_cooking_pot_lo;
 import obj_fridge_lo from './fridge-lo.js'; OBJECTS['fridge-lo'] = obj_fridge_lo;
 import obj_desk_lamp_lo from './desk-lamp-lo.js'; OBJECTS['desk-lamp-lo'] = obj_desk_lamp_lo;
+import obj_camera_lo from './camera-lo.js'; OBJECTS['camera-lo'] = obj_camera_lo;
