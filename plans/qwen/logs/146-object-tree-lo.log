@@ -1,0 +1,12 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.3 min
+
+Done. Committed (not pushed) on `claude/project-thread-qtx77d` as `db05096c`.
+
+**What I built** — `src/effects/pieces/objects/tree-lo.js` (the only file changed besides the report):
+- One `solidProp` (1 draw call, 2592 tris): brown tapered trunk (ground → 0.45H, 0.1 of the width across) with two short bare branches at the trunk top reaching out just below the crown, and a crown of 6 overlapping two-green balls (bright centre + 5 darker sides/front/back/underside) forming one round top from 0.35H to 1.0H at full width, dark underside keeping it round.
+- Fixed support: flat trunk base on y=0, centred x/z. Card-view tell: brown trunk under a big round green top with branch stubs showing.
+
+**Checks** — `object-verify.mjs` passed clean on the first build (no `Opts`, so plain state only): length 2.74u, height 3.127u, depth 2.582u (all within 25% of 2.65/3.18/2.65), rests on y=0, centred, 1 dc ≤ 3, 2592 tris ≤ 8000, 3 colours showing with the second at 18.2%. Opened `.cache/object/tree-lo/views.png`: card view shows the tell clearly, branches read in three-quarter/back, foreshorten correctly from the side, top view is a ball cluster. No named defect appeared, so no geometry changes (before/after identical).
+
+**Report** written to `plans/qwen/done/146-object-tree-lo.md`, noting the one checker BRIEF WARN is about the task's own wording (must-have 3 has no number), not the build.
