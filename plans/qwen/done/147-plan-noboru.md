@@ -15,9 +15,11 @@ is climbing; what changes from picture 1 to picture 3) are what prove it reads a
   so its readability rests on the probe goals; if a probe fails, the plan says to raise it to 0.46 u.
 - The climb is **out-and-back** (up, pause at the top with the payoff, then down) so the loop closes; the down-climb is
   a little odd for a word meaning "go up", but the up-climb (0.5–3.5 s) and the pause at the top (3.5–5.0 s) dominate.
-- The crown is a cluster of overlapping green spheres, so `leaf2`/`leaf3` read as "sunk into" `leaf1` (foliage, meant),
-  and the monkey "FLOATS ABOVE the ground" because it is on the tree, not on the ground (meant). Both are answered in
-  the plan's Lint notes.
+- The monkey "FLOATS ABOVE the ground" on the layout because it is up the tree, not on the ground (meant): the plan's
+  Code section makes the builder set `m.group.userData.flies = true` on it, so inspect in the built scene reports "in
+  the air on purpose" instead of the fault — the blockout just cannot carry `flies` on a model, which is why
+  plan-check still lists it. The crown was re-staged in round 2: `leaf2`/`leaf3` now rest on `leaf1`'s upper slopes
+  (bottoms y 1.19 against the surface at y 1.20), touching it within tolerance instead of sinking into it.
 
 **Last plan-check Goals line:** `## Goals the layout can check: 8 of 8 PASS (2 more only once built)` — the two BUILD
 lines are the probe questions, checked once the scene is built. No snaps; the loop ends where it starts.

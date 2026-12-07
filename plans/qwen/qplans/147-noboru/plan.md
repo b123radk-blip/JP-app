@@ -49,12 +49,19 @@ Skills: animate-beats, read-from-the-seat
 - **The tree is plain kit shapes (scenery), one trunk and three canopy balls**, all named so the goals find them:
   - the trunk: `solidProp([[G.cyl(0.11 * u, 0.11 * u, 0.82 * u, 0, 0.41 * u, 0), 0x7a4a24]])`, `.name = 'tree'`, in a
     Group placed at `B.maxX + 0.62 * u`, floor, `0`. It stands from y 0 to y 0.82 (its top), radius 0.11.
-  - the crown: three green balls sitting on the trunk top, one big and two smaller bumps, their **middles** at
-    `(0.62, 1.02, 0)` r 0.22 `#4f8f38` (`leaf1`), `(0.50, 1.00, 0.04)` r 0.14 `#5aa040` (`leaf2`), `(0.74, 1.02, -0.04)`
-    r 0.14 `#5aa040` (`leaf3`) — i.e. `G.sphere(r * u, 0, 0, 0)` in a Group at those middles, each `.name = 'leaf1'` …
-    `'leaf3'`. The crown is a cluster of overlapping spheres on purpose (foliage), its top at about y 1.24.
+  - the crown: one big green ball on the trunk top and two smaller ones resting on its upper slopes, their **middles**
+    at `(0.62, 1.02, 0)` r 0.22 `#4f8f38` (`leaf1`), `(0.50, 1.33, 0.04)` r 0.14 `#5aa040` (`leaf2`),
+    `(0.74, 1.33, -0.04)` r 0.14 `#5aa040` (`leaf3`) — i.e. `G.sphere(r * u, 0, 0, 0)` in a Group at those middles,
+    each `.name = 'leaf1'` … `'leaf3'`. The two smaller balls sit **on** `leaf1`, not in it: under their middles
+    `leaf1`'s surface is at y 1.20, and each small ball's bottom is at y 1.19 — a hundredth of a unit into the surface,
+    so it *touches* `leaf1` (within the 0.02 u touching tolerance, never a sunk gap) and the crown still reads as one
+    leafy cluster. The crown's top is at y 1.47.
 - **The monkey is a static model, moved as a whole, never posed:** `const m = createModel('monkey', { height: 0.42 *
-  u }); m.group.name = 'monkey'; group.add(m.group);`. It is 0.42 u tall, 0.25 wide, 0.41 deep (facing the learner).
+  u }); m.group.name = 'monkey'; m.group.userData.flies = true; group.add(m.group);`. `userData.flies = true` is
+  **required**: the monkey is up on the tree, not on the ground, so without it inspect reports it FLOATS ABOVE the
+  ground line at every moment of the climb; with it, inspect says "in the air on purpose" (flies skips only the
+  floating check — the monkey never passes into the trunk, its back stays a hair in front of it). It is 0.42 u tall,
+  0.25 wide, 0.41 deep (facing the learner).
   It stands on the **front** face of the trunk, facing the learner (its back to the trunk), so its body is never inside
   the trunk: every frame `m.group.position.set(B.maxX + 0.62 * u, B.minY + y * u, 0.33 * u)`, where `y` is its feet
   height (its group origin is at its feet). `y` runs 0.06 (foot of the trunk) to 0.38 (top, just under the leaves); its
@@ -81,7 +88,7 @@ Skills: animate-beats, read-from-the-seat
 |---|---|---|
 | the monkey | `monkey` — `createModel('monkey', { height: 0.42 * u })`, a static model, moved as a whole | on the front of the trunk, facing the learner, feet `y` 0.06 → 0.38, at x 0.62, z 0.33 |
 | the trunk | `tree` — a brown cylinder, radius 0.11, height 0.82 | bottom middle at (0.62, 0, 0), standing to y 0.82 |
-| the crown | `leaf1` (r 0.22, #4f8f38), `leaf2`, `leaf3` (r 0.14, #5aa040), overlapping green balls | middles at (0.62, 1.02, 0), (0.50, 1.00, 0.04), (0.74, 1.02, −0.04); the leafy top, to y ≈ 1.24 |
+| the crown | `leaf1` (r 0.22, #4f8f38), `leaf2`, `leaf3` (r 0.14, #5aa040), green balls, the two small ones resting on `leaf1` | middles at (0.62, 1.02, 0), (0.50, 1.33, 0.04), (0.74, 1.33, −0.04); the leafy top, to y ≈ 1.47 |
 | the leaves | `leaves` — one mesh of four flat green leaf boxes, `flies` | pop at the crown (0.62, 1.02, 0.16), rising to (0.68, 1.30, 0.16), from 3.9 s to 5.2 s |
 
 ## Timing (loop 8 s; nothing moves while the strokes draw)
@@ -114,19 +121,26 @@ Skills: animate-beats, read-from-the-seat
 
 ## Lint notes
 
-- monkey FLOATS ABOVE the ground line (whole loop, worst 0.38 u): **meant** — the monkey is on the tree, not on the
-  ground; it clings to the trunk and climbs. The README lists a fault the plan wants (a bird in the air, a climber on a
-  tree) as fine. Its back rests against the trunk (z ≈ 0.125 against the trunk face at z 0.11), so it is not sinking in.
-- leaf2 / leaf3 SUNK INTO leaf1: **meant** — the crown is a cluster of overlapping green spheres (foliage), the two
-  smaller bumps sitting into the big one; that is how a leafy tree top looks, not a bug.
+- monkey FLOATS ABOVE the ground line (whole loop, worst 0.38 u): **meant, and gone in the built scene** — the monkey
+  is on the tree, not on the ground; it clings to the trunk and climbs, so its feet are above the ground while it is
+  up the trunk. The Code section sets `m.group.userData.flies = true` on it, which makes inspect report "in the air on
+  purpose" instead of FLOATS ABOVE (flies skips only the floating check); its back rests against the trunk
+  (z ≈ 0.125 against the trunk face at z 0.11), so it is not sinking in. plan-check on the *layout* still lists the
+  fault because the blockout only carries `flies` on made things, never on a model — that is a limit of the blockout,
+  not of the built scene. The README lists a fault the plan wants (a bird in the air, a climber on a tree) as fine.
+- leaf2 / leaf3 SUNK INTO leaf1: **fixed in the layout** — the two smaller crown balls now rest on `leaf1`'s upper
+  slopes (middles y 1.33, bottoms y 1.19 against the surface at y 1.20): they touch it within 0.02 u instead of
+  sinking into it, and the crown still reads as one leafy cluster.
 - visible: the monkey is a **static model with no rig**, so the seat cannot measure it (the seat only tracks skinned
   bodies, `inspect-page.mjs`); the two **probe** goals prove the monkey reads as a monkey and that it goes up, and
   `moves: monkey dir up` proves it is there and climbing. There is no `visible` goal to add that could pass.
 - shape: the monkey is a climber pressed to the trunk going **straight up and back down**, not a leaping animal arcing
   through the air, so it has no nose-up / nose-down pitch to add (and `pivot: "middle"` would tip it off the trunk).
-- flies: the leaves are a scatter of leaves flying **off** the crown, in the air on purpose; at t = 0 they are at scale
-  0 (invisible) and only touch the crown for the first instant as they burst out and rise away — that is leaves
-  rustling off the tree, not a body sinking into it.
+- flies: the leaves are a scatter of leaves flying **off** the crown, in the air on purpose; at t = 0 they are at
+  scale 0 (invisible), and while they rise (3.9–5.2 s) they pass through the crown's box (plan-lint flags leaf1 at
+  0 s, leaf2 at ≈ 4.2 s): in the built scene the leaves mesh carries `userData.flies`, and inspect leaves flies
+  meshes out of the pass-through check entirely, so this can never become a PASSES INTO fault there — that is leaves
+  bursting out of the crown and rustling away, not a body sinking into it.
 
 ## Commit
 
