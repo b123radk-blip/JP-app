@@ -1,0 +1,8 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "small orange-and-white step ladder")
+  seen: side rails: pale silvery-white slim bars forming an A-frame, meeting at the top
+  seen: steps: five flat orange rectangular treads spaced evenly between the rails, sticking out slightly at the sides
+  seen: top cap: dark grey flat bar joining the rails at the top
+  seen: feet: small dark grey blocks at the bottom of each rail
+  odd: steps attached on only one side so the side view shows them as staggered orange tabs, not aligned steps
+  odd: no hinges, braces or back legs — a very simplified step ladder
+  odd: treads look slightly tilted relative to the rails in the top view
