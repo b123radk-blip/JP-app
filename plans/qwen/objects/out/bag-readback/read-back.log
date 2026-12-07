@@ -1,0 +1,25 @@
+**1. The picture in my head**
+
+A picture-book tan leather shoulder bag, standing upright and facing the viewer: a soft rounded rectangle body on its bottom edge, a slightly darker flap folded over the top front with a small gold buckle at its middle, a brown strap sweeping up in a big arch above the body and back down to the sides, and a cream stitching line running around the flap's edge.
+
+**2. Every part I would build**
+
+- **Body:** a soft-edged box (slightly rounded corners), leather tan `#b5773a`, 0.212u wide (x) × 0.13u tall (y) × 0.08u deep (z), sitting on the ground (y from 0 to 0.13), centred at x=0, z=0.
+- **Flap:** a thin box covering the top of the body's front, same leather family but a shade darker `#8a5426`, 0.21u wide × 0.075u tall × 0.086u deep, hinged over the body's top edge: it drapes over the top surface and down the front face, so from the side you see it cap the body too.
+- **Buckle:** a small gold `#e0a832` rectangular frame (a flattened ring, 0.035u × 0.03u) with a short tan strap tongue through it, centred on the flap's front at its lower edge (x=0, y≈0.075, just in front of the flap), plus a tiny strap end below it.
+- **Strap:** a curved tube (arch) in dark brown `#5f3a1c`, radius ~0.008u, rising from the body's top-back and top-front edges (or sides), peaking about 0.15u above the body top (total height ≈ 0.30u ≈ 0.159u within 25%), arching in the x–y plane (both ends visible from the front), slightly flattened.
+- **Stitching:** a line of small cream `#f0e2c0` dashes (one merged mesh or a thin inset band) running around the flap's free edge, in the flap's other shade — this is the "stitching or a pocket in another shade".
+- **Colour exaggeration:** saturated tan body, darker flap, strong dark strap, cream stitch line, so it reads as a bag from any side. Three draw calls max: I'd merge body+flap into one mesh? No — flap is a different shade, so: (1) body (tan, with stitching as vertex colours or a small second material merged), (2) flap+buckle+strap in one merged mesh with vertex colours, keeping it at or under 3 dc.
+
+**3. Question answers**
+
+- Q1: **"a bag"** — the arching long strap over a flap-and-buckle body is the shoulder-bag shape; a box has no flap/strap, a pillow is soft with no hardware, a basket has an open woven rim, a purse is small with a clasp and usually a chain or short handle. The long arch strap is what makes it a bag.
+- Q2: **"yes"** — the brief explicitly requires a long strap rising in an arch, prominent in size (adds ~half the total height).
+
+**4. Unclear**
+
+One real ambiguity:
+
+- **"a long strap rising in an arch above it"** — reading A: a shoulder strap, a single long loop that rises high over the bag and comes down to attach at the body's sides/ends (the classic library-object shoulder bag, strap spanning the width, peak above). Reading B: a short top handle (like a handbag's), a smaller arch attached at the top corners only. These build visibly different silhouettes. I resolved it toward A because the brief says "long" and "shoulder bag", but the attach points (sides vs top ends) are not pinned down.
+
+{"picture": "A picture-book tan leather shoulder bag facing the viewer: soft rounded-rectangle body, darker flap folded over the top front with a small gold buckle, dark brown strap arcing high above, cream stitching around the flap edge.", "parts": ["body: soft-edged box, leather tan #b5773a, 0.212 x 0.13 x 0.08 u, resting on the ground centred at x=0 z=0", "flap: thin slab darker leather #8a5426, 0.21 x 0.075 x 0.086 u, draping over the body's top edge and down its front face", "buckle: small gold #e0a832 rectangular frame 0.035 x 0.03 u with a short strap tongue, centred on the flap's front lower edge", "strap: dark brown #5f3a1c curved tube radius ~0.008 u, arching from the body's upper edges to a peak ~0.15 u above the body in the x-y plane (total height ~0.30 u)", "stitching: line of small cream #f0e2c0 dashes around the flap's free edge, the other shade", "budget: merged into at most 3 draw calls, e.g. body, flap+strap+buckle, stitching"], "answers": ["a bag", "yes"], "unclear": [{"words": "a long strap rising in an arch above it", "readings": ["a long shoulder strap that rises high and attaches at the bag's sides/ends", "a shorter top handle arch attached only at the top corners"]}, {"words": "At most 3 draw calls", "readings": ["the limit includes every part (buckle, strap, stitching must all merge into <=3 meshes)", "the limit is a soft guideline for the main shapes and small details may add meshes"]}]}

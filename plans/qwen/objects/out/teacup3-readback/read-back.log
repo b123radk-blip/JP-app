@@ -1,0 +1,18 @@
+**1. The picture in my head:** A small, tall Japanese yunomi standing on a table, seen from the side: a straight-sided cylindrical cup with no handle, widening very slightly toward the rim, glazed cream on the top third and deep blue below, sitting on a narrow foot ring — with three thin, wavy white steam wisps rising from the flat green tea surface visible inside the open top.
+
+**2. Every part:**
+- **Cup body:** a lathe (revolution) profile — straight sides that flare slightly from the base to the rim; outer radius ≈ 0.021 m (0.042 u diameter) at the bottom widening to ≈ 0.022 m at the rim; height ≈ 0.048 m (0.048 u); wall thickness 0.08 × width ≈ 0.0034 m; open at the top with a real hollow interior; two-tone glaze — deep blue (or green) on the lower two thirds (~0.032 m), pale cream band on the top third (~0.016 m); centred on origin, sitting on y = 0.
+- **Tea:** a flat disc (circle geometry), pale green, radius just under the inner wall radius at its height (~0.016 m), placed 0.15 × cup height ≈ 0.0072 m (0.0072 u) below the rim, horizontal, inside the cup.
+- **Foot ring:** a small lathe or torus/cylinder ring at the bottom, narrower than the cup body (radius ~0.015–0.017 m), a few mm tall, same glaze as the lower body (or slightly darker blue), cup resting on it at y ≈ 0.
+- **Steam (opts.steam 1 only):** 2–3 thin wavy strands (e.g. tube/tube-geometry curves or thin ribbon strips), pale white, rising from above the rim ~0.01–0.02 m up, gently curved, transparent or light material — only in the `steam:1` state; the vessel itself unchanged.
+
+**3. Answers:**
+- Q1: "a cup" — a tall, handleless, open vessel with tea in it; no flowers, no wick, no narrow neck to suggest vase/pot.
+- Q2: "yes" — the cream band runs around the entire circumference of the top third, so from any side there is a pale band around the top.
+- Q3: "yes" — the top is genuinely open and the flat green tea disc sits just below the rim; from a level side view at 8.5× the opening and the green surface should be visible through it (from exactly dead level the disc may be edge-on, so the tea should be pale and high-contrast enough to read; from above it is plainly visible).
+- Q4: "yes" — with `--opts '{"steam":1}'` three pale wavy strands rise above the opening.
+- Q5: "yes" — duplicate of Q4, same object, same answer.
+
+**4. Unclear:** [] — everything stated twice or pinned down by numbers (steam strand count 2–3 is compatible with both; blue *or* green lower body is a stated choice, not a contradiction; Q4/Q5 are duplicated but not ambiguous).
+
+{"picture": "A small tall handleless yunomi on a table, straight sides widening slightly to the rim, cream band around the top third over a deep blue body, narrow foot ring, flat pale-green tea surface visible below the open rim, three thin wavy pale steam strands rising above the opening.", "parts": ["cup body: lathe, straight sides flaring slightly to rim, hollow open top, walls 0.08 of width thick, ~0.042u wide x 0.048u tall, deep blue lower two thirds with pale cream band on top third, centred sitting on y=0", "tea: flat pale-green disc just inside the inner wall radius, ~0.016u radius, sitting 0.0072u (0.15 of cup height) below the rim, horizontal", "foot ring: small narrow ring at the bottom, ~0.016u radius, few mm tall, same dark glaze, cup resting on it", "steam (steam:1 only): 2-3 thin pale wavy strands rising 0.01-0.02u above the rim, gently curved, vessel unchanged"], "answers": ["a cup", "yes", "yes", "yes", "yes"], "unclear": []}

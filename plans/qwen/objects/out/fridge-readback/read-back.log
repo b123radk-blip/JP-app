@@ -1,0 +1,23 @@
+**1. The picture in my head**
+
+A tall white (or pale-mint) fridge standing on a dark grey kick-strip, front facing the camera: a thin dark shadow line runs across the front two-thirds of the way up, giving a short freezer door on top and a tall fridge door below, each with a long dark grey bar handle stood off its front near the right-hand edge — a clean two-door fridge, nothing else on it.
+
+**2. Every part I would build**
+
+Whole object frame: x 0.318u (long), y 0.901u (tall, base at y = 0), z 0.345u (deep, front face at z ≈ +0.1725).
+
+- **Body** — one box, 0.318 x 0.865 x 0.345 u, its four vertical edges rounded (chamfer/rounded-box), sitting on top of the plinth strip (y from 0.036 to 0.901). Colour white, or pale mint; I'd take white for the highest contrast against the dark lines. This is the whole silhouette.
+- **Plinth strip** — a dark grey box, flush with the body's footprint but standing 0.036u tall (0.04 of 0.901) and very slightly inset (≈0.30 x 0.036 x 0.33 u) so it reads as a recessed kick base at the bottom, y 0 to 0.036.
+- **Door gap line** — a thin dark grey (near-black) slab lying flat on the front face: ≈0.30 wide x 0.012 tall x ≈0.008 proud of z = +0.1725, centred at y = 0.65 x 0.901 ≈ 0.586. It reads as the split between a short top door (≈0.315u) and a tall bottom door (≈0.586u).
+- **Top handle** — dark grey bar, 0.0095u wide (0.03 of 0.318) x ≈0.24u tall x ≈0.012u deep, standing ≈0.015u off the front face, near the right edge (centre ≈0.045u in from that edge), spanning most of the short top door, just left of and beside the gap.
+- **Bottom handle** — same section, ≈0.0095 x ≈0.42u x 0.012 u, same offset from the front and same distance in from the right edge, spanning most of the tall bottom door, starting just below the gap line.
+- **Draw calls** — body = 1; the plinth, gap line and both handles share one dark-grey material, so I build them as a single merged dark mesh = 2 total. Within the 3-call budget.
+
+**3. Answers**
+
+- Q1: **"a fridge"** — the tall narrow box, the top/bottom door split at 0.65 height, the two long vertical bar handles and the dark kick plinth are the exact read of a two-door fridge/freezer; a wardrobe would have no plinth-and-handle-bar set at that proportion and no 0.65 gap, a washing machine is a single squat door, and "a door" is a flat panel, not a deep box.
+- Q2: **"yes"** — the brief explicitly puts a dark gap line across the front at 0.65 of the height splitting it into a short top door and a tall bottom door, so the split is visible and one door is above the other.
+
+```json
+{"picture": "A tall white fridge on a dark grey kick strip, front to camera: a thin dark gap line across the front at 65% of the height giving a short top door and tall bottom door, each with a long dark grey bar handle stood off the front near the right edge.", "parts": ["body: rounded-edge box, white/pale mint, 0.318 x 0.865 x 0.345u, sitting on the plinth (y 0.036-0.901)", "plinth: dark grey box 0.30 x 0.036 x 0.33u flush at the bottom, y 0-0.036, slightly inset", "door gap: near-black slab on the front face ~0.30 x 0.012 x 0.008u proud at z +0.1725, centred y 0.586", "top handle: dark grey bar 0.0095 x 0.24 x 0.012u standing ~0.015u off the front, ~0.045u in from the right edge, spanning most of the short top door", "bottom handle: dark grey bar 0.0095 x 0.42 x 0.012u, same offsets, spanning most of the tall bottom door below the gap", "draw calls: body 1 + merged dark mesh (plinth, gap, both handles) 1 = 2 of 3"], "answers": ["a fridge", "yes"], "unclear": [{"words": "handles ... near the right edge", "readings": ["the right edge as seen by the viewer in the card view (front faces +z, so world -x)", "the object's own right side (world +x), which appears on the viewer's left in the card view and flips when the identity question turns it"]}]}
+```

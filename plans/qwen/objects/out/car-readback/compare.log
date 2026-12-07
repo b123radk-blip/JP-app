@@ -1,0 +1,8 @@
+M1 ✓ — rounded slabs (S.roundRect), long low lower body, shorter cabin set rearward, single bright colour (red).
+M2 ✓ — two pale-blue windows per side with a red body-coloured pillar between, explicitly mirrored to both sides via P.mirror.
+M3 ✓ — two P.wheel wheels, black with grey hubs, 0.42 of the height across (0.334u diameter), front and back, upper half overlapped by the body.
+M4 ✓ — yellow headlight at the front end, red taillight at the back end, grey bumper strips at both ends.
+
+All four MUST-HAVE lines are present in what they said back; the numeric sizes and wording differ only in shape, which is fine.
+
+{"missing": []}

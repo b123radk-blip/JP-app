@@ -1,0 +1,19 @@
+1. **Picture in my head:** a side-on view of a silver commuter electric multiple unit carriage — a long low box with gently rounded roof corners, a green stripe running the full length just below the window sills, ten pale-blue windows with four evenly spaced darker passenger doors between them, two bogies of small black wheels tucked under each end, and a thin diamond pantograph standing on the roof near one end.
+
+2. **Parts** (whole object 10.6u x 1.908u x 1.537u; body roughly 10.6 x 1.55 x 1.5, sitting with its floor about 0.2u above ground for wheels):
+   - **Body:** long box, 10.6u (x) x ~1.55u (y) x 1.5u (z), rounded roof edges (chamfer/fillet along the two top x-edges), silver (#c8ccd0-ish), centred on x and z, bottom edge ~0.2u above y=0.
+   - **Stripe:** thin flat box/plane, 10.6u long x ~0.12u tall, green, on both long sides at window-bottom height (~0.95u up), flush with the body sides.
+   - **Windows:** 10 pale-blue flat quads/boxes per side (20 total), ~0.6u x 0.5u each, centres ~0.95u above ground line, evenly spaced along the length between and around the doors.
+   - **Doors:** 4 per side (8 total), darker grey-blue tall rectangles ~0.55u wide x 1.3u tall each, each with a small pale-blue window quad near its top, evenly spaced (roughly at x = ±3.9u and ±1.3u), flush on both sides.
+   - **Wheels:** small black cylinders (radius ~0.18u, width ~0.1u), on both sides, in two bogies — one bogie near each end ( bogie centred ~±3.8u along x), each bogie being 2 wheel pairs (2 axles) visible on each side; wheels touch y=0.
+   - **Pantograph:** thin dark-grey diamond frame (4 slim bars forming a rhombus ~0.9u wide x 0.6u tall) standing on the roof at about x = +2.5u, centred in z, staying within the 1.908u total height (so the body top ~1.35u and the pan head near 1.9u).
+   - Budget note: 3 draw calls max → merged/instanced meshes (body+stripe, windows+door glass via one material batch or merged geometry, dark parts/wheels/pantograph merged), well under 8000 tris.
+
+3. **Questions:**
+   - Q1: **"a train carriage"** — wheels on bogies, a pantograph on the roof, a full-length window row and sliding passenger doors read as rail, not road (bus has no pantograph, no bogies) nor static building/container.
+   - Q2: **"yes"** — the brief mandates a row of 10+ windows along the side on both sides; that is unmissable from the card view.
+
+4. **Unclear:**
+   - "2 pairs of small black wheels (bogies) near each end": (a) two pairs total, one bogie near each end; (b) two pairs near *each* end, i.e. four pairs / a bogie at each end plus another. Same words, visibly different underframes (2 axles vs 4 axles per side). (The parenthetical equating pairs with bogies makes it slightly worse.)
+
+{"picture": "Side-on silver commuter EMU carriage: long rounded-roof box, green stripe under a row of 10 pale-blue windows, 4 darker doors with small windows, black wheel bogies near each end, thin diamond pantograph on the roof.", "parts": ["body: long box 10.6 x 1.55 x 1.5u with rounded top edges, silver, floor ~0.2u above ground", "stripe: thin box 10.6u x 0.12u, green, both sides at window-bottom height", "windows: 10 pale-blue quads per side (~0.6 x 0.5u each), evenly spaced along the side", "doors: 4 tall darker rectangles per side (~0.55 x 1.3u), each with a small pale-blue window, evenly spaced", "wheels: small black cylinders (r ~0.18u) in bogies near each end, one pair visible per axle on each side, bottoms at y=0", "pantograph: thin dark diamond frame ~0.9 x 0.6u on the roof near x=+2.5u, top under 1.908u"], "answers": ["a train carriage", "yes"], "unclear": [{"words": "2 pairs of small black wheels (bogies) near each end", "readings": ["two pairs total: one bogie near each end", "two pairs at each end: a bogie near each end plus one more, i.e. four pairs"]}]}

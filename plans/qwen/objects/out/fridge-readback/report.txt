@@ -1,0 +1,8 @@
+## Read back: BRIEF UNCLEAR (fridge: "A tall white fridge on a dark grey kick strip, front to camera: a thin dark gap line across the front at 65% of the height giving a short top door and tall bottom door, each with a long dark grey bar handle stood off the front near the right edge.")
+  part: body: rounded-edge box, white/pale mint, 0.318 x 0.865 x 0.345u, sitting on the plinth (y 0.036-0.901)
+  part: plinth: dark grey box 0.30 x 0.036 x 0.33u flush at the bottom, y 0-0.036, slightly inset
+  part: door gap: near-black slab on the front face ~0.30 x 0.012 x 0.008u proud at z +0.1725, centred y 0.586
+  part: top handle: dark grey bar 0.0095 x 0.24 x 0.012u standing ~0.015u off the front, ~0.045u in from the right edge, spanning most of the short top door
+  part: bottom handle: dark grey bar 0.0095 x 0.42 x 0.012u, same offsets, spanning most of the tall bottom door below the gap
+  part: draw calls: body 1 + merged dark mesh (plinth, gap, both handles) 1 = 2 of 3
+  FAIL unclear: "handles ... near the right edge": the right edge as seen by the viewer in the card view (front faces +z, so world -x) / or / the object's own right side (world +x), which appears on the viewer's left in the card view and flips when the identity question turns it

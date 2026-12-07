@@ -1,0 +1,21 @@
+**1. The picture in my head.** A chunky storybook wall clock: a thick red ring holding a round white face with twelve heavy black tick marks (four of them longer), a stubby black hour hand and a longer black minute hand frozen at ten past ten, and a small black cap at the centre — flat on, facing +z, small enough to sit next to a person at real size.
+
+**2. Every part**
+
+- **Rim** — a ring/disc-shaped torus-like ring: outer radius 0.0795u (diameter 0.159u), bold red (#d92b2b), ~0.027u deep in z, centred on the origin, its axis along z. Draw call 1.
+- **Face** — a flat white (#ffffff) disc, radius ~0.065u, just inside the rim, at z ≈ 0 (middle of the body depth), facing +z. Draw call 2 (merged with nothing else since its colour differs).
+- **Ticks** — 12 thin boxes radiating from the centre near the face edge, black (#1a1a1a): 8 small ones (hour positions except 12/3/6/9) ~0.006u wide × 0.012u long, and 4 big ones at 12, 3, 6, 9 ~0.009u wide × 0.018u long, lying flat on the face at z ≈ 0.002u.
+- **Hour hand** — a short thick black box/tapered pointer from the centre out to ~0.032u, ~0.008u wide, at z ≈ 0.004u, rotated for opts.h (default 10).
+- **Minute hand** — a longer thinner black pointer out to ~0.055u, ~0.005u wide, at z ≈ 0.006u, rotated for opts.m (default 10 minutes → pointing at 2).
+- **Centre cap** — a small black cylinder/dome, radius ~0.006u, at the centre, z ≈ 0.007u, sitting on top of both hands.
+
+Draw-call plan (≤ 3): 1 = rim (red), 2 = face (white), 3 = one instanced/merged dark mesh holding all 12 ticks + both hands + cap (all #1a1a1a); hands rebuilt by h/m each time. Overall bounds exactly 0.159 × 0.159 × 0.027u (0.3 × 0.3 × 0.05 m).
+
+**3. Question answers**
+
+- Q1 → **"a clock"** — round rim, white face, 12 tick marks and two hands from the centre read as a clock from every side; the 10:10 pose and bold red rim rule out plate/mirror/steering wheel, and the absence of a needle/compass rose rules out compass.
+- Q2 → **"yes"** — the brief explicitly requires a short thick hour hand and a long minute hand radiating from the centre, both visible from +z.
+
+**4. Unclear:** `[]` — "hands" here are unambiguously clock pointers (the brief spells out hour and minute hands from the centre); tick marks vs numbers is resolved by "12 bold tick marks"; colour is unspecified but the brief says to exaggerate it, so any bold colour is within the letter of it.
+
+{"picture": "A small picture-book wall clock facing +z: a thick red ring around a white face with 12 black tick marks (four longer at 12/3/6/9), a short thick hour hand and long minute hand frozen at 10:10, and a black centre cap, exactly 0.159u x 0.159u x 0.027u.", "parts": ["rim: bold red (#d92b2b) ring, outer diameter 0.159u, ~0.027u deep, centred at origin, axis along z (draw call 1)", "face: flat white (#ffffff) disc radius ~0.065u just inside the rim, at z=0 facing +z (draw call 2)", "ticks: 12 black (#1a1a1a) boxes near the face edge; 8 small ~0.006x0.012u, 4 big at 12/3/6/9 ~0.009x0.018u, flat on the face at z~0.002u (draw call 3, merged)", "hour hand: short thick black pointer, centre to ~0.032u, ~0.008u wide, z~0.004u, rotated by opts.h (default 10)", "minute hand: longer thinner black pointer, centre to ~0.055u, ~0.005u wide, z~0.006u, rotated by opts.m (default 10)", "centre cap: small black cylinder r~0.006u at the centre, z~0.007u on top of both hands (draw call 3, merged)"], "answers": ["a clock", "yes"], "unclear": []}

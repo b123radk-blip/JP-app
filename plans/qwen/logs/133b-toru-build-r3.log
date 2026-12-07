@@ -1,0 +1,19 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 8.2 min
+
+Round 3 is done. Working tree is clean, nothing pushed.
+
+## What was wrong
+The one FAIL: the picture question *"the camera reads as a camera"* at t+0.8 — the model answered "a camera" once, "a telephone" once. Measured first (`seat` at t+0.8 and the probe's own seat-pixel picture, `--dry` / `--zoom 2`): the camera is 0.124u wide and shows as a **3 × 2.4 unit dark band 100% over the woman's own box** — the staging was fine (its lens does face the learner within 24°), but at 1.8x the round lens and red shutter button are a few pixels, so the bar reads as a phone.
+
+## What I changed (`src/effects/vignettes/q-photo3.js`)
+- the library camera is built at **2.4x real instead of the plan's 1.8x** (`OBJECTS['camera'](u * 2.4)`), same untouched object, same place, turn −31°, pitch 22°;
+- its **right-hand reach points moved out with the bigger half-width** (`reachUp` (0.75, 0.645, 0.05) → (0.772, 0.648, 0.063), `reachChest` (0.80, 0.46, −0.02) → (0.826, 0.46, −0.02)): I measured the window — the plan's 0.75 puts 23-43 skin points inside the bigger body, 0.770 is inside at t+1, 0.784 is 0.035u off; 0.772 is the only point where `touches` (0.02u) and `clear gal` both pass, and the arm still reaches it (0.277u of 0.28u).
+- tried and threw away: 2.8x held further out in front of her (against the sky) — every grip point left the fist inside the body, so I reverted to the plan's place.
+
+**Cost I report honestly:** the loop scan is no longer empty — at 2.4x the library `camera`'s own `lens-glass` reports `SUNK INTO` its own body at t+0 and t+2.5 (the rigid-object artifact from round 1; it fires at every pitch I tried and cannot be fixed without editing `camera.js`, which the plan forbids). Opus's options are in the report.
+
+## Checks (real lines)
+`node --check` silent · `scene-lint` 0 errors 0 warnings · `npm test` 89 pass / 0 fail, `recipe check ok` · `check-piece-costs` `736 recipes, 0 cost mismatches` · `motion` snaps `none`, `Motion goals: 11 of 11 PASS` · `inspect --goals` **8 of 8 PASS** + `Seat goals: 1 of 1 PASS` + the one lens fault · `probe --asks 2` **2 of 2 PASS** ("a camera" all 2 times; over three 2.4x runs 8 of 9 "a camera", 0 telephones).
+
+Commits: `Qwen: 133b-toru-build round 3` (code + renders), `Qwen report: 133b-toru-build round 3`, plus a renders commit because my `--quick` inspect run had deleted the sheets.

@@ -1,0 +1,16 @@
+1. **Picture in my head:** a small tall yunomi standing on a tiny foot ring — deep blue-green glaze over the lower two-thirds, a pale cream band around the top third, an open rim, and a flat pale-green tea surface sitting clearly below the rim, with three thin white wisps of steam rising above it, readable from any side.
+
+2. **Parts I would build:**
+- **Cup body** — a single lathe profile: starts as a narrow foot ring (radius ~0.6 of cup radius, ~0.003u tall) at the bottom, flares out to the full width, then straight-ish sides widening slightly to the rim. Outer diameter 0.042u at the rim (narrower at the foot), height 0.048u total, wall ~0.0034u thick (0.08 × width), open at the top so there is a real hollow interior. One draw call, with vertex colours giving the two-tone glaze: top third pale cream, lower two thirds deep blue-green.
+- **Tea** — a flat circular disc of pale green, radius = the cup's inner radius (~0.017u), horizontal (never domed), placed 0.15 × 0.048 ≈ 0.007u below the rim (y ≈ 0.041u off the ground). One draw call.
+- **Steam** — three wavy wisps (thin tube/ribbon curves, merged into one mesh) rising from just above the rim to about 1.5× the cup height above it, semi-transparent white. One draw call.
+
+Total: exactly 3 draw calls.
+
+3. **Answers:**
+- Q1: **"a cup"** — tall, no handle, open at the top, small enough for a person-scale world, with liquid visible inside; it lacks the narrow neck of a vase, the wick/flame of a candle, and the plain unglazed cylinder look of a tin can.
+- Q2: **"yes"** — the brief mandates a flat pale-green disc of tea inside the cup, visibly below the rim, in a colour that contrasts with the cream band and blue-green glaze.
+
+4. **Unclear:** [] — "deep blue or green" is a permitted choice, not two readings; foot ring as lathe profile vs separate ring is a build detail with no visible difference; all positions and fractions are numeric.
+
+{"picture": "A small tall handle-less yunomi on a tiny foot ring, lower two-thirds deep blue-green, top third pale cream, flat pale-green tea visible below the rim, three white steam wisps rising above it", "parts": ["cup: single lathe with foot ring in profile, walls ~0.08 of width thick, open hollow top, 0.042u diameter at rim tapering slightly narrower downward, 0.048u tall, vertex-colour two-tone glaze (top third pale cream, rest deep blue-green), base on ground", "tea: flat pale-green disc, radius = inner cup radius (~0.017u), horizontal, 0.0072u (0.15 of height) below the rim", "steam: three wavy thin white wisps merged into one mesh, rising from just above the rim up to ~0.07u above it"], "answers": ["a cup", "yes"], "unclear": []}

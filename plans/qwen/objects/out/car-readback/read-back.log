@@ -1,0 +1,26 @@
+**1. The picture in my head.**
+A toy-like but real-sized small family car (hatchback/sedan proportions) in side view, front toward +x: a bright red rounded slab — a long low lower body with a shorter glass-cab sitting slightly rearward on top, two pale-blue side windows split by a body-coloured pillar, sitting on two big black wheels with grey hubs that poke out from under the body, with a yellow headlight and a grey bumper at the front end and a red light and grey bumper at the back.
+
+**2. Every part I would build.**
+Whole object bounds: 2.226u (x, length) × 0.795u (y) × 0.954u (z, width).
+
+- **Lower body**: a rounded slab (S.roundRect extruded/swept) spanning nearly the full length (~2.226u), about 0.40 of the height (~0.32u) tall, full depth (~0.954u), sitting with its base roughly one wheel-radius above ground level so the wheels show; bright red (chosen over blue), single flat-ish body colour.
+- **Cabin**: a second, shorter rounded slab on top of the rear part of the lower body — about 0.45 of the length (~1.0u) long, about 0.35 of the height (~0.28u) tall, slightly narrower than the body (~0.85 of the depth), its front edge set a little back from the body's midpoint and its rear near the back end; same red body colour.
+- **Windows (both sides)**: two pale-blue flat panels on each side face of the cabin — a front side window (~0.45u long) and a rear side window (~0.45u long), separated by a red pillar (~0.08u wide) of body colour; built on one side and mirrored with P.mirror so both sides get them; each about half the cabin's height tall.
+- **Wheels**: two P.wheel wheels, each 0.42 of the total height across (~0.334u diameter, ~0.14u radius), black tyre with a grey hub; one centred under the front axle (x ≈ +0.75u), one under the back (x ≈ −0.75u), both at the full depth extremes or centered on the sides so they are half hidden by the body's lower slab (wheel centres at about y ≈ 0.17u, body sill overlapping the wheel's upper half).
+- **Headlight**: a small yellow shape (rounded box or disc) at the front end (x ≈ +1.11u), roughly 0.12u wide, at mid-lower body height (~0.25u up).
+- **Taillight**: a small red shape at the back end (x ≈ −1.11u), same size, at similar height.
+- **Bumpers**: two grey strips — one across the front end, one across the back end — thin (y ~0.06u) and full depth (~0.954u), sitting at the bottom edge of the body just above the ground line.
+
+Draw-call plan: merge everything into at most 3 meshes (body + cabin + bumpers + lights as one red/multi-material mesh kept under the cap, or body-group / windows+wheels group / small-parts group), well under 8000 triangles since everything is primitives and extruded round-rects.
+
+**3. The questions.**
+- Q1: **"a car"** — a 4.2 m long low body with a windowed cabin and two round wheels at its ends reads unmistakably as a family car; it has no tall boxy bus body, no hull, no mattress shape.
+- Q2: **"yes"** — two big black wheels (0.42 of the height, so clearly round and visible) sit below the lower body, directly under the cabin's windows, half visible past the body.
+
+**4. Unclear:** [].
+("Red or blue" is a free choice, not a divergence; "half hidden by the body" and "one under the front, one under the back" fix the wheel placement; the cabin's "set a little back" fixes its offset; "side windows" excludes any windshield question.)
+
+```json
+{"picture": "A side-view small red family car: long low rounded body, shorter red cabin set rearward with two pale-blue side windows split by a red pillar, two big black wheels with grey hubs half hidden under the body, yellow headlight and grey bumper at the front, red light and grey bumper at the back.", "parts": ["lower body: rounded slab (S.roundRect), bright red, ~2.226u long x 0.32u tall x 0.954u deep, base above ground with wheels showing", "cabin: shorter rounded slab, red, ~1.0u long x 0.28u tall x ~0.81u deep, on top of the lower body, set a little toward the back", "side windows: two pale-blue panels per side (~0.45u long, ~0.14u tall) on the cabin faces with a red body-coloured pillar between, mirrored to both sides via P.mirror", "wheels: two P.wheel wheels, black tyre with grey hub, 0.334u diameter (0.42 of height), one under the front (x ~ +0.75u) and one under the back (x ~ -0.75u), upper half overlapped by the body", "headlight: small yellow rounded shape at the front end (x ~ +1.11u), ~0.12u wide, at mid body height", "taillight: small red shape at the back end (x ~ -1.11u), ~0.12u wide, similar height", "bumpers: two grey strips, front and back ends, ~0.06u tall, full 0.954u depth, at the body's lower edge"], "answers": ["a car", "yes"], "unclear": []}
+```
