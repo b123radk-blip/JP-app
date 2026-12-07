@@ -1,0 +1,3 @@
+## Picture questions: 0 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  FAIL the knot shows: asked "Can you see a small red ribbon knot with two tails on top of the box?" with the word hidden, the model said "yes" (A small red ribbon knot sits on the box's top edge with red ribbon tails hanging down the sides.); then "no" (On top of the box there is only one red lump; the red ribbons run down the sides of the box and no two tails are visible on the top surface.); wanted "yes" (look at plans/qwen/objects/out/parcel-r1-zoom-1/probe-1.png: at the learner's seat this does not show (the knot shows): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
