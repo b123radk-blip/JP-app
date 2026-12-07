@@ -92,3 +92,49 @@ picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model th
   FAIL missing: big front window wrapping round the +x end (the front is described as a blank red face)
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "a red toy-style city bus")
+## Round 3: Qwen fixes the bus3
+pi (basalt): 0 after 1.2 min.
+```
+## Object bus3: length 5.858u (x), height 1.56u (y), depth 1.411u (z); 3 meshes (draw calls), 6286 triangles; about 143 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #cc3333 57%, #ccffff 28.9%, #333333 11.9%, #9999cc 1.8%, #ffcc66 0.2%, #ffffcc 0.1%
+Colours from the back: #cc3333 64.5%, #ccffff 26.8%, #333333 6.6%, #9999cc 1.8%, #ffcc66 0.2%, #ffffcc 0.2%
+
+  PASS has something to see: 3 meshes
+  PASS length about 5.83u: 5.858u
+  PASS height about 1.59u: 1.56u
+  PASS depth about 1.325u: 1.411u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x -0.019u, z 0u
+  PASS draw calls at most 3: 3
+  PASS triangles at most 8000: 6286
+  PASS colours that show (3 or more, the second at least 4% of the object): 4 colours over 1.5%, the second 28.9%
+
+Pictures: .cache/object/bus3/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS identity: answered "a bus" all 2 times, choices shuffled (plans/qwen/objects/out/bus3-r3-view1/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS tell: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/bus3-r3-view2/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 2)
+```
+## Describe it: PASS (a fresh model described the five views without the brief: "a cartoon low-poly red bus")
+  seen: body: long rounded low-poly red box
+  seen: side windows: row of ~6 pale rectangular windows, upper side
+  seen: door: tall dark-framed double-panel door, front half
+  seen: windscreen: large pale square front window with dark frame
+  seen: wheels: two small dark round wheels with light hubs, under body
+  seen: yellow bits: small yellow marks at front top corners (lights)
+  seen: roof: rounded red top, smooth, no features
+  odd: tiny yellow corner lights instead of a proper front end
+  odd: back view shows no windows but top edge shows some in another angle
+  odd: wheels disproportionately small for the body
+  odd: no visible interior through the windows
+```
+Describe it: PASS (a fresh model described the five views without the brief: "a cartoon low-poly red bus")
+## Outcome: OBJECT DONE (round 3) (4.1 min, 0 Opus calls)
