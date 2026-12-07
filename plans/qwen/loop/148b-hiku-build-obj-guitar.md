@@ -41,3 +41,35 @@ close-up (2x) of "the soundhole shows": passes at higher sampling
   PASS the strings show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/guitar-r1-zoom-2/probe-1.png)
 ```
 close-up (2x) of "the strings show": passes at higher sampling
+## Round 2: Qwen fixes the guitar
+pi (basalt-low): timed out after 15.0 min.
+```
+## Object guitar: length 0.515u (x), height 0.2u (y), depth 0.068u (z); 2 meshes (draw calls), 5212 triangles; about 83 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #cc6633 35.5%, #ffffcc 32.7%, #ffcc66 14.4%, #000000 10.5%, #333333 6.8%, #333300 0.2%
+Colours from the back: #cc6633 80.8%, #333333 18.8%, #ffffcc 0.4%
+
+  PASS has something to see: 2 meshes
+  PASS length about 0.55u: 0.515u
+  PASS height about 0.21u: 0.2u
+  PASS depth about 0.06u: 0.068u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0.022u, z 0.009u
+  PASS draw calls at most 4: 2
+  PASS triangles at most 8000: 5212
+  PASS colours that show (3 or more, the second at least 4% of the object): 5 colours over 1.5%, the second 32.7%
+
+Pictures: .cache/object/guitar/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture)
+  PASS reads as a guitar: answered "a guitar" all 2 times, choices shuffled (plans/qwen/objects/out/guitar-r2-view1/probe-1.png)
+  FAIL the soundhole shows: asked "Can you see a round black soundhole in the middle of the body?" with the word hidden, the model said "unclear: I cannot tell from the picture" (The guitar is seen nearly from the side so its front face is turned away; only a golden rim and string lines are visible, with no discernible round black soundh); then "unclear: I cannot tell from the picture" (The body shows a bright yellow ring around the strings, but the resolution and lighting make it impossible to tell whether a black soundhole is inside it.); wanted "yes" (look at plans/qwen/objects/out/guitar-r2-view1/probe-2.png: at the learner's seat this does not show (the soundhole shows): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
+  PASS the strings show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/guitar-r2-view1/probe-3.png)
+```
+picture question: ## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS the soundhole shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/guitar-r2-zoom-1/probe-1.png)
+```
+close-up (2x) of "the soundhole shows": passes at higher sampling
