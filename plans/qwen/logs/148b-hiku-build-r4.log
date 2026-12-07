@@ -1,0 +1,16 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.7 min
+
+Round 4 done. Summary:
+
+**The one failure** was the picture question — the vision model read the scene as a violin (small guitar body, neck running up beside her face, notes floating by her head like a violinist's sheet music).
+
+**Changes** (all in `src/effects/vignettes/q-play-strings.js`):
+1. Guitar to **1.4×** at `(0.56, 0.38, 0.33)` rolled **42°** — bigger body (42% of the kanji's size), same playing stance. Tried 1.45× (her visibility dropped to 76) and 45–55° rolls (headstock in front of her face = violin again); 1.4×/42° was the only candidate that passed everything and read as a guitar.
+2. Hands followed: left hand on the neck at `aim(0.615, 0.545, 0.38)` (170/475 skin points touching), right-hand sweep deepened to 0.13u at `aim(0.51, 0.47−0.13s, 0.41)` (IK lag had eaten 0.02u), gaze at `aim(0.45, 0.44, 0.33)`.
+3. `kR` hand-easing moved earlier (0.05–0.35) so it doesn't clip the first stroke's window.
+4. Notes start at x `0.28 + 0.01i` over the guitar body instead of beside her head.
+
+**Checks:** `node --check` clean; `npm test` 90 pass / 0 fail, recipe check ok; costs 0 mismatches; **probe 2 of 2 PASS ("a guitar" both times)**; `check_goals` **24 of 24 PASS**; orbit + inspect renders in `plans/qwen/renders/148-hiku*`. The two whole-loop fault lines are the plan's meant ones (guitar crossing her torso at 80% visible = her goal's minimum; the dog floating = its leaps).
+
+Committed as `Qwen: 148b-hiku-build round 4` (b1091d7d) and the report as `Qwen report: 148b-hiku-build round 4` (a68e28ee). Not pushed.
