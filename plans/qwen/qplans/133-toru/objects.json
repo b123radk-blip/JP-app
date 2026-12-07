@@ -3,25 +3,25 @@
    "role": "the compact camera the woman lifts to her eye and presses: the thing 撮る is done with, its lens and its red shutter button are what the child must see",
    "scaleWhy": "the camera is the whole story of 撮る and a real one is only 13 cm across, so it is shown 1.8x its real size, like a picture book, so the child can see its round lens and its red button" },
  { "name": "photo1", "library": false,
-   "role": "the printed snapshot that appears after the flash, showing the same cat: the result of 撮る",
+   "role": "the printed snapshot the camera hands up after the flash, showing the shiba dog it just photographed: the result of 撮る",
    "what": "a printed snapshot standing upright, its front (+z) toward the learner: a white paper border all round and the picture printed inside it, seen from the front",
    "real": [0.09, 0.12, 0.006],
    "size": [0.17, 0.22, 0.006],
-   "scaleWhy": "the photograph is what 撮る makes and a real 3.5 x 5 print is tiny beside a person, so it is built twice its real size, like a picture book, so the child can see the cat printed on it",
+   "scaleWhy": "the photograph is what 撮る makes and a real 3.5 x 5 print is tiny beside a person, so it is built twice its real size, like a picture book, so the child can see the dog printed on it",
    "budget": 3,
    "yaw": 8,
    "opts": null,
-   "tell": "a white paper border all round a printed picture of a cat (a round head with two triangular ears, an oval body and a curled tail) on a pale blue ground",
+   "tell": "a white paper border all round a printed picture of the shiba dog (a round head with two triangular ears, an oval body and a curled tail) on a pale green ground",
    "mustHave": [
      "a flat white paper card, portrait, its front face toward +z",
-     "a pale blue rectangle filling the middle of the card, leaving an even white border about one tenth of the card's width on all four sides",
-     "an orange cat printed flat inside that blue rectangle: a round head, two triangular ears on top of it, an oval body under the head, all one flat orange shape",
-     "a thin curled orange tail shape leaving the body's right side",
+     "a pale green rectangle filling the middle of the card, leaving an even white border about one tenth of the card's width on all four sides",
+     "an orange-brown shiba dog printed flat inside that green rectangle: a round head, two triangular ears on top of it, an oval body under the head, all one flat orange-brown shape",
+     "a thin curled orange-brown tail shape leaving the body's right side",
      "no glossy sheen, no frame, no corner mounts: plain paper"
    ],
-   "details": ["the white border is even on all four sides", "the cat's two eyes are two dark dots on its head"],
+   "details": ["the white border is even on all four sides", "the dog's two eyes are two dark dots on its head"],
    "probes": [
      { "goal": "the snapshot reads as a photograph", "probe": "What is this object?", "choices": ["a printed photograph", "a paper envelope", "a playing card", "a mirror", "a book"], "answer": "a printed photograph" },
-     { "goal": "its picture shows", "probe": "Is there a picture of a cat printed inside a white border?", "choices": ["yes", "no"], "answer": "yes", "kind": "tell" }
+     { "goal": "its picture shows", "probe": "Is there a picture of a dog printed inside a white border?", "choices": ["yes", "no"], "answer": "yes", "kind": "tell" }
    ] }
 ]
