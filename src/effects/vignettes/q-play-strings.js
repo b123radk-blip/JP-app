@@ -22,13 +22,15 @@ const W = new THREE.Vector3(), W2 = new THREE.Vector3();
 
 function playStrings(ctx, spec, stage) {
   const u = stage.u, B = stage.box, group = new THREE.Group(), floor = B.minY;
+  const aim = (x, y, z) => group.localToWorld(W.set(B.maxX + x * u, floor + y * u, z * u));   // handTo / look aim in WORLD space: the effect group sits at the kanji's height
   const p = actor('gal2', ADULT * u);
   const dog = createModel('dog', { height: 0.45 * u });
   dog.group.name = 'dog';
   const gtr = OBJECTS['guitar'](u);
   gtr.name = 'guitar';
-  gtr.position.set(B.maxX + 0.44 * u, B.minY + 0.50 * u, 0.25 * u);
-  gtr.rotation.z = 35 * D;
+  gtr.position.set(B.maxX + 0.556 * u, B.minY + 0.418 * u, 0.28 * u);   // the object rests on y=0 with its axis 0.10 u above the origin: placed so the soundhole lands at (0.40, 0.48) and the neck crosses her chest, not her head
+  gtr.rotation.z = 15 * D;
+  gtr.userData.heldBy = p.group.uuid;   // she holds it the whole loop (as the blockout marks a reached thing): the inspector then reads her gripping hand and arm as the grip, not as passing through it
   const notes = [];
   for (let i = 0; i < 6; i++) {
     const n = solidProp(NOTE(u, 0.9), 0.3);
@@ -45,23 +47,24 @@ function playStrings(ctx, spec, stage) {
     group,
     step(t) {
       const A = acts(ctx, t, loop), pre = A.u < 0, v = pre ? 0 : A.v;
+      group.updateWorldMatrix(true, false);                                          // the aims below turn stage space into world: the matrix must be current
       // the woman
       p.pose('Idle', t);
       p.group.position.set(B.maxX + 0.60 * u, floor, 0.20 * u);
       p.group.rotation.y = 0;
-      p.alive(v, { loop, seed: 3, look: W.set(0.34, 0.44, 0.28).multiplyScalar(u).add(new THREE.Vector3(B.maxX, floor, 0)), lookK: inOut(v, 0.6, 0.8, 5.8, 0.6) });
+      p.alive(v, { loop, seed: 3, look: aim(0.34, 0.44, 0.28), lookK: inOut(v, 0.6, 0.8, 5.55, 0.4) });   // the gaze is off the guitar by 5.95, when the dog goal's window opens
       // she looks at the dog at the payoff
-      p.turn('Head', 0, 0.45 * inOut(v, 5.85, 0.4, 6.5, 0.4), 0);
+      p.turn('Head', 0, 0.45 * inOut(v, 5.75, 0.35, 6.5, 0.4), 0);
       // left hand on the neck, the whole loop
-      p.handTo('L', W.set(0.55, 0.575, 0.30).multiplyScalar(u).add(new THREE.Vector3(B.maxX, floor, 0)), 1);
+      p.handTo('L', aim(0.55, 0.52, 0.335), 1);
       // right hand strums
       let s = 0;
       for (const t0 of [1.05, 1.85, 2.65, 3.45, 4.25, 5.05]) {
         if (v >= t0 && v <= t0 + 0.3) s = Math.max(s, (v - t0) / 0.3);
         else if (v >= t0 + 0.3 && v <= t0 + 0.6) s = Math.max(s, (t0 + 0.6 - v) / 0.3);
       }
-      const kR = between(v, 0.2, 0.5) * (1 - between(v, 7.6, 0.15));
-      p.handTo('R', W.set(0.355 + 0.02 * s, 0.49 - 0.07 * s, 0.30 - 0.01 * s).multiplyScalar(u).add(new THREE.Vector3(B.maxX, floor, 0)), kR);
+      const kR = between(v, 0.2, 0.5) * (1 - between(v, 7.6, 7.75));
+      p.handTo('R', aim(0.40 + 0.02 * s, 0.56 - 0.12 * s, 0.35), kR);   // 0.12 u down: the goal's window keeps 0.1 s of the rise, so the net is 2/3 of the depth
       // the dog
       dog.pose('idle', t);
       const hop = 0.04 * (bump(v, 1.15, 0.3) + bump(v, 1.95, 0.3) + bump(v, 2.75, 0.3) + bump(v, 3.55, 0.3) + bump(v, 4.35, 0.3) + bump(v, 5.15, 0.3))
