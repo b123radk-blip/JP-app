@@ -1,0 +1,9 @@
+Comparing the description against the brief:
+
+- First glance: "a small orange-and-grey stepladder" in an A-frame — matches the brief's "What" (not a wrong object).
+- Rails: four grey legs angled into an A-frame, joined at top — matches the two front + two back rails.
+- Steps: present, orange, flat, spanning the front pair — present (five vs four is a count detail, not a glance-level mismatch).
+- Top cap: there is a cap where the rails meet (grey rather than orange — the brief does name orange, but the part itself is there and this is a colour/detail nuance, not a missing part).
+- The one thing a real folding step ladder never has and that a viewer flagged as unidentified is the black-and-orange bar just below the apex — it reads as a handle or tray and makes the object look like something else.
+
+{"missing": [], "extra": ["a black-and-orange bar just below the top cap that reads as a handle or tray, which a folding step ladder does not have"], "wrong": []}

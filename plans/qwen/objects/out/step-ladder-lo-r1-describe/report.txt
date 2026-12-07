@@ -1,0 +1,10 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a small orange-and-grey stepladder")
+  seen: side rails: four slender light-grey legs angled into an A-frame, joined at the top
+  seen: steps: five flat orange rectangular treads spanning the front pair, evenly spaced
+  seen: top: a grey apex cap with a black-and-orange bar just below it
+  seen: feet: small dark caps on each leg
+  seen: back: plain rails with the top bar, no steps
+  odd: in side view the orange steps protrude forward past the rails and the rear frame has no steps
+  odd: the black/orange bar at the top is unidentified (handle? tray?)
+  odd: no visible hinge, brace, or rear strut where the frames meet
+  FAIL has what a real one doesn't: a black-and-orange bar just below the top cap that reads as a handle or tray, which a folding step ladder does not have
