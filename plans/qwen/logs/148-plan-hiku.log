@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.7 min
+
+Both commits are in. The task is complete:
+
+## Summary
+
+**Plan 148: 弾く "to play"** (card w1419370) — planned, checked and committed (not pushed):
+
+- `plans/qwen/qplans/148-hiku/plan.md` — scene `q-play-strings`: a woman (`gal2`, ADULT) stands with a guitar, left hand pinned on the neck the whole loop, right hand sweeping down over the strings every 0.8 s (0.3 s down, 0.3 s back), and a golden note pops out of the soundhole with every sweep and floats up. Loop 8.4 s (two 4.2 s Idle cycles so the clip phase closes — loop 8 snapped the hands at the wrap). Three ideas scored, idea 1 picked (13, sense 3), payoff at 1.35 s, exact kit calls with the same seconds as the layout.
+- `objects.json` — one new object, `guitar` (real size 1.03 m, 4 draw calls, figure-8 body + black soundhole + six pale strings), with identity/tell/detail probes.
+- `layout.json` / `goals.json` — blockout and 16 goals (big, visible ×3, touches, two down-strokes + the return, still, note rise, looks, clear, two picture probes).
+
+**Check results:** `plan-lint: 0 errors, 0 warnings`; `plan_check`: **18 of 18 PASS** (2 probes BUILD), all 14 reaches OK (0.20-0.28 of her 0.28 arm), **no snaps**, and one fault line left — "gal2: 83% visible, 17% behind the guitar" — which is meant (the guitar crosses her torso as she plays; goal is 80 and explained in the plan's Lint notes).
+
+Fixes found by the checks along the way: loop 8 → 8.4 (clip-phase snap), first right-hand reach moved off t=0 (the blockout's `atStart` rule made it snap from the clip pose at the wrap), strum points pulled 0.02-0.03 u toward the shoulder (TOO FAR), notes re-routed to drift toward the kanji (they passed through her body drifting right), and the guitar moved to z 0.25 so her whole-loop left-hand grip marks it as held (no FLOATS fault).
+
+Report written to `plans/qwen/done/148-plan-hiku.md` and committed as `Qwen report: 148-plan-hiku`.
