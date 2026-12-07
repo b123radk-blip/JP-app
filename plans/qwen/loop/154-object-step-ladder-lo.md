@@ -47,3 +47,38 @@ picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model th
   FAIL has what a real one doesn't: a black-and-orange bar just below the top cap that reads as a handle or tray, which a folding step ladder does not have
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "a small orange-and-grey stepladder")
+## Round 2: Qwen fixes the step-ladder-lo
+pi (basalt-low): 0 after 0.2 min.
+```
+## Object step-ladder-lo: length 0.303u (x), height 0.643u (y), depth 0.387u (z); 1 mesh (draw calls), 168 triangles; about 51 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #cc9933 56.2%, #cccccc 34.4%, #333333 4.7%, #999999 4.6%
+Colours from the back: #cc9933 46.4%, #cccccc 43.9%, #333333 4.9%, #999999 4.8%
+
+  PASS has something to see: 1 meshes
+  PASS length about 0.265u: 0.303u
+  PASS height about 0.636u: 0.643u
+  PASS depth about 0.371u: 0.387u
+  PASS rests on y = 0: bottom at -0.003u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS draw calls at most 2: 1
+  PASS triangles at most 8000: 168
+  PASS colours that show (3 or more, the second at least 4% of the object): 4 colours over 1.5%, the second 34.4%
+
+Pictures: .cache/object/step-ladder-lo/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS identity: answered "a step ladder" all 2 times, choices shuffled (plans/qwen/objects/out/step-ladder-lo-r2-view1/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Picture questions: 0 of 1 PASS (the word hidden; a model that sees only the picture)
+  FAIL tell: asked "Can you see several flat steps one above another?" with the word hidden, the model said "no" (The picture shows a ladder with thin rungs between two rails, not a set of flat steps stacked like a staircase.); then "no" (The object is a ladder with two side rails and round rungs, not a set of flat steps stacked like a staircase.); wanted "yes" (look at plans/qwen/objects/out/step-ladder-lo-r2-view2/probe-1.png: at the learner's seat this does not show (tell): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
+```
+picture question: ## Picture questions: 0 of 1 PASS (the word hidden; a model that sees only the picture) (view group 2)
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS tell: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/step-ladder-lo-r2-zoom-1/probe-1.png)
+```
+close-up (2x) of "tell": passes at higher sampling
