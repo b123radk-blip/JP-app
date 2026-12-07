@@ -13,16 +13,16 @@
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
   T1 mesh tree (brown #7a4a24): size 0.22 x 0.82 x 0.22, centre [0.62, 0.41, 0], bottom 0, top 0.82
-  T2 mesh leaf1 (green #4f8f38): size 0.44 x 0.44 x 0.43, centre [0.62, 1.02, 0], bottom 0.8, top 1.24
-  T3 mesh leaf2 (green #5aa040): size 0.28 x 0.28 x 0.28, centre [0.5, 1.33, 0.04], bottom 1.19, top 1.47
-  T4 mesh leaf3 (green #5aa040): size 0.28 x 0.28 x 0.28, centre [0.74, 1.33, -0.04], bottom 1.19, top 1.47
+  T2 mesh green #4f8f38: size 0.44 x 0.44 x 0.43, centre [0.62, 1.02, 0], bottom 0.8, top 1.24
+  T3 mesh green #5aa040: size 0.28 x 0.28 x 0.28, centre [0.5, 1.33, 0.04], bottom 1.19, top 1.47
+  T4 mesh green #5aa040: size 0.28 x 0.28 x 0.28, centre [0.74, 1.33, -0.04], bottom 1.19, top 1.47
   T5 model monkey: size 0.25 x 0.42 x 0.41, centre [0.62, 0.27, 0.33], bottom 0.06, top 0.48
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
   T1 mesh tree (brown #7a4a24): touches the ground line (bottom of the kanji)
-  T2 mesh leaf1 (green #4f8f38): touches T1 mesh tree (brown #7a4a24)
-  T3 mesh leaf2 (green #5aa040): touches T2 mesh leaf1 (green #4f8f38)
-  T4 mesh leaf3 (green #5aa040): touches T2 mesh leaf1 (green #4f8f38)
+  T2 mesh green #4f8f38: touches T1 mesh tree (brown #7a4a24)
+  T3 mesh green #5aa040: touches T2 mesh green #4f8f38
+  T4 mesh green #5aa040: touches T2 mesh green #4f8f38
   T5 model monkey: in the air on purpose (an effect: a star, a heart)
 
 Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
@@ -38,16 +38,16 @@ No measured faults. Still look at the pictures: the numbers cannot see everythin
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
   T1 mesh tree (brown #7a4a24): size 0.22 x 0.82 x 0.22, centre [0.62, 0.41, 0], bottom 0, top 0.82
-  T2 mesh leaf1 (green #4f8f38): size 0.44 x 0.44 x 0.43, centre [0.62, 1.02, 0], bottom 0.8, top 1.24
-  T3 mesh leaf2 (green #5aa040): size 0.28 x 0.28 x 0.28, centre [0.5, 1.33, 0.04], bottom 1.19, top 1.47
-  T4 mesh leaf3 (green #5aa040): size 0.28 x 0.28 x 0.28, centre [0.74, 1.33, -0.04], bottom 1.19, top 1.47
+  T2 mesh green #4f8f38: size 0.44 x 0.44 x 0.43, centre [0.62, 1.02, 0], bottom 0.8, top 1.24
+  T3 mesh green #5aa040: size 0.28 x 0.28 x 0.28, centre [0.5, 1.33, 0.04], bottom 1.19, top 1.47
+  T4 mesh green #5aa040: size 0.28 x 0.28 x 0.28, centre [0.74, 1.33, -0.04], bottom 1.19, top 1.47
   T5 model monkey: size 0.25 x 0.42 x 0.41, centre [0.63, 0.43, 0.33], bottom 0.22, top 0.64
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
   T1 mesh tree (brown #7a4a24): touches the ground line (bottom of the kanji)
-  T2 mesh leaf1 (green #4f8f38): touches T1 mesh tree (brown #7a4a24)
-  T3 mesh leaf2 (green #5aa040): touches T2 mesh leaf1 (green #4f8f38)
-  T4 mesh leaf3 (green #5aa040): touches T2 mesh leaf1 (green #4f8f38)
+  T2 mesh green #4f8f38: touches T1 mesh tree (brown #7a4a24)
+  T3 mesh green #5aa040: touches T2 mesh green #4f8f38
+  T4 mesh green #5aa040: touches T2 mesh green #4f8f38
   T5 model monkey: in the air on purpose (an effect: a star, a heart)
 
 Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
@@ -63,16 +63,16 @@ No measured faults. Still look at the pictures: the numbers cannot see everythin
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
   T1 mesh tree (brown #7a4a24): size 0.22 x 0.82 x 0.22, centre [0.62, 0.41, 0], bottom 0, top 0.82
-  T2 mesh leaf1 (green #4f8f38): size 0.44 x 0.44 x 0.43, centre [0.62, 1.02, 0], bottom 0.8, top 1.24
-  T3 mesh leaf2 (green #5aa040): size 0.28 x 0.28 x 0.28, centre [0.5, 1.33, 0.04], bottom 1.19, top 1.47
-  T4 mesh leaf3 (green #5aa040): size 0.28 x 0.28 x 0.28, centre [0.74, 1.33, -0.04], bottom 1.19, top 1.47
+  T2 mesh green #4f8f38: size 0.44 x 0.44 x 0.43, centre [0.62, 1.02, 0], bottom 0.8, top 1.24
+  T3 mesh green #5aa040: size 0.28 x 0.28 x 0.28, centre [0.5, 1.33, 0.04], bottom 1.19, top 1.47
+  T4 mesh green #5aa040: size 0.28 x 0.28 x 0.28, centre [0.74, 1.33, -0.04], bottom 1.19, top 1.47
   T5 model monkey: size 0.25 x 0.42 x 0.41, centre [0.62, 0.59, 0.33], bottom 0.38, top 0.8
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
   T1 mesh tree (brown #7a4a24): touches the ground line (bottom of the kanji)
-  T2 mesh leaf1 (green #4f8f38): touches T1 mesh tree (brown #7a4a24)
-  T3 mesh leaf2 (green #5aa040): touches T2 mesh leaf1 (green #4f8f38)
-  T4 mesh leaf3 (green #5aa040): touches T2 mesh leaf1 (green #4f8f38)
+  T2 mesh green #4f8f38: touches T1 mesh tree (brown #7a4a24)
+  T3 mesh green #5aa040: touches T2 mesh green #4f8f38
+  T4 mesh green #5aa040: touches T2 mesh green #4f8f38
   T5 model monkey: in the air on purpose (an effect: a star, a heart)
 
 Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
@@ -88,17 +88,17 @@ No measured faults. Still look at the pictures: the numbers cannot see everythin
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
   T1 mesh tree (brown #7a4a24): size 0.22 x 0.82 x 0.22, centre [0.62, 0.41, 0], bottom 0, top 0.82
-  T2 mesh leaf1 (green #4f8f38): size 0.44 x 0.44 x 0.43, centre [0.62, 1.02, 0], bottom 0.8, top 1.24
-  T3 mesh leaf2 (green #5aa040): size 0.28 x 0.28 x 0.28, centre [0.5, 1.33, 0.04], bottom 1.19, top 1.47
-  T4 mesh leaf3 (green #5aa040): size 0.28 x 0.28 x 0.28, centre [0.74, 1.33, -0.04], bottom 1.19, top 1.47
+  T2 mesh green #4f8f38: size 0.44 x 0.44 x 0.43, centre [0.62, 1.02, 0], bottom 0.8, top 1.24
+  T3 mesh green #5aa040: size 0.28 x 0.28 x 0.28, centre [0.5, 1.33, 0.04], bottom 1.19, top 1.47
+  T4 mesh green #5aa040: size 0.28 x 0.28 x 0.28, centre [0.74, 1.33, -0.04], bottom 1.19, top 1.47
   T5 model monkey: size 0.25 x 0.42 x 0.41, centre [0.62, 0.59, 0.33], bottom 0.38, top 0.8
   T6 mesh leaves (green/green #4f8f38/#5aa040): size 0.12 x 0.05 x 0.07, centre [0.65, 1.15, 0.17], bottom 1.12, top 1.18
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
   T1 mesh tree (brown #7a4a24): touches the ground line (bottom of the kanji)
-  T2 mesh leaf1 (green #4f8f38): touches T1 mesh tree (brown #7a4a24)
-  T3 mesh leaf2 (green #5aa040): touches T2 mesh leaf1 (green #4f8f38)
-  T4 mesh leaf3 (green #5aa040): touches T2 mesh leaf1 (green #4f8f38)
+  T2 mesh green #4f8f38: touches T1 mesh tree (brown #7a4a24)
+  T3 mesh green #5aa040: touches T2 mesh green #4f8f38
+  T4 mesh green #5aa040: touches T2 mesh green #4f8f38
   T5 model monkey: in the air on purpose (an effect: a star, a heart)
   T6 mesh leaves (green/green #4f8f38/#5aa040): in the air on purpose (an effect: a star, a heart)
 
