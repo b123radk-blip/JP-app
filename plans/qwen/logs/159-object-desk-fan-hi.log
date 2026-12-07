@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.6 min
+
+Done. Summary of the task:
+
+**Object built** — `src/effects/pieces/objects/desk-fan-hi.js`: a desk fan facing +z, one `solidProp` (1 draw call, 1920 tris):
+- white base disc (0.7×length across, 0.06H thick) on y=0
+- thin white rod up to 0.55H
+- grey torus cage (outer diameter = full length) centred at 0.7H, facing +z, with 6 thin grey spokes across its front
+- three light-blue slab-ellipse blades 120° apart around a white disc hub, white box motor behind it toward −z
+
+**Checks:** `object-verify` passed every line on the first run (plain state only — the task has no `Opts`, so there is no option state); dimensions 0.185 × 0.26 × 0.129u, rests on y=0, centred, 3 colours showing with the second at 25%. `npm test` ends clean. I opened all five views: the card view reads as an electric fan (grey cage, blue blades, white hub on a thin stand); side/back/above views match a real fan's profile.
+
+**Committed (not pushed):** `3d3a38e0` the object, `32cb6e09` the report at `plans/qwen/done/159-object-desk-fan-hi.md`.
+
+**Noted in the report:** the brief's own numbers force the bounding height to 0.26u (+9% over 0.239u, inside the 25% bound), and the blades span about a third of the cage rather than reaching the ring — both left as built since the tell still reads.
