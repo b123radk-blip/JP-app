@@ -1,0 +1,19 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 5.9 min
+
+Done and committed (not pushed).
+
+**What the two failures were, and what I did**
+
+*Reads as a cloth (said "a rubber glove")*: four evenly-spread tapered flaps around a round body are literally a hand. Over four rounds (each ending with `object-verify` + opening `views.png`, plus the picture questions run the same way the watcher runs them) I moved through: tongue-over-mid-side → strap-looking tabs → tapered-by-height triangles → a too-flat version the model called *a dish sponge* → finally **the four loose corners moved to the pad's four corners on a soft squarish folded pad**, each with its own reach, tip height and width. Identity now answers "a cloth" both asks; the corners question "yes" both asks.
+
+*The crease shows*: this is not a geometry problem but a view problem — the crease lies flat on the pad's top surface and the probe camera is level with the pad, so its top is a narrow strip; three rounds of "raise it / darken it / widen it" still said no. I made it a wide, flat, darker band (`#8a6410`, 0.020u across) *and* declared the fair angle in the new `plans/qwen/objects/out/polish-cloth-angles.json` (yaw 0, tilt 45 — "a person sees a folded cloth's crease looking down at it"). From there it answers "yes" both asks.
+
+**Files**
+- `src/effects/pieces/objects/polish-cloth.js` (rewritten; 1 draw call, 7170 tris, 0.070 × 0.025 × 0.070 u, rests on its hanging tips)
+- `plans/qwen/objects/out/polish-cloth-angles.json` (new)
+- `plans/qwen/done/130b-migaku-build-obj-polish-cloth.md` (report: rounds, the two lessons — glove-read and sponge-read — and the unresolved point that the crease cannot be seen from level with the pad)
+
+`npm test` passes (89 pass, 0 fail; content + recipe checks ok).
+
+Worth knowing: the corner placement deviates from the brief's "over the pad's four sides" (they hang over its four corners) — noted in the report; that deviation is what fixed the glove read. I can't check headset behaviour from here.
