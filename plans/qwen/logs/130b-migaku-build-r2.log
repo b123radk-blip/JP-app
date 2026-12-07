@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.9 min
+
+Done. Round 2 complete — both commits are in (not pushed).
+
+**What was wrong:** the probe goal "what she holds reads as a shoe" failed because at 0.9 scale the shoe showed at only 6.2 x 3.3 picture units and overlapped the woman 84% — a small dark blob against her dark clothes that the vision model read as "a book".
+
+**What I changed** (`src/effects/vignettes/q-polish3.js` only):
+1. **Shoe `shoe3` at 1.2 scale instead of 0.9** (0.40 x 0.17 x 0.15 u), with its keys, the shine, the glances and the sparkles re-centred on the bigger shoe; the cross's rub keys follow the new front-top edge (x base 0.62, y 0.60, z 0.25).
+2. **The right hand now presses the cloth from above** (`grip` toward `DOWN`) instead of from the shoe's front side — forced by a fault the bigger shoe made: the front-side grip put the fist and right forearm inside the shoe's heel (`PASSES INTO mesh shoe` at t+1.5–6.5; `try_value` confirmed moving the shoe back in z alone wasn't enough). From above, the rub still reads and nothing passes into the shoe.
+
+**Results:**
+- `check_goals`: **All checks 20 of 20 PASS**, whole loop `no measured faults at any moment`, snaps `none`
+- `probe.mjs`: **2 of 2 PASS** — "what she holds reads as a shoe: answered 'a shoe' all 2 times" (the round-1 FAIL is gone)
+- `npm test` pass 89 / fail 0; `check-piece-costs`: 0 cost mismatches; `motion`: 11 of 11 PASS
+- Orbit render + inspect re-run, learner's seat at t+2.5 and t+5.2 verified visually: the lace-up shoe with its cream toe cap is unmistakable
+
+Report updated with a `## Round 2` section (changes + the real Goals lines) and committed as `Qwen report: 130b-migaku-build round 2`.

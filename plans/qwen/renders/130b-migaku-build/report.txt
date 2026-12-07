@@ -1,0 +1,96 @@
+# Inspection of card w1523940
+
+## Goals: 7 of 7 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the shoe shows big: 15 moments, e.g. t+0: shows 18% as big as the kanji (needs ≥ 8)
+  PASS the learner sees the woman: 15 moments, e.g. t+0: 94% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 15 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the shoe shines: a bright streak lands on its top (t+4.5 to t+5.9): 4 moments, e.g. t+4.5: 0u apart (needs ≤ 0.08)
+  PASS gold sparkles pop over the shiny shoe (t+4.6 to t+5.9): 3 moments, e.g. t+5: 0.1u apart (needs ≤ 0.3)
+  PASS the shoe's shiny top faces the learner (t+5.1 to t+5.9): 2 moments, e.g. t+5.5: its top is turned 25° toward you (needs ≥ 15)
+  PASS nothing passes through the woman (hands on the shoe and cloth, never in them): 15 moments, e.g. t+0: nothing passes into it
+
+## The whole loop, every 0.5 s from t+0 to t+6.5 (numbers only; the T ids differ from moment to moment)
+
+  no measured faults at any moment
+
+## t+2.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.45 x 0.93 x 0.48, centre [0.59, 0.46, 0.06], bottom 0, top 0.93
+  T2 mesh shoe (brown/black #8a5a34/#26221f): size 0.4 x 0.17 x 0.15, centre [0.77, 0.51, 0.16], bottom 0.42, top 0.6
+  T3 mesh polish-cloth (yellow/orange #f0d878/#c79a4e): size 0.06 x 0.02 x 0.06, centre [0.69, 0.61, 0.25], bottom 0.6, top 0.62
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh shoe (brown/black #8a5a34/#26221f): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T3 mesh polish-cloth (yellow/orange #f0d878/#c79a4e): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.64,0.64,0.23]: nearest own body part eyes 0.11u away; nearest other thing T3 mesh polish-cloth (yellow/orange #f0d878/#c79a4e) 0.02u away
+  T1 model gal2 left hand at [0.76,0.39,0.1]: nearest own body part left shoulder 0.21u away; nearest other thing T2 mesh shoe (brown/black #8a5a34/#26221f) 0.03u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 93% visible (7% behind the shoe); shows 72% as big as the kanji
+  the shoe (1 piece): 99% visible (1% behind T1 model gal2); shows 17% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+5.2 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.43 x 0.94 x 0.54, centre [0.61, 0.47, 0.04], bottom 0, top 0.94
+  T2 mesh shoe (brown/black #8a5a34/#26221f): size 0.4 x 0.2 x 0.2, centre [0.77, 0.5, 0.2], bottom 0.39, top 0.6
+  T3 mesh polish-cloth (yellow/orange #f0d878/#c79a4e): size 0.06 x 0.02 x 0.06, centre [0.66, 0.61, 0.24], bottom 0.6, top 0.62
+  T4 mesh shine (white #ffffff): size 0.11 x 0.03 x 0.04, centre [0.78, 0.55, 0.24], bottom 0.54, top 0.57
+  T5 mesh sparkle (skin #fff0a0): size 0.14 x 0.05 x 0.12, centre [0.78, 0.73, 0.29], bottom 0.7, top 0.75
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 mesh shoe (brown/black #8a5a34/#26221f): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T3 mesh polish-cloth (yellow/orange #f0d878/#c79a4e): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T4 mesh shine (white #ffffff): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T5 mesh sparkle (skin #fff0a0): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.62,0.64,0.22]: nearest own body part eyes 0.16u away; nearest other thing T3 mesh polish-cloth (yellow/orange #f0d878/#c79a4e) 0.02u away
+  T1 model gal2 left hand at [0.76,0.39,0.1]: nearest own body part left shoulder 0.22u away; nearest other thing T2 mesh shoe (brown/black #8a5a34/#26221f) 0u away (inside its box: touching or passing through)
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 91% visible (8% behind the shoe, 0% behind the sparkle, 0% behind other things (props, labels)); shows 68% as big as the kanji
+  the sparkle (1 piece): 100% visible; shows 1% as big as the kanji; its top turned -11° toward you (0 = edge-on, 90 = facing you)
+  the shine (1 piece): 100% visible; shows 1% as big as the kanji; its top turned 25° toward you (0 = edge-on, 90 = facing you)
+  the shoe (1 piece): 99% visible (1% behind the shine); shows 21% as big as the kanji; its top turned 25° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/130b-migaku-build/overview.jpg
+    1. the whole scene from front, t+2.5 (t2.5-scene-front.jpg)
+    2. the whole scene from right, t+2.5 (t2.5-scene-right.jpg)
+    3. what the learner sees, t+2.5 (t2.5-learner.jpg)
+    4. the whole scene from front, t+5.2 (t5.2-scene-front.jpg)
+    5. the whole scene from right, t+5.2 (t5.2-scene-right.jpg)
+    6. what the learner sees, t+5.2 (t5.2-learner.jpg)
+  plans/qwen/renders/130b-migaku-build/held.jpg
+    1. mesh shoe (brown/black #8a5a34/#26221f): is on model gal2 (worn or held: check it sits right in the close-ups) (from front, t+2.5) (held-1-front-t2.5.jpg)
+    2. mesh shoe (brown/black #8a5a34/#26221f): is on model gal2 (worn or held: check it sits right in the close-ups) (from left, t+2.5) (held-2-left-t2.5.jpg)
+    3. mesh shoe (brown/black #8a5a34/#26221f): is on model gal2 (worn or held: check it sits right in the close-ups) (from right, t+2.5) (held-3-right-t2.5.jpg)
+    4. mesh polish-cloth (yellow/orange #f0d878/#c79a4e): is on model gal2 (worn or held: check it sits right in the close-ups) (from front, t+2.5) (held-4-front-t2.5.jpg)
+    5. mesh polish-cloth (yellow/orange #f0d878/#c79a4e): is on model gal2 (worn or held: check it sits right in the close-ups) (from left, t+2.5) (held-5-left-t2.5.jpg)
+    6. mesh polish-cloth (yellow/orange #f0d878/#c79a4e): is on model gal2 (worn or held: check it sits right in the close-ups) (from right, t+2.5) (held-6-right-t2.5.jpg)
+    7. mesh shine (white #ffffff): is on model gal2 (worn or held: check it sits right in the close-ups) (from front, t+5.2) (held-7-front-t5.2.jpg)
+    8. mesh shine (white #ffffff): is on model gal2 (worn or held: check it sits right in the close-ups) (from left, t+5.2) (held-8-left-t5.2.jpg)
+    9. mesh shine (white #ffffff): is on model gal2 (worn or held: check it sits right in the close-ups) (from right, t+5.2) (held-9-right-t5.2.jpg)
+  (no fault close-ups: no measured faults)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1523940 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]

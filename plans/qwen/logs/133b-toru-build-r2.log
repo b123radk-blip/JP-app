@@ -1,0 +1,26 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.3 min
+
+Done. Round 2 complete.
+
+## What was wrong
+The only FAIL was the stochastic vision probe "the camera reads as a camera" at t+0.8. Round 1's model call answered "a telephone" once and "a camera" once (didn't hold); re-running on the unchanged code made both answers "unclear: a dark horizontal band at the eye level." Root cause: at pitch **36°** the camera tips its front down at the shiba, so from the learner's seat you see the flat dark top/back (a phone-like slab), not the round protruding lens that says "camera." The plan's own aim note measured the lens-glass fault clean only at pitch **0–34°** — 36° is past that range, which is also why the round-1 whole-loop scan still carried a lens-glass SUNK INTO fault at t+2.5.
+
+## What I changed (one number, inside the plan's code)
+- `src/effects/vignettes/q-photo3.js`: the camera's up-at-the-eye pitch **36° → 22°**. Yaw stays −31° exactly as the aim note demands, so it still aims down-left at the shiba. Lowering the pitch tips the round lens front up toward the learner. Updated the header comment to match.
+
+Two benefits, both verified:
+- **Probe passes**: `probe.mjs … --asks 2` → 2 of 2 PASS ("a camera" all 2 times, payoff all 2 times).
+- **The lingering round-1 fault cleared**: whole-loop scan at 0.5 s now says *no measured faults at any moment* (22° is inside the plan's clean 0–34° range).
+
+## Checks
+- `node --check` both files: clean
+- `npm test`: 89 pass / 0 fail, recipe check ok
+- `check-piece-costs`: 0 cost mismatches
+- `motion`: snaps none, 11/11 motion goals PASS
+- `inspect --goals --scan 0.5`: no measured faults; 8/8 goals, 11/11 motion, 1/1 seat, code check 0/0
+- `probe`: 2/2 PASS
+
+Both commits are in (`Qwen: 133b-toru-build round 2`, `Qwen report: 133b-toru-build round 2`). Not pushed.
+
+One caveat for you to check: the probe is a stochastic local-vision call — I ran it once after the change and it was clean both asks, but the pitch change is well within the plan's measured-clean range and is also a genuine readability improvement (the lens now faces the seat), so it should hold.

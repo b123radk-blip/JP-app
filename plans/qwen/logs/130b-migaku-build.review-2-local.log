@@ -1,0 +1,23 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+I read the rubric, the plan, the builder's report (incl. round 2), the whole diff and the scene file, then worked from the numbers.
+
+**The table (measured):**
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | `All checks: 20 of 20 PASS`; whole loop every 0.5 s: no measured faults | pass |
+| Beats on time? | cloth rubs t+1.2-3.9 (six 0.45 s legs, 0.08 u); chest tips 1.17-1.43 / 3.67-3.93 (bow 1.1-4.0); shine appears t+4.37 (plan 4.35); shoe tips 34° t+4.53-5.07, back t+5.93-6.47; right hand home t+6.07-6.9 | pass |
+| Smooth / loops? | Snaps `none … through the wrap and the strokes finishing` | pass |
+| Key thing big? | shoe 8.2 x 4.4 picture u = 19.5-23.9% of the kanji's height, box area 5.4-6.9%; `big` goal 18-20% vs ≥ 8 | pass |
+| Hidden? | woman 94-100% (≥85), kanji 100%, shoe 98-99%, cloth 100%, shine 75% (t+4.5) → 100% (t+5.2/5.8), sparkle 93-100% | pass |
+| Flat top edge-on? | `faces` 25° toward the learner at t+5.5 (≥15); `turns` 32° | pass |
+| Blob? | shoe #8a5a34 vs cloth #f0d878 vs white shine, all rendered distinct; probe "a shoe" 2/2, payoff 2/2 | pass |
+| Face / eyes | face 34-45%, eyes 27-44% — the sibling upright `gal2` card (w1547450, q-shower3) measures 48% / 50%, so this is the model's baseline plus the plan's bowed head looking at its work; `visible gal2` 94% | pass (noted) |
+| Held thing right? | left palm under the sole: 126-135 of 475 skin points within 0.01 u, hand at [0.76, 0.39, 0.1] vs sole bottom 0.42-0.43; right hand on the cloth 74-81 points; cloth bottom 0.60 = shoe top face 0.60, straddling the front edge (shoe front z 0.235, cloth z 0.21-0.27); no shaft through a fist | pass |
+| Code slips | `0 errors, 0 warnings`; imports real (`between` from helpers.js) | pass |
+| Plan numbers kept? | six deviations, each with a measured reason (shoe 0.9→1.2 after the round-1 probe FAIL at 6.2 x 3.3 px; grip r 0.04→0.01 to hold the ≤0.015 u touch; cross keys follow the bigger shoe's edge; right hand from above because the front grip put LowerArmR inside the heel; cloth full size per layout/objects.json; smoothstep shine fade to avoid a 33% one-frame size jump) | pass |
+
+Notes, not fixes: the plan's Goals prose promises `visible`/`apart` goals for the shoe and cloth that the goals file does not contain (both measure ~100% rendered anyway); the `flat` shine sits 0.025 u under the shoe's bbox top but renders 75% at its first moment and 100% once the shoe tips; the cloth leaves the shoe's tilted edge by ~0.04 u during the show, which the plan's own keys do as well.
+
+{"decision": "approve", "summary": "All 20 goals pass, no faults or snaps over the whole loop, every beat lands where the plan puts it (rub 1.2-3.9, shine 4.37, tip 4.53-5.07 held to 5.9, home by 6.9), the shoe reads at 19.5-23.9% of the kanji and 98-99% visible, both hands genuinely touch their thing, and the six deviations are each backed by a measurement. The only soft number is the face (34-45% vs a 48% baseline on a sibling upright gal2 card), which follows from the plan's bowed head watching its work.", "fixes": []}

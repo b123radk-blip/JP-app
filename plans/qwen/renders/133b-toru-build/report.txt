@@ -1,0 +1,183 @@
+# Inspection of card w1298790
+
+## Goals: 8 of 8 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the learner sees the woman: 18 moments, e.g. t+0: 92% visible (needs ≥ 85)
+  PASS the learner sees the shiba: 18 moments, e.g. t+0: 95% visible (needs ≥ 60)
+  PASS the learner sees the camera: 18 moments, e.g. t+0: 95% visible (needs ≥ 70)
+  PASS the learner sees the kanji: 18 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the snapshot shows big enough to read (t+2.4 to t+6): 8 moments, e.g. t+2.5: shows 10% as big as the kanji (needs ≥ 5)
+  PASS the print comes out of the camera (t+1.8 to t+2): 2 moments, e.g. t+2: 0.11u apart (needs ≤ 0.15)
+  PASS nothing passes through the woman: 18 moments, e.g. t+0: nothing passes into it
+  PASS nothing passes through the shiba: 18 moments, e.g. t+0: nothing passes into it
+
+## The whole loop, every 0.5 s from t+0 to t+7.5 (numbers only; the T ids differ from moment to moment)
+
+  no measured faults at any moment
+
+## t+1.9 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal: size 0.37 x 0.94 x 0.48, centre [0.84, 0.47, -0.13], bottom 0, top 0.94
+  T2 model shiba: size 0.14 x 0.25 x 0.33, centre [0.5, 0.31, 0.3], bottom 0.18, top 0.43
+  T3 mesh wall (grey #8d8577): size 0.36 x 0.18 x 0.24, centre [0.48, 0.09, 0.28], bottom 0, top 0.18
+  T4 mesh beige/black #b9c2cc/#17181c: size 0.13 x 0.09 x 0.12, centre [0.67, 0.64, 0.01], bottom 0.59, top 0.68
+  T5 mesh lens-glass (white/black #ffffff/#1b3a6b): size 0.03 x 0.03 x 0.02, centre [0.65, 0.62, 0.05], bottom 0.6, top 0.63
+  T6 mesh white #f4f2ec: size 0.17 x 0.22 x 0.02, centre [0.56, 0.77, 0.15], bottom 0.66, top 0.88
+  T7 mesh white #ffffff: size 0.14 x 0.19 x 0.01, centre [0.56, 0.77, 0.15], bottom 0.68, top 0.86
+  T8 mesh flash (white #ffffff): size 0.02 x 0.03 x 0, centre [0.63, 0.59, 0.08], bottom 0.58, top 0.6
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal: touches the ground line (bottom of the kanji)
+  T2 model shiba: touches T3 mesh wall (grey #8d8577)
+  T3 mesh wall (grey #8d8577): touches the ground line (bottom of the kanji)
+  T4 mesh beige/black #b9c2cc/#17181c: is on T1 model gal (worn or held: check it sits right in the close-ups)
+  T5 mesh lens-glass (white/black #ffffff/#1b3a6b): is on T1 model gal (worn or held: check it sits right in the close-ups)
+  T6 mesh white #f4f2ec: in the air on purpose (an effect: a star, a heart)
+  T7 mesh white #ffffff: in the air on purpose (an effect: a star, a heart)
+  T8 mesh flash (white #ffffff): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal right hand at [0.77,0.63,0.03]: nearest own body part eyes 0.12u away; nearest other thing T4 mesh beige/black #b9c2cc/#17181c 0.03u away
+  T1 model gal left hand at [0.99,0.27,-0.13]: nearest own body part left knee 0.14u away; nearest other thing T4 mesh beige/black #b9c2cc/#17181c 0.41u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal: 87% visible (5% behind other things (props, labels), 5% behind the photo, 3% behind the camera); shows 44% as big as the kanji
+  T2 model shiba: 97% visible (3% behind other things (props, labels)); shows 8% as big as the kanji
+  the camera (1 piece): 89% visible (5% behind other things (props, labels), 5% behind T1 model gal); shows 2% as big as the kanji; its top turned 12° toward you (0 = edge-on, 90 = facing you)
+  the photo (1 piece): 100% visible; shows 9% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+3 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal: size 0.43 x 0.93 x 0.42, centre [0.85, 0.46, -0.12], bottom 0, top 0.93
+  T2 model shiba: size 0.16 x 0.25 x 0.32, centre [0.5, 0.3, 0.3], bottom 0.18, top 0.43
+  T3 mesh wall (grey #8d8577): size 0.36 x 0.18 x 0.24, centre [0.48, 0.09, 0.28], bottom 0, top 0.18
+  T4 mesh beige/black #b9c2cc/#17181c: size 0.13 x 0.09 x 0.09, centre [0.7, 0.54, 0], bottom 0.5, top 0.59
+  T5 mesh lens-glass (white/black #ffffff/#1b3a6b): size 0.03 x 0.03 x 0.01, centre [0.69, 0.53, 0.04], bottom 0.51, top 0.54
+  T6 mesh white #f4f2ec: size 0.17 x 0.22 x 0.07, centre [0.3, 0.57, 0.4], bottom 0.46, top 0.68
+  T7 mesh white #ffffff: size 0.14 x 0.18 x 0.06, centre [0.3, 0.57, 0.41], bottom 0.48, top 0.66
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal: touches the ground line (bottom of the kanji)
+  T2 model shiba: touches T3 mesh wall (grey #8d8577)
+  T3 mesh wall (grey #8d8577): touches the ground line (bottom of the kanji)
+  T4 mesh beige/black #b9c2cc/#17181c: is on T1 model gal (worn or held: check it sits right in the close-ups)
+  T5 mesh lens-glass (white/black #ffffff/#1b3a6b): is on T1 model gal (worn or held: check it sits right in the close-ups)
+  T6 mesh white #f4f2ec: in the air on purpose (an effect: a star, a heart)
+  T7 mesh white #ffffff: in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal right hand at [0.81,0.51,-0.01]: nearest own body part left shoulder 0.16u away; nearest other thing T4 mesh beige/black #b9c2cc/#17181c 0.04u away
+  T1 model gal left hand at [0.97,0.26,-0.09]: nearest own body part left knee 0.13u away; nearest other thing T4 mesh beige/black #b9c2cc/#17181c 0.31u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal: 92% visible (5% behind other things (props, labels), 3% behind the camera, 0% behind T2 model shiba); shows 49% as big as the kanji
+  T2 model shiba: 95% visible (5% behind other things (props, labels)); shows 7% as big as the kanji
+  the camera (1 piece): 100% visible; shows 2% as big as the kanji; its top turned 1° toward you (0 = edge-on, 90 = facing you)
+  the photo (1 piece): 100% visible; shows 10% as big as the kanji; its top turned 1° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal: size 0.44 x 0.94 x 0.49, centre [0.82, 0.47, -0.12], bottom 0, top 0.94
+  T2 model shiba: size 0.11 x 0.25 x 0.33, centre [0.5, 0.31, 0.3], bottom 0.18, top 0.43
+  T3 mesh wall (grey #8d8577): size 0.36 x 0.18 x 0.24, centre [0.48, 0.09, 0.28], bottom 0, top 0.18
+  T4 mesh beige/black #b9c2cc/#17181c: size 0.12 x 0.08 x 0.08, centre [0.72, 0.46, -0.01], bottom 0.42, top 0.5
+  T5 mesh lens-glass (white/black #ffffff/#1b3a6b): size 0.03 x 0.03 x 0.01, centre [0.72, 0.46, 0.03], bottom 0.44, top 0.47
+  T6 mesh white #f4f2ec: size 0.17 x 0.22 x 0.07, centre [0.3, 0.57, 0.4], bottom 0.46, top 0.68
+  T7 mesh white #ffffff: size 0.14 x 0.18 x 0.06, centre [0.3, 0.57, 0.41], bottom 0.48, top 0.66
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal: touches the ground line (bottom of the kanji)
+  T2 model shiba: touches T3 mesh wall (grey #8d8577)
+  T3 mesh wall (grey #8d8577): touches the ground line (bottom of the kanji)
+  T4 mesh beige/black #b9c2cc/#17181c: is on T1 model gal (worn or held: check it sits right in the close-ups)
+  T5 mesh lens-glass (white/black #ffffff/#1b3a6b): is on T1 model gal (worn or held: check it sits right in the close-ups)
+  T6 mesh white #f4f2ec: in the air on purpose (an effect: a star, a heart)
+  T7 mesh white #ffffff: in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal right hand at [0.82,0.44,-0.06]: nearest own body part chest 0.12u away; nearest other thing T4 mesh beige/black #b9c2cc/#17181c 0.04u away
+  T1 model gal left hand at [0.86,0.56,0.06]: nearest own body part left shoulder 0.2u away; nearest other thing T4 mesh beige/black #b9c2cc/#17181c 0.1u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal: 90% visible (5% behind other things (props, labels), 4% behind the camera, 1% behind T2 model shiba); shows 44% as big as the kanji
+  T2 model shiba: 95% visible (5% behind other things (props, labels)); shows 7% as big as the kanji
+  the camera (1 piece): 84% visible (16% behind T2 model shiba); shows 2% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the photo (1 piece): 100% visible; shows 10% as big as the kanji; its top turned 1° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+7.3 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal: size 0.34 x 0.93 x 0.49, centre [0.84, 0.46, -0.14], bottom 0, top 0.93
+  T2 model shiba: size 0.12 x 0.25 x 0.33, centre [0.5, 0.31, 0.3], bottom 0.18, top 0.43
+  T3 mesh wall (grey #8d8577): size 0.36 x 0.18 x 0.24, centre [0.48, 0.09, 0.28], bottom 0, top 0.18
+  T4 mesh beige/black #b9c2cc/#17181c: size 0.13 x 0.09 x 0.1, centre [0.7, 0.56, 0], bottom 0.52, top 0.61
+  T5 mesh lens-glass (white/black #ffffff/#1b3a6b): size 0.03 x 0.03 x 0.02, centre [0.68, 0.55, 0.04], bottom 0.53, top 0.56
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal: touches the ground line (bottom of the kanji)
+  T2 model shiba: touches T3 mesh wall (grey #8d8577)
+  T3 mesh wall (grey #8d8577): touches the ground line (bottom of the kanji)
+  T4 mesh beige/black #b9c2cc/#17181c: is on T1 model gal (worn or held: check it sits right in the close-ups)
+  T5 mesh lens-glass (white/black #ffffff/#1b3a6b): is on T1 model gal (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal right hand at [0.8,0.52,0.01]: nearest own body part neck 0.18u away; nearest other thing T4 mesh beige/black #b9c2cc/#17181c 0.04u away
+  T1 model gal left hand at [0.97,0.26,-0.1]: nearest own body part left knee 0.13u away; nearest other thing T4 mesh beige/black #b9c2cc/#17181c 0.34u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal: 92% visible (5% behind other things (props, labels), 2% behind the camera, 0% behind T2 model shiba); shows 46% as big as the kanji
+  T2 model shiba: 95% visible (5% behind other things (props, labels)); shows 7% as big as the kanji
+  the camera (1 piece): 100% visible; shows 2% as big as the kanji; its top turned 3° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/133b-toru-build/overview.jpg
+    1. the whole scene from front, t+1.9 (t1.9-scene-front.jpg)
+    2. the whole scene from right, t+1.9 (t1.9-scene-right.jpg)
+    3. what the learner sees, t+1.9 (t1.9-learner.jpg)
+    4. the whole scene from front, t+3 (t3-scene-front.jpg)
+    5. the whole scene from right, t+3 (t3-scene-right.jpg)
+    6. what the learner sees, t+3 (t3-learner.jpg)
+    7. the whole scene from front, t+5 (t5-scene-front.jpg)
+    8. the whole scene from right, t+5 (t5-scene-right.jpg)
+    9. what the learner sees, t+5 (t5-learner.jpg)
+    10. the whole scene from front, t+7.3 (t7.3-scene-front.jpg)
+    11. the whole scene from right, t+7.3 (t7.3-scene-right.jpg)
+    12. what the learner sees, t+7.3 (t7.3-learner.jpg)
+  plans/qwen/renders/133b-toru-build/held.jpg
+    1. mesh beige/black #b9c2cc/#17181c: is on model gal (worn or held: check it sits right in the close-ups) (from front, t+1.9) (held-1-front-t1.9.jpg)
+    2. mesh beige/black #b9c2cc/#17181c: is on model gal (worn or held: check it sits right in the close-ups) (from left, t+1.9) (held-2-left-t1.9.jpg)
+    3. mesh beige/black #b9c2cc/#17181c: is on model gal (worn or held: check it sits right in the close-ups) (from right, t+1.9) (held-3-right-t1.9.jpg)
+    4. mesh lens-glass (white/black #ffffff/#1b3a6b): is on model gal (worn or held: check it sits right in the close-ups) (from front, t+1.9) (held-4-front-t1.9.jpg)
+    5. mesh lens-glass (white/black #ffffff/#1b3a6b): is on model gal (worn or held: check it sits right in the close-ups) (from left, t+1.9) (held-5-left-t1.9.jpg)
+    6. mesh lens-glass (white/black #ffffff/#1b3a6b): is on model gal (worn or held: check it sits right in the close-ups) (from right, t+1.9) (held-6-right-t1.9.jpg)
+  (no fault close-ups: no measured faults)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1298790 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]

@@ -1,0 +1,22 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 13.5 min
+
+Both commits are in and the working tree is clean; nothing was pushed and the branch was not switched.
+
+## Done — 130b-migaku-build (磨く, card `w1523940`, scene `q-polish3`)
+
+**Built** (`src/effects/vignettes/q-polish3.js`, catalog line in `src/effects/vcat-qw.js`): `gal2` holds the library `shoe3` under its sole, rubs its top with `polish-cloth` in three 0.08 u strokes, then a white shine + gold sparkles pop as she tips the shoe up to show it off and back down; the right hand eases home so the 7 s loop closes.
+
+**Checks (all green):**
+- `check_goals`: **20/20 PASS** (7 goals, 11 motion, 2 seat), **no snaps**, no faults over the whole loop.
+- `motion`: 6/6 PASS; beat timeline matches the plan (rub 1.2–3.9, tip 4.5–5.1/5.9, shine 4.37→6, hand home 6.13–6.9).
+- `seat`: kanji left, woman+shoe right (~0.9 kanji widths, clear of the story panel); shine/sparkles really show at the payoff; hands touch their things in their windows.
+- `npm test`: 89 pass / 0 fail; content + recipe checks ok.
+- `check-piece-costs "^q-polish3$"`: **0 cost mismatches** (objects' meshes counted).
+- Orbit render `plans/qwen/renders/130b-migaku-build.jpg` (six views) — reads cleanly, no faults.
+
+**Six deviations, all documented in the report** (each because the plan contradicts itself or fails a goal it also sets): `models:['gal2']` not `['gal2','shoe3']` (shoe3 is procedural, listing it breaks card load); cloth keyed not `hold` (so it rests when the hand lets go); grip `r` 0.01 not 0.04 (0.04 fails "shoe stays steady", verified by try_value); `between` from `helpers.js`; cloth at full size per layout (not "0.9"); shine fade smoothstepped 5.9–6.0 (linear snaps).
+
+**Commits (not pushed):** `68535ede` code+render, `e58a7610` report at `plans/qwen/done/130b-migaku-build.md`.
+
+One thing only you can confirm in a headset: that the cloth reads as a soft drooping cloth (not a box/sponge) and the shoe is recognizable mid-rub — the two probe questions the goals can't measure.
