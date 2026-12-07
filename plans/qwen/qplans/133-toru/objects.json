@@ -6,7 +6,7 @@
    "role": "the printed snapshot that appears after the flash, showing the same cat: the result of 撮る",
    "what": "a printed snapshot standing upright, its front (+z) toward the learner: a white paper border all round and the picture printed inside it, seen from the front",
    "real": [0.09, 0.12, 0.006],
-   "size": [0.18, 0.24, 0.012],
+   "size": [0.17, 0.22, 0.006],
    "scaleWhy": "the photograph is what 撮る makes and a real 3.5 x 5 print is tiny beside a person, so it is built twice its real size, like a picture book, so the child can see the cat printed on it",
    "budget": 3,
    "yaw": 8,
