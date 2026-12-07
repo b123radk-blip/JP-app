@@ -44,5 +44,6 @@ export const QW = {
   'q-hang-up3': VM(pdc('gal3') + 5, '掛ける (gal3): a woman lifts her red coat by the loop of its hanger onto a brass peg on a wooden coat stand, hooks it on and lets go with an empty hand — the coat stays hung and swings on the peg while she watches it settle, then she takes it down again', ['gal3']),
   'q-switch-on3': VM(pdc('gal3') + 6, 'つける (gal3): a woman beside a low wooden desk presses the dark flat TV\'s power button with one finger; the screen lights up at once with a bright sky-and-hills picture while the power light turns red to green, and she takes her hand off, watches the picture and nods', ['gal3']),
   'q-photo3': VM(1, '(a stub until Qwen builds it from its plan 133; the builder writes the real line)', []),
-  'q-put-down3': VM(1, '(a stub until Qwen builds it from its plan 134; the builder writes the real line)', []),
+  // pdc() has no shiba (6): the man 6, the dog 6, the wall, the step and the stand 1 each, the umbrella 3
+  'q-put-down3': VM(pdc('guy2', 'shiba') + 12, '置く (guy2, shiba): a man at the entryway lifts his closed umbrella out of its round stand by the wooden step by its gold hooked handle, holds it out and looks it over while the house dog hops over to watch, then puts it back tip-down in the stand and lets go — it stays standing there', ['guy2', 'shiba']),
 };
