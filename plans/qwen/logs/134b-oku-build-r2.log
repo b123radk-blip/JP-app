@@ -1,0 +1,20 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.6 min
+
+Done. Round 2 complete:
+
+**Fix F1** — `src/effects/vignettes/q-put-down3.js`: rewrote the six double-encoded comment lines with correct single-encoded UTF-8:
+- line 1: 置く (verified bytes `e7 bd ae e3 81 8f`, `file` now reports plain UTF-8)
+- lines 9, 17: "0° -> 20°" / "20° to 0°"
+- line 18: em-dash replaced with ASCII "-" as the reviewer asked
+- lines 21, 49: "55°"
+
+`git diff` shows exactly 6 lines changed — no code, beats, numbers or logic touched.
+
+**Checks (all re-run):**
+- `node --check`: no output
+- `npm test`: 90 tests, 89 pass, 0 fail, recipe check ok
+- `check-piece-costs vignette "^q-put-down3$"`: 0 cost mismatches
+- `check_goals` (w1421850, loop 8): **All checks 15 of 15 PASS** — Goals 5/5, Motion 9/9, Seat 1/1, code check 0 errors, Snaps none. The one whole-loop fault (orange-into-dark mesh, −0.11u) is the library umbrella's own internal overlap documented in round 1, inside a file the plan forbids changing. Note: the measurable goals count 15, not 17 — the extra two are the `probe` goals, which `check_goals` doesn't measure.
+
+**Commits** (not pushed): `2c304ace Qwen: 134b-oku-build round 2` and `365ede76 Qwen report: 134b-oku-build (round 2)` — the report now ends with a "## Round 2" section containing the change description and the real Goals lines.
