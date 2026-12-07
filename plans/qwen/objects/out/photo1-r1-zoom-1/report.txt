@@ -1,0 +1,3 @@
+## Picture questions: 0 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  FAIL its picture shows: asked "Is there a picture of a dog printed inside a white border?" with the word hidden, the model said "no" (The framed picture contains an orange animal with pointed triangular ears and a long thin tail, which looks like a cat rather than a dog.); then "no" (The framed picture inside the white border shows an orange cat with pointed ears and a curved tail, not a dog.); wanted "yes" (look at plans/qwen/objects/out/photo1-r1-zoom-1/probe-1.png: at the learner's seat this does not show (its picture shows): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
