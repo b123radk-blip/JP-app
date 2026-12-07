@@ -1,4 +1,4 @@
-// ÃÂ§ÃÂ½ÃÂ®ÃÂ£ÃÂÃÂ "to put; to place" (plan 134, card w1421850): a man (guy2) stands at the entryway where his closed umbrella
+// 置く "to put; to place" (plan 134, card w1421850): a man (guy2) stands at the entryway where his closed umbrella
 // stands tip-down in its round umbrella stand by the wooden step. He takes it out by the gold hooked handle, holds it
 // out and looks it over while the house dog (shiba) hops over to watch, then puts it back tip-down in the stand, lets
 // go and stands up: it stays there in its place, and the loop ends with it exactly where it began.
@@ -6,7 +6,7 @@
 //   0.0-0.1  Idle, facing the learner, his left hand at his side; the umbrella tip-down in the stand, its tip on the
 //            stand's floor at (1.0, 0.015, 0.26) and the grip on its straight handle part at (1.0, 0.425, 0.26).
 //   0.1-0.5  his left hand rises in open air, clear of the furled canopy, to the waypoint (0.98, 0.56, 0.12).
-//   0.3-1.1  his body turns 0ÃÂÃÂ° -> 20ÃÂÃÂ° toward the stand.
+//   0.3-1.1  his body turns 0° -> 20° toward the stand.
 //   0.5-0.9  the hand comes back to the hook and the grip closes on it, above the canopy's top.
 //   0.9-1.6  he lifts the umbrella up out of its stand: its tip goes from (1.0, 0.015, 0.26) to (0.98, 0.13, 0.28).
 //   1.0-5.6  he looks at the umbrella (at the stand while he lowers it back into it); 1.2-5.2 he bows 0.35 to look at it.
@@ -14,11 +14,11 @@
 //            (x 0.32 -> 0.42 -> 0.34 -> 0.40 -> 0.32, one small hop per step).
 //   4.6-5.4  he lowers it back into the stand: the tip onto the stand's floor, the hook still up, the bundle clear of
 //            the rim (r 0.089 < 0.105).
-//   5.2-6.0  his body turns back from 20ÃÂÃÂ° to 0ÃÂÃÂ°.
-//   5.4-5.8  he lets go: the hand draws back from the hook to a point behind the canopy (x 1.06, y 0.5, z 0.06 ÃÂ¢ÃÂÃÂ clear
+//   5.2-6.0  his body turns back from 20° to 0°.
+//   5.4-5.8  he lets go: the hand draws back from the hook to a point behind the canopy (x 1.06, y 0.5, z 0.06 - clear
 //            of its furled bundle, whose front face is at z 0.17), the grip opens there and the hand eases home.
 //   5.8-8.0  Idle: the umbrella stands in the stand exactly where it was at t 0, so the loop ends where it began.
-// The umbrella is the library object stood up out of its 55ÃÂÃÂ° lean and flipped tip-down (that is how an umbrella stands
+// The umbrella is the library object stood up out of its 55° lean and flipped tip-down (that is how an umbrella stands
 // in its stand, and how it hangs from the hand while it is taken out); its Group's origin is its tip, on the floor.
 // His hand grips the straight part of the hooked handle (0.41u above the tip, the hook tube's own radius 0.011u), so
 // the palm rests against the hook's skin and no fist is inside it, and the umbrella's place is scripted, so nothing is
@@ -46,7 +46,7 @@ function putDown3(ctx, spec, stage) {
   step.name = 'step'; step.position.copy(L(1.2, 0, -0.08));
   const stand = solidProp([[G.lathe([[0.118 * u, 0], [0.118 * u, 0.02 * u], [0.114 * u, 0.1 * u], [0.105 * u, 0.1 * u], [0.105 * u, 0.02 * u], [0, 0.015 * u]], 0, 0, 0), 0x5a3d26]], 0.3);
   stand.name = 'stand'; stand.position.copy(L(1.0, 0, 0.26));
-  // the closed umbrella: stood up out of the library's 55ÃÂÃÂ° lean, flipped tip-down, and re-centred on its tip
+  // the closed umbrella: stood up out of the library's 55° lean, flipped tip-down, and re-centred on its tip
   const um = OBJECTS['umbrella'](u, { closed: 1 });
   um.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(-Math.SQRT1_2, 0, Math.SQRT1_2), -0.9599));
   um.rotateX(Math.PI);
