@@ -103,12 +103,12 @@ sized from **his** measured head, at 2x real (a picture-book sun hat), with the 
   eases in over 0.4 s).
 - **1.4 to 1.8 — the hat comes off**: the hat leaves his head up 0.05 and 0.10 toward the kanji and tips 6°: its origin
   (0.50, 0.88, 0.02) → (0.40, 0.93, 0.04), roll −6°. **Payoff at 1.8: the hat is off his head and his bare head shows.**
-- **1.8 to 2.3 — down to fanning height**: (0.40, 0.93, 0.04) → (0.26, 0.52, 0.20), the tip easing to −5°, his right hand
+- **1.8 to 2.3 — down to fanning height**: (0.40, 0.93, 0.04) → out in front of him (0.32, 0.82, 0.38) by 2.05 → (0.26, 0.52, 0.20), never through his face, the tip easing to −5°, his right hand
   under the brim the whole way.
 - **2.3 to 3.9 — two fan strokes**, each out and back 0.04u at y 0.52, z 0.20 to 0.21: out to (0.22, 0.52, 0.21) by 2.7,
   back to (0.26, 0.52, 0.20) by 3.1, out to (0.22, 0.52, 0.21) by 3.5, back to (0.26, 0.52, 0.20) by 3.9. His hand
   stays at (0.24, 0.495, 0.21) under the brim (0.02u of skin to the brim: the `touches` goal).
-- **3.9 to 4.3 — the hat goes up over his head**: (0.26, 0.52, 0.20) → (0.42, 1.00, 0.06). His hand goes back up to the
+- **3.9 to 4.3 — the hat goes up over his head**: (0.26, 0.52, 0.20) → out to his side in front (0.22, 0.70, 0.36) by 4.05 → (0.36, 0.92, 0.30) by 4.2 → (0.42, 1.00, 0.06). His hand goes back up to the
   brim's edge (0.28, 0.77, 0.09) to meet it — the hand cannot follow the hat above y 0.83 (the arm is 0.28u from a
   shoulder at y 0.55), so it waits under the brim while the hat rises past it.
 - **4.3 to 4.7 — it comes down onto the head**: (0.42, 1.00, 0.06) → (0.50, 0.90, 0.03), 0.10u down (the template's
@@ -155,3 +155,6 @@ sized from **his** measured head, at 2x real (a picture-book sun hat), with the 
 ## Commit
 
 `脱ぐ: a man lifts his straw hat off his head and fans himself with it (plan 137)`, then the report as the README says.
+
+## Opus fix (2026-12-07)
+The planning rounds ended with the hat moving straight through his face (1.8-2.3 and 3.9-4.3). The hat path now goes out in front of him (keys 2.05, 4.05, 4.2 in layout.json; layout.json wins over any number above). plan-check: 21 of 21.

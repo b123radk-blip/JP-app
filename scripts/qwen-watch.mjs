@@ -113,7 +113,7 @@ function runPi(name, round, prompt, ms, M) {
   });
 }
 const STUCK = new Map();
-const CHECK_TOOLS = /^(check_goals|plan_check|plan_lint|motion|seat|review_numbers|kit_try)$/i, CHECK_CMD = /scripts[\\/](inspect|plan-check|plan-lint|object-verify|object-check|motion|seat|qtool|probe)\.mjs/;
+const CHECK_TOOLS = /^(check_goals|plan_check|plan_lint|motion|seat|review_numbers|kit_try)$/i, CHECK_CMD = /\bnode(\.exe)?\s+"?(\.[\\/])?scripts[\\/](inspect|plan-check|plan-lint|object-verify|object-check|motion|seat|qtool|probe)\.mjs/;
 // a tool result that is a check: its FAIL / ERROR / SHAPE lines are its signature
 function stuckIn(sd) {
   if (!existsSync(sd)) return null;
@@ -131,9 +131,12 @@ function stuckIn(sd) {
     const tc = toolCrash(text);
     if (tc) { sigs.push({ sig: `crash ${tc}`, lines: [tc], crash: true }); continue; }
     const lines = text.split(/\r?\n/).filter((x) => /^\s*(FAIL|ERROR|SHAPE|BRIEF ERROR)\b/.test(x)).map((x) => x.trim());
-    if (lines.length) sigs.push({ sig: lines.sort().join('\n'), lines }); else if (/^\s*PASS\b|## Goals|Contract OK|VERIFY COMPLETE/m.test(text)) sigs.push({ sig: 'pass', lines: [] });
+    const at = Date.parse(r.timestamp ?? '') || 0;
+    if (lines.length) sigs.push({ sig: lines.sort().join('\n'), lines, at }); else if (/^\s*PASS\b|## Goals|Contract OK|VERIFY COMPLETE/m.test(text)) sigs.push({ sig: 'pass', lines: [] });
   }
   const last = sigs.at(-1); if (!last || last.sig === 'pass') return null;
+  // after a failing check, 12 minutes with no check at all: it is reading our code or writing its own tools, not fixing
+  if (!last.crash && last.at && Date.now() - last.at > 12 * 60000) return { sig: `quiet ${last.sig}`, lines: last.lines, why: `no check run for ${Math.round((Date.now() - last.at) / 60000)} min after a failing one (${last.lines[0].slice(0, 160)})` };
   const run = sigs.slice().reverse().findIndex((x) => x.sig !== last.sig), same = run < 0 ? sigs.length : run;
   if (last.crash && same >= 2) return { sig: last.sig, lines: last.lines, why: `the same crash in our code twice (${last.lines[0].slice(0, 160)})` };
   if (!last.crash && same >= 4) return { sig: last.sig, lines: last.lines, why: `the same ${last.lines.length} failing line${last.lines.length > 1 ? 's' : ''} ${same} checks in a row (${last.lines[0].slice(0, 160)})` };
