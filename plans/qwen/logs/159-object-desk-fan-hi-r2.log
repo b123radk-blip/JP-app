@@ -1,0 +1,14 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.3 min
+
+Done. Summary of the round:
+
+**Fault found by the watcher:** a fresh model described the views as "petal-shaped blue blades" and counted **four** blades (brief says three; the round petals also read partly as a flower).
+
+**Cause:** each blade was a near-circular ellipse (0.16W × 0.135W radii) centred at 0.26W — far from the hub — so it read as a detached round petal, not a fan blade.
+
+**Fix** in `src/effects/pieces/objects/desk-fan-hi.js`: the blades are now long, thin slab ellipses (radii 0.14W × 0.055W, centred at 0.17W) that reach from the hub toward the ring and are swept ~29° along their radius (via `Path.ellipse`'s rotation parameter) like a real fan's pitched blades. Three, 120° apart — unmistakably three in the card view, three-quarter and back.
+
+**Checks:** `node scripts/object-verify.mjs` all PASS (1 draw call, 1920 triangles, sizes within bounds, three colours show, blue 7.6% of the card-view pixels). Views opened and inspected; no `angles.json` line was offered by the brief, so none written.
+
+Report `plans/qwen/done/159-object-desk-fan-hi.md` updated with the round-1 section; committed (not pushed).
