@@ -1,0 +1,14 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.7 min
+
+Done. Both commits are in (not pushed), working tree clean.
+
+**What I built** — `src/effects/pieces/objects/house.js`, 2 draw calls, 1070 triangles, real size 4.186 × 3.44 × 4.24 u:
+- **Shell**: cream walls (0.55 of the height), dark-red triangular roof prism with gable ends front/back sticking ~0.17 u past the walls, brick chimney with cap on the right slope.
+- **Details**: brown door ground-to-0.35-height with a gold knob, two pale-blue windows with white sashes and cross frames either side, mirrored to the back, plus a window on each side wall.
+
+**Rounds**:
+1. First check FAILED `rests on y = 0: bottom at -0.025u`. Measured on the page: the detail mesh's lowest vertex was at −0.025 u — the window sashes were double-scaled (`winZ(L(1.2), …)` into a helper that applies `L()` again). Fixed by passing raw numbers → bottom 0 u, everything PASS.
+2. Views showed thin pointed eave flaps at the roof's base corners (roof slab bevel 0.08). Named-defect fix: bevel 0.08 → 0.04; the eaves now read as an even overhang.
+
+**Final check** (real lines): all 9 PASS — length 4.186u, height 3.44u, depth 4.24u, bottom 0u, centred, 2 meshes ≤ 3, 1070 tris, 6 colours with the second at 32.7%; `VERIFY COMPLETE: geometry passed`. `npm test` clean. Report at `plans/qwen/done/126-object-house.md`, including one open reading: the brief's "knob in the middle" I interpreted realistically (knob near the door's edge, not dead-centre).
