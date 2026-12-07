@@ -48,3 +48,47 @@ picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model th
   FAIL missing: big front window wrapping round the +x end (the front is blank red)
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "cartoon red bus, five views")
+## Round 2: Qwen fixes the bus3
+pi (basalt): 0 after 1.0 min.
+```
+## Object bus3: length 5.85u (x), height 1.56u (y), depth 1.411u (z); 3 meshes (draw calls), 6262 triangles; about 143 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #cc3333 60.9%, #ccffff 26.2%, #333333 10.8%, #9999cc 1.9%, #ffffcc 0.1%, #ff6633 0.1%
+Colours from the back: #cc3333 68.4%, #ccffff 24%, #333333 5.5%, #9999cc 1.8%, #ffffcc 0.2%, #ffcc66 0.1%
+
+  PASS has something to see: 3 meshes
+  PASS length about 5.83u: 5.85u
+  PASS height about 1.59u: 1.56u
+  PASS depth about 1.325u: 1.411u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x -0.015u, z 0u
+  PASS draw calls at most 3: 3
+  PASS triangles at most 8000: 6262
+  PASS colours that show (3 or more, the second at least 4% of the object): 4 colours over 1.5%, the second 26.2%
+
+Pictures: .cache/object/bus3/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS identity: answered "a bus" all 2 times, choices shuffled (plans/qwen/objects/out/bus3-r2-view1/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS tell: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/bus3-r2-view2/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 2)
+```
+## Describe it: FAIL (a fresh model described the five views without the brief: "a red toy-style city bus")
+  seen: body: long red rounded rectangular box
+  seen: windows: row of ~6 pale white squares along the upper sides
+  seen: door: dark-framed double sliding door near the front of the side
+  seen: wheels: dark grey flat discs with light hubs, one near each end, poking below the body
+  seen: front: rounded red face with two small square light-like patches near the bottom
+  seen: front top corner: small yellow element (light or sign)
+  odd: front view looks far taller than the side view, like a standing red slab
+  odd: windows appear on the rear face as well as the sides
+  odd: wheels are plain discs with no treads or wheel wells
+  FAIL missing: big front window wrapping round the +x end (the front is described as a blank red face)
+```
+Describe it: FAIL (a fresh model described the five views without the brief: "a red toy-style city bus")
