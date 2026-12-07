@@ -6,33 +6,41 @@ Reviewer: local
 Inspect: --loop 8
 
 A new word card: 置く (おく), "to put; to place". This plan is in words, with **goals** in `plans/qwen/qplans/134-oku/goals.json`
-and the checked blockout in `plans/qwen/qplans/134-oku/layout.json` (plan-check on it: **15 of 15 PASS**, no snap, no
-reach too far; the one fault it lists is explained under "Lint notes"). Read `plans/qwen/CHEATSHEET.md` first and the
-skills on the `Skills:` line below. You write the code; the plan gives the numbers.
+and the checked blockout in `plans/qwen/qplans/134-oku/layout.json` (plan-check on it: **15 of 15 PASS**, no snap,
+reach inside the arm, **no measured fault at any moment**). Read `plans/qwen/CHEATSHEET.md` first and the skills on
+the `Skills:` line below. You write the code; the plan gives the numbers.
 
-**The idea a child should get:** a man stands at the entryway with his closed umbrella in his hand. He carries it over
-to the round straw mat on the little wooden step by the wall, sets it down **standing upright in the middle of the
-mat**, lets go and stands back: it stays there, in its place, and he looks at it and nods. The thing everyone cares
-about is the umbrella standing on the mat.
+**The idea a child should get:** a man stands at the entryway where his closed umbrella stands **tip-down in its round
+umbrella stand** by the wooden step. He takes it out **by the gold hooked handle**, holds it out and looks it over
+while the house dog hops over to watch, then **puts it back tip-down in the stand**, lets go and stands up: it stays
+there, in its place, and the loop ends with it exactly where it began. The thing everyone cares about is the umbrella
+standing in its stand.
 
 ## Ideas
 
-1. A man at the entryway carries his closed umbrella over and sets it upright on the straw mat on the low step by the
-   wall, lets go, stands back and nods; it stays standing in the middle of the mat. Scores: instant 3, story 2, life 2,
-   new 3, sense 3 = 13
+1. A man at the entryway lifts his closed umbrella out of its round stand by the step — by its gold hooked handle —
+   holds it out and looks it over while the house dog hops over to watch, then puts it back tip-down in the stand,
+   lets go and stands up: it stays there in its place. Scores: instant 3, story 3, life 2, new 2, sense 3 = 13
+   - How this answers the fresh judge, who scored the round-1 version 9 (instant 2, story 3, life 1, new 1, sense 2 —
+     "a person merely doing the plain action, with an umbrella propped on a mat where it would tip over"): the flat mat
+     is gone — the umbrella now stands tip-down in a proper round umbrella stand, which is where an umbrella really
+     goes, so the placing reads instantly and makes sense (it can no longer tip over); the house dog waiting by the
+     stand and hopping over to watch gives the moment the life the judge punished; the entryway ritual of taking the
+     umbrella out, looking it over and putting it back — and the loop closing on the umbrella standing in its place —
+     is a small story of its own, not just a plain action.
 2. A woman sets a hot cooking pot down on a trivet on a low table, straightens up and nods while steam rises from it.
-   Scores: instant 3, story 1, life 1, new 1, sense 3 = 9
+   Scores: instant 2, story 2, life 2, new 1, sense 2 = 9
 3. [no person] An arcade claw machine lowers a plush toy over a prize basket, opens its claw, the toy drops in and
-   stays; the claw goes back up empty. Scores: instant 2, story 2, life 1, new 3, sense 1 = 9
+   stays; the claw goes back up empty. Scores: instant 2, story 3, life 2, new 3, sense 2 = 12
 
 **Pick: idea 1**
 
-Payoff: 3.0 s: his hand lets go of the shaft and the umbrella stands there on the mat; 0.3 s later he straightens up
-out of his bow and nods at it (and the umbrella rocks once and settles), and it stays on the mat from 3.0 to 5.2 s,
-well inside the loop.
+Payoff: 5.4 s: he lowers the umbrella back into its stand and lets go of the hook; 0.4 s later his hand is back at his
+side and he stands up out of his bow, and the umbrella stands tip-down in the stand from 5.4 to 8 s — the loop ends
+with it exactly where it began, in its place.
 
-Child test, one sentence: what is on screen *is* the meaning — a man puts his umbrella into its place on the mat, takes
-his hand away from it, and it stays there standing.
+Child test, one sentence: what is on screen *is* the meaning — a man takes an umbrella out of its stand, looks it over,
+puts it back in its place and lets go: it stays standing there.
 
 Skills: hold-a-prop, pose-a-person, animate-beats, read-from-the-seat
 
@@ -42,107 +50,123 @@ Skills: hold-a-prop, pose-a-person, animate-beats, read-from-the-seat
   the file with a comment describing the scene beat by beat. It is already registered (`qwen-batch.js`) and the card
   already uses it.
 - Its catalog line is in `src/effects/vcat-qw.js` (`'q-put-down3': VM(...)`): keep the description, list the models
-  (`['guy2']`) and set the cost so `check-piece-costs` passes (the man is `pdc('guy2')`, the wall, the step and the mat
-  are one draw call each, the library umbrella is 3).
+  (`['guy2', 'shiba']`) and set the cost so `check-piece-costs` passes: the man and the dog are `pdc('guy2', 'shiba')`,
+  the wall, the step and the stand are one draw call each, the umbrella is 3.
 - Examples: `src/effects/vignettes/q-pour.js` (`grip` and `hold`), `src/effects/vignettes/q-try-hats.js` (a prop that
-  moves with a hand).
+  moves with a hand), `plans/qwen/qplans/091-matsu/plan.md` (the shiba waiting by a bus).
+- **The umbrella:** at `closed: 1` the library object comes back **leaning 55° across the view**, and upright it rests
+  on its hook with the tip up. This scene stores it **tip-down, hook up** (that is how an umbrella stands in its
+  stand, and how it hangs from the hand while it is taken out), so stand it up once at setup and flip it:
+  ```js
+  const um = OBJECTS['umbrella'](u, { closed: 1 });
+  um.quaternion.premultiply(new THREE.Quaternion()
+    .setFromAxisAngle(new THREE.Vector3(-Math.SQRT1_2, 0, Math.SQRT1_2), -0.9599)); // upright
+  um.rotateX(Math.PI);                            // tip down, hook up
+  um.updateMatrixWorld(true);
+  const b = new THREE.Box3().setFromObject(um);
+  um.position.x -= (b.min.x + b.max.x) / 2; um.position.z -= (b.min.z + b.max.z) / 2; um.position.y -= b.min.y;
+  ```
+  Put it in a `THREE.Group` named `umbrella`, and move that Group by the keys below (its origin is the tip, on the
+  ground). Never draw your own umbrella.
+- **The hand drives and the umbrella follows.** The grip point is the straight part of the hooked handle: the
+  umbrella's bottom (tip) + (−0.014, 0.52, 0.028) in u. Every frame while he holds it: `a.grip('L', gripPoint, <a direction from
+  his hand to the hook>, 0.011 * u, k)` — r is the hook tube's radius, so his **palm rests against the hook's skin and
+  no fist is inside it** — then place the umbrella Group at the keys' bottom position, always vertical. **Two-stage
+  reach-in (this is what keeps the fist out of the canopy):** from 0.1 to 0.5 raise the hand in open air **in front of
+  the furled canopy** to the waypoint (0.98, 0.56, 0.12) u — the canopy's front face is at z 0.16, so the hand never
+  crosses it — then from 0.5 to 0.9 bring it back to the hook, closing the grip **above the canopy's top** (y 0.25).
+  The release is one motion, 5.4 to 5.8, back to his side.
+- **Alive:** right after `who.pose('Idle', t)` every frame, `who.alive(v, { loop: 8, look, lookK })` with `look` the
+  umbrella's hook while he holds it and the stand while he lowers it (the `looks` windows below) and `lookK` its 0..1
+  amount. Nobody stands frozen and he never stares at the learner for 1.5 s while the umbrella is moving.
+- He is 0.93u tall, his arm is 0.28u and plan-check measures the hold reach at 0.27u from the shoulder: inside his
+  arm, with the bow of 0.35 while he shows it. Don't move him; don't move the stand or the step.
 
 ## The people and the props (lengths in u: x from the kanji's right edge, y up, z toward the learner)
 
 | Thing | Name | Where |
 |---|---|---|
-| the man | `guy2` at `ADULT` height: `actor('guy2', ADULT * u)` | feet at x 0.72, z 0.10; he turns 0° → 35° → 60° → 0°, see the beats |
+| the man | `guy2` at `ADULT` height: `actor('guy2', ADULT * u)` | feet at x 0.82, z 0.14; he turns 0° → 20° → 0°, see the beats |
+| the dog | `shiba` at h 0.4: `actor('shiba', 0.4 * u)` | feet at x 0.32, z 0.20, turned 55° (he watches the man); two small hops at 3.15–3.95 |
 | the wall | `wall`, one box 1.30 × 0.98 × 0.05, #c8b394 | bottom middle at (0.62, 0, −0.30), behind everything |
-| the step | `step`, one box 0.26 × 0.24 × 0.38, #7a5433 (a wooden entryway step) | bottom middle at (1.06, 0, 0); its top is at y 0.24 |
-| the mat | `mat`, one flat disc, radius 0.11, height 0.02, #d3ac63 (straw) | bottom at (1.06, 0.24, 0), on the step's top; its top is at y 0.26, its middle at x 1.06 |
-| the umbrella | `umbrella` (`umbrella.name = 'umbrella'`), the library object | `OBJECTS['umbrella'](u, { closed: 1 })`, stood upright, see below |
+| the step | `step`, one box 0.26 × 0.24 × 0.38, #7a5433 (a wooden entryway step) | bottom middle at (1.20, 0, −0.08); its top is at y 0.24 |
+| the stand | `stand`, a round cup (lathe), #5a3d26 | bottom middle at (1.0, 0, 0.26): outer r 0.118, inner r 0.105, rim y 0.1, floor y 0.015 |
+| the umbrella | `umbrella` (`umbrella.name = 'umbrella'`), the library object flipped tip-down | bottom (the tip) keyed below; the hook is at bottom + 0.52 |
 
-- **The umbrella, upright:** at `closed: 1` the library object comes back **leaning 55° across the view** (it is built
-  to read that way on its own), so stand it up once at setup and never again:
-  ```js
-  const um = OBJECTS['umbrella'](u, { closed: 1 });
-  um.quaternion.premultiply(new THREE.Quaternion()
-    .setFromAxisAngle(new THREE.Vector3(-Math.SQRT1_2, 0, Math.SQRT1_2), -0.9599));
-  um.updateMatrixWorld(true);
-  const b = new THREE.Box3().setFromObject(um);
-  um.position.x -= (b.min.x + b.max.x) / 2; um.position.z -= (b.min.z + b.max.z) / 2; um.position.y -= b.min.y;
-  ```
-  (measured: upright it is 0.196 × 0.482 × 0.196 u, resting on y = 0 at its gold hook, shaft up, tip ball on top). Put
-  it in a `THREE.Group` named `umbrella`, and move that Group by the keys below. Never draw your own umbrella.
-- **The hand drives and the umbrella follows.** Every frame while he carries it: work out the grip point (the numbers
-  in the beats), then `a.grip('L', gripPoint, <a direction from his hand to the shaft>, 0.013 * u, k)` — r is the
-  shaft's radius, so his **palm rests against the shaft's skin and no fist is inside it** — and then place the
-  umbrella Group with its **bottom 0.24 u below the grip point**, at the grip point's x and z, always vertical. The
-  grip point is the umbrella's middle (bottom + 0.24), which is what the blockout's reaches (`"to": "umbrella"`) aim
-  at, so the `touches` goal measures the palm against the shaft.
-- **Alive:** right after `who.pose('Idle', t)` every frame, `who.alive(v, { loop: 8, look, lookK })` with `look` the
-  world point he is looking at (the umbrella while he carries it, the mat while he lowers it, the umbrella again after
-  he lets go — the `looks` windows below) and `lookK` its 0..1 amount. Nobody stands frozen and he never stares at the
-  learner for 1.5 s while the umbrella is moving.
-- He is 0.93u tall, his arm is 0.28u and plan-check measures every reach below at 0.11-0.26u from the shoulder: all
-  inside his arm, with the bow of 0.22 while he sets it down. Don't move him; don't move the step.
+The stand-in the blockout draws (for plan-check's numbers only) is 0.54 u tall: gold tip ball at the bottom, dark
+shaft, a red furled-canopy bundle 0.18 u wide × 0.19 u tall just above the tip, and the long gold hook handle at the
+top (tube r 0.011, curling toward the man). It is **anchored at the hook's grip point** (the tip + (−0.014, 0.52,
+0.028)), so its keys place that point — (0.986, 0.535, 0.288) standing, (0.966, 0.65, 0.308) held — not the tip; the
+built Group is anchored at the tip and keyed by the bottom positions in the beats below. The built library object is a
+little wider (0.196 u): the stand's inner radius (0.105) fits it with room.
 
 ## Timing (loop 8 s; nothing moves while the strokes draw)
 
-Grip point = the umbrella's bottom + 0.24, so the two lists below are the same motion seen from the hand and from the
-umbrella. A reach eases in over 0.4 s from its window's start and out after it ends.
+The umbrella's bottom and the grip point are the same motion seen from two ends: the grip point is the bottom +
+(−0.014, 0.52, 0.028). The beats below give the built scene's bottom (tip) positions; the blockout stand-in is
+anchored at the grip point and its keys place that point instead (0.986, 0.535, 0.288) → (0.966, 0.65, 0.308). A
+reach eases in over 0.4 s from its window's start; the two-stage hand above eases the same way.
 
-- 0.0 to 0.9: **Idle**, facing the learner (turn 0°), the closed umbrella hanging from his left hand at his side: its
-  bottom at (0.84, 0.30, 0.12), so the grip point is (0.84, 0.54, 0.12). Reach window 0.0 to 0.9. He **looks at the
-  umbrella** (`looks` 0.0 to 0.9).
-- 0.9 to 2.3: **he carries it out over the step**: his body turns from 0° to 35° between 0.9 and 1.7 (toward the step,
-  +x), and the grip point goes from (0.84, 0.54, 0.12) to (1.06, 0.58, 0.00) — the umbrella's bottom from
-  (0.84, 0.30, 0.12) to (1.06, 0.34, 0.00), lifted a little as it travels. The reach window is 0.9 to 3.0, so the hand
-  is on the shaft from 1.3 on and holds it the whole way. He **looks at the mat** from 1.0 to 2.8.
-- 1.7 to 3.2: **the bow**: `a.bow(0.22 * inOut(v, a, 1.7, 0.6, 0.6))` — he bends a little to reach the mat.
-- 2.3 to 2.7: **he lowers it onto the mat**: the grip point goes down to (1.06, 0.51, 0.00) and the umbrella's bottom
-  to **(1.06, 0.27, 0.00)** by 2.7: 0.01 u above the mat's top (y 0.26) so it rests on it without any mesh overlapping,
-  in the middle of it. The umbrella is vertical the whole way.
-- 2.7 to 3.0: **he lets go**: the reach window ends at 3.0 and eases out; his hand comes back to his side.
-- 3.0 to 5.2: **the payoff**: he turns his body on to the step (60° by 3.0), the umbrella stands on the mat and rocks
-  once about its own y and z by about 3°, back to vertical (`bump(v, 3.0, 0.5)`), and 0.3 s later he straightens up out
-  of the bow and **nods** at it. He **looks at the umbrella** (`looks` 3.4 to 5.0); the umbrella does not move at all
-  from 2.9 to 4.4.
-- 4.6 to 8.0: **he takes it up again** so the loop closes, and keeps holding it: the reach window is 4.6 to 8.0 (the
-  hand is on the shaft from 5.0, so the umbrella never hangs in the air). The umbrella's bottom goes from
-  (1.06, 0.27, 0.00) to (1.06, 0.34, 0.00) by 5.8 and back to (0.84, 0.30, 0.12) by 6.6, still vertical; his body turns
-  back from 60° to 0° between 5.2 and 6.4.
-- 6.6 to 8.0: **Idle**, the umbrella at his side exactly where it was at t = 0 and his hand still on its shaft (the
-  reach runs to the end of the loop), so the loop ends where it started.
+- 0.0 to 0.1: **Idle**, facing the learner (turn 0°), his left hand at his side. The umbrella stands tip-down in the
+  stand by the step: its bottom at (1.0, 0.015, 0.26) on the stand's floor, the hook at (0.986, 0.535, 0.288).
+- 0.1 to 0.5: **the hand rises in open air** in front of the furled canopy to the waypoint (0.98, 0.56, 0.12).
+- 0.5 to 0.9: **the hand comes back to the hook** and the grip closes on it (above the canopy's top). The blockout
+  models the hold as two chained reaches — to the hook in the stand 0.1 to 0.9, to the hold hook point
+  (0.966, 0.65, 0.308) 0.9 to 5.4 — so the hand rises with the lift and holds it through the showing, then eases back
+  to the side after 5.4. The built scene's grip tracks the hook exactly; the hand is on it from 0.9 to 5.4.
+- 0.3 to 1.1: **the body turns** from 0° to 20° (toward the stand, +x).
+- 0.9 to 1.6: **he lifts the umbrella up out of its stand**: the bottom goes from (1.0, 0.015, 0.26) to
+  (0.98, 0.13, 0.28) — up 0.115, a little toward himself and forward; the tip clears the stand's rim (y 0.1) at once.
+- 1.0 to 5.6: **he looks at the umbrella** (`looks` window; his face stays within 30° of it).
+- 1.2 to 5.2: **the bow**: `a.bow(0.35 * inOut(v, a, 1.2, 0.4, 0.4))` — he bends a little to look at it.
+- 1.6 to 4.6: **the hold**: the umbrella stands still in his hand at (0.98, 0.13, 0.28), held out by the hook, and he
+  looks at it. **The dog hops over to watch**: two small hops, x 0.32 → 0.42 → 0.34 → 0.40 → 0.32 over 3.15 to 3.95.
+- 4.6 to 5.4: **he lowers it back into the stand**: the bottom goes from (0.98, 0.13, 0.28) to (1.0, 0.015, 0.26):
+  the tip goes onto the stand's floor, the hook stays up, the canopy bundle stays clear of the rim (r 0.09 < 0.105).
+- 5.2 to 6.0: **the body turns back** from 20° to 0°.
+- 5.4 to 5.8: **he lets go**: the grip opens and the hand eases back to his side.
+- 5.8 to 8.0: **Idle**: the umbrella stands in the stand exactly where it was at t = 0 and his hand is at his side, so
+  the loop ends where it started.
 
 ## Goals and checks
 
 - After every change: `check_goals` with card w1421850, goals `plans/qwen/qplans/134-oku/goals.json`, loop 8.
-- The reach windows are the numbers above: a hand goal starts 0.4 s after its reach starts.
-- If "his left hand holds the umbrella's shaft" FAILs, `measure` (`what: "guy2 left hand,umbrella"`) at 2.0 and move
-  the grip point or the radius, never the fist into the shaft.
-- If "the umbrella rests on the mat" FAILs, its bottom is off the mat's top (0.26): keep all bobbing under 0.025u.
-- The goals file has **no `clear` goal on purpose** (see "Lint notes"): the builder must still keep the fist out of the
-  shaft, and the inspect report will say so ("its own: the hand is inside what it holds") if it does not.
+- The reach starts at 0.1 and the grip only closes at 0.9 (two-stage hand), so hand goals start at 0.9; the touch goal
+  is measured during the still hold (1.7 to 4.5), where the blockout's hand and the hook are both static.
+- If "his left hand holds the umbrella by its hooked handle" FAILs, `measure` (`what: "guy2 left hand,umbrella"`) at
+  2.0 and move the grip point or the radius, never the fist into the hook tube.
+- If "he lifts the umbrella up out of its stand" FAILs, the bottom must rise 0.115 u (0.015 → 0.13) over 0.9 to 1.6.
+- The goals file has **no `clear` goal on purpose** (see "Lint notes"): the builder must still keep the fist out of
+  the hook tube and off the canopy, and the inspect report will say so if it does not.
 - When every goal passes, run the usual checks from the README: `node --check` on the files you changed, `npm test`,
   `node scripts/check-piece-costs.mjs vignette "^q-put-down3$"`. Then one full inspect run and look at it:
-  `node scripts/inspect.mjs w1421850 --goals plans/qwen/qplans/134-oku/goals.json --loop 8 --times 0.5,2.0,2.8,4.0,6.0
-  --out plans/qwen/renders/134-oku`, then `node scripts/orbit.mjs w1421850 --times 2.0,4.0 --out
-  plans/qwen/renders/134-oku.jpg`. Ask yourself: would a child see a man put his umbrella into its place and let it stay?
+  `node scripts/inspect.mjs w1421850 --goals plans/qwen/qplans/134-oku/goals.json --loop 8 --times 0.5,2.0,3.5,5.0,6.5
+  --out plans/qwen/renders/134-oku`, then `node scripts/orbit.mjs w1421850 --times 2.0,3.5 --out
+  plans/qwen/renders/134-oku.jpg`. Ask yourself: would a child see a man put his umbrella back into its stand and let
+  it stay?
 
 ## Lint notes
 
 - objects: umbrella is listed but the layout never places it with `"object"`: at `closed: 1` the library object comes
-  back leaning 55° across the view, which is not the pose this scene needs, so the blockout draws it with `make` as an
-  upright stand-in of exactly the upright object's measured size (0.196 × 0.482 × 0.196 u, resting at y = 0), and the
-  built scene uses `OBJECTS['umbrella'](u, { closed: 1 })` counter-rotated upright (the code above). The stand-in is
-  only for plan-check's numbers: reach lengths, faults and the seat map.
-- clear: the blockout's only fault, `guy2 PASSES INTO umbrella` with 6-12 fist points around the shaft, is an artifact
-  of the blockout: a reach aims the fist's centre at a point (there is no palm there), while the built scene calls
-  `a.grip(..., 0.013 * u, k)` so the palm rests on the shaft's skin. That is why the goals file leaves `clear` out:
-  on the layout it can only fail, and the requirement is written above for the builder, where inspect measures it for
-  real.
-- rests: the umbrella's 0.012 u rock at 3.0 to 3.5 is the deliberate settle after he lets go — the payoff — inside the
-  0.025 u a resting thing may bob, and it stands 0.01 u above the mat's top, so the gap stays under the 0.02 u the goal
-  allows.
-- big: the umbrella is a thin thing (0.196 u wide, 0.482 tall), so from the seat it shows 5-6% of the kanji's size: the
-  goal asks min 5 while it stands on the mat (t 2.8 to 6), not min 15 like a broad main object.
+  back leaning 55° across the view and upright it rests on its hook with the tip up, which is not the pose this scene
+  needs, so the blockout draws it with `make` as a tip-down stand-in (0.54 u tall, 0.18 u wide at the canopy), and the
+  built scene uses `OBJECTS['umbrella'](u, { closed: 1 })` counter-rotated upright and flipped tip-down (the code
+  above). The stand-in is only for plan-check's numbers: reach lengths, faults and the seat map. The library object's
+  furled bundle is a little wider (0.196 u) than the stand-in's (0.18 u); the stand's inner radius (0.105) fits it.
+- clear: the blockout models the hand as two chained reaches (to the hook in the stand 0.1 to 0.9, to the hold hook
+  point 0.9 to 5.4), and the first reach's two-bone IK arc sags low and forward: at t+0.25 the fist passes about
+  0.02 u in front of the furled canopy's front face. The plan-check scan comes back clean (the stand-in's canopy
+  bundle is 0.19 u tall, so the hand crosses above it), but the margin is thin. The built scene uses the two-stage
+  hand above — raise in open air in front of the canopy (waypoint (0.98, 0.56, 0.12), z 0.12 is in front of the
+  canopy's front face z 0.16), then close the grip above the canopy's top — so no fist point ever enters the canopy.
+  That is why goals.json leaves `clear` out: on the layout it can only be marginal, and the requirement is written
+  above for the builder, where inspect measures it for real.
+- big: the umbrella is a thin thing (0.18 u wide, 0.54 u tall), so from the seat it shows 12-13% of the kanji's size:
+  the goal asks min 5 while he holds it (t 1.5 to 5.5), not min 15 like a broad main object.
+- idle: the hold (1.6 to 4.6) is the looking beat — he bows and looks at the umbrella, the dog hops over to watch
+  (3.15 to 3.95) — and plan-check's `alive` goal passes (no frozen interval outside declared rest holds).
 
 ## Commit
 
-`置く: a man puts his closed umbrella upright on its mat at the entryway (plan 134)`, then the report as the README says.
+`置く: a man puts his closed umbrella back tip-down in its stand at the entryway (plan 134)`, then the report as the
+README says.
