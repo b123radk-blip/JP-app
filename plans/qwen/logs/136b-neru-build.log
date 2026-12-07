@@ -1,0 +1,25 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 9.6 min
+
+Done. Both commits are in, and I did not push.
+
+## Summary
+
+Built the `q-sleep` scene for card **w1360010** (寝る "to sleep lying down") exactly per plan 136.
+
+**What I changed:**
+- `src/effects/vignettes/q-sleep.js` — the scene: the library **bed** object (`OBJECTS['bed'](u*1)`), a **guy2** sleeper rolled onto his side (`rotation.set(0, 0, π/2)`) with head on the bed's own pillow facing the learner, `alive` breathing, one yawn (`toMouth`), a head nuzzle into the pillow (`inOut`), four **Z** labels popping/rising/drifting, and two rose **slippers** on the floor.
+- `src/effects/vcat-qw.js` — the catalog line: model `['guy2']`, cost `pdc('guy2') + 1 + 2 + 4` = 13.
+
+**One number I deviated on** (documented in the report): the yawn bump is `bump(v, 0.5, 1.2)` instead of the plan's `0.8`. The hand goal measures net displacement across `[0.5, 1.3]`; the plan's 0.8 bump returns the hand to rest exactly at t+1.3 (the window end), so the goal FAILs. The lengthened bump keeps the hand at the mouth at the window's end and matches the plan's own goals note ("hand at its mouth around 0.9 to 1.3") and the blockout reach `t:[0.5, 1.4]`.
+
+**Checks (all real output pasted in the report):**
+- `node --check` both files: OK
+- `npm test`: 90 pass, 0 fail, recipe check ok
+- `check-piece-costs vignette ^q-sleep$`: 0 cost mismatches
+- `motion`: snaps **none**, 6/6 motion goals PASS, beats match the plan
+- `seat`: eyes 77–83% (needs 60), Z letters pop/drift and all gone by t+7
+- `inspect`: **5/5 goals PASS, no measured faults**
+- `check_goals`: **14/14 PASS**
+
+The render reads clearly from all six angles: a man lying in his bed on his side yawning once, then Z letters rising as he nuzzles into the pillow and sleeps. Report committed as `Qwen report: 136b-neru-build`.
