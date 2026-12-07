@@ -1,0 +1,23 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+I've read the rubric, the plan, the builder's report (all three rounds), and the full scene file, and pulled the complete review numbers at the plan's key moments. Working through the rubric table:
+
+**Numbers table**
+
+| Question | Numbers | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 24 of 24 PASS (Goals 5/5, Motion 15/15, Seat 4/4, code 0 err/0 warn); whole loop lists only `tailA`/`tailB SUNK INTO` (gap −0.09u), static from t+0 | see below |
+| Beats on time? | bend in t+0.9–1.27 (plan: by 1.3); hands out 0.9–3.87, back 4.43–5.9 / 4.47–6.1 (plan: leave 5.2–5.9, straight by 5.9); head up + nod 5.53–6.47 (plan: nod 5.9–6.5); pulls/tug/knot cinch all in their windows via motion goals | ✓ |
+| Snaps? | `none`, loop ends where it starts | ✓ |
+| Key thing big enough? | parcel 18% of kanji (needs ≥12); sparkle 33% at t+3.5–3.7 | ✓ |
+| Hidden? | parcel 71% (≥60), woman 95–100% (≥85), kanji 100% | ✓ |
+| Blobs? | knot overlaps gal2 only while her hands are on the tails (as the plan wants) | ✓ |
+| Hands on props? | all four touches goals PASS, 36–48 of 475 skin points within 0.01u; grip height 0.59 vs plan's 0.575 explained by the built ribbon band (0.578/0.586) — within tolerance and reasoned | ✓ |
+| Plan numbers kept? | knot at (0.58, 0.59, 0.2), woman at 0.81, sparkle window 3.35 vs 3.5 (0.15 s, within the 0.2 s beat tolerance, made so the probe's t=3.5 frame catches the burst), size 0.18→0.22 — all documented with measurements | ✓ |
+| Code slips? | 0 errors, 0 warnings | ✓ |
+
+The two remaining whole-loop faults (`tailA`/`tailB` SUNK INTO, gap −0.09u) are the parcel **object's own baked geometry** — its tail drapes crossing its own ribbon band on the box faces, same red `#d03040`, present statically from t+0 before any hand moves. The plan explicitly forbids the builder from changing the object file, and no scene-code change within the plan touches it; the builder reported it in all three rounds. It is invisible (a red drape over a red band) and is a property of the plan's chosen object, not of the build. The design-level note about the knot itself being small/behind the parcel's near edge from the seat stands, but the plan's own readability probe now passes both questions twice ("the red knot on top of the parcel is pulled tight and sparkles"), the sparkle reads at 33% of the kanji, and every measurable goal passes.
+
+All checks PASS, no snaps, every beat on time, every row of the table passes; the only faults are static object-geometry overlaps the plan forbids fixing and the builder correctly reported.
+
+{"decision": "approve", "summary": "Built exactly per plan: 24/24 checks PASS, no snaps, all beats on time, touches and pull/knot goals measured PASS, and the readability probe now answers both picture questions correctly twice. The only whole-loop faults (tailA/tailB SUNK INTO, static, -0.09u) are the parcel object's own baked tail-drape/ribbon-band overlap in matching red, unfixable within the plan's rule against changing the object file, and already reported.", "fixes": []}
