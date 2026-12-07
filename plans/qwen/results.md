@@ -161,3 +161,4 @@ hard one. Videos: project files qwen-loop/qwen4/*-27b-xhigh-high.mp4.
 | 2026-12-07 00:48 | 129-object-potted-flower | basalt | OBJECT DONE | - | 1 | 0.9 | 0 |
 | 2026-12-07 01:55 | 130-plan-migaku | basalt | PLANNED, build 130b-migaku-build queued | - | 1 | 6.4 | 0 |
 | 2026-12-07 02:24 | 131-plan-kakeru | basalt | NEEDS OPUS | - | 1 | 29.5 | 0 |
+| 2026-12-07 02:43 | 132-plan-tsukeru | basalt | PLANNED, build 132b-tsukeru-build queued | - | 1 | 18.6 | 0 |
