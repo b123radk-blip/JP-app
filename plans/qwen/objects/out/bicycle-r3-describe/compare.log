@@ -1,0 +1,7 @@
+Judging from the text alone:
+
+- **First glance** matches the brief: it's a small red bicycle seen from the side. Not "wrong".
+- **Missing**: every must-have is described — wheels (rims, hubs, spokes), diamond frame, saddle on a post, T-bar handlebar at the front, pedals at the bottom middle. Nothing absent. The lack of a chain isn't a mismatch (the brief never asks for one), and a diamond/star spoke pattern is a stylistic simplification of spokes a child would still read as spokes.
+- **Extra**: the back view shows **two saddle-like black pads** where a bicycle has one seat — that's a part a real bicycle never has and would make it look like a tandem or odd contraption. The "floating L-shaped stubs" are still recognisable as pedals in a low-poly cartoon, so that's a detail shortfall, not a foreign part.
+
+{"missing": [], "extra": ["a second saddle-like black pad at the rear (back view shows two seats where one belongs)"], "wrong": []}

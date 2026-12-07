@@ -1,0 +1,11 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a small red bicycle, low-poly, five views")
+  seen: frame: red diamond tube frame running between the wheels
+  seen: wheels: two dark charcoal rims with grey crossed-spoke lattice and light grey hubs
+  seen: saddle: black rounded pad on a grey post at the top rear
+  seen: handlebar: small black T-bar on a grey stem at the front
+  seen: pedals: grey L-shaped stubs hanging below the frame centre
+  seen: bottom bracket: grey boxy blob at the frame's mid-point
+  odd: the back view shows two saddle-like black pads where only one seat should be
+  odd: pedals are floating L-shaped stubs and no chain connects them to the rear wheel
+  odd: spokes form a decorative diamond/star pattern instead of real bicycle spokes
+  FAIL has what a real one doesn't: a second saddle-like black pad at the rear (back view shows two seats where one belongs)
