@@ -1,0 +1,16 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.4 min
+
+Done. Plan 151 (`q-tired`, card w1483740 疲れる) is built, checked, rendered, committed and reported — not pushed.
+
+**Built** (`src/effects/vignettes/q-tired.js`, 51 lines): the plan's scene exactly — guy2 at 0.72u right of the word, turned −60°, Idle → alive → bow (fold 0.9–2.6, sag to 2.6–3.4, up 5.6–7.2) → head hang with the breath pump, and the five blue `many` drops (`'sweat'`, `0x7ad0ff`) flicking off the crown toward the word during 3.55–5.2 s. Catalog line in `vcat-qw.js` rewritten.
+
+**Three number fixes from the checks** (documented in the report):
+1. `slump` eases back to 0 by 7.2 — the plan's version stayed 1 to the wrap and caused a real 12.1° head snap at the loop seam (motion check caught it).
+2. Drop radius 0.03u → 0.06u — `big sweat >= 5` failed at 2% of the kanji; now passes at 8%.
+3. Drop shrink 0.55 → 0.35 to keep them visible while falling.
+4. Catalog cost `pdc('guy2') + 1` — the plan said `pdc('guy2')`, but the `many` pool is 1 draw call and `check-piece-costs` demanded a match.
+
+**Checks**: `npm test` clean (0 pairs ≥ 0.72), 0 cost mismatches, **17 of 17 checks PASS** (goals 11/11, motion goals 6/6, no snaps, no faults over the loop, code check clean). The `motion` timeline matches every plan beat; `seat` shows the man 100% visible at 132–158% of the kanji's height and the 5 drops in the gap beside his head. Renders in `plans/qwen/renders/151b-tsukareru-build*`; the orbit at t+4.3 confirms the slump and blue drops read from every angle.
+
+**Commits**: `0b3fe107` (scene + renders), `17b28ade` (report at `plans/qwen/done/151b-tsukareru-build.md`).
