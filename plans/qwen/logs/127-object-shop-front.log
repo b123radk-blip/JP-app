@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.8 min
+
+Done. Committed `51000977` (no push).
+
+**Summary**
+
+- **Object:** `src/effects/pieces/objects/shop-front.js` — a small shop front (real 5 × 3.5 × 1.2 m = 2.65u × 1.855u × 0.651u), resting on y = 0, front toward +z. Two draw calls, 946 triangles:
+  - one `solidProp`: pale-grey full-size wall, navy sign board with four bright blocks (gold/white/teal/red) + white strip, seven slanted red/white awning stripes (front edge y 1.18u, z +0.32u), dark window frame + sill, dark door frame with pale-blue glass panel, brown lower panel, gold knob;
+  - one painted window decal: blue glass gradient, two shelves of coloured goods, shine stripe.
+- **Two defects found and fixed with measured before/after** (in the report):
+  1. build threw (`object is not iterable`) — `wall` pair spread wrongly → 0 meshes, all FAIL; fixed.
+  2. wall-front constant not scaled by u, so frames/door/sign were buried in the wall (card view showed only wall + stripes); fixed `front = L(-0.038)` → all parts show (second colour share went 7% → 24.8%).
+- **Final check:** `VERIFY COMPLETE: geometry passed` — all 9 PASS lines (size 2.65/1.855/0.651u, 2 dc, 946 tris, 9 colours showing). Views opened: card view reads the striped awning over window + door; side shows the awning protrusion; back is plain grey by design.
+- **Report:** `plans/qwen/done/127-object-shop-front.md`.
