@@ -1,0 +1,251 @@
+# Inspection of card w1519210
+
+## Goals: 9 of 9 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the woman shows big: 27 moments, e.g. t+0: shows 102% as big as the kanji (needs ≥ 15)
+  PASS the bag in her arms shows big at rest (t+0 to t+0.5): 2 moments, e.g. t+0: shows 11% as big as the kanji (needs ≥ 6)
+  PASS the learner sees the woman: 27 moments, e.g. t+0: 95% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 27 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the learner sees the bench once she has walked away (t+4.35 to t+4.95): 2 moments, e.g. t+4.5: 81% visible (needs ≥ 50)
+  PASS the bag left alone on the bench is seen (t+4.35 to t+4.95): 2 moments, e.g. t+4.5: 100% visible (needs ≥ 60)
+  PASS the bag left on the bench reads at its size (t+4.35 to t+4.95): 2 moments, e.g. t+4.5: shows 9% as big as the kanji (needs ≥ 8)
+  PASS nothing passes through the woman: 27 moments, e.g. t+0: nothing passes into it
+  PASS the bag stays on the bench while she turns and walks away (t+3 to t+4.2): 4 moments, e.g. t+3: bag (red/brown #c08a4e/#7c4a24): touches T2 mesh bench (brown/brown #b5793f/#7a4a26)
+
+## The whole loop, every 0.5 s from t+0 to t+9.5 (numbers only; the T ids differ from moment to moment)
+
+  no measured faults at any moment
+
+## t+1.3 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh grass (green #5f9a4a): size 1.35 x 0.03 x 0.62, centre [0.62, -0.02, 0.02], bottom -0.03, top 0
+  T2 mesh bench (brown/brown #b5793f/#7a4a26): size 0.79 x 0.45 x 0.26, centre [0.8, 0.22, -0.07], bottom -0.01, top 0.44
+  T3 mesh bag (red/brown #c08a4e/#7c4a24): size 0.21 x 0.18 x 0.07, centre [0.79, 0.48, 0.31], bottom 0.38, top 0.57
+  T4 mesh bag (brown/skin #7c4a24/#e8d0a6): size 0.18 x 0.03 x 0.01, centre [0.79, 0.44, 0.34], bottom 0.43, top 0.46
+  T5 mesh bag (yellow #f2c14e): size 0.01 x 0.01 x 0, centre [0.79, 0.44, 0.34], bottom 0.44, top 0.45
+  T6 model gal2: size 0.54 x 0.91 x 0.38, centre [0.71, 0.45, 0.27], bottom 0, top 0.91
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh grass (green #5f9a4a): is ground: its top is on the ground line (bottom of the kanji)
+  T2 mesh bench (brown/brown #b5793f/#7a4a26): touches T1 mesh grass (green #5f9a4a)
+  T3 mesh bag (red/brown #c08a4e/#7c4a24): carried or worn by T6 model gal2 (it moves with them: check it sits right in the close-ups)
+  T4 mesh bag (brown/skin #7c4a24/#e8d0a6): carried or worn by T6 model gal2 (it moves with them: check it sits right in the close-ups)
+  T5 mesh bag (yellow #f2c14e): carried or worn by T6 model gal2 (it moves with them: check it sits right in the close-ups)
+  T6 model gal2: touches T1 mesh grass (green #5f9a4a)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T6 model gal2 right hand at [0.54,0.29,0.41]: nearest own body part hips 0.16u away; nearest other thing T3 mesh bag (red/brown #c08a4e/#7c4a24) 0.19u away
+  T6 model gal2 left hand at [0.78,0.46,0.18]: nearest own body part left shoulder 0.14u away; nearest other thing T3 mesh bag (red/brown #c08a4e/#7c4a24) 0.09u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T6 model gal2: 96% visible (4% behind the bag); shows 87% as big as the kanji
+  the bench (1 piece): 82% visible (17% behind T6 model gal2, 1% behind other things (props, labels)); shows 43% as big as the kanji; its top turned -6° toward you (0 = edge-on, 90 = facing you)
+  the bag (1 piece): 90% visible (10% behind T6 model gal2); shows 9% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+1.9 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh grass (green #5f9a4a): size 1.35 x 0.03 x 0.62, centre [0.62, -0.02, 0.02], bottom -0.03, top 0
+  T2 mesh bench (brown/brown #b5793f/#7a4a26): size 0.79 x 0.45 x 0.26, centre [0.8, 0.22, -0.07], bottom -0.01, top 0.44
+  T3 mesh bag (red/brown #c08a4e/#7c4a24): size 0.21 x 0.18 x 0.07, centre [0.66, 0.32, -0.07], bottom 0.22, top 0.41
+  T4 mesh bag (brown/skin #7c4a24/#e8d0a6): size 0.18 x 0.03 x 0.01, centre [0.66, 0.28, -0.04], bottom 0.27, top 0.3
+  T5 mesh bag (yellow #f2c14e): size 0.01 x 0.01 x 0, centre [0.66, 0.28, -0.04], bottom 0.28, top 0.29
+  T6 model gal2: size 0.54 x 0.92 x 0.53, centre [0.7, 0.45, 0.19], bottom 0, top 0.91
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh grass (green #5f9a4a): is ground: its top is on the ground line (bottom of the kanji)
+  T2 mesh bench (brown/brown #b5793f/#7a4a26): touches T1 mesh grass (green #5f9a4a)
+  T3 mesh bag (red/brown #c08a4e/#7c4a24): carried or worn by T6 model gal2 (it moves with them: check it sits right in the close-ups)
+  T4 mesh bag (brown/skin #7c4a24/#e8d0a6): carried or worn by T6 model gal2 (it moves with them: check it sits right in the close-ups)
+  T5 mesh bag (yellow #f2c14e): carried or worn by T6 model gal2 (it moves with them: check it sits right in the close-ups)
+  T6 model gal2: touches T1 mesh grass (green #5f9a4a)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T6 model gal2 right hand at [0.54,0.29,0.41]: nearest own body part hips 0.16u away; nearest other thing T1 mesh grass (green #5f9a4a) 0.3u away
+  T6 model gal2 left hand at [0.63,0.41,0.02]: nearest own body part left shoulder 0.19u away; nearest other thing T2 mesh bench (brown/brown #b5793f/#7a4a26) 0u away (inside its box: touching or passing through)
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T6 model gal2: 100% visible; shows 85% as big as the kanji
+  the bench (1 piece): 80% visible (17% behind T6 model gal2, 3% behind the bag, 1% behind other things (props, labels)); shows 42% as big as the kanji; its top turned -6° toward you (0 = edge-on, 90 = facing you)
+  the bag (1 piece): 27% visible (67% behind T6 model gal2, 6% behind the bench); shows 2% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+3.4 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh grass (green #5f9a4a): size 1.35 x 0.03 x 0.62, centre [0.62, -0.02, 0.02], bottom -0.03, top 0
+  T2 mesh bench (brown/brown #b5793f/#7a4a26): size 0.79 x 0.45 x 0.26, centre [0.8, 0.22, -0.07], bottom -0.01, top 0.44
+  T3 mesh bag (red/brown #c08a4e/#7c4a24): size 0.21 x 0.18 x 0.07, centre [0.66, 0.33, -0.02], bottom 0.24, top 0.42
+  T4 mesh bag (brown/skin #7c4a24/#e8d0a6): size 0.18 x 0.03 x 0.01, centre [0.66, 0.3, 0.02], bottom 0.28, top 0.31
+  T5 mesh bag (yellow #f2c14e): size 0.01 x 0.01 x 0, centre [0.66, 0.3, 0.02], bottom 0.3, top 0.3
+  T6 model gal2: size 0.43 x 0.94 x 0.4, centre [0.48, 0.47, 0.34], bottom 0, top 0.94
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh grass (green #5f9a4a): is ground: its top is on the ground line (bottom of the kanji)
+  T2 mesh bench (brown/brown #b5793f/#7a4a26): touches T1 mesh grass (green #5f9a4a)
+  T3 mesh bag (red/brown #c08a4e/#7c4a24): touches T2 mesh bench (brown/brown #b5793f/#7a4a26)
+  T4 mesh bag (brown/skin #7c4a24/#e8d0a6): touches T5 mesh bag (yellow #f2c14e)
+  T5 mesh bag (yellow #f2c14e): touches T4 mesh bag (brown/skin #7c4a24/#e8d0a6)
+  T6 model gal2: touches T1 mesh grass (green #5f9a4a)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T6 model gal2 right hand at [0.47,0.28,0.19]: nearest own body part hips 0.15u away; nearest other thing T2 mesh bench (brown/brown #b5793f/#7a4a26) 0.13u away
+  T6 model gal2 left hand at [0.48,0.27,0.5]: nearest own body part left knee 0.15u away; nearest other thing T1 mesh grass (green #5f9a4a) 0.32u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T6 model gal2: 100% visible; shows 93% as big as the kanji
+  the bench (1 piece): 77% visible (17% behind T6 model gal2, 5% behind the bag, 1% behind other things (props, labels)); shows 41% as big as the kanji; its top turned -6° toward you (0 = edge-on, 90 = facing you)
+  the bag (1 piece): 53% visible (47% behind T6 model gal2); shows 5% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+4.6 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh grass (green #5f9a4a): size 1.35 x 0.03 x 0.62, centre [0.62, -0.02, 0.02], bottom -0.03, top 0
+  T2 mesh bench (brown/brown #b5793f/#7a4a26): size 0.79 x 0.45 x 0.26, centre [0.8, 0.22, -0.07], bottom -0.01, top 0.44
+  T3 mesh bag (red/brown #c08a4e/#7c4a24): size 0.21 x 0.18 x 0.07, centre [0.66, 0.33, -0.02], bottom 0.24, top 0.42
+  T4 mesh bag (brown/skin #7c4a24/#e8d0a6): size 0.18 x 0.03 x 0.01, centre [0.66, 0.3, 0.02], bottom 0.28, top 0.31
+  T5 mesh bag (yellow #f2c14e): size 0.01 x 0.01 x 0, centre [0.66, 0.3, 0.02], bottom 0.3, top 0.3
+  T6 model gal2: size 0.4 x 0.94 x 0.44, centre [0.18, 0.47, 0.23], bottom 0, top 0.94
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh grass (green #5f9a4a): is ground: its top is on the ground line (bottom of the kanji)
+  T2 mesh bench (brown/brown #b5793f/#7a4a26): touches T1 mesh grass (green #5f9a4a)
+  T3 mesh bag (red/brown #c08a4e/#7c4a24): touches T2 mesh bench (brown/brown #b5793f/#7a4a26)
+  T4 mesh bag (brown/skin #7c4a24/#e8d0a6): touches T5 mesh bag (yellow #f2c14e)
+  T5 mesh bag (yellow #f2c14e): touches T4 mesh bag (brown/skin #7c4a24/#e8d0a6)
+  T6 model gal2: touches T1 mesh grass (green #5f9a4a)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T6 model gal2 right hand at [0.04,0.27,0.24]: nearest own body part right knee 0.14u away; nearest other thing T1 mesh grass (green #5f9a4a) 0.27u away
+  T6 model gal2 left hand at [0.34,0.27,0.25]: nearest own body part left knee 0.14u away; nearest other thing T2 mesh bench (brown/brown #b5793f/#7a4a26) 0.2u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T6 model gal2: 100% visible; shows 102% as big as the kanji
+  the bench (1 piece): 81% visible (9% behind T6 model gal2, 9% behind the bag, 1% behind other things (props, labels)); shows 43% as big as the kanji; its top turned -6° toward you (0 = edge-on, 90 = facing you)
+  the bag (1 piece): 100% visible; shows 9% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+7.2 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh grass (green #5f9a4a): size 1.35 x 0.03 x 0.62, centre [0.62, -0.02, 0.02], bottom -0.03, top 0
+  T2 mesh bench (brown/brown #b5793f/#7a4a26): size 0.79 x 0.45 x 0.26, centre [0.8, 0.22, -0.07], bottom -0.01, top 0.44
+  T3 mesh bag (red/brown #c08a4e/#7c4a24): size 0.21 x 0.18 x 0.07, centre [0.86, 0.42, 0.16], bottom 0.33, top 0.52
+  T4 mesh bag (brown/skin #7c4a24/#e8d0a6): size 0.18 x 0.03 x 0.01, centre [0.86, 0.39, 0.2], bottom 0.38, top 0.41
+  T5 mesh bag (yellow #f2c14e): size 0.01 x 0.01 x 0, centre [0.86, 0.39, 0.2], bottom 0.39, top 0.4
+  T6 model gal2: size 0.51 x 0.91 x 0.46, centre [0.71, 0.45, 0.22], bottom 0, top 0.91
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh grass (green #5f9a4a): is ground: its top is on the ground line (bottom of the kanji)
+  T2 mesh bench (brown/brown #b5793f/#7a4a26): touches T1 mesh grass (green #5f9a4a)
+  T3 mesh bag (red/brown #c08a4e/#7c4a24): carried or worn by T6 model gal2 (it moves with them: check it sits right in the close-ups)
+  T4 mesh bag (brown/skin #7c4a24/#e8d0a6): carried or worn by T6 model gal2 (it moves with them: check it sits right in the close-ups)
+  T5 mesh bag (yellow #f2c14e): carried or worn by T6 model gal2 (it moves with them: check it sits right in the close-ups)
+  T6 model gal2: touches T1 mesh grass (green #5f9a4a)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T6 model gal2 right hand at [0.6,0.27,0.42]: nearest own body part right knee 0.15u away; nearest other thing T3 mesh bag (red/brown #c08a4e/#7c4a24) 0.28u away
+  T6 model gal2 left hand at [0.72,0.48,0.09]: nearest own body part left shoulder 0.13u away; nearest other thing T3 mesh bag (red/brown #c08a4e/#7c4a24) 0.05u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T6 model gal2: 100% visible; shows 82% as big as the kanji
+  the bench (1 piece): 75% visible (16% behind T6 model gal2, 8% behind the bag, 1% behind other things (props, labels)); shows 40% as big as the kanji; its top turned -6° toward you (0 = edge-on, 90 = facing you)
+  the bag (1 piece): 100% visible; shows 10% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+8.6 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh grass (green #5f9a4a): size 1.35 x 0.03 x 0.62, centre [0.62, -0.02, 0.02], bottom -0.03, top 0
+  T2 mesh bench (brown/brown #b5793f/#7a4a26): size 0.79 x 0.45 x 0.26, centre [0.8, 0.22, -0.07], bottom -0.01, top 0.44
+  T3 mesh bag (red/brown #c08a4e/#7c4a24): size 0.21 x 0.18 x 0.07, centre [0.83, 0.57, 0.44], bottom 0.48, top 0.66
+  T4 mesh bag (brown/skin #7c4a24/#e8d0a6): size 0.18 x 0.03 x 0.01, centre [0.83, 0.54, 0.47], bottom 0.52, top 0.55
+  T5 mesh bag (yellow #f2c14e): size 0.01 x 0.01 x 0, centre [0.83, 0.54, 0.47], bottom 0.53, top 0.54
+  T6 model gal2: size 0.44 x 0.93 x 0.53, centre [0.72, 0.46, 0.28], bottom 0, top 0.93
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh grass (green #5f9a4a): is ground: its top is on the ground line (bottom of the kanji)
+  T2 mesh bench (brown/brown #b5793f/#7a4a26): touches T1 mesh grass (green #5f9a4a)
+  T3 mesh bag (red/brown #c08a4e/#7c4a24): carried or worn by T6 model gal2 (it moves with them: check it sits right in the close-ups)
+  T4 mesh bag (brown/skin #7c4a24/#e8d0a6): carried or worn by T6 model gal2 (it moves with them: check it sits right in the close-ups)
+  T5 mesh bag (yellow #f2c14e): carried or worn by T6 model gal2 (it moves with them: check it sits right in the close-ups)
+  T6 model gal2: touches T1 mesh grass (green #5f9a4a)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T6 model gal2 right hand at [0.54,0.27,0.25]: nearest own body part right knee 0.15u away; nearest other thing T2 mesh bench (brown/brown #b5793f/#7a4a26) 0.19u away
+  T6 model gal2 left hand at [0.85,0.5,0.35]: nearest own body part left shoulder 0.12u away; nearest other thing T3 mesh bag (red/brown #c08a4e/#7c4a24) 0.05u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T6 model gal2: 96% visible (4% behind the bag); shows 110% as big as the kanji
+  the bench (1 piece): 73% visible (26% behind T6 model gal2, 1% behind other things (props, labels)); shows 39% as big as the kanji; its top turned -6° toward you (0 = edge-on, 90 = facing you)
+  the bag (1 piece): 100% visible; shows 9% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/140-wasureru/overview.jpg
+    1. the whole scene from front, t+1.3 (t1.3-scene-front.jpg)
+    2. the whole scene from right, t+1.3 (t1.3-scene-right.jpg)
+    3. what the learner sees, t+1.3 (t1.3-learner.jpg)
+    4. the whole scene from front, t+1.9 (t1.9-scene-front.jpg)
+    5. the whole scene from right, t+1.9 (t1.9-scene-right.jpg)
+    6. what the learner sees, t+1.9 (t1.9-learner.jpg)
+    7. the whole scene from front, t+3.4 (t3.4-scene-front.jpg)
+    8. the whole scene from right, t+3.4 (t3.4-scene-right.jpg)
+    9. what the learner sees, t+3.4 (t3.4-learner.jpg)
+    10. the whole scene from front, t+4.6 (t4.6-scene-front.jpg)
+    11. the whole scene from right, t+4.6 (t4.6-scene-right.jpg)
+    12. what the learner sees, t+4.6 (t4.6-learner.jpg)
+  plans/qwen/renders/140-wasureru/overview-2.jpg
+    13. the whole scene from front, t+7.2 (t7.2-scene-front.jpg)
+    14. the whole scene from right, t+7.2 (t7.2-scene-right.jpg)
+    15. what the learner sees, t+7.2 (t7.2-learner.jpg)
+    16. the whole scene from front, t+8.6 (t8.6-scene-front.jpg)
+    17. the whole scene from right, t+8.6 (t8.6-scene-right.jpg)
+    18. what the learner sees, t+8.6 (t8.6-learner.jpg)
+  plans/qwen/renders/140-wasureru/held.jpg
+    1. mesh bag (red/brown #c08a4e/#7c4a24): carried or worn by model gal2 (it moves with them: check it sits right in the close-ups) (from front, t+1.3) (held-1-front-t1.3.jpg)
+    2. mesh bag (red/brown #c08a4e/#7c4a24): carried or worn by model gal2 (it moves with them: check it sits right in the close-ups) (from left, t+1.3) (held-2-left-t1.3.jpg)
+    3. mesh bag (red/brown #c08a4e/#7c4a24): carried or worn by model gal2 (it moves with them: check it sits right in the close-ups) (from right, t+1.3) (held-3-right-t1.3.jpg)
+    4. mesh bag (brown/skin #7c4a24/#e8d0a6): carried or worn by model gal2 (it moves with them: check it sits right in the close-ups) (from front, t+1.3) (held-4-front-t1.3.jpg)
+    5. mesh bag (brown/skin #7c4a24/#e8d0a6): carried or worn by model gal2 (it moves with them: check it sits right in the close-ups) (from left, t+1.3) (held-5-left-t1.3.jpg)
+    6. mesh bag (brown/skin #7c4a24/#e8d0a6): carried or worn by model gal2 (it moves with them: check it sits right in the close-ups) (from right, t+1.3) (held-6-right-t1.3.jpg)
+    7. mesh bag (yellow #f2c14e): carried or worn by model gal2 (it moves with them: check it sits right in the close-ups) (from front, t+1.3) (held-7-front-t1.3.jpg)
+    8. mesh bag (yellow #f2c14e): carried or worn by model gal2 (it moves with them: check it sits right in the close-ups) (from left, t+1.3) (held-8-left-t1.3.jpg)
+    9. mesh bag (yellow #f2c14e): carried or worn by model gal2 (it moves with them: check it sits right in the close-ups) (from right, t+1.3) (held-9-right-t1.3.jpg)
+  (no fault close-ups: no measured faults)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1519210 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]

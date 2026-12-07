@@ -6,9 +6,10 @@
 // Beats (loop 10 s; nothing moves while the strokes draw, so the scene shows its v = 0 pose until they finish):
 //   0.0-0.5  Idle at (0.66, 0.30) turned to the learner; the bag's base at (0.81, 0.52, 0.40) in her left arm
 //   0.5-0.9  she turns to the bench (0 -> 90 deg, the bench on her left)
-//   0.9-2.0  she sets the bag down: bow 0.5; the hand leaves the hug up and in front to the waypoint (0.76, 0.56,
-//            0.32) over 0.9-1.3, then down to the bag's front face (0.66, 0.33, 0.06), arriving at 1.7; the hand
-//            stays on the face until 2.1
+//   0.9-2.0  she sets the bag down: bow 0.5; the hand leaves the hug up and in front to the waypoint (0.76, 0.40,
+//            0.30) over 0.9-1.3, then down over the bag (the aim 0.66, 0.24, 0.00 — the palm comes down on its
+//            strap),
+//            arriving at 1.7; the hand stays on the bag until 2.1
 //   2.1-2.6  she lets go: the hand moves to the point in front of her chest (0.72, 0.45, 0.26) and eases back to
 //            her side; the bag stays on the seat
 //   2.4-3.0  she turns around (90 -> -90): she is only walking off, she has not forgotten anything yet
@@ -17,7 +18,8 @@
 //   4.3-5.0  the payoff: she shakes her head 4.35-4.95 — the bag alone on the bench and her back to it
 //   5.0-5.4  she turns back (0 -> 90)
 //   5.4-6.3  the walk back, x 0.15 -> 0.66, her left side to the bag
-//   6.3-7.0  she bends (bow 0.5) and her hand reaches the bag's front face, gripping from 6.7; she looks down at it
+//   6.3-7.0  she bends (bow 0.5) and her hand eases down over the bag from her chest, gripping from 6.7; she looks
+//            down at it
 //   7.0-7.85 she takes it with her: the hand rises to the waypoint (7.0-7.45) and on to the hug (7.45-7.85); the bag
 //            rides on the hand. From 7.0 the bag is hers again — nothing is put back
 //   7.6-8.1  she turns to the learner (90 -> 0)
@@ -25,10 +27,12 @@
 // The bag (library bag3, resting on its base) is in her left arm from 7.0 through the loop's seam to 2.1 and on the
 // seat (base at (0.66, 0.24, -0.02); the seat's top is at 0.2255) from 2.1 to 7.0. While held it is placed at the
 // palm every frame (grip + hold, the hand leading), and the held place and the keyed place blend over 0.15 s at 2.1
-// and 7.0 so nothing jumps. The palm turns from facing her (+z, at the hug) to facing the bench (-z, at the seat)
-// over the top through each travel, so the fist passes under the bag's base, never through it. The grip radius is
-// the bag's half-depth at the face the palm rests on (0.040 at the hug's back, 0.048 at the seat's front bulge),
-// so the palm lies on the face and the fist stays outside the bag the whole way round.
+// and 7.0 so nothing jumps. The wrist twists about 100 deg each way at most, so a palm that has to face the bag's far
+// side (-z, away from her body) never gets there: the twist clamps, and where it gives up the palm flips to the other
+// side of the fist in one frame and takes the bag with it. The hand therefore turns only a quarter turn — palm facing
+// her at the hug, palm DOWN over the bag at the bench — and holds it by its strap, whose loop stands 0.18u above the
+// base. The grip radius is the distance from the palm's surface to the point the hand aims at (the bag's base): 0.040
+// to the hug's back face, 0.175 up the strap to the top of the bag.
 import * as THREE from 'three';
 import { acts, timeline, inOut } from './timeline.js';
 import { actor } from './model-kit.js';
@@ -73,12 +77,11 @@ function forget(ctx, spec, stage) {
   // so every reach is a straight side-down reach, not a twist behind her back
   const who = actor('gal2', ADULT * u);
   group.add(grass, bench, bag, who.group);
-  // the hand's places (the layout's grip points, 0.045 u in front of the bag's faces) and the bag's keyed place
-  const hug = L(0.81, 0.52, 0.4), way = L(0.76, 0.56, 0.32), seat = L(0.66, 0.33, 0.06), chest = L(0.72, 0.45, 0.26);
-  // the take point: the palm rests on the keyed bag's front bulge (face at z -0.02 + 0.045), so the aim sits 0.048
-  // in front of it; the set-down point (seat) is where the bag rides on the palm before it settles onto the seat
-  const grab = L(0.66, 0.28, -0.015), onSeat = L(0.66, 0.24, -0.02);   // onSeat: the bag's base on the seat
-  const RH = 0.040 * u, RS = 0.048 * u;                 // grip radius: the palm lies on the bag's face, the fist outside
+  // the hand's places are where the BAG's base goes (the grip aims the palm 0.175 off it, palm down), so the two by
+  // the bench sit on the seat and the hand stands over them holding the strap; the bag's keyed place
+  const hug = L(0.81, 0.52, 0.4), way = L(0.76, 0.4, 0.3), seat = L(0.66, 0.24, 0), chest = L(0.72, 0.45, 0.26);
+  const grab = L(0.66, 0.24, 0), onSeat = L(0.66, 0.24, -0.02);   // onSeat: the bag's base on the seat
+  const RH = 0.040 * u, RS = 0.175 * u;                 // the grip radius: the hug's back face, then up the strap to the bag's top
   const AIM = new THREE.Vector3(), TOW = new THREE.Vector3(), LOOK = new THREE.Vector3();
   return {
     group,
@@ -95,22 +98,22 @@ function forget(ctx, spec, stage) {
       const held = v >= 7.0 || v <= 2.1;
       const bh = held ? (v <= 2.1 ? 1 : between(v, 7.0, 7.15)) : 1 - between(v, 2.1, 2.25);
       // the hand's path: the layout's reach points, eased; while held the hand leads the bag and the bag rides on
-      // the palm. The palm turns from facing her (+z, at the hug) to facing the bench (-z, at the seat) through
-      // each travel (over the top), so the fist passes under the bag's base, never through it
-      const T = timeline(v, { s1: [0.9, 0.4], s2: [1.3, 0.4], s3: [2.1, 0.5], s5: [7.0, 0.45], s6: [7.45, 0.4],
-        flip: [0.9, 0.8], back: [7.0, 0.85] });
-      // the hand's path, piecewise so the lift starts at the grab point (not the set-down point): hug -> way -> seat
-      // (set down), seat -> chest (let go), grab (reach and take), grab -> way -> hug (lift into the arms)
+      // the palm
+      const T = timeline(v, { s1: [0.9, 0.4], s2: [1.3, 0.4], s3: [2.1, 0.5], s4: [6.3, 0.4], s5: [7.0, 0.45], s6: [7.45, 0.4] });
+      // the hand's path, piecewise: hug -> way -> seat (set down), seat -> chest (let go), chest -> grab (reach and
+      // take, eased so the fist comes down over the bag instead of through it), grab -> way -> hug (lift into arms)
       if (v <= 0.9) AIM.copy(hug);
       else if (v <= 1.3) AIM.copy(hug).lerp(way, T.s1);
       else if (v <= 2.1) AIM.copy(way).lerp(seat, T.s2);
       else if (v < 6.3) AIM.copy(seat).lerp(chest, T.s3);
-      else if (v < 7.0) AIM.copy(grab);
+      else if (v < 7.0) AIM.copy(chest).lerp(grab, T.s4);
       else if (v <= 7.45) AIM.copy(grab).lerp(way, T.s5);
       else AIM.copy(way).lerp(hug, T.s6);
-      const p = Math.min(1, Math.max(0, T.flip - T.back));         // 0: the palm faces her, 1: the bench
-      TOW.set(0, Math.sin(Math.PI * p), Math.cos(Math.PI * p));
-      const r = RH + (RS - RH) * p;                                // the palm rests on the hug's back, then the seat's front
+      // the palm turns over twice: to face down over the bag for the set-down (0.9-1.7) and again for the reach
+      // (6.0-6.4), and back to facing her while she lets go (2.2-2.6) and lifts the bag into her arms (7.45-7.85)
+      const p = Math.min(1, inOut(v, 0.9, 0.8, 2.2, 0.4) + inOut(v, 6.0, 0.4, 7.45, 0.4));
+      TOW.set(0, -Math.sin(Math.PI * 0.5 * p), Math.cos(Math.PI * 0.5 * p));
+      const r = RH + (RS - RH) * p;                                // the palm rests on the hug's back, then on the bag's top
       // she lives while she acts: the two bows to the bag, the head shake at the payoff (4.35-4.95), and her looks
       // at the bag as she takes it (6.7-7.0) and in her arms (8.4-9.1, the `looks` goal)
       // the second bow eases out by 7.3 so her head is up before the bag's strap rises past it (7.35-7.45)
