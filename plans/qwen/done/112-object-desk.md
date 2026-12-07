@@ -14,9 +14,13 @@
   centred on the block's front face at x 0.133u, y 0.306u. Brass 0xe0b13a.
 
 ## Where I left the plan, and why
-Nowhere. Geometry edits: one round. First build measured the knob at 0.4% of the card-view pixels (~3 px at the
-96 px seat width); the tell question names the knob, so I grew it from 0.020u to 0.026u across (still small, ~2.6 cm
-real). Brass share 0.4% -> 0.6%. Everything else passed on the first build.
+Nowhere. Geometry edits: two rounds. Round 1: the knob grew from 0.020u to 0.026u across (still small, ~2.6 cm real;
+0.4% -> 0.6% of pixels). Round 2 (this one, watcher): a fresh model described the drawer front as "soft and bulging
+like a pillow instead of a flat rigid wooden front" — the block was one `G.slab(roundRect, bD, 0.15)`, whose bevel
+(0.044u thick over 38% of the block's height, front inset ~0.02u) rounded the whole front soft. Fixed: the carcass is
+now a rigid `G.box`, and the drawer front is a separate flat thin panel (`G.slab` of a near-square-cornered
+roundRect, 0.006u thick, bevel 0.1) standing a hair proud of the box in the lighter leg wood, knob on the panel face.
+As a picture-book desk draws it: crisp box with a flat panel front. Everything else passed on both builds.
 
 ## Checks
 `node --check src/effects/pieces/objects/desk.js` — silent.
@@ -24,18 +28,18 @@ real). Brass share 0.4% -> 0.6%. Everything else passed on the first build.
 `node scripts/object-verify.mjs "plans/qwen/queue/112-object-desk.md"` (final, plain state; the task has no Opts):
 
 ```
-## Object desk: length 0.583u (x), height 0.382u (y), depth 0.324u (z); 1 mesh (draw calls), 1156 triangles; about 96 px wide at the learner's seat
-Colours as the card shows it (share of the object's pixels, drawn flat): #cc9966 36.8%, #666633 36.5%, #996633 26.1%, #cc9933 0.6%
-Colours from the back: #666633 38.7%, #cc9966 35.2%, #996633 26.1%
+## Object desk: length 0.583u (x), height 0.382u (y), depth 0.33u (z); 1 mesh (draw calls), 1176 triangles; about 97 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #cc9966 61.4%, #996633 24.8%, #666633 13.1%, #cc9933 0.6%
+Colours from the back: #666633 41.4%, #cc9966 34.1%, #996633 24.4%
 
   PASS has something to see: 1 meshes
   PASS length about 0.583u: 0.583u
   PASS height about 0.382u: 0.382u
-  PASS depth about 0.318u: 0.324u
+  PASS depth about 0.318u: 0.33u
   PASS rests on y = 0: bottom at 0u
   PASS centred on its origin (x and z): middle at x 0u, z 0.003u
   PASS draw calls at most 3: 1
-  PASS triangles at most 8000: 1156
+  PASS triangles at most 8000: 1176
   PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 36.5%
 VERIFY COMPLETE: geometry passed
 ```
@@ -43,15 +47,14 @@ VERIFY COMPLETE: geometry passed
 `npm test` — ends `recipe check ok` (855 cards, 0 pairs >= 0.72).
 
 ## What I see in the views (.cache/object/desk/views.png, opened after the last edit)
-- **as the card shows it:** flat top on legs, drawer block under the right half with a visible brass knob, open left
-  half — the tell reads.
-- **three-quarter:** top, drawer block and knob all show; legs clear of the block.
-- **side:** top slab, front and back legs, the deep drawer block in profile; the knob pokes out edge-on at the front.
-- **back:** mirror of the card view, the block's plain back (as a real pedestal drawer is).
+- **as the card shows it:** flat top on legs, drawer block under the right half — now a flat crisp panel front (light
+  wood) framed by the dark carcass edge, with the brass knob on the panel; open left half. The tell reads and the
+  front no longer looks soft.
+- **three-quarter:** top, block and panel front all show, panel proud of the box; legs clear of the block.
+- **side:** top slab, front and back legs, the deep box carcass in profile; the knob pokes out edge-on at the front.
+- **back:** mirror of the card view, the carcass's plain back (as a real pedestal drawer is).
 - **from above:** the top's surface with the block tucked under the right half.
 
 ## What still looks wrong
 - The knob is a flat-ish dot at seat scale (0.6% of pixels); it reads in the verify pictures but a very small seat
-  render may only show the drawer block, not the knob itself.
-- The drawer block's colour (#666633 quantised) is close in green/blue to the top's (#996633); they separate mostly
-  by the red channel. Fine at card scale, but the block/top edge could blur in a dark scene.
+  render may only show the drawer panel, not the knob itself.
