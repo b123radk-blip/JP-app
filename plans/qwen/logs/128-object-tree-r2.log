@@ -1,0 +1,12 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.4 min
+
+Done. Summary of the round:
+
+**Fault:** the fresh model described the tree as "brown stick trunk with a clump of green ball foliage" and missed the brief's two short branches — the old branches ran up-and-out at the trunk top with tips only reaching x ±0.35u, entirely buried inside the crown's side balls (edge at ±1.37u).
+
+**Fix** (`src/effects/pieces/objects/tree.js` only; no angles file needed — the branches now read from the card view itself): rerouted the branches the way a picture-book tree draws them — bare stubs reaching out from the trunk just *under* the foliage. They now run ~22° above horizontal from y 1.14u to tips at (±0.60u, 1.36u), inside the empty band between the trunk and the crown's underside (the bottom ball only covers x within ±0.52u low down, and the side balls' undersides sit higher at those x). Tips clear the side-ball surface, so both stubs stay visible in the card, three-quarter and back views; the side view shows one foreshortened stub under the crown, as a real tree would.
+
+**Checks:** `object-verify` all PASS (1 mesh, 2592 tris, 2.74 × 3.13 × 2.58u, three colours, second 18.2%). Opened `.cache/object/tree/views.png`: the two brown stubs read under the green mass in every turning view.
+
+**Report** updated in `plans/qwen/done/128-object-tree.md` (round log + new numbers), committed as `5b3976e5`, not pushed. For the user to check on the next watcher pass: whether a fresh model now names the branches.
