@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.0 min
+
+Done. Summary of round 2 for task 125 (bus3):
+
+**The fault:** round 1's wrap-around windscreen was a thin cylinder band only ~0.35 u wide at the dead centre of the flat nose; from every angle in the five views it was hidden, so the fresh model saw "the front is blank red" and failed the describe check.
+
+**The fix** (only `src/effects/pieces/objects/bus3.js`): rebuilt the front the way a picture book draws it —
+- a dark trim frame nearly as wide as the bus on the front face,
+- one **big pale-blue windscreen** (1.04 × 0.60 u) standing proud of it,
+- the glass **wrapping round both front corners** onto the sides (`P.mirror`), so the band runs side → corner → front → corner → side,
+- the yellow sign widened into a proper destination-sign box over the windscreen (it was a "tiny nub"), plus two headlights and two tail lights (round 1's tail-light slabs were extruded the wrong axis).
+
+**Checks:** `object-verify` passes everything — 5.85 × 1.56 × 1.411 u, 3 draw calls, 6262 triangles, second colour 26.2%. The card view now shows the pale wrap band and sign at the nose; an extra front check (`--yaw 270`) shows one large windscreen filling the front (29.4% glass). Views inspected after each change.
+
+Report updated at `plans/qwen/done/125-object-bus3.md`, committed as `2ff5a405` (not pushed). No `bus3-angles.json` was needed — the fault showed in the standard views, not a turning-view one.
