@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 10.2 min
+
+Round 2 is done and committed (not pushed).
+
+**The snap, and what fixed it** — measured before changing anything: `measure` at 0.03 s steps showed the bag's 0.19u one-frame jump is the grip's **wrist twist running out of range**. `model-kit.js` clamps the forearm+wrist turn to about 100° each way, but round 1 drove the palm through a half turn (facing her `+z` → facing the bench `-z`). Past the clamp the palm stops following, and where it comes back the palm flips to the other side of the fist in one frame — and `hold()` hangs the bag off the palm, so the bag went with it. Twice: t+1.53 and t+7.2.
+
+In `src/effects/vignettes/q-forget.js` (the plan's one file):
+- `TOW.set(0, -Math.sin(Math.PI * 0.5 * p), Math.cos(Math.PI * 0.5 * p))` — the palm turns only a **quarter** turn (facing her → facing down), so the twist never clamps;
+- `p` driven by its own beats (`inOut(v, 0.9, 0.8, 2.2, 0.4) + inOut(v, 6.0, 0.4, 7.45, 0.4)`), the crossing `flip`/`back` beats dropped;
+- with the palm down the hand aims above the bag: `RS 0.048 → 0.175` (up the strap to the top of the bag), `way`/`seat`/`grab` moved with it, `RH` and `onSeat` untouched;
+- the take-up eases (`s4: [6.3, 0.4]`, `chest → grab`) instead of stepping 0.33u at 6.3;
+- the beat comment and the three stale palm comments rewritten to match.
+
+**Checks** — `node --check` clean, `scene-lint` 0/0, `npm test` (90 pass / 0 fail, content + recipe ok), `check-piece-costs` `741 recipes, 0 cost mismatches`, `motion` `Snaps: none` + `Motion goals: 6 of 6 PASS`, and `check_goals`: **27 of 27 PASS**, no faults over the loop. The full inspect (`plans/qwen/renders/140-wasureru`) says `9 of 9 PASS`, `no measured faults at any moment`, `Bodies passing into things: none`. Close-ups confirm the hand now holds the bag **by its strap** at both the set-down and the take-up, with the bag resting on the seat — a small deviation from the plan's front-face grip points, explained in the report (that palm direction is what caused the snap).
+
+Commits: `c809263f Qwen: 140b-wasureru-build round 2`, `d780c57e Qwen report: 140b-wasureru-build.md`.
