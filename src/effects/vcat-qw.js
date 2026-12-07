@@ -47,7 +47,8 @@ export const QW = {
   // pdc() has no shiba (6): the man 6, the dog 6, the wall, the step and the stand 1 each, the umbrella 3
   'q-put-down3': VM(pdc('guy2', 'shiba') + 12, '置く (guy2, shiba): a man at the entryway lifts his closed umbrella out of its round stand by the wooden step by its gold hooked handle, holds it out and looks it over while the house dog hops over to watch, then puts it back tip-down in the stand and lets go — it stays standing there', ['guy2', 'shiba']),
   'q-sleep': VM(pdc('guy2') + 1 + 2 + 4, '寝る (guy2): a man lies in his bed on his side, head on the pillow, face to the learner; he gives one last big yawn (hand to his mouth), settles, then Z letters pop up one by one above his head and drift away as he nuzzles into the pillow and lies still breathing; slippers stand by the bed', ['guy2']),
-  'q-take-off': VM(1, '(a stub until Qwen builds it from its plan 137; the builder writes the real line)', []),
+  // the man (pdc) and the straw hat: one merged mesh of its brim, crown and band
+  'q-take-off': VM(pdc('guy2') + 1, '脱ぐ (guy2): a man on a hot day lifts the big straw sun hat off his head with one hand — his bare head shows — and fans himself with it twice before he sets it back on', ['guy2']),
   // bag3 3 dc; the door, the knob, the wall and the light 1 each (pdc() has no bag3: its 3 are the explicit ones)
   'q-go-out': VM(pdc('gal2') + 3 + 4, '出かける (gal2): a morning at the front door — a woman with a handbag turns the knob, the door swings open into the warm light, she waves once and walks out through the doorway; the door shuts and she is back before it', ['gal2']),
   // pdc() has no shiba (6), bench (1) or potted-flower (1): the woman 6, the dog 6, the bench and the pot 1 each,
