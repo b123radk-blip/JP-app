@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.8 min
+
+Done (committed, not pushed).
+
+**The fault:** the shade was a tall narrow cone (mouth r 0.034, 0.070 deep, closing to r 0.0105) — depth/mouth-radius 1.8, a party hat's proportion. And the "bent" arm was nearly straight (3° back, then 25° forward).
+
+**What I changed in `src/effects/pieces/objects/desk-lamp.js`:**
+- **Shade → wide and shallow**, as a picture book draws a real lamp: mouth r 0.044, only 0.0545 deep, closing to a small flat cap (depth = 1.24 × mouth radius), still tilted 40° from vertical so the wide end faces down-forward toward +x, mouth centre (0.030, 0.178).
+- **Arm → a real elbow:** lower piece leans 11° back from the base to a grey joint ball at (-0.045, 0.118) (half the height), upper piece 22° forward to the shade's cap — a 33° bend that reads in the 33 px card view.
+
+**Checks** (`node scripts/object-verify.mjs`, `npm test`): all PASS — length 0.133u (target 0.133), height 0.227u (0.239, -5%), depth 0.094u (-11%), 2 of 3 draw calls, 1424 tris, 5 colours with the second at 30.5%; `npm test` 87 pass / 0 fail, content and recipe checks ok.
+
+**Views** (`.cache/object/desk-lamp/views.png`, plus a `--show 4` copy in `desk-lamp-zoom/`): the card view is now a wide shallow red cone hanging down-forward off a visibly bent silver arm over a dark round base with the pale bulb in the mouth — no more hat. Side/back/from-above are unbroken.
+
+No `plans/qwen/objects/out/desk-lamp-angles.json` was needed (both probes still answer from the card view; the mouth plane is edge-on to a level camera, noted in the report).
+
+What I can't check from here: how the anonymous fresh model describes it now, and how the object looks beside a person in a real scene.
