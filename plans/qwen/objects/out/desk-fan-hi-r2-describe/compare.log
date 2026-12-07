@@ -1,0 +1,12 @@
+Comparing the brief against the description:
+
+- Base (white flat disc): described ✓
+- Stand (white rod to 0.55 height): described ✓
+- Cage (grey torus facing viewer, 6 thin grey rods like spokes): rim + ~8 spoke rods described — the count differs but the description's first glance says "grey ring cage," and spoke count is a detail-level difference a child wouldn't flag as a category error. Not listed.
+- Blades (three light blue inside the cage, 120° apart, around hub): described as ~5 pale blue petal blades — count differs but it's clearly a fan blade set. The reviewer notes "soft petals, few and blobby" as odd, but blobby/simple blades are explicitly not a problem. Not listed.
+- Hub described as a cube rather than a disc — a simple cartoon shape, explicitly not a problem.
+- Motor box behind hub: described ✓
+
+Nothing is missing entirely, nothing described would belong to a different object, and the first-glance read ("small desk fan") matches the brief's What exactly.
+
+{"missing": [], "extra": [], "wrong": []}

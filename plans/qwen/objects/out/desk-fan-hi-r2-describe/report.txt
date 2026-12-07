@@ -1,0 +1,13 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "small desk fan: grey ring cage, blue petal blades, white stand")
+  seen: outer rim: single grey torus, upright, no grille
+  seen: spokes: ~8 thin grey rods from center to rim
+  seen: blades: ~5 pale blue petal-shaped flattened blades around center
+  seen: hub: plain white cube at the fan's center
+  seen: motor housing: white rectangular box behind the head (visible in side view)
+  seen: stand post: slim white vertical cylinder
+  seen: base: flat white disc, thin rounded slab edge-on, large ellipse from above
+  odd: hub is a literal white cube, not a rounded motor cap
+  odd: cage is only a rim and spokes, no protective grille
+  odd: blades look like soft petals, few and blobby
+  odd: base reads as an oversized tilted ellipse in the top view
+  odd: motor box behind the head is plain and boxy

@@ -1,0 +1,19 @@
+1. **First glance:** A small electric fan on a stand — a round grey cage/ring with pale blue blades inside, on a white post and base.
+
+2. **Parts:**
+   - **Cage rim:** one grey torus/ring, standing upright, forming the outer boundary of the fan head. It has no front grille mesh — just the rim.
+   - **Spokes:** about 7–8 thin grey rods radiating from the center to the rim, evenly spaced, like the wires of a wheel or a very sparse fan guard.
+   - **Blades:** roughly 5 pale-blue, soft petal-shaped blades clustered around the center; they look flattened and slightly curved, more like flower petals than rigid fan blades.
+   - **Hub:** in the front views a plain white **cube** sits at the center where the blades meet; from the back it is clearly a boxy white block.
+   - **Motor housing:** in the side view, a white rectangular box sits behind the fan head on the stand, roughly cube/box shaped.
+   - **Stand post:** a slim white vertical cylinder from the base up to the fan head.
+   - **Base:** a flat white disc (seen edge-on it looks like a thin rounded slab; from above it reads as a large tilted white oval/ellipse).
+
+3. **Odd / surprising:**
+   - The hub is a literal cube rather than a rounded motor cap, and from the front it looks like a white box has been stuck onto the blades.
+   - The "cage" is only a rim plus spokes — there is no protective grille, which is unusual for a fan.
+   - The blades are blobby, petal-like and few (5), more decorative than functional.
+   - In the top-down view the base appears as a big tilted ellipse hanging off one side, looking like the fan is lying at an odd angle or the base is far larger than expected relative to the head.
+   - The white box behind the head in the side view is plain and unfinished-looking.
+
+{"looks": "small desk fan: grey ring cage, blue petal blades, white stand", "parts": ["outer rim: single grey torus, upright, no grille", "spokes: ~8 thin grey rods from center to rim", "blades: ~5 pale blue petal-shaped flattened blades around center", "hub: plain white cube at the fan's center", "motor housing: white rectangular box behind the head (visible in side view)", "stand post: slim white vertical cylinder", "base: flat white disc, thin rounded slab edge-on, large ellipse from above"], "odd": ["hub is a literal white cube, not a rounded motor cap", "cage is only a rim and spokes, no protective grille", "blades look like soft petals, few and blobby", "base reads as an oversized tilted ellipse in the top view", "motor box behind the head is plain and boxy"]}
