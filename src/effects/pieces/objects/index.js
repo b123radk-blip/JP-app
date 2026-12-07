@@ -62,3 +62,4 @@ import obj_tree_lo from './tree-lo.js'; OBJECTS['tree-lo'] = obj_tree_lo;
 import obj_watering_can_lo from './watering-can-lo.js'; OBJECTS['watering-can-lo'] = obj_watering_can_lo;
 import obj_watering_can_hi from './watering-can-hi.js'; OBJECTS['watering-can-hi'] = obj_watering_can_hi;
 import obj_step_ladder_lo from './step-ladder-lo.js'; OBJECTS['step-ladder-lo'] = obj_step_ladder_lo;
+import obj_step_ladder_hi from './step-ladder-hi.js'; OBJECTS['step-ladder-hi'] = obj_step_ladder_hi;
