@@ -1,0 +1,19 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.2 min
+
+Done. Only the two intended files were committed (the rest were just line-ending warnings).
+
+## What I did
+
+The watcher's fresh-model description found one feature a real pinwheel lacks: the **white/silver ring bezel around the hub**. Read as a picture book draws it, a real garden pinwheel's hub is just where the four paper blades are pinned — a plain round centre, no bezel ring.
+
+**Fix** in `src/effects/pieces/objects/pinwheel.js`:
+- Deleted the white `G.torus(...)` ring part that stood round the hub's edge on the +z face.
+- Removed the now-unused `WHITE` colour.
+- The hub is now a plain red disc with only the small pale head-pin at its centre (a real pinwheel feature).
+
+**Checks** (`node scripts/object-verify.mjs`): all geometry still PASS. The ring's removal dropped triangles 2968 → 2168; the #ffffff share (was 8.3%) is gone and the hub's red (#cc3333) rose to 9.7%. No specified dimension changed (still 0.348 × 0.834 × 0.091u, 2 draw calls). The five views now show a plain red hub with a small pin, no bezel.
+
+Report updated at `plans/qwen/done/150b-fuku-build-obj-pinwheel.md` (Round 3) and committed (not pushed).
+
+One thing flagged for you/the watcher: the small pale pin at the hub's centre is a genuine pinwheel feature, so it should read as the pin — but if a fresh model still reads that little white centre dot as odd, the next lever would be to colour it wood/pale-red rather than white. I left it white for now since it's what a real head-pin looks like.
