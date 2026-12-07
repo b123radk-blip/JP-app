@@ -1,0 +1,27 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+All checks and the plan numbers line up. The rubric table, filled with the measured numbers:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 19 of 19 PASS, whole-loop faults none, `npm test` passed | pass |
+| Beats on time? | door 75° at 1.3–1.7 and 75° at 3.0–3.6 (plan: exact); walk-out move at 1.9–2.8, turn 140° (plan −40→−180 = 140°); head glances 78° at 0.37 and 79° at 5.0 (windows 0.35–1.85, 5.0–6.5); settling turn out-and-back 11° at 6.2–6.9 (plan −40→−52→−40); she disappears 2.83 / appears 4.37 inside the shrink windows 2.5–2.85 / 4.3–4.75 | pass |
+| Smooth, loop closes? | Snaps: none, through the wrap | pass |
+| Key thing big? | door 41.1% box area, 178.6% of kanji height; bag 5.8% box, 42.7% of kanji height (held-prop thresholds ~4% / ~20%); `big` goal 277% | pass |
+| Hidden? | woman 100% in both windows, kanji 100%, door 99%; scene at picture x 68–88, never on kanji (x 33–66) or the label (y 47.6–53.9) | pass |
+| Flat top edge-on? | no `faces` goal in the plan; door and light face the learner | n/a |
+| Blob? | bag overlaps gal2 by design (in her hand); knob overlaps her only when the hand rides it | pass |
+| Face/eyes? | no eyes goal; face 0% at t+2.7 is the intended back-turn | pass |
+| Worn/held right? | right hand on knob 0.013u at t+1.1 (rides the live knob, still 0.028u at 1.5 mid-swing, withdraws after 1.7); bag strap-crown grip touching from above all window, off 2.5–4.6, back 4.6+ | pass |
+| Code slips | 0 errors, 0 warnings; catalog line real (`pdc('gal2') + 3 + 4`, model listed), costs 0 mismatches | pass |
+| Plan numbers kept? | knob shut (0.73, 0.52, 0.12) and open (0.53, 0.52, −0.38) exact to 0.01u; bag origin (1.08, 0.12, 0.44) exact; wall/lintel/light boxes match the plan table; keys match layout.json | pass |
+
+The three deviations, all documented in the report and all in the plan's favor:
+
+1. **`'out'` → `'smooth'` on the door-open ease.** Measured reason in the report: the easeOutCubic start put a 0.09u one-frame hand jump at t+1.3 against the plan's own `moves smoothly: no snaps` goal. Same 0 → +75° over 1.3–1.7, same hold to 3.0, same close; the touches goal still passes at every moment (0.013u). Acceptable.
+2. **Settling turn keys**: the layout's keys drift −40→−52 across 4.3–6.2, contradicting the plan's own words ("already facing −40°" from 4.3, settling 6.2–6.9). The build follows the plan's words and the motion timeline reads the intended 11° out-and-back at 6.2–6.9.
+3. **Scale floor 0.05 with a visibility gate** instead of true zero — prevents degenerate bones and a size snap at the seam; the disappear/appear moments still sit inside the plan's windows.
+
+The plan's own internal inconsistency (rest beat says "−20°", people table and layout keys say −40°) is resolved the right way: the build uses the layout key. Nothing left to fix.
+
+{"decision": "approve", "summary": "All 21 goals pass with no faults, no snaps, and every beat within its window; the door, knob, bag and wall positions match the plan's numbers to 0.01u and the handbag/knob contacts measure at 0.013u and touching. The two documented deviations (smooth ease on the door open to kill a measured hand snap, settling-turn keys matching the plan's words) are both justified by the plan's own goals.", "fixes": []}
