@@ -76,3 +76,35 @@ picture question: ## Picture questions: 3 of 3 PASS (the word hidden; a model th
   FAIL has what a real one doesn't: a pattern of wavy grooves across the top that reads as a face or waves instead of a single fold crease
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "a squat pale-yellow cushion or cloth-draped bundle with a dark band around its middle")
+## Round 3: Qwen fixes the polish-cloth
+pi (basalt): timed out after 15.0 min.
+```
+## Object polish-cloth: length 0.062u (x), height 0.022u (y), depth 0.058u (z); 1 mesh (draw calls), 7200 triangles; about 62 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #ffcc66 67%, #cc9966 29.7%, #ffcc99 3.4%
+Colours from the back: #ffcc66 68.4%, #cc9966 27.6%, #ffcc99 4.1%
+
+  PASS has something to see: 1 meshes
+  PASS length about 0.069u: 0.062u
+  PASS height about 0.026u: 0.022u
+  PASS depth about 0.069u: 0.058u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS draw calls at most 2: 1
+  PASS triangles at most 8000: 7200
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 29.7%
+
+Pictures: .cache/object/polish-cloth/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 1 of 3 PASS (the word hidden; a model that sees only the picture)
+  FAIL reads as a cloth: asked "What is this object?" with the word hidden, the model said "a sponge" (A yellow rectangular block with a lumpy, uneven top and slight squashing between frames, matching a sponge rather than any soft or draped object.); then "a sponge" (It is a flat yellow rectangular slab with a soft dented top, the classic shape and color of a kitchen sponge.); wanted "a cloth" (look at plans/qwen/objects/out/polish-cloth-r3-view1/probe-1.png: make the cloth unmistakable from the learner's seat: its outline, its size, what it does, then run probe again)
+  FAIL the drooping corners show: asked "Can you see soft cloth corners hanging over the edges of the pad?" with the word hidden, the model said "yes" (The pad's edges are irregular and folded, with soft corner flaps visibly hanging over the front and side rims rather than flat cut edges.); then "unclear: I cannot tell from the picture" (The pad is rendered small and blurry, and its edges show no distinguishable cloth corners hanging over — only a smooth, indistinct slab shape.); wanted "yes" (look at plans/qwen/objects/out/polish-cloth-r3-view1/probe-2.png: at the learner's seat this does not show (the drooping corners show): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
+  PASS the crease shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/polish-cloth-r3-view1/probe-3.png)
+```
+picture question: ## Picture questions: 1 of 3 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Picture questions: 0 of 1 PASS (the word hidden; a model that sees only the picture)
+  FAIL the drooping corners show: asked "Can you see soft cloth corners hanging over the edges of the pad?" with the word hidden, the model said "yes" (The cloth cover over the pad ends in drooping flaps that hang over the left and right edges, with visible folds and shadows beneath them.); then "no" (The pad's sides are straight squared edges with a flat flap lying on top; no cloth is draped or hanging over any edge.); wanted "yes" (look at plans/qwen/objects/out/polish-cloth-r3-zoom-2/probe-1.png: at the learner's seat this does not show (the drooping corners show): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
+```
+close-up (2x) of "the drooping corners show": unconfirmed from this direction
