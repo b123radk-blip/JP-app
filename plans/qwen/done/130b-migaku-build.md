@@ -100,3 +100,49 @@ The last whole-loop inspection was `check_goals` (scan every 0.5 s from t+0 to t
   frame and the loop's end meets its start; nothing is left.
 
 So there are no POSSIBLE FAULTS to explain: the loop is clean from the first frame to the wrap.
+## Round 2
+
+The watcher's round-1 report had one FAIL: the picture question "what she holds reads as a shoe" — the probe model
+answered "a book" / "unclear". The seat numbers say why: at 0.9 scale the shoe showed at 6.2 x 3.3 picture units and
+overlapped gal2 84% — a small dark blob against her dark clothes, with no readable outline. The fix (one file,
+`src/effects/vignettes/q-polish3.js`, sizes and keys the plan's Code section lets me tune):
+
+- **The shoe is bigger**: `OBJECTS['shoe3'](u * 0.9)` -> `u * 1.2` (0.40 x 0.17 x 0.15 u; the `big` goal went from
+  11-14% to 17-18% of the kanji, still passing). Its keys moved with it: bottom middle (0.75, 0.44, 0.16) ->
+  (0.78, 0.45, 0.145), the shine flat/tilt and the glances re-centred on the new top, the sparkles ride at x 0.78.
+- **The cross's keys follow the bigger shoe's front-top edge**: rubbing x base 0.60 -> 0.62 (the six 0.08 u legs and
+  the show ride are unchanged), y 0.55 -> 0.60 (bottom on the new edge), z 0.245 -> 0.25.
+- **The right hand presses the cloth from above** (`who.grip('R', ...)` with `toward` DOWN at the cross's middle,
+  y 0.615) instead of gripping from the shoe's front side. This was forced by a fault the bigger shoe made: with the
+  front-side grip the fist and the right forearm sat inside the shoe's heel ("model gal2 PASSES INTO mesh shoe" at
+  t+1.5-6.5, tried twice — moving the shoe back in z alone left 5-8 skin points of LowerArmR inside at t+1.5/2.5/3.5).
+  From above, the hand pushes the cloth down onto the edge — still a rub with the cloth in the hand (the touch goal
+  passes, 28 of 475 skin points within 0.01 u) — and nothing passes into the shoe at any moment.
+- The file's beat comment was updated with the new keys and the two reasons (probe size, grip from above).
+
+Checks after the change (real lines):
+
+- `node --check src/effects/vignettes/q-polish3.js`: prints nothing.
+- `npm test`: `pass 89 / fail 0`, `recipe check ok`, `0 pair(s) at or above 0.72`.
+- `node scripts/check-piece-costs.mjs vignette "^q-polish3$"`: `736 recipes, 0 cost mismatches`.
+- `check_goals` (goals `plans/qwen/goals/130b-migaku-build.json`, loop 7): `## All checks: 20 of 20 PASS (with motion,
+  seat and code checks)`; whole loop: `no measured faults at any moment`; Snaps: `none: everything moves smoothly,
+  through the wrap and the strokes finishing`. Goals lines:
+  - `PASS the shoe shows big: 14 moments, e.g. t+0: shows 18% as big as the kanji (needs >= 8)`
+  - `PASS the learner sees the woman: 14 moments, e.g. t+0: 94% visible (needs >= 85)`
+  - `PASS the learner sees the kanji: 14 moments, e.g. t+0: 100% visible (needs >= 95)`
+  - `PASS the shoe shines: a bright streak lands on its top (t+4.5 to t+5.9): 3 moments, e.g. t+4.5: 0u apart (needs <= 0.08)`
+  - `PASS gold sparkles pop over the shiny shoe (t+4.6 to t+5.9): 2 moments, e.g. t+5: 0.1u apart (needs <= 0.3)`
+  - `PASS the shoe's shiny top faces the learner (t+5.1 to t+5.9): 1 moments, e.g. t+5.5: its top is turned 25 degrees toward you (needs >= 15)`
+  - `PASS nothing passes through the woman (hands on the shoe and cloth, never in them): 14 moments, e.g. t+0: nothing passes into it`
+  - `PASS her left hand holds the shoe while she rubs (t+0.4 to t+4.4): 22 moments, e.g. t+0.4: touching (132 of 475 skin points within 0.01u)`
+  - `PASS her right hand holds the cloth while it rubs (t+1.2 to t+3.9): 15 moments, e.g. t+1.2: touching (28 of 475 skin points within 0.01u)`
+  - motion `11 of 11 PASS`, seat `2 of 2 PASS`, code check `0 errors, 0 warnings`.
+- `node scripts/probe.mjs w1523940 --goals ... --model basalt`: `## Picture questions: 2 of 2 PASS` —
+  `PASS what she holds reads as a shoe: answered "a shoe" all 2 times, choices shuffled` (the round-1 FAIL is gone);
+  the payoff still answers "the shoe gets shiny and gold sparkles pop over it" all 2 times.
+- `node scripts/motion.mjs w1523940 --goals ...`: `## Motion goals: 11 of 11 PASS`, Snaps `none`.
+- `node scripts/orbit.mjs w1523940 --out plans/qwen/renders/130b-migaku-build.jpg` and
+  `node scripts/inspect.mjs w1523940 --times 2.5,5.2 --goals ...`: no measured faults; the learner's seat at t+2.5
+  shows the lace-up shoe (cream toe cap, laces) held at her waist with the yellow cloth pressed on its edge, and at
+  t+5.2 the tipped shining shoe with the white streak and a gold sparkle. Shoe 17-21% as big as the kanji, 99% visible.
