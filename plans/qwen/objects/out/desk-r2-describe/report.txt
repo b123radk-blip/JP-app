@@ -1,0 +1,9 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a small brown wooden desk with one drawer")
+  seen: tabletop: wide flat rectangular slab, medium brown, on top of everything
+  seen: legs: four plain square posts, pale brown, at each corner going straight down
+  seen: drawer box: rectangular box in mid brown, hanging under the tabletop on the right half only
+  seen: drawer front: slightly lighter panel facing the front
+  seen: knob: small yellow-gold sphere centered on the drawer front
+  odd: in the side view the knob seems to stick out past the desk's edge, like a floating ball
+  odd: the drawer hangs on the side with no surrounding cabinet, and from the back it's a plain featureless box
+  odd: in the front view the drawer box appears to protrude past its front panel
