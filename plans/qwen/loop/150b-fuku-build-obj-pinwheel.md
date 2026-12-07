@@ -36,3 +36,43 @@ picture question: ## Picture questions: 1 of 3 PASS (the word hidden; a model th
   PASS the four blades and the hub show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/pinwheel-r1-zoom-2/probe-1.png)
 ```
 close-up (2x) of "the four blades and the hub show": passes at higher sampling
+## Round 2: Qwen fixes the pinwheel
+pi (basalt-low): 0 after 1.0 min.
+```
+## Object pinwheel: length 0.348u (x), height 0.834u (y), depth 0.091u (z); 2 meshes (draw calls), 2968 triangles; about 56 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #ffcc33 30.2%, #ff3333 29.5%, #cc9966 27.3%, #ffffff 8.3%, #cc3333 3.9%, #ffcccc 0.8%
+Colours from the back: #cc9966 32.6%, #ffcc33 32.4%, #ff3333 26.2%, #cc3333 8%, #ffffff 0.5%, #ffcccc 0.4%
+
+  PASS has something to see: 2 meshes
+  PASS length about 0.3u: 0.348u
+  PASS height about 0.81u: 0.834u
+  PASS depth about 0.1u: 0.091u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0.026u
+  PASS draw calls at most 4: 2
+  PASS triangles at most 8000: 2968
+  PASS colours that show (3 or more, the second at least 4% of the object): 5 colours over 1.5%, the second 29.5%
+
+Pictures: .cache/object/pinwheel/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 3 of 3 PASS (the word hidden; a model that sees only the picture)
+  PASS reads as a pinwheel: answered "a pinwheel" all 2 times, choices shuffled (plans/qwen/objects/out/pinwheel-r2-view1/probe-1.png)
+  PASS the four blades and the hub show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/pinwheel-r2-view1/probe-2.png)
+  PASS the blade colours show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/pinwheel-r2-view1/probe-3.png)
+```
+picture question: ## Picture questions: 3 of 3 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Describe it: FAIL (a fresh model described the five views without the brief: "a toy pinwheel / windmill on a stick")
+  seen: four rounded petal blades: two red (vertical) and two yellow (horizontal), glossy and flat, radiating from the centre
+  seen: central red dome hub surrounded by a white/silver ring, like a pin head
+  seen: long plain light-tan cylindrical stick running down from beneath the rotor
+  seen: edge-on side view shows the rotor is a flat disc with a small white/yellow nub near the hub
+  odd: blades are flat plates, not twisted vanes, so it could not actually spin in wind
+  odd: metal-looking white bezel around the hub is unusual for a simple pinwheel
+  odd: a small extra white/yellow piece visible only in the side view
+  odd: the stick is completely bare with no handle, point or texture
+  FAIL has what a real one doesn't: white/silver ring bezel around the hub
+```
+Describe it: FAIL (a fresh model described the five views without the brief: "a toy pinwheel / windmill on a stick")
