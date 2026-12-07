@@ -1,0 +1,25 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 9.0 min
+
+Done. Both commits are in on `claude/project-thread-qtx77d`, nothing pushed, working tree clean.
+
+## What the plan asked for, built
+
+**`src/effects/vignettes/q-put-down3.js`** (92 lines, stub replaced) — the entryway (wall, wooden step, round lathe umbrella stand), the library `umbrella` stood up out of its 55° lean and flipped tip-down per the plan's four setup lines in a `Group` named `umbrella`, `guy2` at ADULT·u and `shiba` at 0.4u, and the plan's beats exactly: two-stage reach → grip on the hooked handle → lift → hold + look + bow while the dog hops over (3.15–3.95) → lower back onto the stand's floor → turn back → let go → idle, the loop closing on the umbrella standing in its place.
+
+**`src/effects/vcat-qw.js`** — `VM(pdc('guy2','shiba') + 12, …, ['guy2','shiba'])`.
+
+## Checks (all from the final committed code)
+
+- `node --check` both files: silent. `npm test`: 89 pass / 0 fail, content + recipe ok, 0 pairs ≥ 0.72. `check-piece-costs`: `736 recipes, 0 cost mismatches`.
+- `check_goals`: **15 of 15 PASS**, Snaps **none**; the two `probe` goals are the watcher's.
+- `motion`: snaps none, and every plan beat matched (lift 0.12u ≥ 0.1, hold drift 0u, gaze 12° ≤ 30°, dog x keys, hand home at 5.8, loop closes at the start pose).
+- `seat`: hand **touching** the hook through the hold (51–97 of 475 skin points ≤ 0.01u), umbrella 55–57% of the kanji and 94–99% visible, man 96–100%, dog 100%, kanji 100%, nothing under the label.
+- Renders committed (`plans/qwen/renders/134-oku.jpg`, `…/134-oku/`) and looked at, plus four close-ups.
+
+## Two things worth your eye
+
+1. **One repair round.** A finer fault scan (`--scan 0.1`, then `0.05`) found what 0.5 s never showed: at **t+5.6** the releasing fist passed 22 skin points into the furled canopy. Fixed inside the plan's code with a third waypoint behind the bundle (`free`, 0.11u clear) and a separate `home: [5.5, 0.3]` fade — still home at 5.8; the re-scan at 0.05 is clean.
+2. **One fault left, not the scene's.** `gold mesh SUNK INTO dark mesh (−0.11u)` is the library umbrella's own coaxial parts (its J-hook tube over the shaft): I measured the ray that produces −0.114u. Fixing it means editing `objects/umbrella.js`, which the plan forbids; the object passes `object-check` on its own.
+
+The grip height is the one plan number I changed (tip + 0.41u up instead of the blockout's +0.52), because the real object's straight handle part sits at 0.347–0.432u above its tip, on the shaft axis — all explained with numbers in `plans/qwen/done/134b-oku-build.md`.
