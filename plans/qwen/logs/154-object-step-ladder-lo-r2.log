@@ -1,0 +1,10 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.2 min
+
+Done. 
+
+The watcher's complaint — a black-and-orange bar just below the top cap that read as a handle/tray — was the dark `#2b2e33` cylinder sitting under the orange top cap. A real folding step ladder has no such bar. I removed it and replaced it with a plain grey `#9aa0a8` meeting plate, so the top now reads as the orange step platform over a grey rail joint, with nothing suggesting a handle or tray.
+
+- `object-verify` still passes all geometry checks (168 triangles, 4 colours, second at 34.4%).
+- The five views confirm the side view keeps the clean upside-down V and the top reads as a platform, not a tray.
+- Report updated and committed (not pushed).
