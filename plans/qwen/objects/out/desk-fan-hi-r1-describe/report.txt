@@ -1,0 +1,12 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a small pedestal fan with petal-shaped blue blades")
+  seen: outer ring: thick greyish-tan torus forming the fan head's rim
+  seen: spokes: straight greyish-tan bars from centre to rim
+  seen: blades: four light-blue petal-shaped blades around the centre
+  seen: hub: white lumpy star-shaped centre where blades meet
+  seen: stand: slim white vertical pole below the ring
+  seen: base: flat white round disc under the pole
+  seen: motor housing: white blocky box at the ring's centre in the back view
+  odd: from above the fan looks tilted with its base as a big detached-looking ellipse
+  odd: hub is star-shaped instead of a round cap
+  odd: blades look like flower petals, so it also reads as a flower
+  FAIL has what a real one doesn't: a fourth blade: the brief specifies three blades, but the description counts four (which also makes it read partly as a flower)

@@ -1,0 +1,14 @@
+Comparing the description against the brief, part by part:
+
+- **Base**: flat white round disc under the pole — ✓ present (the "tilted, detached ellipse from above" is a viewing angle oddity, not a missing part).
+- **Stand**: slim white vertical pole — ✓ present.
+- **Cage ring + spokes**: thick grey torus with straight bars from centre to rim — ✓ present (greyish-tan vs grey is a colour nit, not to be flagged).
+- **Hub**: white star-shaped centre at the cage's middle — ✓ present, though lumpy/star-shaped rather than a clean disc; a simple-shape stylistic difference, and the observer even flags it.
+- **Motor**: white blocky box behind the ring — ✓ present.
+- **Overall glance**: "a small pedestal fan" — ✓ matches the brief's What.
+
+The one clear, countable mismatch: the brief requires **three** blades 120° apart, but the describer counted **four**. A child would notice an extra blade at a glance, and it contributes to the flower-like reading. That is an extra blade rather than a missing part or a wrong overall object.
+
+```json
+{"missing": [], "extra": ["a fourth blade: the brief specifies three blades, but the description counts four (which also makes it read partly as a flower)"], "wrong": []}
+```
