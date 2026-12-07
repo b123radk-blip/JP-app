@@ -1,0 +1,12 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.3 min
+
+Done — committed, not pushed.
+
+**The fault:** a handle straight along x is seen *end-on* in the side view (yaw 90 looks down the handle's axis), so any handle there projects to a small dark blob in the middle of the wall — and a flat, uniformly dark, straight-sided blob reads as a sticker. I first tried just making it rounder (a wire torus bow) and the side view still showed a dark rounded rectangle.
+
+**The fix** (`src/effects/pieces/objects/cooking-pot.js`, handles only): a pot's two handles sit on one diameter, so the pair is now turned **32° off x** about the pot's own axis (the second bow is the first rotated 180°, so the object stays centred and point-symmetric). What makes a loop read as a handle is seeing through it; with the pair turned, the camera is at least half face-on to a loop in *every* one of the five views (worst case 0.53 at the side view), and the bow is a round wire torus so there is no flat face anywhere. The side view now shows a dark ring with its hole at the pot's left instead of a rectangle in the middle; the card view still has a loop sticking out each side plus the knob.
+
+**Checks:** `object-verify` all PASS (length 0.171, height 0.095, depth 0.136u, 3 draw calls, 3074 tris, 4 colours, second 24.3%). I also ran the watcher's own test — `describe-object.mjs … --out plans/qwen/objects/out/cooking-pot-r3-describe` — which now says **PASS**: "a grey cooking pot with a lid and dark ring handles", nothing missing, nothing extra, nothing wrong. I looked at all five view tiles (enlarged) after each change.
+
+Report updated: `plans/qwen/done/110-object-cooking-pot.md` (round 3 section, what the fault was, why a rounder handle alone could not fix it, the remaining notes: depth 0.136 vs 0.127 inside tolerance, and the "closed rings not D-handles" oddity kept on purpose because a D-bow would end-on again). No `angles.json` written — the brief offers none and the tell passes from the card view.
