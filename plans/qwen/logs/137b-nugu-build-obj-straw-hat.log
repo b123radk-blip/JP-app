@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.4 min
+
+Done. Working tree clean, three commits, nothing pushed.
+
+**What I built** — `src/effects/pieces/objects/straw-hat.js` (only file changed): one `solidProp` mesh, 4040 triangles, 1 draw call.
+- brim: lathe disc 0.37u across, 0.02u thick, rounded edge, flat in x-z on y = 0 (`0xd9ae51`)
+- crown: straight round wall 0.20u across, 0.13u above the brim, top edge rounded to a flat top at 0.148u (`0xf2d98f`)
+- band: dark brown cloth 0.03u tall round the crown's base, standing 0.0045u out (`0x4b2f1b`)
+- weave: four coiled straw lines lying flat on the brim's top, 0.003u out (`0xb5822f`) — `G.torus` turns about z, so each is `rotateX(PI/2)` first
+
+**Checks** (last run, after the one geometry change): `VERIFY COMPLETE: geometry passed` — length 0.368u, height 0.148u, depth 0.37u, bottom 0u, centred, 1 mesh, 4040 tris, 4 colours with the second at 30.7%. `npm test`: 90 pass / 0 fail, recipe check ok.
+
+**Two things worth your eye:**
+1. The task's `Size: 0.38 0.15 0.38` / must-have numbers are about **twice** the library's real-size rule for `Real: 0.36 0.14 0.36` m (0.36 × 0.53 = 0.19u, as `sun-hat` and `rice-bowl` in `library.json` carry). I built to `Size` because object-check measures against it; noted in the report with the fix if the scene wants real size.
+2. The weave coils only read from above/three-quarter — the brim's top is edge-on in the level card view. The probe file asks no detail question, so no angles file was written; the fair-angle entry is in the report if the watcher does ask.
