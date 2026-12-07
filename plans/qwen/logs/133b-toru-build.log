@@ -1,0 +1,13 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 9.8 min
+
+Done. Both commits are on the current branch (`claude/project-thread-qtx77d`), nothing pushed, tree clean.
+
+**Build complete — `133b-toru-build` (撮る, card w1298790):**
+
+- **`src/effects/vignettes/q-photo3.js`** — the scene exactly as planned: gal + shiba on a garden wall, library `camera` (scale 1.8, yaw −31°/pitch 36° up at her eye → 0°/0° at her chest) gripped in world space with the palm on its side, library `photo1` print popping out of the camera's top, arcing over the dog and hovering beside it, white `burst` flash at the lens, all beats and the 8 s loop closing on itself.
+- **`src/effects/vcat-qw.js`** — catalog line `VM(pdc('gal') + 6 + 2 + 2 + 1 + 1, …)` (photo1 counts 2 dc, not 3 — `check-piece-costs` caught my first line).
+- **Checks:** `node --check` clean; scene-lint 0 errors 0 warnings; `npm test` 89 pass / 0 fail, content + recipe ok; `check-piece-costs` `736 recipes, 0 cost mismatches`; **20 of 20 goals PASS** (motion 11, seat 1, code check); `motion` no snaps, beats hold the plan (camera down 2.5–3.4 / up 6.8–7.7, shiba 18° at the click, print in 1.77 / out 6.8, hand raise 4.0–4.8, head dip 4.6–5.2); `seat` kanji 100%, woman 103%, print 26% of the kanji, hand-on-camera 0.004u.
+- **Renders:** orbit sheet + inspect sheets committed under `plans/qwen/renders/133b-toru-build*`.
+- **One fault left, documented for Opus** (report `plans/qwen/done/133b-toru-build.md`, commit `Qwen report: 133b-toru-build`): the library camera's own lens glass reading SUNK INTO its own barrel at t+2.5/7.7 — a rigid designed contact inside `camera.js` (untouchable), at the plan's pitch 36° (outside the plan's measured-clean 0–34°) and exactly at two beat-boundary samples; the camera's transform is identical at t+2.4 and t+2.5, and my one repair try (pitch 34°) changed nothing, so the plan's 36° stands. The close-ups show the lens seated correctly.
+- **Not verified from here:** how it reads in the headset — nobody can test that from this machine.
