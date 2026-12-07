@@ -1,0 +1,5 @@
+## Picture questions: 3 of 3 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as a guitar: answered "a guitar" all 2 times, choices shuffled (plans/qwen/objects/out/guitar-r3-view1/probe-1.png)
+  PASS the soundhole shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/guitar-r3-view1/probe-2.png)
+  PASS the strings show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/guitar-r3-view1/probe-3.png)

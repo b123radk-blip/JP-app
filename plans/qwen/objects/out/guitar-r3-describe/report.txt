@@ -1,0 +1,16 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a flat cartoon banjo or small guitar, brown with a gold rim")
+  seen: body: large brown disc with thick gold rim, dark round sound hole with inner gold ring, plus a second plain brown circle overlapping it behind
+  seen: strings: 3-4 thin white lines running from the hole far past the neck tip
+  seen: neck: long flat darker-brown plank
+  seen: tip: small dark grey featureless rectangle
+  seen: side: thin flat slab, yellow rim as separate slice, tiny white zigzag marks
+  seen: back: plain overlapping brown circles, no rim, hole or strings
+  odd: from-above view shows the decorated front face instead of a thin edge
+  odd: strings overshoot the neck tip into nothing
+  odd: body silhouette is two overlapping circles, not one guitar shape
+  odd: no frets, bridge, pegs or nut
+  FAIL looks like something else: first glance looks like a banjo rather than an acoustic guitar
+  FAIL looks like something else: strings extend past the headstock tip into empty space
+  FAIL has what a real one doesn't: thick gold rim around the body edge
+  FAIL has what a real one doesn't: gold ring inside the soundhole
+  FAIL missing: bridge under the strings on the lower body

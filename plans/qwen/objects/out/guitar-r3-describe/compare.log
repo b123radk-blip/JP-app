@@ -1,0 +1,12 @@
+Looking at the description against the brief:
+
+- **Body**: two overlapping brown discs = the figure-8, that's per brief (not a problem). Dark soundhole present. OK.
+- **Soundhole**: described. OK.
+- **Neck + headstock**: described (plank + small dark rectangle at the tip). OK.
+- **Strings**: described (thin white lines). OK.
+- **Bridge**: not mentioned at all — the description explicitly notes "no frets, bridge, pegs or nut". The brief requires a dark brown bridge box, and the describer never saw anything like it → **missing**.
+- **Gold rim / inner gold ring**: the description sees a thick gold rim around the body and a gold ring inside the soundhole. Real guitars have neither; this is what makes the first glance read as a banjo → **extra**.
+- **First glance**: "flat cartoon banjo" vs the brief's acoustic guitar — the rim is the likely culprit, but at a glance a viewer said banjo → **wrong**.
+- **Strings overshoot the neck tip into nothing**: brief says strings run to the headstock, not beyond it → **wrong**.
+
+{"missing": ["bridge under the strings on the lower body"], "extra": ["thick gold rim around the body edge", "gold ring inside the soundhole"], "wrong": ["first glance looks like a banjo rather than an acoustic guitar", "strings extend past the headstock tip into empty space"]}
