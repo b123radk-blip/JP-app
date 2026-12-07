@@ -1,0 +1,12 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.3 min
+
+Done. Summary of the round:
+
+**Fault:** the fresh describe check found the two short branches missing — their tips (≈ x ±0.60, y 1.37) were hidden inside the side crown balls (covering x 0.11–1.37, y 1.37–2.63).
+
+**Fix** in `src/effects/pieces/objects/tree-lo.js` only (no angles file needed — the branches read from the card view):
+- Branches lengthened to 1.2u, base r 0.06u, rising only 14°, so their tips (x ±1.21, y 1.59) sit clear below the green balls — a picture-book fork under the canopy.
+- Side balls lifted and shrunk (r 0.67u at ±0.70u, y 2.15) — the crown still spans the full width but its underside is now above the branches; front/back balls raised to y 2.05, centre ball to y 2.30, dark underside ball at y 1.55 (crown still from 0.35 H).
+
+**Checks:** `object-verify` passed clean (1 draw call, 2592 tris, 2.81 × 3.17 × 2.48u, 3 colours showing). Views opened: the fork is clearly visible under the crown in the card, three-quarter and back views. Report updated in `plans/qwen/done/146-object-tree-lo.md`; committed (6b611b40), not pushed.
