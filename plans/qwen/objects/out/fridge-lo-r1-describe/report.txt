@@ -1,0 +1,10 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "tall white fridge-freezer, freezer on top")
+  seen: body: tall white rectangular box, seen from front, three-quarter, side and back
+  seen: freezer door: top quarter of front, slightly grey-white, dark seam above the main door, small dark handle bar at its right edge
+  seen: fridge door: large lower door, white, thin dark handle near its top right edge
+  seen: base: dark grey/black plinth, slightly wider than the body, at the bottom
+  seen: top face: slightly darker white surface visible in three-quarter and top views
+  seen: sides/back: plain white, no details
+  odd: a bright thin strip protruding from under the base in the three-quarter view
+  odd: handles look like thin drawn lines rather than 3D bars and differ between views
+  FAIL has what a real one doesn't: a bright thin strip protruding from under the base
