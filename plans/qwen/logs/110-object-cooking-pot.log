@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.5 min
+
+Done. Summary:
+
+**Object** — `src/effects/pieces/objects/cooking-pot.js`, three draw calls:
+- **Pot**: lathe cylinder (r 0.0637u, 0.057u tall — 0.75 length across, 0.6 height), steel grey with a darker bottom band (a lathe shell a hair outside the wall, floor lifted 0.0006u to avoid z-fighting).
+- **Lid**: silver disc just wider than the pot (r 0.068), shallow dome, round black knob 0.0256u across reaching y 0.095.
+- **Handles**: two dark G.tube loops sticking out 0.02u past the wall each side, just under the rim.
+
+**Checks** — all PASS on the first build, no geometry edits needed afterward:
+- length 0.17u, height 0.095u, depth 0.136u (within 25% of 0.127u), rests on y=0, 3 draw calls, 2754 triangles, 4 colours with the second at 21.6%.
+- `npm test` ends `recipe check ok`; `node --check` clean.
+
+**Views** — the card view reads as a cooking pot (dome lid, black knob, handle out each side, dark band); the side view shows the loop edge-on as a dark bar against the wall, which is its true silhouette. One noted item in the report: depth is 0.136u vs 0.127u (the lid disc), inside tolerance — shrink to r 0.0635 if exact depth ever matters.
+
+Both commits made (not pushed): `6293362d` object, `e5abe20b` report at `plans/qwen/done/110-object-cooking-pot.md`.
