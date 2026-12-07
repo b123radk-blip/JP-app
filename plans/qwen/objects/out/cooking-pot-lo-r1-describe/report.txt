@@ -1,0 +1,9 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a grey cooking pot with a lid and dark loop handles")
+  seen: body: short wide light-grey cylinder with a darker band at its base, centred
+  seen: lid: shallow domed pale-grey disc covering the top, slight overhang
+  seen: knob: small dark sphere on the lid's centre
+  seen: handles: two dark oval loops on the left and right sides near rim height
+  seen: base band: darker grey/black ring around the bottom of the body
+  odd: knob is a bare sphere with no visible connecting stem
+  odd: handles are closed rings rather than grips, mounted a bit low on the body
+  odd: bottom band reads as a painted ring rather than a real base
