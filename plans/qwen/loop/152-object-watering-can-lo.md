@@ -91,3 +91,45 @@ picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model th
   FAIL has what a real one doesn't: an unexplained lumpy green-and-grey bump on top of the rim
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "a low-poly green watering can with a long spout")
+## Round 3: Qwen fixes the watering-can-lo
+pi (basalt-low): 0 after 1.1 min.
+```
+## Object watering-can-lo: length 0.219u (x), height 0.162u (y), depth 0.097u (z); 1 mesh (draw calls), 1176 triangles; about 53 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #339933 90%, #336633 7.9%, #999999 2.1%
+Colours from the back: #339933 89.9%, #336633 7.9%, #999999 2.2%
+
+  PASS has something to see: 1 meshes
+  PASS length about 0.239u: 0.219u
+  PASS height about 0.159u: 0.162u
+  PASS depth about 0.095u: 0.097u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x -0.01u, z 0u
+  PASS draw calls at most 3: 1
+  PASS triangles at most 8000: 1176
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 7.9%
+
+Pictures: .cache/object/watering-can-lo/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS identity: answered "a watering can" all 2 times, choices shuffled (plans/qwen/objects/out/watering-can-lo-r3-view1/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS tell: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/watering-can-lo-r3-view2/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 2)
+```
+## Describe it: PASS (a fresh model described the five views without the brief: "green watering can with shower-head spout")
+  seen: body: upright green cylinder with darker green band near the bottom, open flat top
+  seen: handle: flat arched green strap spanning the top of the body, light highlight on its crest
+  seen: spout: thin straight green tube rising diagonally from the lower side of the body
+  seen: shower head: small grey cone/dome at the spout tip
+  odd: spout attaches very low on the body, near the base
+  odd: shower head is large relative to the thin spout and looks like a nail head
+  odd: handle is flat and ribbon-like rather than round
+```
+Describe it: PASS (a fresh model described the five views without the brief: "green watering can with shower-head spout")
+## Outcome: OBJECT DONE (round 3) (4.0 min, 0 Opus calls)
