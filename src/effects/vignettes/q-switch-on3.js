@@ -34,7 +34,7 @@ function switchOn3(ctx, spec, stage) {
   const tv = new THREE.Group(); tv.name = 'tv'; tv.position.copy(L(0.29, 0.344, -0.19));   // its base plate on the desk top
   const tvOff = OBJECTS['tv2'](u * 1.2, { on: 0 }), tvOn = OBJECTS['tv2'](u * 1.2, { on: 1 });
   tvOff.name = 'tvOff'; tvOn.name = 'tvOn'; tv.add(tvOff, tvOn);
-  const flash = burst(u * 0.16, { s: 0.05 });                                        // the plan's literal numbers (see report: this measures 0.008u, a speck)
+  const flash = burst(u, { s: 0.05 });                                                // s × first argument, so ~0.05u: the plan's soft puff, not a speck
   group.add(who.group, desk, tv, flash);
   const screen = L(0.29, 0.56, -0.165), press = L(0.535, 0.42, -0.14), show = L(0.75, 0.60, 0.14);   // screen centre, the hand's aim at the button's front, the left hand's spot
   const w = new THREE.Vector3();
