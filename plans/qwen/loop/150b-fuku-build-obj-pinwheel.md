@@ -103,3 +103,4 @@ VERIFY COMPLETE: geometry passed
   PASS the blade colours show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/pinwheel-r3-view1/probe-3.png)
 ```
 picture question: ## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture) (view group 1)
+## Outcome: NOT DONE: 1 problems after 3 rounds (2.6 min, 0 Opus calls)
