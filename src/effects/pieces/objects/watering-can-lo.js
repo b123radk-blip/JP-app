@@ -14,16 +14,19 @@ export default function build(u, opts = {}) {
   tank.scale(1, 1, 0.72);   // depth 0.095u, not as wide as it is long
   const band = G.cyl(tankR + 0.002 * u, tankR + 0.002 * u, 0.012 * u, tankX, 0.03 * u, 0, 0, 0, 0, 20);
   band.scale(1, 1, 0.72);   // a darker green band near the base: a third colour that reads from every side
-  // spout: thin green tube, 0.04 of the length thick, from the tank's lower front at 40 deg up to 0.95 of the height
+  // spout: green cone tapering from the tank's lower front at 40 deg up to 0.95 of the height (a picture-book spout is a
+  // cone fatter at the tank, not a cut pipe), 0.04 of the length thick at the tank end
   const x0 = tankX + 0.06 * u, y0 = 0.042 * u, tipX = x0 + 0.130 * u, tipY = 0.95 * 0.159 * u;
-  const spout = G.poly([[x0, y0, 0], [tipX, tipY, 0]], 0.0048 * u);
-  // rose: grey trumpet on the spout's tip (a flared cone opening up-forward, perpendicular to the spout at 40 deg),
-  // with a flat grey disc across its opening so the face reads as a disc
   const az = -50 * Math.PI / 180, dx = Math.cos(40 * Math.PI / 180), dy = Math.sin(40 * Math.PI / 180);
-  const rose = G.cyl(0.005 * u, 0.0165 * u, 0.034 * u, tipX + dx * 0.017 * u, tipY + dy * 0.017 * u, 0, 0, 0, az, 18);
-  const roseFace = G.cyl(0.0165 * u, 0.0165 * u, 0.004 * u, tipX + dx * 0.034 * u, tipY + dy * 0.034 * u, 0, 0, 0, az, 18);
+  const sLen = 0.170 * u;
+  const spout = G.cyl(0.0062 * u, 0.0040 * u, sLen, x0 + dx * sLen / 2, y0 + dy * sLen / 2, 0, 0, 0, az, 12);
+  // rose: one grey trumpet (lathe) flaring from the spout tip to a flat face, closed flush at the mouth so it never
+  // reads as a cap floating off the cone
+  const rp = (r, h) => [r * u, h * u];
+  const rose = G.lathe([rp(0.0040, 0), rp(0.0055, 0.005), rp(0.013, 0.014), rp(0.0165, 0.018), rp(0.0165, 0.022), rp(0, 0.022)],
+    tipX - dx * 0.003 * u, tipY - dy * 0.003 * u, 0, 0, 0, az, 20);
   // handle: green arch over the tank's top, front edge to back edge, 0.2 of the height above the tank
   const hy = tankH, hx0 = tankX - tankR + 0.004 * u, hx1 = tankX + tankR - 0.004 * u, top = hy + 0.2 * 0.159 * u;
   const handle = G.tube([[hx0, hy - 0.004 * u, 0], [hx0 + 0.014 * u, top - 0.014 * u, 0], [tankX, top - 0.005 * u, 0], [hx1 - 0.014 * u, top - 0.014 * u, 0], [hx1, hy - 0.004 * u, 0]], 0.006 * u);
-  return solidProp([[tank, GREEN], [band, 0x256e33], [spout, GREEN], [rose, GREY], [roseFace, GREY], [handle, GREEN]]);
+  return solidProp([[tank, GREEN], [band, 0x256e33], [spout, GREEN], [rose, GREY], [handle, GREEN]]);
 }
