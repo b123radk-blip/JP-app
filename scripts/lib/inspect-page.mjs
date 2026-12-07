@@ -62,6 +62,11 @@ export async function measure({ t, cam, watch = [] }) {
   const label = (x) => `${x.id} ${x.kind} ${x.name}`;
   // the person or animal a thing hangs on (a prop on a hand bone, a veil, a plough held by a model): it moves with them
   const carrierOf = (x) => models().find((m) => m !== x && m.body && (() => { for (let p = x.o.parent; p; p = p.parent) if (p === m.o) return true; return false; })());
+  // a layout thing a person's hand is on (blockout's userData.heldBy): held, like a carried thing, but not parented
+  const holderOf = (x) => {
+    for (let p = x.o; p; p = p.parent) if (p.userData?.heldBy) { const hb = p.userData.heldBy; return models().find((m) => { for (let q = m.o; q; q = q.parent) if (q.uuid === hb) return true; return !!m.o.getObjectByProperty('uuid', hb); }) ?? null; }
+    return null;
+  };
 
   const skins = new Map(), q = V();
   const KIT_BONES = { FistR: 'handR', FistL: 'handL', Head: 'head', Neck: 'head', Torso: 'body', Hips: 'body', UpperArmR: 'armR', UpperArmL: 'armL', LowerArmR: 'foreR', LowerArmL: 'foreL', LowerLegR: 'shinR', LowerLegL: 'shinL', FootR: 'footR', FootL: 'footL' };
@@ -117,7 +122,7 @@ export async function measure({ t, cam, watch = [] }) {
     // (a mesh's lowest-vertex point looks from just above itself: from the middle the ray met the column's own pipe)
     const from = (p) => a.kind === 'model' ? p.y + 0.3 * u : p.low ? p.y + 0.03 * u : (a.box.min.y + a.box.max.y) / 2;
     // a small thing on a person (a moustache, a hat, a cup in the hand) is worn or held, not standing anywhere
-    const carrier = carrierOf(a);
+    const carrier = carrierOf(a) ?? holderOf(a);
     if (carrier) return { id: a.id, text: `${label(a)}: carried or worn by ${label(carrier)} (it moves with them: check it sits right in the close-ups)`, gap: 0, point: a.box.getCenter(V()).toArray(), fault: false };
     const wearer = a.kind === 'mesh' && models().find((m) => m.box.intersectsBox(a.box) && a.box.getSize(V()).length() < 0.5 * m.box.getSize(V()).length());
     if (a.o.userData.flies) return { id: a.id, text: `${label(a)}: in the air on purpose (an effect: a star, a heart)`, gap: 0, point: a.box.getCenter(V()).toArray(), fault: false };
@@ -143,7 +148,10 @@ export async function measure({ t, cam, watch = [] }) {
       const odd = (p, dir) => { rc.set(p, dir); rc.far = 10; const h = mb.flatMap((m) => rc.intersectObject(m, false)); return h.length % 2 === 1 ? h : null; };
       const inside = pts.filter((p) => { if (!box.containsPoint(p)) return false; const h = odd(p, UP); return h && Math.min(...h.map((x) => x.distance)) > 0.03 * u && odd(p, DOWN); });
       // its own things (worn, carried): only a hand inside counts (held things rest against the palm, not in the fist)
-      const mine = carrierOf(b) === a, hits = mine ? inside.filter((p) => /^(Fist|hand)/.test(boneAt(p))) : inside;
+      // a thing this person holds by hand in a layout: the hand and arm round it are the grip, and a hat being taken off
+      // or put on sits on the head; only the rest of the body (chest, hips, legs) inside it counts
+      const held = holderOf(b) === a;
+      const mine = carrierOf(b) === a, hits = held ? inside.filter((p) => !/^(Fist|hand|LowerArm|UpperArm|Head|head|Neck|neck|hair)/.test(boneAt(p))) : mine ? inside.filter((p) => /^(Fist|hand)/.test(boneAt(p))) : inside;
       if (hits.length < 4) continue;
       const parts = {};
       for (const p of hits) { const n = boneAt(p); parts[n] = (parts[n] ?? 0) + 1; }
@@ -203,7 +211,8 @@ export async function measure({ t, cam, watch = [] }) {
   for (let i = through.length - 1; i >= 0; i--) {
     const h = through[i];
     if (!fits.some((f) => f.id === h.thing && f.who === h.id)) continue;
-    const rest = h.hitBones.filter((n) => !/head|hair|neck/i.test(n));
+    // (and a hand on the hat it wears is putting it on or taking it off: the grip, not a hand through it)
+    const rest = h.hitBones.filter((n) => !/head|hair|neck|fist|hand/i.test(n));
     if (rest.length < 4) { through.splice(i, 1); continue; }
     const parts = [...new Set(rest)].slice(0, 3);
     h.text = `${label(models().find((x) => x.id === h.id))} PASSES INTO ${label(solid.find((x) => x.id === h.thing))} (a worn thing: not counting the head in it): ${rest.length} skin points inside it, near the bones ${parts.join(', ')}`;
