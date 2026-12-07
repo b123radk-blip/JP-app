@@ -163,3 +163,64 @@ From the learner's seat (t+3): a woman stands holding a guitar — the honey-woo
 hip-to-chest, the neck tipped up toward her left shoulder, her right hand over the strings and her left on the neck —
 golden notes float up beside it and the little dog bounces beside her. The guitar's outline now reads as a guitar
 (the probe model agrees: "a guitar" both times). No new faults in any view.
+
+## Round 4
+
+The watcher's one remaining FAIL was the picture question "What is the woman holding?": the vision model said "a
+violin" twice (and once "unclear"). The probe picture showed why: at 1.3×/42° the guitar's body was small against her
+torso and the neck ran up right beside her face — exactly how a violin is held.
+
+### What I changed (all in `src/effects/vignettes/q-play-strings.js`)
+
+1. **A bigger guitar in the same playing stance:** `OBJECTS['guitar'](u * 1.4)` (was 1.3×) at `(B.maxX + 0.56u,
+   B.minY + 0.38u, 0.33u)` rolled **42°** about its own z (was 1.3×/42° at y 0.38 — the 45°/50°/55° rolls I tried put
+   the headstock in front of her face, the violin read again, or dropped her visibility below 80; 1.45× also failed
+   her visibility at t+0, 76%). The body now shows 42% of the kanji's size and reads as a guitar at seat size; her
+   visibility sits at 80 (the goal's minimum) at t+0 because the guitar crosses her torso as she plays — the plan's
+   meant fault line.
+2. **The hands and gaze followed:** left hand on the neck's front at `aim(0.615, 0.545, 0.38)` (touching: 170 of 475
+   skin points within 0.01u, needs ≤ 0.015); right hand strums `aim(0.51 + 0.02s, 0.47 − 0.13s, 0.41)` — the sweep
+   deepened to 0.13u because the IK's lag ate 0.02u of the old 0.10u and the first stroke measured only 0.05u (needs
+   ≥ 0.06); gaze target `aim(0.45, 0.44, 0.33)` (worst 7° off the guitar).
+3. **The right hand eases over the strings earlier** (`kR = between(v, 0.05, 0.35)`, was 0.2–0.5) so the easing does
+   not overlap the first sweep's window.
+4. **The notes start over the guitar body** at x `0.28 + 0.01i` (was 0.34) at y 0.44 — they no longer float up beside
+   her head, which read as "music notes of a violinist". They stay at x ≤ 0.40 (her body starts at 0.415).
+
+### Checks (real last lines)
+
+- `node --check src/effects/vignettes/q-play-strings.js`: no output, success
+- `npm test`: "tests 91 / pass 90 / fail 0", "content check ok: 855 cards", "recipe check ok"
+- `node scripts/check-piece-costs.mjs vignette "^q-play-strings$"`: "746 recipes, 0 cost mismatches"
+- `node scripts/probe.mjs w1419370 --goals plans/qwen/qplans/148-hiku/goals.json --model basalt`: "Picture questions:
+  2 of 2 PASS — what instrument is she holding: answered \"a guitar\" all 2 times, choices shuffled; what changes from
+  picture 1 to picture 3: answered \"musical notes float up from the instrument while her hand moves over it\" all 2
+  times"
+- `check_goals` (goals file, loop 8.4): "All checks: 24 of 24 PASS (with motion, seat and code checks)" — code check
+  0 errors, 1 known false-alarm warning ("n1" is named in a loop the static check does not see; n1's goals pass)
+- `node scripts/orbit.mjs w1419370 --times 1.4,3.0,6.1 --out plans/qwen/renders/148-hiku.jpg`: rendered
+- `node scripts/inspect.mjs w1419370 --goals plans/qwen/qplans/148-hiku/goals.json --loop 8.4 --times 0.5,1.4,3.0,5.0,6.1 --out plans/qwen/renders/148-hiku`: run
+
+### Goals (the last inspect run's real lines, --loop 8.4)
+
+## Goals: 8 of 8 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the guitar shows big: 20 moments, e.g. t+0: shows 42% as big as the kanji (needs ≥ 12)
+  PASS the learner sees the woman: 20 moments, e.g. t+0: 80% visible (needs ≥ 80)
+  PASS the learner sees the guitar: 20 moments, e.g. t+0: 96% visible (needs ≥ 60)
+  PASS the learner sees the kanji: 20 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the dog is seen beside her: 20 moments, e.g. t+0: 100% visible (needs ≥ 80)
+  PASS the dog shows big: 20 moments, e.g. t+0: shows 70% as big as the kanji (needs ≥ 8)
+  PASS nothing passes through the woman: 20 moments, e.g. t+0: nothing passes into it
+  PASS nothing passes through the dog: 20 moments, e.g. t+0: nothing passes into it
+
+Plus, from the same round's `check_goals` (the full 24): motion goals 15 of 15 PASS (the first stroke down 0.06u, the
+second 0.07u, back up 0.08u; no snaps), seat goals 1 of 1 PASS (the left hand touching the neck), and both probe goals
+now PASS ("a guitar" both times).
+
+### The whole-loop fault lines (meant, per the plan)
+
+- **"model gal2: 80% visible (20% behind the guitar)"** at t+0, t+6.5, t+8: the guitar crosses in front of her torso
+  as she plays — her `visible` goal is 80 and passes at every moment.
+- **"model dog: FLOATS ABOVE the ground line (gap 0.26u)"** at the hop moments: the dog's leaps take it off the
+  ground for a second at a time — it is jumping, and lands at the end of every window (t = 0 and t = 8.4).
