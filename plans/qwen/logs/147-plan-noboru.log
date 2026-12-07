@@ -1,0 +1,23 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.0 min
+
+Done. The plan for card 登る (w1352570, "to ascend; to go up") is written, checked and committed.
+
+## What I delivered
+
+**Idea (Stage 1):** a **monkey climbing up a tree** — the iconic, sentence-matching scene (`そのサルは木に登った`). It was the `[no person]` pick: scored instant 3, story 3, life 2, new 2, sense 3 = 13, beating a girl-on-a-ladder (12) and a growing vine (10). The monkey clings to the trunk, scrambles up to the leafy top, the leaves scatter as it tops out (payoff at 3.9 s), and it climbs back down so the loop closes.
+
+**Files** (all in `plans/qwen/qplans/147-noboru/`, committed as `Qwen plans 登る (task 147)`):
+- `plan.md` — idea, the exact `## Ideas` scoring, payoff, child test, `Skills:`, full code notes (static-monkey placement, tree, canopy, leaves burst, `inOut` climb timing), props table, beat table, goals/checks, and a `## Lint notes` answering every warning.
+- `goals.json` — `big: tree`, `visible: kanji`, `moves: monkey dir up`, `moves: leaves dir up`, plus two probe questions.
+- `layout.json` — the checked blockout.
+- `objects.json` — `[]` (the monkey is a model; the tree is plain-scenery kit shapes, so no object task is needed).
+- `plans/qwen/done/147-plan-noboru.md` — the report.
+
+**Checks:** `plan_lint` → **0 errors** (4 warnings, all answered in Lint notes). `plan_check` → **8 of 8 PASS** (2 probes BUILD until built), no snaps, loop closes, no reaches/TOO FAR. The only two faults are both explained and meant: the monkey **FLOATS** because it is on the tree (not the ground), and `leaf2/leaf3` **SUNK INTO** `leaf1` because the crown is a cluster of overlapping foliage spheres.
+
+## Honest caveats for the builder/reviewer
+- The monkey is a **static model** (no clips), so it slides up the trunk rather than gripping hand-over-hand, and it can't carry a `visible` goal (the seat only measures skinned bodies) — readability rests on the two probes. If a probe fails, the plan says to raise it to 0.46 u.
+- The climb is out-and-back (a quick down-climb) purely to close the loop; the up-climb and the pause at the top dominate.
+
+Both commits are local; nothing was pushed.
