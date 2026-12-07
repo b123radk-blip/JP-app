@@ -378,5 +378,19 @@
    0.6
   ],
   "k": 1
+ },
+ "bed": {
+  "what": "a single bed seen from the side, head of the bed at -x",
+  "size": [
+   1.06,
+   0.292,
+   0.53
+  ],
+  "real": [
+   2,
+   0.55,
+   1
+  ],
+  "k": 1
  }
 }
