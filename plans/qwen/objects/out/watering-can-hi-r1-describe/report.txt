@@ -1,0 +1,9 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "simple green watering can, cylinder body, arched handle, long angled spout with grey disc tip")
+  seen: body: plain upright green cylinder, hollow, open at the top, no texture or markings
+  seen: handle: thin green tube arched over the top rim, fixed (not hanging)
+  seen: spout: long straight thin green rod leaving the body low, angled up ~40°, taller than the can
+  seen: spout tip: small flat grey disc capping the spout, no visible holes
+  seen: top opening: visible only from above; green inner rim, no lid
+  odd: spout is a perfectly straight uniform rod with no taper or curve and no joint at the body
+  odd: the grey rose has no spray holes — it looks like a plain disc
+  odd: spout is very long, extending far beyond the body height

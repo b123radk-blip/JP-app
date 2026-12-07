@@ -1,0 +1,16 @@
+Comparing the description against the brief:
+
+- **Tank**: "plain upright green cylinder" — matches (green cylinder, upright).
+- **Spout**: "long straight thin green rod leaving the body low, angled up ~40°" — matches (thin green rod, from lower front, 40° up toward +x).
+- **Rose**: "small flat grey disc capping the spout" — matches (grey disc on the tip).
+- **Handle**: "thin green tube arched over the top rim" — matches (green arch over the tank's top).
+
+The flagged oddities are not mismatches under the rules:
+- The hollow, open, untextured cylinder is just a simple shape / fewer details.
+- A perfectly straight spout with no joint or taper is simplification, not something a real one would never have in cartoon form.
+- The rose without spray holes is a simple cartoon version — the brief says "disc", not a perforated rose.
+- The spout reading as "taller than the can" is a judgement from pictures against a 0.95-height spec; the first glance ("simple green watering can... long angled spout") is the brief's What, and a spout extending past the tank top is not something a real watering can lacks, so it doesn't make it look like something else.
+
+Nothing a child would notice as a different thing, a missing part, or an impossible extra.
+
+{"missing": [], "extra": [], "wrong": []}
