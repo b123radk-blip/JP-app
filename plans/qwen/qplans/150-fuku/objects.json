@@ -1,20 +1,20 @@
 [
   { "name": "pinwheel", "library": false,
-    "role": "the garden pinwheel the girl holds up: the wind that 吹く is about is invisible, so the pinwheel's four blades turning round is the thing that shows it",
-    "what": "a child's garden pinwheel seen from the front (+z): a thin wooden stick running straight up along +y from the object's origin, and at its top a head of four flat blades arranged round a small round hub, the blades' faces toward +z (the way the learner sees them), the whole thing standing 0.64 tall and 0.32 wide",
-    "real": [0.15, 0.30, 0.05],
-    "size": [0.32, 0.64, 0.10],
-    "scaleWhy": "the pinwheel is the whole story of the wind: a garden pinwheel shown about 4x, like a picture-book toy, so its four blades and their turning read from the learner's seat beside a 1u kanji",
+    "role": "the garden pinwheel planted in the ground beside the word: wind cannot be seen, so the pinwheel's four blades turning round is the thing that shows it",
+    "what": "a garden pinwheel standing upright on a long stick, seen from the front (+z): the stick runs straight up along +y from the object's origin (its bottom, the end that goes into the ground), and at the top of the stick a head of four flat blades arranged round a small round hub, the blades' faces toward +z (the way the learner sees them); the whole thing stands 0.81 tall and 0.30 wide",
+    "real": [0.18, 0.50, 0.06],
+    "size": [0.30, 0.81, 0.10],
+    "scaleWhy": "the pinwheel is the whole story of the wind: a garden pinwheel shown about 3x, like a picture-book toy, so its four blades and their turning read from the learner's seat beside a 1u kanji",
     "budget": 4, "yaw": 0, "opts": null,
-    "tell": "the four flat blades radiating from a small red round hub at the top of the thin stick",
+    "tell": "the four flat blades radiating from a small red round hub at the top of the long thin stick",
     "mustHave": [
-      "stick: a wooden #c89a60 cylinder 0.035 wide and 0.48 long standing up along +y from the object's origin, centred on x 0 and z 0 (part named 'stick')",
-      "blades: a group (part named 'blades') whose own origin sits at (0, 0.48, 0), holding the four blades and the hub, so that turning this group about its z axis turns the blades round the hub while the stick stays still",
-      "hub: a red #d03040 disc 0.08 across and 0.03 thick, its face toward +z, at the blades group's origin (0, 0.48, 0), where the four blades meet",
-      "blades: four flat slabs 0.02 thick lying in the plane that faces +z, each 0.13 long and 0.08 wide, reaching from the hub's rim out to 0.16 from the group's origin, one pointing up, one right, one down and one left (90 degrees apart), the up and down ones red #d03040 and the left and right ones yellow #f0c040"
+      "stick: a wooden #c89a60 cylinder 0.04 wide and 0.66 long standing up along +y from the object's origin, centred on x 0 and z 0 (part named 'stick')",
+      "blades: a group (part named 'blades') whose own origin sits at (0, 0.66, 0), holding the four blades and the hub, so that turning this group about its z axis turns the blades round the hub while the stick stays still",
+      "hub: a red #d03040 disc 0.09 across and 0.03 thick, its face toward +z, at the blades group's origin (0, 0.66, 0), where the four blades meet",
+      "blades: four flat slabs 0.02 thick lying in the plane that faces +z, each 0.12 long and 0.09 wide, reaching from the hub's rim out to 0.15 from the group's origin, one pointing up, one right, one down and one left (90 degrees apart), the up and down ones red #d03040 and the left and right ones yellow #f0c040"
     ],
     "details": [
-      "each blade's outer edge cut straight across 0.08 wide, its inner end 0.04 wide where it meets the hub (a trapezoid slab)",
+      "each blade's outer edge cut straight across 0.09 wide, its inner end 0.04 wide where it meets the hub (a trapezoid slab)",
       "a thin white #f4f0e8 ring 0.012 wide round the hub's edge on its +z face"
     ],
     "probes": [
