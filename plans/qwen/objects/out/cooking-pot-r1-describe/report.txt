@@ -1,0 +1,10 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a squat grey cooking pot with a lid and black knob")
+  seen: body: wide short light-grey cylinder with darker charcoal base band
+  seen: lid: pale near-white slightly domed disc with overhanging rim on top
+  seen: knob: black sphere centred on the lid
+  seen: handles: two small black loop/ring handles on opposite sides
+  seen: side strip: thin vertical dark slit near the top of the body, visible only in the side view
+  odd: a vertical dark mark appears on the body only in the side view
+  odd: handles are flat open loops sitting low on the body
+  odd: very squat proportion, more rice-cooker than pot
+  FAIL has what a real one doesn't: a thin vertical dark slit on the pot body, visible only from the side
