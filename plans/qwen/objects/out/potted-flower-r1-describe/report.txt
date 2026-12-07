@@ -1,0 +1,10 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a potted daisy-like flower")
+  seen: pot: terracotta orange truncated cone with a darker rim band, at the bottom
+  seen: soil: dark brown disc filling the pot opening, seen from above
+  seen: stem: slender green stalk rising from the pot, about twice the pot's height
+  seen: leaves: two flat green oval leaves low on the stem, one per side
+  seen: flower: ring of flat pink petals around a round yellow centre, at the top of the stem
+  odd: the stem shows round bulb-like segments stacked along it in the side view but not elsewhere
+  odd: a small yellow-and-pink nub sticks up above the petals in the side view
+  odd: the pot appears strongly tilted while the flower stays upright in the from-above view
+  odd: the plant leans slightly and the flower faces different directions between views
