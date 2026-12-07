@@ -1,0 +1,22 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 17.3 min
+
+Done. `q-hang-up3` is built and committed as `d32938b8 Qwen report: 131b-kakeru-build` (not pushed).
+
+**Checks, in order**
+- `node --check` on both changed files: silent.
+- `npm test`: fail 0 (89 pass, 1 skipped), content check ok, deck n5 855 recipes, **0 pairs ≥ 0.72**, recipe check ok.
+- `check-piece-costs.mjs vignette "^q-hang-up3$"`: **0 cost mismatches** (card builds at 24 dc / 2 lights).
+- `motion.mjs w1207610 --goals …`: **Snaps none**, **11 of 11 motion goals PASS**, every beat within 0.2 s of the plan's list, the loop closes with no `between`.
+- `check_goals`: **17 of 17 PASS** (the two `probe` goals wait on the watcher's vision model).
+- `orbit.mjs` → `plans/qwen/renders/131b-kakeru-build.jpg`, looked at: the coat reads as a coat on its stand, the word stays in view.
+
+**What had to change to make it pass** (report has the measurements)
+1. The coat's loop is at z **−0.20** (the layout's keys and the plan's "peg's axis"), not the Timing prose's −0.16 — at −0.16 her resting hand and forearm sat inside the coat's slab and `clear: gal3` failed at t+1…3 and t+5.5.
+2. Grip radius **0.032u** instead of 0.024u — at 0.024 her right forearm passed into the coat's front corner during the lift (`clear` failed at t+1.5); the palm still touches the ring (goals pass).
+3. Catalog models `['gal3']`, not `['gal3','coat2']`: `coat2` is a library object, and listing it made the card fail to load (`unknown model coat2`) — same convention as `q-wait3`/`q-shower3`. The coat's 3 dc are still counted in the cost.
+4. Imports are `acts, timeline, inOut` (no `bump`, no `between`).
+
+**7 fault lines left, all reported and unfixable by numbers**: the coat hanging 0.17–0.20u above the floor and the peg in the air (that *is* 掛ける), and `coat2`'s own layers overlapping while it swings. I deliberately did not set `userData.flies` — that flag would drop the coat from the bodies-passing-through scan and blind `clear: gal3`, the fault that was genuinely real here.
+
+Unverified from here: the two picture questions, and in-headset motion (whether her reaching arm hides the peg at t+0.5 and whether the hem's 0.18u clearance reads as "hung").
