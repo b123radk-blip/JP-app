@@ -8,7 +8,7 @@
   "pos": ["v5k", "vt"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:indoor", "vignette": { "type": "q-put-down2" } },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:indoor", "vignette": { "type": "q-put-down3" } },
   "sentences": [
     {
       "segments": [ { "text": "かばんを" }, { "text": "机", "reading": "つくえ" }, { "text": "の" }, { "text": "上", "reading": "うえ" }, { "text": "に" }, { "text": "置", "reading": "お" }, { "text": "いてください。" } ],
