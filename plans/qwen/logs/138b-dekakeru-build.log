@@ -1,0 +1,26 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 12.3 min
+
+Both commits are in, working tree clean, branch unchanged (`claude/project-thread-qtx77d`), nothing pushed. The build is complete.
+
+## Summary
+
+Built scene **`q-go-out`** for card **w1598550** (出かける "to go out", plan 138, loop 7 s) — a woman with a handbag turns the knob, the door swings open into warm morning light, she waves and walks out through the doorway.
+
+**Files changed** (only the ones the plan names):
+- `src/effects/vignettes/q-go-out.js` — stub replaced by the scene (door on a hinge group + gold knob, wall/light boxes, `gal2` actor, library `bag3` as her child, key-path position/turn, scale leave/return, knob + bag grips, wave, Idle/Walk blend, two door-glances).
+- `src/effects/vcat-qw.js` — real catalog line `VM(pdc('gal2') + 3 + 4, …, ['gal2'])`.
+
+**Issues found and fixed during the check rounds:**
+- Kit inputs (`look`, grip targets/radii) converted to **world** space via `localToWorld`/`getWorldScale` (the scene group carries the kanji's place/turn/scale).
+- Knob grip targets the **baked** ball centre (`hinge.localToWorld(KNOB)`), not `getWorldPosition()` (which returns the hinge origin).
+- Knob marked `userData.flies` so the fault scan reads it as airborne-on-the-leaf, not FLOATS ABOVE.
+- Scale floored at 0.05 + `visible` toggle (avoids degenerate-bone and 100%-size snaps).
+- **Door ease `'out'` → default `'smooth'`** — the plan's literal `'out'` is fastest at its start, so the hinge speed jumped 0→max in one frame at t+1.3 and the knob-riding hand snapped 0.09u; `'smooth'` keeps the same 0→+75°/hold/close and clears the snap (the one deliberate deviation, explained in the report).
+- Settling-turn keys corrected to hold −40° until 6.2 then peak −52°/settle (matches the plan's beat; also removed a stray 163° left-hand roll).
+
+**Checks, all green:** `node --check` silent · `npm test` 90 pass/0 fail · `check-piece-costs` 0 mismatches · `check_goals` **19/19** (goals 7/7, no faults, no snaps, motion 10/10, seat 2/2, code 0/0) · `motion` beats match the plan, snaps none · `seat` reads clearly (scene right of the kanji, door big+visible) · `inspect` no measured faults · `orbit` solid from all six angles. Temp debug file deleted.
+
+**Commits** (not pushed): `653acf7f` code + render, `d6da7b71` report at `plans/qwen/done/138b-dekakeru-build.md`.
+
+One thing only you can confirm from a headset: that the door-opening + walk-out reads as 出かける at real speed in XR — the numbers and seat/orbit renders say it does, but nobody can test headset behaviour from here.
