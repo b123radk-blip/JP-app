@@ -1,0 +1,12 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "A thin framed picture panel showing a cartoon orange cat")
+  seen: front face: flat rectangle, pale green field with a cartoon orange cat (pointy ears, round dark eyes, cream muzzle, oval body, curled-up tail)
+  seen: frame: thin grey border with rounded, slightly bevelled rim around the front face
+  seen: side: near-zero depth, a thin pale sliver, slightly wider at the bottom
+  seen: back: plain blank pale grey/white rectangle
+  seen: from above: panel tilted back like a leaning picture or easel card
+  odd: the cat is a flat printed image, not a 3D figure
+  odd: rim looks thick and bevelled while the side view shows almost no depth
+  odd: no visible frame detail on the back
+  FAIL looks like something else: first glance reads as a cartoon cat rather than a shiba dog snapshot
+  FAIL has what a real one doesn't: a frame with rounded, bevelled rim around the card (brief: plain paper, no frame)
+  FAIL has what a real one doesn't: the panel leaning/tilted back like an easel card (brief: standing upright, front toward +z)

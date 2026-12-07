@@ -1,0 +1,4 @@
+## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+
+  PASS the snapshot reads as a photograph: answered "a printed photograph" all 2 times, choices shuffled (plans/qwen/objects/out/photo1-r3-view1/probe-1.png)
+  PASS its picture shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/photo1-r3-view1/probe-2.png)

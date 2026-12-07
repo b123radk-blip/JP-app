@@ -1,0 +1,9 @@
+Judging from the text alone:
+
+- **wrong**: The first-glance object is "a cartoon orange cat," but the brief's What is a snapshot of a shiba **dog**. The dog/cat confusion is exactly the glance-level identity problem the tell exists to prevent (pointy ears + curled tail read as cat).
+- **extra**: A "thin grey border with rounded, slightly bevelled rim" — the brief says plain paper, no frame, no bevel; a bevelled rim makes it read as a framed picture panel rather than a loose snapshot.
+- **extra**: "panel tilted back like a leaning picture or easel card" — the brief requires the card upright, front face toward +z; an easel lean is a different object's pose.
+- Not problems: pale green field, oval body, curled tail, near-zero depth, blank back, flat printed image — all consistent with a flat print (the green ground and flat style are explicitly fine).
+- Not listed as missing: the all-round border does exist (seen as the grey rim), and its "slightly wider at the bottom" unevenness plus grey-vs-white are colour/proportion quibbles the instructions exclude.
+
+{"missing": [], "extra": ["a frame with rounded, bevelled rim around the card (brief: plain paper, no frame)", "the panel leaning/tilted back like an easel card (brief: standing upright, front toward +z)"], "wrong": ["first glance reads as a cartoon cat rather than a shiba dog snapshot"]}
