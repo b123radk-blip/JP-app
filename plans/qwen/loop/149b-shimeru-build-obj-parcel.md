@@ -36,3 +36,35 @@ picture question: ## Picture questions: 2 of 3 PASS (the word hidden; a model th
   FAIL the knot shows: asked "Can you see a small red ribbon knot with two tails on top of the box?" with the word hidden, the model said "yes" (A small red ribbon knot sits on the box's top edge with red ribbon tails hanging down the sides.); then "no" (On top of the box there is only one red lump; the red ribbons run down the sides of the box and no two tails are visible on the top surface.); wanted "yes" (look at plans/qwen/objects/out/parcel-r1-zoom-1/probe-1.png: at the learner's seat this does not show (the knot shows): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
 ```
 close-up (2x) of "the knot shows": unconfirmed from this direction
+## Round 2: Qwen fixes the parcel
+pi (basalt-low): 0 after 0.5 min.
+```
+## Object parcel: length 0.333u (x), height 0.245u (y), depth 0.256u (z); 4 meshes (draw calls), 1344 triangles; about 47 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #cc9966 73%, #cc3333 16.7%, #ffffcc 10.2%
+Colours from the back: #cc9966 83.3%, #cc3333 16.7%
+
+  PASS has something to see: 4 meshes
+  PASS length about 0.29u: 0.333u
+  PASS height about 0.2u: 0.245u
+  PASS depth about 0.24u: 0.256u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0.016u, z 0u
+  PASS draw calls at most 4: 4
+  PASS triangles at most 8000: 1344
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 16.7%
+
+Pictures: .cache/object/parcel/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture)
+  PASS reads as a wrapped parcel: answered "a parcel wrapped with a red ribbon" all 2 times, choices shuffled (plans/qwen/objects/out/parcel-r2-view1/probe-1.png)
+  PASS the knot shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/parcel-r2-view1/probe-2.png)
+  FAIL the ribbon bands show: asked "Are there red bands wrapping the box in two directions?" with the word hidden, the model said "no" (Only one red band is visible wrapping vertically around the box, with a bow on top; no band crosses it in a second direction.); then "yes" (Red vertical bands are visible on both the front and right-side faces of the box, with a red bow on top.); wanted "yes" (look at plans/qwen/objects/out/parcel-r2-view1/probe-3.png: at the learner's seat this does not show (the ribbon bands show): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
+```
+picture question: ## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Picture questions: 0 of 1 PASS (the word hidden; a model that sees only the picture)
+  FAIL the ribbon bands show: asked "Are there red bands wrapping the box in two directions?" with the word hidden, the model said "no" (The red band runs only vertically (left face and right edge), with no second band crossing it in another direction.); then "yes" (Red bands run vertically around one pair of faces and horizontally across the front, meeting at a red bow on top, so the box is wrapped in two directions.); wanted "yes" (look at plans/qwen/objects/out/parcel-r2-zoom-1/probe-1.png: at the learner's seat this does not show (the ribbon bands show): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
+```
+close-up (2x) of "the ribbon bands show": unconfirmed from this direction
