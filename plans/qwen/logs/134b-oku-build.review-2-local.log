@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+All checks verified. Filling the rubric table:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 15/15 PASS (watcher 17/17 incl. both probes); one fault `orange #e0a52c SUNK INTO dark brown #2b2f36 (−0.11u)` at t+0–0.5 / t+6–7.5 | the fault is the library umbrella's own gold hook sleeve coaxially over its dark shaft (`umbrella.js` line 16: both colors, one object); plan forbids editing that file; accepted round 1 with the same analysis |
+| Beats on time? | turn 0.37–1.03 (19°), lift t+1–1.5 (0.12u up ≥ 0.1), still 0u/0° in the hold, lower t+4.73–5.27, turn back 5.27–5.93, dog hops t+3.13–3.97 (0.09u, plan's x keys), hand home by 5.9 | all within 0.2 s, right ways |
+| Smooth / loops? | Snaps `none` through the wrap; loop ends at the start pose | pass |
+| Key thing big? | umbrella 55–57% of the kanji's height, box area 9.7–10% vs the plan's min 5 (thin 0.18u-wide thing per the plan's Lint notes); man ~105%, dog 47% | pass |
+| Hidden? | umbrella 94–99% visible (covered rays = the stand's rim while it stands in the cup, which is the point), man 96–100%, dog 100%, kanji 100%; scene 0.79–1.18 kanji widths right, nothing under the meaning label | pass |
+| Held prop right? | left hand touching the hook at t 2/3.5/5 (82/51/97 of 475 skin points ≤ 0.01u); grip at the handle's straight part above the canopy; round-1 PASSES INTO at t+5.6 fixed with the `free` waypoint, no passes-into anywhere | pass |
+| Code slips | 0 errors, 0 warnings; round-2 diff is 6 comment lines only, encoding now correct (`file`: UTF-8; line 1 bytes `e7 bd ae e3 81 8f` = 置く) | pass |
+| Plan numbers kept? | tip keys (1.0, 0.015, 0.26) → (0.98, 0.13, 0.28), waypoint (0.98, 0.56, 0.12) measured at (0.99, 0.57, 0.11); grip height is the one documented deviation, forced by the real object's geometry, within the plan's own rule | pass |
+
+Round 2 did exactly what round 1's F1 asked — rewrote the six double-encoded comment lines, no code touched — and every measured goal plus both probe questions pass. The single remaining fault is inside the library umbrella object, invisible, and out of the builder's reach by the plan's own rule.
+
+{"decision": "approve", "summary": "Round 2 fixed the only round-1 defect (six double-encoded UTF-8 comment lines, now verified single-encoded) without touching any code or number. All 17 goals PASS, no snaps, beats on time, hand touching the hook during the hold, and the one remaining fault is the library umbrella's own gold-sleeve-over-dark-shaft overlap, which the plan forbids editing and which is invisible.", "fixes": []}
