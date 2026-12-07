@@ -1,0 +1,10 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a flat blue T-shirt-shaped cut-out with a white stripe")
+  seen: torso: flat rectangular royal-blue slab, thin like board, the main body
+  seen: neckline: round dark notch cut from the top edge
+  seen: sleeves: two short darker-blue flat flaps angled down at the top sides
+  seen: white band: solid white rounded horizontal bar across the upper torso, slightly raised
+  seen: hem: dark navy band along the bottom edge
+  odd: no garment volume at all — edge-on it is just a thin flat slab
+  odd: front and back look identical
+  odd: the white stripe looks painted/pasted on rather than part of the shirt
+  odd: from above it resembles a tilted flat paddle, not clothing
