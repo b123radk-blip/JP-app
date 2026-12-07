@@ -53,3 +53,4 @@ import obj_potted_flower from './potted-flower.js'; OBJECTS['potted-flower'] = o
 import obj_polish_cloth from './polish-cloth.js'; OBJECTS['polish-cloth'] = obj_polish_cloth;
 import obj_photo1 from './photo1.js'; OBJECTS['photo1'] = obj_photo1;
 import obj_straw_hat from './straw-hat.js'; OBJECTS['straw-hat'] = obj_straw_hat;
+import obj_cooking_pot_lo from './cooking-pot-lo.js'; OBJECTS['cooking-pot-lo'] = obj_cooking_pot_lo;
