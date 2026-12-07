@@ -1,0 +1,9 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "desk lamp with red cone shade, silver arm, black base")
+  seen: base: flat dark grey/black cylinder at the bottom
+  seen: arm: light grey/silver slim rod, two segments at an angle
+  seen: joint: small grey sphere at the bend between arm segments
+  seen: shade: red cone, wide open end facing down and outward
+  seen: bulb: plain white sphere protruding from the shade opening
+  odd: bulb is a featureless white ball with no socket or cord
+  odd: no switch, cord, or wiring anywhere
+  odd: bulb is unlit (not glowing) and appears to just sit at the shade rim
