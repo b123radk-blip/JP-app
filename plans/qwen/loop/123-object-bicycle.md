@@ -142,3 +142,4 @@ picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model th
   FAIL has what a real one doesn't: a second saddle-like black pad at the rear (back view shows two seats where one belongs)
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "a small red bicycle, low-poly, five views")
+## Outcome: NOT DONE: 1 problems after 3 rounds (4.0 min, 0 Opus calls)
