@@ -61,5 +61,5 @@ export const QW = {
   'q-play-strings': VM(1, '(a stub until Qwen builds it from its plan 148; the builder writes the real line)', []),
   'q-tie-up': VM(1, '(a stub until Qwen builds it from its plan 149; the builder writes the real line)', []),
   'q-blow': VM(1, '(a stub until Qwen builds it from its plan 150; the builder writes the real line)', []),
-  'q-tired': VM(1, '(a stub until Qwen builds it from its plan 151; the builder writes the real line)', []),
+  'q-tired': VM(pdc('guy2') + 1, '疲れる (guy2): a tired man stops beside the word, folds forward over his hips and gasps, sags lower until his head hangs; five blue sweat drops flick off his head, arc out toward the word and fall away while he keeps pumping, then he straightens up and stands spent', ['guy2']),
 };
