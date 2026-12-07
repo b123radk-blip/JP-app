@@ -108,3 +108,4 @@ picture question: ## Picture questions: 3 of 3 PASS (the word hidden; a model th
   FAIL missing: two red tails lying along ±z on the box top
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "brown gift box with red ribbon and bow")
+## Outcome: NOT DONE: 2 problems after 3 rounds (3.4 min, 0 Opus calls)
