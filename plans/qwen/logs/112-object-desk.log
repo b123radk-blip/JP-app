@@ -1,0 +1,10 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.6 min
+
+Done. Both commits are in (not pushed), per the standing rules.
+
+**Summary:**
+- **Built** `src/effects/pieces/objects/desk.js` at the exact real size (0.583 × 0.382 × 0.318 u): a rounded full-length top slab (0.05 of the height thick), four square lighter-wood legs inset at the corners, a darker drawer block 0.3 of the height tall hanging under the right half with one small round brass knob on its front, and an open left half. One draw call, 1156 triangles.
+- **Checked:** `object-verify` passes every line in the plain state (the task has no Opts); `npm test` ends `recipe check ok`. One geometry edit between builds: the knob grew from 0.020u to 0.026u across because the first build measured it at 0.4% of card-view pixels (brass share now 0.6%) — recorded with before/after in the report.
+- **Views:** opened `views.png` after the final check — the card view reads top-on-legs with a knobbled drawer under one side; side/back/top views show no faults.
+- **Report** written to `plans/qwen/done/112-object-desk.md`, including two remaining nits (knob is a small dot at seat scale; block/top colours separate mainly by the red channel).
