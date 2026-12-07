@@ -76,3 +76,30 @@ picture question: ## Picture questions: 3 of 3 PASS (the word hidden; a model th
   FAIL has what a real one doesn't: white/silver ring bezel around the hub
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "a toy pinwheel / windmill on a stick")
+## Round 3: Qwen fixes the pinwheel
+pi (basalt-low): 0 after 0.2 min.
+```
+## Object pinwheel: length 0.348u (x), height 0.834u (y), depth 0.091u (z); 2 meshes (draw calls), 2168 triangles; about 56 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #ffcc33 31.3%, #ff3333 30.8%, #cc9966 27.4%, #cc3333 9.7%, #ffcccc 0.8%
+Colours from the back: #cc9966 32.7%, #ffcc33 32.6%, #ff3333 26.3%, #cc3333 8%, #ffcccc 0.4%
+
+  PASS has something to see: 2 meshes
+  PASS length about 0.3u: 0.348u
+  PASS height about 0.81u: 0.834u
+  PASS depth about 0.1u: 0.091u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0.026u
+  PASS draw calls at most 4: 2
+  PASS triangles at most 8000: 2168
+  PASS colours that show (3 or more, the second at least 4% of the object): 4 colours over 1.5%, the second 30.8%
+
+Pictures: .cache/object/pinwheel/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture)
+  FAIL reads as a pinwheel: asked "What is this object?" with the word hidden, the model said "a windmill toy" (Colored blades on a hub that rotate across the three frames, mounted on a stick, is a spinning windmill toy.); then "a pinwheel" (Four twisted flat blades on a stick around a central hub are shown rotating across the three frames, which is a hand-held pinwheel toy.); wanted "a pinwheel" (look at plans/qwen/objects/out/pinwheel-r3-view1/probe-1.png: make the pinwheel unmistakable from the learner's seat: its outline, its size, what it does, then run probe again)
+  PASS the four blades and the hub show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/pinwheel-r3-view1/probe-2.png)
+  PASS the blade colours show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/pinwheel-r3-view1/probe-3.png)
+```
+picture question: ## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture) (view group 1)
