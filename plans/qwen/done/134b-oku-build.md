@@ -185,3 +185,45 @@ change its file"), so I left it: the object itself passes its own check (`node s
 
 **Last goals line:** `## All checks: 15 of 15 PASS (with motion, seat and code checks)` — Snaps `none`, one fault left
 (the library umbrella's own gold-into-dark overlap, −0.11u, explained above).
+## Round 2
+
+### What I changed
+
+- `src/effects/vignettes/q-put-down3.js` — the reviewer's F1 only: the six comment lines whose non-ASCII characters had
+  been double-encoded UTF-8 are rewritten single-encoded (verified with `xxd`: line 1 is now `e7 bd ae e3 81 8f` = 置く,
+  and `file` reports plain "UTF-8 text"). Specifically: 置く on line 1; "0° -> 20°" on line 9; "20° to 0°" on line 17;
+  the em-dash on line 18 is now an ASCII "-"; "55°" on lines 21 and 49. `git diff` shows exactly 6 lines changed
+  (`6 insertions(+), 6 deletions(-)`); no code, beat, number or logic was touched.
+
+### Checks (the real last lines of each)
+
+- `node --check src/effects/vignettes/q-put-down3.js`: no output.
+- `npm test`: `ℹ tests 90 / ℹ pass 89 / ℹ fail 0`, `content check ok: 855 cards …`, `0 pair(s) at or above 0.72`,
+  `recipe check ok`.
+- `node scripts/check-piece-costs.mjs vignette "^q-put-down3$"`: `736 recipes, 0 cost mismatches`.
+- `check_goals` (card w1421850, `plans/qwen/goals/134b-oku-build.json`, loop 8):
+
+```
+## All checks: 15 of 15 PASS (with motion, seat and code checks)
+
+## Goals: 5 of 5 PASS
+  PASS the umbrella shows big (t+1.5 to t+5.5): 9 moments, e.g. t+1.5: shows 16% as big as the kanji (needs ≥ 5)
+  PASS the learner sees the man: 16 moments, e.g. t+0: 96% visible (needs ≥ 85)
+  PASS the learner sees the dog: 16 moments, e.g. t+0: 100% visible (needs ≥ 50)
+  PASS the learner sees the kanji: 16 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the umbrella is out of its stand while he shows it (t+2 to t+4.4): 5 moments, e.g. t+2: at [-0.02, 0.08, 0.02]
+      from 1,0.286,0.26
+
+## Snaps
+  none: everything moves smoothly, through the wrap and the strokes finishing
+
+## Motion goals: 9 of 9 PASS
+## Seat goals: 1 of 1 PASS
+## Code check: src/effects/vignettes/q-put-down3.js (scene q-put-down3): 0 errors, 0 warnings
+```
+
+The measured goals are 15 of 15 (5 + 9 + 1); the reviewer's 17 includes the two `probe` goals, which `check_goals` does
+not measure — the watcher asks them. The one whole-loop fault, `mesh orange #e0a52c: SUNK INTO mesh dark brown
+#2b2f36 (gap -0.11u)` at t+0-0.5 and t+6-7.5, is the library umbrella's own gold-into-dark overlap documented in
+round 1 ("The one fault left"): it is inside `objects/umbrella.js`, which this plan forbids changing, and every goal
+says PASS. Committed as `Qwen: 134b-oku-build round 2`.
