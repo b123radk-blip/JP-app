@@ -1,0 +1,102 @@
+# Inspection of card w1483740
+
+## Goals: 11 of 11 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the worn-out man shows big: 18 moments, e.g. t+0: shows 99% as big as the kanji (needs ≥ 15)
+  PASS the learner sees the man: 18 moments, e.g. t+0: 100% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 18 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS nothing passes through the man: 18 moments, e.g. t+0: nothing passes into it
+  PASS he stands upright before he starts (t+0.1 to t+0.8): 1 moments, e.g. t+0.5: at [-0.01, 0.57, -0.01] from guy2 hips
+  PASS he stands upright before he starts (t+0.1 to t+0.8): 1 moments, e.g. t+0.5: at [-0.01, 0.57, -0.01] from guy2 hips
+  PASS he bends forward to pant, his head out in front of his hips (t+1.8 to t+2.15): 1 moments, e.g. t+2: at [-0.08, 0.54, 0.06] from guy2 hips
+  PASS he bends forward to pant, his head out in front of his hips (t+1.8 to t+2.15): 1 moments, e.g. t+2: at [-0.08, 0.54, 0.06] from guy2 hips
+  PASS he sags further forward in the slump (t+3.05 to t+5.2): 5 moments, e.g. t+3.5: at [-0.16, 0.42, 0.09] from guy2 hips
+  PASS his head hangs low over his hips in the slump (t+3.05 to t+5.2): 5 moments, e.g. t+3.5: at [-0.16, 0.42, 0.09] from guy2 hips
+  PASS sweat drops fly off his head (t+3.8 to t+4.8): 3 moments, e.g. t+4: shows 6% as big as the kanji (needs ≥ 5)
+
+## The whole loop, every 0.5 s from t+0 to t+7.5 (numbers only; the T ids differ from moment to moment)
+
+  no measured faults at any moment
+
+## t+0.5 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model guy2: size 0.36 x 1.04 x 0.39, centre [0.79, 0.52, 0.25], bottom 0, top 1.03
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model guy2: touches the ground line (bottom of the kanji)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model guy2 right hand at [0.72,0.29,0.11]: nearest own body part right knee 0.16u away
+  T1 model guy2 left hand at [0.89,0.3,0.39]: nearest own body part left knee 0.16u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model guy2: 100% visible; shows 100% as big as the kanji
+  the sweat (1 piece): not in this view at all; its top turned -14° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+2.2 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model guy2: size 0.58 x 0.99 x 0.57, centre [0.74, 0.49, 0.3], bottom 0, top 0.98
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model guy2: touches the ground line (bottom of the kanji)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model guy2 right hand at [0.79,0.33,0.07]: nearest own body part hips 0.18u away
+  T1 model guy2 left hand at [0.97,0.32,0.34]: nearest own body part hips 0.18u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model guy2: 100% visible; shows 99% as big as the kanji
+  the sweat (1 piece): not in this view at all; its top turned -14° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+4.6 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model guy2: size 0.72 x 0.82 x 0.64, centre [0.7, 0.4, 0.31], bottom 0, top 0.81
+  T2 pool sweat (blue #7ad0ff): size 0.08 x 0.47 x 0.08, centre [0.25, 0.43, 0.64], bottom 0.19, top 0.66
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model guy2: touches the ground line (bottom of the kanji)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model guy2 right hand at [0.79,0.33,0.06]: nearest own body part hips 0.2u away
+  T1 model guy2 left hand at [0.98,0.35,0.33]: nearest own body part hips 0.21u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model guy2: 100% visible; shows 93% as big as the kanji
+  the sweat (1 piece): 100% visible; shows 7% as big as the kanji; its top turned -14° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/161-151b-tsukareru-build-basalt-high/overview.jpg
+    1. the whole scene from front, t+0.5 (t0.5-scene-front.jpg)
+    2. the whole scene from right, t+0.5 (t0.5-scene-right.jpg)
+    3. what the learner sees, t+0.5 (t0.5-learner.jpg)
+    4. the whole scene from front, t+2.2 (t2.2-scene-front.jpg)
+    5. the whole scene from right, t+2.2 (t2.2-scene-right.jpg)
+    6. what the learner sees, t+2.2 (t2.2-learner.jpg)
+    7. the whole scene from front, t+4.6 (t4.6-scene-front.jpg)
+    8. the whole scene from right, t+4.6 (t4.6-scene-right.jpg)
+    9. what the learner sees, t+4.6 (t4.6-learner.jpg)
+  (no fault close-ups: no measured faults)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1483740 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
