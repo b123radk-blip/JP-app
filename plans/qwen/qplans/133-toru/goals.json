@@ -1,0 +1,15 @@
+[
+ { "goal": "the learner sees the woman", "visible": "gal", "min": 85 },
+ { "goal": "the learner sees the cat", "visible": "cat", "min": 60 },
+ { "goal": "the learner sees the kanji", "visible": "kanji", "min": 95 },
+ { "goal": "her hand is on the camera while she aims it", "touches": "camera", "by": "gal right hand", "within": 0.02, "t": [1.9, 2.7] },
+ { "goal": "her hand goes up as she lifts the camera to her eye", "moves": "gal right hand", "dir": "up", "min": 0.08, "t": [1.1, 1.8] },
+ { "goal": "she turns the camera to aim at the cat", "turns": "camera", "min": 25, "t": [1.1, 1.8] },
+ { "goal": "the camera is steady while she aims", "still": "camera", "max": 0.02, "t": [2.0, 2.6] },
+ { "goal": "the cat lifts as the flash goes off", "moves": "cat", "dir": "up", "min": 0.02, "t": [3.2, 3.7] },
+ { "goal": "nothing passes through the woman", "clear": "gal" },
+ { "goal": "nothing passes through the cat", "clear": "cat" },
+ { "goal": "she watches the snapshot after it appears", "looks": "gal", "at": "photo", "t": [4.2, 6.0], "max": 60 },
+ { "goal": "the camera reads as a camera", "probe": "What is up at the woman's face?", "choices": ["a camera", "a telephone", "a book", "a bowl of rice", "a hairbrush"], "answer": "a camera", "t": [2.2, 2.2] },
+ { "goal": "the payoff: a flash and a printed picture of the cat", "probe": "What changes from picture 1 to picture 3?", "choices": ["a flash goes off and a printed picture of the cat appears in the air", "the cat runs away", "the woman puts the camera down on the ground", "the woman gives the cat a fish"], "answer": "a flash goes off and a printed picture of the cat appears in the air", "t": [1.0, 3.6, 5.4] }
+]
