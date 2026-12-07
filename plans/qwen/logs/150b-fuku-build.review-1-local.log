@@ -1,0 +1,22 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low)
+
+I reviewed the plan, the builder's report, the full diff of `src/effects/vignettes/q-blow.js` and `src/effects/vcat-qw.js`, and ran the full text review.
+
+**Rubric table, filled with the measured numbers:**
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 19/19 checks PASS; 3 scan entries, all the pinwheel's blade *head* (FLOATS above ground gap 0.5u / vs stick 0.33u / SUNK −0.17u) | The head sits on a 0.66u stick by the object's own design (`HEAD_Z`, objects.json), the plan forbids editing the object file, and the stick touches the ground line — intended geometry, box-test artifact. Accept. |
+| Beats on time? | blades: 180° at 0.9–1.9, 36° raw at 2.3–3.2 (= 0.9 turn), 396° unwrapped at 3.5–5 (goal), 180° at 5.4–6.8; hand up 0.38u at 3.6–4.0, down 0.38u at 5.2–5.6; lean tracks w | All match the plan's beat list; the 3.4-early hand motion is the body lean, within the goal window. |
+| Smooth and loops? | Snaps: none, loop end meets start; 3-turn spin closes | Pass. |
+| Key thing big enough? | pinwheel 36% of kanji height, 21% box area (`big` needs ≥15); blades 36–41% height | Pass. |
+| Hidden? | girl 100%, pinwheel 100%, kanji 100% visible; x 47–84, nothing cut or under the label | Pass. |
+| Blob / apart? | pinwheel vs girl 14.9–16.5 apart; leaves overlap gal2 only 4–16% on the picture (in front by design) | Pass. |
+| Shield hand right? | offset from head [−0.06, −0.05, 0.11] at t+4.5, inside the plan's window (x −0.3..0.1, y −0.2..0.25, z 0.04..0.4) | Pass. |
+| Code slips | code check: 0 errors, 0 warnings | Pass. |
+| Plan numbers kept? | pinwheel middle x 0.58, girl x ~1.03, gaze ≤5° off pinwheel (plan: ≤6°), catalog cost 10 = built cost (check-piece-costs passes; the objects.json budget of 4 was the object over-budgeting — the plan's rule was "set the cost so check-piece-costs passes") | Pass. |
+| Watcher's runs | npm test passed; both probe goals answered correctly 2/2 | Pass. |
+
+The only deviation from the plan (converting `watchAt`/`shieldAt` to world via `localToWorld`) is a space fix the kit requires, matching the pattern in other q- scenes, and the goals confirm it works (gaze 5°, shield offset in window). No picture needed — every question was answered by numbers.
+
+{"decision": "approve", "summary": "All 21 goals PASS with no snaps, clean code check and correct probe answers; the three scan faults are the pinwheel's blade head measured against the ground/stick, which is the object's own intended design (hub on a 0.66u stick) and not the builder's code. The scene reads as the plan: turning blades, sweeping streaks, carried leaves, a girl leaning against the gusts with her hand up at the big one.", "fixes": []}
