@@ -1,0 +1,14 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 5.3 min
+
+Done. Both commits are in on `claude/project-thread-qtx77d` (not pushed, per the rules).
+
+**What was built** — `src/effects/vignettes/q-tie-up.js` now holds the 締める scene exactly as plan 149 says: library `desk` + `parcel` on it, `gal2` bending over it, both hands on the ribbon tails, three cinching pulls (0.04/0.05/0.06 u), the payoff pull squeezing the knot flat with a sparkle 0.2 s later, a testing tug, a pleased nod, and the knot relaxing by 7.8 s so the 8.4 s loop closes.
+
+**Checks** — `node --check`, `npm test`, `check-piece-costs` (0 mismatches), `motion` (snaps none, beats match), `inspect` + `orbit` (renders committed), `seat` all run. Final: **23 of 24 checks PASS**; every motion, seat and visibility goal PASS.
+
+**Left failing, with reasons in the report:**
+- `nothing passes through the woman` at t+3.1–3.7: at the payoff apex the built tail ends at z 0.328 but the plan's hand target assumes 0.37, so the left fist's back edge presses into the ribbon band; the plan's own fix (longer tail in the object file) is off-limits, and raising the hand instead breaks the touches goals.
+- `tailA`/`tailB` SUNK INTO the parcel body: the object's own tail drapes intersect its ribbon band — static from t+0, unchangeable from scene code.
+- Two numbers I did change inside the plan's code (tried with `try_value` first): the knot is re-centred on its bottom pivot at setup so the plan's cinch formula flattens it in place instead of sinking it into the box, and the grip height is 0.59 not 0.575 because the built parcel's ribbon band tops the box at 0.578 (the blockout was a plain box) — 0.59 keeps all four touches goals passing.
+- Reported for Opus (design-level, not changed): from the learner's seat the knot itself is mostly hidden behind the box's near top edge and her bending body (0–16% of rays), and the pulls run toward/away from the seat camera, so the cinch reads weakly there.
