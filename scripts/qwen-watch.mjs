@@ -311,7 +311,7 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
       outcome = `OBJECT DONE (round ${round})`;
       // into the library's list for planners (what it is, its size), when the task says what it is
       const what = val('What'), lf = 'src/effects/pieces/objects/library.json';
-      if (what && size && existsSync(lf)) { const lib = JSON.parse(readFileSync(lf, 'utf8')); lib[obj] = { what, size: size.split(/[\s,]+/).map(Number), ...(real ? { real: real.split(/[\s,]+/).map(Number), k: 1 } : {}), ...(opts ? { opts: JSON.parse(opts) } : {}) }; writeFileSync(lf, JSON.stringify(lib, null, 1) + '\n'); git(`add ${lf}`); git(`commit -q -m "Object library: ${obj} (${bare(name)})"`); }
+      if (what && size && existsSync(lf) && !/^Library:\s*no\b/m.test(plan)) { const lib = JSON.parse(readFileSync(lf, 'utf8')); lib[obj] = { what, size: size.split(/[\s,]+/).map(Number), ...(real ? { real: real.split(/[\s,]+/).map(Number), k: 1 } : {}), ...(opts ? { opts: JSON.parse(opts) } : {}) }; writeFileSync(lf, JSON.stringify(lib, null, 1) + '\n'); git(`add ${lf}`); git(`commit -q -m "Object library: ${obj} (${bare(name)})"`); }
     }
     else { why = probs.join('\n'); push(name, rec); }
   }
