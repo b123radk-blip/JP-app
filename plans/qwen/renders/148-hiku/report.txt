@@ -2,9 +2,9 @@
 
 ## Goals: 8 of 8 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
 
-  PASS the guitar shows big: 20 moments, e.g. t+0: shows 42% as big as the kanji (needs ≥ 12)
-  PASS the learner sees the woman: 20 moments, e.g. t+0: 80% visible (needs ≥ 80)
-  PASS the learner sees the guitar: 20 moments, e.g. t+0: 96% visible (needs ≥ 60)
+  PASS the guitar shows big: 20 moments, e.g. t+0: shows 20% as big as the kanji (needs ≥ 12)
+  PASS the learner sees the woman: 20 moments, e.g. t+0: 98% visible (needs ≥ 80)
+  PASS the learner sees the guitar: 20 moments, e.g. t+0: 92% visible (needs ≥ 60)
   PASS the learner sees the kanji: 20 moments, e.g. t+0: 100% visible (needs ≥ 95)
   PASS the dog is seen beside her: 20 moments, e.g. t+0: 100% visible (needs ≥ 80)
   PASS the dog shows big: 20 moments, e.g. t+0: shows 70% as big as the kanji (needs ≥ 8)
@@ -13,63 +13,32 @@
 
 ## The whole loop, every 0.5 s from t+0 to t+8 (numbers only; the T ids differ from moment to moment)
 
-  - t+0, t+6.5, t+8 (worst at t+0): model gal2: 80% visible (20% behind the guitar); shows 70% as big as the kanji
-  - t+1.25, t+2, t+3, t+4.5, t+6 to t+6.5 (worst at t+6): model dog: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.26u)
-
-## t+0 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
-
-Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
-  T1 model gal2: size 0.37 x 0.94 x 0.54, centre [0.63, 0.46, 0.19], bottom 0, top 0.93
-  T2 model dog: size 0.42 x 0.45 x 0.44, centre [0.88, 0.23, 0.54], bottom 0, top 0.45
-  T3 mesh brown/dark brown #b5762a/#2e1c0d: size 0.6 x 0.56 x 0.09, centre [0.48, 0.5, 0.34], bottom 0.22, top 0.77
-  T4 mesh tell (white/black #f2e8d0/#0b0b0b): size 0.55 x 0.51 x 0.03, centre [0.48, 0.49, 0.38], bottom 0.23, top 0.75
-
-What each solid thing rests on (it should touch it, unless it is meant to fly):
-  T1 model gal2: touches the ground line (bottom of the kanji)
-  T2 model dog: touches the ground line (bottom of the kanji)
-  T3 mesh brown/dark brown #b5762a/#2e1c0d: carried or worn by T1 model gal2 (it moves with them: check it sits right in the close-ups)
-  T4 mesh tell (white/black #f2e8d0/#0b0b0b): carried or worn by T1 model gal2 (it moves with them: check it sits right in the close-ups)
-
-Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
-  none
-
-Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
-  T1 model gal2 right hand at [0.49,0.26,0.15]: nearest own body part right knee 0.14u away; nearest other thing T3 mesh brown/dark brown #b5762a/#2e1c0d 0.14u away
-  T1 model gal2 left hand at [0.62,0.54,0.38]: nearest own body part eyes 0.23u away; nearest other thing T3 mesh brown/dark brown #b5762a/#2e1c0d 0u away (inside its box: touching or passing through)
-
-Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
-  T1 model gal2: 80% visible (20% behind the guitar); shows 70% as big as the kanji
-  the guitar (1 piece): 96% visible (4% behind T1 model gal2); shows 42% as big as the kanji; its top turned 2° toward you (0 = edge-on, 90 = facing you)
-  the dog (1 piece): 100% visible; shows 70% as big as the kanji; its top turned -5° toward you (0 = edge-on, 90 = facing you)
-  the kanji: 100% visible
-
-POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
-  - T1 model gal2: 80% visible (20% behind the guitar); shows 70% as big as the kanji
+  - t+1.25, t+4.5, t+6 to t+6.5 (worst at t+6): model dog: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.08u)
 
 ## t+0.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
-  T1 model gal2: size 0.37 x 0.94 x 0.59, centre [0.62, 0.47, 0.22], bottom 0, top 0.94
-  T2 model dog: size 0.44 x 0.45 x 0.43, centre [0.85, 0.23, 0.52], bottom 0, top 0.45
-  T3 mesh brown/dark brown #b5762a/#2e1c0d: size 0.6 x 0.56 x 0.09, centre [0.48, 0.5, 0.34], bottom 0.22, top 0.77
-  T4 mesh tell (white/black #f2e8d0/#0b0b0b): size 0.55 x 0.51 x 0.03, centre [0.48, 0.49, 0.38], bottom 0.23, top 0.75
+  T1 mesh brown/dark brown #b5762a/#2e1c0d: size 0.46 x 0.36 x 0.06, centre [0.4, 0.58, 0.26], bottom 0.4, top 0.77
+  T2 mesh tell (white/black #f2e8d0/#0b0b0b): size 0.42 x 0.33 x 0.02, centre [0.4, 0.58, 0.28], bottom 0.42, top 0.74
+  T3 model gal2: size 0.51 x 0.94 x 0.47, centre [0.55, 0.47, 0.16], bottom 0, top 0.94
+  T4 model dog: size 0.44 x 0.45 x 0.43, centre [0.85, 0.23, 0.52], bottom 0, top 0.45
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
-  T1 model gal2: touches the ground line (bottom of the kanji)
-  T2 model dog: touches the ground line (bottom of the kanji)
-  T3 mesh brown/dark brown #b5762a/#2e1c0d: carried or worn by T1 model gal2 (it moves with them: check it sits right in the close-ups)
-  T4 mesh tell (white/black #f2e8d0/#0b0b0b): carried or worn by T1 model gal2 (it moves with them: check it sits right in the close-ups)
+  T1 mesh brown/dark brown #b5762a/#2e1c0d: carried or worn by T3 model gal2 (it moves with them: check it sits right in the close-ups)
+  T2 mesh tell (white/black #f2e8d0/#0b0b0b): carried or worn by T3 model gal2 (it moves with them: check it sits right in the close-ups)
+  T3 model gal2: touches the ground line (bottom of the kanji)
+  T4 model dog: touches the ground line (bottom of the kanji)
 
 Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
   none
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
-  T1 model gal2 right hand at [0.51,0.47,0.41]: nearest own body part right shoulder 0.27u away; nearest other thing T4 mesh tell (white/black #f2e8d0/#0b0b0b) 0.02u away
-  T1 model gal2 left hand at [0.62,0.54,0.38]: nearest own body part eyes 0.23u away; nearest other thing T3 mesh brown/dark brown #b5762a/#2e1c0d 0u away (inside its box: touching or passing through)
+  T3 model gal2 right hand at [0.36,0.49,0.3]: nearest own body part right shoulder 0.24u away; nearest other thing T2 mesh tell (white/black #f2e8d0/#0b0b0b) 0u away
+  T3 model gal2 left hand at [0.55,0.57,0.3]: nearest own body part right shoulder 0.16u away; nearest other thing T2 mesh tell (white/black #f2e8d0/#0b0b0b) 0u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
-  T1 model gal2: 87% visible (13% behind the guitar); shows 67% as big as the kanji
-  the guitar (1 piece): 92% visible (8% behind T1 model gal2); shows 40% as big as the kanji; its top turned 2° toward you (0 = edge-on, 90 = facing you)
+  T3 model gal2: 98% visible (2% behind the guitar); shows 80% as big as the kanji
+  the guitar (1 piece): 79% visible (21% behind T3 model gal2); shows 17% as big as the kanji; its top turned -1° toward you (0 = edge-on, 90 = facing you)
   the dog (1 piece): 100% visible; shows 71% as big as the kanji; its top turned -5° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
@@ -78,97 +47,95 @@ No measured faults. Still look at the pictures: the numbers cannot see everythin
 ## t+1.4 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
-  T1 model gal2: size 0.44 x 0.93 x 0.53, centre [0.62, 0.46, 0.21], bottom 0, top 0.92
-  T2 model dog: size 0.43 x 0.45 x 0.43, centre [0.85, 0.29, 0.53], bottom 0.07, top 0.52
-  T3 mesh brown/dark brown #b5762a/#2e1c0d: size 0.6 x 0.56 x 0.09, centre [0.48, 0.5, 0.34], bottom 0.22, top 0.77
-  T4 mesh tell (white/black #f2e8d0/#0b0b0b): size 0.55 x 0.51 x 0.03, centre [0.48, 0.49, 0.38], bottom 0.23, top 0.75
+  T1 mesh brown/dark brown #b5762a/#2e1c0d: size 0.46 x 0.36 x 0.06, centre [0.4, 0.58, 0.26], bottom 0.4, top 0.77
+  T2 mesh tell (white/black #f2e8d0/#0b0b0b): size 0.42 x 0.33 x 0.02, centre [0.4, 0.58, 0.28], bottom 0.42, top 0.74
+  T3 model gal2: size 0.56 x 0.93 x 0.43, centre [0.58, 0.46, 0.21], bottom 0, top 0.93
+  T4 model dog: size 0.43 x 0.45 x 0.43, centre [0.85, 0.25, 0.53], bottom 0.02, top 0.47
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
-  T1 model gal2: touches the ground line (bottom of the kanji)
-  T2 model dog: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.07u)
-  T3 mesh brown/dark brown #b5762a/#2e1c0d: carried or worn by T1 model gal2 (it moves with them: check it sits right in the close-ups)
-  T4 mesh tell (white/black #f2e8d0/#0b0b0b): carried or worn by T1 model gal2 (it moves with them: check it sits right in the close-ups)
+  T1 mesh brown/dark brown #b5762a/#2e1c0d: carried or worn by T3 model gal2 (it moves with them: check it sits right in the close-ups)
+  T2 mesh tell (white/black #f2e8d0/#0b0b0b): carried or worn by T3 model gal2 (it moves with them: check it sits right in the close-ups)
+  T3 model gal2: touches the ground line (bottom of the kanji)
+  T4 model dog: touches the ground line (bottom of the kanji)
 
 Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
   none
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
-  T1 model gal2 right hand at [0.53,0.39,0.36]: nearest own body part eyes 0.26u away; nearest other thing T3 mesh brown/dark brown #b5762a/#2e1c0d 0u away (inside its box: touching or passing through)
-  T1 model gal2 left hand at [0.62,0.54,0.38]: nearest own body part eyes 0.15u away; nearest other thing T3 mesh brown/dark brown #b5762a/#2e1c0d 0u away (inside its box: touching or passing through)
+  T3 model gal2 right hand at [0.37,0.41,0.29]: nearest own body part right shoulder 0.28u away; nearest other thing T1 mesh brown/dark brown #b5762a/#2e1c0d 0.01u away
+  T3 model gal2 left hand at [0.55,0.57,0.3]: nearest own body part eyes 0.1u away; nearest other thing T2 mesh tell (white/black #f2e8d0/#0b0b0b) 0u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
-  T1 model gal2: 88% visible (12% behind the guitar, 0% behind the dog); shows 70% as big as the kanji
-  the guitar (1 piece): 90% visible (10% behind T1 model gal2); shows 39% as big as the kanji; its top turned 2° toward you (0 = edge-on, 90 = facing you)
+  T3 model gal2: 99% visible (1% behind the guitar); shows 89% as big as the kanji
+  the guitar (1 piece): 88% visible (12% behind T3 model gal2); shows 19% as big as the kanji; its top turned -1° toward you (0 = edge-on, 90 = facing you)
   the dog (1 piece): 100% visible; shows 69% as big as the kanji; its top turned -6° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
-POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
-  - T2 model dog: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.07u)
+No measured faults. Still look at the pictures: the numbers cannot see everything.
 
 ## t+3 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
-  T1 mesh n1 (white #ffffff): size 0.1 x 0.12 x 0.03, centre [0.25, 0.79, -0.11], bottom 0.73, top 0.86
-  T2 mesh n2 (white #ffffff): size 0.11 x 0.14 x 0.04, centre [0.29, 0.64, -0.11], bottom 0.57, top 0.71
-  T3 model gal2: size 0.45 x 0.92 x 0.51, centre [0.62, 0.45, 0.23], bottom 0, top 0.91
-  T4 model dog: size 0.42 x 0.45 x 0.44, centre [0.88, 0.29, 0.54], bottom 0.07, top 0.52
-  T5 mesh brown/dark brown #b5762a/#2e1c0d: size 0.6 x 0.56 x 0.09, centre [0.48, 0.5, 0.34], bottom 0.22, top 0.77
-  T6 mesh tell (white/black #f2e8d0/#0b0b0b): size 0.55 x 0.51 x 0.03, centre [0.48, 0.49, 0.38], bottom 0.23, top 0.75
+  T1 mesh n1 (yellow #ffd030): size 0.1 x 0.12 x 0.03, centre [0.25, 0.89, 0.29], bottom 0.83, top 0.96
+  T2 mesh n2 (yellow #ffd030): size 0.11 x 0.14 x 0.04, centre [0.3, 0.74, 0.29], bottom 0.67, top 0.81
+  T3 mesh brown/dark brown #b5762a/#2e1c0d: size 0.46 x 0.36 x 0.06, centre [0.4, 0.58, 0.26], bottom 0.4, top 0.77
+  T4 mesh tell (white/black #f2e8d0/#0b0b0b): size 0.42 x 0.33 x 0.02, centre [0.4, 0.58, 0.28], bottom 0.42, top 0.74
+  T5 model gal2: size 0.56 x 0.92 x 0.42, centre [0.59, 0.45, 0.23], bottom 0, top 0.91
+  T6 model dog: size 0.42 x 0.45 x 0.44, centre [0.88, 0.25, 0.54], bottom 0.02, top 0.47
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
-  T1 mesh n1 (white #ffffff): in the air on purpose (an effect: a star, a heart)
-  T2 mesh n2 (white #ffffff): in the air on purpose (an effect: a star, a heart)
-  T3 model gal2: touches the ground line (bottom of the kanji)
-  T4 model dog: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.07u)
-  T5 mesh brown/dark brown #b5762a/#2e1c0d: carried or worn by T3 model gal2 (it moves with them: check it sits right in the close-ups)
-  T6 mesh tell (white/black #f2e8d0/#0b0b0b): carried or worn by T3 model gal2 (it moves with them: check it sits right in the close-ups)
+  T1 mesh n1 (yellow #ffd030): in the air on purpose (an effect: a star, a heart)
+  T2 mesh n2 (yellow #ffd030): in the air on purpose (an effect: a star, a heart)
+  T3 mesh brown/dark brown #b5762a/#2e1c0d: carried or worn by T5 model gal2 (it moves with them: check it sits right in the close-ups)
+  T4 mesh tell (white/black #f2e8d0/#0b0b0b): carried or worn by T5 model gal2 (it moves with them: check it sits right in the close-ups)
+  T5 model gal2: touches the ground line (bottom of the kanji)
+  T6 model dog: touches the ground line (bottom of the kanji)
 
 Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
   none
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
-  T3 model gal2 right hand at [0.53,0.38,0.38]: nearest own body part eyes 0.26u away; nearest other thing T5 mesh brown/dark brown #b5762a/#2e1c0d 0u away (inside its box: touching or passing through)
-  T3 model gal2 left hand at [0.62,0.54,0.38]: nearest own body part eyes 0.13u away; nearest other thing T5 mesh brown/dark brown #b5762a/#2e1c0d 0u away (inside its box: touching or passing through)
+  T5 model gal2 right hand at [0.37,0.41,0.29]: nearest own body part right shoulder 0.27u away; nearest other thing T3 mesh brown/dark brown #b5762a/#2e1c0d 0.01u away
+  T5 model gal2 left hand at [0.55,0.58,0.3]: nearest own body part eyes 0.09u away; nearest other thing T4 mesh tell (white/black #f2e8d0/#0b0b0b) 0u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
-  T3 model gal2: 90% visible (10% behind the guitar); shows 74% as big as the kanji
-  the guitar (1 piece): 87% visible (13% behind T3 model gal2); shows 38% as big as the kanji; its top turned 2° toward you (0 = edge-on, 90 = facing you)
+  T5 model gal2: 99% visible (1% behind the guitar); shows 89% as big as the kanji
+  the guitar (1 piece): 88% visible (12% behind T5 model gal2); shows 19% as big as the kanji; its top turned -1° toward you (0 = edge-on, 90 = facing you)
   the dog (1 piece): 100% visible; shows 70% as big as the kanji; its top turned -6° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
-POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
-  - T4 model dog: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.07u)
+No measured faults. Still look at the pictures: the numbers cannot see everything.
 
 ## t+5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
-  T1 mesh n3 (white #ffffff): size 0.03 x 0.04 x 0.01, centre [0.25, 0.9, -0.1], bottom 0.88, top 0.92
-  T2 mesh n4 (white #ffffff): size 0.13 x 0.16 x 0.04, centre [0.3, 0.78, -0.11], bottom 0.7, top 0.86
-  T3 mesh n5 (white #ffffff): size 0.05 x 0.06 x 0.02, centre [0.32, 0.59, -0.12], bottom 0.56, top 0.62
-  T4 model gal2: size 0.44 x 0.93 x 0.57, centre [0.61, 0.46, 0.23], bottom 0, top 0.92
-  T5 model dog: size 0.42 x 0.45 x 0.44, centre [0.88, 0.23, 0.54], bottom 0, top 0.45
-  T6 mesh brown/dark brown #b5762a/#2e1c0d: size 0.6 x 0.56 x 0.09, centre [0.48, 0.5, 0.34], bottom 0.22, top 0.77
-  T7 mesh tell (white/black #f2e8d0/#0b0b0b): size 0.55 x 0.51 x 0.03, centre [0.48, 0.49, 0.38], bottom 0.23, top 0.75
+  T1 mesh n3 (yellow #ffd030): size 0.03 x 0.04 x 0.01, centre [0.27, 1, 0.3], bottom 0.98, top 1.02
+  T2 mesh n4 (yellow #ffd030): size 0.13 x 0.16 x 0.04, centre [0.33, 0.88, 0.29], bottom 0.8, top 0.96
+  T3 mesh n5 (yellow #ffd030): size 0.05 x 0.06 x 0.02, centre [0.36, 0.69, 0.28], bottom 0.66, top 0.72
+  T4 mesh brown/dark brown #b5762a/#2e1c0d: size 0.46 x 0.36 x 0.06, centre [0.4, 0.58, 0.26], bottom 0.4, top 0.77
+  T5 mesh tell (white/black #f2e8d0/#0b0b0b): size 0.42 x 0.33 x 0.02, centre [0.4, 0.58, 0.28], bottom 0.42, top 0.74
+  T6 model gal2: size 0.56 x 0.93 x 0.42, centre [0.57, 0.46, 0.21], bottom 0, top 0.92
+  T7 model dog: size 0.42 x 0.45 x 0.44, centre [0.88, 0.23, 0.54], bottom 0, top 0.45
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
-  T1 mesh n3 (white #ffffff): in the air on purpose (an effect: a star, a heart)
-  T2 mesh n4 (white #ffffff): in the air on purpose (an effect: a star, a heart)
-  T3 mesh n5 (white #ffffff): in the air on purpose (an effect: a star, a heart)
-  T4 model gal2: touches the ground line (bottom of the kanji)
-  T5 model dog: touches the ground line (bottom of the kanji)
-  T6 mesh brown/dark brown #b5762a/#2e1c0d: carried or worn by T4 model gal2 (it moves with them: check it sits right in the close-ups)
-  T7 mesh tell (white/black #f2e8d0/#0b0b0b): carried or worn by T4 model gal2 (it moves with them: check it sits right in the close-ups)
+  T1 mesh n3 (yellow #ffd030): in the air on purpose (an effect: a star, a heart)
+  T2 mesh n4 (yellow #ffd030): in the air on purpose (an effect: a star, a heart)
+  T3 mesh n5 (yellow #ffd030): in the air on purpose (an effect: a star, a heart)
+  T4 mesh brown/dark brown #b5762a/#2e1c0d: carried or worn by T6 model gal2 (it moves with them: check it sits right in the close-ups)
+  T5 mesh tell (white/black #f2e8d0/#0b0b0b): carried or worn by T6 model gal2 (it moves with them: check it sits right in the close-ups)
+  T6 model gal2: touches the ground line (bottom of the kanji)
+  T7 model dog: touches the ground line (bottom of the kanji)
 
 Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
   none
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
-  T4 model gal2 right hand at [0.51,0.47,0.4]: nearest own body part eyes 0.2u away; nearest other thing T7 mesh tell (white/black #f2e8d0/#0b0b0b) 0.01u away
-  T4 model gal2 left hand at [0.62,0.54,0.38]: nearest own body part eyes 0.15u away; nearest other thing T6 mesh brown/dark brown #b5762a/#2e1c0d 0u away (inside its box: touching or passing through)
+  T6 model gal2 right hand at [0.36,0.49,0.3]: nearest own body part eyes 0.22u away; nearest other thing T5 mesh tell (white/black #f2e8d0/#0b0b0b) 0u away
+  T6 model gal2 left hand at [0.55,0.57,0.3]: nearest own body part eyes 0.11u away; nearest other thing T5 mesh tell (white/black #f2e8d0/#0b0b0b) 0u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
-  T4 model gal2: 90% visible (10% behind the guitar); shows 73% as big as the kanji
-  the guitar (1 piece): 87% visible (13% behind T4 model gal2); shows 38% as big as the kanji; its top turned 2° toward you (0 = edge-on, 90 = facing you)
+  T6 model gal2: 98% visible (1% behind the guitar, 1% behind other things (props, labels)); shows 88% as big as the kanji
+  the guitar (1 piece): 75% visible (25% behind T6 model gal2); shows 16% as big as the kanji; its top turned -1° toward you (0 = edge-on, 90 = facing you)
   the dog (1 piece): 100% visible; shows 70% as big as the kanji; its top turned -5° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
@@ -177,36 +144,36 @@ No measured faults. Still look at the pictures: the numbers cannot see everythin
 ## t+6.1 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
-  T1 mesh n5 (white #ffffff): size 0.11 x 0.14 x 0.04, centre [0.3, 0.86, -0.11], bottom 0.79, top 0.93
-  T2 mesh n6 (white #ffffff): size 0.1 x 0.12 x 0.03, centre [0.33, 0.7, -0.12], bottom 0.63, top 0.76
-  T3 model gal2: size 0.39 x 0.94 x 0.6, centre [0.67, 0.47, 0.22], bottom 0, top 0.94
-  T4 model dog: size 0.42 x 0.45 x 0.44, centre [0.87, 0.43, 0.54], bottom 0.2, top 0.65
-  T5 mesh brown/dark brown #b5762a/#2e1c0d: size 0.6 x 0.56 x 0.09, centre [0.48, 0.5, 0.34], bottom 0.22, top 0.77
-  T6 mesh tell (white/black #f2e8d0/#0b0b0b): size 0.55 x 0.51 x 0.03, centre [0.48, 0.49, 0.38], bottom 0.23, top 0.75
+  T1 mesh n5 (yellow #ffd030): size 0.11 x 0.14 x 0.04, centre [0.34, 0.96, 0.29], bottom 0.89, top 1.03
+  T2 mesh n6 (yellow #ffd030): size 0.1 x 0.12 x 0.03, centre [0.38, 0.8, 0.29], bottom 0.73, top 0.86
+  T3 mesh brown/dark brown #b5762a/#2e1c0d: size 0.46 x 0.36 x 0.06, centre [0.4, 0.58, 0.26], bottom 0.4, top 0.77
+  T4 mesh tell (white/black #f2e8d0/#0b0b0b): size 0.42 x 0.33 x 0.02, centre [0.4, 0.58, 0.28], bottom 0.42, top 0.74
+  T5 model gal2: size 0.57 x 0.94 x 0.48, centre [0.57, 0.47, 0.15], bottom 0, top 0.94
+  T6 model dog: size 0.42 x 0.45 x 0.44, centre [0.87, 0.29, 0.54], bottom 0.06, top 0.51
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
-  T1 mesh n5 (white #ffffff): in the air on purpose (an effect: a star, a heart)
-  T2 mesh n6 (white #ffffff): in the air on purpose (an effect: a star, a heart)
-  T3 model gal2: touches the ground line (bottom of the kanji)
-  T4 model dog: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.2u)
-  T5 mesh brown/dark brown #b5762a/#2e1c0d: carried or worn by T3 model gal2 (it moves with them: check it sits right in the close-ups)
-  T6 mesh tell (white/black #f2e8d0/#0b0b0b): carried or worn by T3 model gal2 (it moves with them: check it sits right in the close-ups)
+  T1 mesh n5 (yellow #ffd030): in the air on purpose (an effect: a star, a heart)
+  T2 mesh n6 (yellow #ffd030): in the air on purpose (an effect: a star, a heart)
+  T3 mesh brown/dark brown #b5762a/#2e1c0d: carried or worn by T5 model gal2 (it moves with them: check it sits right in the close-ups)
+  T4 mesh tell (white/black #f2e8d0/#0b0b0b): carried or worn by T5 model gal2 (it moves with them: check it sits right in the close-ups)
+  T5 model gal2: touches the ground line (bottom of the kanji)
+  T6 model dog: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.06u)
 
 Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
   none
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
-  T3 model gal2 right hand at [0.51,0.47,0.41]: nearest own body part right shoulder 0.28u away; nearest other thing T6 mesh tell (white/black #f2e8d0/#0b0b0b) 0.01u away
-  T3 model gal2 left hand at [0.62,0.54,0.38]: nearest own body part neck 0.24u away; nearest other thing T5 mesh brown/dark brown #b5762a/#2e1c0d 0u away (inside its box: touching or passing through)
+  T5 model gal2 right hand at [0.36,0.49,0.3]: nearest own body part right shoulder 0.26u away; nearest other thing T4 mesh tell (white/black #f2e8d0/#0b0b0b) 0u away
+  T5 model gal2 left hand at [0.55,0.57,0.3]: nearest own body part right shoulder 0.16u away; nearest other thing T4 mesh tell (white/black #f2e8d0/#0b0b0b) 0u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
-  T3 model gal2: 85% visible (14% behind the guitar, 1% behind the dog); shows 71% as big as the kanji
-  the guitar (1 piece): 92% visible (8% behind T3 model gal2); shows 40% as big as the kanji; its top turned 2° toward you (0 = edge-on, 90 = facing you)
-  the dog (1 piece): 100% visible; shows 70% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  T5 model gal2: 98% visible (2% behind the guitar); shows 83% as big as the kanji
+  the guitar (1 piece): 78% visible (22% behind T5 model gal2); shows 17% as big as the kanji; its top turned -1° toward you (0 = edge-on, 90 = facing you)
+  the dog (1 piece): 100% visible; shows 70% as big as the kanji; its top turned -6° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
 POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
-  - T4 model dog: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.2u)
+  - T6 model dog: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.06u)
 
 Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
   plans/qwen/renders/148-hiku/overview.jpg
@@ -227,9 +194,8 @@ Pictures: open these sheets with your read tool (tiles are numbered; each tile's
     14. the whole scene from right, t+6.1 (t6.1-scene-right.jpg)
     15. what the learner sees, t+6.1 (t6.1-learner.jpg)
   plans/qwen/renders/148-hiku/faults.jpg
-    1. fault 1 (t+0): T1 model gal2: 80% visible (20% behind the guitar); shows 70% as big as the kanji (fault1-seat-t0.jpg)
-    2. fault 2 from front (t+6.1): T4 model dog: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.2u) (fault2-front-t6.1.jpg)
-    3. fault 2 from right (t+6.1): T4 model dog: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.2u) (fault2-right-t6.1.jpg)
+    1. fault 1 from front (t+6.1): T6 model dog: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.06u) (fault1-front-t6.1.jpg)
+    2. fault 1 from right (t+6.1): T6 model dog: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.06u) (fault1-right-t6.1.jpg)
   plans/qwen/renders/148-hiku/held.jpg
     1. mesh brown/dark brown #b5762a/#2e1c0d: carried or worn by model gal2 (it moves with them: check it sits right in the close-ups) (from front, t+0.5) (held-1-front-t0.5.jpg)
     2. mesh brown/dark brown #b5762a/#2e1c0d: carried or worn by model gal2 (it moves with them: check it sits right in the close-ups) (from left, t+0.5) (held-2-left-t0.5.jpg)
@@ -243,8 +209,6 @@ Pictures: open these sheets with your read tool (tiles are numbered; each tile's
     10. mesh tell (white/black #f2e8d0/#0b0b0b): carried or worn by model gal2 (it moves with them: check it sits right in the close-ups) (from front, t+3) (held-10-front-t3.jpg)
     11. mesh tell (white/black #f2e8d0/#0b0b0b): carried or worn by model gal2 (it moves with them: check it sits right in the close-ups) (from left, t+3) (held-11-left-t3.jpg)
     12. mesh tell (white/black #f2e8d0/#0b0b0b): carried or worn by model gal2 (it moves with them: check it sits right in the close-ups) (from right, t+3) (held-12-right-t3.jpg)
-  plans/qwen/renders/148-hiku/people.jpg
-    1. T1 gal2 close, from front (t+0) (gal2-front-t0.jpg)
-    2. T1 gal2 close, from right (t+0) (gal2-right-t0.jpg)
+  (no people close-ups: no fault names a person or animal; --people adds them)
 
 For a closer look at anything: node scripts/inspect.mjs w1419370 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
