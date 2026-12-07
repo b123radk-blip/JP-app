@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.5 min
+
+Done. Both commits are in, nothing pushed.
+
+**What I built** — `src/effects/pieces/objects/photo1.js`, 2 draw calls, 238 triangles:
+1. **Paper**: one white slab, portrait 0.17 x 0.22 x 0.006u, tiny rounded corners, matte (roughness 0.9), plain white back.
+2. **Picture decal** 0.001u in front: pale green ground inside an exactly even 0.017u white border (1/10 of the card's width, by construction — the green region is centred at `W-2B x H-2B`), with a flat orange-brown shiba: round head, two triangular ears, oval body overlapping the head (one flat shape), a thin curled tail stroke off the body's right side, two dark eye dots.
+
+**Two repair rounds** (each measured, before/after in the report):
+- Round 1 → ears shortened (cat-like at 1.7 hr), head/body gap closed, decal offset 0.002→0.001u so depth went 0.008u → 0.007u (within 25% of 0.006).
+- Round 2 → head and body made to touch/overlap, eye dots widened apart.
+
+**Final check** (`object-verify.mjs`): all 9 PASS — length 0.17u, height 0.22u, depth 0.007u, rests on y=0, centred, 2/3 dc, 238 tris, 4 colours with the second at 32.4%; back is 100% white. `npm test` ends `recipe check ok`. The task has no options, so only the plain state exists.
+
+**Known residue** (in the report): at 54 px the eye dots are ~2 px each, and the dog still reads a bit cat-like at seat scale — but the brief fixes those exact features, so I left them as specified.
