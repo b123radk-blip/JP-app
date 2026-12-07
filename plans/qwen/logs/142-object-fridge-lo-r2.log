@@ -1,0 +1,20 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.4 min
+
+Done. Summary of this round for task 142 (fridge-lo):
+
+**The problem** (watcher's describe check): "a bright thin strip protruding from under the base" in the three-quarter/side views.
+
+**What it was** — three things stacked at the foot, all white/bright against the dark plinth:
+1. The body's own bottom face lay on the same plane y = 0 as the plinth's bottom, so the white body z-fought into bright patches under the dark plinth (the camera sits slightly below floor level, so the underside shows).
+2. The plinth was 0.004u wider with sharp corners.
+3. The body's slab bevel (0.15) flared a bright rounded lip at the foot.
+
+**The fix** (`src/effects/pieces/objects/fridge-lo.js`, picture-book style — how a real fridge's foot is drawn):
+- Plinth is now flush with the body (W x D exactly) — nothing protrudes.
+- The body stands **on** the plinth: square foot, no shared bottom plane, so only the dark plinth underside shows.
+- Flat faces (bevel 0, which the brief allows — "rounded vertical edges" come from the outline), top corners rounded.
+
+**Checks:** `object-verify` all PASS (1 mesh, 1092 tris, 0.318 x 0.901 x 0.363u, rests at y = 0, 3 colours); zoomed views confirm the strip is gone in every view; the two-door tell and identity still read.
+
+**Report** updated (`plans/qwen/done/142-object-fridge-lo.md`, round 2 logged) and committed as `f86149c1` — not pushed. No `fridge-lo-angles.json` was offered this round, so none was written.
