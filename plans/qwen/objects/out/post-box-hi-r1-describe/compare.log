@@ -1,0 +1,11 @@
+Judging from the description alone, against the brief:
+
+- Body (red cylinder, base → 0.85 height): described as a tall smooth red cylinder. ✓
+- Cap (dome + dark red seam ring): "rounded dome cap" and "faint groove where the dome meets the cylinder". ✓
+- Base (dark grey disc, slightly wider): "flat dark grey-black disc or ring underneath, slightly wider than the body". ✓
+- Slot (black box on the front at 0.72 height, under a red ledge): the describer sees a black rectangle, but it **protrudes sideways** as a stub rather than sitting flush on the +z face, and the ledge is not visible. A real post box's slot is a flat/recessed opening in the front, so the protruding stub reads as a handle, tab or keyhole — a child would notice it as "something stuck out on the side".
+- First-glance identity: "glossy red pillar mailbox / red post with domed top" is the same thing as the brief's round red Japanese street post box. Gloss/plastic look and fewer details are not mismatches.
+
+So only one clear mismatch: the slot reads as a protruding tab.
+
+{"missing": [], "extra": ["a black rectangular stub sticking out sideways below the dome (the brief's mail slot should be a flat recess on the front face, not a protruding tab)"], "wrong": []}

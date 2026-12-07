@@ -1,0 +1,9 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a glossy red pillar mailbox / red post with domed top")
+  seen: body: tall smooth red cylinder with a rounded dome cap, glossy
+  seen: base: flat dark grey-black disc or ring underneath, slightly wider than the body
+  seen: tab: small black rectangular stub protruding from one side just below the dome
+  seen: seam: faint groove where the dome meets the cylinder body
+  odd: the black tab sticks out sideways rather than being a recessed slot, door or sign
+  odd: the body is completely blank — no slot, door, plate or emblem anywhere
+  odd: very uniform glossy red with a strong specular highlight, looks plastic-like
+  FAIL has what a real one doesn't: a black rectangular stub sticking out sideways below the dome (the brief's mail slot should be a flat recess on the front face, not a protruding tab)
