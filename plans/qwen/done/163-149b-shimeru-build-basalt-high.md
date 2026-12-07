@@ -108,3 +108,73 @@ POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
   that is the bbox-overlap classification (her bent body and hands are around the knot and tails); the
   close-ups show the knot on the parcel and the tails on the box top, with her hands on the tail strips, which
   is what the plan wants.
+## Round 2
+
+The watcher's one FAIL was `nothing passes through the woman` at t+3.5: `model gal2 PASSES INTO mesh red/beige
+#d03040/#c9a06a: 5 skin points inside it, near the bones FistL` — the payoff-apex left fist.
+
+### What I changed (two numbers inside the plan's code, both in `src/effects/vignettes/q-tie-up.js`)
+
+1. **Left hand rides 0.07 u up at the payoff apex only:** `const yL = 0.59 + 0.07 * inOut(v, 2.9, 0.4, 3.7, 0.2);`
+   and `p.handTo('L', at(hl, 0.575, yL, 0.31 + s), k)`. The apex hold (3.3-3.8) lies in the gap between the two
+   touches windows (1.35-3 and 4-5.15), so no goal measures the hand there; all four touches goals stayed PASS with
+   the same counts as round 1 (48 of 475 at t+4).
+2. **The bend is 0.06 rad lighter over the same apex window:** `p.bow((0.4 - 0.06 * inOut(v, 2.9, 0.4, 3.7, 0.2)) *
+   inOut(v, 0.9, 0.4, 5.5, 0.4))` — with the lift alone the fist cleared but the forearm dipped into the band
+   (`LowerArmL`); lifting the shoulder with the bend keeps the forearm out too. The bend still eases in by 1.3 and is
+   full through pulls 1-2 and the testing tug; only the apex hold stands a shade straighter.
+
+### Why this shape of fix (what I measured before changing anything)
+
+- `measure` at t+2.7 / t+3.5: the left hand point rides (0.58, 0.59, 0.33) -> (0.58, 0.59, 0.35); `tailA` (the strip
+  on the top plus its drape) spans z 0.23-0.33, top 0.59; the parcel body box (the red/beige mesh) spans z 0.08-0.32
+  with the ribbon band on the +z face at z 0.320-0.326 and the top band at y 0.572-0.578.
+- A throwaway probe (`.cache/probe-fault.mjs`, since deleted; it replicated the checker's skin-point collection —
+  every 3rd vertex of gal2's meshes in world space against the parcel body's box shrunk 0.005 u) showed the 5 caught
+  points are the fist paddle's back-bottom corner at u (0.53-0.59, 0.527-0.556, 0.304-0.319): inside the cardboard
+  volume below the box top, i.e. the fist hangs back and down into the +z face at the apex reach.
+- Tried and rejected with `try_value` (each left the 5-point fault or broke a goal): grip base 0.29; apex z-pushes
+  +0.02 and +0.05 (the fist saturates at z ~0.35 whatever the target); capping the left pull-3 at 0.05; stepping her
+  to 0.80 (made it worse: 6-7 points); lifts of 0.04 and 0.08 alone (0.08 cleared `FistL` but put `LowerArmL` in).
+  The 0.07 lift + 0.06 lighter bend together clears it: `check_goals` 24 of 24, and the full inspect below agrees.
+- The plan's own remedy for an apex hand fault ("a longer tail in the object") stays out of reach: the object file is
+  not mine to change; this fix stays inside the scene code the plan gave me.
+
+### Checks (real last lines)
+
+- `node --check src/effects/vignettes/q-tie-up.js` -> prints nothing (OK).
+- `npm test` -> `content check ok: 855 cards (282 kanji, 573 words), 1 enabled deck(s), 1670 audio clips` /
+  `0 pair(s) at or above 0.72` / `recipe check ok` (no FAILED).
+- `node scripts/check-piece-costs.mjs vignette "^q-tie-up$"` -> `746 recipes, 0 cost mismatches`.
+- `node scripts/motion.mjs w1436570 --goals ... --loop 8.4` -> Snaps `none`; Motion goals `15 of 15 PASS`; the
+  timeline still matches the plan's beats (bend in 0.9-1.27, hands off 4.43-5.9 / 4.47-6.1, head up + nod
+  5.53-6.47; the left hand's 0.07 apex lift and the chest's 3.73-3.87 settle show as small extra lines).
+- `node scripts/orbit.mjs w1436570 --times 1.5,3.1,6.0 --out plans/qwen/renders/149-shimeru.jpg` -> done; all six
+  views read as round 1 (bent over the parcel with both hands on the tails at 1.5 and 3.1, upright watching it at 6).
+- `node scripts/inspect.mjs w1436570 --goals plans/qwen/qplans/149-shimeru/goals.json --loop 8.4
+  --times 0.5,1.5,3.1,3.7,4.6,6.0 --out plans/qwen/renders/149-shimeru`:
+
+```
+## Goals: 5 of 5 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the parcel shows big: 20 moments, e.g. t+0: shows 18% as big as the kanji (needs ≥ 12)
+  PASS the learner sees the woman: 20 moments, e.g. t+0: 100% visible (needs ≥ 85)
+  PASS the learner sees the parcel: 20 moments, e.g. t+0: 71% visible (needs ≥ 60)
+  PASS the learner sees the kanji: 20 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS nothing passes through the woman: 20 moments, e.g. t+0: nothing passes into it
+```
+
+  (`check_goals` on the same code: All checks 24 of 24 PASS — Goals 5 of 5, Motion goals 15 of 15, Seat goals 4 of 4,
+  code check 0 errors 0 warnings.)
+- POSSIBLE FAULTS of the last inspect, unchanged from round 1 and not fixable in scene code:
+
+```
+  - T4 mesh tailA (red #d03040): SUNK INTO T2 mesh red/beige #d03040/#c9a06a (gap -0.09u)
+  - T5 mesh tailB (red #d03040): SUNK INTO T2 mesh red/beige #d03040/#c9a06a (gap -0.09u)
+```
+
+  Static from t+0 (before any hand moves): the parcel object's own tails drape through its own ribbon band on the box
+  faces; the object file is not mine to change. Reported for Opus in round 1 and left as it is.
+- Seat reading at the apex (t+3.7 learner picture): both hands at the tail ends, the sparkle on the knot; the knot
+  itself is still mostly hidden behind the parcel's near top edge from the seat (round 1's design-level note for
+  Opus stands, unchanged by this round).
