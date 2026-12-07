@@ -1,0 +1,9 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a red pillar box / post box with a domed cap")
+  seen: body: tall slender red cylinder, matte with darker shading below
+  seen: cap: rounded red dome, slightly wider, with a darker rim
+  seen: slot: small black horizontal rectangle near the top of the front face
+  seen: base: short dark grey band slightly wider than the body
+  seen: top view: object tilted diagonally, dome largest at one end
+  odd: the 'from above' view shows the object tipped almost on its side
+  odd: the slot sits close to the edge in the three-quarter view and can read as a handle
+  odd: unusually slim, capsule-like proportions for a post box
