@@ -47,3 +47,46 @@ picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model th
   FAIL has what a real one doesn't: a thin vertical dark slit on the pot body, visible only from the side
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "a squat grey cooking pot with a lid and black knob")
+## Round 2: Qwen fixes the cooking-pot
+pi (basalt): 0 after 0.7 min.
+```
+## Object cooking-pot: length 0.168u (x), height 0.095u (y), depth 0.136u (z); 3 meshes (draw calls), 2938 triangles; about 70 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #999999 60.6%, #333333 22.5%, #cccccc 12.4%, #000033 4.5%
+Colours from the back: #999999 60.6%, #333333 22.5%, #cccccc 12.4%, #000033 4.5%
+
+  PASS has something to see: 3 meshes
+  PASS length about 0.17u: 0.168u
+  PASS height about 0.095u: 0.095u
+  PASS depth about 0.127u: 0.136u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS draw calls at most 3: 3
+  PASS triangles at most 8000: 2938
+  PASS colours that show (3 or more, the second at least 4% of the object): 4 colours over 1.5%, the second 22.5%
+
+Pictures: .cache/object/cooking-pot/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS identity: answered "a cooking pot" all 2 times, choices shuffled (plans/qwen/objects/out/cooking-pot-r2-view1/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS tell: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/cooking-pot-r2-view2/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 2)
+```
+## Describe it: FAIL (a fresh model described the five views without the brief: "a grey cooking pot with a white domed lid and black knob")
+  seen: body: light grey squat cylinder with a dark grey/black band around the lower part
+  seen: lid: white slightly domed disc with an overhanging brim covering the top
+  seen: knob: small black sphere at the lid's centre
+  seen: handles: two small black loop/ear shapes on the left and right upper sides
+  seen: side detail: a small black rounded rectangle on one face of the body
+  odd: a black rectangle appears only on the side-facing view and nowhere else
+  odd: handles are tiny and hook-like rather than proper grips
+  odd: the dark bottom band is unusually thick
+  FAIL has what a real one doesn't: a small black rounded rectangle on one side of the body (visible only from the side view)
+```
+Describe it: FAIL (a fresh model described the five views without the brief: "a grey cooking pot with a white domed lid and black knob")
