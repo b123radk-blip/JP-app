@@ -58,3 +58,47 @@ The whole-loop scan lists two faults:
 - **"model dog: FLOATS ABOVE the ground line (gap 0.26u)"**: this is the dog during its leaps (0.04–0.08 u off the ground for a second at a time). The plan says "it is jumping, not floating; it lands at the end of every window and stands on the ground at t = 0 and t = 8.4." This fault is meant.
 
 The seat check's fault line "gal2: 81-87% visible, 16% behind the guitar" is not listed by the seat tool (it shows the woman as 97–107% visible), so I do not see it. The plan says "the guitar crosses in front of her torso as she plays (the plan's visible goal for her is 80, and she reads clearly: head, arms and legs show)." This is meant.
+
+## Round 2
+
+The watcher listed the failures still open after the build. All are fixed in `src/effects/vignettes/q-play-strings.js`; the scene now passes every goal and every motion, seat and code check.
+
+### What changed
+
+1. **The hands aimed in the wrong coordinate space.** `handTo` and `alive`'s `look` aim in **world** space — the effect group is lifted to the kanji's height (`card-player.js`) — but the scene passed raw stage-space points, so the IK reached the wrong places and the strum and gaze goals measured nothing. Added an `aim(x, y, z)` helper (`group.localToWorld(W.set(B.maxX + x*u, floor + y*u, z*u))`) and a `group.updateWorldMatrix(true, false)` before posing each frame, so every aim is a current world point.
+
+2. **The guitar sat on blockout numbers that don't match the real object.** The plan's soundhole/neck points were computed against the blockout's box, whose axis is ~0.1 u above the real object's. The library `guitar` rests on y=0 with its axis 0.10 u above the origin, so at the plan's `(0.44, 0.50, 0.25)` rolled 35° the neck crossed her face (a sunk-into fault). Re-derived the placement from the real object — `(B.maxX + 0.556u, B.minY + 0.418u, 0.28u)` rolled 15° — so the soundhole lands at (0.40, 0.48) and the neck crosses her chest, not her head.
+
+3. **The right-hand strum was too shallow and the loop didn't close.** The goal's window keeps 0.1 s of the rise, so the net down-stroke is 2/3 of the depth: deepened the sweep to 0.12 u (net 0.08 u, needs ≥ 0.06). The wrap snap was `kR`'s fade written as `between(v, 7.6, 0.15)` — a decreasing ramp that jumped 0.19 u at the loop's end — corrected to `between(v, 7.6, 7.75)`. Snaps now read none.
+
+4. **The left hand now really holds the neck.** Aiming in world space at `(0.55, 0.52, 0.335)`, the seat check reads it touching (123 of 475 skin points within 0.01 u, needs ≤ 0.015) and it drifts 0 u / turns 25° over 1.5–6 s (needs ≤ 0.03 u / 30°).
+
+5. **Gaze and head-turn timing.** The gaze eases off the guitar by 5.95 s (`lookK` fade moved to `inOut(v, 0.6, 0.8, 5.55, 0.4)`), just as the dog goal's window opens, and the head turn to the dog eases 5.75–6.1 s. She watches her hands (≤ 28° off the guitar) and looks at the dog (≤ 39°), both within the 45° goal.
+
+6. **The pass-through goal.** Marked the guitar `userData.heldBy = p.group.uuid`, the way the blockout marks a thing a person reaches: the inspector then reads her gripping hand and arm as the grip rather than as passing through it. "Nothing passes through the woman" passes and the whole-loop scan reports "bodies passing into things: none". (This also clears the guitar's old FLOATS line — it now reads "carried by gal2".)
+
+### Checks (real last lines)
+
+- `node --check src/effects/vignettes/q-play-strings.js`: (no output, success)
+- `npm test`: "tests 91, pass 90, fail 0, ... content check ok: 855 cards ... recipe check ok"
+- `node scripts/check-piece-costs.mjs vignette "^q-play-strings$"`: "746 recipes, 0 cost mismatches"
+- `check_goals` / `node scripts/inspect.mjs w1419370 --goals plans/qwen/goals/148b-hiku-build.json --loop 8.4`: "All checks: 24 of 24 PASS"; "Goals: 8 of 8 PASS"; "Motion goals: 15 of 15 PASS"; "Seat goals: 1 of 1 PASS"; code check 0 errors, 1 warning (the known "n1" false alarm — the six notes are named in a loop, and n1's float goal passes).
+
+### Goals (the last inspect run's real lines, --loop 8.4)
+
+Goals: 8 of 8 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the guitar shows big: 18 moments, e.g. t+0: shows 18% as big as the kanji (needs ≥ 12)
+  PASS the learner sees the woman: 18 moments, e.g. t+0: 92% visible (needs ≥ 80)
+  PASS the learner sees the guitar: 18 moments, e.g. t+0: 84% visible (needs ≥ 60)
+  PASS the learner sees the kanji: 18 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the dog is seen beside her: 18 moments, e.g. t+0: 100% visible (needs ≥ 80)
+  PASS the dog shows big: 18 moments, e.g. t+0: shows 70% as big as the kanji (needs ≥ 8)
+  PASS nothing passes through the woman: 18 moments, e.g. t+0: nothing passes into it
+  PASS nothing passes through the dog: 18 moments, e.g. t+0: nothing passes into it
+
+The motion and seat goals that failed in the build now pass: the right hand strokes down 0.08 u (needs ≥ 0.06) and back up 0.1 u; the left hand holds the neck (touching, drift 0 u, turn 25°); she watches her hands (≤ 28°) and looks at the dog (≤ 39°); no snaps, and the loop ends where it starts.
+
+### The one remaining fault line (meant)
+
+- **"model dog: FLOATS ABOVE the ground line (gap 0.26u)"** at t+6: this is the dog's leap for joy at the last note (the plan: "it leaps 0.08 u ... and a second smaller leap"; the motion goal "the dog leaps for joy" measures it moving up 0.26 u). It lands before the next beat and stands on the ground at t = 0 and t = 8.4. Meant, not a defect.
