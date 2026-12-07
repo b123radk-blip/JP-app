@@ -48,7 +48,8 @@ export const QW = {
   'q-put-down3': VM(pdc('guy2', 'shiba') + 12, '置く (guy2, shiba): a man at the entryway lifts his closed umbrella out of its round stand by the wooden step by its gold hooked handle, holds it out and looks it over while the house dog hops over to watch, then puts it back tip-down in the stand and lets go — it stays standing there', ['guy2', 'shiba']),
   'q-sleep': VM(pdc('guy2') + 1 + 2 + 4, '寝る (guy2): a man lies in his bed on his side, head on the pillow, face to the learner; he gives one last big yawn (hand to his mouth), settles, then Z letters pop up one by one above his head and drift away as he nuzzles into the pillow and lies still breathing; slippers stand by the bed', ['guy2']),
   'q-take-off': VM(1, '(a stub until Qwen builds it from its plan 137; the builder writes the real line)', []),
-  'q-go-out': VM(1, '(a stub until Qwen builds it from its plan 138; the builder writes the real line)', []),
+  // bag3 3 dc; the door, the knob, the wall and the light 1 each (pdc() has no bag3: its 3 are the explicit ones)
+  'q-go-out': VM(pdc('gal2') + 3 + 4, '出かける (gal2): a morning at the front door — a woman with a handbag turns the knob, the door swings open into the warm light, she waves once and walks out through the doorway; the door shuts and she is back before it', ['gal2']),
   'q-stroll': VM(1, '(a stub until Qwen builds it from its plan 139; the builder writes the real line)', []),
   'q-forget': VM(1, '(a stub until Qwen builds it from its plan 140; the builder writes the real line)', []),
 };
