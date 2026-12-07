@@ -1,0 +1,16 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 12.9 min
+
+Done. Plan 149b is built, checked, rendered and committed on `claude/project-thread-qtx77d` (not pushed).
+
+**Commits**
+- `f3d6fb08` 締める: … (plan 149) — `src/effects/vignettes/q-tie-up.js`, `src/effects/vcat-qw.js`, renders `plans/qwen/renders/149-shimeru{.jpg,/}`
+- `3f3b79a6` Qwen report: 149b-shimeru-build — `plans/qwen/done/149b-shimeru-build.md`
+
+**What was built** — desk + parcel on the stand, gal2 bent over it, hands gripping the ribbon tails with `grip` (palm down on the 0.008 u strip), four pulls, knot cinch, sparkle pop, testing tug, nod; `knot.name = 'knot'` in scene code; `W()` through `group.localToWorld`; catalog cost updated.
+
+**Checks** — `node --check` silent; `npm test` ok (855 cards, recipe check ok); piece costs `746 recipes, 0 cost mismatches`; motion: no snaps, loop closes, beats match the plan; inspect goals **4 of 5 PASS** (parcel big 18%, woman 100%, parcel 71%, kanji 100%); seat matches the plan (hands touch tails 0.004–0.01 u during pulls, released at the loop edges; knot cinch visible 2.2×1.1 → 2.6×0.9).
+
+**Residuals, documented in the report**
+- `clear: gal2` FAIL at t+3.1–3.7: 4–5 left-fist skin points inside the parcel box at the corner where the fist rests on `tailA`. Six number-only variants tried; each either kept the identical fault or broke the hands-on-tail goals. The plan's fix for this is a longer tail in the object file, which the plan forbids editing — left failing and explained.
+- `tailA`/`tailB` SUNK INTO (−0.09 u): the parcel object's own tails draping down the box sides, measured bbox-vs-bbox; visually intended, object file untouched.
