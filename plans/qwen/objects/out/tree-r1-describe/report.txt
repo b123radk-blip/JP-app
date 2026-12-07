@@ -1,0 +1,9 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a cartoon tree: brown stick trunk with a clump of green ball foliage")
+  seen: trunk: thin straight brown cylinder, no branches, bottom centre of each view
+  seen: foliage: about five or six smooth spheres, one large light-green on top, four or five darker-green around and below, bunched on the trunk's top like grapes or broccoli
+  seen: background: flat dark blue gradient behind every view
+  odd: leaves are perfect shiny spheres, not leafy shapes
+  odd: trunk is a bare uniform cylinder with no branches or root flare
+  odd: front, side, three-quarter and back views look almost the same (object is round-symmetric)
+  odd: no ground or shadow; spheres simply sit on the trunk top
+  FAIL missing: two short branches at the top of the trunk
