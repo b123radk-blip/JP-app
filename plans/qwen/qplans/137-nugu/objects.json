@@ -1,3 +1,13 @@
 [
-  { "name": "sun-hat", "library": true, "role": "the straw sun hat the man takes off his head: the whole meaning rests on it leaving his head and coming back, so it is the library object at its real size (0.36 m across, 0.191u), never a hand-drawn hat" }
+  { "name": "straw-hat", "library": false, "role": "the straw sun hat the man takes off his head: the whole meaning rests on it leaving his head and coming back",
+    "what": "a wide straw sun hat seen from the side: a round crown rising from a wide flat round brim, the brim in the x-z plane, the crown up (+y)",
+    "real": [0.36, 0.14, 0.36], "size": [0.38, 0.15, 0.38], "budget": 2, "yaw": 0, "opts": null,
+    "scaleWhy": "the people in this app have picture-book heads 0.29u (0.55 m) across, so a real 0.36 m hat cannot sit on one: it is built 2x real so its crown fits the head (same picture-book staging brad accepted for 091's bus)",
+    "tell": "the wide flat pale-yellow straw brim ringing a round crown",
+    "mustHave": ["a flat disc of pale yellow straw: the brim, 0.38u across and 0.02u thick", "a cylinder of pale yellow straw as the crown, 0.2u across and 0.13u tall above the brim", "a ring of dark brown cloth 0.03u tall round the crown's base"],
+    "details": ["the straw weave lines on the brim"],
+    "probes": [
+      { "goal": "reads as a hat", "probe": "What is this object?", "choices": ["a straw sun hat", "a metal pot", "a paper bag", "a soup bowl", "a plate"], "answer": "a straw sun hat" },
+      { "goal": "the brim shows", "probe": "Can you see a wide flat brim all around the bottom?", "choices": ["yes", "no"], "answer": "yes", "kind": "tell" }
+    ] }
 ]

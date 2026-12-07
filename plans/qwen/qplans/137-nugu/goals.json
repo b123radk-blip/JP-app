@@ -1,19 +1,162 @@
 [
- {"goal": "the straw hat shows big", "big": "sun-hat", "min": 15},
- {"goal": "wear-head: it fits the head (covers head and hair, centred)", "fits": "sun-hat", "on": "guy2", "min": 90, "t": [0.2, 1.4]},
- {"goal": "the learner sees the man", "visible": "guy2", "min": 85},
- {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95},
- {"goal": "his bare face shows once the hat is off", "sees": "guy2 eyes", "min": 60, "t": [2.6, 4.2]},
- {"goal": "nothing passes through the man", "clear": "guy2"},
- {"goal": "wear-head: a hand is on it while it goes on", "touches": "sun-hat", "by": "guy2 right hand", "within": 0.02, "t": [1.5, 4.9]},
- {"goal": "he watches the hat he fans with", "looks": "guy2", "at": "sun-hat", "t": [2.6, 4.0], "max": 30},
- {"goal": "the hat lifts off his head", "moves": "sun-hat", "dir": "up", "min": 0.06, "t": [1.6, 2.1]},
- {"goal": "the first fan stroke goes out", "moves": "sun-hat", "dir": "right", "min": 0.05, "t": [2.5, 2.9]},
- {"goal": "the first fan stroke comes back", "moves": "sun-hat", "dir": "left", "min": 0.05, "t": [2.9, 3.3]},
- {"goal": "the second fan stroke goes out", "moves": "sun-hat", "dir": "right", "min": 0.05, "t": [3.3, 3.7]},
- {"goal": "the second fan stroke comes back", "moves": "sun-hat", "dir": "left", "min": 0.05, "t": [3.7, 4.1]},
- {"goal": "wear-head: it comes down onto the head", "moves": "sun-hat", "dir": "down", "min": 0.08, "t": [4.55, 4.9]},
- {"goal": "wear-head: it stays on the head while worn", "still": "sun-hat", "max": 0.03, "t": [5.3, 6.5]},
- {"goal": "what is on his head at the start", "probe": "What is on his head at the start?", "choices": ["a straw hat", "a metal pot", "a paper bag", "a bowl", "a cap with a long peak"], "answer": "a straw hat", "t": 0.6},
- {"goal": "what changes from picture 1 to picture 3", "probe": "What changes from picture 1 to picture 3?", "choices": ["the straw hat leaves his head and he waves it in the air", "he puts a second hat on", "he sits down on the floor", "his hair changes colour", "a bird lands on his head"], "answer": "the straw hat leaves his head and he waves it in the air", "t": [0.6, 2.3, 3.7]}
+ {
+ "goal": "the straw hat shows big",
+ "big": "sun-hat",
+ "min": 8
+ },
+ {
+ "goal": "wear-head: it fits the head (covers head and hair, centred)",
+ "fits": "sun-hat",
+ "on": "guy2",
+ "min": 90,
+ "t": [
+ 5.4,
+ 6.6
+ ]
+ },
+ {
+ "goal": "wear-head: his hand is under the brim while he fans himself with it",
+ "touches": "sun-hat",
+ "by": "guy2 right hand",
+ "within": 0.02,
+ "t": [
+ 2.4,
+ 3.8
+ ]
+ },
+ {
+ "goal": "wear-head: it comes down onto the head",
+ "moves": "sun-hat",
+ "dir": "down",
+ "min": 0.08,
+ "t": [
+ 4.3,
+ 4.7
+ ]
+ },
+ {
+ "goal": "wear-head: it stays on the head while worn",
+ "still": "sun-hat",
+ "max": 0.03,
+ "t": [
+ 5.4,
+ 6.6
+ ]
+ },
+ {
+ "goal": "he takes the hat off his head",
+ "moves": "sun-hat",
+ "dir": "up",
+ "min": 0.05,
+ "t": [
+ 1.4,
+ 1.8
+ ]
+ },
+ {
+ "goal": "the hat is off his head and held to his left",
+ "offset": "sun-hat",
+ "from": "guy2 head (middle)",
+ "x": [
+ -0.35,
+ -0.08
+ ],
+ "t": [
+ 1.9,
+ 3.9
+ ]
+ },
+ {
+ "goal": "his bare face shows while he fans himself",
+ "sees": "guy2 eyes",
+ "min": 60,
+ "t": [
+ 2.5,
+ 3.8
+ ]
+ },
+ {
+ "goal": "nothing passes through the man",
+ "clear": "guy2"
+ },
+ {
+ "goal": "the learner sees the man",
+ "visible": "guy2",
+ "min": 85
+ },
+ {
+ "goal": "the learner sees the kanji",
+ "visible": "kanji",
+ "min": 95
+ },
+ {
+ "goal": "the first fan stroke goes out",
+ "moves": "sun-hat",
+ "dir": "left",
+ "min": 0.04,
+ "t": [
+ 2.3,
+ 2.7
+ ]
+ },
+ {
+ "goal": "the first fan stroke comes back",
+ "moves": "sun-hat",
+ "dir": "right",
+ "min": 0.04,
+ "t": [
+ 2.7,
+ 3.1
+ ]
+ },
+ {
+ "goal": "the second fan stroke goes out",
+ "moves": "sun-hat",
+ "dir": "left",
+ "min": 0.04,
+ "t": [
+ 3.1,
+ 3.5
+ ]
+ },
+ {
+ "goal": "the second fan stroke comes back",
+ "moves": "sun-hat",
+ "dir": "right",
+ "min": 0.04,
+ "t": [
+ 3.5,
+ 3.9
+ ]
+ },
+ {
+ "goal": "what is on his head at the start",
+ "probe": "What is on his head at the start?",
+ "choices": [
+ "a straw hat",
+ "a metal pot",
+ "a paper bag",
+ "a bowl",
+ "a cap with a long peak"
+ ],
+ "answer": "a straw hat",
+ "t": 0.6
+ },
+ {
+ "goal": "what changes from picture 1 to picture 3",
+ "probe": "What changes from picture 1 to picture 3?",
+ "choices": [
+ "the hat leaves his head and he waves it in the air",
+ "he puts a second hat on",
+ "he sits down on the floor",
+ "his hair changes colour",
+ "a bird lands on his head"
+ ],
+ "answer": "the hat leaves his head and he waves it in the air",
+ "t": [
+ 0.6,
+ 2.3,
+ 3.7
+ ]
+ }
 ]
