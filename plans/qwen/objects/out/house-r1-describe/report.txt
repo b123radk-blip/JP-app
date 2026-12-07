@@ -1,0 +1,10 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a small cartoon house with a red gabled roof and cream walls")
+  seen: walls: box, pale cream, with two pale-blue cross-paned windows and a brown door with a gold knob on the front
+  seen: roof: dark red gable, overhanging the walls slightly
+  seen: chimney: small reddish-brown rectangle near one end of the ridge
+  seen: windows: pale blue squares with white frames and muntins, two front and two on one side
+  seen: base: thin lighter strip under the walls like a plinth
+  odd: small white tabs poke out at the roof edges in the side view
+  odd: the from-above view shows the house tilted rather than level
+  odd: the chimney sits on the sloping roof surface rather than the ridge
+  odd: the house floats against a plain blue background

@@ -1,0 +1,14 @@
+A small cartoon-style house, like a toy model.
+
+1. **First glance:** a little single-storey house with a red gabled roof and pale cream walls.
+
+2. **Parts:**
+   - **Walls:** a box-shaped body in pale cream/ivory, with a thin lighter base/foundation strip along the bottom. The front has a brown door (with a tiny yellow/gold knob) centred between two windows.
+   - **Windows:** two on the front (flanking the door), two on the left side wall; each is a pale blue square with a white frame and a cross of muntins dividing it into panes. No windows on the back or the gable ends.
+   - **Roof:** a dark red gabled (two-sloped) roof that overhangs the walls slightly; in the "side" view it looks almost flat from that angle because the gable faces the camera. The roof ridge runs along the length of the house.
+   - **Chimney:** a small reddish-brown rectangular chimney sticking up near one end of the ridge; visible in the front and above views.
+   - **Base:** a slightly lighter strip under the walls, like a plinth or foundation.
+
+3. **Odd things:** in the "side" view there are two small white shapes poking out at the upper left and right edges where the roof meets the walls — they look like little ears or tabs that don't correspond to anything on the other views. Also, in the "from above" view the house appears tilted/leaning strongly rather than sitting flat, and the chimney looks like it's mounted oddly on the sloping roof surface. The house floats against a plain dark blue background in every view.
+
+{"looks": "a small cartoon house with a red gabled roof and cream walls", "parts": ["walls: box, pale cream, with two pale-blue cross-paned windows and a brown door with a gold knob on the front", "roof: dark red gable, overhanging the walls slightly", "chimney: small reddish-brown rectangle near one end of the ridge", "windows: pale blue squares with white frames and muntins, two front and two on one side", "base: thin lighter strip under the walls like a plinth"], "odd": ["small white tabs poke out at the roof edges in the side view", "the from-above view shows the house tilted rather than level", "the chimney sits on the sloping roof surface rather than the ridge", "the house floats against a plain blue background"]}
