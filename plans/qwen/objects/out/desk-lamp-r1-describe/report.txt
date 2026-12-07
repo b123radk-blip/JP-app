@@ -1,0 +1,11 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a small red desk lamp with a white bulb")
+  seen: base: flat dark near-black disc/cylinder on the ground
+  seen: post: straight thin light-grey vertical pole from the base
+  seen: joint: small grey sphere/ball where the arm bends
+  seen: upper arm: short grey cylinder angled up and sideways
+  seen: shade: red hollow cone, open end down-forward
+  seen: bulb: small white sphere poking from under the red shade
+  odd: arm juts sideways from a single ball joint instead of a hinged elbow
+  odd: shade is a narrow tall cone like a party hat
+  odd: no switch, cord, or surface detail anywhere
+  FAIL has what a real one doesn't: shade is a narrow tall cone that looks like a party hat

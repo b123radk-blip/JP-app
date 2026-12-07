@@ -1,0 +1,11 @@
+Checking the description against the brief:
+
+- **Round heavy base**: "flat dark near-black disc/cylinder on the ground" — matches (colour aside, colours aren't judged).
+- **Arm in two straight pieces with a joint**: "vertical pole" + "grey ball joint" + "upper arm angled" — the two pieces and joint are all there; a ball joint is still a joint. The "juts sideways instead of a hinged elbow" note is a styling difference a child wouldn't read as a wrong object.
+- **Cone shade, wide end down-forward, bright**: "red hollow cone, open end down-forward" — present and correctly oriented.
+- **Pale bulb showing**: "small white sphere poking from under the red shade" — present.
+- **First glance**: "a small red desk lamp with a white bulb" — that is the brief's What, not a different thing.
+
+The one clear glance-level mismatch: the shade reads as a "narrow tall cone like a party hat," which the brief's example explicitly calls out as making a lamp look like something else. The missing switch/cord/surface detail is not a problem (fewer details than a real one are allowed).
+
+{"missing": [], "extra": ["shade is a narrow tall cone that looks like a party hat"], "wrong": []}
