@@ -1,0 +1,12 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.5 min
+
+Done. Summary:
+
+**Built** `src/effects/pieces/objects/post-box-hi.js`: a round red Japanese street post box — grey base disc, red body cylinder to 0.85·H, dark red ring, squashed red dome cap (top at exactly 0.689u), and a black slot with a red ledge on the front (+z) at 0.72·H. One `solidProp`, 1 draw call, 558 triangles.
+
+**One fix with measured before/after:** the first ledge was 0.13·W wide and 0.045u deep, pushing depth to 0.244u with the centre off at z 0.014u; widened to 0.62·W and shallowled to 0.034u → depth 0.216u, centred at z 0u.
+
+**Final verify:** all PASS (length 0.216u, height 0.689u, depth 0.216u, rests on y=0, centred, 1 dc / 558 tris, 4 colours showing with the second at 6.4%); `VERIFY COMPLETE: geometry passed`. All five views opened and check out — the card view reads as a post box with the slot tell; side shows only a sliver of the slot (correct); back is plain per the brief's shape list.
+
+**Committed** (not pushed): the object (`9efbc3f9`) and the report (`257290f7`, plans/qwen/done/157-object-post-box-hi.md), which notes the ring is subtle, the slot is 2.4% of card-view pixels, and the plain back as open points.
