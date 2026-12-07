@@ -1,0 +1,13 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.2 min
+
+Done. Round 2 of `152-object-watering-can-lo` is fixed, verified and committed (not pushed).
+
+**What the watcher saw and what I changed** (`src/effects/pieces/objects/watering-can-lo.js`):
+- **Grey lump** = the rose: it was a cone plus a separate flat disc floating at its mouth — a mushroom cap. Now it's **one shallow grey lathe trumpet, closed flush at the mouth**, so from the end-on (side) view it reads as the flat rose disc a real can has.
+- **Green pipe stub** = the spout: a uniform thin rod read as a cut pipe poking above the tank rim when seen along its axis. A picture-book spout is a cone fatter at the tank, so it's now **tapered** (0.0062u at the tank end — the brief's 0.04-of-length thickness — to 0.0040u at the tip).
+- **Bug caught on the way**: my first lathe draft left the rose profile points unscaled by `u`, so in the scene (glyph height ≠ 1) the rose drew huge — size 0.385u and centre FAILed. All profile points are now scaled by `u`; the object builds at its own size regardless of the scene's `u`.
+
+**Verify** (`node scripts/object-verify.mjs ...`): all PASS — 0.283 × 0.176 × 0.097u, 1 draw call, 1176 tris, 3 colours (second 7.7%). Looked at the five views after every change: the side view, where the stub and lump showed, now shows the flat grey rose disc facing the viewer with the thin spout tip in front — like a real can from there.
+
+**Report** updated (`plans/qwen/done/152-object-watering-can-lo.md`) with the round-2 notes and the last check output. No `-angles.json` needed — the fault was in the geometry, not the viewing angle. Committed as `9fc23de2` on `claude/project-thread-qtx77d`.
