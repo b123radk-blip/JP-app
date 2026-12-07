@@ -1,0 +1,10 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a low-poly green watering can with a long spout")
+  seen: body: upright cylinder, bright green, darker green band near the bottom
+  seen: handle: flat arched loop over the top rim, green
+  seen: spout: long thin green rod from the lower side rising diagonally outward
+  seen: nozzle: small grey cone at the spout tip
+  seen: top view: circular green lid with a darker green curved rim segment
+  odd: side view shows an unexpected lumpy green-and-grey bump on top of the rim
+  odd: spout is unusually long, thin and low-attached, like a straw or rod
+  odd: nozzle is a bare cone with no visible spray holes
+  FAIL has what a real one doesn't: an unexplained lumpy green-and-grey bump on top of the rim

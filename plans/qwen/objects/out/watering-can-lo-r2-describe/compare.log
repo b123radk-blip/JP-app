@@ -1,0 +1,10 @@
+Reading the description against the brief:
+
+- **Tank**: "upright cylinder, bright green, darker green band near the bottom" — matches (band is a detail, not a mismatch).
+- **Spout**: "long thin green rod from the lower side rising diagonally outward" — present; "unusually long, thin, low-attached" is a stylization flag, but the brief itself calls for a thin rod at 40°, and simple/thin shapes aren't problems.
+- **Rose**: described as a "small grey cone" — the brief wants a grey disc; a simplified cartoon rose as a cone/nozzle shape is a detail simplification, not a missing part (the part exists, is grey, at the tip).
+- **Handle**: "flat arched loop over the top rim, green" — present.
+- First glance: "a low-poly green watering can with a long spout" — exactly the brief's What, so no `wrong`.
+- The one thing a real watering can never has: "an unexpected lumpy green-and-grey bump on top of the rim" (the handle is already described separately, so this is a distinct extra part).
+
+{"missing": [], "extra": ["an unexplained lumpy green-and-grey bump on top of the rim"], "wrong": []}

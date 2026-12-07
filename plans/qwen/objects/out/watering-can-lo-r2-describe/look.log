@@ -1,0 +1,15 @@
+**1. At first glance:** a simple green watering can, flat-shaded low-poly style, on a blue background, shown from five angles.
+
+**2. Parts:**
+- **Body:** a cylinder (slightly tapered), bright green, standing upright in the first four views; a darker green band rings it near the bottom.
+- **Handle:** a flat loop handle arching over the top of the body, same green, attached at the back-left rim.
+- **Spout:** a long thin green rod/tube coming out of the lower-right side of the body, rising diagonally up and away to the upper right (mirrored to the upper left in the "back" view, as expected).
+- **Nozzle/head:** a small grey cone/funnel shape at the tip of the spout — it looks like a shower-head or spray cone, pointing up and outward.
+- **From above:** a circular green top with a curved darker green rim segment (the handle seen from over the top), and the spout sticking out to one side.
+
+**3. Odd/surprising:**
+- In the "side" view, where the spout should point at or away from the viewer, there is instead a small lumpy bump sitting on top of the can's rim — a green protrusion with a grey tip, like a second little object or a nozzle poking up out of the opening. It reads like a plant sprout or a second spout stub rather than the end of the long spout.
+- The spout attaches very low on the body and the tube is implausibly long and thin, more like a fishing rod or straw than a watering-can spout.
+- The nozzle is a plain cone with no visible holes, and the "top" is not clearly open or closed.
+
+{"looks": "a low-poly green watering can with a long spout", "parts": ["body: upright cylinder, bright green, darker green band near the bottom", "handle: flat arched loop over the top rim, green", "spout: long thin green rod from the lower side rising diagonally outward", "nozzle: small grey cone at the spout tip", "top view: circular green lid with a darker green curved rim segment"], "odd": ["side view shows an unexpected lumpy green-and-grey bump on top of the rim", "spout is unusually long, thin and low-attached, like a straw or rod", "nozzle is a bare cone with no visible spray holes"]}
