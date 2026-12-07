@@ -1,0 +1,41 @@
+[
+ {
+  "goal": "reads as a cloth",
+  "probe": "What is this object?",
+  "choices": [
+   "a cloth",
+   "a sponge",
+   "a ball of yarn",
+   "a small pillow",
+   "a rubber glove"
+  ],
+  "answer": "a cloth",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "the drooping corners show",
+  "probe": "Can you see soft cloth corners hanging over the edges of the pad?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.85
+ },
+ {
+  "goal": "the crease shows",
+  "probe": "Is there a fold crease across the top of the pad?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "detail",
+  "t": 0.85
+ }
+]

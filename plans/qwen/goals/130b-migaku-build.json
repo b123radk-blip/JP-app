@@ -1,0 +1,149 @@
+[
+ {
+  "goal": "the shoe shows big",
+  "big": "shoe",
+  "min": 8
+ },
+ {
+  "goal": "the learner sees the woman",
+  "visible": "gal2",
+  "min": 85
+ },
+ {
+  "goal": "the learner sees the kanji",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "her left hand holds the shoe while she rubs",
+  "touches": "shoe",
+  "by": "gal2 left hand",
+  "within": 0.015,
+  "t": [
+   0.4,
+   4.4
+  ]
+ },
+ {
+  "goal": "her right hand holds the cloth while it rubs",
+  "touches": "polish-cloth",
+  "by": "gal2 right hand",
+  "within": 0.015,
+  "t": [
+   1.2,
+   3.9
+  ]
+ },
+ {
+  "goal": "the cloth's first stroke goes right across the shoe's top",
+  "moves": "polish-cloth",
+  "dir": "right",
+  "min": 0.06,
+  "t": [
+   1.2,
+   1.65
+  ]
+ },
+ {
+  "goal": "the cloth's stroke comes back",
+  "moves": "polish-cloth",
+  "dir": "left",
+  "min": 0.06,
+  "t": [
+   1.65,
+   2.1
+  ]
+ },
+ {
+  "goal": "the shoe stays steady in her hand while the cloth rubs",
+  "still": "shoe",
+  "t": [
+   1.2,
+   3.9
+  ]
+ },
+ {
+  "goal": "the shoe shines: a bright streak lands on its top",
+  "point": "shine",
+  "near": "shoe",
+  "within": 0.08,
+  "t": [
+   4.5,
+   5.9
+  ]
+ },
+ {
+  "goal": "gold sparkles pop over the shiny shoe",
+  "point": "sparkle",
+  "near": "shoe",
+  "within": 0.3,
+  "t": [
+   4.6,
+   5.9
+  ]
+ },
+ {
+  "goal": "she tilts the shiny shoe to show its top",
+  "turns": "shoe",
+  "min": 20,
+  "t": [
+   4.6,
+   5.4
+  ]
+ },
+ {
+  "goal": "the shoe's shiny top faces the learner",
+  "faces": "shoe",
+  "min": 15,
+  "t": [
+   5.1,
+   5.9
+  ]
+ },
+ {
+  "goal": "she looks at the shiny shoe she shows off",
+  "looks": "gal2",
+  "at": "shoe",
+  "t": [
+   4.9,
+   5.5
+  ],
+  "max": 30
+ },
+ {
+  "goal": "nothing passes through the woman (hands on the shoe and cloth, never in them)",
+  "clear": "gal2"
+ },
+ {
+  "goal": "what she holds reads as a shoe",
+  "probe": "What is the woman holding in her hands?",
+  "choices": [
+   "a shoe",
+   "a book",
+   "a ball",
+   "a sock",
+   "a cup"
+  ],
+  "answer": "a shoe",
+  "t": [
+   2,
+   2
+  ]
+ },
+ {
+  "goal": "the payoff: rubbing ends and the shoe shines",
+  "probe": "What changes from picture 1 to picture 3?",
+  "choices": [
+   "the shoe gets shiny and gold sparkles pop over it",
+   "the shoe turns into a ball",
+   "the woman puts the shoe on the ground",
+   "a cat walks in"
+  ],
+  "answer": "the shoe gets shiny and gold sparkles pop over it",
+  "t": [
+   1.5,
+   3.0,
+   5.2
+  ]
+ }
+]

@@ -1,0 +1,21 @@
+[
+ {"name": "shoe3", "library": true, "role": "the shoe being polished - the whole story of the word",
+  "scaleWhy": "The shoe is the whole story of this word; a real 28 cm shoe is a small dot beside a 1u kanji, so the scene shows it 1.6x, held up close in the woman's hands like a picture book showing the shoe it means."},
+ {"name": "polish-cloth", "library": false, "role": "what she rubs the shoe with",
+  "what": "a soft cleaning cloth folded into a round pad, seen from the side: wider than tall, its loose corners drooping over the pad's edges, length along x, front toward +z",
+  "real": [0.13, 0.05, 0.13], "size": [0.069, 0.026, 0.069],
+  "budget": 2, "yaw": 0, "opts": null,
+  "tell": "soft cloth corners hanging over a folded pad - it must never read as a box, a ball or a sponge",
+  "mustHave": [
+    "a soft rounded pad of cloth, wider than tall, light yellow #f0d878",
+    "four loose cloth corners drooping down over the pad's four sides",
+    "one fold crease line running across the top of the pad",
+    "the pad's underside a shade darker than its top"
+  ],
+  "details": ["the cloth's soft wrinkles on the pad's top"],
+  "probes": [
+    { "goal": "reads as a cloth", "probe": "What is this object?", "choices": ["a cloth", "a sponge", "a ball of yarn", "a small pillow", "a rubber glove"], "answer": "a cloth" },
+    { "goal": "the drooping corners show", "probe": "Can you see soft cloth corners hanging over the edges of the pad?", "choices": ["yes", "no"], "answer": "yes", "kind": "tell" },
+    { "goal": "the crease shows", "probe": "Is there a fold crease across the top of the pad?", "choices": ["yes", "no"], "answer": "yes", "kind": "detail" }
+  ] }
+]
