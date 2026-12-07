@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 5.3 min
+
+Round 2 is done: **21 of 21 goals PASS, no faults anywhere in the loop.**
+
+## What was wrong and what I changed (only `src/effects/vignettes/q-take-off.js`)
+
+**1. `SUNK INTO` at t+1.5** — inspect only exempts a thing from "sunk into" when it can read it as *worn*, and it reads a hat as worn only when ≥ 8 head/hair points sit above the brim's plane. I measured that with a throwaway copy of `scripts/lib/inspect-page.mjs` (in `.cache`, deleted after): `above` = 45 at t+1.0 but **2 / 4** at t+1.2 / t+1.5 — with the brim at the very top of his head (y 0.90, head top 0.94) there is no head above it. Fix: `who.wear(onHead, group, 0.137, { sink: 0.04 })`, putting the brim at brow level (y 0.85). `fits` still PASSes (100% cover, 0.01u off-centre) and `held.jpg` now shows a hat that really sits on his head.
+
+**2. The worn/settle keys follow that seat** (0.90 → 0.85; the lift key 0.97 → 0.95), so the path starts where the hat is. The lift measures up 0.07 (plan: 0.05), the settle down 0.12, and the t+4.5 `FLOATS ABOVE` fault is gone too.
+
+**3. `PASSES INTO … UpperArmR` at t+3** — the 5 points are on his upper arm crossing the annulus between the crown's radius (0.172u) and the brim's radius (0.25u); his right shoulder sits 0.24u from the hat's middle at the plan's fan place. I moved the fan keys 0.04 out (x 0.22/0.18, z 0.24/0.25), which puts the shoulder 0.31u clear. The plan's own hint (move the grip point out) cannot help — the arm starts at the shoulder. `offset` still holds (-0.34 worst, range -0.35…-0.08), the four strokes still measure 0.04, and `touches` improved (139-176 of 475 points).
+
+## Checks (last run, after the final edit)
+`node --check` silent · `scene-lint` 0/0 · `npm test` pass 90 / fail 0, `recipe check ok` · `check-piece-costs` `741 recipes, 0 cost mismatches` · `motion` Snaps none, 13/13 · `check_goals` 21/21, "no measured faults at any moment" · orbit + inspect re-rendered and looked at (`faults.jpg`, `held.jpg`, both overview sheets, the orbit sheet).
+
+Committed as `Qwen: 137b-nugu-build round 2` (code + renders) and `Qwen report: 137b-nugu-build` (the `## Round 2` section with the real Goals lines). Not pushed. Nothing here has been checked in a headset.
