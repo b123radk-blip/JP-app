@@ -60,7 +60,8 @@ export const QW = {
   'q-climb': VM(pdc('monkey') + 6, '登る (monkey): a monkey clings to a tall tree trunk and scrambles up to the leafy top; the leaves scatter as it tops out', ['monkey']),
   // pdc('gal2') is 6, the dog 5, the guitar 2, the six notes 6: 19
   'q-play-strings': VM(19, '弾く (gal2, dog): a woman stands holding a guitar — left hand on the neck, right hand over the soundhole. She sweeps her right hand down over the strings again and again, and a golden note pops out of the guitar and floats up with every sweep. A small dog beside her bounces with every sweep, and at the last note the dog leaps for joy while she turns her head to look at it', ['gal2', 'dog']),
-  'q-tie-up': VM(1, '(a stub until Qwen builds it from its plan 149; the builder writes the real line)', []),
+  // pdc('gal2') is 6; the desk object 1, the parcel its budget 4, the sparkle burst 1: 12
+  'q-tie-up': VM(pdc('gal2') + 1 + 4 + 1, '締める (gal2): a woman beside a wooden desk with a ribbon-wrapped parcel pulls the knot\'s two tails apart — the knot cinches tighter with every pull, and on the big last pull it squeezes down flat and tight with a sparkle; she gives it one testing tug and nods, pleased', ['gal2']),
   'q-blow': VM(1, '(a stub until Qwen builds it from its plan 150; the builder writes the real line)', []),
   'q-tired': VM(pdc('guy2') + 1, '疲れる (guy2): a tired man stops beside the word, folds forward over his hips and gasps, sags lower until his head hangs; five blue sweat drops flick off his head, arc out toward the word and fall away while he keeps pumping, then he straightens up and stands spent', ['guy2']),
 };
