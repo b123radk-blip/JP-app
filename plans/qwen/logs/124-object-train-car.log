@@ -1,0 +1,14 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.9 min
+
+Done. Summary of the round:
+
+**Built** `src/effects/pieces/objects/train-car.js` — a commuter carriage in 3 draw calls / 2968 tris: white rounded body slab + green stripe (mirrored), 4 dark doors with small windows + 11 pale-blue windows (both sides via `P.mirror`), two bogies of black wheels resting on y=0, and a thin diamond pantograph on the roof. Size 10.6 × 2.267 × 1.5u (height +18.8% from the pantograph, within 25%).
+
+**Two named defects found and fixed, measured before/after:**
+1. First verify: length 35.33u / height 6u FAIL — two unit bugs (P.row endpoints double-scaled by `L` inside the helpers squashed the details to ⅓ at the scene's u=0.3; the body's profile points were never `L`-scaled, making it 3.33× too big). After: 10.6u / 2.267u, all meshes scale linearly with u (checked in node at u=1 and u=0.3).
+2. Windows invisible against the silver body (both quantise to the same flat colour, 0.9% share). Body whitened, windows deepened: window share 0.9% → 17.2%, the row now reads in every view.
+
+**Final check:** `VERIFY COMPLETE: geometry passed` — every line PASS (size, rests on y=0, centred, 3 draw calls ≤ 3, 2968 tris ≤ 8000, 5 colours ≥ 1.5% with second at 17.2%). All five views opened and read as a train carriage; the card view shows the row of windows, doors, stripe and wheels.
+
+Committed as `899547c1` (object) and `58bbd4df` (report at `plans/qwen/done/124-object-train-car.md`); not pushed, branch untouched.
