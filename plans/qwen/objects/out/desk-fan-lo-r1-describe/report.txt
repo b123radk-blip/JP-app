@@ -1,0 +1,11 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a small table fan with a white stand and blue three-petal blades in a round grey ring")
+  seen: ring: grey-brown circular rim around the head with thin radiating spokes
+  seen: blades: three broad pale blue petal-shaped flat blades inside the ring
+  seen: hub: small white square block at the centre of the ring
+  seen: stand: white column widening upward, holding the head above the base
+  seen: base: flat white rounded oval disc on the ground
+  seen: motor housing: plain white box behind the ring with a small grey shaft to the hub
+  odd: the hub is square rather than round
+  odd: the motor is a floating white box joined by a thin cylinder
+  odd: blades look like flat static petals and seem to mirror between front and back views
+  odd: spokes pass in front of the blades; no guard, buttons or cord visible
