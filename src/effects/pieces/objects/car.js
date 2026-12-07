@@ -26,6 +26,7 @@ export default function car(u, opts = {}) {
     win([[-0.52, 0.50], [-0.12, 0.50], [-0.12, 0.735], [-0.34, 0.735]]), // rear window, sloped rear edge
   ], 'z');
   const windscreen = G.box(L(0.44), L(0.03), L(0.66), L(0.308), L(0.634), 0, 2.40); // on the bonnet-to-roof slope
+  const rearGlass = G.box(L(0.34), L(0.03), L(0.50), L(-0.725), L(0.625), 0, 0.77); // on the boot-to-roof slope
   const lights = [
     G.sphere(L(0.05), L(1.095), L(0.33), L(0.30)), G.sphere(L(0.05), L(1.095), L(0.33), L(-0.30)),   // headlights
     G.box(L(0.04), L(0.08), L(0.14), L(-1.105), L(0.36), L(0.28)),                                    // tail lights
@@ -36,7 +37,7 @@ export default function car(u, opts = {}) {
   for (const x of [0.70, -0.70]) for (const z of [0.44, -0.44]) wheels.push(...P.wheel(L(0.167), L(0.07), L(x), L(0.167), L(z)));
   return new THREE.Group().add(
     solidProp([[body, RED], [bumper(1.075), GREY], [bumper(-1.08), GREY]]),
-    solidProp([...sideWins, [windscreen, GLASS],
+    solidProp([...sideWins, [windscreen, GLASS], [rearGlass, GLASS],
       [lights[0], HEAD], [lights[1], HEAD], [lights[2], TAIL], [lights[3], TAIL]]),
     solidProp(wheels)
   );
