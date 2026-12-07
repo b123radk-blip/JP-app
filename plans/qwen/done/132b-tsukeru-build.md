@@ -142,3 +142,39 @@ surface at the button.
    + 1 (desk) + 1 (the flash mesh, which `compose.js` counts though the plan's formula did not). The description: the
    stub's own text says "the builder writes the real line", so I wrote one in the sibling style (as 131b did); "keep the
    description" I read as keeping the slot, not the stub's placeholder.
+## Round 2
+
+### What I changed
+
+F1 only, in `src/effects/vignettes/q-switch-on3.js` line 37: `burst(u * 0.16, { s: 0.05 })` → `burst(u, { s: 0.05 })`
+(the comment updated to match). Same position, same pop windows (2.20–2.55, 7.00–7.35), `flies` stays true, nothing else
+touched. This answers note 2 of my Round 1 report: `burst` scales by `s` × its first argument, so the plan's literal call
+measured 0.0074u; `burst(u, { s: 0.05 })` is what the plan's own size note describes. The final inspect now lists the
+flash as a real thing instead of a zero-size mesh: `T5 mesh yellow #ffe060: size 0.05 x 0.05 x 0.01, centre
+[0.29, 0.56, -0.16]` — the 0.05·u soft puff over the screen, "in the air on purpose".
+
+### Checks (real last lines)
+
+- `node --check src/effects/vignettes/q-switch-on3.js`: no output.
+- `npm test`: `ℹ tests 90 / ℹ pass 89 / ℹ fail 0`, `content check ok: 855 cards (282 kanji, 573 words), 1 enabled deck(s), 1670 audio clips`, `recipe check ok`.
+- `node scripts/check-piece-costs.mjs vignette "^q-switch-on3$"`: `736 recipes, 0 cost mismatches`.
+- `node scripts/motion.mjs w1610400 --goals ...`: `PASS moves smoothly: no snaps, the loop ends where it starts`.
+- `node scripts/orbit.mjs w1610400 --out plans/qwen/renders/132b-tsukeru-build.jpg`: rendered.
+
+### The real Goals lines of my last inspect run
+
+`node scripts/inspect.mjs w1610400 --loop 8 --goals plans/qwen/qplans/132-tsukeru/goals.json --times 2.25,3.4,7.05 --out plans/qwen/renders/132b-tsukeru-build`:
+
+```
+## Goals: 5 of 5 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+  PASS the TV shows big: 19 moments, e.g. t+0: shows 79% as big as the kanji (needs ≥ 12)
+  PASS the learner sees the woman: 19 moments, e.g. t+0: 100% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 19 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS her finger presses the TV's power button (t+2 to t+2.4): 2 moments, e.g. t+2: 0.04u apart (needs ≤ 0.07)
+  PASS nothing passes through the woman: 19 moments, e.g. t+0: nothing passes into it
+```
+
+`check_goals` (loop 8): `All checks: 14 of 14 PASS (with motion, seat and code checks)` — motion goals 8 of 8 PASS,
+seat goals 1 of 1 PASS, code check 0 errors 0 warnings. The one whole-loop fault is unchanged and is the `tv2` object's
+own screen decal the plan's Lint notes say to leave:
+`mesh white #ffffff: FLOATS ABOVE mesh grey/dark brown #8d929c/#2b2e36 (gap 0.03u)` (t+0 to t+1.5, t+3 to t+6.5).
