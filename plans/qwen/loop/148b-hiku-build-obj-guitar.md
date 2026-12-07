@@ -119,3 +119,4 @@ picture question: ## Picture questions: 3 of 3 PASS (the word hidden; a model th
   FAIL missing: bridge under the strings on the lower body
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "a flat cartoon banjo or small guitar, brown with a gold rim")
+## Outcome: NOT DONE: 5 problems after 3 rounds (17.7 min, 0 Opus calls)
