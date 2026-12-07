@@ -107,3 +107,4 @@ picture question: ## Picture questions: 2 of 2 PASS (the word hidden; a model th
   FAIL has what a real one doesn't: the panel leaning/tilted back like an easel card (brief: standing upright, front toward +z)
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "A thin framed picture panel showing a cartoon orange cat")
+## Outcome: NOT DONE: 3 problems after 3 rounds (4.4 min, 0 Opus calls)
