@@ -53,5 +53,6 @@ export const QW = {
   // pdc() has no shiba (6), bench (1) or potted-flower (1): the woman 6, the dog 6, the bench and the pot 1 each,
   // the grass, path, bush, post and lamp 1 each
   'q-stroll': VM(pdc('gal2') + 6 + 1 + 1 + 5, '散歩 (gal2, shiba): a woman and her shiba take a slow walk along a garden path — she glances down at the dog as they set off, stops by the park bench at the far end and looks down at it as the dog drops its head to sniff the path, then turns and they stroll back the way they came', ['gal2', 'shiba']),
-  'q-forget': VM(1, '(a stub until Qwen builds it from its plan 140; the builder writes the real line)', []),
+  // pdc() has no bench (1) or bag3 (3): the woman 6, the bench and the grass strip 1 each, the bag 3
+  'q-forget': VM(pdc('gal2') + 1 + 3 + 1, '忘れる (gal2): a woman comes to a park bench carrying her handbag, sets it down on the seat, walks away without it — a few steps on she stops, turns to the learner and shakes her head: oh no, she forgot it — walks back, bends down and takes the bag with her; she never puts it back', ['gal2']),
 };
