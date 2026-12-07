@@ -103,3 +103,69 @@
   further out of the barrel) — I did not touch the library file.
 - Everything else the scan lists is clean: no FLOATS ABOVE, no SUNK INTO ground, no bodies passing into the woman or
   the shiba, nothing hidden from the learner, nothing under the meaning label.
+## Round 2
+
+The watcher's round 2 had one FAIL left: the picture question "the camera reads as a camera" at t+0.8. It is a vision
+probe (asked twice, choices shuffled): round 1's model call answered "a telephone" once and "a camera" once, so it did
+not hold. Re-running the probe on the unchanged code made it worse — both answers came back "unclear: a dark
+horizontal band at the eye level." The problem is the staging's own aim: at pitch 36° the camera tips its front down at
+the shiba, so from the learner's seat you see mostly the flat top/back of the dark body (a slab that reads like a phone
+held to the eye), not the round protruding lens that says "camera" (when the model did answer "a camera" it named
+"the protruding lens"). The plan's aim note itself measured the lens-glass SUNK INTO fault clean "at every pitch from
+0° to 34°" and faulted outside it — 36° is past that range, which is also why the whole-loop scan still carried that
+one fault at t+2.5 in round 1.
+
+What I changed (one number, inside the code the plan gave me):
+
+- `src/effects/vignettes/q-photo3.js` line 55 — the camera's up-at-the-eye pitch `36°` → `22°`
+  (`cam.rotation.set((22 - 22 * lo) * D, ...)`); the chest-pitch endpoint stays 0° and the yaw stays −31° exactly as
+  the aim note demands, so the camera still aims down-left at the shiba and the round-1 lens fault note is respected.
+  Lowering the pitch tips the lens front up toward the learner instead of down at the dog, so the round lens and its
+  dark-blue glass show from the seat, and it brings the pitch inside the plan's measured-clean 0–34° range. The header
+  comment's "pitch 36°" was updated to "pitch 22°" to match.
+
+Two effects, both good:
+
+- The probe now passes: `node scripts/probe.mjs w1298790 --goals … --model basalt --asks 2` → **2 of 2 PASS** —
+  "the camera reads as a camera: answered 'a camera' all 2 times" and the payoff still "answered … all 2 times". (A
+  local probe run is stochastic; I ran it once after the change and it was clean both asks.)
+- It also cleared the one fault the round-1 scan still listed: the whole-loop scan at 0.5 s now says **no measured
+  faults at any moment** (the lens-glass SUNK INTO at t+2.5 is gone, because 22° is inside the plan's clean range). The
+  round-1 fault close-ups (`faults.jpg`, `fault1-*.jpg`) were removed with the render since there is nothing to show.
+
+Everything else is unchanged from round 1: all keys, windows, eases, names and scales are the plan's; the yaw stays at
+−31°.
+
+### Checks (round 2, real last lines)
+
+- `node --check src/effects/vignettes/q-photo3.js` and `node --check src/effects/vcat-qw.js`: no output.
+- `npm test`: `ℹ tests 90 / ℹ pass 89 / ℹ fail 0 / ℹ cancelled 0 / ℹ skipped 1 / ℹ todo 0`, `content check ok: 855
+  cards …, 1670 audio clips`, `  0 pair(s) at or above 0.72`, `recipe check ok`.
+- `node scripts/check-piece-costs.mjs vignette "^q-photo3$"`: `736 recipes, 0 cost mismatches`.
+- `node scripts/motion.mjs w1298790 --goals …`: snaps `none: everything moves smoothly, through the wrap and the
+  strokes finishing`; `Motion goals: 11 of 11 PASS` (the end camera turn reads 34°, still ≥ 25°).
+- `node scripts/inspect.mjs w1298790 --times 1.9,3.0,5.0,7.3 --goals … --scan 0.5`: **no measured faults at any
+  moment** over the whole loop.
+- `node scripts/probe.mjs w1298790 --goals … --model basalt --asks 2`: `## Picture questions: 2 of 2 PASS`.
+
+### Goals lines of the last inspect / check_goals run (all PASS)
+
+```
+## All checks: 20 of 20 PASS (with motion, seat and code checks)
+## Goals: 8 of 8 PASS
+  PASS the learner sees the woman: 16 moments, e.g. t+0: 92% visible (needs >= 85)
+  PASS the learner sees the shiba: 16 moments, e.g. t+0: 95% visible (needs >= 60)
+  PASS the learner sees the camera: 16 moments, e.g. t+0: 95% visible (needs >= 70)
+  PASS the learner sees the kanji: 16 moments, e.g. t+0: 100% visible (needs >= 95)
+  PASS the snapshot shows big enough to read (t+2.4 to t+6): 8 moments, e.g. t+2.5: shows 10% as big as the kanji (needs >= 5)
+  PASS the print comes out of the camera (t+1.8 to t+2): 1 moments, e.g. t+2: 0.11u apart (needs <= 0.15)
+  PASS nothing passes through the woman: 16 moments, e.g. t+0: nothing passes into it
+  PASS nothing passes through the shiba: 16 moments, e.g. t+0: nothing passes into it
+## The whole loop, every 0.5 s from t+0 to t+7.5: no measured faults at any moment
+## Motion goals: 11 of 11 PASS   (incl. camera steady 0u/0 deg, shiba turns 18 deg, hand lifts 0.18u, camera turns 34 deg, face within 15 deg)
+## Seat goals: 1 of 1 PASS   (her hand on the camera while she aims: 47 of 475 skin points within 0.01u)
+## Code check: src/effects/vignettes/q-photo3.js (scene q-photo3): 0 errors, 0 warnings
+```
+
+Plus the two picture questions from `probe.mjs` (asked outside check_goals): **2 of 2 PASS** — "the camera reads as a
+camera: answered 'a camera' all 2 times" and "the payoff … answered … all 2 times".
