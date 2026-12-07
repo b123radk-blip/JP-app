@@ -145,3 +145,4 @@ hard one. Videos: project files qwen-loop/qwen4/*-27b-xhigh-high.mp4.
 | 2026-12-07 00:08 | 113-object-bed | basalt | OBJECT DONE | - | 1 | 0.7 | 0 |
 | 2026-12-07 00:10 | 114-object-window | basalt | OBJECT DONE | - | 1 | 2.2 | 0 |
 | 2026-12-07 00:13 | 115-object-desk-lamp | basalt | OBJECT DONE | - | 1 | 2.6 | 0 |
+| 2026-12-07 00:14 | 116-object-envelope | basalt | OBJECT DONE | - | 1 | 1.3 | 0 |
