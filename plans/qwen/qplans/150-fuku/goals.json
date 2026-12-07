@@ -7,9 +7,10 @@
  {"goal": "the first gust turns the blades", "turns": "blades", "min": 120, "t": [0.9, 1.9]},
  {"goal": "the big gust whips them round fastest", "turns": "blades", "min": 260, "t": [3.5, 5.0]},
  {"goal": "the wind is gone and they stand still again", "still": "blades", "max": 2, "t": [6.9, 8.3]},
- {"goal": "she raises her hand at the big gust", "moves": "gal2 right hand", "dir": "up", "min": 0.05, "t": [3.6, 4.0]},
- {"goal": "and lowers it again when the gust passes", "moves": "gal2 right hand", "dir": "down", "min": 0.05, "t": [5.0, 5.4]},
+ {"goal": "she puts her hand up in front of her face at the big gust", "moves": "gal2 right hand", "dir": "up", "min": 0.05, "t": [3.6, 4.0]},
+ {"goal": "and lowers it again when the gust passes", "moves": "gal2 right hand", "dir": "down", "min": 0.05, "t": [5.2, 5.6]},
  {"goal": "she watches the pinwheel turn", "looks": "gal2", "at": "pinwheel", "t": [0.8, 7.6], "max": 30},
+ {"goal": "her shielded hand stays in front of her face", "offset": "gal2 right hand", "from": "gal2 head (middle)", "x": [-0.3, 0.1], "y": [-0.2, 0.25], "z": [0.04, 0.4], "t": [4.2, 5.0]},
  {"goal": "nothing passes through the girl", "clear": "gal2"},
  {"goal": "what is planted beside the word", "probe": "What is standing on the stick beside the girl?", "choices": ["a pinwheel", "a hand fan", "a lollipop", "a weather vane", "a beach ball"], "answer": "a pinwheel", "t": 2.5},
  {"goal": "what changes from picture 1 to picture 3", "probe": "What changes from picture 1 to picture 3?", "choices": ["the pinwheel's blades start turning and leaves fly past", "the pinwheel falls over", "the pinwheel turns into a hand fan", "the girl walks away from the kanji", "the leaves turn into birds"], "answer": "the pinwheel's blades start turning and leaves fly past", "t": [0.5, 2.6, 4.2]}
