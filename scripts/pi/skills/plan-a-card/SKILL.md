@@ -64,6 +64,10 @@ by object tasks BEFORE the build, each checked alone and asked about by a model 
   `probes`: "What is this object?" with 4-6 look-alike choices (what a weak version would look like: a broom -> a
   mop, a rake, a paintbrush) and a yes/no question about the tell (`"kind": "tell"`); a detail's question `"kind":
   "detail"`. Never the card's word or meaning in a question.
+- **Only buildable objects:** a new object is plain shapes with numbers (boxes, slabs, discs, cylinders, cones,
+  spheres). plan_lint ERRORs on feeling words ("soft", "drooping", "loose", "wrinkles", "realistic") and on a drawn
+  creature or scene on an object (a photo of a dog, a picture of the sun): both failed every round (130's cloth read as
+  a glove, 133's printed dog as a cat). Pick a story whose things are in the library or are hard shapes.
 - **Always** the thing the meaning rests on (the bus that comes, the shower the water falls from, the shoe being
   polished): it is never kit shapes in the layout, however simple it seems (092 drew its shower as five cylinders and
   the shower read as a thin pole). Also what a box would ruin. A stool, a wall, a pebble stay layout

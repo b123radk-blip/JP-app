@@ -19,6 +19,7 @@
 // accept: "the key is the whole story, shown 4x like a picture book"). 091's bus was a fifth of its size to fit the frame.
 export const M_PER_U = 0.53;
 import { checkPair } from './object-review-io.mjs';
+import { briefWords } from './brief-words.mjs';
 const NAME = /^[a-z][a-z0-9-]*$/, yn = (p) => p.choices?.length === 2 && p.choices.every((c) => /^(yes|no)$/i.test(c));
 
 export function lintObjects(objects, layout, { library = {}, meaning = '' } = {}) {
@@ -51,6 +52,8 @@ export function lintObjects(objects, layout, { library = {}, meaning = '' } = {}
     }
     need(typeof o.tell === 'string' && o.tell.length > 5, 'needs "tell": the one feature that says what it is, which must read at the learner\'s seat', 'e.g. "the fan of yellow bristles bound to a long handle"');
     need(Array.isArray(o.mustHave) && o.mustHave.length >= 3, 'needs "mustHave": 3-5 parts a child recognises it by', 'parts with their colours and where they sit');
+    // literal words: shapes and numbers, never feelings ("soft", "drooping") or drawn creatures (scripts/lib/brief-words.mjs)
+    for (const w of briefWords({ what: o.what ?? '', tell: o.tell ?? '', must: Array.isArray(o.mustHave) ? o.mustHave : [], details: Array.isArray(o.details) ? o.details : [] })) say(w.level, 'words', `${n}: ${w.msg}`, w.fix);
     if (o.budget != null && !(o.budget >= 1 && o.budget <= 4)) say('error', 'objects', `${n}: budget ${o.budget}`, 'draw calls 1-4 (each solidProp is one)');
     const ps = Array.isArray(o.probes) ? o.probes : [];
     if (o.stateCheck && (!o.opts || !checkPair(o.stateCheck, ps))) say('error', 'state', `${n}: invalid state contract`,
