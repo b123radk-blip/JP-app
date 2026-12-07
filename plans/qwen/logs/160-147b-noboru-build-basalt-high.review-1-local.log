@@ -1,0 +1,25 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+All checks pass. Let me verify the key questions against the plan's numbers.
+
+**Table of decisions:**
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | "no measured faults at any moment", 8/8 PASS | pass |
+| Beats on time? | timeline: climb up t+1.2–2.87, down t+5.3–6.93 (inside eased 0.5–3.5 / 5.0–7.3); leaves at t+4.0–4.9 (payoff 3.9–5.2). All within plan windows | pass |
+| Smooth + loop? | Snaps: none; loop ends where it starts | pass |
+| Key thing big enough? | monkey box area 12.7–13.4% of kanji, 57–60% of kanji height (≥20%); tree 39%→15% (≥12) | pass |
+| Hidden? | kanji 100% visible; monkey overlaps trunk 44–50% (the cling, by design); nothing under label | pass |
+| Flat top edge-on? | N/A (no flat top prop) | pass |
+| Two blobs? | tree/leaf distinct boxes, monkey separate | pass |
+| Face/eyes? | static model, no rig; probe goals prove it reads as a monkey | pass |
+| Worn/held right? | monkey at z 0.33, back ~0.125 vs trunk face 0.11 (hair in front, clings, not through) | pass |
+| Code slips | 0 errors, 0 warnings | pass |
+| Plan numbers kept? | monkey 0.42u, feet 0.06→0.38 (measured up 0.32), trunk r0.11 h0.82, crown middles exact | pass |
+
+Every row passes. The build matches the plan exactly, both probe goals PASS (monkey reads and climbs), no snaps, no faults, beats on time. The one noted deviation (catalog cost `+6` vs plan's `+5`) is correctly justified in the report — `pdc('monkey')` is 0, built cost is 6, and `check-piece-costs` passed.
+
+No picture needed; every number settles the question.
+
+{"decision": "approve", "summary": "The built q-climb scene matches plan 147 exactly and passes every check: 8/8 goals, no snaps, no faults, monkey climbs up 0.32u with the leaves scatter on time, both probes PASS. All table rows pass and the one deviation (catalog cost +6) is correctly justified.", "fixes": []}
