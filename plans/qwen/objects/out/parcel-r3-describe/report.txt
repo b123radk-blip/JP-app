@@ -1,0 +1,10 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "brown gift box with red ribbon and bow")
+  seen: box body: wide flat rectangular prism, kraft-paper tan, darker bottom edge strip
+  seen: ribbon: flat red straps, one vertical on the right side, one horizontal across the upper front, small red knot at the crossing
+  seen: bow: cluster of glossy red spheres (centre ball plus lobes) on top of the box
+  seen: label: blank off-white rectangle low on the front face; pale grey patch on one side
+  odd: bow is a blob of spheres, reads as beads rather than a tied ribbon
+  odd: vertical ribbon band is off-centre
+  odd: blank label placement is inconsistent (clipped front, grey patch on side)
+  FAIL has what a real one doesn't: bow drawn as a cluster of glossy red spheres that reads as beads instead of a single squashed knot
+  FAIL missing: two red tails lying along ±z on the box top

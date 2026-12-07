@@ -1,0 +1,5 @@
+## Picture questions: 3 of 3 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as a wrapped parcel: answered "a parcel wrapped with a red ribbon" all 2 times, choices shuffled (plans/qwen/objects/out/parcel-r3-view1/probe-1.png)
+  PASS the knot shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/parcel-r3-view1/probe-2.png)
+  PASS the ribbon bands show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/parcel-r3-view1/probe-3.png)
