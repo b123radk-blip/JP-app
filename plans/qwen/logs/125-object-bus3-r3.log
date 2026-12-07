@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.2 min
+
+Done. Committed as `e15e45f2` on `claude/project-thread-qtx77d`, not pushed.
+
+**What the fault really was:** the windscreen was never missing — but none of the five checked views ever shows the +x end. The "side" tile (yaw+90) turns the object so the **rear** faces the camera, and the three-quarter tile also turns the rear toward the viewer, so the fresh model only ever saw the plain red back and described it as "the front is a blank red face."
+
+**The fix** (`src/effects/pieces/objects/bus3.js` only, no angles file needed):
+- **Big wrap corner windows:** the pale-blue front glass with dark trim now runs from the front corner back along both sides to x 2.12 (0.66 u wide, the largest window in the row), like a real city bus's corner glass — so the window band that wraps the front end reads from the card and three-quarter views.
+- **Door moved back** to centre x 1.72 (still the front third), **front wheel** to x 1.10, side window row to x 1.00 → −2.50, so nothing crosses.
+- **Rear end is no longer a blank red face:** a big pale rear window in a dark trim plus two red tail lights — what a real bus's back looks like.
+
+**Verification:** `object-verify` passes all checks (3 draw calls, 6286 tris, 5.858 × 1.56 × 1.411 u, second colour 28.9%); I looked at every view — the end tile now shows the rear window and tail lights, the card/three-quarter tiles show the wrap, and a `--yaw 90` front check shows the large windscreen under the yellow sign. Report updated in `plans/qwen/done/125-object-bus3.md` (round 3 section).
+
+What the user should still check in the headset: the tail lights are small at seat size, and the wrap corner window is deliberately larger than the rest of the window row — confirm that reads as "bus" and not "odd bus".
