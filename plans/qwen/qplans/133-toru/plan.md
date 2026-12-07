@@ -105,6 +105,11 @@ her hand reach, then the camera's own place from the keys, then the snapshot's p
 - **2.50 to 3.40: she lowers the camera** to her chest: its middle goes from (0.68, 0.643, 0.00) to (0.72, 0.463,
   −0.02), its turn from −52° to −10° and its pitch from 34° to 0; her right hand goes with it (the layout's reach
   windows: up 0-2.5, chest 2.5-6.8).
+- **What `grip` really does here** (tried on the real model, `gal` at 0.80, 0, −0.12 turned −18°, `a.bow(0.12)`, the
+  camera at its eye pose): `a.grip('R', W(0.735, 0.64, 0.06), new THREE.Vector3(-0.79, 0, -0.62), 0.05 * u, 1)` puts her
+  right hand at **(0.779, 0.627, 0.069)** — the fist's centre about 0.045u outside the point given, which is what "the
+  palm against the side" means — and the arm makes it easily. So the reach point above is where the **palm** rests, not
+  where the fist ends up; keep r at 0.05 * u and pass the camera's live middle every frame.
 - **3.40 to 6.20: she looks at the picture.** Her glance moves to the snapshot (the layout's look window 3.4-6.2; it
   measures her face at most 24° off it, inside the 60° the goal allows), she dips her head once toward it (a forward
   tilt of the Head bone about 0.2 rad, eased in and out over 0.4 s inside 4.6-5.2 — `a.nod` oscillates, so drive the
