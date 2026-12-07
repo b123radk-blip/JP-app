@@ -1,0 +1,12 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.8 min
+
+Done. Plan 147 (登る, `q-climb`) built, checked and committed — not pushed.
+
+**What I built** — `src/effects/vignettes/q-climb.js` replaced the stub exactly per the plan: the tree (trunk `tree` + canopy `leaf1`–`leaf3` with the plan's contact numbers), the static monkey model (`userData.flies = true`, one `inOut` climb number driving feet y 0.06 → 0.38 → 0.06, side sway, idle sway), and the `leaves` scatter popping at the crown from 3.9–5.2 s. The catalog line already matched (kept at `pdc('monkey') + 6` — the plan's text says `+ 5`, but monkey is not in `PERSON_DC` so `pdc('monkey')` is 0 and the built cost is 6; `check-piece-costs` confirms 0 mismatches). I skipped importing `between` (the plan lists it, its code never uses it) and imported `acts` (needed for `pre`/`v`).
+
+**Checks** — `node --check` clean; `npm test` ends `recipe check ok`; cost check `0 cost mismatches`; goals **8 of 8 PASS** (`moves: monkey` up 0.32 u ≥ 0.25, `big: tree` 39% ≥ 12, kanji 100% visible, leaves up 0.19 u ≥ 0.12); motion snaps `none`, timeline matches every plan beat within ±0.2 s; seat numbers all healthy; inspect exit 0 with **no measured faults** over the whole loop (monkey and leaves "in the air on purpose" as the plan intends).
+
+**Render** — the orbit sheet shows the monkey clinging at the trunk foot at t+1 and high under the leaves at t+3/4.2 in all six views; a child sees an animal climbing up a tree.
+
+Report at `plans/qwen/done/160-147b-noboru-build-basalt-high.md`, committed as `Qwen report: 160-147b-noboru-build-basalt-high`; code committed as `登る: a monkey scrambles up a tree and the leaves scatter as it tops out (plan 147)`.
