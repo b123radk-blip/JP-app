@@ -1,0 +1,19 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.0 min
+
+Done — planned, checked and committed (not pushed).
+
+**Files (branch unchanged, two commits):**
+- `plans/qwen/qplans/139-sanpo/plan.md` — idea, three scored ideas (one `[no person]`), payoff at 3.9 s, child test, no-verb note, code notes with the same seconds as the layout, beat table, goals/checks section, commit line.
+- `plans/qwen/qplans/139-sanpo/goals.json` — 17 goals (2 probes are BUILD until built).
+- `plans/qwen/qplans/139-sanpo/layout.json` — blockout: flat path + grass strips, bench and flower pot (library objects at real size), bush/lamp post, `gal2` (ADULT) and a 0.30u `shiba`, keys/clips/looks.
+- `plans/qwen/qplans/139-sanpo/objects.json` — reuses `bench` and `potted-flower`; nothing new to make.
+- `plans/qwen/done/139-plan-sanpo.md` — the report.
+
+**Scene:** a woman strolls slowly along a garden path with her shiba a step beside her (1.3–3.4 s right, 5.1–7.0 s back), stops by the park bench at 3.9 s, looks down at the dog, and 0.3 s later the dog drops its head and sniffs the path until 4.7 s.
+
+**Checks (real last lines):**
+- `plan-lint: 0 errors, 0 warnings`
+- `plan_check`: `Goals the layout can check: 21 of 21 PASS (2 more only once built)`, `no snaps`, `no measured faults at any moment`.
+
+**Things I flagged rather than hid:** the blockout plays `Idle` only (hard Idle/Walk switches jumped a foot 0.2u and fail the snap check), so the built scene must blend with `poseBlend(..., 0.3, k)` and the builder must re-run `motion`; the return leg could read as pacing (judged by eye); the dog runs 0.32u in front of her (0.08u hand clearance measured — move the dog to z 0.66 if a built scene clips); `visible: bench` asks 50% because she stops in front of it.
