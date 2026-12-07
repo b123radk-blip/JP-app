@@ -1,0 +1,16 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.1 min
+
+Done. Summary of round 3:
+
+**The fault**: the blind describer saw an unexplained green-and-grey bump over the tank rim in the side view — the spout tip + rose, placed literally at "0.95 of the height" (0.151u) while the rim is at 0.127u, so the rose stuck up over the tank like a lump on a lid. A picture-book can's spout head comes out about level with the rim.
+
+**Fixes in `src/effects/pieces/objects/watering-can-lo.js`**:
+- Spout length recomputed so the tip sits at 0.098u — with the rose, the head stays under the rim, so the side view shows only the tank.
+- Tank moved back (`tankX = -0.0515u`) to re-centre after the shorter spout (middle x went -0.034u FAIL → -0.010u PASS).
+- Handle changed from a thin wire to a flat strap (2.2× stretch in z), so what remains over the rim end-on reads as a strap tab, not a mystery sliver.
+- Rose lathe trimmed 1 mm to clear the rim.
+
+**Verify**: all checks PASS (length 0.219u, height 0.162u, depth 0.097u, 1 draw call, 1176 tris, 3 colours). Views confirmed by picture: card/three-quarter/back read as a watering can; the side view bump is gone.
+
+Report updated at `plans/qwen/done/152-object-watering-can-lo.md` and committed (`8c349f97`), not pushed. The angles sidecar wasn't offered for this object, so nothing to update there.
