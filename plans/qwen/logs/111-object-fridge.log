@@ -1,0 +1,14 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.2 min
+
+Done. Fridge built, verified clean, committed (not pushed).
+
+**`src/effects/pieces/objects/fridge.js`** — 2 draw calls, 1228 tris, 0.318 × 0.901 × 0.345 u, on y = 0:
+1. body: footprint outline (`S.roundRect`) pushed up, so the rounding lands on the **vertical edges**; off-white `0xf1f4ef`, plus the dark plinth `0x3f444a` (0.04 H) and the seam bar at 0.65 H standing 0.005 u proud.
+2. handles: two `G.capsule` bars, 0.03 W wide, `0x5c6268`, near the right edge, one per door.
+
+Final check: `VERIFY COMPLETE: geometry passed` — every line PASS, colours `#ffffff 91.7%, #333333 5.1%, #666666 3.2%`.
+
+One geometry change was made for a measured defect: the seam went from black `0x2b2f33` to grey `0x6e747a`, because black seam + black plinth shared a bucket and the third colour was 1.0–1.3% (< 1.5%) → FAIL; after, 3.2% → PASS. A first attempt (widening the handles to 0.036 W) measured no change (1.3% → 1.3%) and was reverted to the brief's 0.03 W.
+
+Report: `plans/qwen/done/111-object-fridge.md` (commits `0262859a`, `9ed6523b`, `b042b32e`).
