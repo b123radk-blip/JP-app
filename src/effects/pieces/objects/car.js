@@ -1,8 +1,8 @@
 // car: a small family car seen from the side, front at +x, side to the learner at +z, resting on y = 0.
-// Three draw calls: body (red rounded side-profile slab: low long lower body, cabin set back on top, with grey
-// bumper strips at each end), glass & lights (two pale-blue side windows on both sides with body-coloured pillars,
-// windscreen on its slope, yellow headlight at the nose, bright red tail lights), running gear (four big black
-// tyres with grey hubs, over half hidden by the body, resting the car on y = 0).
+// Three draw calls: body (red rounded side-profile slab: low long lower body, cabin set back on top, grey bumper
+// strips at each end), glass & lights (two pale-blue side windows on both sides with body-coloured pillars, windscreen
+// on its slope, pale rear glass, yellow headlight at the nose, red tail lights on a dark rear light panel), running
+// gear (four big black tyres with grey hubs, over half hidden by the body, resting the car on y = 0).
 import * as THREE from 'three';
 import { solidProp } from '../kit-rig.js';
 import { G } from '../shape-kit.js';
@@ -10,7 +10,7 @@ import { S, P } from '../object-parts.js';
 
 export default function car(u, opts = {}) {
   const L = (x) => x * u;
-  const RED = 0xd0362c, GLASS = 0xcfeaf7, GREY = 0x9aa0a8, HEAD = 0xffd95c, TAIL = 0xff5a48;
+  const RED = 0xd0362c, GLASS = 0xcfeaf7, GREY = 0x9aa0a8, DARK = 0x3a3a40, HEAD = 0xffd95c, TAIL = 0xff2a1a;
   // body: side profile, front at +x. Lower body from y 0.15, bonnet at 0.46, windscreen up to the roof at 0.79
   // set back between x 0.12 and -0.55, rear screen down to the boot at -0.88. 8 points, corners rounded by 0.05.
   const body = G.slab(S.poly([
@@ -26,19 +26,20 @@ export default function car(u, opts = {}) {
     win([[-0.52, 0.50], [-0.12, 0.50], [-0.12, 0.735], [-0.34, 0.735]]), // rear window, sloped rear edge
   ], 'z');
   const windscreen = G.box(L(0.44), L(0.03), L(0.66), L(0.308), L(0.634), 0, 2.40); // on the bonnet-to-roof slope
-  const rearGlass = G.box(L(0.34), L(0.03), L(0.50), L(-0.725), L(0.625), 0, 0.77); // on the boot-to-roof slope
-  const lights = [
-    G.sphere(L(0.05), L(1.095), L(0.33), L(0.30)), G.sphere(L(0.05), L(1.095), L(0.33), L(-0.30)),   // headlights
-    G.box(L(0.04), L(0.08), L(0.14), L(-1.105), L(0.36), L(0.28)),                                    // tail lights
-    G.box(L(0.04), L(0.08), L(0.14), L(-1.105), L(0.36), L(-0.28)),
-  ];
+  const rearGlass = G.box(L(0.34), L(0.03), L(0.42), L(-0.725), L(0.625), 0, 0.77); // on the boot-to-roof slope
+  // lamps: yellow headlight spheres at the nose; at the back a dark light panel standing proud of the rear with two
+  // big red lenses on it, so a red light reads at the back end against the red body
+  const grille = G.box(L(0.06), L(0.07), L(0.44), L(1.075), L(0.30), 0);   // a dark strip between the headlights
+  const tailPanel = G.box(L(0.09), L(0.14), L(0.80), L(-1.075), L(0.33), 0);
+  const tailLens = (z) => G.box(L(0.04), L(0.10), L(0.20), L(-1.135), L(0.33), L(z));
+  const headlights = [G.sphere(L(0.055), L(1.09), L(0.33), L(0.30)), G.sphere(L(0.055), L(1.09), L(0.33), L(-0.30))];
   // wheels: tyres r 0.167 (0.42 of the height across), centres at y 0.167 so the body hides over half of each
   const wheels = [];
   for (const x of [0.70, -0.70]) for (const z of [0.44, -0.44]) wheels.push(...P.wheel(L(0.167), L(0.07), L(x), L(0.167), L(z)));
   return new THREE.Group().add(
     solidProp([[body, RED], [bumper(1.075), GREY], [bumper(-1.08), GREY]]),
-    solidProp([...sideWins, [windscreen, GLASS], [rearGlass, GLASS],
-      [lights[0], HEAD], [lights[1], HEAD], [lights[2], TAIL], [lights[3], TAIL]]),
+    solidProp([...sideWins, [windscreen, GLASS], [rearGlass, GLASS], [grille, DARK], [tailPanel, DARK],
+      [tailLens(0.26), TAIL], [tailLens(-0.26), TAIL], [headlights[0], HEAD], [headlights[1], HEAD]]),
     solidProp(wheels)
   );
 }
