@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 8.4 min
+
+Committed (not pushed) on `claude/project-thread-qtx77d` as `b91b07a0`.
+
+**Task 151 — 疲れる (w1483740), scene `q-tired` — plan written, checked, committed.**
+
+Files:
+- `plans/qwen/qplans/151-tsukareru/plan.md` — header (`Card:`/`Model:`/`Reviewer:`/`Inspect: --loop 8`), scored Ideas with `**Pick: idea 1**`, `Payoff:` line, story table with seconds, literal kit code (real APIs only: `pose`, `alive`, `bow`, `turn('Head')`, `at('over')`, `many`+`G.sphere`, `timeline`/`between`/`lerp`/`tremble`), the checked layout block, `Verb: none` + reasons, `Skills:`, Lint notes, Commit line.
+- `goals.json` — 13 goals / 16 checkable: `big guy2 ≥ 15`, `visible guy2 ≥ 85`, `visible kanji ≥ 95`, `clear guy2`, six head-over-hips `offset` goals (upright / pant / slump × x, y), `big sweat ≥ 5` at 3.8–4.8, two picture probes (2.2 s, 4.6 s).
+- `layout.json` — `guy2` at (0.72, 0, 0.28), h 1.0, turn −60°, Idle, bows 0.5 → 0.68 → 0, one `looks`.
+- `objects.json` — `[]` (the only actor is the model; no prop carries the meaning).
+- `plans/qwen/done/151-plan-tsukareru.md` — the report.
+
+Checks: `plan_lint` **0 errors, 1 warning** (no `looks` goal — answered in the plan). `plan_check` **16 of 16 PASS** (3 BUILD: the drops + two probes), **no snaps, loop closes**, **no measured faults**; no TOO FAR reach anywhere because the plan deliberately uses no reach (measured: kit arm 0.28 u vs his knees at 0.38 u).
+
+Two findings worth keeping: face-on, a full slump moves his head only 0.13 u toward the camera and the seat picture still read "standing", so the man is turned −60° toward the word and the goals measure the head against the hips in **x**; and a ground strip prop read as a stray plank in the seat picture, so the scene has none.
