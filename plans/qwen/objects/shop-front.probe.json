@@ -1,0 +1,32 @@
+[
+ {
+  "goal": "identity",
+  "probe": "What is this object?",
+  "choices": [
+   "a shop",
+   "a house",
+   "a tent",
+   "a bus stop"
+  ],
+  "answer": "a shop",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ],
+  "view": "spin"
+ },
+ {
+  "goal": "tell",
+  "probe": "Is there a striped awning over a big window?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.05,
+  "view": "card",
+  "state": "plain"
+ }
+]
