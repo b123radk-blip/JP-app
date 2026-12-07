@@ -1,4 +1,4 @@
 [
- {"name": "bench", "library": true, "role": "the park bench on the grass strip: the place the walk starts and stops, and what makes the grass a park rather than a street; the bag is left on its seat"},
- {"name": "bag3", "library": true, "role": "her tan handbag: the thing she walks away from, leaves alone on the bench, notices and comes back for — the whole story of leaving something behind rests on this one object"}
+ {"name": "bench", "library": true, "role": "the park bench on the grass strip: the place she stops to set her bag down, and what makes the grass a park rather than a street; while she is away from it the bag sits alone on its seat, which is the whole meaning of leaving a thing behind"},
+ {"name": "bag3", "library": true, "role": "her tan handbag: the thing she carries to the bench, sets down and walks away from, notices she has forgotten, comes back for and takes with her — never put back on the seat"}
 ]
