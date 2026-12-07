@@ -1,9 +1,23 @@
-// step-ladder-lo: made by the object task 154-object-step-ladder-lo.md (replace this stub)
-import * as THREE from 'three';
+// step-ladder-lo: an open folding step ladder standing on the floor (object task 154-object-step-ladder-lo.md).
+// From the side the four grey rails make an upside-down V meeting at the top; the orange steps face +z. One mesh.
 import { solidProp } from '../kit-rig.js';
 import { G } from '../shape-kit.js';
-import { S, P, decal } from '../object-parts.js';
 
-export default function build(u, opts = {}) {
-  return solidProp([[G.box(0.3 * u, 0.1 * u, 0.1 * u, 0, 0.05 * u, 0), 0x888888]]);
+export default function build(u) {
+  const W = 0.265 * u, H = 0.636 * u, D = 0.371 * u, GREY = 0xb8bcc2, ORANGE = 0xe08a2a;
+  const t = 0.04 * H, lean = 15 * Math.PI / 180, tan = Math.tan(lean), DARK = 0x2b2e33;
+  const L = H / Math.cos(lean), d = (L / 2) * Math.sin(lean), half = 0.5 * W;       // rail length (floor to top), half the foot spread
+  // front rails lean back (top toward -z, foot at +z), back rails lean forward and meet the front ones at the top
+  const rail = (x, s) => [G.box(t, L, t, 0, 0, 0).rotateX(-s * lean).translate(x, H / 2, s * d), GREY];
+  // four steps between the two front rails, evenly from 0.2 to 0.8 of the height, on the rails' own line
+  const step = (k) => {
+    const y = (0.2 + 0.2 * k) * H, z = 2 * d - y * tan + 0.012 * u;
+    return [G.box(half * 2 + t, 0.045 * H, 0.18 * D, 0, y, z), ORANGE];
+  };
+  // dark rubber feet under the four rails, and a dark hinge bar across the top where the rails meet
+  const foot = (x, s) => [G.box(t * 1.5, 0.05 * H, t * 1.8, x, 0.025 * H, s * 2 * d), DARK];
+  return solidProp([rail(half, 1), rail(-half, 1), rail(half, -1), rail(-half, -1),
+    [G.box(0.6 * W, 0.05 * H, 0.09 * D, 0, H - 0.025 * H, 0), ORANGE],
+    [G.cyl(t * 0.9, t * 0.9, W * 0.9, 0, H - 0.055 * H, 0, 0, 0, Math.PI / 2, 10), DARK],
+    ...[0, 1, 2, 3].map(step), foot(half, 1), foot(-half, 1), foot(half, -1), foot(-half, -1)]);
 }
