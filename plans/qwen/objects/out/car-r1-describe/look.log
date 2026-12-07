@@ -1,0 +1,19 @@
+Here's my description of the object, based only on what the five views show.
+
+1. **At first glance:** a small, simple red car — a low-poly, blocky sedan, like a toy or early-2000s game model.
+
+2. **Parts:**
+   - **Body:** one solid bright-red hull. The front half is lower and slopes down (hood and front bumper area), the rear half is boxier (trunk). Overall a classic 3-box sedan silhouette.
+   - **Windows:** very pale, almost white-blue. Two side windows (a door window and a smaller rear quarter window), a windscreen at the front, and a wide rear window. From above they read as pale panels inset into the red roof and slanted hood/trunk faces.
+   - **Wheels:** four black round tyres with grey hub caps, sitting at the four corners, partly tucked under the body. The side view shows two wheels of similar size.
+   - **Bumpers:** light grey horizontal bars — one along the lower front and one along the lower rear (clearly visible in the "back" view as a full-width grey bar).
+   - **Headlights:** small yellow round dots at the front corners (visible in the side and three-quarter views); there appear to be matching pale/yellow bits at the rear corners too, possibly taillights.
+   - **From above:** the roof is a flat red panel, with the pale windscreen and rear window slabs angled between roof and hood/trunk.
+
+3. **Odd / surprising things:**
+   - The front is oddly rounded and droops downward — the nose dips toward the ground more than a real sedan's would, giving it a slightly "melted" front end.
+   - There is no visible door line, handle, grille, or badge anywhere — the sides are completely smooth.
+   - The rear view is strange: the body looks tall and slab-sided compared to the sleek side profile, with the grey bumper bar sitting very low and the wheels barely covered (almost no fenders).
+   - The rear window looks very wide and pale, almost as bright as the side windows, which real cars' rear glass usually isn't.
+
+{"looks": "a blocky low-poly red sedan, toy-like", "parts": ["body: solid red 3-box sedan hull with low sloping front and boxy rear", "side windows: two pale near-white panes on each side, door and quarter", "windscreen and rear window: pale slanted panels", "roof: flat red panel visible from above", "wheels: four black tyres with grey hubcaps at the corners", "bumpers: light grey bars at front and rear lower edges", "headlights: small yellow dots at front corners"], "odd": ["front nose droops/rounds down more than a real car", "no door lines, handles, grille or badges on the smooth sides", "rear view is slab-sided and tall with almost no fenders over the wheels", "rear window unusually wide and very pale"]}

@@ -1,0 +1,13 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a blocky low-poly red sedan, toy-like")
+  seen: body: solid red 3-box sedan hull with low sloping front and boxy rear
+  seen: side windows: two pale near-white panes on each side, door and quarter
+  seen: windscreen and rear window: pale slanted panels
+  seen: roof: flat red panel visible from above
+  seen: wheels: four black tyres with grey hubcaps at the corners
+  seen: bumpers: light grey bars at front and rear lower edges
+  seen: headlights: small yellow dots at front corners
+  odd: front nose droops/rounds down more than a real car
+  odd: no door lines, handles, grille or badges on the smooth sides
+  odd: rear view is slab-sided and tall with almost no fenders over the wheels
+  odd: rear window unusually wide and very pale
+  FAIL missing: a red light at the back end of the car

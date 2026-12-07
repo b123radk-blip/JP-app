@@ -1,0 +1,11 @@
+Judging the description against the brief, text only:
+
+- **Body**: rounded slab, low long body with cabin on top, bright red — matches (the "front nose droops" oddity is a shape quibble, not a mismatch a child would call wrong; it still reads as a small family car).
+- **Windows**: two pale panes on each side — both sides, correct count; the pillar between them isn't contradicted.
+- **Wheels**: black tyres with grey hubs, at the corners — four are mentioned only because the describer saw it from more than one side; from the side there are two. Fine.
+- **Bumpers**: grey bars at both ends — present.
+- **Lights**: yellow headlights at the front are described; a **red light at the back end is not mentioned anywhere** — that's a must-have part the description never names.
+
+Nothing looks like a different object or an impossible extra part.
+
+{"missing": ["a red light at the back end of the car"], "extra": [], "wrong": []}
