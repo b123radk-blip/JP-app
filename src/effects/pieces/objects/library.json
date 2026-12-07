@@ -392,5 +392,19 @@
    1
   ],
   "k": 1
+ },
+ "window": {
+  "what": "a house window seen from the front (+z), in a wall-less frame, with curtains",
+  "size": [
+   0.53,
+   0.636,
+   0.064
+  ],
+  "real": [
+   1,
+   1.2,
+   0.12
+  ],
+  "k": 1
  }
 }
