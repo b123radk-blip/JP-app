@@ -59,3 +59,4 @@ import obj_desk_lamp_lo from './desk-lamp-lo.js'; OBJECTS['desk-lamp-lo'] = obj_
 import obj_camera_lo from './camera-lo.js'; OBJECTS['camera-lo'] = obj_camera_lo;
 import obj_car_lo from './car-lo.js'; OBJECTS['car-lo'] = obj_car_lo;
 import obj_tree_lo from './tree-lo.js'; OBJECTS['tree-lo'] = obj_tree_lo;
+import obj_watering_can_lo from './watering-can-lo.js'; OBJECTS['watering-can-lo'] = obj_watering_can_lo;
