@@ -1,0 +1,10 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a simple low wooden bed with white pillow and blue blanket")
+  seen: frame: long low brown wooden box, dark chocolate brown, base of the object
+  seen: headboard: taller brown wooden panel at one end with stepped top edge and small notch near its base
+  seen: pillow: small white rounded cushion at the head end, only visible from end views
+  seen: blanket: flat uniform medium-blue slab covering most of the frame top, rounded foot corner seen from above
+  seen: feet/skirt: dark brown band along the bottom with two small dark tabs at corners
+  odd: side view is a featureless brown slab - blanket and pillow invisible from that angle
+  odd: headboard reads as two offset panels (stepped double edge) in the three-quarter view
+  odd: blanket is perfectly flat with no fold or overhang, like a painted plane
+  odd: pillow vanishes entirely from the side view
