@@ -1,0 +1,6 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a straw hat with a tall flat-topped crown and wide brim")
+  seen: crown: tall flat-topped cylinder, pale cream yellow, centred on the brim
+  seen: brim: wide flat golden-tan disc with slightly raised rim, concentric ring lines visible from above
+  seen: band: dark brown ring at the base of the crown where it meets the brim
+  odd: crown is unusually tall and drum-like compared with the brim
+  odd: very smooth stylized surfaces, only faint concentric rings suggest straw weave
