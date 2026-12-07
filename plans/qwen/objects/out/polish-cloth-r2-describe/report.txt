@@ -1,0 +1,10 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a squat pale-yellow cushion or cloth-draped bundle with a dark band around its middle")
+  seen: top: soft domed cream surface with wavy fold-grooves
+  seen: middle: dark brown horizontal band encircling the object
+  seen: ends: cream flaps draping down like cloth corners
+  seen: bottom: flat, slightly darker cream base
+  odd: symmetric hanging flaps at both ends like sleeves
+  odd: dark band wrapping fully like a gap between two slabs
+  odd: wavy grooves on top resembling a face or waves
+  FAIL has what a real one doesn't: a dark brown band wrapping fully around the middle, which reads as a gap between two slabs rather than folded cloth
+  FAIL has what a real one doesn't: a pattern of wavy grooves across the top that reads as a face or waves instead of a single fold crease
