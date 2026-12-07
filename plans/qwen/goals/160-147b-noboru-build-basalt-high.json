@@ -1,0 +1,8 @@
+[
+ {"goal": "the tree shows big", "big": "tree", "min": 12},
+ {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95},
+ {"goal": "the monkey climbs up the trunk", "moves": "monkey", "dir": "up", "min": 0.25, "t": [0.6, 3.4]},
+ {"goal": "the leaves scatter up when it tops out", "moves": "leaves", "dir": "up", "min": 0.12, "t": [4.0, 4.9]},
+ {"goal": "what animal is climbing the tree", "probe": "What animal is climbing the tree?", "choices": ["a monkey", "a cat", "a bird", "a rabbit", "a squirrel"], "answer": "a monkey", "t": 2.0},
+ {"goal": "what changes from picture 1 to picture 3", "probe": "What changes from picture 1 to picture 3?", "choices": ["the monkey climbs from the bottom of the tree up to the top", "the monkey jumps off the tree and runs away", "the tree falls over sideways", "a different animal climbs down the trunk", "the monkey climbs asleep in the leaves"], "answer": "the monkey climbs from the bottom of the tree up to the top", "t": [0.3, 2.0, 3.4]}
+]
