@@ -1,0 +1,11 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.8 min
+
+Done. Both commits made (not pushed):
+
+- **`src/effects/pieces/objects/sun-hat.js`** — the sun hat: a lathe straw dome (r 0.043u, 0.45 of width), a full-width lathe brim whose edge droops to rest on y = 0, a red band (0.2 of crown height) standing 0.0035u out of the crown, and a small red bow on the viewer side. One mesh, 2080 triangles, exact 0.191 × 0.069 × 0.191 u.
+- **`plans/qwen/done/118-object-sun-hat.md`** — the report.
+
+Two measured fixes along the way: first run FAILED *colours that show* (2 colours) → brim given a deeper straw tone (now 3 colours, second at 35%); then the bow read only as a tiny bump at the card view → loops widened (bow 0.028 → 0.037 u), which now shows at the band in the card, three-quarter and side views.
+
+Final verify: all PASS, `VERIFY COMPLETE: geometry passed`, and all five opened views read as a straw sun hat. Remaining note for the watcher: the bow is genuinely small, so a blind describer may call it "a knot" rather than a bow.
