@@ -1,0 +1,13 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.5 min
+
+Done. Both commits are in (not pushed):
+
+**Built:** `src/effects/pieces/objects/bench.js` — a park bench at real size (0.795 × 0.451 × 0.265u) in one draw call:
+- 3 full-length brown seat slats (`P.row`) at 0.5 of the height with see-through gaps
+- 2 back slats from ~0.6–0.95 height, leaning back 0.07 rad, just in front of their supports
+- Two black metal side frames shaped like the bench side (front leg, seat rail, leaning back support, armrest on a post)
+
+**Checks:** first verify passed geometry but failed the 3-colour rule (2 colours, second 17.2%). One geometry change: split the wood into a light seat tone and darker back tone. Final run: all 8 PASS, `VERIFY COMPLETE: geometry passed` (3 colours: 63% / 19.7% / 17.2%; 1 dc; 1780 tris; size and rest within tolerance).
+
+**Views:** opened after the final check — card view reads as slatted bench on dark frames; side shows the armrest and lean; top shows the slat gaps. Nothing else looks wrong; report written to `plans/qwen/done/121-object-bench.md`.
