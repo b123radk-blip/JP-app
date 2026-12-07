@@ -36,11 +36,14 @@ function playStrings(ctx, spec, stage) {
   // WORLD space, so every point the kit is given goes through the vignette group's matrix
   const T1 = new THREE.Vector3();
   const W = (x, y, z, out = T1) => group.localToWorld(out.set(B.maxX + x * u, floor + y * u, z * u));
-  // the guitar: the library object at its real size, in a Group rolled 35° about its own z (the neck end at +x tips
-  // up), at (0.44, 0.50, 0.25); it never moves again
-  const gtr = OBJECTS['guitar'](u); gtr.name = 'guitar';
+  // the guitar: the library object a little bigger (round 2: the probe read it as a violin — the object rests on its
+  // origin, its neck 0.10 above it, so at the plan's 35° roll the neck and headstock reached her chin and the hands
+  // floated below the neck), rolled 15° about its own z and set low: the neck runs across her chest 0.14 below her
+  // chin, the soundhole at (0.32, 0.44), the neck tip at (0.79, 0.57), the body end at (0.21, 0.41); at (0.50, 0.37,
+  // 0.25); it never moves again
+  const gtr = OBJECTS['guitar'](u * 1.18); gtr.name = 'guitar';
   const guitar = new THREE.Group(); guitar.add(gtr);
-  guitar.position.set(B.maxX + 0.44 * u, floor + 0.50 * u, 0.25 * u); guitar.rotation.z = 35 * Math.PI / 180;
+  guitar.position.set(B.maxX + 0.50 * u, floor + 0.37 * u, 0.25 * u); guitar.rotation.z = 15 * Math.PI / 180;
   // the woman (feet at (0.60, 0, 0.20), facing the learner) and the little dog (feet at (0.85, 0, 0.55))
   const p = actor('gal2', ADULT * u), dog = createModel('dog', { height: 0.45 * u });
   dog.group.name = 'dog';
@@ -61,12 +64,13 @@ function playStrings(ctx, spec, stage) {
       const A = acts(ctx, t, loop), v = A.u < 0 ? 0 : A.v;
       // she: Idle first, then alive — breath, weight shift, and the head down at the guitar and her hands
       p.pose('Idle', t);
-      p.alive(v, { loop, seed: 3, look: W(0.34, 0.44, 0.28), lookK: inOut(v, 0.6, 0.8, 5.55, 0.3) });
+      p.alive(v, { loop, seed: 3, look: W(0.32, 0.45, 0.29), lookK: inOut(v, 0.6, 0.8, 5.55, 0.3) });
       // at the payoff she turns her head to look at the dog (+y about the up axis turns it toward +x, where the dog is)
       p.turn('Head', 0, 0.45 * inOut(v, 5.85, 0.4, 6.5, 0.4), 0);
-      // her left hand rests on the neck's front (+z side) the whole loop: k is 1 from the first frame to the last, so
-      // the hand is on the neck at t = 0 and at the loop's end (no snap at the wrap)
-      p.handTo('L', W(0.55, 0.575, 0.30), 1);
+      // her left hand rests ON the neck's front face (the neck's centre is 0.10 above the object's origin: the point
+      // is local (0.15, 0.10) on the neck, at chest height 0.14 below her chin) the whole loop: k is 1 from the first
+      // frame to the last, so the hand is on the neck at t = 0 and at the loop's end (no snap at the wrap)
+      p.handTo('L', W(0.64, 0.53, 0.28), 1);
       // her right hand strums: s (0 at the top, 1 at the bottom of the sweep) is the max over the six starts of the
       // down-and-back stroke — each sweep 0.3 s down and 0.3 s back up, the stroke comes back
       let s = 0;
@@ -75,7 +79,7 @@ function playStrings(ctx, spec, stage) {
         else if (v >= t1 + 0.3 && v <= t1 + 0.6) s = Math.max(s, (t1 + 0.6 - v) / 0.3);
       }
       const kR = between(v, 0.2, 0.5) * (1 - between(v, 7.6, 7.75));
-      p.handTo('R', W(0.355 + 0.02 * s, 0.49 - 0.10 * s, 0.30 - 0.01 * s), kR);
+      p.handTo('R', W(0.385 - 0.01 * s, 0.504 - 0.10 * s, 0.315 - 0.005 * s), kR);
       // the dog: the idle clip the whole loop; its root leaves the ground only by hop — 0.04 u with every sweep (0.1 s
       // after each sweep starts, landing before the next), then the joy leap 0.08 u at 5.7 and 0.06 u at 6.3. Every bump
       // is 0 outside its window, so the hop is 0 at t = 0 and t = 8.4 and the loop closes
@@ -88,7 +92,7 @@ function playStrings(ctx, spec, stage) {
       for (let i = 0; i < 6; i++) {
         const f = (v - (1.55 + 0.8 * i)) / 2.0, k = f > 0 && f < 1 ? Math.sin(Math.PI * f) : 0;
         notes[i].scale.setScalar(k);
-        notes[i].position.set(B.maxX + (0.28 + 0.02 * i - 0.06 * f) * u, floor + (0.54 + 0.02 * i + 0.44 * f) * u, (0.28 + 0.02 * f) * u);
+        notes[i].position.set(B.maxX + (0.27 + 0.02 * i - 0.06 * f) * u, floor + (0.54 + 0.02 * i + 0.44 * f) * u, (0.30 + 0.02 * f) * u);
       }
     },
   };
