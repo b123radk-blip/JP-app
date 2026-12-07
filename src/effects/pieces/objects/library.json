@@ -588,5 +588,19 @@
    5
   ],
   "k": 1
+ },
+ "potted-flower": {
+  "what": "a flower growing in a flowerpot, seen from the side",
+  "size": [
+   0.106,
+   0.239,
+   0.106
+  ],
+  "real": [
+   0.2,
+   0.45,
+   0.2
+  ],
+  "k": 1
  }
 }
