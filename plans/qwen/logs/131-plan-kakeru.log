@@ -1,0 +1,14 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.8 min
+
+Done. Both commits are in, nothing pushed.
+
+**What I planned (task 131, card w1207610 掛ける, scene `q-hang-up3`):** a woman hooks the loop of her red coat's hanger onto a brass peg on a wooden coat stand, **lets go with both hands empty**, and the coat stays hung and swings while she watches it settle — then takes it down again so the 8 s loop closes.
+
+Files written (all committed):
+- `plans/qwen/qplans/131-kakeru/plan.md` — ideas scored (idea 2 is `[no person]`: a coat swinging on a rail in the wind), the pick, props with sizes/colours/u positions and `mesh.name`s, the beat table, kit calls, goals list, two picture questions, `## Lint notes`.
+- `plans/qwen/qplans/131-kakeru/goals.json` — 13 goals.
+- `plans/qwen/qplans/131-kakeru/layout.json` — `gal3` + `coat2` (library, scale 1.04, pivot at its loop) + the stand and peg as `make` shapes.
+- `plans/qwen/qplans/131-kakeru/objects.json` — reuses the library `coat2` at real size; no new object needed.
+
+Checks: `plan-lint` → **0 errors, 0 warnings**; `plan_check` → **`Goals the layout can check: 13 of 13 PASS (6 more only once built)`**, reaches 0.12-0.13u against a 0.28u arm (no TOO FAR), **no snaps**, no faults. Two things I could not make clean and said so in plan.md and the report: the `looks` goal measures 58° (the peg sits beside and slightly behind her facing, so a neck cannot do better where the coat is still fully visible) and plan-check's own inspect pass dies in `tube.js`/`reveal.js` after printing everything — the card alone inspects cleanly.
