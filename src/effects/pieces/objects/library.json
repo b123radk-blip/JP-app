@@ -476,5 +476,19 @@
    0.05
   ],
   "k": 1
+ },
+ "key": {
+  "what": "a metal door key standing upright, bow at the top, face toward +z",
+  "size": [
+   0.013,
+   0.034,
+   0.002
+  ],
+  "real": [
+   0.025,
+   0.065,
+   0.004
+  ],
+  "k": 1
  }
 }
