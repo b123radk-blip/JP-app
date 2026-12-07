@@ -336,5 +336,19 @@
   ],
   "k": 1,
   "note": "added by hand: task 109 ended NOT DONE only on the shoulder-bag/suitcase vote; it reads as a handbag"
+ },
+ "cooking-pot": {
+  "what": "a metal cooking pot with a lid, seen from the side, handles along x",
+  "size": [
+   0.17,
+   0.095,
+   0.127
+  ],
+  "real": [
+   0.32,
+   0.18,
+   0.24
+  ],
+  "k": 1
  }
 }
