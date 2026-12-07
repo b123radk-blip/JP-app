@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.1 min
+
+Done. Here's what I fixed:
+
+**Problem:** The vision model was reading the dog as a cat because it had pointed triangular ears on top of the head + a thin curled tail — the classic cat silhouette.
+
+**Fix in `src/effects/pieces/objects/photo1.js`:**
+1. **Floppy ears drooping down** the sides of the head (shiba ears fold down — the key dog vs cat differentiator)
+2. **Four short legs** at the bottom of the body (completely breaks the "sitting cat" silhouette)
+3. **Snout** (elliptical bump extending from the lower face) with a **dark nose dot**
+4. **Thicker tail** (0.065 Dh stroke width vs 0.045 before) — reads as a bushy shiba curl, not a thin cat tail
+5. Slightly wider body and larger head for chunkier dog proportions
+
+All geometry checks pass (2 draw calls, correct dimensions, 4+ colours visible). The rendered views clearly show a dog with floppy ears, legs standing, snout, and curled tail.
