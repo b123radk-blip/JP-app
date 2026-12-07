@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 7.3 min
+
+Round 2 is done. Summary:
+
+**The fix** (the one FAIL: `nothing passes through the woman`, 5 skin points near `FistL` at t+3.5 — the payoff-apex left fist pressing into the parcel's +z ribbon band/box corner):
+
+- `src/effects/vignettes/q-tie-up.js`, two numbers inside the plan's code:
+  1. left hand rides 0.07 u up over the apex hold only: `yL = 0.59 + 0.07 * inOut(v, 2.9, 0.4, 3.7, 0.2)` — the apex (3.3–3.8) sits in the gap between the two `touches` windows, so all four touches goals keep their round-1 counts;
+  2. the bend is 0.06 rad lighter over the same window (`bow((0.4 − 0.06·inOut…)·inOut(v, 0.9…))`) — the lift alone cleared `FistL` but dipped `LowerArmL` into the band; the lighter shoulder keeps the forearm out too.
+
+I measured before changing (hand/tail/box positions at t+2.7/3.5) and used a throwaway probe replicating the checker's skin-point collection to see the exact caught vertices (fist paddle's back-bottom corner inside the cardboard at y 0.527–0.556, z 0.304–0.319). Eight alternatives (grip base shift, z-pushes, pull cap, stepping her, lifts alone) were tried and rejected — each left the 5-point fault or broke a goal.
+
+**Checks:** `node --check` clean; `npm test` no FAILED; `check-piece-costs` 0 mismatches; `motion` snaps none, 15/15, beats match; orbit + full inspect: **Goals 5 of 5 PASS** (parcel big 18%, woman 100%, parcel 71%, kanji 100%, nothing passes into her), `check_goals` 24/24 (seat 4/4, code 0 errors). The only whole-loop faults left are the two static `tailA`/`tailB SUNK INTO` lines — the parcel object's own drape-through-its-band geometry, static from t+0, not fixable without the forbidden object file; reported for Opus as in round 1.
+
+**Commits:** `a9be2185 Qwen: 163-149b-shimeru-build-basalt-high round 2` (code + renders) and `cb8057e3 Qwen report: 163-149b-shimeru-build-basalt-high round 2` (report with the new `## Round 2` section). Nothing pushed.
