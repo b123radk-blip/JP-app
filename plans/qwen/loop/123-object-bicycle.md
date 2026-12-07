@@ -98,3 +98,47 @@ picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model th
   FAIL has what a real one doesn't: a white curved unattached piece arcing over the rear wheel that reads as a hook or wing
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "a red bicycle with black wheels")
+## Round 3: Qwen fixes the bicycle
+pi (basalt): 0 after 0.6 min.
+```
+## Object bicycle: length 0.885u (x), height 0.524u (y), depth 0.29u (z); 1 mesh (draw calls), 6084 triangles; about 146 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #333333 50.8%, #cc3333 25.4%, #cccccc 19.7%, #9999cc 4%
+Colours from the back: #333333 51.1%, #cc3333 26.7%, #cccccc 16.5%, #9999cc 5.7%
+
+  PASS has something to see: 1 meshes
+  PASS length about 0.901u: 0.885u
+  PASS height about 0.53u: 0.524u
+  PASS depth about 0.292u: 0.29u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS draw calls at most 3: 1
+  PASS triangles at most 8000: 6084
+  PASS colours that show (3 or more, the second at least 4% of the object): 4 colours over 1.5%, the second 25.4%
+
+Pictures: .cache/object/bicycle/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS identity: answered "a bicycle" all 2 times, choices shuffled (plans/qwen/objects/out/bicycle-r3-view1/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS tell: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/bicycle-r3-view2/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 2)
+```
+## Describe it: FAIL (a fresh model described the five views without the brief: "a small red bicycle, low-poly, five views")
+  seen: frame: red diamond tube frame running between the wheels
+  seen: wheels: two dark charcoal rims with grey crossed-spoke lattice and light grey hubs
+  seen: saddle: black rounded pad on a grey post at the top rear
+  seen: handlebar: small black T-bar on a grey stem at the front
+  seen: pedals: grey L-shaped stubs hanging below the frame centre
+  seen: bottom bracket: grey boxy blob at the frame's mid-point
+  odd: the back view shows two saddle-like black pads where only one seat should be
+  odd: pedals are floating L-shaped stubs and no chain connects them to the rear wheel
+  odd: spokes form a decorative diamond/star pattern instead of real bicycle spokes
+  FAIL has what a real one doesn't: a second saddle-like black pad at the rear (back view shows two seats where one belongs)
+```
+Describe it: FAIL (a fresh model described the five views without the brief: "a small red bicycle, low-poly, five views")
