@@ -560,5 +560,19 @@
    8
   ],
   "k": 1
+ },
+ "shop-front": {
+  "what": "a small shop front seen from the front (+z): big window, door, striped awning, sign board",
+  "size": [
+   2.65,
+   1.855,
+   0.636
+  ],
+  "real": [
+   5,
+   3.5,
+   1.2
+  ],
+  "k": 1
  }
 }
