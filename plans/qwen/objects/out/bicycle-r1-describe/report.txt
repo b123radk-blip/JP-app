@@ -1,0 +1,13 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a small stylized red bicycle")
+  seen: frame: red diamond of tubes between the wheels
+  seen: wheels: two identical black tyres with white radiating spokes and small hubs
+  seen: saddle: black oval seat on a silver post, rear top
+  seen: handlebar: silvery-white bar on a red stem at the front, bent/curved at one end
+  seen: dark blob: lumpy grey-black mass under the frame's middle
+  seen: floating fragments: small dark rectangles near the bike in the side view
+  odd: the dark mass under the frame reads as a lump, not a crank or pedal
+  odd: detached dark rectangles floating beside the bike in the side view
+  odd: no visible chain between the hubs
+  odd: flat disc wheels with painted spokes instead of thin wire spokes
+  FAIL has what a real one doesn't: detached dark rectangles floating beside the bike in the side view
+  FAIL has what a real one doesn't: a lumpy grey-black blob under the frame's middle instead of a visible crank with two pedals
