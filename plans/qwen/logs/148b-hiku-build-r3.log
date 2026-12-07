@@ -1,0 +1,16 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.4 min
+
+Done. Round 3 complete — the one remaining FAIL (the picture question) is fixed.
+
+**What was wrong:** the probe picture showed the guitar lying nearly horizontal (15° roll) at chin height with its neck crossing her face, and at real size the body read as a small gold ring — the vision model said "a violin".
+
+**What I changed** (all in `src/effects/vignettes/q-play-strings.js`, the object file untouched):
+- Guitar `OBJECTS['guitar'](u * 1.1)` at `(0.62u, 0.44u, 0.29u)` rolled **25°**: the soundhole now sits at (0.439, 0.477) under her strumming hand, neck tipped up to her left shoulder — a playing stance, not a violin under the chin. (Tried 1.2×/35° → her visibility failed at 78%; 1.1×/35° → probe said "a brass horn"; 1.1×/25° at x 0.66 → visibility failed at t+6.5; x 0.62 / y 0.44 passed everything.)
+- Left hand re-aimed to the neck's front `(0.673, 0.586, 0.349)` — touching (79 of 475 skin points within 0.01u); right-hand strum re-aimed over the soundhole (0.10u depth); gaze target moved to the new soundhole; notes shifted to start over the body and stay x ≤ 0.40.
+
+**Results:**
+- `check_goals` / inspect: **24 of 24 PASS**, no snaps, loop closes; the only fault lines are the plan's meant ones (dog FLOATS at its leaps; gal2 82–84% visible behind the guitar).
+- `probe.mjs`: **2 of 2 PASS** — "What is the woman holding?" answered **"a guitar"** both times (choices shuffled).
+- `npm test` (91 tests, 0 fail), `check-piece-costs` (0 mismatches), orbit and inspect renders committed.
+- Commits: `1887151a Qwen: 148b-hiku-build round 3` and `f8b5d43a Qwen report: 148b-hiku-build round 3` (report's Round 3 section has the real Goals lines). Not pushed, as required.
