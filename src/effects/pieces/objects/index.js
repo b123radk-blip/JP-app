@@ -51,3 +51,4 @@ import obj_shop_front from './shop-front.js'; OBJECTS['shop-front'] = obj_shop_f
 import obj_tree from './tree.js'; OBJECTS['tree'] = obj_tree;
 import obj_potted_flower from './potted-flower.js'; OBJECTS['potted-flower'] = obj_potted_flower;
 import obj_polish_cloth from './polish-cloth.js'; OBJECTS['polish-cloth'] = obj_polish_cloth;
+import obj_photo1 from './photo1.js'; OBJECTS['photo1'] = obj_photo1;
