@@ -1,0 +1,14 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.4 min
+
+Done — not pushed.
+
+**Built** `src/effects/pieces/objects/step-ladder-lo.js`: one mesh (1 draw call, 196 tris) — four grey #b8bcc2 rails (`H/cos15°` long, front pair leaning back, back pair forward, meeting at the top), four orange #e08a2a steps between the front rails at 0.2–0.8 H (0.18 D deep, on the rails' leaning line), orange top cap 0.6 W wide, plus a dark hinge bar and four dark rubber feet.
+
+**Check** (`node scripts/object-verify.mjs …`): all PASS — 0.303 × 0.643 × 0.387u, rests at y = 0, 1 mesh, 196 tris, 3 colours (second 32.4%). `VERIFY COMPLETE: geometry passed`. No `Opts` line, so only the plain state exists.
+
+**Two measured fixes**: rail length was `H/2/cos15°` (height 0.523u, depth 0.195u, bottom 0.113u — three FAILs) → `H/cos15°`; and two colours → three by adding the dark hinge/feet.
+
+**Still wrong, recorded for Opus**: the brief wants the upside-down V to read from the *card* view, but at yaw 0 level the spread is in depth, so the head-on view shows rails + stacked steps and the V only shows in the side view. I kept the brief's geometry rather than adding an x-splay it doesn't ask for.
+
+Committed: `40ffe598` (object), `e5802803` (report at `plans/qwen/done/154-object-step-ladder-lo.md`).
