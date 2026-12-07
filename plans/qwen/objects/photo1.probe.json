@@ -1,0 +1,30 @@
+[
+ {
+  "goal": "the snapshot reads as a photograph",
+  "probe": "What is this object?",
+  "choices": [
+   "a printed photograph",
+   "a paper envelope",
+   "a playing card",
+   "a mirror",
+   "a book"
+  ],
+  "answer": "a printed photograph",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "its picture shows",
+  "probe": "Is there a picture of a dog printed inside a white border?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.85
+ }
+]
