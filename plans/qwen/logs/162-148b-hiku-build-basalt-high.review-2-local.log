@@ -1,0 +1,26 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+## Review: w1419370 弾く (plan 148, round 2 build)
+
+**Read:** plan (`queue/162-148b-hiku-build-basalt-high.md`), builder report (done), full scene file `src/effects/vignettes/q-play-strings.js`.
+
+**Numbers table (rubric §3):**
+
+| Question | Number | Verdict |
+|---|---|---|
+| Loop clean? | 24 of 24 PASS; only fault is the dog's FLOATS ABOVE at the hop/leap windows (t+1.25, t+4.5, t+6–6.5) — the plan's meant line ("it is jumping, not floating") | PASS |
+| Beats on time? | Dog hops 1.13/1.93/2.73/3.53/4.33/5.13 (plan 1.15…5.15, ±0.02), joy leap 5.7–6.77 up 0.08 (plan 5.7), head turn/gaze 5.53–7.03 (gaze-off 5.55 + turn 5.85–6.9), right hand drops 7.4–7.77 (plan 7.6–7.75) | PASS |
+| Smooth, loops? | Snaps: none, through the wrap | PASS |
+| Key thing big? | Guitar box area 12.3%, 30.7% of the kanji's height (goal ≥12, rubric ≥4%/20%) | PASS |
+| Hidden? | kanji 100%, guitar 96%, dog 100%, woman 91% (goal ≥80; guitar crosses her torso is the plan's meant line) | PASS |
+| Blob? | Dog apart at 22% box area, fully visible; n5/n6 overlap the woman's *box* but sit at z 0.30+ in front of her (her box is just wide); notes never reach her body (x ≤ 0.37, body starts 0.415) | PASS |
+| Eyes? | No eyes goal; builder's seat: 72–75% at rest and at the dog glance, 21–40% while she looks down at her hands — exactly what the plan asks ("looks down at the guitar and her hands") | PASS |
+| Held thing right? | Left hand touches the neck at 139–186 of 475 skin points within 0.01u at every moment, fist on the neck's front face (round-2 fix after the violin misread); right hand over the strings, both within the 0.28 arm | PASS |
+| Code slips? | 0 errors, 0 warnings | PASS |
+| Plan numbers kept? | Deviations: 35°→15° roll, scale 1.18, guitar (0.50, 0.37), left-hand point (0.64, 0.53), strum amplitude 0.07→0.10, gaze release 5.55–5.85, note base x 0.27, `between(v, 7.6, 7.75)`. Each is documented in the report with its measured cause (object rests on its origin → neck at her chin → probe said "violin"; goal down-window runs 0.1 s into the return; repo's `between` semantics), and each keeps the plan's stated intent. | PASS (with reasons) |
+
+Motion goals: strums down 0.07/0.07, back up 0.08, left hand drift 0u / turn 20° (≤30), note rises 0.31, dog bounce 0.04, leap 0.08, gaze 16°/39° off (≤45), touches — all 15 PASS. Probes: "a guitar" 2/2 and the notes question 2/2 after the round-2 geometry fix.
+
+Every row passes; the only fault is the plan's own meant hop line; the deviations from the plan's literal numbers are each explained with measurements and all goals still pass. Nothing to fix.
+
+{"decision": "approve", "summary": "All 24 checks pass with no snaps, every beat within 0.2 s of the plan, and the only fault (dog floating during hops/leaps) is the plan's meant line. Round 2's deviations (15° roll, bigger guitar, hand and gaze points, strum amplitude) are each documented with measured causes and the probe now reads 'a guitar' both times.", "fixes": []}
