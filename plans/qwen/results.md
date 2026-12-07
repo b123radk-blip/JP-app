@@ -164,3 +164,4 @@ hard one. Videos: project files qwen-loop/qwen4/*-27b-xhigh-high.mp4.
 | 2026-12-07 02:43 | 132-plan-tsukeru | basalt | PLANNED, build 132b-tsukeru-build queued | - | 1 | 18.6 | 0 |
 | 2026-12-07 02:55 | 133-plan-toru | basalt | PLANNED, build 133b-toru-build queued | - | 1 | 11.7 | 0 |
 | 2026-12-07 03:15 | 134-plan-oku | basalt | PLANNED, build 134b-oku-build queued | - | 1 | 20.4 | 0 |
+| 2026-12-07 03:42 | 130b-migaku-build-obj-polish-cloth | basalt | NOT DONE | - | 1 | 25.7 | 0 |

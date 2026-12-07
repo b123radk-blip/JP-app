@@ -108,3 +108,4 @@ picture question: ## Picture questions: 1 of 3 PASS (the word hidden; a model th
   FAIL the drooping corners show: asked "Can you see soft cloth corners hanging over the edges of the pad?" with the word hidden, the model said "yes" (The cloth cover over the pad ends in drooping flaps that hang over the left and right edges, with visible folds and shadows beneath them.); then "no" (The pad's sides are straight squared edges with a flat flap lying on top; no cloth is draped or hanging over any edge.); wanted "yes" (look at plans/qwen/objects/out/polish-cloth-r3-zoom-2/probe-1.png: at the learner's seat this does not show (the drooping corners show): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
 ```
 close-up (2x) of "the drooping corners show": unconfirmed from this direction
+## Outcome: NOT DONE: 2 problems after 3 rounds (25.7 min, 0 Opus calls)
