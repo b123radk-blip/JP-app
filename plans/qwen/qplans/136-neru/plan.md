@@ -49,12 +49,15 @@ Skills: pose-a-person, animate-beats, read-from-the-seat
   `../pieces/kit-rig.js`; `G` from `../pieces/shape-kit.js`.
 - **The bed is the library object, never your own:** `const bed = OBJECTS['bed'](u * 1); bed.name = 'bed';` once at
   setup (its `k` is 1: real size, 2 m long), in a Group positioned at `B.maxX + 0.72 * u`, floor, `0.02 * u`; the head
-  of the bed is at −x, toward the kanji, and stays there. Its top is at y 0.292.
+  of the bed is at −x, toward the kanji, and stays there. The object **already has its own white pillow slab** (x
+  0.258 to 0.47, top y 0.162) and its **blue blanket** (from x 0.482 to the foot end, top y 0.135) — do not add your
+  own pillow or blanket; the sleeper's head rests on the bed's pillow and his side on the blanket.
 - **Lying down is a whole-group turn, like `q-bed.js`'s `bed()` helper:** `p.group.rotation.order = 'YXZ';
   p.group.rotation.set(0, 0, Math.PI / 2);` rolls him onto his side, head toward −x, **face toward the learner**;
-  `p.group.position.set(B.maxX + 1.13 * u, B.minY + 0.40 * u, 0.02 * u)` puts his feet (the group origin) at the foot
-  end of the bed, his body along the bed's axis, his back resting on the mattress (his widest part about 0.11 u below
-  the axis: the axis sits 0.40 u up so his side rests on the bed's top, 0.292). Do not fight the roll with bone turns.
+  `p.group.position.set(B.maxX + 1.20 * u, B.minY + 0.30 * u, 0.02 * u)` puts his feet (the group origin) near the
+  foot end: his body spans x 0.27 to 1.20 along the bed's axis, the crown clears the headboard (x 0.19 to 0.24) by
+  0.03, his widest part rests 0.005 into the blanket's top (0.135) and his head rests on the bed's pillow (top 0.162).
+  Do not fight the roll with bone turns.
 - **Alive:** right after `p.pose('Idle', t)` every frame, `p.alive(v, { loop: 8, seed: 5 })` — slow breath and small
   shifts; nobody stands frozen and he never stares at the learner for 1.5 s. No `look` target: he is falling asleep.
 - The yawn: `p.toMouth('R', bump(v, 0.5, 0.8))` — the hand rises to his mouth and comes back by itself; keep the hand
@@ -66,25 +69,24 @@ Skills: pose-a-person, animate-beats, read-from-the-seat
   then `pop(zs[i], k, B.maxX + (0.30 + 0.03 * i + 0.10 * f) * u, B.minY + (0.62 + 0.45 * f) * u, 0.18 * u)`: each
   pops in, rises 0.45 u and drifts a little right, and shrinks to nothing before the loop ends (at t = 0 all four are
   at scale 0, so the loop closes). They pop at 1.6, 2.6, 3.6, 4.6 s and are each gone 2.3 s later (the last at 6.9).
-- The pillow and the slippers are plain kit shapes: pillow one white box 0.26 × 0.04 × 0.30 (#f4f0e8, `pillow.name =
-  'pillow'`) with its bottom on the bed's top (y 0.292) at the head end (middle x 0.31); slippers two small rose boxes
-  0.09 × 0.05 × 0.24 (#e06070, `slipper-l`, `slipper-r`) standing on the floor in front of the bed at x 0.88 and
-  1.01, z 0.42. Nothing else moves.
+  They are in the air on purpose: `zs[i].userData.flies = true` so the inspection does not fault them.
+- The slippers are plain kit shapes: two small rose boxes 0.09 × 0.05 × 0.24 (#e06070, `slipper-l`, `slipper-r`)
+  standing on the floor in front of the bed at x 0.88 and 1.01, z 0.42. Nothing else moves; the pillow and the
+  blanket are the bed object's own.
 
 ## The people and the props (lengths in u: x from the kanji's right edge, y up, z toward the learner)
 
 | Thing | Name | Where |
 |---|---|---|
-| the man | `guy2` at `ADULT` height: `actor('guy2', ADULT * u)` | rolled onto his side (roll 90°), feet (group origin) at (1.13, 0.40, 0.02), head toward −x on the pillow, face toward the learner |
-| the bed | `bed` — the library object `OBJECTS['bed'](u)`, real size (k 1) | bottom middle at (0.72, 0, 0.02): it spans x 0.19 to 1.25, top y 0.292, head at −x |
-| the pillow | `pillow`, one box 0.26 × 0.04 × 0.30, #f4f0e8 | bottom middle at (0.31, 0.292, 0.02), on the bed's top at the head end |
+| the man | `guy2` at `ADULT` height: `actor('guy2', ADULT * u)` | rolled onto his side (roll 90°), feet (group origin) at (1.20, 0.30, 0.02), head toward −x on the bed's own pillow, face toward the learner |
+| the bed | `bed` — the library object `OBJECTS['bed'](u)`, real size (k 1), with its own white pillow and blue blanket | bottom middle at (0.72, 0, 0.02): it spans x 0.19 to 1.25, headboard at the −x end to y 0.292, base top 0.117, pillow top 0.162, blanket top 0.135 |
 | the slippers | `slipper-l`, `slipper-r`, boxes 0.09 × 0.05 × 0.24, #e06070 | bottom middles at (0.88, 0, 0.42) and (1.01, 0, 0.42), on the floor in front of the bed |
 | the Z letters | `z1`, `z2`, `z3`, `z4` (`label(u, 'Z'/'z'/'Z'/'z', '#4a5ac0', 0.1/0.13/0.16/0.19)`) | pop at (0.30, 0.62, 0.18) and rise 0.45 u while drifting +x 0.10, at 1.6 / 2.6 / 3.6 / 4.6 s, each gone 2.3 s later |
 
 ## Timing (loop 8 s; nothing moves while the strokes draw)
 
-- 0.0 to 0.5: **rest**: he lies on his side facing the learner, head on the pillow, eyes open, breathing (alive). The
-  Z letters are at scale 0. The slippers stand by the bed.
+- 0.0 to 0.5: **rest**: he lies on his side facing the learner, head on the bed's pillow, eyes open, breathing
+  (alive). The Z letters are at scale 0. The slippers stand by the bed.
 - 0.5 to 1.3: **the yawn**: `bump(v, 0.5, 0.8)` — his right hand rises to his mouth and back down; his head stays on
   the pillow.
 - 1.3 to 1.8: his hand is back at his side; he settles.
@@ -100,9 +102,9 @@ Skills: pose-a-person, animate-beats, read-from-the-seat
 - After every change: `check_goals` with card w1360010, goals `plans/qwen/qplans/136-neru/goals.json`, loop 8.
 - The hand goal starts at 0.5 (the blockout's reach eases in over 0.4 s from the clip); the yawn's hand is at its
   mouth around 0.9 to 1.3.
-- If "nothing passes through the man" FAILs, `measure` (`what: "guy2,pillow,bed"`) at the failing moment and move the
-  body axis or the pillow: his side rests **on** the bed's top (0.292) and his head rests **on** the pillow's top
-  (0.332), never inside either.
+- If "nothing passes through the man" FAILs, `measure` (`what: "guy2,bed"`) at the failing moment and move the body
+  axis: his side rests **on** the blanket's top (0.135) and his head rests **on** the bed's pillow (top 0.162), never
+  inside either, and the crown (x 0.27) stays clear of the headboard (x 0.19 to 0.24).
 - If "his face shows to the learner" FAILs, the roll is wrong: `p.group.rotation.set(0, 0, Math.PI / 2)` must keep his
   face toward +z; do not add bone turns to fix it.
 - When every goal passes, run the usual checks from the README: `node --check` on the files you changed, `npm test`,
