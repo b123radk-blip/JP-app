@@ -16,7 +16,7 @@ const fail = (m) => { console.log(`ERROR: ${m}`); process.exit(1); };
 if (!want) { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n')); process.exit(0); }
 
 const plans = readdirSync(Q).filter((f) => f.endsWith('.md')).sort();
-const old = plans.find((f) => f === want || f === `${want}.md` || f.startsWith(`${want.replace(/\.md$/, '')}-`) || `${Q}/${f}` === want) ?? fail(`no plan ${want} in ${Q}`);
+const old = plans.find((f) => f === want || f === `${want}.md` || `${Q}/${f}` === want) ?? plans.find((f) => f.startsWith(`${want.replace(/\.md$/, '')}-`) || `${Q}/${f}` === want) ?? fail(`no plan ${want} in ${Q}`);
 const text = readFileSync(`${Q}/${old}`, 'utf8'), base = old.replace(/\.md$/, '');
 const type = (text.split('\n').find((l) => /^# /.test(l)) ?? '').match(/new scene `(q-[\w-]+)`/)?.[1] ?? fail(`${old}: its title names no new scene (\`q-...\`), so there is no stub to go back to`);
 const file = readdirSync('src/effects/vignettes').map((f) => `src/effects/vignettes/${f}`).find((f) => readFileSync(f, 'utf8').includes(`'${type}':`)) ?? fail(`no scene file registers '${type}'`);
