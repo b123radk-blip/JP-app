@@ -37,3 +37,4 @@ import obj_bed from './bed.js'; OBJECTS['bed'] = obj_bed;
 import obj_window from './window.js'; OBJECTS['window'] = obj_window;
 import obj_desk_lamp from './desk-lamp.js'; OBJECTS['desk-lamp'] = obj_desk_lamp;
 import obj_envelope from './envelope.js'; OBJECTS['envelope'] = obj_envelope;
+import obj_camera from './camera.js'; OBJECTS['camera'] = obj_camera;
