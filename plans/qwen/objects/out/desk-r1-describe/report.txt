@@ -1,0 +1,10 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "small brown desk with one drawer")
+  seen: tabletop: flat thin brown rectangular slab on top, rounded corners
+  seen: legs: four straight square-section light-tan legs at the corners, unbraced
+  seen: drawer: darker brown box hanging under the right side of the top, puffy cushion-like front
+  seen: knob: small round gold dot centred on the drawer front
+  odd: drawer front looks soft and bulging like a pillow, not a rigid wooden front
+  odd: in the side view the drawer seems to span the full width between legs, as if attached through both
+  odd: one rear leg renders darker than the others for no visible reason
+  odd: knob is a flat dot with no stem or shadow
+  FAIL has what a real one doesn't: drawer front that looks soft and bulging like a pillow instead of a flat rigid wooden front
