@@ -1,0 +1,21 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.4 min
+
+Fixed, verified, reported, committed (not pushed).
+
+**What was wrong:** the silhouette. Sleeves were thin nubs (0.0475u out, 0.055u tall) and the neck was a small dark patch on the top edge, so the whole shape read as a long tube — "a dress".
+
+**Changes in `src/effects/pieces/objects/shirt.js`** (that file only; no angles file needed):
+1. **Sleeves splayed instead of hanging** — the sleeve now runs out and down ~40° from the shoulder bend (0.09, 0.345) to a cuff edge at x ±0.1325, y 0.30…0.196, armpit back in at (0.085, 0.242). The top of the outline is now clearly wider than the bottom: a T.
+2. **The neck opening is cut into the outline** (7-point ellipse dip, 0.09 wide × 0.058 deep) instead of a dark patch, so the neckline is in the silhouette itself.
+3. **Cuff bands thinner** (0.013u, hugging the sleeve's top edge / cuff edge / underside) so the sleeves read blue rather than as dark sticks; navy share 10.6%.
+4. Chest stripe moved below the armpits (y 0.173).
+
+I first tried the same outline at a wider box (0.30u, +13%, inside the 25% bound) since a real laid-flat tee is about as wide as it is long — it probed PASS too — but the exact-size build passes both questions, so the object stays at its real size.
+
+**Results**
+- `object-verify`: all geometry PASS — 0.265 × 0.369 × 0.027u, 1 draw call, 4156 triangles, 3 colours (second 10.6%). Views opened after every build.
+- Identity probe (spin view, basalt, watcher's recipe): **PASS "a shirt" both times, shuffled**.
+- Tell probe (card view): **PASS "yes" both times**.
+- describe-object: **PASS** — "a flat blue T-shirt cutout with a white stripe across the middle".
+- Report updated: `plans/qwen/done/119-object-shirt.md`; commit `10d5cb0d`.
