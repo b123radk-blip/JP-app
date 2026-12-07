@@ -1,0 +1,9 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.2 min
+
+Done. Summary:
+
+- **Built** `src/effects/pieces/objects/cooking-pot-lo.js` — 3 draw calls, matching the brief exactly: a steel-grey lathe pot (0.75 length across, 0.6 height tall) with a darker bottom band, a silver shallow domed lid with a round black knob (0.15 of the length), and two dark torus-loop handles sticking out 0.12 of the length each side just under the rim, turned 32° off x so every view sees through a loop. Since this is the low-thinking run of task 110's brief, I started from that task's watcher-verified geometry; no named defect appeared, so zero geometry rounds (no before/after to record).
+- **Checked**: `node --check` clean; `object-verify` all PASS (0.171 × 0.095 × 0.136u, 3 meshes, 3074 triangles, 4 colours with the second at 24.3%), "VERIFY COMPLETE: geometry passed". The task has no options, so only the plain state exists.
+- **Views**: opened `.cache/object/cooking-pot-lo/views.png` — card view reads as a cooking pot with the tell (handle out each side) showing; side view has a ring-with-hole at the pot's left; back, three-quarter and above all natural.
+- **Committed** (not pushed): `e88fae67` (object) and `2bc06b34` (report at `plans/qwen/done/141-object-cooking-pot-lo.md`).
