@@ -1,0 +1,24 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low)
+
+I followed the rubric: read the plan, the builder's report, the scene file in full (the diff only changes `q-climb.js`, `vcat-qw.js` and plan/log/render files), and got the numbers with `review_numbers` at the plan's key moments (0.3, 2.0, 3.6, 4.5).
+
+**The table, filled with the real numbers:**
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | All checks 8 of 8 PASS; whole loop: no measured faults at any moment | pass |
+| Beats when the plan says? | monkey up `t+1.2-2.87` (middle of the eased 0.5-3.5 rise; `moves: monkey up` measures the full 0.32u in the plan's t+0.6-3.4 window), down `t+5.3-6.93` (middle of 5.0-7.3), sway on at 0.83 as the climb starts; leaves present only at t+4.5 (payoff 3.9-5.2), absent at 0.3/2.0/3.6 | pass |
+| Moves smoothly, loops? | Snaps: none, "through the wrap and the strokes finishing" | pass |
+| Key thing big enough? | tree box area 15% / 95.9% of kanji height; monkey 12.7-13.4% box area, 57-60% of kanji height; leaves small (0.7% box area, 8% height) but that is the plan's own leaf boxes and the plan's goal (≥0.12u up) passes at 0.19u | pass |
+| Hidden? | kanji 100% visible; monkey overlaps the trunk 44-50% on the picture (clinging, as designed); meaning label clear | pass |
+| Flat top edge-on? | no flat-top goal in the plan | n/a |
+| Two things as one blob? | crown balls touch within the 0.02u tolerance by design ("one leafy cluster"); monkey/trunk overlap is the cling | pass |
+| Face/eyes? | no person faces; monkey is a static model with no rig — the two probe goals are the plan's proof and both answered correctly (monkey identified 2/2, the climb described 2/2) | pass |
+| Worn/held thing? | no hands; monkey back at z ≈ 0.125 vs trunk face 0.11 per the plan's fixed 0.33 | pass |
+| Rain/crowd? | none | n/a |
+| Code slips? | scene-lint: 0 errors, 0 warnings; npm test passed (watcher); check-piece-costs: the documented +6 instead of +5 is right — the plan itself says "set the cost so check-piece-costs passes", and `pdc('monkey')` is 0 while the built model is 1 dc | pass |
+| Plan numbers kept? | positions, sizes, sway formulas, climb curve, leaves pop — all verbatim in `q-climb.js` | pass |
+
+No snaps, no faults, every beat on time, both probes answered correctly, and the one deviation from the plan (cost +6, omitted unused `between` import) is documented, explained by measurement, and matches the plan's own requirement. Nothing to fix.
+
+{"decision": "approve", "summary": "All 10 goals PASS with no snaps, no faults, and every beat on time; the monkey climbs 0.32u up the trunk (0.5-3.5 s), the leaves scatter up 0.19u in the 3.9-5.2 s payoff, and both picture-question probes answered correctly. The only deviations (catalog cost +6, unused import dropped) are measured, documented, and match the plan's own requirement that check-piece-costs pass.", "fixes": []}
