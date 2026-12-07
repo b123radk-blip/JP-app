@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.2 min
+
+Done. Working tree clean, nothing pushed.
+
+**Files (all committed):**
+- `plans/qwen/qplans/133-toru/plan.md` — the scene `q-photo3`: a woman beside a low garden wall, camera at her eye aimed down at a shiba, shutter press → flash → a printed snapshot of the dog pops up and stays while she looks at it. Three scored ideas (one `[no person]`), the payoff line, the beat table with seconds, the kit calls, the goals explanation and Lint notes.
+- `plans/qwen/qplans/133-toru/goals.json` — 15 goals (19 checks with motion/realism), all named in the plan.
+- `plans/qwen/qplans/133-toru/layout.json` — the blockout: `gal` (ADULT, feet 0.80/−0.12, turn −18°), `shiba` (0.25u, on the wall), the stone `wall` box, the library `camera` at 1.8x with its eye/chest keys, the new `photo1` standing in as a box, the `flash` burst.
+- `plans/qwen/qplans/133-toru/objects.json` — `camera` (library, with `scaleWhy` for 1.8x) and a fully described new `photo1` (a white-bordered print with the dog on it, twice real size, tell + two probes).
+- `plans/qwen/done/133-plan-toru.md` — the report.
+
+**Last checks:**
+- `plan-lint`: `0 errors, 1 warning` (the `flies` warning is answered in Lint notes: the flash is hidden except 1.60-2.05 s and sits in front of the lens).
+- `plan_check`: **19 of 19 PASS** (2 BUILD = the picture questions), no TOO FAR (0.27/0.23/0.28/0.18u against a 0.28u arm), no snaps, loop closes, and one explained fault: the library `camera`'s own lens disc vs its own body when tilted (tested at pitch 20° and 34°).
+- `kit_try`: `a.grip('R', W(0.735,0.64,0.06), (-0.79,0,-0.62), 0.05*u, 1)` really puts her fist at (0.779, 0.627, 0.069) — palm against the camera's side — and that number is now in the plan.
