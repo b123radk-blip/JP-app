@@ -1,0 +1,24 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.9 min
+
+Done. Round 2 of task 155:
+
+**What the watcher found:** the tell probe ("Can you see several flat steps one above another?", card view, answer yes) split the model's answers — it called the steps "thin round ladder rungs"; the 2x close-up was inconclusive.
+
+**What I measured before changing anything** (per the instruction to compare with the same-view reference):
+- Rendered round 1's geometry at the exact probe camera (`.cache/probe/slh/probe-1.png`): each tread was 0.02u thick with a 0.2 bevel → a ~3 px pill, i.e. the outline of a rung, not a board.
+- Measured the card camera (`.cache/cam2.mjs`): direction is dead level (0,0,-1) and the camera sits 0.056u **below** the ladder's feet, so a tread's top face can never appear in this view — only its front face can. So the fix had to be in that face, not in a tilt.
+
+**Geometry change** (`src/effects/pieces/objects/step-ladder-hi.js`, still 1 draw call, 1448 tris):
+- tread thickness 0.02 → **0.036u** (≈10 px in the probe picture: a board, not a bar)
+- bevel 0.2 → **0.08**, so the front edge stays square instead of rounding into a rod
+- tread depth 0.18 → **0.3 of the depth** (0.067 → 0.111u, the real ~20 cm tread), noses standing 0.006u proud of the leaning rails
+- top cap slimmed (dark plate 0.04 → 0.03) so it stops reading as "the only flat surface"
+
+Before/after at the same camera: `.cache/probe/slh/probe-1.png` (round bars) → `.cache/probe/slh2/probe-1.png` (crisp stacked boards).
+
+**Checks:** `node scripts/object-verify.mjs` passes everything — 0.315 x 0.636 x 0.379u, 1 mesh, 1448 tris, 3 colours (orange 59.3 / grey 26.5 / dark 14.2). `views.png` opened: card, three-quarter, side (the upside-down V), back and above all read as an open folding step ladder.
+
+**Not written:** `plans/qwen/objects/out/step-ladder-hi-angles.json` — the tell probe names `view: card` and `state: plain` itself, so the angle sidecar is neither offered nor used for it, and the watcher asked for a geometry comparison.
+
+Report updated at `plans/qwen/done/155-object-step-ladder-hi.md`; committed as `2be3bc49`, not pushed. Still for the user/watcher to check: whether a blind model now calls them flat steps — from a level camera under the feet a real ladder shows only tread fronts, so that is not something the numbers can settle.
