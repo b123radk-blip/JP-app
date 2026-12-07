@@ -1,0 +1,12 @@
+[
+ {"goal": "the bed shows big", "big": "bed", "min": 15},
+ {"goal": "the learner sees the man", "visible": "guy2", "min": 85},
+ {"goal": "the learner sees the bed", "visible": "bed", "min": 70},
+ {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95},
+ {"goal": "his face shows to the learner", "sees": "guy2 eyes", "min": 60, "t": [2.0, 4.0]},
+ {"goal": "nothing passes through the man", "clear": "guy2"},
+ {"goal": "his right hand rises to his mouth in the yawn", "moves": "guy2 right hand", "min": 0.08, "t": [0.5, 1.3]},
+ {"goal": "the first Z drifts up above his head", "moves": "z1", "dir": "up", "min": 0.2, "t": [1.7, 3.4]},
+ {"goal": "what piece of furniture is in the scene", "probe": "What piece of furniture is in the scene?", "choices": ["a bed", "a sofa", "a bench", "a desk", "a chair"], "answer": "a bed", "t": 7.0},
+ {"goal": "what changes from picture 1 to picture 3", "probe": "What changes from picture 1 to picture 3?", "choices": ["the Z letters float up from the man while he stays still", "he sits up and gets out of the furniture", "the letters sink down into the bed", "another person climbs in beside him", "the furniture tips over"], "answer": "the Z letters float up from the man while he stays still", "t": [0.3, 2.2, 4.8]}
+]
