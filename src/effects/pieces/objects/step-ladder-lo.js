@@ -9,10 +9,12 @@ export default function build(u) {
   const L = H / Math.cos(lean), d = (L / 2) * Math.sin(lean), half = 0.5 * W;       // rail length (floor to top), half the foot spread
   // front rails lean back (top toward -z, foot at +z), back rails lean forward and meet the front ones at the top
   const rail = (x, s) => [G.box(t, L, t, 0, 0, 0).rotateX(-s * lean).translate(x, H / 2, s * d), GREY];
-  // four steps between the two front rails, evenly from 0.2 to 0.8 of the height, on the rails' own line
+  // four steps between the two front rails, evenly from 0.2 to 0.8 of the height, on the rails' own line.
+  // A real step ladder's tread is a thick board that overhangs the side rails, so head-on it reads as a flat
+  // step, not a rung: 0.085 H thick, a little wider than the rail span so it sticks out on both sides.
   const step = (k) => {
     const y = (0.2 + 0.2 * k) * H, z = 2 * d - y * tan + 0.012 * u;
-    return [G.box(half * 2 + t, 0.045 * H, 0.18 * D, 0, y, z), ORANGE];
+    return [G.box(half * 2 + 1.5 * t, 0.085 * H, 0.18 * D, 0, y, z), ORANGE];
   };
   // dark rubber feet under the four rails, and a grey hinge plate at the top where the front and back rails meet
   // (no bar below the cap: a folding ladder has none; the top is the orange cap over a grey meeting plate)

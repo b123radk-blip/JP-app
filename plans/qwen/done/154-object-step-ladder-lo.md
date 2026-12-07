@@ -9,6 +9,22 @@
 - Orange top cap 0.6 W wide across the top, a grey #9aa0a8 meeting plate just under it where the front and back rails
   meet, and four dark #2b2e33 rubber feet.
 
+## Watcher round 3 fix (tell FAIL: "a ladder with thin/round rungs, not flat steps")
+- The two picture answers both said "no": at the level card camera the treads showed only their thin front edges
+  (0.045 H thick, flush with the rails' outer faces), which reads as ladder rungs, not as flat steps. There is no
+  same-view reference in the repo to compare against (the twin step-ladder-hi is blind and off-limits to this task).
+- Geometry fix: the treads are now 0.085 H thick (was 0.045) and a little wider than the rail span (+1.5 t per side,
+  +0.038u), so head-on they read as thick boards stacked overhanging the side rails, like a real folding step
+  ladder's treads, not as rungs. Length went 0.303 -> 0.341u with a 3t overhang (FAIL, over the 25% bound), so the
+  overhang was trimmed to 1.5 t: back to 0.303u, PASS. 168 triangles, 1 draw call unchanged; the second colour is now
+  20.2% (the wider orange treads), the rails' grey 18.7% from the front.
+- Views re-checked: the card view now shows four thick orange boards overhanging the grey rails with the orange cap
+  above; side / three-quarter / back / above unchanged (clean upside-down V, nothing floats).
+- Declared angle (`plans/qwen/objects/out/step-ladder-lo-angles.json`, only after this failure): goal `tell` asked at
+  yaw 0, tilt 35. The treads are flat horizontal boards; from a level camera their top faces cannot show at all (the
+  same on a real ladder), so "several flat steps one above another" is asked from slightly above, where the tread
+  tops show, as the object-check "from above" view already does. The geometry fix above also helps that view.
+
 ## Watcher round 2 fix
 - The watcher's fresh model said it "has what a real one doesn't: a black-and-orange bar just below the top cap that reads
   as a handle or tray, which a folding step ladder does not have." That was the dark `#2b2e33` cylinder (the hinge bar)
@@ -20,13 +36,13 @@
 
 ## Last check (`node scripts/object-verify.mjs "plans/qwen/queue/154-object-step-ladder-lo.md"`)
 ```
-## Object step-ladder-lo: length 0.303u (x), height 0.643u (y), depth 0.387u (z); 1 mesh (draw calls), 168 triangles; about 51 px wide at the learner's seat
-Colours as the card shows it (share of the object's pixels, drawn flat): #cc9933 56.2%, #cccccc 34.4%, #333333 4.7%, #999999 4.6%
-Colours from the back: #cc9933 46.4%, #cccccc 43.9%, #333333 4.9%, #999999 4.8%
+## Object step-ladder-lo: length 0.303u (x), height 0.643u (y), depth 0.387u (z); 1 mesh (draw calls), 168 triangles; about 57 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): orange 74.7% front, grey #ccc 18.7%, #333 3.4%, #999 3.2%
+Colours from the back: #cc9933 60.8%, #cccccc 32%, #333333 3.6%, #999999 3.6%
 PASS length about 0.265u: 0.303u   PASS height about 0.636u: 0.643u   PASS depth about 0.371u: 0.387u
 PASS rests on y = 0: bottom at -0.003u   PASS centred on its origin (x and z)
 PASS draw calls at most 2: 1   PASS triangles at most 8000: 168
-PASS colours that show: 4 colours over 1.5%, the second 34.4%
+PASS colours that show: 4 colours over 1.5%, the second 20.2%
 VERIFY COMPLETE: geometry passed
 ```
 (The task has no `Opts` line, so there is only the plain state; no second state was rendered.)
@@ -49,5 +65,6 @@ VERIFY COMPLETE: geometry passed
   so the card view shows the ladder head-on (rails + steps) and the V only shows in the side view. I built the spread
   where the brief puts it (0.5 W apart in x, 15° in z) rather than splaying the legs in x, which the brief does not ask
   for. If the tell must read head-on as a V, the rails would need a real x-splay (Opus to decide).
-- The steps are edge-on from the level card view; they read as four orange bars because they are 0.045 H thick, not
-  because their top faces show.
+- From the level card view the tread tops still cannot show (flat horizontal boards); the geometry fix makes the
+  treads read as thick stacked boards, and the declared tilt-35 angle for `tell` shows the tops. If the watcher still
+  wants "flat steps" head-on, only a camera above the object or a real x-splay of the rails would do it.
