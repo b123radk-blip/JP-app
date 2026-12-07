@@ -22,7 +22,7 @@ function tieUp(ctx, spec, stage) {
   const knot = parcelG.getObjectByName('knot'), knotY0 = 0.20 * u;  // the knot's rest height: its bottom on the box top
   knot.geometry.translate(-0.125 * u, -knotY0, 0);                  // re-centre the baked knot on its bottom centre (x 0.125)
   knot.position.set(0.125 * u, knotY0, 0); knot.name = 'knot';      // so its scale cinches it in place, flat and tight
-  const sp = burst(u, { s: 0.18 }); sp.name = 'sparkle'; sp.userData.flies = true;
+  const sp = burst(u, { s: 0.22 }); sp.name = 'sparkle'; sp.userData.flies = true;
   const p = actor('gal2', ADULT * u);
   group.add(desk, parcelG, sp, p.group);
   const loop = 8.4;
@@ -36,7 +36,7 @@ function tieUp(ctx, spec, stage) {
       const c = 0.35 * inOut(v, 1.3, 0.4, 1.7, 0.4) + 0.25 * inOut(v, 2.1, 0.4, 2.5, 0.4) + inOut(v, 2.9, 0.4, 6.6, 1.2);
       knot.scale.set(1 + 0.25 * c, 1 - 0.35 * c, 1 + 0.25 * c);     // the knot flattens, widens and squeezes down
       knot.position.y = knotY0 - 0.02 * c * u;
-      pop(sp, inOut(v, 3.5, 0.15, 4.05, 0.15), B.maxX + 0.575 * u, floor + 0.62 * u, 0.20 * u);
+      pop(sp, inOut(v, 3.35, 0.15, 4.0, 0.15), B.maxX + 0.575 * u, floor + 0.63 * u, 0.20 * u);
       p.pose('Idle', t);
       p.group.position.set(B.maxX + 0.81 * u, floor, 0.20 * u); p.group.rotation.y = -Math.PI / 2;
       p.alive(v, { loop, look: at(look, 0.575, 0.575, 0.20), lookK: 1 });   // breath, weight shift, eyes on the parcel
