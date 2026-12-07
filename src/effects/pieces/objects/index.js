@@ -40,3 +40,4 @@ import obj_envelope from './envelope.js'; OBJECTS['envelope'] = obj_envelope;
 import obj_camera from './camera.js'; OBJECTS['camera'] = obj_camera;
 import obj_sun_hat from './sun-hat.js'; OBJECTS['sun-hat'] = obj_sun_hat;
 import obj_shirt from './shirt.js'; OBJECTS['shirt'] = obj_shirt;
+import obj_key from './key.js'; OBJECTS['key'] = obj_key;
