@@ -1,0 +1,30 @@
+[
+ {
+  "goal": "reads as a hat",
+  "probe": "What is this object?",
+  "choices": [
+   "a straw sun hat",
+   "a metal pot",
+   "a paper bag",
+   "a soup bowl",
+   "a plate"
+  ],
+  "answer": "a straw sun hat",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "the brim shows",
+  "probe": "Can you see a wide flat brim all around the bottom?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.85
+ }
+]
