@@ -1,22 +1,32 @@
 # Report: 154-object-step-ladder-lo
 
-## What it is made of (`src/effects/pieces/objects/step-ladder-lo.js`, one mesh, 1 draw call, 196 triangles)
+## What it is made of (`src/effects/pieces/objects/step-ladder-lo.js`, one mesh, 1 draw call, 168 triangles)
 - Four grey #b8bcc2 rails, boxes 0.04 H thick, front pair leaning back 15°, back pair leaning forward 15°, each rail
   `H / cos 15°` long so it runs floor to top; the tops meet at z = 0, the feet spread 0.387u (target 0.371).
   Front rails 0.5 W apart in x (0.1325u).
 - Four orange #e08a2a step slabs between the two front rails at 0.2 / 0.4 / 0.6 / 0.8 of the height, 0.18 D deep,
   0.045 H thick, sitting on the front rails' own leaning line (z falls as y rises) and 0.012u out so they read.
-- Orange top cap 0.6 W wide across the top, dark #2b2e33 hinge bar under it and four dark rubber feet.
+- Orange top cap 0.6 W wide across the top, a grey #9aa0a8 meeting plate just under it where the front and back rails
+  meet, and four dark #2b2e33 rubber feet.
+
+## Watcher round 2 fix
+- The watcher's fresh model said it "has what a real one doesn't: a black-and-orange bar just below the top cap that reads
+  as a handle or tray, which a folding step ladder does not have." That was the dark `#2b2e33` cylinder (the hinge bar)
+  that sat right under the orange cap. A real folding step ladder has no bar under the cap, so I removed it and put a
+  grey `#9aa0a8` meeting plate there instead: the top is now the orange platform cap over a plain grey joint, and there
+  is nothing that reads as a handle or tray. 196 -> 168 triangles; the dark colour dropped from 16.3% to 4.7% (the feet
+  only), the grey joint reads as #999999 4.6%. Views re-checked: the side still shows the clean upside-down V, and the
+  top reads as a step platform, not a tray.
 
 ## Last check (`node scripts/object-verify.mjs "plans/qwen/queue/154-object-step-ladder-lo.md"`)
 ```
-## Object step-ladder-lo: length 0.303u (x), height 0.643u (y), depth 0.387u (z); 1 mesh (draw calls), 196 triangles; about 51 px wide at the learner's seat
-Colours as the card shows it (share of the object's pixels, drawn flat): #cc9933 51.3%, #cccccc 32.4%, #333333 16.3%
-Colours from the back: #cc9933 41.9%, #cccccc 41.3%, #333333 16.8%
+## Object step-ladder-lo: length 0.303u (x), height 0.643u (y), depth 0.387u (z); 1 mesh (draw calls), 168 triangles; about 51 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #cc9933 56.2%, #cccccc 34.4%, #333333 4.7%, #999999 4.6%
+Colours from the back: #cc9933 46.4%, #cccccc 43.9%, #333333 4.9%, #999999 4.8%
 PASS length about 0.265u: 0.303u   PASS height about 0.636u: 0.643u   PASS depth about 0.371u: 0.387u
 PASS rests on y = 0: bottom at -0.003u   PASS centred on its origin (x and z)
-PASS draw calls at most 2: 1   PASS triangles at most 8000: 196
-PASS colours that show: 3 colours over 1.5%, the second 32.4%
+PASS draw calls at most 2: 1   PASS triangles at most 8000: 168
+PASS colours that show: 4 colours over 1.5%, the second 34.4%
 VERIFY COMPLETE: geometry passed
 ```
 (The task has no `Opts` line, so there is only the plain state; no second state was rendered.)
