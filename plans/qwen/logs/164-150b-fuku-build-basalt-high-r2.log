@@ -1,0 +1,21 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.7 min
+
+Round 2 is done. Both commits are in, nothing pushed.
+
+**What was wrong:** round 1's session died before writing anything — `src/effects/vignettes/q-blow.js` was still a debug stub (girl only, two marker spheres, no pinwheel), which caused every "pinwheel/blades is not in the scene" failure, the hand and `looks` failures, the frozen `alive`, and both code-check failures.
+
+**What I did** (`src/effects/vignettes/q-blow.js`, rebuilt exactly per the plan):
+- The pinwheel from the library object, planted at (0.58, 0, 0.06), `pw.name = 'pinwheel'`; `blades` found by name and named explicitly (the code check wants it in this file); object file untouched.
+- The girl: `pose('Idle', t)` → `turn('Torso', 0, 0, 0.14 * w)` lean → `alive(v, { loop: 8.4, look: watchAt, lookK: 1 })` → shield `handTo('R', shieldAt, brace, …)`; `watchAt`/`shieldAt` passed through `group.localToWorld` since the kit takes world points.
+- The wind number `w` (four gusts), the three-whole-turn `blades.rotation.z = -spin`, the 12-cycle shiver, the kanji lean, and the `gust`/`leaves` `many()` pools on the plan's sweeps. The catalog line already costed this (`pdc('gal2') + 4`).
+
+**Check results:**
+- `check_goals`: **19 of 19 PASS** — all goals PASS (blades 180°/396° in the gust windows, hand up/down 0.38u, gaze 5° off the pinwheel, `alive` no frozen interval), snaps `none`, code check 0 errors.
+- `npm test` fail 0; `check-piece-costs vignette "^q-blow$"`: 0 mismatches.
+- Full inspect: Goals 6 of 6 PASS. The three POSSIBLE FAULTS are all the blade head's bounding box — it stands on the planted stick (0.49u up) and sweeps around the hub, so its box floats above the ground/stick top at some moments; the fault close-ups show no visible interpenetration, and the plan forbids editing the object's file, so it's documented in the report rather than "fixed".
+- Orbit + inspect renders in `plans/qwen/renders/150-fuku*`; committed with the code.
+
+**Commits:** `4716cdd3 Qwen: 164-150b-fuku-build-basalt-high round 2` and `5fc67b4b Qwen report: 164-150b-fuku-build-basalt-high` (the "## Round 2" section appended to the done-report).
+
+What you must check in a headset: the shielded-hand feel (the fist stops 0.11-0.12u from the middle of her head, in front of the face) and that the blades' turn reads as wind at 8.4 s loop speed.
