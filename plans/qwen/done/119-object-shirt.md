@@ -1,6 +1,18 @@
 # Report: 119-object-shirt
 
-## What I changed (this round: the identity picture question)
+## This round (verification only, no geometry change)
+The watcher's note was process, not a defect: I had not opened `.cache/object/shirt/views.png` after the last edit to
+`src/effects/pieces/objects/shirt.js`. So: re-ran `node scripts/object-verify.mjs "plans/qwen/queue/119-object-shirt.md"`
+(all geometry lines PASS, numbers below unchanged), ran `object-check.mjs shirt --show 4` for a bigger look, and opened
+both pictures. Every line of **What it must have** shows in the card view, checked view by view:
+- body a flat T (wide top, sleeves at the top corners angled down, narrow bottom) — reads at seat size;
+- round neck opening — the cut-out in the top middle, dark against the card sky, in the silhouette in all views;
+- one bold colour (blue) with the white stripe across the chest — white 8.1% of the pixels at Show 4;
+- darker cuffs at the sleeve ends (navy tips) and at the bottom hem (navy band) — navy 10.8%, second colour.
+I changed nothing in the file: the numbers and the views already meet the brief, and the report's own rule is to stop
+editing once they do. `node --check` clean; no angles file (both picture questions pass at the probe cameras).
+
+## What I changed (last geometry round: the identity picture question)
 `src/effects/pieces/objects/shirt.js` only. No scene, no angles file (both picture questions pass at the
 camera the probe file names, so `plans/qwen/objects/out/shirt-angles.json` is not needed).
 
@@ -52,7 +64,9 @@ Picture questions, run myself with the same recipe and model the watcher uses (`
   white chest stripe, navy cuff tips and a navy hem — the T reads at seat size (about 42 px wide).
 - **Three-quarter:** the same silhouette in perspective, neck opening and stripe clearly on the front face.
 - **Side:** a thin flat slab with the stripe edge showing — right for a laid-flat shirt.
-- **Back:** plain blue with the stripe, cuffs and hem mirrored, no neck opening (a real T-shirt's back sits higher).
+- **Back:** blue with the white stripe, cuff tips and hem mirrored (P.mirror), and the same neck notch — it is a cut
+  in the one outline, so a laid-flat cutout shows it on both faces. A real sewn shirt's back neckline sits higher; the
+  brief asks for the flat T shape, so both faces share the silhouette.
 - **From above:** the shirt leaning back, the neck opening over the front edge.
 
 ## What still looks wrong (from the describe-it run, all inherent to a laid-flat shirt)
