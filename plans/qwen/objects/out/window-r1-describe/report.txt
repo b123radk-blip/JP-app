@@ -1,0 +1,12 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a window with red curtains, white frame and sill")
+  seen: four pale light-blue glass panes divided by a white cross divider, filling most of the front
+  seen: white rectangular frame around the panes
+  seen: two dark red flat panels hanging at the left and right outer edges, wavy bottom edges, like curtains or shutters
+  seen: white horizontal ledge at the bottom, slightly wider than the frame, like a windowsill
+  seen: small thin white diagonal glint line on the upper-left pane
+  seen: plain white frame with one undivided pale-blue pane on the back
+  seen: very shallow depth, almost a flat panel
+  odd: the cross divider exists on the front but not on the back
+  odd: the red curtain panels are flat, thin, and appear attached on the outer face with no visible rod
+  odd: only one pane has the diagonal glint mark
+  odd: the object is extremely thin, more like a flat cutout than a real window
