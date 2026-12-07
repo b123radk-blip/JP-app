@@ -1,0 +1,13 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.6 min
+
+Done. Summary:
+
+**Object** (`src/effects/pieces/objects/key.js`, 1 draw call, 860 tris): a gold torus bow (outer width 0.0136u = 0.4 of the height, hole through z), a gold shaft (0.00156u = 0.12 of the width, 0.002u deep) from y=0 up into the ring, a dark-bronze shoulder collar, and three dark-gold square teeth sticking out to +x at the lower shaft with clear gaps. Total 0.014 × 0.034 × 0.002 u.
+
+**Build rounds:**
+1. First verify: all PASS except the named defect `FAIL colours that show: 2 colours over 1.5%, the second 15.2%`.
+2. Fix (measured before/after): added the dark-bronze collar → 3 colours, shares `#ffcc33 80%, #996600 14.7%, #663300 5.3%`, all other lines unchanged.
+3. Final run: `VERIFY COMPLETE: geometry passed`; `npm test` pass 87 / fail 0; opened `views.png` — card view shows ring + bar + separate teeth (the tell), side view is a flat edge (correct for a real key), back mirrors, above shows the ring.
+
+**Commits** (not pushed): `key object: gold ring bow, shaft, three dark teeth (task 120)` and `Qwen report: 120-object-key` (`plans/qwen/done/120-object-key.md`). The task has no `Opts:`, so only the plain state exists to check.
