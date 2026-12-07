@@ -1,0 +1,35 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 12.2 min
+
+Done. Round 2 is complete and both commits are in.
+
+## What closed the last failure
+
+The final blocker — `nothing passes through the woman` — was her **gripping hand/arm reading as "passing into" the guitar**. The inspector's fault scan (`scripts/lib/inspect-page.mjs:154`) exempts the grip for a thing a person *holds*: when `holderOf(guitar) === gal2`, the `Fist|hand|LowerArm|UpperArm` bones are excluded and only torso/hips count. The guitar had no `userData.heldBy`, so her grip counted as an intruder.
+
+Fix (one line, the blockout's own pattern at `blockout.js:215` / `q-forget.js:133`):
+```js
+gtr.userData.heldBy = p.group.uuid;
+```
+This also cleared the guitar's old FLOATS line (it now reads "carried by gal2").
+
+## Final state — all green
+
+| Check | Result |
+|---|---|
+| `check_goals` / inspect `--loop 8.4` | **24 of 24 PASS**, Goals **8/8**, motion **15/15**, seat **1/1** |
+| Snaps | **none** (loop closes) |
+| `node --check` | success |
+| `npm test` | 90 pass / 0 fail, content + recipe ok, 0 look-alike pairs |
+| `check-piece-costs` | 746 recipes, 0 mismatches |
+| Whole-loop faults | only `dog FLOATS ABOVE (0.26u)` = the **meant leap for joy** |
+
+The earlier round-2 fixes (world-space `aim` + `updateWorldMatrix`, guitar re-derived from the real object's resting geometry at roll 15°, deeper 0.12u strum, corrected `kR` ramp, earlier gaze/head-turn) resolved the snap, strum, left-hand, and gaze failures.
+
+## Commits (not pushed, branch unchanged)
+- `510ff889` — `Qwen: 148b-hiku-build round 2` (the scene)
+- `77d166b4` — `Qwen: 148b-hiku-build round 2 report` (appended `## Round 2` with the real Goals lines)
+
+Goals file and plan were left untouched, as required. Working tree is clean.
+
+One note for the user: nobody can test in a headset from here — the scene passes every measured goal, but the actual in-headset read (how the guitar/grip looks when worn) is still worth a visual pass on device.
