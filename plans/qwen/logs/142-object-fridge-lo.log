@@ -1,0 +1,14 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.4 min
+
+Done. Summary:
+
+**Built** `src/effects/pieces/objects/fridge-lo.js` — a tall fridge (0.318u × 0.901u × 0.345u real size) in one `solidProp` (1 draw call, 1356 tris):
+- pale white body: tall `G.slab` rounded box resting on y = 0
+- pale mint door-front panels split at 0.65 height (short top door, tall bottom door)
+- dark grey gap line strip across the front at 0.65, dark plinth band around the bottom 0.04 of the height
+- two dark grey vertical handle bars (0.03 of the width) near the right edge, standing off the front, one per door
+
+**Verification**: `object-verify` passes everything (`VERIFY COMPLETE: geometry passed`), 3 colours show (84.8 / 7.7 / 7.5%), all five views read as a fridge with the two-door tell in the card view. One repair round: the first build had only 2 colours (FAIL on the colour rule), fixed by adding the mint door panels; one TDZ error from declaration order, fixed and rerun.
+
+**Committed** (not pushed): `a6dfddf2` the object, `196c45f3` the report at `plans/qwen/done/142-object-fridge-lo.md`, which also notes the remaining risk (handles are ~1–2 px at seat scale).
