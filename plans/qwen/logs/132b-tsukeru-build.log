@@ -1,0 +1,14 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.9 min
+
+Done. Built plan 132b (つける, card w1610400, scene `q-switch-on3`) — committed, not pushed.
+
+**What I built** (`src/effects/vignettes/q-switch-on3.js` + the `vcat-qw.js` catalog line): gal3 beside the library `desk` with the two built `tv2` instances in the group `tv`; her right hand presses the power button's front (0.535, 0.42, −0.14), the screen flips dark→bright instantly at 2.20 with the burst flash at the screen, she lets go, watches (looks ≤ 4° off the screen), shows it with her left hand and dips her head once; a smaller second bow and reach turns it dark again at 7.00 so the loop closes.
+
+**Results:** `check_goals` **14 of 14 PASS** (5 inspect goals, 8 motion goals, 1 seat goal `touches`, 0 code errors), snaps **none**, `npm test` clean, cost check **0 mismatches**, one full inspect + orbit render committed. The only whole-loop fault line is the `tv2` screen-decal 0.03u "FLOATS ABOVE", which the plan's Lint notes say to expect and leave.
+
+**Two things worth your eye** (both reported in detail in `plans/qwen/done/132b-tsukeru-build.md`):
+1. The plan's first-reach window read literally (ease out from 2.1) failed the point/touch/clear goals at t+2.25; the layout's `[1.6, 2.5]` with the blockout's ease-out-after-t1 semantics (`inOut(v, 1.6, 0.4, 2.5, 0.4)`) is what all goals want — one repair round, then everything passes.
+2. The plan's flash call `burst(u * 0.16, { s: 0.05 })` measures 0.0074u — a speck, contradicting its own note "0.05·u ... not a speck". I built the plan's literal numbers (no visible flash) and flagged it: `burst(u, { s: 0.05 })` would give the ~0.05u puff the note describes, if Opus wants it.
+
+Also noted: `models` is `['gal3']` not `['gal3', 'tv2', 'desk']` (object-library objects aren't GLB names — the 131b precedent), cost `pdc('gal3') + 6` includes the flash mesh, and `between` lives in helpers.js (unused in the end). The two probe goals are left for the watcher to ask now that every measured goal passes.
