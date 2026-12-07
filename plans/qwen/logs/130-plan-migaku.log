@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 6.1 min
+
+Done. Task 130 (w1523940 磨く, scene `q-polish3`) is planned and committed — not pushed.
+
+**Final state**
+- `plans/qwen/qplans/130-migaku/` — plan.md, goals.json (20 goals), layout.json, objects.json (new `polish-cloth` object) — committed as `Qwen plans 磨く (task 130)` (d45625be)
+- `plans/qwen/done/130-plan-migaku.md` — committed as `Qwen report: 130-plan-migaku` (85cbd77e)
+
+**The scene (idea 1, scored 12):** `gal2` holds the library `shoe3` under its sole in her left hand and rubs its front-top edge with a yellow cloth in her right hand — three strokes (1.2–3.9 s) — then it shines: a white shine streak pops (4.35 s) and gold sparkles (4.45–4.6 s); she tips the shoe 35° toward the learner and looks at it (5.1–5.9 s); everything returns to its t=0 pose by 7.0 s.
+
+**Check results**
+- `plan_lint`: 0 errors, 0 warnings (last fix: the probe's "a hat" option tripped the lint's hat regex → "a sock")
+- `plan_check`: 20 of 20 checkable goals PASS, no TOO FAR reach, no snaps, **zero faults over the whole loop**
+
+**The last FAIL, fixed:** `clear: gal2` — her right forearm drooped below the shoe's top face and grazed the heel when rubbing from behind, and the left fist's crown touched into the sole. Fixed by moving the cross to the shoe's **front-top edge** (y 0.55, z 0.245 — the forearm now passes in front of the shoe) and lowering the left fist to y 0.385 (0.01 u skin-to-sole contact). It took four rounds of tuning, as the task allowed.
+
+No goal had to be given up; the two probe goals (what she holds; the rubbing→shiny payoff) are BUILD-only until the scene exists. The builder's notes (rest-on-origin y values, reach chaining, `flies` sparkles, strip-`t` probe crash) are in plan.md and the done report.
