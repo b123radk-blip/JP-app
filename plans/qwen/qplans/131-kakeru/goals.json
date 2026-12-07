@@ -28,23 +28,23 @@
   "t": 2
  },
  {
-  "goal": "her right hand holds the coat while she lifts it",
+  "goal": "her right hand holds the coat by its loop before she lifts it",
   "touches": "coat",
   "by": "gal3 right hand",
   "within": 0.015,
   "t": [
    0.2,
-   2.4
+   1.0
   ]
  },
  {
-  "goal": "her right hand holds the coat again when she takes it down",
+  "goal": "her right hand holds the coat again before she takes it down",
   "touches": "coat",
   "by": "gal3 right hand",
   "within": 0.015,
   "t": [
-   5.9,
-   7.8
+   5.4,
+   6.3
   ]
  },
  {
