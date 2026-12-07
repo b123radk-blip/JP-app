@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.0 min
+
+Done. Both commits are in (not pushed):
+
+**Built** `src/effects/pieces/objects/step-ladder-hi.js` — one draw call, 1448 triangles:
+- Four grey rails (0.04·H section) leaning 15° back/forward, meeting at the top — an upside-down V from the side
+- Four orange step slabs between the front rails at 0.2–0.8 of the height, following the rails' lean
+- Orange cap + dark hinge plate across the apex, black rubber feet; rests on y=0, centred
+
+**Verification** — all geometry checks PASS: length 0.315u, height 0.636u, depth 0.377u, 1 mesh, 3 colours showing (grey 38.6 / orange 39 / dark 22.4). All five views opened: the card view reads as a step ladder with the steps tell obvious; the side and three-quarter views show the Λ clearly.
+
+**Recorded deviations** (in the report): rail spacing read as ±0.5·length (the literal reading failed the size check at 0.159u); feet + apex hinge added because the 2-colour brief failed the 3-colour palette rule (both are real ladder parts); and the V lies in the z-y plane per the brief's explicit shapes, so the flat front projection shows the stacked steps rather than the V — the V reads in side/spin views.
+
+Report at `plans/qwen/done/155-object-step-ladder-hi.md`.
