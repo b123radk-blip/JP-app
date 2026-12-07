@@ -1,0 +1,3 @@
+## Picture questions: 0 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  FAIL the crease shows: asked "Is there a fold crease across the top of the pad?" with the word hidden, the model said "no" (The top surface of the pad is smooth and unbroken, with no fold or crease line visible across it.); then "unclear: I cannot tell from the picture" (The top of the yellow pad shows only an ambiguous ridge and low-resolution shading, with no clear crease line I can confirm across the surface.); wanted "yes" (look at plans/qwen/objects/out/polish-cloth-r1-zoom-2/probe-1.png: at the learner's seat this does not show (the crease shows): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
