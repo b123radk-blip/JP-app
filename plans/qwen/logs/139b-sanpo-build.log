@@ -1,0 +1,10 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 8.3 min
+
+Done. Both commits are in (`f7f0c8a0` code+renders, `019fc5a2` report), working tree clean, nothing pushed, branch untouched.
+
+**What was built** — `src/effects/vignettes/q-stroll.js`: the 散歩 scene to the plan's numbers (loop 8 s): grass/path strips with tops on the ground line, bush/post/lamp, library bench and flower pot, `actor('gal2', ADULT*u)` + `actor('shiba', 0.3*u)` walking the blockout's key tables in straight lines, Idle↔Walk blends (`wk`/`dk`) plus the sniff blend (`sn = inOut(v, 4.2, 0.3, 4.7, 0.2)`), and `alive` with the two dog-glances aimed through `group.localToWorld`. Catalog line in `vcat-qw.js` now costs 19 dc with the models listed.
+
+**Checks** — `node --check` + scene-lint clean; `npm test` 90/91 (skip = ffmpeg), recipe check 0 pairs ≥ 0.72; `check-piece-costs` 0 mismatches; `check_goals` **21/21 PASS** (looks 5°/6° off, moves 0.53/0.43/0.53, turns 90°, still 0u, no faults, no snaps); `motion` timeline matches every plan beat; `seat` reads the scene right of the kanji with the label clear; inspect + orbit renders looked at — a child sees a woman and her shiba strolling along a garden path, stopping by the bench while the dog sniffs, and walking back.
+
+**Deviations (all documented in the report)** — the dog uses `actor('shiba', …)` because the plan's own step code calls `dog.alive(...)`, which `createModel` doesn't have (q-photo3/q-put-down3 precedent; no-op on a quadruped rig); unused `timeline`/`between` imports dropped (`between` isn't even in timeline.js); the plan's local dogPoint tuple goes through `localToWorld` to be the world point the plan asks for. One observation left as written: `poseBlend` tb=0.3 holds the Walk stride (the shipped q-go-out pattern) — a one-line change if Opus wants animated legs.
