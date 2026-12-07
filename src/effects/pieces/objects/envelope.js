@@ -16,7 +16,7 @@ export default function build(u, opts = {}) {
   const a = Math.atan2(vh - vy, vx), len = Math.hypot(vx, vh - vy) + L(0.004);
   const line = (s) => G.box(len, L(0.005), L(0.0008), s * vx / 2, (vh + vy) / 2, zf + L(0.0003), s * a);
   // the stamp: white border, red square of 0.15 of the width on top of it, top-right corner
-  const sw = L(0.0183), bb = L(0.0022), scx = W / 2 - L(0.005) - sw / 2 - bb, scy = H - L(0.005) - sw / 2 - bb;
+  const sw = L(0.0183), bb = L(0.004), scx = W / 2 - L(0.005) - sw / 2 - bb, scy = H - L(0.005) - sw / 2 - bb;
   return solidProp([
     [G.slab(S.roundRect(W, H, L(0.002), 0, H / 2), L(0.0022), 0.25), CREAM],
     [line(-1), GREY], [line(1), GREY],
