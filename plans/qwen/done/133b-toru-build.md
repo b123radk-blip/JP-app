@@ -169,3 +169,95 @@ Everything else is unchanged from round 1: all keys, windows, eases, names and s
 
 Plus the two picture questions from `probe.mjs` (asked outside check_goals): **2 of 2 PASS** — "the camera reads as a
 camera: answered 'a camera' all 2 times" and "the payoff … answered … all 2 times".
+
+## Round 3
+
+The watcher's round 3 had one FAIL left: the picture question `the camera reads as a camera` at t+0.8 (it answered "a
+camera" once, then "a telephone": "a flat black rectangular device level at her face"). Everything else passed.
+
+What the numbers said first (`seat` at t+0.8, and the probe's own seat-pixel picture at `--dry`, plus `--zoom 2`): the
+camera is 0.124u wide (1.8x real) and shows as a **3 x 2.4 unit band on the learner's picture, 100% overlapping the
+woman's own box** — a dark bar across her dark hair with its round lens turned 31° away at the dog. Nothing about the
+staging was wrong (its lens does face the learner within 24°); at that size the round lens and the red shutter button
+are a few pixels, so a fresh pair of eyes reads the bar as a telephone. So the fix is the camera's **size**, exactly
+what the watcher's note asks for, and nothing else in the plan's staging.
+
+What I changed (two numbers in the code the plan gave me, one consequence):
+
+- `src/effects/vignettes/q-photo3.js` — the library camera is built at **2.4x its real size instead of the plan's 1.8x**
+  (`OBJECTS['camera'](u * 2.4)`; 0.166 x 0.115 x 0.102 u instead of 0.124 x 0.086 x 0.076), still the untouched library
+  object at the plan's place, turn −31° and pitch 22°. Its outline and its round lens now read at seat pixels.
+- its **right-hand reach points moved out with the camera's larger half-width** (`reachUp` (0.75, 0.645, 0.05) →
+  (0.772, 0.648, 0.063), `reachChest` (0.80, 0.46, −0.02) → (0.826, 0.46, −0.02), i.e. 0.022u along the camera's own
+  side normal (0.857, 0, 0.515)): the palm still rests against its side, `touches` passes at 0.02u and `clear gal`
+  passes. I measured the window: at the plan's 0.75 the fist is 23-43 skin points inside the bigger body (`clear gal`
+  FAILS at every moment), at 0.770 it is inside at t+1, at 0.784 the palm is 0.035u off (`touches` FAILS); 0.772 is the
+  only point where both pass. The arm still reaches it (0.277u of the 0.28u arm from her right shoulder at
+  (0.74, 0.54, −0.19)), so no TOO FAR.
+- What I tried and threw away: the same idea pushed further — the camera at **2.8x held a little further out in front of
+  her** (its origin x 0.68 → 0.62, the flash and the print's pop-out point moved with it, 2.8x) so its silhouette would
+  sit against the sky instead of her hair. Every grip point I tried there left the fist 4-12 skin points inside the
+  body (`clear gal` FAIL) while `touches` still passed, i.e. the hand cannot hold a camera that big at that place with
+  this arm. Reverted; the shipped scene is the plan's place, turn and pitch.
+- **The one thing this costs**: the whole-loop scan is no longer empty. At 2.4x the library `camera`'s own
+  `lens-glass` mesh reports `SUNK INTO` its own body at t+0 and t+2.5 (gap −0.05u) — the same rigid-object artifact I
+  documented in round 1 (its glass disc is seated inside its barrel by design in `camera.js`). Round 2's 1.8x scale
+  happened to fall under the checker's threshold; at 2.2, 2.4 and 2.8 it fires at every pitch I tried (22°, 30°, 14°).
+  It cannot be fixed from `q-photo3.js` without editing the library file, which the plan forbids. **For Opus**: either
+  accept it, or seat the glass 0.002u further out of the barrel in `src/effects/pieces/objects/camera.js`, or drop the
+  probe goal (its own note says a weak build could read as a phone held up).
+
+How I know it reads now (`node scripts/probe.mjs w1298790 --goals … --model basalt`, the word hidden, the choices
+shuffled, asked at seat pixels):
+
+- at 1.8x (the watcher's run): 1 of 2 — "a camera" then "a telephone".
+- at 2.4x: `--asks 2` → **2 of 2 PASS**, "answered 'a camera' all 2 times"; `--asks 4` → 3 cameras + 1 "unclear";
+  a second `--asks 4` → 4 of 4. Over the three 2.4x runs: 8 of 9 "a camera", 0 telephones. The payoff question stayed
+  "all N times" in every run. The final file's own run: **2 of 2 PASS**.
+- the close-ups (`plans/qwen/renders/133b-toru-build/held.jpg`, tiles 1-3 at t+1.9): the camera is plainly a compact
+  camera — round lens, silver band, red shutter button on top — with her palm against its side and the fist outside it.
+
+### Checks (round 3, real last lines)
+
+- `node --check src/effects/vignettes/q-photo3.js`: no output.
+- `node scripts/scene-lint.mjs w1298790 --goals plans/qwen/qplans/133-toru/goals.json`:
+  `## Code check: src/effects/vignettes/q-photo3.js (scene q-photo3): 0 errors, 0 warnings` / `nothing found`.
+- `npm test`: `ℹ tests 90 / ℹ pass 89 / ℹ fail 0 / ℹ cancelled 0 / ℹ skipped 1 / ℹ todo 0`,
+  `content check ok: 855 cards (282 kanji, 573 words), 1 enabled deck(s), 1670 audio clips`,
+  `deck n5: 855 recipes (573 words), 0 cards with no recipe yet (default animation)`, `  0 pair(s) at or above 0.72`,
+  `recipe check ok`.
+- `node scripts/check-piece-costs.mjs vignette "^q-photo3$"`: `736 recipes, 0 cost mismatches` (the camera is one
+  library object either way; its draw calls do not change with its scale).
+- `node scripts/motion.mjs w1298790 --goals …`: snaps `none: everything moves smoothly, through the wrap and the
+  strokes finishing`; the beats are the plan's (camera down 0.18u and 38° at 2.5-3.4, up again at 6.8-7.7; shiba 18° at
+  1.7-2.1 and back at 2.8-3.4; photo appears 1.77, arcs to 2.4, gone at 6.8; left hand up 0.29u at 3.83-4.77; the head
+  dip 12° at 4.6-5.2); `Motion goals: 11 of 11 PASS`.
+- `node scripts/orbit.mjs w1298790 --times 1.9,3.0,5.0,7.3 --out plans/qwen/renders/133b-toru-build.jpg` and the full
+  `inspect` (sheets re-rendered and committed with the code).
+- `node scripts/probe.mjs w1298790 --goals … --model basalt --asks 2`: `## Picture questions: 2 of 2 PASS`.
+
+### Goals lines of the last inspect run (`node scripts/inspect.mjs w1298790 --times 1.9,3.0,5.0,7.3 --goals …`)
+
+```
+## Goals: 8 of 8 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+  PASS the learner sees the woman: 18 moments, e.g. t+0: 89% visible (needs >= 85)
+  PASS the learner sees the shiba: 18 moments, e.g. t+0: 95% visible (needs >= 60)
+  PASS the learner sees the camera: 18 moments, e.g. t+0: 100% visible (needs >= 70)
+  PASS the learner sees the kanji: 18 moments, e.g. t+0: 100% visible (needs >= 95)
+  PASS the snapshot shows big enough to read (t+2.4 to t+6): 8 moments, e.g. t+2.5: shows 10% as big as the kanji (needs >= 5)
+  PASS the print comes out of the camera (t+1.8 to t+2): 2 moments, e.g. t+2: 0.08u apart (needs <= 0.15)
+  PASS nothing passes through the woman: 18 moments, e.g. t+0: nothing passes into it
+  PASS nothing passes through the shiba: 18 moments, e.g. t+0: nothing passes into it
+
+## The whole loop, every 0.5 s from t+0 to t+7.5 (numbers only; the T ids differ from moment to moment)
+  - t+0, t+2.5 (worst at t+0): mesh lens-glass (white/black #ffffff/#1b3a6b): SUNK INTO mesh beige/black #b9c2cc/#17181c (gap -0.05u)
+
+## Motion goals: 11 of 11 PASS   (camera steady 0u/0 deg while she aims, shiba turns 18 deg, her hand lifts 0.17u,
+                                  the camera turns 34 deg, her face within 15 deg of the photo, no snaps)
+## Seat goals: 1 of 1 PASS       (her hand on the camera while she aims it: 0.02u from skin to surface, needs <= 0.02)
+## Code check: src/effects/vignettes/q-photo3.js (scene q-photo3): 0 errors, 0 warnings
+## Picture questions (probe.mjs, outside inspect): 2 of 2 PASS — "a camera" all 2 times, the payoff all 2 times
+```
+
+Everything else is unchanged from round 2: the plan's people, wall, shiba, beats, windows, eases, names and the yaw of
+−31°; only the camera's scale and the two reach points that follow from it.
