@@ -11,7 +11,8 @@
 //   pull 1   1.3-1.7 out (0.04 u each hand, apart along z), 1.7-2.1 back; the knot eases to c 0.35, then back
 //   pull 2   2.1-2.5 out (0.05 u), 2.5-2.9 back; the knot to c 0.6, easing back
 //   pull 3   2.9-3.3 out (0.06 u, the payoff pull), the apex held while the knot squeezes to c 1.0, back by 4.2
-//   3.5-4.2  the sparkle bursts on the knot (0.2 s after the last pull lands)
+//   3.3-4.2  the sparkle bursts on the knot (as the last pull lands; the plan's 3.5 start left the probe's t+3.5
+//            picture with scale 0 — it rises 3.3-3.45 so picture 3 shows it full size, gone by 4.2)
 //   4.4-4.8  the testing tug: one small last tug (0.025 u — the way one checks a knot holds; the knot does not move)
 //   5.2-5.9  her hands leave the tails and ease back to her sides as she straightens up from the bend
 //   5.9-6.5  she nods at the tight knot, still looking at it
@@ -56,8 +57,8 @@ function tieUp(ctx, spec, stage) {
       const c = 0.35 * inOut(v, 1.3, 0.4, 1.7, 0.4) + 0.25 * inOut(v, 2.1, 0.4, 2.5, 0.4) + inOut(v, 2.9, 0.4, 6.6, 1.2);
       knot.scale.set(1 + 0.25 * c, 1 - 0.35 * c, 1 + 0.25 * c);
       knot.position.y = knotY0 - 0.02 * c * u;
-      // the sparkle: pops 0.2 s after the last pull lands, gone by 4.2 s (scale 0 outside, so the loop closes)
-      pop(sp, inOut(v, 3.5, 0.15, 4.05, 0.15), B.maxX + 0.575 * u, floor + 0.62 * u, 0.20 * u);
+      // the sparkle: pops as the last pull lands (3.3), full size by 3.45, gone by 4.2 s (scale 0 outside, loop closes)
+      pop(sp, inOut(v, 3.3, 0.15, 4.05, 0.15), B.maxX + 0.575 * u, floor + 0.62 * u, 0.20 * u);
       p.pose('Idle', t);
       p.group.position.set(B.maxX + 0.82 * u, floor, 0.20 * u); p.group.rotation.y = -Math.PI / 2;   // 0.01 u back from the plan's 0.81: the left fist at the apex (t+3.5) grazed the parcel box's front-top corner (the plan's own fallback)
       p.alive(v, { loop, look: W(0.575, 0.575, 0.20), lookK: 1 });   // breath, weight shift; looks down at the parcel and her hands all loop
