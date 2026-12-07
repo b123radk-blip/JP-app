@@ -1,0 +1,14 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a red bicycle with black wheels")
+  seen: frame: red diamond of thick cylinders, centre
+  seen: wheels: two black fat tori with white star-patterned spokes and hubs
+  seen: handlebars: white bar with grips on a grey stem, front top
+  seen: saddle: black rounded seat on grey post, top rear
+  seen: crank and pedals: white/grey assembly hanging below the frame centre
+  seen: chain/loop: grey bar from crank to rear hub
+  seen: white curved piece: bent tube arcing over the rear wheel, looks like a mudguard or hook
+  seen: grey bracket: small rectangular structure near the crank in the back view
+  odd: the back view shows the full side profile with both wheels instead of one wheel edge-on
+  odd: the white curved rear piece has no clear attachment and reads as a hook or wing
+  odd: from above the bike looks squashed flat with the white piece raised like a wing
+  odd: pedals and bracket shapes stick out symmetrically on both sides in the side view
+  FAIL has what a real one doesn't: a white curved unattached piece arcing over the rear wheel that reads as a hook or wing

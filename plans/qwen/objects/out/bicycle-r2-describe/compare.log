@@ -1,0 +1,19 @@
+Reading the description against the brief:
+
+**First glance:** "a red bicycle with black wheels" — matches the What (bicycle, side view). Colours and fat-thin details are not problems per the rules.
+
+**Must-haves:**
+- Two big wheels with black rings, hubs, spokes: described ✓
+- Diamond frame joining the hubs: described ✓ ("thick cylinders" — simple shapes aren't a problem)
+- Black saddle on short post at the back: described ✓
+- Handlebar with grips at the front: described ✓
+- Crank with pedals at bottom middle: described ✓ (pedals sticking out symmetrically on both sides is actually correct — real bikes have pedals both sides)
+
+**Oddities:**
+- Back view showing the full side profile is an orientation/observation quirk, not a part mismatch a child would see at a glance from the side.
+- The pedals/bracket symmetry is fine.
+- The **white curved piece over the rear wheel** with no visible attachment, reading "as a hook or wing" and raised like a wing from above — that's a floating, unattached shape that makes it look like something else. That's a clear "extra."
+
+```json
+{"missing": [], "extra": ["a white curved unattached piece arcing over the rear wheel that reads as a hook or wing"], "wrong": []}
+```
