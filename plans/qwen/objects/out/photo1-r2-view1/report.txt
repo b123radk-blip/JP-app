@@ -1,0 +1,4 @@
+## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture)
+
+  PASS the snapshot reads as a photograph: answered "a printed photograph" all 2 times, choices shuffled (plans/qwen/objects/out/photo1-r2-view1/probe-1.png)
+  FAIL its picture shows: asked "Is there a picture of a dog printed inside a white border?" with the word hidden, the model said "unclear: I cannot tell from the picture" (There is a white-bordered panel with a small orange animal-like figure, but it's too indistinct to tell whether it is a dog.); then "no" (The white-bordered card contains an orange bird-like creature with a round body and wing-like shape, not a dog.); wanted "yes" (look at plans/qwen/objects/out/photo1-r2-view1/probe-2.png: at the learner's seat this does not show (its picture shows): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
