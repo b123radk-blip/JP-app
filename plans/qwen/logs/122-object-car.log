@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.1 min
+
+Done. Task 122 (car) complete, both commits local (not pushed).
+
+**What I built** — `src/effects/pieces/objects/car.js`, 3 draw calls / 3324 triangles at the task's real size (2.27 × 0.794 × 0.957u):
+- **Mesh 1:** red rounded side-profile slab (8-point `S.poly`) — low body, cabin set back with the roof at full height — plus grey bumper strips at both ends.
+- **Mesh 2:** two pale-blue side windows on **both** sides (`P.mirror`) with body-coloured pillars, a windscreen and rear glass on their slopes, yellow headlights at the nose, bright-red tail lights at the rear.
+- **Mesh 3:** four `P.wheel`s, r 0.167u (0.42 of the height across), over half hidden by the body, resting the car on y = 0.
+
+**Process:**
+1. First build threw `object is not iterable` — a `win()` helper returned a geometry instead of a `[geo, colour]` pair. Fixed; first verify passed everything.
+2. Committed that early version (`ac27db97`).
+3. One named defect from the views: the rear view was a plain red wall → added a rear glass, then shrank it (0.42×0.60 → 0.34×0.50u) when it read too large.
+4. Final verify: **all PASS** (`VERIFY COMPLETE: geometry passed`), 5 colours showing, second at 13.1%. Opened the final five views; stopped editing.
+
+**Report:** `plans/qwen/done/122-object-car.md`, committed as `Qwen report: 122-object-car`. Remaining minor notes recorded there: tail lights blend into the red body (<1.5% of pixels), headlights are small dots, plain red nose (no grille — not asked for).
