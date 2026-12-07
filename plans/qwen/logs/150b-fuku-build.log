@@ -1,0 +1,16 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.5 min
+
+Done. Built `q-blow` (吹く, card w1370760) exactly as plan 150 says.
+
+**What I wrote**
+- `src/effects/vignettes/q-blow.js`: the wind number `w` (four gusts), the girl (Idle → torso lean `0.14 * w` → `alive` with the gaze on the pinwheel's stick → `handTo` shield at the big gust), the planted pinwheel object (`blades.rotation.z = -spin`, three whole turns; the 12-cycle shiver), the kanji's lean, and the two `many()` pools (6 streaks, 6 leaves).
+- `src/effects/vcat-qw.js`: the catalog line `VM(pdc('gal2') + 4, ..., ['gal2'])` — the pinwheel object builds in 2 dc, not its 4 budget, so that is the number `check-piece-costs` wants.
+
+**One fix of my own:** the plan's `watchAt` / `shieldAt` are group-space points, but `alive({look})` and `handTo` take world points. Passed raw they gave `face up to 82° off pinwheel` and a hand that moved only 0.04u. Now both go through `group.localToWorld(...)`, as every other q- scene does; the plan's own numbers are unchanged.
+
+**Checks:** `node --check` clean; `npm test` 90 pass / 0 fail; `check-piece-costs` 0 mismatches; **19 of 19 checks PASS**, all goals PASS (blades 180° / 396° / still, hand up 0.38u and down 0.38u, face 5° off the pinwheel); `Snaps: none`; beat timeline matches the plan's beats.
+
+**Faults left:** three, all the pinwheel's blade *head* box (0.49u up a 0.66u stick, and its spinning box vs the thin stick behind it). The stick touches the ground and the hub sits on the stick's top in every picture — it is the object's own geometry, which the plan says not to change.
+
+Committed both (scene + render, then the report in `plans/qwen/done/150b-fuku-build.md`). Not pushed.
