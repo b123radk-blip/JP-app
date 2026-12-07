@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.5 min
+
+Done. Summary:
+
+**Object 113: bed** — built in `src/effects/pieces/objects/bed.js` only, one draw call, 590 triangles, at exactly 1.06 × 0.292 × 0.53 u:
+
+- **Frame:** mid-brown base box 0.4 of the height tall on four short legs
+- **Headboard:** darker brown plank at -x, full height, rounded top (custom shape with quadratic top arcs)
+- **Pillow:** white soft rounded slab (roundRect + bevel 0.4) on the base top at the head end, 0.2 of the length long
+- **Blanket:** blue slab from just after the pillow to the foot end, hanging 0.15 of the height down both sides
+
+**Check:** `object-verify.mjs` passed every line on the first build (plain state; the task has no Opts), sizes within tolerance, rests on y=0, centred, 4 colours with the second at 30.6%. I opened all five views: the card view reads as a side-view bed with headboard, white pillow and blue blanket; no named defect failed, so no geometry was changed after the check (the check run *is* the final run).
+
+**Committed** (not pushed): `5a41dde5` the object, `673a8bf5` the report at `plans/qwen/done/113-object-bed.md`. Only remaining note for the watcher: the pillow is a modest bump at seat scale (white 4.3% of pixels) — it satisfies the tell question but a taller pillow would read stronger.
