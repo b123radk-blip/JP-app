@@ -1,0 +1,12 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.7 min
+
+Done. Both commits are in, working tree clean, nothing pushed.
+
+**Built:** `src/effects/vignettes/q-climb.js` — the monkey-climbs-a-tree scene exactly per plan 147 (trunk + three-ball crown, static monkey model moved as a whole up/down the trunk's front face with `inOut`, leaves cluster popping off the crown at 3.9–5.2 s, loop 8 s closing on itself), plus the `q-climb` catalog line in `src/effects/vcat-qw.js`.
+
+**One deviation, documented:** the plan's cost formula `pdc('monkey') + 5` fails the cost check (`pdc('monkey')` is 0 — monkey isn't in `PERSON_DC` — and the built monkey model is 1 dc), so the line is `pdc('monkey') + 6` = the true 6 dc (monkey 1 + tree 4 + leaves 1); `check-piece-costs` now reports 0 mismatches. I also dropped the plan's unused `between` import.
+
+**Checks:** `node --check` clean, `scene-lint` 0/0, `npm test` 90 pass / 0 fail + recipe check ok, cost check 0 mismatches, `check_goals` 8/8 PASS with no faults and no snaps (monkey up 0.32 u in t+0.6–3.4; leaves up 0.19 u in t+4–4.9), motion timeline matches every plan beat, seat map confirms the read (tree 39% of kanji, monkey overlapping the trunk, kanji 100% visible), orbit + inspect renders show no faults — monkey and leaves correctly "in the air on purpose", crown balls touching not sunk.
+
+**Report:** `plans/qwen/done/147b-noboru-build.md`, committed as `Qwen report: 147b-noboru-build.md`. The two `probe` goals are left to the vision-model watcher, as the plan says.
