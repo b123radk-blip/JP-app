@@ -1,0 +1,119 @@
+[
+ {
+  "goal": "the coat shows big",
+  "big": "coat",
+  "min": 15
+ },
+ {
+  "goal": "the learner sees the woman",
+  "visible": "gal3",
+  "min": 85
+ },
+ {
+  "goal": "the learner sees the kanji",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "the coat reads as a coat on its own",
+  "probe": "What is the woman holding up in her hands?",
+  "choices": [
+   "a coat",
+   "a towel",
+   "a sheet of paper",
+   "a scarf",
+   "a rug"
+  ],
+  "answer": "a coat",
+  "t": 2
+ },
+ {
+  "goal": "her right hand holds the coat while she lifts it",
+  "touches": "coat",
+  "by": "gal3 right hand",
+  "within": 0.015,
+  "t": [
+   0.2,
+   2.4
+  ]
+ },
+ {
+  "goal": "her right hand holds the coat again when she takes it down",
+  "touches": "coat",
+  "by": "gal3 right hand",
+  "within": 0.015,
+  "t": [
+   5.9,
+   7.8
+  ]
+ },
+ {
+  "goal": "she lifts the coat up to the peg",
+  "moves": "coat",
+  "dir": "up",
+  "min": 0.06,
+  "t": [
+   1.0,
+   1.9
+  ]
+ },
+ {
+  "goal": "the coat comes down onto the peg",
+  "moves": "coat",
+  "dir": "down",
+  "min": 0.03,
+  "t": [
+   1.9,
+   2.5
+  ]
+ },
+ {
+  "goal": "the coat swings on the peg after she lets go",
+  "turns": "coat",
+  "min": 10,
+  "t": [
+   2.5,
+   3.1
+  ]
+ },
+ {
+  "goal": "the swing settles",
+  "still": "coat",
+  "t": [
+   5.4,
+   6.0
+  ],
+  "max": 0.01,
+  "maxTurn": 1
+ },
+ {
+  "goal": "she watches the coat swing",
+  "looks": "gal3",
+  "at": "peg",
+  "t": [
+   3.2,
+   4.6
+  ],
+  "max": 60
+ },
+ {
+  "goal": "nothing passes through the woman",
+  "clear": "gal3"
+ },
+ {
+  "goal": "the payoff: her hands leave and the coat stays on the peg, swinging",
+  "probe": "What happens to the coat from picture 1 to picture 3?",
+  "choices": [
+   "the coat ends up on the peg and swings while her hands are empty",
+   "the coat falls on the floor",
+   "the woman puts the coat on",
+   "the peg breaks"
+  ],
+  "answer": "the coat ends up on the peg and swings while her hands are empty",
+  "t": [
+   1.2,
+   3.2,
+   4.4
+  ]
+ }
+]
