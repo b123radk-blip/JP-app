@@ -1,0 +1,3 @@
+## Picture questions: 0 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  FAIL the ribbon bands show: asked "Are there red bands wrapping the box in two directions?" with the word hidden, the model said "no" (The red band runs only vertically (left face and right edge), with no second band crossing it in another direction.); then "yes" (Red bands run vertically around one pair of faces and horizontally across the front, meeting at a red bow on top, so the box is wrapped in two directions.); wanted "yes" (look at plans/qwen/objects/out/parcel-r2-zoom-1/probe-1.png: at the learner's seat this does not show (the ribbon bands show): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)

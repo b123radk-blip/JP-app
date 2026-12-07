@@ -1,0 +1,3 @@
+The red ribbon appears only in one direction: a vertical band on the left side of the box, with a matching red edge on the right side, and a small red knot at the top. There is no band crossing the box horizontally, so it does not wrap in two directions.
+
+{"answer": "A", "why": "The red band runs only vertically (left face and right edge), with no second band crossing it in another direction."}

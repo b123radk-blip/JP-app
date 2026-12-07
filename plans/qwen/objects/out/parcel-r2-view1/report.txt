@@ -1,0 +1,5 @@
+## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as a wrapped parcel: answered "a parcel wrapped with a red ribbon" all 2 times, choices shuffled (plans/qwen/objects/out/parcel-r2-view1/probe-1.png)
+  PASS the knot shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/parcel-r2-view1/probe-2.png)
+  FAIL the ribbon bands show: asked "Are there red bands wrapping the box in two directions?" with the word hidden, the model said "no" (Only one red band is visible wrapping vertically around the box, with a bow on top; no band crosses it in a second direction.); then "yes" (Red vertical bands are visible on both the front and right-side faces of the box, with a red bow on top.); wanted "yes" (look at plans/qwen/objects/out/parcel-r2-view1/probe-3.png: at the learner's seat this does not show (the ribbon bands show): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
