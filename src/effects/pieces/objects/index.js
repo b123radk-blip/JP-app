@@ -63,3 +63,4 @@ import obj_watering_can_lo from './watering-can-lo.js'; OBJECTS['watering-can-lo
 import obj_watering_can_hi from './watering-can-hi.js'; OBJECTS['watering-can-hi'] = obj_watering_can_hi;
 import obj_step_ladder_lo from './step-ladder-lo.js'; OBJECTS['step-ladder-lo'] = obj_step_ladder_lo;
 import obj_step_ladder_hi from './step-ladder-hi.js'; OBJECTS['step-ladder-hi'] = obj_step_ladder_hi;
+import obj_post_box_lo from './post-box-lo.js'; OBJECTS['post-box-lo'] = obj_post_box_lo;
