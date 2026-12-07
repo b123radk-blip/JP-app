@@ -462,5 +462,19 @@
    0.36
   ],
   "k": 1
+ },
+ "shirt": {
+  "what": "a T-shirt laid flat and standing upright, front (+z)",
+  "size": [
+   0.265,
+   0.371,
+   0.027
+  ],
+  "real": [
+   0.5,
+   0.7,
+   0.05
+  ],
+  "k": 1
  }
 }
