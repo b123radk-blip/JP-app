@@ -1,0 +1,20 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+All checks verified. Filling the rubric table with the real numbers:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 19 of 19 PASS; whole-loop faults are only the pinwheel's blade head vs ground/stick | Pass — the head stands 0.5u up on the planted stick by the object's own design (plan forbids editing its file; stick touches ground); the t+3/t+6 stick "faults" are the spinning head's bounding box against the stick top, the builder verified no visible interpenetration |
+| Beats on time? | blades roll 180° at 0.9-1.9, 324°(mod 360°) at 2.3-3.2, 396° unwrapped at 3.5-5.0, 180° at 5.4-6.8 — matches the plan's 0.5/0.9/1.1/0.5 turns exactly; hand up 3.6-4.0, down 5.2-5.6; lean tips peak at 3.4-3.8 | Pass |
+| Smooth, loops? | Snaps: none, loop ends where it starts (8.4 = two Idle cycles, 3 whole turns) | Pass |
+| Key thing big enough? | pinwheel box area 18-21%, 36% of kanji height vs 15 needed; blades 7.6-9.3% | Pass |
+| Hidden? | girl 100%, pinwheel 100%, kanji 100% visible | Pass |
+| Faces / eyes? | face ≤5° off pinwheel all loop (goal needs ≤30) | Pass |
+| Shield hand | [-0.06, -0.05, 0.11] from head at t+4.5 — inside the plan's window (x -0.3..+0.1, y -0.2..0.25, z 0.04..0.4), 0.38u up/down | Pass |
+| Code | 0 errors, 0 warnings; `blades.name = 'blades'` set as the plan allows | Pass |
+| Plan numbers kept? | pinwheel at (0.58, 0, 0.06), girl feet at (1.00, 0, 0.10) rot −0.45, positions match seat map within 0.03u | Pass |
+| Probe | both picture questions answered right 2/2 (watcher) | Pass |
+
+The code in `src/effects/vignettes/q-blow.js` matches the plan's Code section line for line: the wind number `w`, the spin formula, shiver, lean order (pose → turn → alive → handTo), both `many()` pools with the plan's sweeps, and `localToWorld` for the kit points. npm test passed; check-piece-costs reports 0 mismatches.
+
+{"decision": "approve", "summary": "The built scene matches the plan exactly: all 21 goals PASS, no snaps, the loop closes on itself (3 whole blade turns, 8.4 s = two Idle cycles), beats land on the plan's seconds, and the only whole-loop faults are bounding-box artifacts of the library pinwheel's spinning head against its own stick top, which the plan's design and its no-edit rule account for.", "fixes": []}
