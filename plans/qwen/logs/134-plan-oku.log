@@ -1,0 +1,20 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.7 min
+
+Done — planner's work only, no scene code written, nothing pushed.
+
+**Files (committed, `b03cd775`, plus the rough first commit `72aa9c08`):**
+- `plans/qwen/qplans/134-oku/plan.md`
+- `plans/qwen/qplans/134-oku/goals.json`
+- `plans/qwen/qplans/134-oku/layout.json`
+- `plans/qwen/qplans/134-oku/objects.json`
+- `plans/qwen/done/134-plan-oku.md` (the report)
+
+**The plan:** 置く — a man at the entryway carries his closed umbrella over, sets it standing upright in the middle of the straw mat on the low wooden step, lets go, stands back and nods; it stays there 2.2 s of the 8 s loop, then he takes it up again so the loop closes. Three ideas were scored (pick = idea 1, 13; a pot-on-a-trivet scene 9; a no-person claw machine 9).
+
+**Checks, last runs:**
+- `plan-lint`: `0 errors, 2 warnings` — both answered in the plan's `## Lint notes` (the layout draws the umbrella with `make` because the library object comes back leaning 55° at `closed: 1`; the payoff's 0.012 u settle).
+- `plan-check`: `Goals the layout can check: 15 of 15 PASS (2 more only once built)` (the two BUILD lines are the picture probes), no snap, no TOO FAR (reaches 0.11 / 0.26 / 0.14 u against a 0.28 u arm), every motion and realism line PASS.
+- The one fault left is `guy2 PASSES INTO umbrella` with 6-12 fist points: a blockout artifact (a reach aims the fist's centre at a point, there is no palm). That is why the goals file leaves `clear` out and the plan states the grip call (`a.grip('L', gripPoint, toward, 0.013 * u, k)`) instead — explained in the plan and the report.
+
+**Unnatural things flagged for the builder/Opus** in the report: the fist-on-the-shaft grip, the counter-rotation that stands the library umbrella up (I measured it in node: 0.196 × 0.482 × 0.196 u upright), the weaker second half of the loop (he picks it up again), and the look-alike risk with the existing 傘 cards.
