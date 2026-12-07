@@ -1,0 +1,20 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 8.7 min
+
+Done — plan 137 for 脱ぐ is planned, checked and committed (not pushed).
+
+**Files** (all committed, `c88e8195` + report `c4431767`):
+- `plans/qwen/qplans/137-nugu/plan.md`
+- `plans/qwen/qplans/137-nugu/goals.json` (19 goals)
+- `plans/qwen/qplans/137-nugu/layout.json` (blockout, loop 7)
+- `plans/qwen/qplans/137-nugu/objects.json` (new object `straw-hat`)
+- `plans/qwen/done/137-plan-nugu.md` (the report)
+
+**The scene:** a man (`guy2`, ADULT, x 0.50, z 0.10) on a hot day. Rest → his right hand hooks under the brim (0.7–1.4) → **the straw hat comes off his head** (1.4–1.8, payoff 1.8, bare head) → down to chest height → **two fan strokes** (2.3–3.9) → the hat goes up over his head and comes down onto it (3.9–5.2, `wear` reseats it) → the hand drops (5.4–5.9) → rest; the loop closes where it started.
+
+**What the checks settled (measured, not guessed):**
+- `plan-lint`: **0 errors**, 1 warning (the missing `looks` goal), answered in the plan's Lint notes.
+- `plan_check`: **20 of 21 goals PASS**, **no TOO FAR reach** (0.26–0.28u against a 0.28u arm), **no snaps**, the loop closes, all realism lines PASS. `fits` 100%, `big` 20%, `touches` 0.01u, `moves down` 0.10u, `still` 0.02u/1°, `visible guy2` 98%.
+- The one FAIL is `clear`, after four layouts of the same kind: his fist is against the brim by definition (18–46 skin points). It is documented in plan.md ("Goals and checks") and in the report with the exact fix path for the builder.
+
+**Two design decisions worth your eye:** the library `sun-hat` cannot sit on these models (its crown is 0.043u against a 0.25u-wide head; a fitting hat would be 3× real, 0.6u across — wider than the man), so objects.json describes a new `straw-hat` at 2× real with `scaleWhy`; and his own arm (the hand reaches only to y ≈ 0.83) sets the choreography — the hat cannot be held above his head, so the hand waits under the brim while it rises.
