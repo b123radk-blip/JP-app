@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+Review notes (numbers first):
+
+| Question | Number | Verdict |
+|---|---|---|
+| Loop clean? | 20 of 20 PASS, but whole-loop scan: `lens-glass SUNK INTO camera body (gap −0.05u)` at t+0 and t+2.5 | one fault |
+| Beats on time? | camera down 2.5–3.4 (0.18u, 38°), up 6.8–7.7; shiba 18° at 1.7–2.1 and back 2.8–3.4; photo appears 1.77, arcs to 2.4, gone 6.8; left hand 3.83–4.77; head dip 12° at 4.6–5.2 | all on plan |
+| Smooth / loops? | snaps `none` | ok |
+| Key thing big enough? | camera 15.2% of kanji height, 1.9% box area (plan has no `big` on it); print 26% height / 3% area, `big` 10% ≥ 5 | ok |
+| Hidden? | woman 89%, shiba 95%, camera 100%, kanji 100% | ok |
+| Hand on prop? | `touches` 0.02u (exactly the limit) while aiming; 34–67 skin points within 0.01u elsewhere | passes, marginal |
+| Plan numbers kept? | camera scale **2.4x** (plan: 1.8x), pitch **22°** (plan: 36°), reach points pushed out 0.022u — all documented as probe repairs | three deviations |
+| Picture questions | "a camera" 2/2, the payoff 2/2 | ok |
+
+The one open thing is the fault, and the builder cannot reach it: the library `camera`'s glass disc (radius 0.72·lr, z 0.0245–0.0275) sits inside the *solid* grey barrel (radius lr, front at z 0.027 in the object's own units), so it is buried by design; the committed close-up shows a correctly seated lens, and no card code can move it. The plan pins the object at 1.8x *and* forbids editing `camera.js`, yet at 1.8x the plan's own probe goal fails ("a telephone"), and at 1.8x/pitch 36° the plan's aim note itself admits the fault fires. That is a plan-level contradiction, not a build slip.
+
+{"decision": "needs_opus", "summary": "Every goal passes (22/22, no snaps, beats on time) but the built scene carries one whole-loop fault the plan claims is clean — the library camera's lens-glass SUNK INTO its own body (gap −0.05u at t+0, t+2.5) — and the plan's pinned numbers cannot satisfy its own probe goal: built exactly at 1.8x (pitch 36°) the vision probe answered 'a telephone' and the aim note itself says the lens fault fires past pitch 34°, so the builder had to deviate (pitch 22°, camera 2.4x, reach points out 0.022u) to make the probe pass, and at 2.4x the buried-glass artifact fires at every pitch. The fix lives only in a file the plan forbids touching.", "fixes": []}
