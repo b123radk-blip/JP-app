@@ -47,7 +47,7 @@ try {
   const cam = await page.evaluate(() => { const { kit } = window.__app.app; return { pos: kit.camera.position.toArray(), target: kit.controls.target.toArray() }; });
   const loop = await page.evaluate((t) => { window.__app.seek(t); return window.__app.app.kit.scene.getObjectByName('vignette')?.userData.inspect?.loop ?? 7; }, end + 0.1);
   const times = arg('--times') ?? arg('--t'), show = times ? list(times).map(Number) : [0.5, Math.round(loop * 5) / 10];
-  const check = []; if (goals.length) { for (let dt = 0; dt < loop - 1e-9; dt += 0.25) check.push(Math.round(dt * 100) / 100); for (const g of goals) if (g.t) check.push(g.t[0], Math.round((g.t[0] + g.t[1]) * 50) / 100, g.t[1]); }
+  const check = []; if (goals.length) { for (let dt = 0; dt < loop - 1e-9; dt += 0.25) check.push(Math.round(dt * 100) / 100); for (const g of goals) if (Array.isArray(g.t) && g.t.length === 2) check.push(g.t[0], Math.round((g.t[0] + g.t[1]) * 50) / 100, g.t[1]); }
   const all = [...new Set([...show, ...check])].sort((a, b) => a - b);
   // a goal's rays, pixels and skin are measured only inside its window (its ends included); printed moments get everything
   const inWin = (g, dt) => !g.t || (dt >= g.t[0] - 1e-6 && dt <= g.t[1] + 1e-6), cliSees = list(arg('--sees')), cliTouch = list(arg('--touches')).length;
