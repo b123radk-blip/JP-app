@@ -1,0 +1,23 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 5.7 min
+
+Task 150 (吹く) is planned, checked and committed. Summary of this session's work:
+
+**The one open failure is fixed** — `she watches the pinwheel turn` now PASSes. Two measured causes, both found by running `plan_check` rather than guessing:
+- the goal measures the pinwheel's **box middle** (y 0.45), while the layout aimed her gaze at the **hub** (y 0.66) → 31° off. Aiming at (0.58, 0.45, 0.06) → **6° off**.
+- facing the learner dead-on, the pinwheel sits 95° to her side and a neck turns at most 70° → 37° off. Body turned 26° toward the pinwheel (`rotation.y = -0.45`) → inside the neck's range.
+- also moved the blockout's hand window to `[3.6, 5.0]`, because a blockout reach eases out over the ramp *from* its window's end (that is why `lowers it again` measured 0u at `[3.6, 5.4]`).
+
+**Final checks**
+- `plan-lint`: `0 errors, 0 warnings`
+- `plan-check`: `## Goals the layout can check: 14 of 14 PASS (6 more only once built)`, reach `0.19u … arm 0.23u; OK`, `no snaps`, `no measured faults at any moment`
+- seat picture read: word, pinwheel and girl all in frame right of the kanji; her raised hand clear at 4.2–5.0 s, leaves at 3.0–5.0 s
+
+**Files (all committed, nothing pushed)**
+- `plans/qwen/qplans/150-fuku/plan.md` — rewritten so every number, name and code line matches the planted-pinwheel design (girl's turn and gaze point, `blades.rotation.z` spin, the 0.015 rad shiver at 12 whole cycles per loop, streaks and leaves pools, timing beats, and the measured reasons for the gaze/turn choices)
+- `plans/qwen/qplans/150-fuku/layout.json`, `goals.json`, `objects.json`
+- `plans/qwen/done/150-plan-fuku.md` — the report (idea, why a child gets it, what could still look unnatural, real last check lines, builder notes)
+
+Commits: `20453393` (rough plan), `72620924` (gaze/reach fixes), `da93667a` (report).
+
+What a person must still check in a headset: the pinwheel object actually reads as a pinwheel at seat size, and the six BUILD goals (four on the object's `blades` part, two probes) once the scene is built.
