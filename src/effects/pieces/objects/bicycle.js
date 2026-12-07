@@ -2,8 +2,9 @@
 // merged solidProp). Parts: two thin black torus tyres (r 0.159 + 0.0135 = 0.65 of the height across) with grey hubs,
 // 8 light-grey spokes each and grey axles; a red diamond frame of thin tubes (chain stay, seat stay, seat tube, down
 // tube, top tube, fork, stem) joining the two hubs, the seat cluster and the head; a grey seat post with a black
-// saddle on top of the back of the frame; a red handlebar arcing across z with two black grips curving back; a dark
-// chainring at the bottom bracket and two cranks with black pedals (near one up-forward, far one down-back).
+// saddle on top of the back of the frame; a red handlebar arcing across z with two black grips curving back; a silver
+// chainring at the bottom bracket with a light chain to the rear cog, and two dark cranks (near one forward-down, far
+// one back-up) each reaching out to its own black pedal.
 import * as THREE from 'three';
 import { solidProp } from '../kit-rig.js';
 import { G } from '../shape-kit.js';
@@ -31,14 +32,28 @@ export default function build(u, opts = {}) {
   tube([HTt, [0.2, 0.458]], 0.009);                                                                // stem up to the bar
   // saddle: a black flattened sphere on the post top
   parts.push([G.sphere(L(0.05), L(-0.135), L(0.505), 0, 1.35, 0.38, 0.75), BLACK]);
-  // handlebar: a red tube arcing across z, ends swept back; two black grips pointing back along x
+  // handlebar: a red tube arcing across z, ends swept back; a thick black grip on each end, overlapping the bar so no
+  // grip floats beside it
   parts.push([G.tube([[0.18, 0.455, -0.115], [0.192, 0.462, -0.06], [0.203, 0.46, 0], [0.192, 0.462, 0.06], [0.18, 0.455, 0.115]]
-    .map(([x, y, z]) => [L(x), L(y), L(z)]), L(0.01))]);
-  for (const s of [1, -1]) parts.push([G.cyl(L(0.014), L(0.014), L(0.055), L(0.163), L(0.452), L(s * 0.118), 0, 0, Math.PI / 2, 10), BLACK]);
-  // drivetrain: chainring disc at the bottom bracket, two cranks, two black pedals
-  parts.push([G.cyl(L(0.05), L(0.05), L(0.008), L(BB[0]), L(BB[1]), L(0.078), Math.PI / 2, 0, 0, 14), DARK]);
-  tube([BB, [0.095, 0.21]], 0.009, DARK); tube([BB, [-0.055, 0.10]], 0.009, DARK);
-  parts.push([G.box(L(0.05), L(0.014), L(0.03), L(0.095), L(0.218), L(0.112)), BLACK]);
-  parts.push([G.box(L(0.05), L(0.014), L(0.03), L(-0.055), L(0.092), L(-0.112)), BLACK]);
+    .map(([x, y, z]) => [L(x), L(y), L(z)]), L(0.012))]);
+  for (const s of [1, -1]) parts.push([G.capsule(L(0.012), L(0.04), L(0.16), L(0.455), L(s * 0.112), Math.PI / 2), BLACK]);
+  // drivetrain, drawn the way a picture book does it: a silver chainring on the near side, a light chain running back to
+  // a small cog on the rear hub, then one dark crank arm on each side reaching out (in z) to its own black pedal, so no
+  // pedal is ever a floating rectangle: near one forward and low, far one back and high
+  const CZ = 0.085;
+  const rod = (p, q, z, r, c, seg = 8) => {                                    // a straight bar from [x, y] to [q x, q y]
+    const dx = q[0] - p[0], dy = q[1] - p[1];
+    parts.push([G.cyl(L(r), L(r), L(Math.hypot(dx, dy)), L((p[0] + q[0]) / 2), L((p[1] + q[1]) / 2), z,
+      0, 0, Math.atan2(-dx, dy), seg), c]);
+  };
+  parts.push([G.cyl(L(0.013), L(0.013), L(0.25), L(BB[0]), L(BB[1]), 0, Math.PI / 2, 0, 0, 10), GREY]);        // the axle
+  parts.push([G.cyl(L(0.042), L(0.042), L(0.01), L(BB[0]), L(BB[1]), L(CZ), Math.PI / 2, 0, 0, 16), SPOKE]);   // chainring
+  parts.push([G.cyl(L(0.026), L(0.026), L(0.008), L(R[0]), L(R[1]), L(CZ), Math.PI / 2, 0, 0, 12), SPOKE]);    // rear cog
+  rod([BB[0], BB[1] + 0.042], [R[0], R[1] + 0.026], L(CZ), 0.005, SPOKE, 6);   // the chain: top and bottom run
+  rod([BB[0] - 0.01, BB[1] - 0.041], [R[0], R[1] - 0.026], L(CZ), 0.005, SPOKE, 6);
+  rod(BB, [0.02, 0.068], L(0.105), 0.011, SPOKE);                             // the two crank arms, one down, one up
+  rod(BB, [0.02, 0.242], L(-0.105), 0.011, SPOKE);
+  parts.push([G.box(L(0.06), L(0.016), L(0.03), L(0.024), L(0.06), L(0.13)), BLACK]);
+  parts.push([G.box(L(0.06), L(0.016), L(0.03), L(0.024), L(0.25), L(-0.13)), BLACK]);
   return solidProp(parts);
 }
