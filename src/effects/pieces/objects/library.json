@@ -504,5 +504,19 @@
    0.5
   ],
   "k": 1
+ },
+ "car": {
+  "what": "a small family car seen from the side, front toward +x",
+  "size": [
+   2.226,
+   0.795,
+   0.954
+  ],
+  "real": [
+   4.2,
+   1.5,
+   1.8
+  ],
+  "k": 1
  }
 }
