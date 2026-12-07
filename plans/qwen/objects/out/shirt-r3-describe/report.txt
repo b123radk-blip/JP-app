@@ -1,0 +1,9 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "flat blue T-shirt plaque with a white stripe")
+  seen: torso: flat medium-blue panel with a round neck notch cut at the top
+  seen: sleeves: two short stubs angled down from the shoulders, each tipped with a dark navy cuff band
+  seen: chest band: raised white/light-grey horizontal bar across the middle, standing proud of the surface
+  seen: hem: dark navy strip along the bottom edge, slightly raised like a lip
+  seen: side profile: extremely thin, slab-like, white bar protruding at mid-height
+  odd: the object is a rigid flat plate, not a soft garment
+  odd: the white stripe is a 3D raised bar rather than a print
+  odd: no collar volume, seams, or arm openings anywhere
