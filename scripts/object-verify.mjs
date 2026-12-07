@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { checkPair, probeCamera } from './lib/object-review-io.mjs';
+import { briefWords, briefOfTask } from './lib/brief-words.mjs';
 
 function verify(path) {
   const text = readFileSync(path, 'utf8');
@@ -29,6 +30,9 @@ function verify(path) {
   for (const p of probes) probeCamera(p, yaw, opts);
   if (value('StateCheck') && (!opts || !checkPair(spec, probes)))
     throw Error('Supply five state bounds and matching plain/no and opts/yes probes at the card view.');
+  const words = briefWords(briefOfTask(text));
+  for (const w of words) console.log(`${w.level === 'error' ? 'BRIEF ERROR' : 'BRIEF WARN'}: ${w.msg}\n    -> ${w.fix}`);
+  if (process.argv.includes('--lint') && words.some((w) => w.level === 'error')) throw Error('The brief has words a literal builder cannot build (BRIEF ERROR lines above): say shapes and numbers.');
   if (process.argv.includes('--lint')) { console.log('Contract OK'); return 0; }
 
   const common = ['scripts/object-check.mjs', name, '--card', card, '--yaw', String(yaw),

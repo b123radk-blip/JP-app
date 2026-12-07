@@ -102,7 +102,42 @@ function runPi(name, round, prompt, ms, M) {
   // the JP-app skills (scripts/pi/skills/*/SKILL.md): pi lists them by name and Qwen reads one when its job comes up
   const skills = existsSync('scripts/pi/skills') && !extra.some((a) => a.includes('pi/skills')) ? ['--skill', 'scripts/pi/skills'] : [];
   const args = [...extra, ...tools, ...skills, '--session-dir', sd, '-p', '@.cache/qwen-prompt.md', 'Go.'];
-  return run(process.env.PI_CMD || 'pi', args, { ms }).then((r) => ({ ...r, sd, args: args.slice(0, -5) }));
+  // the loop breaker: while pi runs, read its session; the same check failing the same way 4 times in a row, or a crash
+  // in our own code twice, ends the round at once (it was going nowhere), not 30 minutes later
+  let stuck = null;
+  const watch = setInterval(() => { try { stuck = stuck ?? stuckIn(sd); if (stuck && child) { log(`${name}: ${stuck.why}: stopping this round`); kill(child); } } catch {} }, 20000);
+  return run(process.env.PI_CMD || 'pi', args, { ms }).then((r) => {
+    clearInterval(watch); if (!stuck) { try { stuck = stuckIn(sd); } catch {} }
+    const again = !!stuck && STUCK.get(name) === stuck.sig; if (stuck) STUCK.set(name, stuck.sig);
+    return { ...r, sd, args: args.slice(0, -5), stuck: stuck?.why ?? null, stuckLines: stuck?.lines ?? [], stuckAgain: again };
+  });
+}
+const STUCK = new Map();
+const CHECK_TOOLS = /^(check_goals|plan_check|plan_lint|motion|seat|review_numbers|kit_try)$/i, CHECK_CMD = /scripts[\\/](inspect|plan-check|plan-lint|object-verify|object-check|motion|seat|qtool|probe)\.mjs/;
+// a tool result that is a check: its FAIL / ERROR / SHAPE lines are its signature
+function stuckIn(sd) {
+  if (!existsSync(sd)) return null;
+  const f = readdirSync(sd).filter((x) => x.endsWith('.jsonl')).sort().at(-1); if (!f) return null;
+  const sigs = [], calls = {};
+  for (const l of readFileSync(`${sd}/${f}`, 'utf8').split(/\r?\n/)) {
+    let r; try { r = JSON.parse(l); } catch { continue; }
+    const m = r?.message;
+    if (m?.role === 'assistant') for (const c of m.content ?? []) if (c?.type === 'toolCall') calls[c.id] = c;
+    if (m?.role !== 'toolResult') continue;
+    // only results of checks count (a file read that shows an old report's FAIL lines is not a check)
+    const call = calls[m.toolCallId] ?? {}, tool = call.name ?? m.toolName ?? '', cmd = String(call.arguments?.command ?? '');
+    if (!(CHECK_TOOLS.test(tool) || (/^bash$/i.test(tool) && CHECK_CMD.test(cmd)))) continue;
+    const text = typeof m.content === 'string' ? m.content : (m.content ?? []).map((c) => c.text ?? '').join('\n');
+    const tc = toolCrash(text);
+    if (tc) { sigs.push({ sig: `crash ${tc}`, lines: [tc], crash: true }); continue; }
+    const lines = text.split(/\r?\n/).filter((x) => /^\s*(FAIL|ERROR|SHAPE|BRIEF ERROR)\b/.test(x)).map((x) => x.trim());
+    if (lines.length) sigs.push({ sig: lines.sort().join('\n'), lines }); else if (/^\s*PASS\b|## Goals|Contract OK|VERIFY COMPLETE/m.test(text)) sigs.push({ sig: 'pass', lines: [] });
+  }
+  const last = sigs.at(-1); if (!last || last.sig === 'pass') return null;
+  const run = sigs.slice().reverse().findIndex((x) => x.sig !== last.sig), same = run < 0 ? sigs.length : run;
+  if (last.crash && same >= 2) return { sig: last.sig, lines: last.lines, why: `the same crash in our code twice (${last.lines[0].slice(0, 160)})` };
+  if (!last.crash && same >= 4) return { sig: last.sig, lines: last.lines, why: `the same ${last.lines.length} failing line${last.lines.length > 1 ? 's' : ''} ${same} checks in a row (${last.lines[0].slice(0, 160)})` };
+  return null;
 }
 const skillsFor = (plan) => { const m = plan.match(/^Skills:\s*(.+)$/m); return m ? ` Before you start, read the SKILL.md of each skill the plan names (${m[1].trim()}); read any other listed skill when its job comes up.` : ' Read a listed skill (scripts/pi/skills) when its job comes up.'; };
 const firstPrompt = (name, plan = '') => `Read plans/qwen/README.md (your standing rules), plans/qwen/CHEATSHEET.md (how to build a scene and use your tools check_goals, measure, try_value, motion, seat and review_numbers: numbers instead of pictures), your skill animate-beats (every scene moves: it says how to turn the plan's beats into code and keep the loop smooth) and then the plan plans/qwen/queue/${name}, and do exactly what the plan says.${skillsFor(plan)} Before your report, run the motion tool and check every beat of the plan against its timeline, and the seat tool for what the learner sees (skill read-from-the-seat). Finish with your report in plans/qwen/done/${name}, committed, as the rules say. Do not push.\n`;
@@ -231,6 +266,8 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
     if (Date.now() - t0 > PLAN) { outcome = `NOT DONE: the task's ${mins(PLAN)} min are used`; break; }
     say(`## Round ${round}: Qwen ${round === 1 ? 'makes' : 'fixes'} the ${obj}`);
     const r = await runPi(name, round, round === 1 ? objectPrompt(name, obj, check, Math.round(M.first / 60000)) : objectFixPrompt(name, obj, check, why), round === 1 ? M.first : M.later, M);
+    if (r.stuck) say(`Watcher: stopped Qwen's round early: ${r.stuck}`);
+    if (r.stuckAgain) { outcome = `NOT DONE: stuck twice on the same thing: ${r.stuckLines.join(' / ').slice(0, 300)}`; break; }
     // the server went away: undo only this round (earlier rounds' work stays; the whole task restarts from round 1 later)
     if (r.code !== 0 && r.ms < 3 * 60000 && /ECONNREFUSED|ECONNRESET|Connection error|fetch failed|ENOTFOUND/i.test(r.out)) { try { git(`reset -q --hard ${round === 1 ? base : roundBase}`); } catch {} return SERVER_DOWN; }
     mkdirSync(L, { recursive: true }); mkdirSync(D, { recursive: true });
@@ -326,6 +363,7 @@ model that sees only the picture and asks what it is, and yes/no questions about
 async function planTask(name, plan, M, t0, base, rec, say) {
   say('## Qwen plans');
   let r = await runPi(name, 1, planTaskPrompt(name, Math.round(M.first / 60000)), M.first, M);
+  if (r.stuck) say(`Watcher: stopped Qwen's round early: ${r.stuck}`);
   if (r.code !== 0 && r.ms < 3 * 60000 && /ECONNREFUSED|ECONNRESET|Connection error|fetch failed|ENOTFOUND/i.test(r.out)) { try { git(`reset -q --hard ${base}`); } catch {} return SERVER_DOWN; }
   mkdirSync(L, { recursive: true }); mkdirSync(D, { recursive: true }); mkdirSync(LOOP, { recursive: true });
   const status = r.timedOut ? 'timed out' : r.code ?? r.signal ?? r.error;
@@ -381,6 +419,7 @@ async function planTask(name, plan, M, t0, base, rec, say) {
     const all = [...missing.map((m) => `output ${m}: write it (round 1 ran out of time; read what you already wrote and finish, don't start over)`), ...probs, ...faults];
     say(`## Round 2: Qwen fixes ${all.length} problem${all.length > 1 ? 's' : ''}`);
     r = await runPi(name, 2, planFixPrompt(name, all.join("\n")), M.first, M);
+    if (r.stuck) say(`Watcher: stopped Qwen's round early: ${r.stuck}`);
     rec.push(`pi round 2 (${M.name}): ${r.timedOut ? 'timed out' : r.code ?? r.signal ?? r.error} after ${mins(r.ms)} min.`);
     commitLeftovers(`Qwen (${M.name}): ${name}: planning round 2 and anything left uncommitted`);
     const g2 = guard(name, base); if (g2) say(`Watcher: ${g2}.`);
@@ -659,6 +698,8 @@ async function doPlan(name) {
     if (Date.now() - t0 > PLAN) { outcome = `NOT DONE: the plan's ${mins(PLAN)} min are used`; break; }
     say(`## Round ${round}: Qwen ${round === 1 ? 'builds' : 'fixes'}`);
     ran++; const r = await runPi(name, round, round === 1 ? firstPrompt(name, plan) : fixPrompt(name, round, why, plan), Math.min(round === 1 ? M.first : M.later, PLAN - (Date.now() - t0)), M);
+    if (r.stuck) say(`Watcher: stopped Qwen's round early: ${r.stuck}`);
+    if (r.stuckAgain) { outcome = `NEEDS OPUS: stuck twice on the same thing: ${r.stuckLines.join(' / ').slice(0, 300)}`; say(`Watcher: ${outcome}`); push(name, rec); break; }
     // the model's server isn't running (pi can't connect): no round, no report; the plan stays queued for the next pass
     if (r.code !== 0 && r.ms < 3 * 60000 && /ECONNREFUSED|ECONNRESET|Connection error|fetch failed|ENOTFOUND/i.test(r.out)) {
       const m = r.out.match(/[^\n]*(ECONNREFUSED|ECONNRESET|Connection error|fetch failed|ENOTFOUND)[^\n]*/i)?.[0].trim();

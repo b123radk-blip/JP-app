@@ -139,3 +139,12 @@ any unclear item, a question it would answer differently from the probe file, or
 `Task: readback` with `Brief: <task file>` lines reads a whole batch back before it is built (nothing is built; report
 in plans/qwen/done/); an object task with `Readback: on` reads itself back first and stops as NOT DONE "brief unclear"
 before any building. Task 135 calibrates it on 6 briefs that went wrong and 6 that went right.
+
+## Literal briefs and the loop breaker (2026-12-07)
+- `scripts/lib/brief-words.mjs`: object briefs (task files via `object-verify --lint`, plans' objects.json via
+  plan-lint) ERROR on feeling words ("soft", "drooping", "realistic") and on a drawn creature or scene on an object;
+  WARN on a must-have part with no shape word or no number. Write every part as a shape, a size and a place.
+- Loop breaker (qwen-watch runPi): while pi runs, the watcher reads its session; the same check (check tools or a
+  scripts/*.mjs checker) failing with the same lines 4 times in a row, or the same crash in our code twice, ends the
+  round at once. Stuck twice on the same lines in one task: the task stops (NEEDS OPUS / NOT DONE) instead of a third
+  try.
