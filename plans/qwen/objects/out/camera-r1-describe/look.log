@@ -1,0 +1,20 @@
+Here's what I see:
+
+1. **First glance:** A small toy-like vintage camera — a dark rounded box with a light silver top strip, a round lens, and a red button.
+
+2. **Parts:**
+   - **Body:** A wide, rounded rectangle, very dark (black / dark charcoal), with soft rounded corners and edges. It's the main mass, visible in every view.
+   - **Top strip:** A light grey / silver horizontal band across the upper front of the body, wrapping the top edge.
+   - **Lens:** A circular assembly in the middle of the front face: an outer light-grey / silver ring (slightly conical, protruding), inside it a medium blue-grey ring, and a dark navy-blue centre with a small white square highlight near its upper left. From the side and above views the lens barrel clearly sticks out from the front of the body.
+   - **Red button:** A small red cylindrical knob on the top-right of the body (front view right, mirrored on the back view) — looks like a shutter button.
+   - **Dark block on top:** A black rectangular box sitting on the top-left of the body, taller than the body's top edge — it resembles a viewfinder hump or a film advance.
+   - **Back:** A plain flat dark panel with a faintly rounded border, no details at all except the red button peeking over the top edge.
+   - **Side:** A narrow dark slab with rounded edges; the light-grey lens barrel is seen protruding forward, and a thin pale sliver (edge of the top strip) is visible at the front.
+
+3. **Odd / surprising:**
+   - The back is completely featureless — no screen, no dials, nothing a real camera back would have.
+   - The "viewfinder" block on top is just a plain box with no lens or opening facing the learner.
+   - The red button is tiny and simple, more like a toy's push button than a detailed shutter release.
+   - Everything is chunky and rounded, like a stylized game prop rather than a real camera.
+
+{"looks": "a chunky stylized vintage camera", "parts": ["body: wide rounded dark charcoal box, main mass in all views", "top strip: light grey/silver band across the upper front", "lens: protruding circular barrel, silver outer ring, blue-grey inner ring, dark navy centre with a small white highlight", "red button: small red cylinder on top-right of the body, like a shutter button", "viewfinder block: plain black box sitting on the top-left of the body", "back: flat featureless dark panel with rounded border", "side: narrow rounded dark slab with the pale lens barrel sticking out the front"], "odd": ["back has no screen, dials or details at all", "the top viewfinder block is a plain box with no opening or lens", "red button is a simple knob, toy-like rather than a detailed shutter", "overall very rounded and chunky, more like a game prop than a real camera"]}

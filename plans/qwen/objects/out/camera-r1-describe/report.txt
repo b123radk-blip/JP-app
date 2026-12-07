@@ -1,0 +1,12 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a chunky stylized vintage camera")
+  seen: body: wide rounded dark charcoal box, main mass in all views
+  seen: top strip: light grey/silver band across the upper front
+  seen: lens: protruding circular barrel, silver outer ring, blue-grey inner ring, dark navy centre with a small white highlight
+  seen: red button: small red cylinder on top-right of the body, like a shutter button
+  seen: viewfinder block: plain black box sitting on the top-left of the body
+  seen: back: flat featureless dark panel with rounded border
+  seen: side: narrow rounded dark slab with the pale lens barrel sticking out the front
+  odd: back has no screen, dials or details at all
+  odd: the top viewfinder block is a plain box with no opening or lens
+  odd: red button is a simple knob, toy-like rather than a detailed shutter
+  odd: overall very rounded and chunky, more like a game prop than a real camera
