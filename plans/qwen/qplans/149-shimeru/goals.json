@@ -1,0 +1,22 @@
+[
+ {"goal": "the parcel shows big", "big": "parcel", "min": 12},
+ {"goal": "the learner sees the woman", "visible": "gal2", "min": 85},
+ {"goal": "the learner sees the parcel", "visible": "parcel", "min": 60},
+ {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95},
+ {"goal": "her right hand holds the far ribbon tail", "touches": "parcel", "by": "gal2 right hand", "within": 0.015, "t": [1.35, 3.0]},
+ {"goal": "her right hand is back on the tail for the testing tug", "touches": "parcel", "by": "gal2 right hand", "within": 0.015, "t": [4.0, 5.15]},
+ {"goal": "her left hand holds the near ribbon tail", "touches": "parcel", "by": "gal2 left hand", "within": 0.015, "t": [1.35, 3.0]},
+ {"goal": "her left hand is back on the tail for the testing tug", "touches": "parcel", "by": "gal2 left hand", "within": 0.015, "t": [4.0, 5.15]},
+ {"goal": "she pulls the far tail away from herself", "moves": "gal2 right hand", "dir": "away", "min": 0.03, "t": [1.3, 1.7]},
+ {"goal": "she pulls the near tail toward herself", "moves": "gal2 left hand", "dir": "toward", "min": 0.03, "t": [1.3, 1.7]},
+ {"goal": "the first pull comes back", "moves": "gal2 right hand", "dir": "toward", "min": 0.03, "t": [1.7, 2.1]},
+ {"goal": "the second pull is a little bigger", "moves": "gal2 right hand", "dir": "away", "min": 0.035, "t": [2.1, 2.5]},
+ {"goal": "the last pull is the big one", "moves": "gal2 right hand", "dir": "away", "min": 0.04, "t": [2.9, 3.3]},
+ {"goal": "she gives the knot one testing tug", "moves": "gal2 right hand", "dir": "away", "min": 0.015, "t": [4.4, 4.8]},
+ {"goal": "the knot is pulled down tight", "moves": "knot", "dir": "down", "min": 0.01, "t": [2.9, 3.3]},
+ {"goal": "the knot stays tight afterwards", "still": "knot", "max": 0.005, "t": [3.4, 6.4]},
+ {"goal": "she watches her hands tie the knot", "looks": "gal2", "at": "parcel", "t": [1.0, 6.2], "max": 45},
+ {"goal": "nothing passes through the woman", "clear": "gal2"},
+ {"goal": "what is on the desk", "probe": "What is on the desk?", "choices": ["a parcel wrapped with a red ribbon", "a loaf of bread", "a bar of soap", "a brick", "a toy car"], "answer": "a parcel wrapped with a red ribbon", "t": 2.0},
+ {"goal": "what changes from picture 1 to picture 3", "probe": "What changes from picture 1 to picture 3?", "choices": ["the red knot on top of the parcel is pulled tight and sparkles", "the parcel sinks into the desk", "the desk tips over", "the woman puts the parcel in her bag", "the ribbon turns into a rope"], "answer": "the red knot on top of the parcel is pulled tight and sparkles", "t": [0.5, 2.0, 3.5]}
+]
