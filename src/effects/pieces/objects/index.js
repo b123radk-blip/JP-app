@@ -30,3 +30,4 @@ import obj_teacup2 from './teacup2.js'; OBJECTS['teacup2'] = obj_teacup2;
 import obj_bag2 from './bag2.js'; OBJECTS['bag2'] = obj_bag2;
 import obj_teacup3 from './teacup3.js'; OBJECTS['teacup3'] = obj_teacup3;
 import obj_bag3 from './bag3.js'; OBJECTS['bag3'] = obj_bag3;
+import obj_cooking_pot from './cooking-pot.js'; OBJECTS['cooking-pot'] = obj_cooking_pot;
