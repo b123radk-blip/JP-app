@@ -1,0 +1,8 @@
+Judging the description against the brief:
+
+- **First glance:** "A grey A-frame stepladder with orange steps" — this matches the brief's What exactly (open folding step ladder, side view, V-shape, orange steps). Not a `wrong`.
+- **Two front rails + two back rails meeting at the top:** explicitly described ("four thin light-grey bars angled into an A-frame, meeting at the top"). Colors are named in the brief and match anyway.
+- **Four steps + top cap:** the description says "five thick orange horizontal slats ... plus a smaller orange top platform." That reads as 5 rungs plus the cap, one step more than the brief's four evenly-spaced steps. A child would not count five slats at a glance, and the count is the only difference — the steps exist, are orange, horizontal, and stacked up the front. Not a clear at-a-glance mismatch.
+- **Oddities** (steps staggered and jutting past the rails, thick-vs-thin proportions, floating top platform): these are quality/fit issues, not missing, extra, or a wrong overall object. A real ladder's steps do span the rails, but the first-glance identity is still "stepladder with orange steps," so none of these belong in the three lists.
+
+{"missing": [], "extra": [], "wrong": []}

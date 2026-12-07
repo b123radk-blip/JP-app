@@ -1,0 +1,8 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "A grey A-frame stepladder with orange steps")
+  seen: side rails: four thin light-grey bars angled into an A-frame, meeting at the top
+  seen: steps: five thick orange horizontal slats stacked up the front, plus a smaller orange top platform
+  seen: feet: small dark grey/black caps at the bottom of each leg
+  seen: apex: the rails converge to a point/hinge at the top, visible in side view
+  odd: in the side view the orange steps are staggered and jut out past the rails instead of spanning them
+  odd: very tall and narrow proportions; steps disproportionately thick versus the thin legs
+  odd: the small top piece appears to float with a gap above the frame
