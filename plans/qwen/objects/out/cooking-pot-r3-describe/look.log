@@ -1,16 +1,19 @@
-1. **At first glance:** a small cooking pot or saucepan with a lid — a grey cylinder with a lid and dark handles on the sides.
+This is a sheet of the same object shown from five angles (labelled "as the card shows it", "three-quarter", "side", "back", "from above") against a blue background.
 
-2. **Every part:**
-- **Body:** a straight-sided cylinder, light grey, slightly glossy. A darker grey/black band rings the very bottom, like a base or trivet strip.
-- **Lid:** a flat-ish pale grey disc sitting on top with a small raised rim; it slightly overhangs the body (a visible lip in the side view).
-- **Knob:** a dark grey/black sphere on the centre of the lid.
-- **Handles:** two dark grey/black loop (ring) handles, one on each side. Each looks like a closed oval loop sticking out sideways — in the side view the near handle reads as a dark blob/crescent, and in the back view the far one looks like a small ring "C" shape.
-- **From above:** the lid is a near-perfect circle with the black knob centred; the two handles project as dark wing-like loops on opposite sides; the body is a clean cylinder.
+**1. First glance:** A cooking pot — a lidded stock pot, viewed from all around.
 
-3. **Oddities:**
-- The handles are simple closed rings rather than D-shaped pot handles with a gap — they look like earrings on the pot.
-- The "back" view shows an asymmetric handle shape (open C/ring) that doesn't match the closed loop seen in the front — the same handle reads differently from different angles.
-- The knob is a plain sphere, quite large and glossy-black, more like a doorknob than a lid knob.
-- The black bottom band is very prominent and dark, like a separate rubber foot, not typical of a plain stock pot.
+**2. Parts, as they look:**
+- **Body:** a wide, short cylinder, light-to-medium grey, with a slightly rounded top shoulder; a distinctly darker charcoal band rings the very bottom like a base.
+- **Lid:** a shallow white/off-white disc sitting on top, slightly domed, overlapping the body's rim with a small lip edge.
+- **Lid knob:** a glossy black sphere sitting centred on top of the lid, clearly catching a highlight — it looks like a ball rather than a moulded handle.
+- **Handles:** two black loop handles on opposite sides of the body near the top. They look like torus (doughnut / ring) shapes lying nearly horizontal, so from "as the card shows it" the left one reads as a small ring and the right one as a larger open loop; both look like flattened rings rather than D-shaped pot handles.
+- **From above:** the round white lid dominates, the knob a small dark dot at its centre, and the two black loop handles stick out to the upper-left and lower-right at roughly 45°, looking like two handles on a tilted round dish.
+- The lighting is simple and stylised (soft highlights, no texture, cartoon-clean surfaces).
 
-{"looks": "a grey cooking pot with a lid and dark ring handles", "parts": ["body: light grey cylinder with a dark grey band around its base", "lid: pale grey disc with a raised rim, sitting on top and slightly overhanging", "knob: dark grey/black sphere at the centre of the lid", "handles: two dark grey/black closed ring (oval loop) handles sticking out on opposite sides"], "odd": ["handles are closed rings, not typical D-shaped pot handles", "one handle looks like an open C/ring in the back view while a closed loop elsewhere — same object reads differently per angle", "the black base band is unusually dark and prominent", "the knob is a plain glossy sphere, larger and shinier than a normal lid knob"]}
+**3. Odd things:**
+- The handles are closed rings floating against the pot's side rather than handles with a grip gap; they appear to attach to the body only at a point and look more like earrings than pot handles.
+- The two handles look different in size/shape between views (small ring vs big loop) even though the back view shows both as similar loops — likely a perspective quirk rather than a real asymmetry.
+- The knob is a perfect glossy sphere, more like a ball balanced on the lid than a lid handle.
+- No spout, no rim lip details, no utensil — it's a very bare, generic pot.
+
+{"looks": "a grey cooking pot with a white lid seen from five angles", "parts": ["body: wide short grey cylinder with a darker charcoal band at the bottom", "lid: shallow slightly domed white disc sitting on the rim", "knob: glossy black sphere centred on the lid", "handles: two black ring/loop (torus-like) shapes on opposite sides near the top", "base: dark grey ring around the bottom edge"], "odd": ["handles are closed doughnut-shaped loops pressed flat against the body instead of grip-shaped handles", "the two side handles look differently sized between views (one reads as a small ring, the other as a large loop)", "the lid knob is a perfect glossy sphere like a ball, not a moulded handle"]}

@@ -8,15 +8,15 @@ THE BRIEF (what the object must be):
 
 
 WHAT SOMEONE WHO NEVER SAW THE BRIEF DESCRIBED, looking at pictures of it:
-- at first glance: a grey cooking pot with a lid and dark ring handles
-- part: body: light grey cylinder with a dark grey band around its base
-- part: lid: pale grey disc with a raised rim, sitting on top and slightly overhanging
-- part: knob: dark grey/black sphere at the centre of the lid
-- part: handles: two dark grey/black closed ring (oval loop) handles sticking out on opposite sides
-- odd: handles are closed rings, not typical D-shaped pot handles
-- odd: one handle looks like an open C/ring in the back view while a closed loop elsewhere — same object reads differently per angle
-- odd: the black base band is unusually dark and prominent
-- odd: the knob is a plain glossy sphere, larger and shinier than a normal lid knob
+- at first glance: a grey cooking pot with a white lid seen from five angles
+- part: body: wide short grey cylinder with a darker charcoal band at the bottom
+- part: lid: shallow slightly domed white disc sitting on the rim
+- part: knob: glossy black sphere centred on the lid
+- part: handles: two black ring/loop (torus-like) shapes on opposite sides near the top
+- part: base: dark grey ring around the bottom edge
+- odd: handles are closed doughnut-shaped loops pressed flat against the body instead of grip-shaped handles
+- odd: the two side handles look differently sized between views (one reads as a small ring, the other as a large loop)
+- odd: the lid knob is a perfect glossy sphere like a ball, not a moulded handle
 
 List only clear mismatches a child would notice at a glance:
 - "missing": a must-have part the description does not mention at all (wording may differ; a simple cartoon version counts).

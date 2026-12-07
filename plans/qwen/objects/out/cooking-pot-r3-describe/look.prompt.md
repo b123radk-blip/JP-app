@@ -1,4 +1,4 @@
-Open the picture .cache/probe-anon/img-f612d2310d64.png with your read tool. Use no other tool and read no other file.
+Open the picture .cache/probe-anon/img-1a3522189f0e.png with your read tool. Use no other tool and read no other file.
 It shows ONE object from five angles (the labels say which). Nobody has told you what it is meant to be: describe only
 what is really there, as if to someone who cannot see it.
 1. What it looks like at first glance (a few words).
