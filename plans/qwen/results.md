@@ -182,3 +182,4 @@ hard one. Videos: project files qwen-loop/qwen4/*-27b-xhigh-high.mp4.
 | 2026-12-07 07:11 | 138b-dekakeru-build | basalt | APPROVED by local basalt | 21/21 | 1 | 13.0 | 0 |
 | 2026-12-07 07:20 | 139b-sanpo-build | basalt | APPROVED by local basalt | 23/23 | 1 | 8.9 | 0 |
 | 2026-12-07 07:52 | 140b-wasureru-build | basalt | APPROVED by local basalt | 29/29 | 2 | 32.0 | 0 |
+| 2026-12-07 08:07 | 137b-nugu-build | basalt | APPROVED by local basalt | 23/23 | 2 | 13.6 | 0 |

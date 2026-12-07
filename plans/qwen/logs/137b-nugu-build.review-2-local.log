@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+All numbers check out against the rubric table:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Loop wrong anywhere? | 21 of 21 PASS; whole-loop scan (0-6.5 every 0.5 s): no measured faults | pass |
+| Beats on time? | hand up t+0.7-1.1 (plan: grip on by 1.1); hat off + left 0.1/up 0.07 in 1.4-1.8 (payoff 1.8); down to fan height by 2.6; four fan strokes 0.04 L/R at 2.3-3.9; hand back up 3.67-4.3, hat up 3.6-4.67; down 0.12 in 4.3-4.7; seated 4.83-5.27; hand drops 4.7-5.8; still to 7 | pass, all in direction |
+| Snaps / loop closes | none, through the wrap | pass |
+| Key thing big enough? | hat 26-32% of kanji height, 9-11% box area (held-prop bars: ≥20% height, ≥4% area) | pass |
+| Hidden? | guy2 97%, kanji 100%, eyes 74-76% (≥60) | pass |
+| Worn/held right? | fits 100%, 0.01u off-centre; hand touching brim 142-176/475 points while fanning; grip radius 0.02u with palm against the brim | pass |
+| Plan numbers kept? | y +0.02 (measured wear seat), fan keys 0.04 out (moved to clear UpperArmR, the plan authorises moving out), wear sink 0.04 (fixes t+1.5 sunk) — all in the report with measured reasons | pass |
+| Code slips | 0 errors 0 warnings; catalog +1 matches the merged mesh (`check-piece-costs` 0 mismatches) | pass |
+
+The two round-1 faults are gone with measured fixes, the pre-declared `clear` fault (UpperArmR through the brim disc) is fixed by moving the fan 0.04 out — exactly the plan's own remedy — and the offset window, fan-stroke goals, `touches` and `face shows` all still hold. The plan's Code-vs-Timing hand contradiction was resolved in favour of the plan's grip numbers, with alternatives measured and rejected. The header's OBJECTS-library line is superseded by the plan's lint note (kit shapes, object task separate), which the builder followed. Probes answered correctly both times. No question left that a picture would answer.
+
+{"decision": "approve", "summary": "All 23 checks pass with no snaps, no whole-loop faults, and every beat on time: the hat lifts off (left 0.1, up 0.07 at the 1.8 payoff), fans twice at 0.04 strokes with the palm touching the brim, and settles back on with fits 100%. The two round-1 faults are fixed with measured numbers (wear sink 0.04, fan keys 0.04 out, exactly the plan's own remedy), and every deviation from the plan is documented in the report with measurements.", "fixes": []}
