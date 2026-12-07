@@ -1,0 +1,19 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.7 min
+
+Done. Summary of the task:
+
+**Built:** `src/effects/pieces/objects/polish-cloth.js` — a soft cleaning cloth folded into a round pad (1 draw call, 5244 triangles):
+- pale-yellow cushion pad (`#f0d878`), wider than tall, with a darker underside ellipsoid (`#c9a13f`, 23% of card-view pixels)
+- four cloth tongues drooping over the four sides, **vertex-tapered** so the tips read as soft points, never box edges
+- one raised wavy fold crease across the top (`#d9b44e`) + two thin soft wrinkles (`#e5c660`)
+
+**Defects found and fixed with measured before/after:**
+1. Tongue outlines written without `L()` — at this card's stage `u` = 0.3 they ignored the scale: length 0.226u → 0.068u, height 0.071u → 0.028u (targets 0.069/0.026); this also fixed the colour FAIL (2 → 3 colours, second 3.4% → 23.3%).
+2. Side view showed the tongues as chunky blocks → added the taper (width 1 → 0.4/0.55 at tips), narrowed and pointed the flaps.
+
+**Final check:** `VERIFY COMPLETE: geometry passed` — all 8 lines PASS, bottom rests at y 0.002u, 68 px wide at the seat. Opened the final five views: reads as cloth from the card view and every other angle.
+
+**Committed** (not pushed): `0c6caa29` (object) and `bcafb531` (report at `plans/qwen/done/130b-migaku-build-obj-polish-cloth.md`).
+
+One note for the scene builder (in the report): the object rests on its drooping tips at y 0.002u — place it on the ground like any other prop.
