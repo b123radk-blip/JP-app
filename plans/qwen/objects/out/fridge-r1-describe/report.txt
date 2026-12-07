@@ -1,0 +1,10 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a tall white two-door refrigerator on a dark base")
+  seen: body: tall white rectangular box, two doors split by a horizontal seam about a quarter down from the top (freezer above)
+  seen: handles/seam lines: thin angled vertical lines along the right edge of each door on the front
+  seen: base: short dark grey plinth strip around the bottom, slightly recessed
+  seen: top: plain flat white surface
+  seen: side and back: flat featureless white panels (back has one faint vertical line near one edge)
+  odd: the 'from above' view shows the fridge tilted at an angle rather than a true top-down view
+  odd: the back is almost completely blank with no vents, hinges or compressor
+  odd: handles are only drawn lines, never protruding geometry
+  odd: front and back are nearly identical white, hard to distinguish

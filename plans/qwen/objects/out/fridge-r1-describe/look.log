@@ -1,0 +1,16 @@
+**1. First glance:** A tall, white, two-door refrigerator (freezer on top), seen from five angles against a dark blue background.
+
+**2. Parts, view by view:**
+- **Front ("as the card shows it"):** A tall rectangular box, white/very light grey, taller than it is wide (roughly 3:1). The upper quarter is a separate door (the freezer) divided from the longer lower door by a horizontal seam. On the right edge of each door there is a thin, slightly angled vertical line — it reads as a door handle or the gap between door and cabinet. The whole box sits on a short, dark grey plinth/base, slightly narrower and darker than the body, like a recessed kick plate at the bottom.
+- **Three-quarter:** Same box turned slightly. The front face and one side face are visible; the side is a flat white panel with no handle. The top is a plain flat white surface. The dark base is visible all the way around the bottom. The horizontal seam and the vertical handle line wrap around toward the front-right edge.
+- **Side:** A plain, flat white rectangle with the dark grey strip at the bottom. No seams, handles or features at all — just the flat side of the box.
+- **Back:** Also a flat white rectangle, nearly featureless, with the same dark base strip at the bottom. There is one faint thin vertical line near the right edge running the full height — possibly the seam of the cabinet shell, but there is no back detail (no hinges, vents or cords).
+- **From above:** Instead of looking down on the top of the box, the object is shown tilted/diagonal, as if the whole fridge were lying at an angle against the blue background. The top face and the front face are visible, including the freezer seam and part of the handle line. The box looks slightly squatter here because it is foreshortened by the tilt.
+
+**3. Odd things:**
+- The "from above" view doesn't actually look down on the object; the fridge is rendered tilted like a felled monolith, so the top face and the front seam appear at a slant — it reads more like the object leaning than a true overhead view.
+- The back is almost completely blank; a real refrigerator back usually has vents, a compressor hump, hinges or at least seams, none of which appear.
+- The "handles" are just thin drawn lines on the door edges rather than protruding shapes; from three-quarter and side views no handle sticks out at all.
+- The dark base is the only coloured part; everything else is nearly the same white, so front and back faces are hard to tell apart by colour alone.
+
+{"looks": "a tall white two-door refrigerator on a dark base", "parts": ["body: tall white rectangular box, two doors split by a horizontal seam about a quarter down from the top (freezer above)", "handles/seam lines: thin angled vertical lines along the right edge of each door on the front", "base: short dark grey plinth strip around the bottom, slightly recessed", "top: plain flat white surface", "side and back: flat featureless white panels (back has one faint vertical line near one edge)"], "odd": ["the 'from above' view shows the fridge tilted at an angle rather than a true top-down view", "the back is almost completely blank with no vents, hinges or compressor", "handles are only drawn lines, never protruding geometry", "front and back are nearly identical white, hard to distinguish"]}
