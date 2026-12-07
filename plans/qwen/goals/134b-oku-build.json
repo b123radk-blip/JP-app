@@ -1,0 +1,120 @@
+[
+ {
+  "goal": "the umbrella shows big",
+  "big": "umbrella",
+  "min": 5,
+  "t": [
+   1.5,
+   5.5
+ ]
+ },
+ {
+  "goal": "the learner sees the man",
+  "visible": "guy2",
+  "min": 85
+ },
+ {
+  "goal": "the learner sees the dog",
+  "visible": "shiba",
+  "min": 50
+ },
+ {
+  "goal": "the learner sees the kanji",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "his left hand holds the umbrella by its hooked handle while he shows it",
+  "touches": "umbrella",
+  "by": "guy2 left hand",
+  "within": 0.015,
+  "t": [
+   1.7,
+   4.5
+ ]
+ },
+ {
+  "goal": "he lifts the umbrella up out of its stand",
+  "moves": "umbrella",
+  "dir": "up",
+  "min": 0.1,
+  "t": [
+   0.9,
+   1.7
+ ]
+ },
+ {
+  "goal": "the umbrella is out of its stand while he shows it",
+  "offset": "umbrella",
+  "from": [
+   1.0,
+   0.286,
+   0.26
+ ],
+  "x": [
+   -0.06,
+   0.06
+ ],
+  "y": [
+   0.05,
+   0.25
+ ],
+  "z": [
+   0,
+   0.12
+ ],
+  "t": [
+   2,
+   4.4
+ ]
+ },
+ {
+  "goal": "he holds the umbrella still while he looks at it",
+  "still": "umbrella",
+  "max": 0.02,
+  "t": [
+   2,
+   4.4
+ ]
+ },
+ {
+  "goal": "he looks at the umbrella he is holding",
+  "looks": "guy2",
+  "at": "umbrella",
+  "t": [
+   1.8,
+   4.6
+ ],
+  "max": 30
+ },
+ {
+  "goal": "what is standing in the stand",
+  "probe": "What is standing in the round stand by the step?",
+  "choices": [
+   "a closed umbrella",
+   "a broom",
+   "a fishing rod",
+   "a paint brush",
+   "a walking stick"
+ ],
+  "answer": "a closed umbrella",
+  "t": 6.5
+ },
+ {
+  "goal": "what happens in the three pictures",
+  "probe": "What happens to the umbrella at the end?",
+  "choices": [
+   "it goes back into its stand and stays there",
+   "he walks away carrying it",
+   "he opens it over the stand",
+   "it falls over out of the stand",
+   "the stand tips over"
+ ],
+  "answer": "it goes back into its stand and stays there",
+  "t": [
+   4.8,
+   5.6,
+   6.6
+ ]
+ }
+]
