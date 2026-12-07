@@ -1,0 +1,14 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.3 min
+
+Done. Summary:
+
+**Object** (`src/effects/pieces/objects/desk-fan-lo.js`, one mesh, 1864 tris, 1 draw call):
+- White #f2f2f2 disc base (0.7 L across, 0.06 H thick) resting on y = 0
+- White tapered stand rod up to 0.55 H, offset slightly -z so the blades clear it
+- Grey #8c8c8c torus cage at 0.7 H facing +z, with 6 thin grey rods through the hub (wheel spokes)
+- Three light-blue #7fb8e0 slab-ellipse blades 120° apart, white hub disc, white motor box behind (-z)
+
+**Checks**: `object-verify` passes everything — size 0.188 × 0.261 × 0.137 u (within 25%), rests on y = 0, centred, 1 mesh / 1864 tris, 3 colours with the second at 37%. One geometry change during the round: enlarged the motor box so it reads from the back view (back white share 28% → 30.3%); re-verified and opened the final views — card view clearly reads as a fan with blue blades inside a grey cage.
+
+**Committed** (not pushed): `2c3f9130` object, `c071542f` report at `plans/qwen/done/158-object-desk-fan-lo.md`. The report notes what still looks off: height +9% over nominal (the brief's cage centre + diameter force it), flat blades edge-on from the side, slight stand offset.
