@@ -1,0 +1,6 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a straw sun hat with a red band")
+  seen: crown: smooth rounded dome, pale yellow, centred on the brim, slightly flattened at the top
+  seen: red band: thin red ribbon around the base of the crown, with a small knot/bow at its end
+  seen: brim: wide flat circular brim, same pale yellow, sloping slightly down at the rim, about twice the crown's width
+  seen: knot: small red curl or bow on the band where it ends, front-right of the crown
+  odd: nothing surprising; only the small red knot on the band and the slightly flattened crown top stand out
