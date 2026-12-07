@@ -1,0 +1,41 @@
+[
+ {
+  "goal": "reads as a guitar",
+  "probe": "What is this object?",
+  "choices": [
+   "a guitar",
+   "a violin",
+   "a rolling pin",
+   "a baseball bat",
+   "a broom"
+  ],
+  "answer": "a guitar",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "the soundhole shows",
+  "probe": "Can you see a round black soundhole in the middle of the body?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.85
+ },
+ {
+  "goal": "the strings show",
+  "probe": "Are there thin pale strings running over the body and up the neck?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "detail",
+  "t": 0.85
+ }
+]
