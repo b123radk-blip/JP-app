@@ -59,7 +59,7 @@ function tieUp(ctx, spec, stage) {
       // the sparkle: pops 0.2 s after the last pull lands, gone by 4.2 s (scale 0 outside, so the loop closes)
       pop(sp, inOut(v, 3.5, 0.15, 4.05, 0.15), B.maxX + 0.575 * u, floor + 0.62 * u, 0.20 * u);
       p.pose('Idle', t);
-      p.group.position.set(B.maxX + 0.81 * u, floor, 0.20 * u); p.group.rotation.y = -Math.PI / 2;
+      p.group.position.set(B.maxX + 0.82 * u, floor, 0.20 * u); p.group.rotation.y = -Math.PI / 2;   // 0.01 u back from the plan's 0.81: the left fist at the apex (t+3.5) grazed the parcel box's front-top corner (the plan's own fallback)
       p.alive(v, { loop, look: W(0.575, 0.575, 0.20), lookK: 1 });   // breath, weight shift; looks down at the parcel and her hands all loop
       p.bow(0.4 * inOut(v, 0.9, 0.4, 5.5, 0.4));                    // into the bend by 1.3 s, out of it by 5.9 s
       // the pulls: her hands ride the tails out and back. k 0 at rest, 1 on the tails (1.3 to 5.2); s the pull
