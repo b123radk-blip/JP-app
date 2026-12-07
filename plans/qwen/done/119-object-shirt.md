@@ -1,51 +1,63 @@
 # Report: 119-object-shirt
 
-## What I changed
-`src/effects/pieces/objects/shirt.js` only (the stub). One draw call (`solidProp`), 3816 triangles:
-- **Body:** one `G.slab` of an `S.poly` T outline (12 points, corners rounded 0.008u): torso ±0.085u wide to
-  shoulders at y 0.371, armpits at 0.28, short sleeves out to ±0.1325u angled down (cuff outer edge
-  0.245–0.30), depth 0.019u, bevel 0.2. Bold blue 0x2f6fd6.
-- **White stripe** across the chest: `S.roundRect` 0.168 × 0.032u at y 0.2, proud of the front face (z +0.011u).
-- **Navy details** (0x17356e): bottom hem band (0.168 × 0.028u at y 0.021) and cuff bands on the sleeve ends,
-  all mirrored to the back with `P.mirror(..., 'z')`; back shows stripe + hem, no neck.
-- **Neck:** a dark half-disc notch (ellipse 0.045 × 0.042u) on the front top edge only.
-Origin bottom-middle, rests on y = 0, centred on x and z. No options (task has no `Opts` line), so only the
-plain state was checked.
+## What I changed (this round: the identity picture question)
+`src/effects/pieces/objects/shirt.js` only. No scene, no angles file (both picture questions pass at the
+camera the probe file names, so `plans/qwen/objects/out/shirt-angles.json` is not needed).
 
-## What I changed after the first check (measured before/after)
-- First build passed all geometry lines; the pictures showed one named defect: the cuff bands started at
-  x ±0.113u, covering ~41% of each sleeve's visible span, so the sleeves read as dark stubs. Thinner to
-  x ±0.118u (band 0.0145u, just over the 0.014u show threshold): navy share of the card view fell
-  14.6% → 13.6% and the sleeves now read blue with a dark cuff tip. No other numbers changed.
+The watcher's FAIL was identity: the first build's sleeves were thin nubs (0.0475u out, 0.055u tall at the cuff)
+and the neck was a small dark patch, so the silhouette read as "a body about twice as long as it is wide, hanging
+like a dress". Three changes to the outline, no change of size:
+1. **Sleeves splayed, not hanging.** The sleeve now runs out and down at about 40 degrees from the shoulder bend
+   (0.09, 0.345) to its cuff edge at x +-0.1325, y 0.30..0.196, with the armpit back in at (0.085, 0.242). The top
+   of the silhouette is now clearly wider than the bottom: a T, not a tube.
+2. **A real round neck opening.** The dip is cut into the outline itself (seven points of an ellipse, 0.09 wide,
+   0.058 deep) instead of a dark patch laid on the top edge, so the neckline is in the silhouette.
+3. **Cuff bands thinner** (0.013u across the last of each sleeve, hugging its top edge, cuff edge and underside) so
+   the sleeve still reads blue; the previous 0.0145u band plus the sleeve's small size made the sleeves read as dark
+   sticks. Navy share 10.6% (second colour, limit 4%).
+Also moved: the white chest stripe down to y 0.173 (it sat at armpit height), hem band unchanged at y 0.019.
+
+I first tried the same outline at a wider box (0.30u, +13%, inside the task's 25% bound) because a laid-flat tee
+whose sleeves hang straight down measures about as wide as it is long. It probed PASS too, but the exact-size build
+below also passes both questions, so the object stays at its real size: no deviation from the brief.
 
 ## Checks (last run, final geometry)
 ```
-## Object shirt: length 0.265u (x), height 0.373u (y), depth 0.027u (z); 1 mesh (draw calls), 3816 triangles; about 42 px wide at the learner's seat
-Colours as the card shows it (share of the object's pixels, drawn flat): #3366cc 79.1%, #003366 13.6%, #ffffff 7.3%
-Colours from the back: #3366cc 83.3%, #003366 9.3%, #ffffff 7.3%
+## Object shirt: length 0.265u (x), height 0.369u (y), depth 0.027u (z); 1 mesh (draw calls), 4156 triangles; about 42 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #3366cc 81.3%, #003366 10.6%, #ffffff 8%
+Colours from the back: #3366cc 81.3%, #003366 10.6%, #ffffff 8%
   PASS has something to see: 1 meshes
   PASS length about 0.265u: 0.265u
-  PASS height about 0.371u: 0.373u
+  PASS height about 0.371u: 0.369u
   PASS depth about 0.027u: 0.027u
   PASS rests on y = 0: bottom at 0u
   PASS centred on its origin (x and z): middle at x 0u, z 0u
   PASS draw calls at most 3: 1
-  PASS triangles at most 8000: 3816
-  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 13.6%
+  PASS triangles at most 8000: 4156
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 10.6%
 VERIFY COMPLETE: geometry passed
 ```
 `node scripts/object-verify.mjs "plans/qwen/queue/119-object-shirt.md"`; `node --check` clean. Opened
-`.cache/object/shirt/views.png` after both builds.
+`.cache/object/shirt/views.png` (and `--show 4` copies in `.cache/object/shirt-big/`) after every build.
+
+Picture questions, run myself with the same recipe and model the watcher uses (`basalt`,
+`vignette: { type: "object-view", name: "shirt", center: true, show: 1 }`, the probe file's cameras):
+- identity, spin view, `.cache/object/shirt/probe-exact-id/`: **PASS "a shirt" both times, choices shuffled**.
+- tell ("two short sleeves at the top?"), card view, `.cache/object/shirt/probe-test2/`: **PASS "yes" both times**.
+- describe it, `.cache/object/shirt-describe2/`: **PASS** — "a flat blue T-shirt cutout with a white stripe across
+  the middle"; it lists body, neck notch, sleeves with navy cuffs, white band, hem, thin side view.
 
 ## Views after the final check
-- **Card view:** flat blue T, sleeves angled down, dark round neck notch top middle, white chest stripe,
-  dark hem — the tell reads.
-- **Three-quarter:** same outline in perspective, stripe and cuffs wrap visibly.
+- **Card view:** a wide top with two short sleeves splayed down, a round neck opening cut into the top middle, a
+  white chest stripe, navy cuff tips and a navy hem — the T reads at seat size (about 42 px wide).
+- **Three-quarter:** the same silhouette in perspective, neck opening and stripe clearly on the front face.
 - **Side:** a thin flat slab with the stripe edge showing — right for a laid-flat shirt.
-- **Back:** plain blue with stripe and hem mirrored, no neck notch (real T-shirt backs sit higher).
-- **From above:** the shirt leaning back, neck notch visible over the front edge.
+- **Back:** plain blue with the stripe, cuffs and hem mirrored, no neck opening (a real T-shirt's back sits higher).
+- **From above:** the shirt leaning back, the neck opening over the front edge.
 
-## What still looks wrong
-- The cuff bands are only ~2 px at seat scale (0.0145u); they read mainly as slightly darker sleeve tips.
-  Any thicker goes back to sleeves reading dark, so this is the compromise.
-- Height 0.373u vs the 0.371u target is the neck shape topping 0.3735u; well inside the 25% bound.
+## What still looks wrong (from the describe-it run, all inherent to a laid-flat shirt)
+- It has no volume: a flat cutout, which is what the brief asks for ("a T-shirt laid flat and standing upright").
+- The white stripe is a proud slab, not print; it stands 0.005u out so it shows at seat size (the alternative is a
+  decal, which the object library uses for painted faces, not for a band that wraps the body).
+- The dark cuff tips read as separate strips at seat scale (0.013u ~ 2 px): any thicker and the sleeves read dark
+  again, as the first round found. The describe model calls them "detached"; a real cuff is a band, so I kept them.
