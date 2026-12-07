@@ -1,0 +1,12 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a small white passenger train with green stripe and doors")
+  seen: body: long, low, rounded white shell
+  seen: windows: row of pale teal/green panes along both long sides
+  seen: doors: 4 darker green door panels spaced along each side
+  seen: stripe: green band running the length below the windows
+  seen: wheels: small dark stubs/wheel sets under both ends
+  seen: front end: tall rounded white face with dark grey bumper block at its base
+  seen: roof mark: small diamond outline near the roof centre
+  seen: pantograph: thin dark line above the roof, mid-length
+  odd: a diamond shape marked on the roof, unusual for a train
+  odd: the end view is much taller and rounder than the rest of the body, looking more like a separate chunky block
+  odd: the pantograph/wire above the roof looks like a flat stub, not a detailed fitting
