@@ -1,5 +1,31 @@
 # Report: 125-object-bus3
 
+## Round 3 — the watcher's fault and the fix
+The watcher's describe check failed again: a fresh model, seeing only the five views, said "a red toy-style city bus"
+and listed as missing **"big front window wrapping round the +x end (the front is described as a blank red face)"**.
+
+Cause: the windscreen was there all along, but **none of the five views ever shows the +x end**. At yaw 0 the views
+are: card = the +z side, three-quarter = the side turned toward the REAR (rotation +35 deg sends +x away from the
+camera), "side" (yaw+90) = the **rear end**, back = the -z side, above = the roof. So the only end view the model
+saw was the plain red back, and it called that the front. Round 2 had fixed the front but never made the wrap read
+from the views that exist.
+
+Fix (same file only), so the front window reads in the views the watcher actually takes, and no view is a blank face:
+- the **wrap corner windows are big now**: the pale-blue glass with dark trim runs from the front corner back along
+  BOTH sides to x 2.12 (0.66 u wide, y 0.76-1.40, 0.02 u proud of the side), like a real city bus's corner glass —
+  from the card and three-quarter views the window band plainly runs on and wraps round the front end (the corner
+  window is visibly the largest of the row);
+- the **door moved back** to centre x 1.72 (still in the front third) and the **front wheel** to x 1.10 to make room
+  for the longer wrap without the door crossing the tyre;
+- the side window row shifted to centres x 1.00 → -2.50;
+- the **rear end is no longer a blank red face**: a big pale-blue rear window in a dark trim (1.00 x 0.46 u at
+  y 0.65-1.11, the flat part of the rear profile) plus two red tail lights (0.24 x 0.13 u) below it — what a real
+  city bus's back looks like. The end view now reads "bus back", not "blank front".
+
+Result: card view shows the wrap corner window at the nose; three-quarter shows it too; the end view shows the rear
+window and tail lights; a front check (`object-check --yaw 90`, whose "back" tile faces +x) shows one large pale-
+blue windscreen in its dark frame under the yellow sign, over two headlights.
+
 ## Round 2 — the watcher's fault and the fix
 The watcher's "describe it" check failed: a fresh model saw the five views, said "cartoon red bus, five views", and
 listed as missing **"big front window wrapping round the +x end (the front is blank red)"** (`plans/qwen/objects/out/
@@ -36,6 +62,39 @@ windscreen in its dark frame over two headlights — the brief's "big front wind
   third), both sides.
 Fixed support: four tyres resting on y = 0. The measurable tell: the row of six side windows (26.2% of the card-view
 pixels in pale blue), and now the front window band (29.4% in the front view).
+
+## Checks (real last lines, round 3)
+```
+node scripts/object-verify.mjs "plans/qwen/queue/125-object-bus3.md"
+## Object bus3: length 5.858u (x), height 1.56u (y), depth 1.411u (z); 3 meshes (draw calls), 6286 triangles; about 143 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #cc3333 57%, #ccffff 28.9%, #333333 11.9%, #9999cc 1.8%, #ffcc66 0.2%, #ffffcc 0.1%
+  PASS has something to see: 3 meshes
+  PASS length about 5.83u: 5.858u
+  PASS height about 1.59u: 1.56u
+  PASS depth about 1.325u: 1.411u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x -0.019u, z 0u
+  PASS draw calls at most 3: 3
+  PASS triangles at most 8000: 6286
+  PASS colours that show (3 or more, the second at least 4% of the object): 4 colours over 1.5%, the second 28.9%
+VERIFY COMPLETE: geometry passed
+```
+Front check (`object-check bus3 --yaw 90`, whose "back" tile faces +x): PASS, 4 colours over 1.5%, the second 24.9% —
+the windscreen dominates the front.
+
+## What I see in the five views (round 3)
+- **as the card shows it:** long red box, six pale windows, dark double door near the front, and at the nose the big
+  pale corner window — the band that wraps the front end reads from the side.
+- **three-quarter:** same, with the wrap corner window clearly the largest window; yellow sign over the nose.
+- **side** (yaw+90 = the rear): the pale rear window in its dark trim and the two red tail lights — a bus back, not
+  a blank wall.
+- **back** (far side): mirrored window row and wrap corner window, no door.
+- **from above:** red roof, window rows along both flanks, wrap glass at the nose corners.
+
+## What still looks wrong (round 3)
+- Depth is 1.411 u against the 1.325 target (the proud glass), still well inside the 25% allowance.
+- The tail lights are small in the end view; they read as a pair of red squares at seat size.
+- No bumper or wipers: the brief did not name them.
 
 ## Checks (real last lines, round 2)
 ```
