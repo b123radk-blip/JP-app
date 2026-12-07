@@ -1,0 +1,20 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+All checks are in. Filling the rubric table with the measured numbers before the verdict:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 19 of 19 goals PASS; whole-loop faults are 7 lines: coat floats above stand/ground (0.16-0.22u), peg floats above the collar, coat's own layers sink into each other −0.36..−0.4u at t+3.5-5 | The plan's Lint notes explicitly expect exactly this set ("the coat floats above the stand", "the peg sunk into the coat", "the coat overlapping itself while it swings"); the hem clearing the floor 0.17-0.20u *is* the meaning of 掛ける. Faults the plan wants → pass |
+| Beats on time? | up 1.2-1.7 (beat 1.0), down 2.07-2.33 (1.9), swing tips from 2.57 (2.5), hand back up 5-5.63 (5.0), lift 6.43-6.8 (6.4), down 6.97-7.37 (6.9), head dip 4.43-5.7 (4.4) | all ≤ 0.2 s, pass |
+| Smooth, loops? | Snaps: none through the wrap; loop end meets start | pass |
+| Key thing big? | coat 64-65% of the kanji's height, box area 11-12%, `big` 44% (needs 15%) | pass |
+| Hidden? | woman 100% visible, kanji 100%; coat 60-66% overlapping gal3's box only while her hand is on it, 17-32% at t+3.2-4.4 when it must be seen alone | pass |
+| Face/eyes? | no face goal; `looks` 32° off peg (≤ 60°) | pass |
+| Held thing right? | touching 16-47 of 475 skin points at t+0.2-1.0 and t+5.4-6.3 (goal ≤ 0.015u); grip radius 0.032u vs plan's 0.024u = +0.008u (< 0.03u), with a measured reason in the report (forearm clipping the coat's front at 0.024) | pass |
+| Plan numbers kept? | Stand, peg, heights (0.58/0.68/0.62), swing sequence (−12/+8/−5/+2.5/0) all match the plan and layout keys. The coat z −0.20 vs the prose's −0.16: the plan's own hang note says the loop's middle is at the peg axis (0.44, 0.63, **−0.20**) and every layout coat key is z −0.2; −0.16 is only the *hand's* reach target (verified in layout.json). The builder followed the layout; at −0.16 the plan's own `clear: gal3` goal fails | pass (plan self-contradiction, resolved toward the layout) |
+| Code slips | 0 errors, 0 warnings; unused imports `bump`/`between` dropped with reason (every beat returns to 0, so `between` cannot be needed; motion confirms the loop closes) | pass |
+| Catalog | `models: ['gal3']` not `['gal3','coat2']` — `coat2` is an object-library object, `model-list.js` would reject it; same precedent as q-wait3/q-shower3; cost `pdc('gal3')+5` counted the coat anyway, cost check 0 mismatches, npm test passed | pass |
+
+Both probe goals are answered ("a coat" 2/2, the payoff 2/2). The deviations are all documented with measurements in the builder's report and none changes what the learner sees.
+
+{"decision": "approve", "summary": "All 19 goals pass, no snaps, every beat within 0.2 s of the plan, and the coat reads at 64% of the kanji's height with both touch windows measured touching. The four deviations (loop at the layout's z −0.20 instead of the contradicting prose's −0.16, grip radius +0.008u, catalog models list, dropped imports) are each justified by the plan's own layout or by measurements, and the 7 remaining fault lines are the hung-coat artefacts the plan's Lint notes expect.", "fixes": []}
