@@ -36,3 +36,43 @@ picture question: ## Picture questions: 1 of 3 PASS (the word hidden; a model th
   FAIL the crease shows: asked "Is there a fold crease across the top of the pad?" with the word hidden, the model said "no" (The top surface of the pad is smooth and unbroken, with no fold or crease line visible across it.); then "unclear: I cannot tell from the picture" (The top of the yellow pad shows only an ambiguous ridge and low-resolution shading, with no clear crease line I can confirm across the surface.); wanted "yes" (look at plans/qwen/objects/out/polish-cloth-r1-zoom-2/probe-1.png: at the learner's seat this does not show (the crease shows): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
 ```
 close-up (2x) of "the crease shows": unconfirmed from this direction
+## Round 2: Qwen fixes the polish-cloth
+pi (basalt): 0 after 5.9 min.
+```
+## Object polish-cloth: length 0.07u (x), height 0.025u (y), depth 0.07u (z); 1 mesh (draw calls), 7170 triangles; about 70 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #ffcc66 83.5%, #999933 14.3%, #cccc66 1.5%, #996600 0.7%
+Colours from the back: #ffcc66 83.8%, #999933 13.7%, #cccc66 2.2%, #996600 0.3%
+
+  PASS has something to see: 1 meshes
+  PASS length about 0.069u: 0.07u
+  PASS height about 0.026u: 0.025u
+  PASS depth about 0.069u: 0.07u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0.001u, z -0.001u
+  PASS draw calls at most 2: 1
+  PASS triangles at most 8000: 7170
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 14.3%
+
+Pictures: .cache/object/polish-cloth/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 3 of 3 PASS (the word hidden; a model that sees only the picture)
+  PASS reads as a cloth: answered "a cloth" all 2 times, choices shuffled (plans/qwen/objects/out/polish-cloth-r2-view1/probe-1.png)
+  PASS the drooping corners show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/polish-cloth-r2-view1/probe-2.png)
+  PASS the crease shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/polish-cloth-r2-view1/probe-3.png)
+```
+picture question: ## Picture questions: 3 of 3 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Describe it: FAIL (a fresh model described the five views without the brief: "a squat pale-yellow cushion or cloth-draped bundle with a dark band around its middle")
+  seen: top: soft domed cream surface with wavy fold-grooves
+  seen: middle: dark brown horizontal band encircling the object
+  seen: ends: cream flaps draping down like cloth corners
+  seen: bottom: flat, slightly darker cream base
+  odd: symmetric hanging flaps at both ends like sleeves
+  odd: dark band wrapping fully like a gap between two slabs
+  odd: wavy grooves on top resembling a face or waves
+  FAIL has what a real one doesn't: a dark brown band wrapping fully around the middle, which reads as a gap between two slabs rather than folded cloth
+  FAIL has what a real one doesn't: a pattern of wavy grooves across the top that reads as a face or waves instead of a single fold crease
+```
+Describe it: FAIL (a fresh model described the five views without the brief: "a squat pale-yellow cushion or cloth-draped bundle with a dark band around its middle")
