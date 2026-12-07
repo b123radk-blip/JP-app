@@ -15,7 +15,9 @@
 //   { "goal": "the bus really comes", "probe": "What arrives during this animation?",
 //     "choices": ["a bus", "nothing arrives", "a dog", "a train"], "answer": "a bus", "t": [1.5, 4, 6.5] }
 //   (t a list: a strip, the moments in order, numbered 1, 2, 3 on the picture.) Never put the card's word or meaning in
-//   the question; choices are things a child might really think it is, the answer one of them.
+//   the question; choices are things a child might really think it is, the answer one of them. Optional "accept": other
+//   choices that also count. A picked choice that is only another name for the answer ("a windmill toy" for "a pinwheel")
+//   counts too: one text-only question to the model decides that (cached in .cache/probe-same.json).
 import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, rmSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
 import { spawn, execSync } from 'node:child_process';
@@ -133,7 +135,8 @@ function lastJson(txt) {
   }
   return null;
 }
-let ask = null;
+let ask = null, sameThing = null;
+const SAME_FILE = '.cache/probe-same.json', SAME = (() => { try { return JSON.parse(readFileSync(SAME_FILE, 'utf8')); } catch { return {}; } })();
 if (!has('--dry')) {
   const key = arg('--model', 'basalt'), M = JSON.parse(readFileSync('scripts/qwen-models.json', 'utf8')).models[key];
   if (!M) { console.log(`no model ${key} in scripts/qwen-models.json`); process.exit(2); }
@@ -150,6 +153,21 @@ if (!has('--dry')) {
     writeFileSync(`${OUT}/${tag}.log`, r.out);
     if (/ECONNREFUSED|fetch failed|Connection error/i.test(r.out) && !lastJson(r.out)) return { error: 'the model server is not answering' };
     return lastJson(r.out) ?? { error: r.timedOut ? 'timed out' : 'no JSON answer' };
+  };
+  // a wrong choice that is only another name for the answer ("a windmill toy" for "a pinwheel", 150b): one text-only
+  // question to a fresh session, no picture; cached per pair
+  sameThing = async (want, got) => {
+    const k = `${want.toLowerCase()}|${got.toLowerCase()}`;
+    if (k in SAME) return SAME[k];
+    const tok = randomBytes(6).toString('hex'), sess = `.cache/probe-anon/session-${tok}`, pf = `.cache/probe-anon/same-${tok}.md`;
+    mkdirSync('.cache/probe-anon', { recursive: true });
+    writeFileSync(pf, `Use no tool. In everyday English, do "${want}" and "${got}" name the same kind of thing (one is just another name for the other, as "a sofa" and "a couch")? Two different things that only look alike are not the same ("a cup" and "a bowl"; "a violin" and "a guitar"). End with one line of JSON: {"answer": "yes" or "no", "why": "<one sentence>"}
+`);
+    const r = await run(process.env.PI_CMD || 'pi', [...flags, '--session-dir', sess, '-p', `@${pf}`, 'Go.'], 3 * 60000);
+    for (const f of [pf, sess]) rmSync(f, { recursive: true, force: true });
+    const v = lastJson(r.out), yes = /^yes/i.test(String(v?.answer ?? ''));
+    SAME[k] = yes; try { writeFileSync(SAME_FILE, JSON.stringify(SAME, null, 1)); } catch {}
+    return yes;
   };
 }
 const res = [];
@@ -170,11 +188,14 @@ for (const [i, p] of probes.entries()) {
     const lt = raw.match(/^\(?([A-Pa-p])\)?[.):]?\s*(.*)$/);
     if (idx < 0 && lt) { const k = L.indexOf(lt[1].toUpperCase()); if (k < opts.length && (!lt[2] || norm(lt[2]) === norm(opts[k]))) idx = k; }
     const said = opts[idx] ?? `(not a choice: ${raw})`;
-    got.push({ said, ok: said === p.answer, why: v.why ?? '', order: opts.slice(0, -1).join() });
+    // "accept": other choices that also count; a picked choice that names the same thing as the answer counts too
+    let ok1 = said === p.answer || (Array.isArray(p.accept) && p.accept.includes(said)), same = false;
+    if (!ok1 && idx >= 0 && idx < opts.length - 1 && !/^(yes|no)$/i.test(p.answer) && sameThing) ok1 = same = await sameThing(p.answer, said);
+    got.push({ said, note: same ? ` (another name for "${p.answer}": counts)` : '', ok: ok1, why: v.why ?? '', order: opts.slice(0, -1).join() });
   }
   const ok = got.length > 0 && got.every((x) => x.ok);
-  const say = got.map((x) => `"${x.said}"${x.why ? ` (${String(x.why).slice(0, 160)})` : ''}`).join('; then ');
-  res.push([ok, label, ok ? `answered "${p.answer}" ${got.length === 1 ? 'once' : `all ${got.length} times`}, choices shuffled (${pics[i]})`
+  const say = got.map((x) => `"${x.said}"${x.note ?? ''}${x.why ? ` (${String(x.why).slice(0, 160)})` : ''}`).join('; then ');
+  res.push([ok, label, ok ? `answered "${p.answer}"${got.some((x) => x.note) ? ` or another name for it (${[...new Set(got.filter((x) => x.note).map((x) => x.said))].join(', ')})` : ''} ${got.length === 1 ? 'once' : `all ${got.length} times`}, choices shuffled (${pics[i]})`
     : `asked "${p.probe}" with the word hidden, the model said ${say}; wanted "${p.answer}" (look at ${pics[i]}: ${/^(yes|no)$/i.test(p.answer) ? `at the learner's seat this does not show (${label}): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows` : `make the ${p.answer.replace(/^(a|an|the) /, '')} unmistakable from the learner's seat: its outline, its size, what it does`}, then run probe again)`]);
 }
 const out = [`## Picture questions: ${res.filter((x) => x[0]).length} of ${res.length} PASS (the word hidden; a model that sees only the picture)`, '', ...res.map(([ok, l, w]) => `  ${ok ? 'PASS' : 'FAIL'} ${l}: ${w}`), ''];

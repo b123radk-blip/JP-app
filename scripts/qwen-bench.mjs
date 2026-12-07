@@ -18,7 +18,7 @@ if (!want) { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\
 const plans = readdirSync(Q).filter((f) => f.endsWith('.md')).sort();
 const old = plans.find((f) => f === want || f === `${want}.md` || f.startsWith(`${want.replace(/\.md$/, '')}-`) || `${Q}/${f}` === want) ?? fail(`no plan ${want} in ${Q}`);
 const text = readFileSync(`${Q}/${old}`, 'utf8'), base = old.replace(/\.md$/, '');
-const type = text.split('\n')[0].match(/new scene `(q-[\w-]+)`/)?.[1] ?? fail(`${old}: its title names no new scene (\`q-...\`), so there is no stub to go back to`);
+const type = (text.split('\n').find((l) => /^# /.test(l)) ?? '').match(/new scene `(q-[\w-]+)`/)?.[1] ?? fail(`${old}: its title names no new scene (\`q-...\`), so there is no stub to go back to`);
 const file = readdirSync('src/effects/vignettes').map((f) => `src/effects/vignettes/${f}`).find((f) => readFileSync(f, 'utf8').includes(`'${type}':`)) ?? fail(`no scene file registers '${type}'`);
 const first = git(`log --diff-filter=A --format=%H -- ${file}`).split('\n').pop();
 const stub = first && git(`show ${first}:${file}`);
@@ -32,7 +32,7 @@ const name = `${n}-${slug}${model ? `-${model}` : ''}-${tag}`;
 let body = text.replace(/\n> \*\*(Model comparison run|Blind rerun)[^\n]*\n/, '\n');
 const set = (key, val) => { if (!val) return; body = new RegExp(`^${key}:`, 'm').test(body) ? body.replace(new RegExp(`^${key}:.*$`, 'm'), `${key}: ${val}`) : body.replace(/^(Card:.*)$/m, `$1\n${key}: ${val}`); };
 set('Model', model); set('Reviewer', reviewer);
-body = body.replace(/^(# [^\n]*\n)/, `$1\n> **Blind rerun (${name}):** the same plan as ${base}, to measure the builder kit (tag "${tag}"); the scene file is back to its stub. Build it from this plan alone: do not look at earlier versions of the scene in git history or at any report, loop record, log or render in plans/qwen/ from earlier runs of this card.\n`);
+body = body.replace(/^(# [^\n]*\n)/m, `$1\n> **Blind rerun (${name}):** the same plan as ${base}, to measure the builder kit (tag "${tag}"); the scene file is back to its stub. Build it from this plan alone: do not look at earlier versions of the scene in git history or at any report, loop record, log or render in plans/qwen/ from earlier runs of this card.\n`);
 body = body.replaceAll(`plans/qwen/goals/${base}.json`, `${G}/${name}.json`);
 if (!existsSync(`${G}/${base}.json`)) console.log(`(no goals file ${G}/${base}.json: the rerun has none either)`);
 const plan = `${Q}/${name}.md`;
