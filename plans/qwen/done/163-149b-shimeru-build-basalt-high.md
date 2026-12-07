@@ -178,3 +178,60 @@ The watcher's one FAIL was `nothing passes through the woman` at t+3.5: `model g
 - Seat reading at the apex (t+3.7 learner picture): both hands at the tail ends, the sparkle on the knot; the knot
   itself is still mostly hidden behind the parcel's near top edge from the seat (round 1's design-level note for
   Opus stands, unchanged by this round).
+
+## Round 3
+
+The watcher's one FAIL was the picture question `what changes from picture 1 to picture 3`: the vision model saw the
+woman lean over the parcel but said "no obvious sparkles" and "no clear view of a knot being pulled tight", so it
+answered "unclear" once and "the closest match, A" the other time — not the wanted answer twice.
+
+### What I changed (one number in `src/effects/vignettes/q-tie-up.js`)
+
+The probe's picture 3 is at t=3.5, the plan's sparkle window was `inOut(v, 3.5, 0.15, 4.05, 0.15)` — at exactly 3.5 the
+ease is 0, so the sparkle was **scale 0 / hidden** in the very frame the probe captured. I opened the window a touch
+earlier and made the sparkle a little bigger and higher so it clearly shows at 3.5 without hitting her fist:
+
+- sparkle size `s: 0.18` -> `s: 0.22`;
+- sparkle window `inOut(v, 3.5, 0.15, 4.05, 0.15)` -> `inOut(v, 3.35, 0.15, 4.0, 0.15)` (the payoff pull lands at 3.3,
+  so 3.35 still reads as "right after the pull"; at t=3.5 the burst is fully up);
+- sparkle height `floor + 0.62 * u` -> `floor + 0.63 * u` (lifted 0.01 u so her bent hand does not cover the whole burst).
+
+Measured before the change: the seat said the sparkle was "not in the scene" at t=3.5 (scale 0) and the knot itself is
+0% visible from the seat (hidden behind the parcel's near top edge — the design-level note from rounds 1-2 stands). After
+the change the seat shows the sparkle at **33% of the kanji's height, 3.4% box area** at t+3.5-3.7 (was 0), and the probe
+strip picture 3 shows the yellow star clearly above the cinched knot. I tried `s: 0.28` and height `0.68` first with
+`try_value`: both made gal2's fist PASSES INTO the burst (5 / 4 skin points), so 0.22 + 0.01 lift is the clean choice.
+
+### Checks (real last lines)
+
+- `node --check src/effects/vignettes/q-tie-up.js` -> prints nothing (OK).
+- `npm test` -> `content check ok: 855 cards (282 kanji, 573 words), 1 enabled deck(s), 1670 audio clips` /
+  `0 pair(s) at or above 0.72` / `recipe check ok` (pass 90, fail 0).
+- `node scripts/check-piece-costs.mjs vignette "^q-tie-up$"` -> `746 recipes, 0 cost mismatches`.
+- `check_goals` (loop 8.4) -> **All checks: 24 of 24 PASS**; Goals 5 of 5, Motion goals 15 of 15, Seat goals 4 of 4,
+  Code check 0 errors 0 warnings; Snaps `none`. The whole loop lists only the two `tailA`/`tailB SUNK INTO` faults below.
+- `node scripts/probe.mjs w1436570 --goals ... --model basalt` -> **`2 of 2 PASS`**; `what changes from picture 1 to
+  picture 3: answered "the red knot on top of the parcel is pulled tight and sparkles" all 2 times, choices shuffled`.
+- `node scripts/motion.mjs w1436570 --goals ... --loop 8.4` -> Snaps `none`; Motion goals `15 of 15 PASS`.
+- `node scripts/orbit.mjs w1436570 --times 1.5,3.1,6.0 --out plans/qwen/renders/149-shimeru.jpg` -> done.
+- `node scripts/inspect.mjs w1436570 --goals ... --loop 8.4 --times 0.5,1.5,3.1,3.7,4.6,6.0 --out plans/qwen/renders/149-shimeru`:
+
+```
+## Goals: 5 of 5 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the parcel shows big: 20 moments, e.g. t+0: shows 18% as big as the kanji (needs >= 12)
+  PASS the learner sees the woman: 20 moments, e.g. t+0: 100% visible (needs >= 85)
+  PASS the learner sees the parcel: 20 moments, e.g. t+0: 71% visible (needs >= 60)
+  PASS the learner sees the kanji: 20 moments, e.g. t+0: 100% visible (needs >= 95)
+  PASS nothing passes through the woman: 20 moments, e.g. t+0: nothing passes into it
+```
+
+### POSSIBLE FAULTS of the last inspect (unchanged, not fixable in scene code)
+
+```
+  - T4 mesh tailA (red #d03040): SUNK INTO T2 mesh red/beige #d03040/#c9a06a (gap -0.09u)
+  - T5 mesh tailB (red #d03040): SUNK INTO T2 mesh red/beige #d03040/#c9a06a (gap -0.09u)
+```
+
+  Static from t+0 (before any hand moves): the parcel object's own tails drape through its own ribbon band on the box
+  faces; the object file is not mine to change (round 1's note stands, reported for Opus).
