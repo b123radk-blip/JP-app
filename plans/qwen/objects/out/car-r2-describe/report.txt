@@ -1,0 +1,9 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a small boxy red toy car seen from five angles")
+  seen: body: rounded red slab with tall cabin in the middle
+  seen: windows: pale white/light-blue flat panes, windscreen, side and rear
+  seen: wheels: four dark cylinders with grey hubs at the corners
+  seen: bumpers: light grey bars at front and rear
+  seen: lights: yellow nubs at front corners, red panels at the back
+  seen: roof: flat red panel visible from above
+  odd: the 'back' view is a profile mirror of the side view, so no true rear angle is shown
+  odd: front and rear ends look nearly identical; only the light colours differ

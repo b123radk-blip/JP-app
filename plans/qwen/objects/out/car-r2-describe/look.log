@@ -1,0 +1,13 @@
+1. **At first glance:** a small red toy-like car — a boxy sedan shape, clearly the same object repeated from five angles against a dark blue background.
+
+2. **Parts:**
+- **Body:** a bright red, rounded-box chassis. The hood and trunk are long slabs; the cabin in the middle is taller with sloped front and rear windscreen surfaces. Same red car in every view.
+- **Windows:** pale white/very light blue panes — a windscreen, side windows (split by a thin red pillar in the side view) and a rear window. They read as flat, slightly recessed panels.
+- **Wheels:** four dark grey/black cylinders with lighter grey hub discs, one at each corner, sitting just below the body. In the side views they show as simple circles with no tread detail.
+- **Bumpers:** light grey/silver horizontal bars at the front and rear, lower than the body, sticking out slightly.
+- **Lights:** small yellow-ish nubs at the front corners (headlights) and red panels at the back (tail lights), visible as small colour patches on the front and rear.
+- **From above:** the roof is a flat red panel; the windscreen and rear glass appear as white angled rectangles, and the grey bumpers show as thin bars at both ends.
+
+3. **Odd things:** the "back" view is actually a mirror of the side view (both are profile shots, so there is no true rear view — the label may be misleading, or the object is nearly the same shape front and back). The front and rear of the car look very similar (long hood-like slab at each end), so you cannot tell which end is which except by the yellow vs red lights. Everything is very simple and chunky, like a low-poly game asset rather than a detailed model.
+
+{"looks": "a small boxy red toy car seen from five angles", "parts": ["body: rounded red slab with tall cabin in the middle", "windows: pale white/light-blue flat panes, windscreen, side and rear", "wheels: four dark cylinders with grey hubs at the corners", "bumpers: light grey bars at front and rear", "lights: yellow nubs at front corners, red panels at the back", "roof: flat red panel visible from above"], "odd": ["the 'back' view is a profile mirror of the side view, so no true rear angle is shown", "front and rear ends look nearly identical; only the light colours differ"]}
