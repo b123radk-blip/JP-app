@@ -546,5 +546,19 @@
    2.5
   ],
   "k": 1
+ },
+ "house": {
+  "what": "a small house seen from the front (+z): walls, door, windows, triangular roof",
+  "size": [
+   4.24,
+   3.445,
+   4.24
+  ],
+  "real": [
+   8,
+   6.5,
+   8
+  ],
+  "k": 1
  }
 }
