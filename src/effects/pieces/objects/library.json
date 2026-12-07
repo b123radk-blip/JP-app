@@ -448,5 +448,19 @@
    0.08
   ],
   "k": 1
+ },
+ "sun-hat": {
+  "what": "a straw sun hat, seen from the side, crown up",
+  "size": [
+   0.191,
+   0.069,
+   0.191
+  ],
+  "real": [
+   0.36,
+   0.13,
+   0.36
+  ],
+  "k": 1
  }
 }
