@@ -1,0 +1,15 @@
+1. **Picture:** A solid brown trunk rises from the ground to just under half the object's height, forking into two short branches at the top, and carries a big, full, round mass of green foliage — overlapping balls in two greens, darkest underneath — filling the whole 2.65u width from mid-height to the top: an unmistakable summer tree standing in the object library at its real size.
+
+2. **Parts:**
+- **Trunk:** one brown tapered cylinder (wider at the base, ~0.1u wide at the top of the taper scale), from y=0 up to y=0.45 × 3.18u ≈ 1.43u, centred in x and z.
+- **Two branches:** two short brown tapered cylinders (cones) attached near the trunk's top (~y 1.2–1.43u), angled outward/upward, short (roughly 0.3–0.5u) — no leaves on them (the crown covers that height anyway).
+- **Crown balls:** 4–6 overlapping spheres/lumpy icosahedra in two greens (a medium green and a lighter green mixed among them), forming one round mass spanning x and z = full 2.65u width, from y = 0.35 × 3.18 ≈ 1.11u up to y = 3.18u; arranged so the silhouette is one big round top, not separate blobs.
+- **Darker underside:** a darker-green layer under the crown — a darker-green ball (or the lower balls given the darker green) sitting beneath the mass so the underside reads dark and the crown looks round from below and level.
+
+3. **Answers:**
+- Q1: **"a tree"** — a tall brown trunk with branches under a big round green top is the textbook tree silhouette; it's 6 m tall, far too tall and trunked for a bush, lamp post, or mushroom.
+- Q2: **"yes"** — the brief literally specifies a brown trunk (to 0.45 of the height) under a crown that is a big round green top.
+
+4. **Unclear:** one place — whether the darker underside is one of the 4–6 crown balls (the "two greens" being medium + dark, underside included) or an extra darker shape added under/inside the crown beyond the 4–6 count; the two readings give a slightly thinner vs. thicker crown but a visibly different underside from low angles.
+
+{"picture": "A brown tapering trunk rising to mid-height, forking into two short branches, crowned by one big round mass of overlapping two-green foliage balls with a darker underside, at its real 5x6x5 m size.", "parts": ["trunk: tapered cylinder, brown, 0.1u wide, from ground to 0.45 of height (≈1.43u), centred", "branches: two short brown tapered cylinders angling out from the trunk top (~y 1.2-1.43u)", "crown: 4-6 overlapping spheres/lumpy icosahedra in two greens, one round mass, full 2.65u width, from 0.35 of height (≈1.11u) to the top (3.18u)", "underside: darker-green ball or darker-green lower crown, sitting under the crown mass"], "answers": ["a tree", "yes"], "unclear": [{"words": "a darker green underside", "readings": ["one of the 4-6 crown balls is the dark green (the underside), counted inside the 4-6", "an extra darker-green shape added under the crown, beyond the 4-6 balls"]]}

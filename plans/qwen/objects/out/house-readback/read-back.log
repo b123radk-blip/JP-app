@@ -1,0 +1,20 @@
+**1. The picture in my head:** a small cream-coloured cottage facing the viewer straight on — a brown door with a gold knob in the middle, a square pale-blue window with a white cross on each side of it, topped by a dark-red triangular roof whose gable end faces front, with a little chimney poking out of the roof slope.
+
+**2. Every part** (whole object: 4.24 x 3.445 x 4.24 u; walls = 0.55 × 3.445 ≈ 1.90 u tall; door ≈ 0.35 × 3.445 ≈ 1.21 u tall):
+
+- **Walls:** one box, cream/pale yellow, ≈ 3.9 wide (x) × 1.90 tall (y) × 3.9 deep (z), sitting on the ground, centred at x = 0, z = 0.
+- **Roof:** triangular prism, dark red, ≈ 4.24 long (x) × ≈ 1.5 tall (y) × ≈ 4.24 deep (z), sitting on top of the walls (y from 1.90 to ~3.44), gable triangles facing front (+z) and back, overhanging the walls slightly on all sides.
+- **Front door:** flat box/plane, brown, ≈ 0.9 wide × 1.21 tall, centred on the front wall face (x = 0), from the ground (y = 0) up to 1.21.
+- **Door knob:** small sphere/cylinder, gold, ~0.08 u, on the front face of the door at its middle (the brief says "in the middle", so centre height, middle of the door).
+- **Two windows:** square boxes, pale blue, ≈ 0.8 × 0.8, flush with the front wall, one either side of the door (x ≈ ±1.3), centred around mid-height of the wall; each with a white cross frame (two thin white bars, vertical + horizontal, on the window face).
+- **Chimney:** small box, brick/dark red, ≈ 0.5 × 0.8 × 0.5, standing on one side of the roof slope (e.g. x ≈ +1.2), top around the ridge height.
+
+(3 draw calls is achieved by merging: walls+door+knob-ish as one mesh, roof+chimney as another, windows+crosses as a third — but that's construction detail, not shape.)
+
+**3. Answers:**
+- Q1: **"a house"** — a box of walls with a door, windows, a gabled roof and a chimney is unmistakably a house; no tent poles, no castle towers/battlements, no bus-stop shelter shape.
+- Q2: **"yes"** — the brief explicitly requires a triangular roof over a front door and two windows, all visible at yaw 0.
+
+**4. Unclear:** [] — the door knob "middle" (of the door in the middle of the wall) and the vague "a little"/"small" overhang and chimney sizes don't produce visibly different objects from either reading.
+
+{"picture": "A small cream cottage seen straight from the front: brown door with a gold knob centred in the front wall, one pale-blue square window with a white cross frame on each side of it, a dark-red triangular-prism roof with gable ends facing front and back and a small chimney on the slope.", "parts": ["walls: one box, cream/pale yellow, ~3.9 x 1.90 x 3.9 u, on the ground, centred", "roof: triangular prism, dark red, ~4.24 x 1.5 x 4.24 u, on top of the walls, gable triangles facing front (+z) and back, slight overhang past the walls", "front door: flat brown rectangle ~0.9 wide x 1.21 tall, centred on the front wall face from the ground up", "door knob: small gold sphere ~0.08 u at the middle of the door on the front face", "two windows: pale-blue squares ~0.8 x 0.8 flush with the front wall, one either side of the door (x ~ +/-1.3) at mid wall height, each with a white cross frame", "chimney: small dark-red box ~0.5 x 0.8 x 0.5 standing on one side of the roof slope"], "answers": ["a house", "yes"], "unclear": []}

@@ -1,0 +1,14 @@
+1. A picture-book style tan shoulder bag facing me: a soft rounded slab with a slightly bulged front, a darker flap covering its top half with a single gold button in the middle and a pale stitch line along the flap edge, and one long thin strap arching from the two top corners up to a high peak, leaving a clear gap above the bag.
+
+2. Parts:
+- **Body:** a rounded-rectangle slab (S.roundRect, corner radius 0.02u), tan leather colour, 0.21u wide (x), 0.085u tall (y 0 to 0.085), 0.08u deep (z), sitting on the ground plane, front face bulging outward 0.006u.
+- **Front flap:** a darker tan/brown rounded panel hugging the front, covering the top half of the front (y 0.045 to 0.085), same width as the body roughly, a thin panel just in front of the bulging front face.
+- **Button:** one small gold cylinder/disc, 0.008u across, centred on the flap (x 0, y ≈ 0.065, on the flap surface). No other metal.
+- **Strap:** ONE flat band, 0.0085u wide and 0.003u thick, in a slightly darker or matching leather tone, attached at x −0.1 and +0.1, y 0.085 (the two top corners), rising as one smooth arch (G.tube or bent slab) peaking at y 0.155 at x 0, leaving 0.07u of empty space above the body top at the middle.
+- **Stitching:** a thin tube line in a light cream colour tracing the flap's edge (just inside its border on the front).
+
+3. Q1: **"a shoulder bag"** — soft rounded body, flap and one long thin arched strap all say soft shoulder bag; not a hard suitcase (no rigid case, no short handle), not a toolbox, not a basket. Q2: **"yes"** — the brief explicitly demands one thin band arcing corner to corner with a measured 0.07u gap at the middle.
+
+4. One genuine ambiguity, plus one minor: the strap band's orientation, and which flap edge the stitching follows.
+
+{"picture": "A tan soft shoulder bag seen from the front: rounded slab body with a slightly bulged front, darker flap over its top half with a single gold button and a pale stitch line, and one long thin strap arching from the two top corners to a peak 0.07u above the body, leaving open space under the arch.", "parts": ["body: rounded slab (S.roundRect r=0.02u), tan leather, 0.21u x 0.085u x 0.08u, on y=0, front bulging 0.006u", "front flap: darker rounded panel, thin, covering front from y 0.045 to 0.085 at the front face", "button: one gold disc/cylinder 0.008u across at the flap's centre", "strap: one flat band 0.0085u wide x 0.003u thick, G.tube arch from (x -0.1, y 0.085) to (x +0.1, y 0.085) peaking at y 0.155", "stitching: thin light-cream tube along the flap edge"], "answers": ["a shoulder bag", "yes"], "unclear": [{"words": "ONE flat band 0.0085u wide and 0.003u thick", "readings": ["the 0.0085u width lies in the arch plane (band seen edge-on-ish from the front, thin 0.003u facing forward in z)", "the flat face of the band turns toward the viewer (0.0085u wide along z, thin 0.003u in the arch plane)"], "note": "both give visibly different strap silhouettes"}]}

@@ -1,0 +1,8 @@
+Checking each MUST-HAVE against their description:
+
+- **M1**: Body is a tall box with rounded vertical edges, white/pale mint. ✓
+- **M2**: Thin dark gap line across front at 65% height (0.586/0.865 ≈ 0.678 of body, close enough), splitting into short top door and tall bottom door. ✓
+- **M3**: Two long vertical handles, dark grey bars, near the right edge, one on each door. The spec says 0.03 of the width wide; they use 0.0095 for a 0.318 wide body, which is ~0.03 of the width. ✓
+- **M4**: Dark grey plinth strip at bottom, 0.04 of the height. They use 0.036 for a 0.865 body, which is ~0.042 of the height. ✓
+
+{"missing": []}

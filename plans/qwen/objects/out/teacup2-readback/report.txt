@@ -1,0 +1,4 @@
+## Read back: CLEAR (teacup2: "A small tall handle-less yunomi on a tiny foot ring, lower two-thirds deep blue-green, top third pale cream, flat pale-green tea visible below the rim, three white steam wisps rising above it")
+  part: cup: single lathe with foot ring in profile, walls ~0.08 of width thick, open hollow top, 0.042u diameter at rim tapering slightly narrower downward, 0.048u tall, vertex-colour two-tone glaze (top third pale cream, rest deep blue-green), base on ground
+  part: tea: flat pale-green disc, radius = inner cup radius (~0.017u), horizontal, 0.0072u (0.15 of height) below the rim
+  part: steam: three wavy thin white wisps merged into one mesh, rising from just above the rim up to ~0.07u above it

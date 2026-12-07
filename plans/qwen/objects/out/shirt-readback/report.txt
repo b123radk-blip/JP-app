@@ -1,0 +1,20 @@
+## Read back: BRIEF UNCLEAR (shirt: "A blue T-shirt standing upright facing the viewer: a flat T silhouette with short sleeves angled down at the shoulders, a dark round neck notch at the top centre, one white stripe across the chest, darker cuffs and bottom hem.")
+  part: body: flat extruded T-shape (S.poly), blue #2563c4, 0.265u x 0.371u x 0.027u, centred at origin facing +z, sleeves ~0.05u long at top corners angled down ~30 degrees
+  part: neck notch: dark curved notch at the top middle of the body, ~0.06u wide, ~0.03u tall
+  part: chest stripe: white horizontal band across the chest, ~0.16u wide, ~0.035u tall, centred on body height
+  part: cuffs: darker-blue bands at both sleeve ends, ~0.02u wide
+  part: bottom hem: darker-blue band along the bottom edge, torso width, ~0.025u tall
+  FAIL unclear: "a round neck opening: a dark curved notch": a notch cut through the T outline (a real hole, background visible) / or / a dark curved shape applied on the front surface (no hole)
+  FAIL unclear: "one bold colour (blue or green)": either colour is acceptable, builder picks (both satisfy the brief, so not a contradiction, but a picker must choose)
+  FAIL unclear: "at most 3 draw calls": stripe, notch, cuffs and hem must be merged/textured into the body mesh / or / details as separate meshes within the 3-call budget
+  FAIL unclear: "angled down": sleeve axis slopes downward from shoulder to cuff (~30 degrees) / or / sleeves hang vertically with only the shoulder seam angled
+  FAIL unclear: "dark curved notch / darker cuffs and hem": darker shade of the chosen body colour / or / near-black / neutral dark shade
+  FAIL unclear: "0.5 x 0.7 x 0.05 m ... 0.265u long (x)": 0.265u is the torso width excluding sleeves / or / 0.265u is the overall width including the sleeve tips
+  FAIL unclear: "front (+z)": the visible front of the shirt faces +z, back is plain / or / the shirt's front graphic faces +z but both faces may show the stripe
+  FAIL unclear: "darker cuffs at the sleeve ends and at the bottom hem": bands on the front face only / or / bands wrapping the full 0.027u depth
+  FAIL unclear: "Q2 yes": both sleeves count as 'at the top' even though angled down / or / only horizontal sleeves count as 'at the top'
+  FAIL unclear: "identity question also turns it": the back must also read as a shirt (plain back is fine) / or / the back needs distinct detail
+  FAIL unclear: "flat T shape": a single flat slab 0.027u deep throughout / or / slightly shaped body (waist taper) within the flat reading
+  FAIL unclear: "a white stripe across the chest": one horizontal band only / or / multiple stripes (the word 'stripe' is singular, so one)
+  FAIL unclear: "card view (yaw 0, level)": orthographic-style flat view where the 0.027u depth is invisible / or / perspective view showing slight depth
+  FAIL unclear: "S.poly outline": one polygon path for the T silhouette / or / poly with a hole for the neck

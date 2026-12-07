@@ -1,0 +1,8 @@
+## Read back: CLEAR (car: "A side-view small red family car: long low rounded body, shorter red cabin set rearward with two pale-blue side windows split by a red pillar, two big black wheels with grey hubs half hidden under the body, yellow headlight and grey bumper at the front, red light and grey bumper at the back.")
+  part: lower body: rounded slab (S.roundRect), bright red, ~2.226u long x 0.32u tall x 0.954u deep, base above ground with wheels showing
+  part: cabin: shorter rounded slab, red, ~1.0u long x 0.28u tall x ~0.81u deep, on top of the lower body, set a little toward the back
+  part: side windows: two pale-blue panels per side (~0.45u long, ~0.14u tall) on the cabin faces with a red body-coloured pillar between, mirrored to both sides via P.mirror
+  part: wheels: two P.wheel wheels, black tyre with grey hub, 0.334u diameter (0.42 of height), one under the front (x ~ +0.75u) and one under the back (x ~ -0.75u), upper half overlapped by the body
+  part: headlight: small yellow rounded shape at the front end (x ~ +1.11u), ~0.12u wide, at mid body height
+  part: taillight: small red shape at the back end (x ~ -1.11u), ~0.12u wide, similar height
+  part: bumpers: two grey strips, front and back ends, ~0.06u tall, full 0.954u depth, at the body's lower edge

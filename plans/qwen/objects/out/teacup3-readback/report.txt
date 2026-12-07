@@ -1,0 +1,6 @@
+## Read back: BRIEF UNCLEAR (teacup3: "A small tall handleless yunomi on a table, straight sides widening slightly to the rim, cream band around the top third over a deep blue body, narrow foot ring, flat pale-green tea surface visible below the open rim, three thin wavy pale steam strands rising above the opening.")
+  part: cup body: lathe, straight sides flaring slightly to rim, hollow open top, walls 0.08 of width thick, ~0.042u wide x 0.048u tall, deep blue lower two thirds with pale cream band on top third, centred sitting on y=0
+  part: tea: flat pale-green disc just inside the inner wall radius, ~0.016u radius, sitting 0.0072u (0.15 of cup height) below the rim, horizontal
+  part: foot ring: small narrow ring at the bottom, ~0.016u radius, few mm tall, same dark glaze, cup resting on it
+  part: steam (steam:1 only): 2-3 thin pale wavy strands rising 0.01-0.02u above the rim, gently curved, vessel unchanged
+  FAIL question "Do thin pale strands rise above the opening?": the brief leads to "yes", the probe file expects "no"

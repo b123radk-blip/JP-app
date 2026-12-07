@@ -1,0 +1,16 @@
+1. **Picture in my head:** A tan leather shoulder bag standing upright, seen from the front: a plump rounded-rectangle body with a darker brown flap folding over its top half, one small gold button at the flap's centre, a faint light stitch line edging the flap, and one slim tan band arcing high above the body like a shoulder strap would hang on a shoulder.
+
+2. **Parts:**
+- **Body:** a slab with big rounded corners (rounded-rectangle extrusion, edges softened), bulging slightly toward +z at the front; tan leather colour (~#c89050); 0.212u wide (x) × 0.159u tall (y) × ~0.06u of its 0.08u depth; centred at the origin, front facing +z.
+- **Front flap:** a slightly darker brown (e.g. ~#8a5a30) rounded panel hugging the body's front bulge, covering the top half of the front face (~0.19u wide × 0.08u tall), its bottom edge ending at the body's midline; sits at the front surface (+z side), a hair in front of the body.
+- **Buckle/button:** one small gold disc or rounded square (~0.015u across), centred horizontally on the flap and near its middle vertically; the only metal part.
+- **Stitching line:** a thin light-cream line running along the flap's bottom and side edges (dashed or continuous thin band), a few millimetres inside the flap edge.
+- **Strap:** exactly ONE flat band ~0.04 of the bag width wide (≈0.008u, ~8.5 mm), tan or darker leather, leaving the body at the two top corners and rising in one long arch whose apex is about twice the bag height above the top (~0.32u above the top of the body, i.e. total object height roughly 3× the bag height); thin in z (~0.003u). No other handles.
+
+3. **Answers:**
+- Q1: **"a bag"** — the rounded soft body, flap, buckle and long shoulder strap are exactly the cues that separate a bag from a box (hard edges), toolbox (rigid with short handle), basket (woven open top) or pillow (no flap, no strap).
+- Q2: **"yes"** — the brief explicitly requires ONE long thin strap arching to twice the bag height above the body, so a long thin strap rising high above it is guaranteed.
+
+4. **Unclear:** [] — everything is pinned down: strap length and width are given numerically, the flap position and buckle are explicit, and "gold buckle **or** button" doesn't change how it reads (both are one small gold dot in the flap's middle).
+
+{"picture": "A tan soft shoulder bag from the front: rounded slab body, darker brown flap over the top half with one small gold button and a light stitch edge, and one thin leather strap arching twice the bag height above it.", "parts": ["body: rounded-corner slab with soft edges, slight front bulge, tan leather, 0.212u x 0.159u x ~0.06u deep, centred at origin facing +z", "front flap: darker brown rounded panel, ~0.19u x 0.08u, covering the top half of the front face, on the +z surface", "buckle: one small gold disc ~0.015u across, middle of the flap, only metal part", "stitching: thin light-cream line along the flap's bottom and side edges", "strap: one flat tan band ~0.008u wide (0.04 of bag width), leaving both top corners and arcing to ~0.32u above the body's top, no other handle"], "answers": ["a bag", "yes"], "unclear": []}

@@ -1,0 +1,7 @@
+## Read back: CLEAR (house: "A small cream cottage seen straight from the front: brown door with a gold knob centred in the front wall, one pale-blue square window with a white cross frame on each side of it, a dark-red triangular-prism roof with gable ends facing front and back and a small chimney on the slope.")
+  part: walls: one box, cream/pale yellow, ~3.9 x 1.90 x 3.9 u, on the ground, centred
+  part: roof: triangular prism, dark red, ~4.24 x 1.5 x 4.24 u, on top of the walls, gable triangles facing front (+z) and back, slight overhang past the walls
+  part: front door: flat brown rectangle ~0.9 wide x 1.21 tall, centred on the front wall face from the ground up
+  part: door knob: small gold sphere ~0.08 u at the middle of the door on the front face
+  part: two windows: pale-blue squares ~0.8 x 0.8 flush with the front wall, one either side of the door (x ~ +/-1.3) at mid wall height, each with a white cross frame
+  part: chimney: small dark-red box ~0.5 x 0.8 x 0.5 standing on one side of the roof slope

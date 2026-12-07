@@ -1,0 +1,9 @@
+## Read back: BRIEF UNCLEAR (bag: "A picture-book tan leather shoulder bag facing the viewer: soft rounded-rectangle body, darker flap folded over the top front with a small gold buckle, dark brown strap arcing high above, cream stitching around the flap edge.")
+  part: body: soft-edged box, leather tan #b5773a, 0.212 x 0.13 x 0.08 u, resting on the ground centred at x=0 z=0
+  part: flap: thin slab darker leather #8a5426, 0.21 x 0.075 x 0.086 u, draping over the body's top edge and down its front face
+  part: buckle: small gold #e0a832 rectangular frame 0.035 x 0.03 u with a short strap tongue, centred on the flap's front lower edge
+  part: strap: dark brown #5f3a1c curved tube radius ~0.008 u, arching from the body's upper edges to a peak ~0.15 u above the body in the x-y plane (total height ~0.30 u)
+  part: stitching: line of small cream #f0e2c0 dashes around the flap's free edge, the other shade
+  part: budget: merged into at most 3 draw calls, e.g. body, flap+strap+buckle, stitching
+  FAIL unclear: "a long strap rising in an arch above it": a long shoulder strap that rises high and attaches at the bag's sides/ends / or / a shorter top handle arch attached only at the top corners
+  FAIL unclear: "At most 3 draw calls": the limit includes every part (buckle, strap, stitching must all merge into <=3 meshes) / or / the limit is a soft guideline for the main shapes and small details may add meshes

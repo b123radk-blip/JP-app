@@ -1,0 +1,8 @@
+## Read back: BRIEF UNCLEAR (train-car: "Side-on silver commuter EMU carriage: long rounded-roof box, green stripe under a row of 10 pale-blue windows, 4 darker doors with small windows, black wheel bogies near each end, thin diamond pantograph on the roof.")
+  part: body: long box 10.6 x 1.55 x 1.5u with rounded top edges, silver, floor ~0.2u above ground
+  part: stripe: thin box 10.6u x 0.12u, green, both sides at window-bottom height
+  part: windows: 10 pale-blue quads per side (~0.6 x 0.5u each), evenly spaced along the side
+  part: doors: 4 tall darker rectangles per side (~0.55 x 1.3u), each with a small pale-blue window, evenly spaced
+  part: wheels: small black cylinders (r ~0.18u) in bogies near each end, one pair visible per axle on each side, bottoms at y=0
+  part: pantograph: thin dark diamond frame ~0.9 x 0.6u on the roof near x=+2.5u, top under 1.908u
+  FAIL unclear: "2 pairs of small black wheels (bogies) near each end": two pairs total: one bogie near each end / or / two pairs at each end: a bogie near each end plus one more, i.e. four pairs

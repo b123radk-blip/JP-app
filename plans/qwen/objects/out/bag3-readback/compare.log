@@ -1,0 +1,8 @@
+Checking each MUST-HAVE against their description:
+
+- **M1**: "rounded slab (S.roundRect r=0.02u), tan leather, 0.21u x 0.085u x 0.08u, on y=0, front bulging 0.006u" — all present. ✓
+- **M2**: darker rounded panel over the front y 0.045 to 0.085, one gold button 0.008u at the flap's centre; no other metal mentioned. ✓
+- **M3**: "one flat band 0.0085u wide x 0.003u thick, G.tube arch from (x -0.1, y 0.085) to (x +0.1, y 0.085) peaking at y 0.155", "leaving open space under the arch" (0.07u above the body) — one band, top corners, smooth arch, peak height, clear gap all stated. ✓
+- **M4**: "thin light-cream tube along the flap edge" — lighter-coloured stitching tube present. ✓
+
+{"missing": []}
