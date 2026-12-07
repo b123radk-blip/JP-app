@@ -1,0 +1,9 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a wooden park bench with dark metal legs, shown from five angles on a blue background")
+  seen: seat: flat orange-brown wooden slats running the full length, gaps between planks visible from above
+  seen: backrest: two-three horizontal wooden slats raised behind the seat on end posts
+  seen: legs: dark near-black square metal posts at each end, back posts continuing up to hold the backrest
+  seen: side frame: dark metal rail/armrest running from front leg up along the back
+  seen: armrests: thin dark bars visible only in the side view
+  odd: side view shows crossing rails that read as extra bars rather than a clean frame
+  odd: back slats look almost flat from above and the seat looks unusually deep
+  odd: no armrests visible from the front/back despite the side view showing bars
