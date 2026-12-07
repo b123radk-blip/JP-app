@@ -1,0 +1,14 @@
+**1. First glance:** A cartoon-style red bus — a long, rounded box with a row of windows, a passenger door and small wheels, seen from five angles against a dark blue background.
+
+**2. Parts:**
+- **Body:** a long, low, rounded red box (bright coral red, flat-shaded low-poly), spanning most of the frame in the side views; rounded nose and tail.
+- **Side windows:** a row of about six pale blue-white rectangular windows along the upper side of the body, evenly spaced.
+- **Door:** a tall double-panel door with dark framing and two lighter panels, positioned a bit behind the front wheel, towards the front half of the bus.
+- **Front (side view):** a large near-square pale window (windscreen) with a dark frame fills the whole front; below it the red front panel and two small black wheels visible at the bottom corners.
+- **Yellow bits:** small yellow marks at the front top corners in the side/three-quarter views (they look like headlights or indicator lights), and a small yellow piece near the roofline at the front in the back view too.
+- **Wheels:** two small dark grey/black round wheels with lighter hub centres, under the body about a third from each end.
+- **Roof (from above):** the rounded red top with the window row just visible on each side and the door panel near the front; the yellow bit sits on the front roof corner.
+
+**3. Oddities:** The front is almost entirely one big windscreen with no grille, bumper or separate lights except tiny yellow marks; the back has no windows or markings at all in one view yet windows show along its top edge in another; the wheels are very small relative to the tall body; there are no interior seats visible through the windows; the "from above" view shows the bus tilted so the perspective looks slightly squashed.
+
+{"looks": "a cartoon low-poly red bus", "parts": ["body: long rounded low-poly red box", "side windows: row of ~6 pale rectangular windows, upper side", "door: tall dark-framed double-panel door, front half", "windscreen: large pale square front window with dark frame", "wheels: two small dark round wheels with light hubs, under body", "yellow bits: small yellow marks at front top corners (lights)", "roof: rounded red top, smooth, no features"], "odd": ["tiny yellow corner lights instead of a proper front end", "back view shows no windows but top edge shows some in another angle", "wheels disproportionately small for the body", "no visible interior through the windows"]}

@@ -1,0 +1,12 @@
+Reading the description against the brief as a plain text check:
+
+- **Body, colour, rounded box**: described ("long rounded low-poly red box") — matches.
+- **Row of ~6 pale-blue windows**: described ("row of ~6 pale rectangular windows, upper side"). Only one side is named, but the observer also notes windows visible "from another angle" — a side-on viewer can't judge P.mirror from the front view, so this isn't a clear at-a-glance mismatch.
+- **Door**: described ("tall dark-framed double-panel door, front half") — matches (+z near front).
+- **Wrapping front window**: described as a large front windscreen; the observer only calls it a "pale square" rather than wrapping, but it's clearly there — not a missing part.
+- **Wheels with hubs**: described (two dark round wheels with light hubs, front and back thirds). "Disproportionately small" is a styling quibble, not a missing or extra part; a cartoon bus with small wheels still reads as a bus.
+- **Lit sign box over the front window**: most plausibly the "small yellow marks at front top corners" — it's present in some form; whether it's a box centred over the window vs corner lights is a detail level, not something a child would call missing.
+
+Nothing described is something a real city bus never has (the yellow corner bits, roof smoothness, no interior are all within "simple shapes / flat colours / fewer details" territory). The first-glance read ("a cartoon low-poly red bus") is exactly the brief's What.
+
+{"missing": [], "extra": [], "wrong": []}

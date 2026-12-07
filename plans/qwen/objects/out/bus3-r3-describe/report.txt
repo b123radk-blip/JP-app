@@ -1,0 +1,12 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a cartoon low-poly red bus")
+  seen: body: long rounded low-poly red box
+  seen: side windows: row of ~6 pale rectangular windows, upper side
+  seen: door: tall dark-framed double-panel door, front half
+  seen: windscreen: large pale square front window with dark frame
+  seen: wheels: two small dark round wheels with light hubs, under body
+  seen: yellow bits: small yellow marks at front top corners (lights)
+  seen: roof: rounded red top, smooth, no features
+  odd: tiny yellow corner lights instead of a proper front end
+  odd: back view shows no windows but top edge shows some in another angle
+  odd: wheels disproportionately small for the body
+  odd: no visible interior through the windows
