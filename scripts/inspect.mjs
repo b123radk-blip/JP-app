@@ -16,12 +16,14 @@ import { mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import { launch, serve, watchPage } from './lib/browser.mjs';
 import { measure, aim } from './lib/inspect-page.mjs';
 import { goalChecker } from './lib/goals.mjs';
+import { goalShapes, shapeText } from './lib/plan-shapes.mjs';
 
 const T0 = Date.now(), arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const id = process.argv[2], look = arg('--look'), OUT = arg('--out', `.cache/inspect/${id}`), recipe = arg('--recipe') ? readFileSync(arg('--recipe'), 'utf8') : null;
 const times = look ? [Number(arg('--t', '1.5'))] : arg('--times', '1,2.5').split(',').map(Number), scan = Number(arg('--scan', '0.5'));
 let LOOP = Number(arg('--loop', '7'));
 const goalList = arg('--goals') ? JSON.parse(readFileSync(arg('--goals'), 'utf8')) : [], goals = arg('--goals') ? goalChecker(goalList) : null, quick = process.argv.includes('--quick');
+if (arg('--goals')) { const bad = goalShapes(JSON.parse(readFileSync(arg('--goals'), 'utf8')), 99); if (bad.length) { console.log(shapeText(bad, arg('--goals'))); console.log('stopped before measuring: fix the goals file\'s shapes, then rerun'); process.exit(2); } }
 const watch = goals?.watch() ?? [];   // props the goals measure from the learner's seat (visible, big, faces)
 const VIEWS = { front: [0, 0.05], right: [90, 0.1], left: [-90, 0.1], back: [180, 0.1], top: [0, 1.45], low: [0, -0.25], 'front-right': [40, 0.3], 'front-left': [-40, 0.3] };
 if (!id) { console.log('usage: node scripts/inspect.mjs <card id> [--times 1,2.5] [--scan 0.5] [--people] [--strict] [--recipe try.json] [--out dir] | --look T3 [--from right] [--t 1.5] [--zoom 2]'); process.exit(1); }

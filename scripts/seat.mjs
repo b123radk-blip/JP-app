@@ -23,11 +23,13 @@ import { launch, serve, watchPage } from './lib/browser.mjs';
 import { seatMap } from './lib/seat-page.mjs';
 import { pixelTruth } from './lib/pixel-page.mjs';
 import { mapText, judgeSeat, SEAT_GOAL } from './lib/seat.mjs';
+import { goalShapes, shapeText } from './lib/plan-shapes.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const id = process.argv[2];
 if (!id || id.startsWith('--')) { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n')); process.exit(id ? 2 : 0); }
 const goals = (arg('--goals') ? JSON.parse(readFileSync(arg('--goals'), 'utf8')) : []).filter(SEAT_GOAL);
+if (arg('--goals')) { const bad = goalShapes(JSON.parse(readFileSync(arg('--goals'), 'utf8')), 99); if (bad.length) { console.log(shapeText(bad, arg('--goals'))); console.log('stopped before measuring: fix the goals file\'s shapes, then rerun'); process.exit(2); } }
 const list = (s) => (s ?? '').split(',').map((x) => x.trim()).filter(Boolean);
 const sees = [...new Set([...list(arg('--sees')), ...goals.filter((g) => g.sees).map((g) => g.sees)])];
 const touches = [...list(arg('--touches')).map((x) => { const [thing, by] = x.split(':'); return { thing, by }; }), ...goals.filter((g) => g.touches).map((g) => ({ thing: g.touches, by: g.by }))]

@@ -346,7 +346,7 @@ async function planTask(name, plan, M, t0, base, rec, say) {
   const card = plan.match(/^Card:\s*(\S+)/m)?.[1], lay = outs.find((f) => /layout/.test(f) && f.endsWith('.json')), gl = outs.find((f) => /goals/.test(f) && f.endsWith('.json'));
   const md = outs.find((f) => f.endsWith('.md'));
   // plan-check (the layout on the real models) and plan-lint (the plan against itself); one fix round if either complains
-  let faults = [];
+  let faults = [], crashed = null;
   const verify = async () => {
     const probs = []; faults = [];
     if (card && lay && gl && existsSync(lay) && existsSync(gl)) {
@@ -355,6 +355,7 @@ async function planTask(name, plan, M, t0, base, rec, say) {
       say(`plan-check (exit ${pc.code}): ${lines.filter((l) => /^\s*PASS/.test(l)).length} PASS, ${lines.filter((l) => /^\s*FAIL/.test(l)).length} FAIL, ${lines.filter((l) => /^\s*BUILD/.test(l)).length} BUILD`);
       rec.push('```', ...lines.slice(0, 60), '```');
       // exit 2: an evaluator (inspect, motion, seat, look) did not finish; exit 1 alone can be a goal FAIL
+      const tc = toolCrash(pc.out); if (tc) crashed = `plan-check crashed in our code: ${tc}`;
       if (pc.code === 2 || (pc.code !== 0 && !lines.some((l) => /^## Goals/.test(l)))) probs.push(`plan-check could not run on the layout (exit ${pc.code}): ${tail(pc.out, 8)}`);
       probs.push(...lines.filter((l) => /^\s*FAIL/.test(l)).map((l) => `plan-check ${l.trim()}`));
       probs.push(...pc.out.split(/\r?\n/).filter((l) => /TOO FAR by /.test(l)).map((l) => `plan-check reach ${l.trim()} (move the target or the person by that much and rerun plan_check)`));
@@ -373,6 +374,7 @@ async function planTask(name, plan, M, t0, base, rec, say) {
     return probs;
   };
   let probs = await verify();
+  if (crashed) { say(`Watcher: TOOL CRASH: ${crashed}`); return `NEEDS OPUS: tool crash (ours, not the plan's): ${crashed.slice(0, 200)}`; }
   // faults the layout shows go to the fix round too, but only goal FAILs, lint ERRORs and a broken check need Opus after it
   // a missing output (round 1 ran out of time) gets the same one extra round: finish the files first
   if ((probs.length || faults.length || missing.length) && !process.env.QWEN_PLAN_ONE_ROUND) {
@@ -449,7 +451,7 @@ async function check(name, plan, modelKey = null) {
       if (!ph) probeLine = `probe.mjs gave no result (exit ${pr.code}):\n${tail(pr.out, 10)}`;
     }
   }
-  return { ...res, goalsOk, ok: testOk && goalsOk, goalsLine: head ? head[0] : `inspect gave no Goals result (exit ${g.code}${g.timedOut ? ', timed out' : ''})`, goalLines: [...lines, ...snaps.map((l) => `  SNAP ${l.trim().slice(2)}`), ...(probeLine ? [probeLine] : [])],
+  return { ...res, crash: toolCrash([g.out, mo.out, se?.out ?? '', li.out].join('\n')), goalsOk, ok: testOk && goalsOk, goalsLine: head ? head[0] : `inspect gave no Goals result (exit ${g.code}${g.timedOut ? ', timed out' : ''})`, goalLines: [...lines, ...snaps.map((l) => `  SNAP ${l.trim().slice(2)}`), ...(probeLine ? [probeLine] : [])],
     inspectTail: !ih ? tail(g.out, 20) : !mh ? `motion.mjs gave no result (exit ${mo.code}${mo.timedOut ? ', timed out' : ''}):\n${tail(mo.out, 10)}` : se && !sh ? `seat.mjs gave no result (exit ${se.code}):\n${tail(se.out, 10)}` : !lintOk ? `scene-lint.mjs could not check the code (exit ${li.code}):\n${tail(li.out, 10)}` : '' };
 }
 const checkText = (c) => [c.testOk ? 'npm test: passed' : `npm test FAILED:\n\`\`\`\n${c.test}\n\`\`\``,
@@ -624,6 +626,17 @@ async function probeTask(name, plan, M, say) {
 let reviewOff = has('--no-review') ? 'turned off (--no-review)' : null;
 
 const SERVER_DOWN = 'waiting: the model server is not running';
+// a checker that crashed on its own code (a JS error whose stack never passes through code the model wrote: a q-*.js
+// scene, a library object, a layout's make code) is our bug, not the model's: the task stops for Opus instead of the
+// model spending rounds on it (131 掛ける spent 29 min, and edited inspect.mjs, on a NaN moment of ours)
+function toolCrash(out) {
+  const at = out.split(/\r?\n/).findIndex((l) => /\b(TypeError|ReferenceError|RangeError|SyntaxError|Error): /.test(l));
+  if (at < 0) return null;
+  const frames = out.split(/\r?\n/).slice(at, at + 25).filter((l) => /^\s+at /.test(l));
+  const near = out.split(/\r?\n/).slice(Math.max(0, at - 3), at + 3).join(' ');
+  if (!frames.length || /vignettes[\\/]q-(?!common)[\w-]+\.js|pieces[\\/]objects[\\/]/.test(near) || frames.some((l) => /vignettes[\\/]q-(?!common)[\w-]+\.js|pieces[\\/]objects[\\/]|<anonymous>|eval at|new Function/.test(l))) return null;
+  return [out.split(/\r?\n/)[at].trim(), ...frames.slice(0, 3).map((l) => l.trim())].join(' | ');
+}
 async function doPlan(name) {
   const t0 = Date.now(), base = git('rev-parse HEAD'), plan = readFileSync(`${Q}/${name}`, 'utf8'), M = modelFor(planModel(plan));
   const rec = [`# Loop: ${name}`, '', `Model: ${M.name} (${M.label}): pi ${M.pi}${M.repair ? `; repair rounds --thinking ${M.repair}` : ''}.`, '', `Started ${new Date().toISOString()} at ${base.slice(0, 7)}.`, ''];
@@ -668,6 +681,7 @@ async function doPlan(name) {
     say(`Watcher's checks: ${lastCheck.testOk ? 'npm test passed' : 'npm test FAILED'}; ${lastCheck.goalsOk == null ? 'no goals to check' : lastCheck.goalsLine}`);
     if (lastCheck.goalLines?.length) rec.push('```', ...lastCheck.goalLines, '```');
     if (lastCheck.inspectTail) rec.push('```', lastCheck.inspectTail, '```');
+    if (!lastCheck.ok && lastCheck.crash) { say(`Watcher: TOOL CRASH: ${lastCheck.crash}`); outcome = `NEEDS OPUS: tool crash (ours, not the build's): ${lastCheck.crash.slice(0, 200)}`; push(name, rec); break; }
     if (!lastCheck.ok) { why = checkText(lastCheck) + (g ? `\n\nAlso: the watcher ${g}.` : ''); push(name, rec); continue; }
     const who = planReviewer(plan) === 'local' ? 'local reviewer' : 'Opus';
     if (reviewOff && who === 'Opus') { outcome = `CHECKS PASS, NOT REVIEWED (review ${reviewOff})`; break; }

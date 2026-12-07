@@ -13,6 +13,7 @@ import { spawn } from 'node:child_process';
 // a child script, run alongside the others (each opens its own browser): { status, stdout, stderr } like spawnSync
 const child = (args) => new Promise((ok) => { const c = spawn('node', args), o = [], e = []; c.stdout.on('data', (d) => o.push(d)); c.stderr.on('data', (d) => e.push(d)); c.on('close', (status) => ok({ status, stdout: Buffer.concat(o).toString('utf8'), stderr: Buffer.concat(e).toString('utf8') })); });
 import { launch, serve, watchPage } from './lib/browser.mjs';
+import { goalShapes, layoutShapes, shapeText } from './lib/plan-shapes.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const [id, file] = process.argv.slice(2);
@@ -23,6 +24,11 @@ const raw = JSON.parse(readFileSync(file, 'utf8')), card = JSON.parse(readFileSy
 const effect = raw.type === 'blockout' ? { ...(typeof card.effect === 'object' ? card.effect : {}), emblem: null, motion: 'none', vignette: raw } : raw;
 if (effect.vignette?.type !== 'blockout') { console.log(`${file}: its scene is not a blockout (vignette.type "blockout")`); process.exit(1); }
 const LOOP = arg('--loop', String(effect.vignette.loop ?? 7)), things = effect.vignette.things ?? [];
+{ // wrong shapes crash the checks deep inside: say so here, plainly, and stop
+  let gl = []; if (goalsFile) { try { gl = JSON.parse(readFileSync(goalsFile, 'utf8')); } catch (e) { console.log(`SHAPE ${goalsFile}: not JSON: ${e.message}`); process.exit(2); } }
+  const bad = [...layoutShapes(effect.vignette).map((p) => ({ ...p, f: file })), ...goalShapes(gl, +LOOP).map((p) => ({ ...p, f: goalsFile }))];
+  if (bad.length) { console.log(bad.map((p) => shapeText([p], p.f)).join('\n')); console.log(`plan-check stopped before measuring: ${bad.length} shape problem${bad.length > 1 ? 's' : ''} in the files (fix them, then rerun)`); process.exit(2); }
+}
 const recipeFile = `${OUT}/layout-effect.json`;
 writeFileSync(recipeFile, JSON.stringify(effect));
 const out = [`# Plan check of card ${id} (${card.kanji ?? ''} ${card.meaning ?? ''}) with ${file}`, ''];

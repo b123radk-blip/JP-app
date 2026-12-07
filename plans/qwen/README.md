@@ -79,6 +79,10 @@ ground). Then:
 - The plan is done when every goal says PASS and the whole-loop list has no fault the plan doesn't want. Don't stop
   while one fails if you have rounds left; don't keep changing things once all pass.
 - Never edit the goals file. If a goal looks wrong or impossible, leave it failing and explain it in the report.
+- A checker that prints `SHAPE ...` names a wrong shape in your goals or layout file (e.g. `"t": 2` where a window
+  `[1.7, 2.3]` belongs): fix that file. A checker that crashes with a JavaScript error (`TypeError ...` with `at ...`
+  lines) in code you did not write is our bug: never edit the checker (scripts/ is put back), write the error in your
+  report and stop retrying it; the watcher sends it to Opus.
 - A goal's PASS or FAIL is what you report about it: paste the Goals lines. Don't call a goal met that says FAIL.
 - To measure a prop by name, give it one in the code (`mesh.name = 'sandbox'`) when the plan asks you to.
 
