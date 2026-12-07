@@ -108,3 +108,48 @@ her chest against the desk edge. **(Round 2: the same 0.01 u step did fix the Fi
   No PASSES INTO / FLOATS faults remain; every moment's "Bodies passing into things" says "No measured faults".
 - `node scripts/orbit.mjs w1436570 --times 1.5,3.1,6.0 --out plans/qwen/renders/149-shimeru.jpg`: re-looked all six
   views; the 0.01 u step changes nothing visible, the story (bend, pulls, sparkle moment, upright nod) is unchanged.
+## Round 3
+
+### What I changed
+
+- `src/effects/vignettes/q-tie-up.js` — one number: the sparkle's pop window moved from
+  `inOut(v, 3.5, 0.15, 4.05, 0.15)` to `inOut(v, 3.3, 0.15, 4.05, 0.15)`, so it rises 3.3-3.45 (as the payoff
+  pull lands at its apex) instead of starting at 3.5. Measured first (`measure` at t+3.5, the probe's picture 3):
+  the old window is exactly 0 at t=3.5 — the probe's model saw **no sparkle at all** in picture 3, and with the
+  knot's 0.02 u squeeze reading as "no change" it answered "unclear: I cannot tell from the picture" (the probe
+  log). Now picture 3 shows the sparkle at full size on the knot. The sparkle's size stays the plan's `s: 0.18`:
+  I tried 0.3 and 0.24 through `try_value` — both put skin points of her right fist and head inside the star
+  ("nothing passes through the woman" FAIL at t+3.5-4); the plan's 0.18 clears her at the new window and the
+  probe passes. The loop still closes (scale 0 before 3.3 and after 4.2), no snaps.
+- This is the only deviation from the plan's beat ("3.5 to 4.2: the sparkle bursts"); the plan's own probe goal
+  (`t: [0.5, 2.0, 3.5]`) needs the sparkle visible at 3.5, which the plan's start time makes impossible.
+
+### Checks (round 3, real last lines)
+
+- `node --check src/effects/vignettes/q-tie-up.js` — no output.
+- `npm test`: `content check ok: 855 cards (282 kanji, 573 words), 1 enabled deck(s), 1670 audio clips` /
+  `recipe check ok` / `fail 0`.
+- `node scripts/check-piece-costs.mjs vignette "^q-tie-up$"`: `746 recipes, 0 cost mismatches`.
+- `node scripts/motion.mjs w1436570 --goals plans/qwen/qplans/149-shimeru/goals.json`: Snaps none;
+  `Motion goals: 15 of 15 PASS`.
+- `node scripts/probe.mjs w1436570 --goals plans/qwen/qplans/149-shimeru/goals.json --model basalt`:
+  `## Picture questions: 2 of 2 PASS` — "what changes from picture 1 to picture 3: answered 'the red knot on top
+  of the parcel is pulled tight and sparkles' all 2 times, choices shuffled". I looked at `.cache/probe/w1436570/probe-2.png`:
+  picture 3 shows the yellow star at the knot under her hands.
+- `node scripts/inspect.mjs w1436570 --goals plans/qwen/qplans/149-shimeru/goals.json --loop 8.4 --times
+  0.5,1.5,3.1,3.7,4.6,6.0 --out plans/qwen/renders/149-shimeru`:
+
+```
+## Goals: 5 of 5 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+  PASS the parcel shows big: 20 moments, e.g. t+0: shows 18% as big as the kanji (needs ≥ 12)
+  PASS the learner sees the woman: 20 moments, e.g. t+0: 100% visible (needs ≥ 85)
+  PASS the learner sees the parcel: 20 moments, e.g. t+0: 71% visible (needs ≥ 60)
+  PASS the learner sees the kanji: 20 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS nothing passes through the woman: 20 moments, e.g. t+0: nothing passes into it
+```
+
+- POSSIBLE FAULTS of the last run: only the two known design lines —
+  `T4 mesh tailA (red #d03040): SUNK INTO T2 mesh red/beige #d03040/#c9a06a (gap -0.09u)` and the same for
+  `tailB`: the parcel object's own ribbon tails drape down the box's sides; the object's file must not change.
+- `node scripts/orbit.mjs w1436570 --times 1.5,3.1,6.0 --out plans/qwen/renders/149-shimeru.jpg`: re-rendered;
+  the story is unchanged (bend, pulls, sparkle at the knot, upright nod).
