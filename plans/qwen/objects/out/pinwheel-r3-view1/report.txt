@@ -1,0 +1,5 @@
+## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture)
+
+  FAIL reads as a pinwheel: asked "What is this object?" with the word hidden, the model said "a windmill toy" (Colored blades on a hub that rotate across the three frames, mounted on a stick, is a spinning windmill toy.); then "a pinwheel" (Four twisted flat blades on a stick around a central hub are shown rotating across the three frames, which is a hand-held pinwheel toy.); wanted "a pinwheel" (look at plans/qwen/objects/out/pinwheel-r3-view1/probe-1.png: make the pinwheel unmistakable from the learner's seat: its outline, its size, what it does, then run probe again)
+  PASS the four blades and the hub show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/pinwheel-r3-view1/probe-2.png)
+  PASS the blade colours show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/pinwheel-r3-view1/probe-3.png)
