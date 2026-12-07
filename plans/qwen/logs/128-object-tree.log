@@ -1,0 +1,14 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.3 min
+
+Done. Committed as `60ac893a` (not pushed).
+
+**What I built** — `src/effects/pieces/objects/tree.js`, one `solidProp` (1 draw call, 2592 tris):
+- Brown tapered trunk, ground to 0.45H at 0.1 of the width across, with two short tilted branches at the top.
+- Crown of 6 overlapping spheres in two greens: a bright centre ball (top at ~1.0H) plus darker side/front/back/bottom balls spanning the full 2.65u width and starting at 0.35H; the dark underside balls round off the bottom.
+
+**Verification** — `object-verify` passed every check: length 2.74u, height 3.13u, depth 2.58u (all within 25%), rests on y=0, centred, 1 draw call, 2592 triangles, 3 colours showing (second at 18.4%). The task has no `Opts`, so only the plain state applies.
+
+**Views** — opened `views.png`: the card view reads as a brown trunk under a big round green top (the tell), side/back/three-quarter keep the same outline, above shows the lumpy cluster with the trunk below. No named defect found, so geometry stayed as built on the first pass.
+
+Report is at `plans/qwen/done/128-object-tree.md`, noting the two remaining cosmetic points (the crown is visibly ball-built as briefed; the bright green centre shows in only ~18% of pixels and the branches are hidden inside the crown edge).
