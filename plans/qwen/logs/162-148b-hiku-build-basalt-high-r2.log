@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.2 min
+
+Round 2 complete. Summary:
+
+**The FAIL and its real cause:** the probe model called the instrument a violin ("held under the chin"). Round 1's numbers hid it: the guitar object **rests on its origin** with the neck 0.10 u above it, so at the plan's 35° roll the neck/headstock reached y≈0.74 — her chin — and both hand targets floated ~0.10 u below the real neck (the `touches` goal passed only via the bounding box). From the seat it genuinely read as a violin.
+
+**What I changed** (`src/effects/vignettes/q-play-strings.js`, all plan-code numbers):
+- Guitar: `OBJECTS['guitar'](u * 1.18)` at (0.50, 0.37, 0.25), rolled 15° — neck low across her chest, 0.14 u below her chin, soundhole at (0.32, 0.44).
+- Left hand now truly on the neck's front face: `handTo('L', W(0.64, 0.53, 0.28), 1)` (touch: 139/475 skin points within 0.01 u, vs the 8-27 box artifact before).
+- Strum over the strings: `W(0.385 - 0.01s, 0.504 - 0.10s, 0.315 - 0.005s)` — bottom inside the 0.28 arm, strums fully reached again (down 0.07).
+- Gaze point, note bases and comments follow the new geometry.
+
+**Results:** probe now **2 of 2 PASS** ("a guitar" both times — it said "violin" both times with the old geometry); `check_goals` 24 of 24 PASS, no snaps; final inspect: `## Goals: 8 of 8 PASS`, only the meant dog-hop line; `npm test`, `check-piece-costs` (0 mismatches), orbit and inspect all clean; held close-ups show the fist on the neck and the hand over the strings.
+
+**Commits:** `Qwen: 162-148b-hiku-build-basalt-high round 2` (code + renders) and `Qwen report: 162-148b-hiku-build-basalt-high.md` (report with a `## Round 2` section). Not pushed; goals file and plan untouched.
