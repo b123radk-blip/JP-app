@@ -1,0 +1,19 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.3 min
+
+Round 3 done. Summary:
+
+**The problem:** the second probe's picture 3 is at t+3.5, but the sparkle's `inOut(v, 3.5, 0.15, …)` is exactly 0 at t=3.5 — it only *starts* rising there. So the vision model saw no sparkle at all in picture 3, and with the knot's 0.02 u squeeze reading as "no change", it answered "unclear: I cannot tell from the picture".
+
+**The fix** (`src/effects/vignettes/q-tie-up.js`, one number): the sparkle pop window moved from `inOut(v, 3.5, 0.15, 4.05, 0.15)` to `inOut(v, 3.3, 0.15, 4.05, 0.15)` — it rises 3.3–3.45 as the payoff pull lands, so picture 3 shows it at full size; scale 0 outside, loop still closes, no snaps. I first tried enlarging the star (`s: 0.3`, then `0.24`) through `try_value`, but both put her fist/head skin points inside it ("nothing passes through the woman" FAIL); the plan's own `s: 0.18` clears her at the new window.
+
+**Checks (all real):**
+- `node --check`, `npm test` (0 fail), `check-piece-costs`: 0 mismatches
+- `motion`: Snaps none, Motion goals 15/15
+- `probe.mjs … --model basalt`: **2 of 2 PASS** — "answered 'the red knot on top of the parcel is pulled tight and sparkles' all 2 times" (I also looked at probe-2.png: the yellow star is at the knot in picture 3)
+- Full `inspect` with the goals: **Goals: 5 of 5 PASS**; only the two known design faults remain (the parcel object's own ribbon tails draping down the box sides, object file must not change)
+- `orbit.mjs` re-rendered to `plans/qwen/renders/149-shimeru.jpg`
+
+**Commits:** `Qwen: 149b-shimeru-build round 3` (code) and `Qwen report: 149b-shimeru-build round 3` (the report's new "## Round 3" section, with the deviation from the plan's 3.5 s sparkle start explained — the plan's probe goal makes that start time impossible). Not pushed.
+
+For the user to check in a headset: the sparkle now bursts as the pull lands rather than 0.2 s after — if that earlier pop feels wrong, the alternative is moving the probe's picture-3 moment instead (goals file, which I must not edit).
