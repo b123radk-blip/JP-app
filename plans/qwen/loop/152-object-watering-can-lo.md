@@ -47,3 +47,47 @@ picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model th
   FAIL has what a real one doesn't: small green pipe stub and grey lump near the handle base
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "green watering can with long spout")
+## Round 2: Qwen fixes the watering-can-lo
+pi (basalt-low): 0 after 1.2 min.
+```
+## Object watering-can-lo: length 0.283u (x), height 0.176u (y), depth 0.097u (z); 1 mesh (draw calls), 1176 triangles; about 69 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #339933 90.1%, #336633 7.7%, #999999 2.1%
+Colours from the back: #339933 90.1%, #336633 7.7%, #999999 2.2%
+
+  PASS has something to see: 1 meshes
+  PASS length about 0.239u: 0.283u
+  PASS height about 0.159u: 0.176u
+  PASS depth about 0.095u: 0.097u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x -0.008u, z 0u
+  PASS draw calls at most 3: 1
+  PASS triangles at most 8000: 1176
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 7.7%
+
+Pictures: .cache/object/watering-can-lo/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+Watcher: Qwen did not open views.png after its last change
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS identity: answered "a watering can" all 2 times, choices shuffled (plans/qwen/objects/out/watering-can-lo-r2-view1/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS tell: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/watering-can-lo-r2-view2/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 2)
+```
+## Describe it: FAIL (a fresh model described the five views without the brief: "a low-poly green watering can with a long spout")
+  seen: body: upright cylinder, bright green, darker green band near the bottom
+  seen: handle: flat arched loop over the top rim, green
+  seen: spout: long thin green rod from the lower side rising diagonally outward
+  seen: nozzle: small grey cone at the spout tip
+  seen: top view: circular green lid with a darker green curved rim segment
+  odd: side view shows an unexpected lumpy green-and-grey bump on top of the rim
+  odd: spout is unusually long, thin and low-attached, like a straw or rod
+  odd: nozzle is a bare cone with no visible spray holes
+  FAIL has what a real one doesn't: an unexplained lumpy green-and-grey bump on top of the rim
+```
+Describe it: FAIL (a fresh model described the five views without the brief: "a low-poly green watering can with a long spout")
