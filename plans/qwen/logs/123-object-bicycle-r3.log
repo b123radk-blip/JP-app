@@ -1,0 +1,17 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.6 min
+
+Done. Round 3 fixed and committed (not pushed).
+
+**What the watcher saw** — *"a white curved unattached piece arcing over the rear wheel that reads as a hook or wing"* was the **handlebar**, seen in the back view (mirrored, so the front is on the left, "over" a wheel) and from above. Two causes in one line of `src/effects/pieces/objects/bicycle.js`:
+
+1. the bar's `G.tube` was pushed as `parts.push([geo])` with **no colour**, so it merged as a pale/white tube while every other frame tube is red — a light arc at the top of the picture is exactly what reads as a hook or wing;
+2. the stem was thin (r 0.009) and stopped just short of the bar, so even coloured it would have looked laid on rather than part of the bike.
+
+**Fixes** (only that file; no `-angles.json` needed — no brief detail fails from the card view):
+- bar now `RED`, r 0.013 (segs 48→24, triangles 6468→6084); stem r 0.011 with its top inside the bar's middle, so head tube → stem → bar is one red line;
+- bar ends sweep back further, grips r 0.014 × 0.05 centred on each end so they still overlap the bar and point back along it.
+
+**Checks after the change** (`node scripts/object-verify.mjs "plans/qwen/queue/123-object-bicycle.md"`): all PASS — length 0.885u / height 0.524u / depth 0.29u, 1 mesh, 6084 tris, 4 colours over 1.5% (second 25.4%). `#ffffff` no longer appears in either colour list, confirming the old 1% white was the bar, not specular.
+
+**Views opened** after the change: whole sheet plus 3× crops of card view, back and from-above (`.cache/object/bicycle/zoomCard.png`, `zoomBack.png`, `zoomTop.png`) — red bar with black grips at the front, nothing pale or detached over either wheel. Report updated at `plans/qwen/done/123-object-bicycle.md` (Round 3 section + fresh check output + view notes).
