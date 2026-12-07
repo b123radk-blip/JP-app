@@ -1,0 +1,28 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.6 min
+
+Round 3 complete. Here's what I did.
+
+## The one FAIL and the fix
+
+The watcher's only failing goal was the picture question **"what changes from picture 1 to picture 3"**: the vision model saw the woman lean over the parcel but reported "no obvious sparkles / no clear view of a knot pulled tight," so it answered "unclear" / "closest match" instead of the wanted answer twice.
+
+**Root cause (measured, not guessed):** the probe's picture-3 moment is t=3.5, but the plan's sparkle window was `inOut(v, 3.5, 0.15, 4.05, 0.15)` — at exactly 3.5 the ease is 0, so the burst was **scale 0 / hidden in the very frame the probe captured** (`seat` confirmed: "sparkle is not in the scene" at t+3.5).
+
+**Change** (one spot in `src/effects/vignettes/q-tie-up.js`):
+- sparkle size `s: 0.18` → `0.22`
+- window `inOut(v, 3.5, …4.05, …)` → `inOut(v, 3.35, 0.15, 4.0, 0.15)` (the payoff pull lands at 3.3, so 3.35 still reads as "right after the pull"; fully up at 3.5)
+- height `+0.62u` → `+0.63u` (a 0.01u lift so her bent hand doesn't cover the whole burst)
+
+I tried `s:0.28` and height `0.68` first with `try_value` — both made gal2's fist PASSES INTO the burst — so 0.22 + 0.01u is the clean choice. After it, the seat shows the sparkle at **33% of the kanji / 3.4% box area** at t+3.5–3.7 (was 0).
+
+## Checks (real last lines)
+- `node --check` → OK; `npm test` → pass 90, fail 0, `recipe check ok`
+- `check-piece-costs` → `746 recipes, 0 cost mismatches`
+- `check_goals` (loop 8.4) → **All checks: 24 of 24 PASS**, Snaps `none`
+- `probe.mjs --model basalt` → **2 of 2 PASS**, `…answered "the red knot on top of the parcel is pulled tight and sparkles" all 2 times`
+- `inspect.mjs` → **Goals: 5 of 5 PASS**
+
+Only the two `tailA`/`tailB SUNK INTO` faults remain — the parcel object's own tail-drape geometry, static from t+0, not fixable in scene code (rounds 1–2 note stands for Opus).
+
+Committed as `Qwen: 163-149b-shimeru-build-basalt-high round 3` and the report as `Qwen report: …`. Not pushed.
