@@ -1,0 +1,13 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.5 min
+
+Done. Round 2 for the parcel object:
+
+**Diagnosis** — the probe image confirmed the geometry: the card camera is tilt 0, so the box top is edge-on. The knot read as "a lumpy red bulge" because the bow loops were flat spheres lying level beside the ball, and the tails lie flat on the top where the card view cannot see them at all (~2 px even where draped).
+
+**Changes**
+- `src/effects/pieces/objects/parcel.js` — the bow loops are now ellipsoids stretched along x (1.35 × 0.85), tilted 0.55 rad outward and raised to y H + 0.03, so they stand above the top edge angled like a bow. In `views.png`, "as the card shows it" now shows a knot with two upright loops instead of a lump. All dimensions stay per the brief; verify: 0.333 × 0.245 × 0.256 u, 4 draw calls, 1344 triangles, 3 colours, every check PASS.
+- `plans/qwen/objects/out/parcel-angles.json` (new, per the skill's "only after such a failure" rule) — `"the knot shows": { yaw: 20, tilt: 50 }`: from above and three-quarter front the ball, loops and both tails on the top all show, which is where a person tying the knot would actually look.
+- `plans/qwen/done/149b-shimeru-build-obj-parcel.md` — round-2 section added, last check output updated.
+
+Committed locally (`aa77d8fa`), not pushed. The watcher can rerun the probe from the declared angle to confirm the "yes".
