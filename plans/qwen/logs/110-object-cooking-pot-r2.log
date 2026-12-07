@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.7 min
+
+Done and committed (`21b69ec0`, not pushed).
+
+**The fault:** the original handles were flat wire loops (`G.tube`) lying in the x-y plane. From the front they read as loops, but from the side they projected edge-on to a thin vertical dark bar (~0.007u wide, 0.019u tall) on the pot body — the "slit" the fresh model noticed.
+
+**The fix** (`src/effects/pieces/objects/cooking-pot.js`, handles only): each handle is now the picture-book pot handle — a chunky **ear-loop with real depth**: a thick rounded outline (`S.poly`, corner r 0.0035u) with a small round hole, extruded 0.014u along z via `G.slab` (bevel 0.2), mirrored with `P.mirror(..., 'x')`. It still sticks out 0.021u past the wall each side (≈0.12 of the length, as the brief says), just under the rim.
+
+**After the change:**
+- `object-verify`: all PASS — 0.168 × 0.095 × 0.136u, 3 draw calls, 2938 triangles, 4 colours (second at 22.5%). (One intermediate run failed on length 0.565u because I forgot `L()` on the outline points; fixed immediately.)
+- `views.png`: card view shows both ear-loops with their holes clearly; three-quarter same; **side view now shows a compact rounded dark handle-end, not a slit**; back and above unchanged and correct.
+- `npm test`: recipe check ok, 0 pairs ≥ 0.72.
+- Report `plans/qwen/done/110-object-cooking-pot.md` updated with the round-2 story; no `angles.json` written (the tell passes from the card view, so no question needs a new view).
+
+For the user to check: the watcher's fresh description run — the side view should no longer be called a slit.
