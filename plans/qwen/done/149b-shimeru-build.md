@@ -26,7 +26,7 @@ the fault identical; the last two moved the fist off the tail and broke the plan
 hand must ride the tail (plan: "never a hand off the tail"), and the plan's own fix for hand faults at a tail is a
 longer tail **in the object file**, which the plan forbids changing. Left failing and explained here.
 The plan's desk-fault fallback (step her 0.01 u back) was not needed: the fault is the fist against the parcel, not
-her chest against the desk edge.
+her chest against the desk edge. **(Round 2: the same 0.01 u step did fix the FistL fault — see "Round 2" below.)**
 
 ## Checks (paste the real last lines of each)
 
@@ -68,4 +68,43 @@ her chest against the desk edge.
 - `T6 model gal2 PASSES INTO T2 mesh red/beige #d03040/#c9a06a: 4 skin points inside it, near the bones FistL`
   (t+3.1–3.7) — the left fist resting on `tailA` at the box's front-top corner; knuckle points dip into the parcel's
   bounding box. Left failing and explained under "Where I left the plan": every number-only fix either kept the
-  fault or broke the hands-on-tail goals.
+  fault or broke the hands-on-tail goals. **(Round 2: fixed — see below.)**
+
+## Round 2
+
+### What I changed
+
+- `src/effects/vignettes/q-tie-up.js` — one number: her feet stepped from `B.maxX + 0.81 * u` to `+ 0.82 * u`
+  (0.01 u back, +x). This is the plan's own stated fallback ("If 'nothing passes through the woman' faults ... step her
+  0.01 u back (+x)"). Measured first: at t+3.1/3.5/3.7 (the payoff apex hold) the left hand was at [0.60, 0.58,
+  0.37] — the fist's back knuckles just clipped the parcel box's front-top corner (box x 0.30–0.60, y 0.37–0.58,
+  z 0.075–0.325). Stepping her 0.01 u back shifts the whole reaching arm out of the corner while both grips stay on
+  the tails (all four `touches` goals still PASS: right 0.004–0.007 u, left touching–0.006 u; the pull goals still
+  PASS, the last pull now measures away 0.05 u against the 0.04 min). I first tried raising the grip y 0.582 → 0.589
+  (`try_value`): the fault did not move (the knuckles clear the corner from above but still enter from the side), so
+  that number stays at the plan's 0.582.
+
+### Checks (round 2, real last lines)
+
+- `node --check src/effects/vignettes/q-tie-up.js` — no output.
+- `npm test`: `content check ok: 855 cards (282 kanji, 573 words), 1 enabled deck(s), 1670 audio clips` / `recipe check ok`.
+- `node scripts/check-piece-costs.mjs vignette "^q-tie-up$"`: `746 recipes, 0 cost mismatches`.
+- `node scripts/motion.mjs w1436570 --goals plans/qwen/qplans/149-shimeru/goals.json`: Snaps none; `Motion goals: 15 of 15 PASS`.
+- `node scripts/inspect.mjs w1436570 --goals plans/qwen/qplans/149-shimeru/goals.json --loop 8.4 --times 0.5,1.5,3.1,3.7,4.6,6.0 --out plans/qwen/renders/149-shimeru`:
+
+```
+## Goals: 5 of 5 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+  PASS the parcel shows big: 20 moments, e.g. t+0: shows 18% as big as the kanji (needs ≥ 12)
+  PASS the learner sees the woman: 20 moments, e.g. t+0: 100% visible (needs ≥ 85)
+  PASS the learner sees the parcel: 20 moments, e.g. t+0: 71% visible (needs ≥ 60)
+  PASS the learner sees the kanji: 20 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS nothing passes through the woman: 20 moments, e.g. t+0: nothing passes into it
+```
+
+- Remaining whole-loop lines (unchanged, both the parcel object's own design — the ribbon tails hang down the box's
+  sides from the top; the object's file must not change):
+  `T4 mesh tailA (red #d03040): SUNK INTO T2 mesh red/beige #d03040/#c9a06a (gap -0.09u)` and
+  `T5 mesh tailB (red #d03040): SUNK INTO T2 mesh red/beige #d03040/#c9a06a (gap -0.09u)`.
+  No PASSES INTO / FLOATS faults remain; every moment's "Bodies passing into things" says "No measured faults".
+- `node scripts/orbit.mjs w1436570 --times 1.5,3.1,6.0 --out plans/qwen/renders/149-shimeru.jpg`: re-looked all six
+  views; the 0.01 u step changes nothing visible, the story (bend, pulls, sparkle moment, upright nod) is unchanged.
