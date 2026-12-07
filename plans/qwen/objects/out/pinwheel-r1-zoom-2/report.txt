@@ -1,0 +1,3 @@
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  PASS the four blades and the hub show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/pinwheel-r1-zoom-2/probe-1.png)
