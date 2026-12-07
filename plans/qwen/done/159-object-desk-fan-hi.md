@@ -42,6 +42,19 @@ The task has no `Opts:` line, so `object-verify` ran the plain state only; there
 - back: ring and blades with the white square motor in the middle.
 - from above: the round base disc, the cage edge-on above it.
 
+## Watcher round 1: "a fourth blade"
+A fresh model describing the five views said "a small pedestal fan with petal-shaped blue blades" and counted **four**
+blades where the brief says three. Cause: the blade ellipses were near-circular (0.16W x 0.135W) centred far out at
+0.26W from the hub, so each read as a detached round petal — three petals plus the hub's white bulge counted as a
+fourth, and the whole read partly as a flower. Fix: the blades are now long, thin slab ellipses (0.28W long x 0.11W
+wide, `Path.ellipse` centred at 0.17W with radii 0.14W / 0.055W), reaching from the hub toward the ring and swept
+~29° along their radius like a real fan's pitched blades. Three, 120° apart, unmistakably three from the card view.
+
+`node scripts/object-verify.mjs` after the fix: all PASS (1 draw call, 1920 triangles; 0.185u x 0.26u x 0.129u;
+colours #999999 61.9% / #ffffff 30.5% / #66cccc 7.6% as the card shows it — the blue is lighter-share now but still
+over 4%). Views opened: card, three-quarter and back all show three blue blades inside the grey cage; side and from
+above unchanged.
+
 ## What still looks wrong
 - The bounding height is 0.26u against the brief's 0.239u (+9%, within the 25% bound): the brief's own numbers force it — a ring 1.0 of the length across (0.185u diameter) centred at 0.7H tops out at 0.167 + 0.0925 = 0.26u. I kept the brief's numbers rather than shrink the ring.
-- The blades span about a third of the cage diameter; a real fan's blades nearly reach the ring. I kept them clear of the spokes and rim as built; the tell (blades inside a round cage) still reads at card scale.
+- The blades now span from the hub to about two-thirds of the cage radius; a real fan's blades nearly reach the ring. I kept them clear of the spokes and rim; the tell (three blue blades inside a round cage) reads at card scale.

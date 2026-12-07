@@ -22,11 +22,12 @@ export default function build(u, opts = {}) {
   // the white disc hub at the cage's middle and the white box motor behind it (toward -z)
   const hub = G.cyl(0.02 * u, 0.02 * u, 0.014 * u, 0, cy, 0.005 * u, Math.PI / 2, 0, 0, 16);
   const motor = G.box(0.25 * W, 0.25 * W, 0.032 * u, 0, cy, -0.018 * u);
-  // three light blue flat blades (slab ellipses) 120 degrees apart, from the hub toward the ring
+  // three light blue flat blades (slab ellipses) 120 degrees apart: long and thin, reaching from the hub toward
+  // the ring like a real fan's blades, each tilted along its radius so it reads as a blade, not a petal
   const blades = [];
   for (let i = 0; i < 3; i++) {
     const e = new THREE.Shape();
-    e.absellipse(0.26 * W, 0, 0.16 * W, 0.135 * W, 0, Math.PI * 2, false, 0);
+    e.ellipse(0.17 * W, 0, 0.14 * W, 0.055 * W, 0, Math.PI * 2, false, 0.5);    // long radially, thin, swept ~29°
     blades.push(G.slab(e, 0.006 * u, 0.3, { curveSegments: 10 }).rotateZ((i / 3) * Math.PI * 2).translate(0, cy, 0));
   }
   return solidProp([[base, white], [stand, white], [hub, white], [motor, white],
