@@ -1,0 +1,19 @@
+[
+ {"goal": "the woman shows big", "big": "gal2", "min": 15},
+ {"goal": "the dog shows big", "big": "shiba", "min": 8},
+ {"goal": "the learner sees the woman", "visible": "gal2", "min": 85},
+ {"goal": "the learner sees the dog", "visible": "shiba", "min": 85},
+ {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95},
+ {"goal": "the learner sees the bench beside the path", "visible": "bench", "min": 50},
+ {"goal": "nothing passes through the woman", "clear": "gal2"},
+ {"goal": "she glances down at the dog before she sets off", "looks": "gal2", "at": "shiba", "t": [0.45, 0.65], "max": 30},
+ {"goal": "she looks at the dog when she stops", "looks": "gal2", "at": "shiba", "t": [4.2, 4.5], "max": 30},
+ {"goal": "she strolls along the path away from the kanji", "moves": "gal2", "min": 0.4, "dir": "right", "t": [1.3, 3.4]},
+ {"goal": "the dog trots along with her", "moves": "shiba", "min": 0.35, "dir": "right", "t": [1.3, 3.5]},
+ {"goal": "she turns to walk along the path", "turns": "gal2", "min": 60, "t": [0.9, 1.3]},
+ {"goal": "she stops by the bench and stays there", "still": "gal2", "t": [4.0, 4.7], "max": 0.05},
+ {"goal": "the dog stops with her", "still": "shiba", "t": [4.0, 4.7], "max": 0.05},
+ {"goal": "she strolls back the way she came", "moves": "gal2", "min": 0.4, "dir": "left", "t": [5.1, 7.0]},
+ {"goal": "what the woman is doing", "probe": "What is the woman doing in this picture?", "choices": ["walking slowly along a path", "sitting on the bench", "riding a bicycle", "sweeping the path", "sleeping on the grass"], "answer": "walking slowly along a path", "t": 2.4},
+ {"goal": "what happens from picture 1 to picture 3", "probe": "What happens from picture 1 to picture 3?", "choices": ["she walks along the path with her dog, then stops with it", "she sits down on the bench and rests", "she runs away from the dog", "she takes the dog home in her arms", "she lies down on the path"], "answer": "she walks along the path with her dog, then stops with it", "t": [0.5, 2.4, 4.3]}
+]
