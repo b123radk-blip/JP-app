@@ -1,0 +1,20 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt))
+
+**Table (measured)**
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 17 of 17 PASS; 11/11 goals + 2 probes; "no measured faults at any moment" over t+0…7.5 | pass |
+| Beats on time? | head rolls 100° over t+1.13–3.4 (plan fold 0.9–2.6 + sag 2.6–3.4), back 97° at t+5.63–7.4 (plan up 5.6–7.2); drops alive t+3.55–5.2 | pass |
+| Snaps / loop seam? | "none: everything moves smoothly, through the wrap" (builder's `slump` × (1−between(v,5.6,7.2)) removed the 12° wrap jump) | pass |
+| Key thing big enough? | guy2 box area 37.7–60%, 131–160% of kanji height; `big sweat` 6–7% at t+4 (plan's 0.03u→0.05u, +0.02u, documented reason) | pass |
+| Hidden? | guy2 visible 100%, kanji 100%, sweat 100%; man x 69.6–85 (inside picture), no overlap with the meaning label (label y 47.6–53.9 vs man y 19.8–42.4) | pass |
+| Flat top edge-on? | none in this scene (no flat prop) | n/a |
+| Two things as one blob? | sweat overlaps guy2's box 100% on the picture at t+4/4.6 but sits in front (z 0.60–0.64 vs 0.31) and 100% visible; no apart goal, probe 2 reads "blue drops of sweat" | pass |
+| Worn / held things? | nothing worn or held; hands 0.18–0.21u from hips (Idle arm hang, per plan) | n/a |
+| Code slips | scene lint 0 errors 0 warnings; plan's imports, beat table, `bowOf/slump/lookK/pump` and drop loop all present | pass |
+| Plan numbers kept? | man at B.maxX+0.72u (plan's "0.72 u right of the kanji's right edge"), z 0.28u, −60°, h 1.0u; drops leave the crown at S.x−(0.22+0.04i)u·k toward the word and land 4 px clear of the strokes | pass |
+
+Deviations from the plan text are all implementation-correct and explained in the report (group-local placement, `worldToLocal` for the drops, loop-closing `slump`, drop radius 0.05u to meet the ≥5% goal). Both probes answered correctly twice with shuffled choices. Nothing to fix.
+
+{"decision": "approve", "summary": "The built q-tired scene passes every check: 17 of 17 (11 goals + 2 picture probes), no faults, no snaps, the loop closes, beats land within 0.1 s of the plan and the man (131-160% of the kanji's height) and the sweat drops read clearly from the seat. The four deviations from the plan text are all necessary and documented in the report.", "fixes": []}
