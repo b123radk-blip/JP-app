@@ -1,0 +1,7 @@
+Comparing the description against the brief, at the "clear mismatches a child would notice" level:
+
+- The bus overall reads correctly (red toy-style city bus, right colour, 6 side windows, door near the front, two wheels with hubs, a small sign/light at the front top corner — that matches the lit sign box).
+- The front end is described as a **rounded red face** with only two small patches near the bottom (headlight-like). There is no mention of the big front window that must wrap around the +x end. A child would see a blank red nose instead of a windscreen — that's a clear miss of a must-have part.
+- The "rear face windows" and "plain disc wheels" notes are fine (real buses have rear windows; simple shapes are not problems). The taller-than-side front view is a proportion oddity but the first glance still says "city bus", so it's not a "wrong".
+
+{"missing": ["big front window wrapping round the +x end (the front is described as a blank red face)"], "extra": [], "wrong": []}

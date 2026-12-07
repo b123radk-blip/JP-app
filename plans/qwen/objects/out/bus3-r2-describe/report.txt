@@ -1,0 +1,11 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a red toy-style city bus")
+  seen: body: long red rounded rectangular box
+  seen: windows: row of ~6 pale white squares along the upper sides
+  seen: door: dark-framed double sliding door near the front of the side
+  seen: wheels: dark grey flat discs with light hubs, one near each end, poking below the body
+  seen: front: rounded red face with two small square light-like patches near the bottom
+  seen: front top corner: small yellow element (light or sign)
+  odd: front view looks far taller than the side view, like a standing red slab
+  odd: windows appear on the rear face as well as the sides
+  odd: wheels are plain discs with no treads or wheel wells
+  FAIL missing: big front window wrapping round the +x end (the front is described as a blank red face)
