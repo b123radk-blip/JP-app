@@ -1,0 +1,18 @@
+1. At first glance: a small, chunky red toy-like car — like a cartoon 1970s sedan — shown five times against a dark blue background.
+
+2. Parts I can see:
+- **Body**: a rounded, boxy red shell with a raised cabin section in the middle; bright red, slightly glossy shading.
+- **Windows**: pale blue-white glass panes — a wide front windshield and side windows separated by red pillars; a lighter roof panel visible in the top view.
+- **Wheels**: four black round tires with grey hubcaps, sunk into the body, no visible wheel arches.
+- **Headlights**: small yellow round lights at each front corner.
+- **Taillights**: red/orange rectangular lights at each rear corner (matching body colour, slightly darker).
+- **Bumpers**: grey/silver bars at front and rear; in the view labelled "side" there is a wide grey bumper strip and a dark grey grille or plate area between the lights.
+- The five views: card view (left profile), three-quarter, a view labelled "side", a view labelled "back", and a top view.
+
+3. Odd things:
+- The view labelled **"side" is actually the front** — it clearly shows the windshield and front end with headlights, not a side profile. The true side views are the first and fourth panels.
+- The taillights look the same red as the body, so they barely read as lights.
+- The style is very low-poly/flat-shaded, more like a game prop than a realistic car.
+- No interior, doors, door handles, mirrors, or license plate — just a shell.
+
+{"looks": "small chunky red toy car, cartoon 1970s sedan", "parts": ["body: rounded boxy red shell with raised cabin", "windows: pale blue-white windshield and side windows with red pillars", "roof: lighter panel visible from above", "wheels: four black tires with grey hubs, sunk into body", "headlights: small yellow round lights at front corners", "taillights: darker red rectangles at rear corners", "bumpers: grey bars front and rear, dark grey grille strip at front"], "odd": ["the view labelled 'side' is actually the front of the car", "taillights are nearly the same red as the body", "no door handles, mirrors, plate, or interior", "very low-poly flat-shaded style"]}

@@ -1,0 +1,12 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "small chunky red toy car, cartoon 1970s sedan")
+  seen: body: rounded boxy red shell with raised cabin
+  seen: windows: pale blue-white windshield and side windows with red pillars
+  seen: roof: lighter panel visible from above
+  seen: wheels: four black tires with grey hubs, sunk into body
+  seen: headlights: small yellow round lights at front corners
+  seen: taillights: darker red rectangles at rear corners
+  seen: bumpers: grey bars front and rear, dark grey grille strip at front
+  odd: the view labelled 'side' is actually the front of the car
+  odd: taillights are nearly the same red as the body
+  odd: no door handles, mirrors, plate, or interior
+  odd: very low-poly flat-shaded style
