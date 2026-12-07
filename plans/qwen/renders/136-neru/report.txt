@@ -1,0 +1,180 @@
+# Inspection of card w1360010
+
+## Goals: 5 of 5 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the bed shows big: 19 moments, e.g. t+0: shows 49% as big as the kanji (needs ≥ 15)
+  PASS the learner sees the man: 19 moments, e.g. t+0: 94% visible (needs ≥ 85)
+  PASS the learner sees the bed: 19 moments, e.g. t+0: 90% visible (needs ≥ 70)
+  PASS the learner sees the kanji: 19 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS nothing passes through the man: 19 moments, e.g. t+0: nothing passes into it
+
+## The whole loop, every 0.5 s from t+0 to t+7.5 (numbers only; the T ids differ from moment to moment)
+
+  no measured faults at any moment
+
+## t+0.3 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh bed (white/brown #f5f2e8/#74492a): size 1.07 x 0.29 x 0.53, centre [0.72, 0.15, 0.02], bottom 0, top 0.29
+  T2 mesh slipper-l (orange #e06070): size 0.09 x 0.05 x 0.24, centre [0.88, 0.02, 0.42], bottom 0, top 0.05
+  T3 mesh slipper-r (orange #e06070): size 0.09 x 0.05 x 0.24, centre [1.01, 0.02, 0.42], bottom 0, top 0.05
+  T4 model guy2: size 0.94 x 0.38 x 0.32, centre [0.73, 0.32, -0.08], bottom 0.12, top 0.51
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh bed (white/brown #f5f2e8/#74492a): touches the ground line (bottom of the kanji)
+  T2 mesh slipper-l (orange #e06070): touches the ground line (bottom of the kanji)
+  T3 mesh slipper-r (orange #e06070): touches the ground line (bottom of the kanji)
+  T4 model guy2: touches T1 mesh bed (white/brown #f5f2e8/#74492a)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T4 model guy2 right hand at [0.93,0.16,-0.06]: nearest own body part right knee 0.14u away; nearest other thing T1 mesh bed (white/brown #f5f2e8/#74492a) 0u away (inside its box: touching or passing through)
+  T4 model guy2 left hand at [0.93,0.46,-0.07]: nearest own body part left knee 0.14u away; nearest other thing T1 mesh bed (white/brown #f5f2e8/#74492a) 0.17u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T4 model guy2: 93% visible (7% behind the bed); shows 54% as big as the kanji
+  the bed (1 piece): 90% visible (10% behind other things (props, labels)); shows 49% as big as the kanji; its top turned -4° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+1 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh bed (white/brown #f5f2e8/#74492a): size 1.07 x 0.29 x 0.53, centre [0.72, 0.15, 0.02], bottom 0, top 0.29
+  T2 mesh slipper-l (orange #e06070): size 0.09 x 0.05 x 0.24, centre [0.88, 0.02, 0.42], bottom 0, top 0.05
+  T3 mesh slipper-r (orange #e06070): size 0.09 x 0.05 x 0.24, centre [1.01, 0.02, 0.42], bottom 0, top 0.05
+  T4 model guy2: size 0.94 x 0.36 x 0.45, centre [0.73, 0.33, 0], bottom 0.15, top 0.51
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh bed (white/brown #f5f2e8/#74492a): touches the ground line (bottom of the kanji)
+  T2 mesh slipper-l (orange #e06070): touches the ground line (bottom of the kanji)
+  T3 mesh slipper-r (orange #e06070): touches the ground line (bottom of the kanji)
+  T4 model guy2: touches T1 mesh bed (white/brown #f5f2e8/#74492a)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T4 model guy2 right hand at [0.55,0.34,0.15]: nearest own body part eyes 0.16u away; nearest other thing T1 mesh bed (white/brown #f5f2e8/#74492a) 0.04u away
+  T4 model guy2 left hand at [0.92,0.46,-0.08]: nearest own body part left knee 0.14u away; nearest other thing T1 mesh bed (white/brown #f5f2e8/#74492a) 0.17u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T4 model guy2: 94% visible (6% behind the bed); shows 50% as big as the kanji
+  the bed (1 piece): 90% visible (10% behind other things (props, labels)); shows 49% as big as the kanji; its top turned -4° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+2.2 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh bed (white/brown #f5f2e8/#74492a): size 1.07 x 0.29 x 0.53, centre [0.72, 0.15, 0.02], bottom 0, top 0.29
+  T2 mesh slipper-l (orange #e06070): size 0.09 x 0.05 x 0.24, centre [0.88, 0.02, 0.42], bottom 0, top 0.05
+  T3 mesh slipper-r (orange #e06070): size 0.09 x 0.05 x 0.24, centre [1.01, 0.02, 0.42], bottom 0, top 0.05
+  T4 label "Z": size 0.06 x 0.07 x 0, centre [0.33, 0.74, 0.18], bottom 0.7, top 0.77
+  T5 model guy2: size 0.94 x 0.38 x 0.32, centre [0.73, 0.32, -0.09], bottom 0.13, top 0.51
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh bed (white/brown #f5f2e8/#74492a): touches the ground line (bottom of the kanji)
+  T2 mesh slipper-l (orange #e06070): touches the ground line (bottom of the kanji)
+  T3 mesh slipper-r (orange #e06070): touches the ground line (bottom of the kanji)
+  T5 model guy2: touches T1 mesh bed (white/brown #f5f2e8/#74492a)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T5 model guy2 right hand at [0.93,0.16,-0.06]: nearest own body part right knee 0.14u away; nearest other thing T1 mesh bed (white/brown #f5f2e8/#74492a) 0u away (inside its box: touching or passing through)
+  T5 model guy2 left hand at [0.93,0.46,-0.06]: nearest own body part left knee 0.14u away; nearest other thing T1 mesh bed (white/brown #f5f2e8/#74492a) 0.17u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T5 model guy2: 93% visible (7% behind the bed); shows 54% as big as the kanji
+  the bed (1 piece): 90% visible (10% behind other things (props, labels)); shows 49% as big as the kanji; its top turned -4° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+4.8 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh bed (white/brown #f5f2e8/#74492a): size 1.07 x 0.29 x 0.53, centre [0.72, 0.15, 0.02], bottom 0, top 0.29
+  T2 mesh slipper-l (orange #e06070): size 0.09 x 0.05 x 0.24, centre [0.88, 0.02, 0.42], bottom 0, top 0.05
+  T3 mesh slipper-r (orange #e06070): size 0.09 x 0.05 x 0.24, centre [1.01, 0.02, 0.42], bottom 0, top 0.05
+  T4 label "z": size 0.01 x 0.02 x 0, centre [0.43, 1.05, 0.18], bottom 1.04, top 1.06
+  T5 label "Z": size 0.14 x 0.16 x 0, centre [0.41, 0.85, 0.18], bottom 0.77, top 0.93
+  T6 label "z": size 0.04 x 0.05 x 0, centre [0.4, 0.66, 0.18], bottom 0.63, top 0.68
+  T7 model guy2: size 0.94 x 0.38 x 0.33, centre [0.73, 0.32, -0.09], bottom 0.12, top 0.51
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh bed (white/brown #f5f2e8/#74492a): touches the ground line (bottom of the kanji)
+  T2 mesh slipper-l (orange #e06070): touches the ground line (bottom of the kanji)
+  T3 mesh slipper-r (orange #e06070): touches the ground line (bottom of the kanji)
+  T7 model guy2: touches T1 mesh bed (white/brown #f5f2e8/#74492a)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T7 model guy2 right hand at [0.93,0.16,-0.07]: nearest own body part right knee 0.13u away; nearest other thing T1 mesh bed (white/brown #f5f2e8/#74492a) 0u away (inside its box: touching or passing through)
+  T7 model guy2 left hand at [0.92,0.46,-0.06]: nearest own body part left knee 0.14u away; nearest other thing T1 mesh bed (white/brown #f5f2e8/#74492a) 0.17u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T7 model guy2: 90% visible (10% behind the bed); shows 54% as big as the kanji
+  the bed (1 piece): 90% visible (10% behind other things (props, labels)); shows 49% as big as the kanji; its top turned -4° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+7 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh bed (white/brown #f5f2e8/#74492a): size 1.07 x 0.29 x 0.53, centre [0.72, 0.15, 0.02], bottom 0, top 0.29
+  T2 mesh slipper-l (orange #e06070): size 0.09 x 0.05 x 0.24, centre [0.88, 0.02, 0.42], bottom 0, top 0.05
+  T3 mesh slipper-r (orange #e06070): size 0.09 x 0.05 x 0.24, centre [1.01, 0.02, 0.42], bottom 0, top 0.05
+  T4 model guy2: size 0.94 x 0.38 x 0.32, centre [0.74, 0.31, -0.06], bottom 0.12, top 0.5
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh bed (white/brown #f5f2e8/#74492a): touches the ground line (bottom of the kanji)
+  T2 mesh slipper-l (orange #e06070): touches the ground line (bottom of the kanji)
+  T3 mesh slipper-r (orange #e06070): touches the ground line (bottom of the kanji)
+  T4 model guy2: touches T1 mesh bed (white/brown #f5f2e8/#74492a)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T4 model guy2 right hand at [0.93,0.16,-0.06]: nearest own body part right knee 0.14u away; nearest other thing T1 mesh bed (white/brown #f5f2e8/#74492a) 0u away (inside its box: touching or passing through)
+  T4 model guy2 left hand at [0.94,0.46,-0.06]: nearest own body part left knee 0.13u away; nearest other thing T1 mesh bed (white/brown #f5f2e8/#74492a) 0.17u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T4 model guy2: 95% visible (5% behind the bed); shows 56% as big as the kanji
+  the bed (1 piece): 90% visible (10% behind other things (props, labels)); shows 49% as big as the kanji; its top turned -4° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/136-neru/overview.jpg
+    1. the whole scene from front, t+0.3 (t0.3-scene-front.jpg)
+    2. the whole scene from right, t+0.3 (t0.3-scene-right.jpg)
+    3. what the learner sees, t+0.3 (t0.3-learner.jpg)
+    4. the whole scene from front, t+1 (t1-scene-front.jpg)
+    5. the whole scene from right, t+1 (t1-scene-right.jpg)
+    6. what the learner sees, t+1 (t1-learner.jpg)
+    7. the whole scene from front, t+2.2 (t2.2-scene-front.jpg)
+    8. the whole scene from right, t+2.2 (t2.2-scene-right.jpg)
+    9. what the learner sees, t+2.2 (t2.2-learner.jpg)
+    10. the whole scene from front, t+4.8 (t4.8-scene-front.jpg)
+    11. the whole scene from right, t+4.8 (t4.8-scene-right.jpg)
+    12. what the learner sees, t+4.8 (t4.8-learner.jpg)
+  plans/qwen/renders/136-neru/overview-2.jpg
+    13. the whole scene from front, t+7 (t7-scene-front.jpg)
+    14. the whole scene from right, t+7 (t7-scene-right.jpg)
+    15. what the learner sees, t+7 (t7-learner.jpg)
+  (no fault close-ups: no measured faults)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1360010 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
