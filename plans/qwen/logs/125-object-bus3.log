@@ -1,0 +1,15 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.0 min
+
+Done. Both commits are in, nothing pushed.
+
+**Summary**
+
+- **Object**: `src/effects/pieces/objects/bus3.js` — a city bus (front toward +x, resting on y=0) at 5.83 × 1.56 × 1.388 u, **3 draw calls / 6096 triangles**:
+  1. red body — one rounded side-profile slab, vertical nose, rounded rear;
+  2. glass & door — a curved wrap-around windscreen band across the nose (cylinder segment, bulging to the full 5.83 u length) over a dark trim panel, 6 large pale-blue windows per side (`P.row` + `P.mirror`), a tall dark double door near the front on +z with two vertical windows, and a lit yellow sign box over the windscreen;
+  3. running gear — four black tyres with grey hubs, one under the front third (x 1.60), one under the back third (x -1.90), both sides.
+
+- **Checks**: `object-verify` passed every line first time (`VERIFY COMPLETE: geometry passed`; card-view colours red 60.7% / pale-blue glass 26.8% / dark 10.4%, second colour well over 4%). `npm test` clean. Since no check or view named a defect, I changed no geometry after the first build (per the task rule). I additionally rendered a front view with `--yaw 270` (not one of the five tiles — the "side" tile is actually the bus's rear): the wrap-around windscreen and lit sign read clearly there.
+
+- **Report**: `plans/qwen/done/125-object-bus3.md`, committed. Noted leftovers: wheels look slightly small at the tiny card scale, and the five standard views never show the front (the spin probes do).
