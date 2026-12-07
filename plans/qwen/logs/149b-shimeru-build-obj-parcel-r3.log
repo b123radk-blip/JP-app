@@ -1,0 +1,15 @@
+model basalt-low (Qwen 4 35B A3B NVFP4 (Basalt), thinking low): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.3 min
+
+Done.
+
+**Diagnosis (occlusion, not size/colour):** the card camera looks straight at the +z face (yaw 0, tilt 0). The brief's second band ran along x over the top and down the +x/-x ends — from the front it is exactly edge-on (a hairline on the top edge, slivers at the far ends). No view from the card camera could ever show two directions, so no amount of "bigger/brighter" would have fixed it. (The brief also swaps the bands' ends: it says the along-x band goes down the ±z sides.)
+
+**Change** (`src/effects/pieces/objects/parcel.js` only; the angles file was not needed):
+- kept the top band along z at x +0.125 down the ±z faces — the knot, its loops and both tails still sit on it;
+- replaced the edge-on along-x band with a band wrapping **horizontally round the box at y 0.13** (front, back, ±x faces, same 0.035 width / 0.006 offset), so from the front the two directions cross on the visible face;
+- moved the shipping label to y 0.05 so the new band does not run over it.
+
+**Checks:** `node scripts/object-verify.mjs` — all PASS (0.333 x 0.245 x 0.256u, 4 draw calls, 1356 tris, colours `#cc9966 59.7% / #cc3333 30% / #ffffcc 10.3%`). `views.png`: "as the card shows it" now shows a vertical band and a horizontal band crossing on the front face; above/back/side views read; nothing floating or sunk.
+
+Report `plans/qwen/done/149b-shimeru-build-obj-parcel.md` updated with the round-3 section and the new numbers; committed locally (`992cfc0e`), not pushed. You may want to check on the headset/preview that a three-band wrap still reads as one ribbon rather than two separate ones — I could only judge it from numbers and the render sheet.
