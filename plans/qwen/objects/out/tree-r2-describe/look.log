@@ -1,0 +1,13 @@
+**1. At first glance:** a small, low-poly tree — a brown trunk topped with a cluster of green spheres.
+
+**2. The parts:**
+- **Trunk:** a straight, plain brown cylinder (slightly tapered, darker brown shading on one side), standing vertically at the bottom centre. No branches, roots, or texture — just a smooth stick.
+- **Foliage:** five large spheres in two greens — a light/yellow-green one at the top and dark green ones around and below it (roughly four lower spheres arranged in a ring/cross around a central darker sphere). They overlap heavily, forming a rounded, cauliflower-like canopy. There is no visible gap between trunk and canopy; the trunk ends right where the spheres begin, and in some views you can see small brown trunk tips poking down between the lower spheres.
+- **Views:** front, three-quarter, side and back all look essentially the same (the canopy is nearly symmetric); the from-above view shows the same blob of spheres with the little brown trunk sticking out beneath it, confirming the spheres sit directly on top of the trunk.
+
+**3. Oddities:**
+- The canopy is made of perfectly smooth spheres — clearly stylized, not leafy; from some angles the spheres look like they could be balloons.
+- The trunk seems to penetrate into the canopy, with brown fragments (trunk tips or a small branch stub) visible poking out at the bottom between the spheres in the "as the card shows it" and side views.
+- No ground, shadow, or base — it just floats on the dark blue background.
+
+{"looks": "a stylized low-poly tree of green spheres on a brown stick", "parts": ["trunk: straight brown cylinder, vertical at bottom centre, no branches or texture", "canopy: five overlapping smooth spheres, one light green on top and dark green ones below/around, sitting directly on the trunk", "trunk tips: small brown bits poking out between the lower spheres at the canopy's bottom"], "odd": ["perfectly smooth spheres as foliage, like balloons, no leaves", "brown trunk fragments visible poking through the bottom of the canopy", "no ground, base or shadow; the tree floats on a plain blue background"]}

@@ -1,0 +1,7 @@
+Judging only the text:
+
+- **Missing?** The trunk, crown (five overlapping green spheres, two greens, full round top) and darker underside are all described and match the brief. The "two short branches at the top" are the one item the description says are absent — but it also describes "small brown bits poking out between the lower spheres at the canopy's bottom," which is almost certainly those branches peeking through the crown (the trunk top sits around 0.45 height, right at the canopy's lower edge). So the part exists; a child wouldn't read the lumps as a mismatch. Not a clear missing.
+- **Extra?** Smooth spheres as foliage are fine — the brief itself allows plain spheres, and stylized trees of balloon-like balls are ordinary. The floating-on-blue look is the probe's bare rendering (no ground in the test scene), not a property of the object. The brown fragments poking through the canopy are a modelling blemish (branch geometry clipping the crown), not a part a real tree "has" that this lacks, and not something that makes it look like another thing.
+- **Wrong?** First glance: "a stylized low-poly tree of green spheres on a brown stick" — that is exactly the brief's What.
+
+{"missing": [], "extra": [], "wrong": []}

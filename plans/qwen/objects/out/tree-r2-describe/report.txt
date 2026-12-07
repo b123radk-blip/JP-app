@@ -1,0 +1,7 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a stylized low-poly tree of green spheres on a brown stick")
+  seen: trunk: straight brown cylinder, vertical at bottom centre, no branches or texture
+  seen: canopy: five overlapping smooth spheres, one light green on top and dark green ones below/around, sitting directly on the trunk
+  seen: trunk tips: small brown bits poking out between the lower spheres at the canopy's bottom
+  odd: perfectly smooth spheres as foliage, like balloons, no leaves
+  odd: brown trunk fragments visible poking through the bottom of the canopy
+  odd: no ground, base or shadow; the tree floats on a plain blue background
