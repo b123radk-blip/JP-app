@@ -73,3 +73,49 @@ picture question: ## Picture questions: 2 of 3 PASS (the word hidden; a model th
   PASS the soundhole shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/guitar-r2-zoom-1/probe-1.png)
 ```
 close-up (2x) of "the soundhole shows": passes at higher sampling
+## Round 3: Qwen fixes the guitar
+pi (basalt-low): 0 after 1.0 min.
+```
+## Object guitar: length 0.515u (x), height 0.2u (y), depth 0.071u (z); 2 meshes (draw calls), 6028 triangles; about 83 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #cc6633 30.5%, #000000 24.2%, #ffffcc 21.7%, #ffcc66 13.9%, #333333 8.7%, #333300 1%
+Colours from the back: #cc6633 79.9%, #333333 18.5%, #ffffcc 1.5%
+
+  PASS has something to see: 2 meshes
+  PASS length about 0.55u: 0.515u
+  PASS height about 0.21u: 0.2u
+  PASS depth about 0.06u: 0.071u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0.022u, z 0.01u
+  PASS draw calls at most 4: 2
+  PASS triangles at most 8000: 6028
+  PASS colours that show (3 or more, the second at least 4% of the object): 5 colours over 1.5%, the second 24.2%
+
+Pictures: .cache/object/guitar/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 3 of 3 PASS (the word hidden; a model that sees only the picture)
+  PASS reads as a guitar: answered "a guitar" all 2 times, choices shuffled (plans/qwen/objects/out/guitar-r3-view1/probe-1.png)
+  PASS the soundhole shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/guitar-r3-view1/probe-2.png)
+  PASS the strings show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/guitar-r3-view1/probe-3.png)
+```
+picture question: ## Picture questions: 3 of 3 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Describe it: FAIL (a fresh model described the five views without the brief: "a flat cartoon banjo or small guitar, brown with a gold rim")
+  seen: body: large brown disc with thick gold rim, dark round sound hole with inner gold ring, plus a second plain brown circle overlapping it behind
+  seen: strings: 3-4 thin white lines running from the hole far past the neck tip
+  seen: neck: long flat darker-brown plank
+  seen: tip: small dark grey featureless rectangle
+  seen: side: thin flat slab, yellow rim as separate slice, tiny white zigzag marks
+  seen: back: plain overlapping brown circles, no rim, hole or strings
+  odd: from-above view shows the decorated front face instead of a thin edge
+  odd: strings overshoot the neck tip into nothing
+  odd: body silhouette is two overlapping circles, not one guitar shape
+  odd: no frets, bridge, pegs or nut
+  FAIL looks like something else: first glance looks like a banjo rather than an acoustic guitar
+  FAIL looks like something else: strings extend past the headstock tip into empty space
+  FAIL has what a real one doesn't: thick gold rim around the body edge
+  FAIL has what a real one doesn't: gold ring inside the soundhole
+  FAIL missing: bridge under the strings on the lower body
+```
+Describe it: FAIL (a fresh model described the five views without the brief: "a flat cartoon banjo or small guitar, brown with a gold rim")
