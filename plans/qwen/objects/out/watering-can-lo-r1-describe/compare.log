@@ -1,0 +1,11 @@
+Comparing the description against the brief:
+
+- Tank: "green cylinder" at the back — mentioned. ✓
+- Spout: "long thin straight green rod rising diagonally" — mentioned. ✓
+- Rose: "grey flared cone/disc at the spout tip" — mentioned. ✓
+- Handle: "arched green handle across the top" — mentioned. ✓
+- First glance: "green watering can with long spout" — matches the brief's What. ✓
+
+Nothing is missing and the object is recognisably a watering can at a glance. The rose looking like a thumbtack is a styling note (a grey flared disc is a fair simple rose), and "spout implausibly long / vanishes in side view" are oddities, not parts absent from a real one. The only clear extra is the small pipe stub and grey lump near the handle base, which a real watering can doesn't have and which a child might read as something else.
+
+{"missing": [], "extra": ["small green pipe stub and grey lump near the handle base"], "wrong": []}

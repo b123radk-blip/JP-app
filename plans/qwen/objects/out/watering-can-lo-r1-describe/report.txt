@@ -1,0 +1,10 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "green watering can with long spout")
+  seen: body: green cylinder with darker green band near the bottom
+  seen: handle: arched green handle across the top
+  seen: spout: long thin straight green rod rising diagonally from the lower side
+  seen: rose: grey flared cone/disc at the spout tip
+  seen: top: small green pipe stub and grey lump near the handle base (side view)
+  odd: spout and rose vanish in the side view, leaving only a stub
+  odd: the grey rose resembles a thumbtack more than a sprinkler head
+  odd: spout is implausibly long and rigid
+  FAIL has what a real one doesn't: small green pipe stub and grey lump near the handle base
