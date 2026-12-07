@@ -68,3 +68,4 @@ import obj_post_box_hi from './post-box-hi.js'; OBJECTS['post-box-hi'] = obj_pos
 import obj_desk_fan_lo from './desk-fan-lo.js'; OBJECTS['desk-fan-lo'] = obj_desk_fan_lo;
 import obj_desk_fan_hi from './desk-fan-hi.js'; OBJECTS['desk-fan-hi'] = obj_desk_fan_hi;
 import obj_guitar from './guitar.js'; OBJECTS['guitar'] = obj_guitar;
+import obj_parcel from './parcel.js'; OBJECTS['parcel'] = obj_parcel;
