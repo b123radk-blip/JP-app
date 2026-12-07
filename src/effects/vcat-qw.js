@@ -50,6 +50,8 @@ export const QW = {
   'q-take-off': VM(1, '(a stub until Qwen builds it from its plan 137; the builder writes the real line)', []),
   // bag3 3 dc; the door, the knob, the wall and the light 1 each (pdc() has no bag3: its 3 are the explicit ones)
   'q-go-out': VM(pdc('gal2') + 3 + 4, '出かける (gal2): a morning at the front door — a woman with a handbag turns the knob, the door swings open into the warm light, she waves once and walks out through the doorway; the door shuts and she is back before it', ['gal2']),
-  'q-stroll': VM(1, '(a stub until Qwen builds it from its plan 139; the builder writes the real line)', []),
+  // pdc() has no shiba (6), bench (1) or potted-flower (1): the woman 6, the dog 6, the bench and the pot 1 each,
+  // the grass, path, bush, post and lamp 1 each
+  'q-stroll': VM(pdc('gal2') + 6 + 1 + 1 + 5, '散歩 (gal2, shiba): a woman and her shiba take a slow walk along a garden path — she glances down at the dog as they set off, stops by the park bench at the far end and looks down at it as the dog drops its head to sniff the path, then turns and they stroll back the way they came', ['gal2', 'shiba']),
   'q-forget': VM(1, '(a stub until Qwen builds it from its plan 140; the builder writes the real line)', []),
 };

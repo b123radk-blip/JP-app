@@ -1,0 +1,152 @@
+# Inspection of card w1303620
+
+## Goals: 7 of 7 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the woman shows big: 19 moments, e.g. t+0: shows 68% as big as the kanji (needs ≥ 15)
+  PASS the dog shows big: 19 moments, e.g. t+0: shows 11% as big as the kanji (needs ≥ 8)
+  PASS the learner sees the woman: 19 moments, e.g. t+0: 99% visible (needs ≥ 85)
+  PASS the learner sees the dog: 19 moments, e.g. t+0: 100% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 19 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the learner sees the bench beside the path: 19 moments, e.g. t+0: 54% visible (needs ≥ 50)
+  PASS nothing passes through the woman: 19 moments, e.g. t+0: nothing passes into it
+
+## The whole loop, every 0.5 s from t+0 to t+7.5 (numbers only; the T ids differ from moment to moment)
+
+  no measured faults at any moment
+
+## t+0.6 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh grass (green #6ab04c): size 1.35 x 0.03 x 0.55, centre [0.72, -0.02, -0.18], bottom -0.03, top 0
+  T2 mesh path (beige #d8c8a0): size 1.15 x 0.02 x 0.36, centre [0.72, -0.01, 0.32], bottom -0.02, top 0
+  T3 mesh bush (green #4f8a46): size 0.34 x 0.26 x 0.26, centre [0.26, 0.13, -0.24], bottom 0, top 0.26
+  T4 mesh post (dark brown #5a5f66): size 0.05 x 0.62 x 0.05, centre [0.12, 0.31, -0.02], bottom 0, top 0.62
+  T5 mesh lamp (skin #ffe9a0): size 0.12 x 0.12 x 0.12, centre [0.12, 0.68, -0.02], bottom 0.62, top 0.74
+  T6 mesh bench (brown/brown #b5793f/#7a4a26): size 0.79 x 0.45 x 0.26, centre [1.02, 0.22, -0.31], bottom -0.01, top 0.44
+  T7 mesh flower (pink/green #ef5da0/#53a83c): size 0.09 x 0.23 x 0.09, centre [1.24, 0.11, -0.02], bottom 0, top 0.23
+  T8 model gal2: size 0.41 x 0.93 x 0.55, centre [0.5, 0.46, 0.28], bottom 0, top 0.93
+  T9 model shiba: size 0.1 x 0.3 x 0.4, centre [0.67, 0.15, 0.62], bottom 0, top 0.3
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh grass (green #6ab04c): is ground: its top is on the ground line (bottom of the kanji)
+  T2 mesh path (beige #d8c8a0): is ground: its top is on the ground line (bottom of the kanji)
+  T3 mesh bush (green #4f8a46): touches T1 mesh grass (green #6ab04c)
+  T4 mesh post (dark brown #5a5f66): touches T1 mesh grass (green #6ab04c)
+  T5 mesh lamp (skin #ffe9a0): touches T4 mesh post (dark brown #5a5f66)
+  T6 mesh bench (brown/brown #b5793f/#7a4a26): touches T1 mesh grass (green #6ab04c)
+  T7 mesh flower (pink/green #ef5da0/#53a83c): touches T1 mesh grass (green #6ab04c)
+  T8 model gal2: touches T2 mesh path (beige #d8c8a0)
+  T9 model shiba: touches the ground line (bottom of the kanji)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T8 model gal2 right hand at [0.33,0.27,0.23]: nearest own body part right knee 0.14u away; nearest other thing T2 mesh path (beige #d8c8a0) 0.27u away
+  T8 model gal2 left hand at [0.63,0.27,0.2]: nearest own body part hips 0.15u away; nearest other thing T9 model shiba 0.22u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T8 model gal2: 99% visible (1% behind other things (props, labels)); shows 70% as big as the kanji
+  T9 model shiba: 100% visible; shows 11% as big as the kanji
+  the bench (1 piece): 57% visible (24% behind T8 model gal2, 15% behind T9 model shiba, 5% behind other things (props, labels)); shows 21% as big as the kanji; its top turned -4° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+2.4 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh grass (green #6ab04c): size 1.35 x 0.03 x 0.55, centre [0.72, -0.02, -0.18], bottom -0.03, top 0
+  T2 mesh path (beige #d8c8a0): size 1.15 x 0.02 x 0.36, centre [0.72, -0.01, 0.32], bottom -0.02, top 0
+  T3 mesh bush (green #4f8a46): size 0.34 x 0.26 x 0.26, centre [0.26, 0.13, -0.24], bottom 0, top 0.26
+  T4 mesh post (dark brown #5a5f66): size 0.05 x 0.62 x 0.05, centre [0.12, 0.31, -0.02], bottom 0, top 0.62
+  T5 mesh lamp (skin #ffe9a0): size 0.12 x 0.12 x 0.12, centre [0.12, 0.68, -0.02], bottom 0.62, top 0.74
+  T6 mesh bench (brown/brown #b5793f/#7a4a26): size 0.79 x 0.45 x 0.26, centre [1.02, 0.22, -0.31], bottom -0.01, top 0.44
+  T7 mesh flower (pink/green #ef5da0/#53a83c): size 0.09 x 0.23 x 0.09, centre [1.24, 0.11, -0.02], bottom 0, top 0.23
+  T8 model gal2: size 0.44 x 0.94 x 0.4, centre [0.67, 0.47, 0.26], bottom 0, top 0.94
+  T9 model shiba: size 0.4 x 0.28 x 0.1, centre [0.89, 0.14, 0.62], bottom 0, top 0.28
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh grass (green #6ab04c): is ground: its top is on the ground line (bottom of the kanji)
+  T2 mesh path (beige #d8c8a0): is ground: its top is on the ground line (bottom of the kanji)
+  T3 mesh bush (green #4f8a46): touches T1 mesh grass (green #6ab04c)
+  T4 mesh post (dark brown #5a5f66): touches T1 mesh grass (green #6ab04c)
+  T5 mesh lamp (skin #ffe9a0): touches T4 mesh post (dark brown #5a5f66)
+  T6 mesh bench (brown/brown #b5793f/#7a4a26): touches T1 mesh grass (green #6ab04c)
+  T7 mesh flower (pink/green #ef5da0/#53a83c): touches T1 mesh grass (green #6ab04c)
+  T8 model gal2: touches T2 mesh path (beige #d8c8a0)
+  T9 model shiba: touches the ground line (bottom of the kanji)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T8 model gal2 right hand at [0.71,0.28,0.41]: nearest own body part right knee 0.14u away; nearest other thing T9 model shiba 0.16u away
+  T8 model gal2 left hand at [0.69,0.28,0.1]: nearest own body part left knee 0.15u away; nearest other thing T1 mesh grass (green #6ab04c) 0.28u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T8 model gal2: 99% visible (1% behind T9 model shiba); shows 59% as big as the kanji
+  T9 model shiba: 100% visible; shows 18% as big as the kanji
+  the bench (1 piece): 54% visible (24% behind T8 model gal2, 18% behind T9 model shiba, 4% behind other things (props, labels)); shows 20% as big as the kanji; its top turned -4° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+4.3 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh grass (green #6ab04c): size 1.35 x 0.03 x 0.55, centre [0.72, -0.02, -0.18], bottom -0.03, top 0
+  T2 mesh path (beige #d8c8a0): size 1.15 x 0.02 x 0.36, centre [0.72, -0.01, 0.32], bottom -0.02, top 0
+  T3 mesh bush (green #4f8a46): size 0.34 x 0.26 x 0.26, centre [0.26, 0.13, -0.24], bottom 0, top 0.26
+  T4 mesh post (dark brown #5a5f66): size 0.05 x 0.62 x 0.05, centre [0.12, 0.31, -0.02], bottom 0, top 0.62
+  T5 mesh lamp (skin #ffe9a0): size 0.12 x 0.12 x 0.12, centre [0.12, 0.68, -0.02], bottom 0.62, top 0.74
+  T6 mesh bench (brown/brown #b5793f/#7a4a26): size 0.79 x 0.45 x 0.26, centre [1.02, 0.22, -0.31], bottom -0.01, top 0.44
+  T7 mesh flower (pink/green #ef5da0/#53a83c): size 0.09 x 0.23 x 0.09, centre [1.24, 0.11, -0.02], bottom 0, top 0.23
+  T8 model gal2: size 0.39 x 0.93 x 0.55, centre [1.02, 0.46, 0.28], bottom 0, top 0.93
+  T9 model shiba: size 0.1 x 0.3 x 0.4, centre [1.1, 0.15, 0.62], bottom 0, top 0.3
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh grass (green #6ab04c): is ground: its top is on the ground line (bottom of the kanji)
+  T2 mesh path (beige #d8c8a0): is ground: its top is on the ground line (bottom of the kanji)
+  T3 mesh bush (green #4f8a46): touches T1 mesh grass (green #6ab04c)
+  T4 mesh post (dark brown #5a5f66): touches T1 mesh grass (green #6ab04c)
+  T5 mesh lamp (skin #ffe9a0): touches T4 mesh post (dark brown #5a5f66)
+  T6 mesh bench (brown/brown #b5793f/#7a4a26): touches T1 mesh grass (green #6ab04c)
+  T7 mesh flower (pink/green #ef5da0/#53a83c): is on T8 model gal2 (worn or held: check it sits right in the close-ups)
+  T8 model gal2: touches T2 mesh path (beige #d8c8a0)
+  T9 model shiba: touches the ground line (bottom of the kanji)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T8 model gal2 right hand at [0.86,0.27,0.22]: nearest own body part right knee 0.15u away; nearest other thing T2 mesh path (beige #d8c8a0) 0.27u away
+  T8 model gal2 left hand at [1.16,0.27,0.22]: nearest own body part left knee 0.15u away; nearest other thing T9 model shiba 0.2u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T8 model gal2: 98% visible (1% behind T9 model shiba, 0% behind other things (props, labels)); shows 71% as big as the kanji
+  T9 model shiba: 100% visible; shows 12% as big as the kanji
+  the bench (1 piece): 58% visible (34% behind T8 model gal2, 4% behind other things (props, labels), 3% behind T9 model shiba); shows 22% as big as the kanji; its top turned -4° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/139-sanpo/overview.jpg
+    1. the whole scene from front, t+0.6 (t0.6-scene-front.jpg)
+    2. the whole scene from right, t+0.6 (t0.6-scene-right.jpg)
+    3. what the learner sees, t+0.6 (t0.6-learner.jpg)
+    4. the whole scene from front, t+2.4 (t2.4-scene-front.jpg)
+    5. the whole scene from right, t+2.4 (t2.4-scene-right.jpg)
+    6. what the learner sees, t+2.4 (t2.4-learner.jpg)
+    7. the whole scene from front, t+4.3 (t4.3-scene-front.jpg)
+    8. the whole scene from right, t+4.3 (t4.3-scene-right.jpg)
+    9. what the learner sees, t+4.3 (t4.3-learner.jpg)
+  plans/qwen/renders/139-sanpo/held.jpg
+    1. mesh flower (pink/green #ef5da0/#53a83c): is on model gal2 (worn or held: check it sits right in the close-ups) (from front, t+4.3) (held-1-front-t4.3.jpg)
+    2. mesh flower (pink/green #ef5da0/#53a83c): is on model gal2 (worn or held: check it sits right in the close-ups) (from left, t+4.3) (held-2-left-t4.3.jpg)
+    3. mesh flower (pink/green #ef5da0/#53a83c): is on model gal2 (worn or held: check it sits right in the close-ups) (from right, t+4.3) (held-3-right-t4.3.jpg)
+  (no fault close-ups: no measured faults)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1303620 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
