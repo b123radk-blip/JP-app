@@ -45,3 +45,4 @@ import obj_bench from './bench.js'; OBJECTS['bench'] = obj_bench;
 import obj_car from './car.js'; OBJECTS['car'] = obj_car;
 import obj_bicycle from './bicycle.js'; OBJECTS['bicycle'] = obj_bicycle;
 import obj_train_car from './train-car.js'; OBJECTS['train-car'] = obj_train_car;
+import obj_bus3 from './bus3.js'; OBJECTS['bus3'] = obj_bus3;
