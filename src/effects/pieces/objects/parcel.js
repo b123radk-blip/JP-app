@@ -29,11 +29,13 @@ export default function build(u, opts = {}) {
     [G.box(L(0.1), L(0.07), L(0.004), L(-0.07), L(0.11), L(D / 2 + 0.002)), LABEL],
   ], 0.12, { roughness: 0.85 });
 
-  // the knot: a squashed ball on the crossing, its bottom on the box top, with the bow's two loops beside it
+  // the knot: a squashed ball on the crossing, its bottom on the box top, with the bow's two loops standing up
+  // beside it (each an ellipsoid stretched along x and tilted outward, so it reads as a bow loop above the top edge)
+  const loop = (s) => G.sphere(L(0.014), 0, 0, 0, 1.35, 0.85, 1).rotateZ(s * 0.55).translate(L(CX + s * 0.04), L(H + 0.03), 0);
   const knot = solidProp([
     [G.sphere(L(0.035), L(CX), L(H + 0.0225), 0, 1, 0.045 / 0.07, 1), RED],
-    [G.sphere(L(0.014), L(CX - 0.042), L(H + 0.014), 0, 1, 0.8, 1), RED],
-    [G.sphere(L(0.014), L(CX + 0.042), L(H + 0.014), 0, 1, 0.8, 1), RED],
+    [loop(-1), RED],
+    [loop(1), RED],
   ], 0.2, { roughness: 0.5 });
   knot.name = 'knot';
 
