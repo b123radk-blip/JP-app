@@ -617,5 +617,19 @@
   ],
   "k": 1,
   "note": "added by hand: task 123 ended NOT DONE only on the describe check calling the handlebar grips a second seat in the back view; it reads as a bicycle"
+ },
+ "straw-hat": {
+  "what": "a wide straw sun hat seen from the side: a round crown rising from a wide flat round brim, the brim in the x-z plane, the crown up (+y)",
+  "size": [
+   0.38,
+   0.15,
+   0.38
+  ],
+  "real": [
+   0.36,
+   0.14,
+   0.36
+  ],
+  "k": 1
  }
 }
