@@ -1,0 +1,19 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.8 min
+
+Done. Summary of the round:
+
+**Problem:** The r2 probe failed `its picture shows` — at the learner's seat (~54 px) the dog was too small and the round-3 floppy ears read as a bird's wing ("unclear" / "no").
+
+**Fix** (`src/effects/pieces/objects/photo1.js`, the decal only — paper unchanged, still 2 draw calls):
+- **Much bigger**: head radius 0.20 Dh (was 0.15), body 0.30 Dw x 0.23 Dh — the dog now fills most of the green panel; orange's share of the card-view pixels rose 16.7% → 24.4%.
+- **Brighter**: `#e2872c` instead of the muddy `#c07a2e`.
+- **Ears** back to the brief's two triangular ears on top, pricked and leaning slightly outward (shiba); the drip-legs that read as drips are gone.
+- **Shiba cream muzzle patch** (`#f5e7c9`, now 2.7% of pixels) over the lower face with a big dark nose and short mouth line — the marking that keeps it reading as a dog, not a bird or cat.
+- **Eyes** larger (0.18 hr), **tail** stroke thicker (0.075 Dh), head slightly wider than tall.
+
+**Checks:** `object-verify` passes everything (0.17 x 0.22 x 0.007u, 2 dc, 238 tris, 5 colours show). Opened `views.png` after each edit; the final one shows a bold orange shiba with pricked ears, cream muzzle and curled tail as the card shows it, plain white back, plain edges.
+
+**Report** updated (`plans/qwen/done/133b-toru-build-obj-photo1.md`, round 4 section) and committed on the current branch (`933bddd6`), not pushed.
+
+What the user/watcher must still check: the probe rerun — whether "Is there a picture of a dog printed inside a white border?" now answers "yes" at seat size, since only the model can settle the cat-vs-dog read at 54 px.
