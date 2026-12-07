@@ -29,14 +29,15 @@ export default function build(u, opts = {}) {
   const tube = (pts, r = 0.011, c = RED) => parts.push([G.poly(pts.map(([x, y]) => [L(x), L(y)]), L(r)), c]);
   tube([R, BB]); tube([ST, R]); tube([BB, ST]); tube([BB, HTb]); tube([ST, HTt]); tube([HTt, F]);   // the diamond + fork
   tube([ST, [-0.128, 0.485]], 0.009, GREY);                                                        // seat post
-  tube([HTt, [0.2, 0.458]], 0.009);                                                                // stem up to the bar
+  tube([HTt, [0.2, 0.456]], 0.011);                                                                // stem up to the bar
   // saddle: a black flattened sphere on the post top
   parts.push([G.sphere(L(0.05), L(-0.135), L(0.505), 0, 1.35, 0.38, 0.75), BLACK]);
-  // handlebar: a red tube arcing across z, ends swept back; a thick black grip on each end, overlapping the bar so no
-  // grip floats beside it
-  parts.push([G.tube([[0.18, 0.455, -0.115], [0.192, 0.462, -0.06], [0.203, 0.46, 0], [0.192, 0.462, 0.06], [0.18, 0.455, 0.115]]
-    .map(([x, y, z]) => [L(x), L(y), L(z)]), L(0.012))]);
-  for (const s of [1, -1]) parts.push([G.capsule(L(0.012), L(0.04), L(0.16), L(0.455), L(s * 0.112), Math.PI / 2), BLACK]);
+  // handlebar: the frame's OWN red tube arcing across z with its ends swept back (a real bar is one piece with the bike,
+  // so it must not be a pale piece floating over a wheel), a thicker stem meeting its middle, and a thick black grip on
+  // each end reaching back along the bar so no grip floats beside it
+  parts.push([G.tube([[0.168, 0.452, -0.118], [0.186, 0.462, -0.062], [0.2, 0.464, 0], [0.186, 0.462, 0.062], [0.168, 0.452, 0.118]]
+    .map(([x, y, z]) => [L(x), L(y), L(z)]), L(0.013), false, 24), RED]);
+  for (const s of [1, -1]) parts.push([G.capsule(L(0.014), L(0.05), L(0.152), L(0.452), L(s * 0.112), Math.PI / 2), BLACK]);
   // drivetrain, drawn the way a picture book does it: a silver chainring on the near side, a light chain running back to
   // a small cog on the rear hub, then one dark crank arm on each side reaching out (in z) to its own black pedal, so no
   // pedal is ever a floating rectangle: near one forward and low, far one back and high
