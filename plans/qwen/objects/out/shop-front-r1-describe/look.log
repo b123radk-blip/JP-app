@@ -1,0 +1,20 @@
+Here is what is actually in the picture, view by view.
+
+**1. At first glance:** a small flat-front shop building — the facade of a corner store or sweet shop, with a striped awning.
+
+**2. Parts I can see:**
+
+- **As the card shows it (front):** a wide, mostly square white/light-grey slab forming the building's front wall. Across the top runs a dark navy signboard band containing five small squares in a row — yellow/gold, white, teal/green, dark blue/navy, and red — reading like a row of sign panels or coloured windows. Just below the signboard is a red-and-white striped awning with a scalloped/serrated bottom edge, jutting outward. On the lower left is a large shop window: a dark brown frame with a crossbar, and inside it several rows of small colourful blocks (yellow, red, teal, blue, orange) that look like boxes or sweets stacked on shelves. On the lower right is a door: a brown frame with a light blue pane, a small yellow dot (doorknob), and a darker brown panel at its bottom.
+- **Three-quarter view:** confirms the facade is a shallow box (real depth, not a flat plane). The awning sticks out toward the viewer, the window's shelf-blocks have visible depth, and the coloured sign squares are raised slightly off the dark band. The building's sides are plain white.
+- **Side view:** the object is very thin front-to-back — essentially a slab. Along the thin side edge you can see slivers of the awning stripes, the sign colours, and a small yellow dot protruding slightly (the doorknob poking out past the door's plane, which looks wrong on a slab this thin).
+- **Back:** a completely blank, flat, off-white rectangle. No windows, no sign, no detail — just the wall.
+- **From above:** the roof is a flat plain surface (no roof detail visible), and the awning, signband and window are all visible from this high angle, confirming they project from the front face.
+
+**3. Odd things:**
+
+- The building is hollow-looking in the sense that it's a thin slab: from the side it has almost no depth, yet has a door and window as if it were a room.
+- The doorknob (yellow dot) appears to protrude past the very thin side profile — visible in the side view.
+- The sign squares are flat coloured blocks with no letters or shapes, more like colour swatches than a real sign.
+- The back is entirely featureless, which is fine for a facade but unusual if this were meant as a standalone 3D object viewable from all sides.
+
+{"looks": "a small shop facade with striped awning and coloured sign squares", "parts": ["front wall: wide white/light-grey slab with shop window and door printed/mounted on it", "signboard: dark navy horizontal band across the top with five small coloured squares (yellow, white, teal, navy, red)", "awning: red-and-white striped canopy with serrated bottom edge, projecting from above the window and door", "shop window: dark brown framed opening, lower left, containing rows of small colourful blocks like boxes or sweets on shelves", "door: brown frame with light blue pane and dark brown lower panel, lower right, with a small yellow knob", "sides: plain white, very thin — the building is a shallow slab", "back: flat featureless off-white rectangle", "top: flat plain roof surface"], "odd": ["the building is a thin slab with almost no depth despite having a door and window", "the doorknob visibly pokes out past the thin side profile", "sign squares are blank colour blocks, not real lettering", "completely blank back"]}

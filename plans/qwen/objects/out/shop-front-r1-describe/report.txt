@@ -1,0 +1,13 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a small shop facade with striped awning and coloured sign squares")
+  seen: front wall: wide white/light-grey slab with shop window and door printed/mounted on it
+  seen: signboard: dark navy horizontal band across the top with five small coloured squares (yellow, white, teal, navy, red)
+  seen: awning: red-and-white striped canopy with serrated bottom edge, projecting from above the window and door
+  seen: shop window: dark brown framed opening, lower left, containing rows of small colourful blocks like boxes or sweets on shelves
+  seen: door: brown frame with light blue pane and dark brown lower panel, lower right, with a small yellow knob
+  seen: sides: plain white, very thin — the building is a shallow slab
+  seen: back: flat featureless off-white rectangle
+  seen: top: flat plain roof surface
+  odd: the building is a thin slab with almost no depth despite having a door and window
+  odd: the doorknob visibly pokes out past the thin side profile
+  odd: sign squares are blank colour blocks, not real lettering
+  odd: completely blank back
