@@ -35,3 +35,4 @@ import obj_fridge from './fridge.js'; OBJECTS['fridge'] = obj_fridge;
 import obj_desk from './desk.js'; OBJECTS['desk'] = obj_desk;
 import obj_bed from './bed.js'; OBJECTS['bed'] = obj_bed;
 import obj_window from './window.js'; OBJECTS['window'] = obj_window;
+import obj_desk_lamp from './desk-lamp.js'; OBJECTS['desk-lamp'] = obj_desk_lamp;
