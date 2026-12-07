@@ -1,0 +1,11 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.7 min
+
+Done. Task 149 complete, both commits in (not pushed):
+
+**Plan: 締める "to tie; to fasten" (w1436570), scene `q-tie-up`** — in `plans/qwen/qplans/149-shimeru/`:
+
+- **The scene (idea 1 of 3, one `[no person]`):** a woman (gal2, ADULT) bends over the library **desk** with a ribbon-wrapped **parcel** (new object, staged 1.6× with a `scaleWhy`, knot near her end so both grips stay in her 0.28u arm); she pulls the knot's two tails apart three times (0.04/0.05/0.06u), the knot cinches tighter each pull; the big last pull flattens it at 3.3s, a **sparkle bursts** 0.2s later, one **testing tug** holds, she **nods**, and the knot relaxes at 6.6–7.8s (loop-closing convention, stated in the plan).
+- **Checked before committing:** `plan_lint` **0 errors** (the one `idle` warning answered in Lint notes); `plan_check` **22 of 22 layout-checkable goals PASS, no TOO FAR reach (0.25–0.28 vs arm 0.28), no snap, no faults**; `kit_try` verified the bend + `handTo` lands her hand exactly on the grip point.
+- Two geometry rounds got there: the first layout had every reach 0.05–0.09u TOO FAR (shoulder at 0.55u + body depth vs desk edge), fixed by offsetting the ribbon crossing toward the man and staging the parcel larger (also fixed the `big` goal, 8% → 17%); the testing-tug goal's direction and the apex `touches` windows were fixed from the measured failures.
+- **Report:** `plans/qwen/done/149-plan-shimeru.md` — idea, why a child gets it, what could still look unnatural (the relaxing knot, rigid sliding tails), the real check lines, and builder notes (knot-part goals are BUILD until built; lengthen tails, never move the hand off).
