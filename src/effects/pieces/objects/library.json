@@ -406,5 +406,19 @@
    0.12
   ],
   "k": 1
+ },
+ "desk-lamp": {
+  "what": "a desk lamp seen from the side: round base, bent arm, cone shade pointing down-forward toward +x",
+  "size": [
+   0.133,
+   0.239,
+   0.106
+  ],
+  "real": [
+   0.25,
+   0.45,
+   0.2
+  ],
+  "k": 1
  }
 }
