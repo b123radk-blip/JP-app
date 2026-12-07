@@ -26,10 +26,10 @@ function playStrings(ctx, spec, stage) {
   const p = actor('gal2', ADULT * u);
   const dog = createModel('dog', { height: 0.45 * u });
   dog.group.name = 'dog';
-  const gtr = OBJECTS['guitar'](u * 1.1);   // 1.1x: at seat size the real-size guitar read as a violin under her chin
+  const gtr = OBJECTS['guitar'](u * 1.4);   // 1.4x: at seat size the smaller guitar read as a violin under her chin
   gtr.name = 'guitar';
-  gtr.position.set(B.maxX + 0.62 * u, B.minY + 0.44 * u, 0.29 * u);   // the soundhole at (0.439, 0.477) under her strumming hand, the neck up to her left shoulder
-  gtr.rotation.z = 25 * D;   // rolled 25° about its own z: the neck end at +x tips up — the playing stance, the neck below her chin
+  gtr.position.set(B.maxX + 0.56 * u, B.minY + 0.38 * u, 0.33 * u);   // the soundhole under her strumming hand at her hip, the neck up across her chest
+  gtr.rotation.z = 42 * D;   // rolled 42° about its own z: the neck end at +x tips up — the playing stance, the headstock below her chin and clear of her face
   gtr.userData.heldBy = p.group.uuid;   // she holds it the whole loop (as the blockout marks a reached thing): the inspector then reads her gripping hand and arm as the grip, not as passing through it
   const notes = [];
   for (let i = 0; i < 6; i++) {
@@ -52,19 +52,19 @@ function playStrings(ctx, spec, stage) {
       p.pose('Idle', t);
       p.group.position.set(B.maxX + 0.60 * u, floor, 0.20 * u);
       p.group.rotation.y = 0;
-      p.alive(v, { loop, seed: 3, look: aim(0.48, 0.46, 0.30), lookK: inOut(v, 0.6, 0.8, 5.55, 0.4) });   // the gaze is off the guitar by 5.95, when the dog goal's window opens
+      p.alive(v, { loop, seed: 3, look: aim(0.45, 0.44, 0.33), lookK: inOut(v, 0.6, 0.8, 5.55, 0.4) });   // the gaze is off the guitar by 5.95, when the dog goal's window opens
       // she looks at the dog at the payoff
       p.turn('Head', 0, 0.45 * inOut(v, 5.75, 0.35, 6.5, 0.4), 0);
       // left hand on the neck, the whole loop
-      p.handTo('L', aim(0.673, 0.586, 0.349), 1);
+      p.handTo('L', aim(0.615, 0.545, 0.38), 1);
       // right hand strums
       let s = 0;
       for (const t0 of [1.05, 1.85, 2.65, 3.45, 4.25, 5.05]) {
         if (v >= t0 && v <= t0 + 0.3) s = Math.max(s, (v - t0) / 0.3);
         else if (v >= t0 + 0.3 && v <= t0 + 0.6) s = Math.max(s, (t0 + 0.6 - v) / 0.3);
       }
-      const kR = between(v, 0.2, 0.5) * (1 - between(v, 7.6, 7.75));
-      p.handTo('R', aim(0.43 + 0.02 * s, 0.49 - 0.10 * s, 0.35), kR);   // 0.10 u down over the soundhole: the goal's window keeps 0.1 s of the rise, so the net is 2/3 of the depth
+      const kR = between(v, 0.05, 0.35) * (1 - between(v, 7.6, 7.75));
+      p.handTo('R', aim(0.51 + 0.02 * s, 0.47 - 0.13 * s, 0.41), kR);   // 0.13 u down over the soundhole: the goal's window keeps 0.1 s of the rise, so the net is 2/3 of the depth
       // the dog
       dog.pose('idle', t);
       const hop = 0.04 * (bump(v, 1.15, 0.3) + bump(v, 1.95, 0.3) + bump(v, 2.75, 0.3) + bump(v, 3.55, 0.3) + bump(v, 4.35, 0.3) + bump(v, 5.15, 0.3))
@@ -78,7 +78,7 @@ function playStrings(ctx, spec, stage) {
         n.visible = k > 0.01;
         if (k > 0.01) {
           n.scale.setScalar(k);
-          n.position.set(B.maxX + (0.34 + 0.01 * i - 0.06 * f) * u, floor + (0.54 + 0.02 * i + 0.44 * f) * u, floor + (0.28 + 0.02 * f) * u);
+          n.position.set(B.maxX + (0.28 + 0.01 * i - 0.06 * f) * u, floor + (0.44 + 0.02 * i + 0.44 * f) * u, floor + (0.28 + 0.02 * f) * u);   // the note starts over the guitar body, not by her head   // the note starts at the soundhole (0.461, 0.443), not by her head
         }
       }
     },
