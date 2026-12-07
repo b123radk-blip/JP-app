@@ -1,0 +1,20 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.3 min
+
+Round done.
+
+**What the watcher flagged** was process, not geometry: I hadn't opened `.cache/object/shirt/views.png` after the last edit to `src/effects/pieces/objects/shirt.js`.
+
+**What I did**
+- Re-ran `node scripts/object-verify.mjs "plans/qwen/queue/119-object-shirt.md"` → all geometry lines PASS (0.265 × 0.369 × 0.027u, 1 draw call, 4156 tris, 3 colours, second at 10.6%).
+- Ran `object-check.mjs shirt --show 4` (171 px wide) and opened both `views.png` pictures with read.
+- Checked every line of **What it must have** against the views:
+  - flat T body with sleeves at the top corners angled down — reads at seat size;
+  - round neck opening cut into the top middle, dark in the silhouette in every view;
+  - blue with the white chest stripe (8.1% of pixels at Show 4);
+  - navy cuff tips at the sleeve ends and navy hem band (10.8%, second colour).
+- **No edit to `shirt.js`**: the numbers and views already meet the brief, and the skill says stop editing once they do. No `plans/qwen/objects/out/shirt-angles.json` (both picture questions pass at the probe's cameras).
+- Updated `plans/qwen/done/119-object-shirt.md`: added this verification round, and corrected a stale claim — the back view *does* show the neck notch (it is a cut in the single outline, mirrored), not a higher back neckline as the old text said.
+- Committed `666a943b` on `claude/project-thread-qtx77d`. Not pushed.
+
+To check in the app: nothing changed visually for cards, since the geometry is byte-identical to last round's build.
