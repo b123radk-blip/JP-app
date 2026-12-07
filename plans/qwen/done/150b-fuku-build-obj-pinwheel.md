@@ -116,3 +116,49 @@ Also looked at it 4x bigger (`node scripts/object-check.mjs pinwheel --card w137
   (0.22u) — that trades against the task's stated 0.66 stick / 0.18 head, so I did not do it unasked.
 - No `plans/qwen/objects/out/pinwheel-angles.json` written: the tell is meant to show from the card view, not a
   fair angle, and the card view now shows it.
+
+---
+
+# Round 3 (watcher: "white/silver ring bezel around the hub" — a real pinwheel doesn't have that)
+
+A fresh model described the five views as "a toy pinwheel / windmill on a stick" but found the one thing a real one
+lacks: a white/silver ring bezel round the hub. Read as a picture book draws it, a real pinwheel's hub is just where
+the four paper blades are pinned together — a plain round centre, no bezel ring round it.
+
+## What I changed (same file, `src/effects/pieces/objects/pinwheel.js`)
+- **Deleted the white ring**: the `G.torus(0.044u, 0.011u, ... WHITE)` part that stood round the hub's edge on its +z
+  face, and the now-unused `WHITE` colour. The hub is a plain red disc with only the small pale pin at its centre (the
+  head pin, which a real pinwheel has).
+
+## Checks (last lines of `node scripts/object-verify.mjs "plans/qwen/queue/150b-fuku-build-obj-pinwheel.md"`)
+
+```
+## Object pinwheel: length 0.348u (x), height 0.834u (y), depth 0.091u (z); 2 meshes (draw calls), 2168 triangles; about 56 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #ffcc33 31.3%, #ff3333 30.8%, #cc9966 27.4%, #cc3333 9.7%, #ffcccc 0.8%
+Colours from the back: #cc9966 32.7%, #ffcc33 32.6%, #ff3333 26.3%, #cc3333 8%, #ffcccc 0.4%
+
+  PASS has something to see: 2 meshes
+  PASS length about 0.3u: 0.348u
+  PASS height about 0.81u: 0.834u
+  PASS depth about 0.1u: 0.091u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0.026u
+  PASS draw calls at most 4: 2
+  PASS triangles at most 8000: 2168
+  PASS colours that show (3 or more, the second at least 4% of the object): 4 colours over 1.5%, the second 30.8%
+VERIFY COMPLETE: geometry passed
+```
+
+Triangles dropped 2968 -> 2168 (the ring's torus gone). The #ffffff colour share (was 8.3%) is gone; #cc3333 (hub)
+rose to 9.7%. No specified dimension changed.
+
+## What I see in the render (`.cache/object/pinwheel/views.png`, five views)
+- **as the card shows it**: four folded blades in a swirl on a thin stick, up/down red, left/right yellow, a plain red
+  hub with a small pin at its centre — a pinwheel head, no bezel.
+- **three-quarter / back**: same folded head; the hub reads as a plain red disc.
+- **side**: head edge-on in front of the stick; the pale pin shows as a small stub.
+- **from above**: the cupped blades and the plain hub.
+
+## What still looks wrong
+- The small pale pin at the hub's centre is a real pinwheel feature (the head pin); a fresh model should call it the
+  pin, not a bezel. Flagged in case the watcher still reads a small white centre dot as odd.

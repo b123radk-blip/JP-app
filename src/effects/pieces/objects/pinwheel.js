@@ -3,13 +3,14 @@
 // the head reads clear of the stick from every side, holds: a red round hub, four folded paper blades 90 degrees
 // apart reaching 0.18 from the hub's middle (up/down red #e63a4a, left/right yellow #ffd040), each blade tilted
 // about its own long axis the same way round so the head cups like a real folded pinwheel (this is what tells it
-// apart from a windmill toy's flat sails), and a thick white ring round the hub's edge on its +z face. A pale
-// spindle runs through the hub along z to give the head its depth. 2 draw calls, about 0.36 x 0.84 x 0.09 u.
+// apart from a windmill toy's flat sails); the hub is a plain red disc with nothing round it (a real pinwheel's hub
+// is just where the paper is pinned). A pale spindle runs through the hub along z to give the head its depth.
+// 2 draw calls, about 0.36 x 0.84 x 0.09 u.
 import * as THREE from 'three';
 import { solidProp } from '../kit-rig.js';
 import { G } from '../shape-kit.js';
 
-const STICK = 0xc89a60, RED = 0xe63a4a, HUB = 0xc8202f, YELL = 0xffd040, WHITE = 0xf8f6f0, PIN = 0xe8e0d0;
+const STICK = 0xc89a60, RED = 0xe63a4a, HUB = 0xc8202f, YELL = 0xffd040, PIN = 0xe8e0d0;
 const HEAD_Z = 0.026, TILT = 0.5;
 
 // one folded paper blade: a leaning paddle in the x-y plane, narrow where it meets the hub and wide and swept at
@@ -39,7 +40,6 @@ export default function build(u, opts = {}) {
   const head = [
     [G.cyl(0.05 * u, 0.05 * u, 0.036 * u).rotateX(Math.PI / 2), HUB],
     part(0, RED), part(Math.PI, RED), part(Math.PI / 2, YELL), part(-Math.PI / 2, YELL),
-    [G.torus(0.044 * u, 0.011 * u, Math.PI * 2, 0, 0, 0.022 * u), WHITE],
     [G.cyl(0.012 * u, 0.012 * u, 0.09 * u).rotateX(Math.PI / 2), PIN],
   ];
   blades.add(solidProp(head, undefined, { roughness: 0.35 }));
