@@ -1,0 +1,9 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "cartoon low-poly tree: brown trunk with a cluster of green sphere foliage")
+  seen: trunk: straight thin brown cylinder with a flat pointed bottom, no ground beneath
+  seen: canopy: about six overlapping spheres, dark green ones around a lighter yellow-green top and front-center sphere
+  seen: branch arms: two thin brown stubs angled out below the canopy, visible at the sides in front/back views
+  seen: front sphere: a dark green ball sitting low and forward at the crown's front, like a lone fruit
+  odd: trunk ends in mid-air with a raw cut, no roots or base
+  odd: bare branch tips poke out below the foliage instead of entering it
+  odd: one bright/forward sphere hangs oddly at the front-center of the crown
+  odd: floating on flat blue with no ground or shadow
