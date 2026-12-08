@@ -71,6 +71,7 @@ export const QW = {
   // pdc('guy') and pdc('gal2') are 6 each; the library umbrella object builds in 3 draw calls; the rain one pool: 16
   'q-lend': VM(pdc('guy', 'gal2') + 4, '貸す (guy, gal2): a man holds out his closed umbrella by its hooked handle to the woman beside him; she takes the shaft, the rain starts, she lifts the umbrella over her head and holds it there while the drops fall, then she carries it back and gives it to his hand again', ['guy', 'gal2']),
   'q-inhale': VM(pdc('guy') + 6, '吸う (guy): a man stands right of the word and takes a deep breath in: pale streaks of air stream in from the right and vanish at his face while his hands rise to his chest, his shoulders lift and he tips back, then he holds the full breath still before settling', ['guy']),
-  'q-play': VM(1, '(a stub until Qwen builds it from its plan 168; the builder writes the real line)', []),
+  // the ball object is 2 dc (its white body, its red band and seams); the burst 1
+  'q-play': VM(pdc('gal2', 'guy2') + 2 + 1, '遊ぶ (gal2, guy2): two children stand facing each other beside the word and play catch with a big red-banded ball — she winds up and throws it across to him, he takes it with both hands and throws it back, she catches it, and both throw their free hands up with a little pop because catching it was fun', ['gal2', 'guy2']),
   'q-work': VM(1, '(a stub until Qwen builds it from its plan 169; the builder writes the real line)', []),
 };
