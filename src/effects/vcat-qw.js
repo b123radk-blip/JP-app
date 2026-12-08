@@ -73,5 +73,6 @@ export const QW = {
   'q-inhale': VM(pdc('guy') + 6, '吸う (guy): a man stands right of the word and takes a deep breath in: pale streaks of air stream in from the right and vanish at his face while his hands rise to his chest, his shoulders lift and he tips back, then he holds the full breath still before settling', ['guy']),
   // the ball object is 2 dc (its white body, its red band and seams); the burst 1
   'q-play': VM(pdc('gal2', 'guy2') + 2 + 1, '遊ぶ (gal2, guy2): two children stand facing each other beside the word and play catch with a big red-banded ball — she winds up and throws it across to him, he takes it with both hands and throws it back, she catches it, and both throw their free hands up with a little pop because catching it was fun', ['gal2', 'guy2']),
-  'q-work': VM(1, '(a stub until Qwen builds it from its plan 169; the builder writes the real line)', []),
+  // the worker 6 dc; the crate object 1, the bench 1, the hammer 1, the three nails 3 and the two dust bursts 2
+  'q-work': VM(pdc('worker') + 8, '働く (hataraku): a workman in a hi-vis vest stands at a bench right of the word, bent over a wooden crate, and nails its lid shut — three hammer blows, each driving a nail flush into the lid with a puff of wood dust — then he stops, sets the hammer down head-down on the bench, stands up straight with his face up and forward and wipes his brow, before going back to seating the nails with light taps', ['worker']),
 };
