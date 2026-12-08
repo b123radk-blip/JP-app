@@ -70,3 +70,4 @@ import obj_desk_fan_hi from './desk-fan-hi.js'; OBJECTS['desk-fan-hi'] = obj_des
 import obj_guitar from './guitar.js'; OBJECTS['guitar'] = obj_guitar;
 import obj_parcel from './parcel.js'; OBJECTS['parcel'] = obj_parcel;
 import obj_pinwheel from './pinwheel.js'; OBJECTS['pinwheel'] = obj_pinwheel;
+import obj_ball from './ball.js'; OBJECTS['ball'] = obj_ball;
