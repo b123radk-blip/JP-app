@@ -19,7 +19,7 @@ at the same time his hands rise to his chest, his shoulders come up and he tips 
 is the **direction**: everything moves **toward** him and vanishes at his face, and nothing ever leaves it.
 
 ## Ideas
-1. A man (guy) stands right of the word; a stream of seven pale air streaks drifts in from the right and is drawn into his nose and mouth; his hands rise to his chest, his shoulders lift, he tips back, holds the full breath still, then settles. Scores: instant 3, story 2, life 2, new 2, sense 3 = 12
+1. A man (guy) stands right of the word; a stream of six pale air streaks drifts in from the right and is drawn into his nose and mouth; his hands rise to his chest, his shoulders lift, he tips back, holds the full breath still, then settles. Scores: instant 3, story 2, life 2, new 2, sense 3 = 12
 2. [no person] A glass of juice with a straw standing in it on a table: the juice climbs the straw by itself and the level in the glass sinks, then the straw settles back. Scores: instant 3, story 3, life 1, new 1, sense 2 = 10
 3. A woman (gal2) stands before a dive and fills her lungs: arms overhead, chest up, held still, arms down — no visible air at all. Scores: instant 1, story 2, life 2, new 2, sense 3 = 10
 
@@ -50,7 +50,7 @@ every repair round.
 
 `plans/qwen/qplans/167-suu/objects.json` is `[]` on purpose, as 147, 151 and 165 do. The meaning of 吸う rests on **a
 body** (the chest filling, the shoulders rising, the held breath) and on **the air** — and air is not an object an
-object task could make: it is a stream of thin pale streaks, kit shapes (`many()` of small bars), which is exactly what
+object task could make: it is a stream of thin pale streaks, kit shapes (a group of six small bars), which is exactly what
 a streak should be. A real object here would say something else: a straw and a glass read as 飲む "drink", a mask as
 something worn, a candle as 吹く "blow out". The big thing on screen is therefore the man (goal `visible: "guy", min 85`)
 and the stream he draws in (goals `big` and `sees` on `air`).
@@ -60,20 +60,32 @@ and the stream he draws in (goals `big` and `sees` on `air`).
 | Thing | Name | Where |
 |---|---|---|
 | the man | `guy` at `ADULT` height: `actor('guy', ADULT * u)` (`ADULT` from `q-common.js`) | feet at x 0.40, z 0.14, turned **22°** toward the learner's right (`a.group.rotation.y = 22 * D`), facing the learner otherwise |
-| the air | `air` (`p.name = 'air'`, every streak mesh named `'air'` too), one `many()` pool of **7** thin pale-blue streaks, colour `0xcfe8f5` | in front of and to the right of him, a fan whose bounding box is **0.34 x 0.28 x 0.12 u** (at rest x 0.79–1.13, y 0.44–0.72, z 0.08–0.20, its middle at x 0.96): streak *i* (i = 0…6) at x `(0.79 + 0.055 i)`, y `(0.46 + 0.042 i)`, z `(0.10 + 0.02 (i % 3))` |
+| the air | `air`: a `THREE.Group` named `'air'` holding **6** streak meshes, each named `'air'` too, colour `0xe4f4ff` | in front of and to the right of him at face height, a fan whose bounding box is **0.40 x 0.32 x 0.10 u** (at rest x 0.67–1.06, y 0.49–0.82, z 0.11–0.20, its middle at (0.86, 0.65)): streak *i* (i = 0…5) at x `(0.74 + 0.05 i)`, y `(0.78 - 0.05 i)`, z `(0.13 + 0.025 (i % 3))` — a diagonal line of streaks running down-left toward his mouth |
 
-- Both the man and the streaks stay right of the kanji: the streaks reach x 1.05 at their far end, inside the ~1u of
+- Both the man and the streaks stay right of the kanji: the streaks reach x 1.06 at their far end, inside the ~1u of
   room beside the word, and `visible: "kanji", min: 95` measures that the word stays readable.
-- **The streaks are air, so they fly:** set `air.userData.flies = true` on the pool (and on each mesh) so inspect does
+- **The streaks are air, so they fly:** set `air.userData.flies = true` on the group (and on each mesh) so inspect does
   not report them FLOATS ABOVE. They never touch the ground and **never touch his body**: each one stops **0.10u short**
   of the face point F below and has shrunk to nothing there, so every streak's box stays clear of his skin
   (goal `clear: "guy"` measures that over the whole loop; 0.06u was too close and put skin points inside a streak).
-- The streaks are bars **0.15 u long and 0.02 u thick**, each turned `rotation.z = 0.22` so they read as slanted
-  wisps, and each **shrinks in flight**: its scale is `1 - k`, `k` its own travel 0→1 (see the beats). A bar 0.02u
-  thick is about 3 px from the seat, which is what a wisp of air should be; the pool is one draw call. In the checked
-  layout (`layout.json`) the fan stands in as one plain `box: [0.34, 0.28, 0.12]` at its bottom middle (x 0.96,
-  y 0.44, z 0.14) — the same bounding box the built pool shows from the seat (43% of the kanji's size there) — and its
-  keys slide that box **0.14u toward him** during the inhale, which is what the `moves` goal measures (≥ 0.1u).
+- The streaks are bars **0.14 u long and 0.045 u thick** — twice the thickness of the first draft, whose
+  0.02u bars vanished from a still frame at the seat (about 3 px): round 2 of the plan probe asked "what is coming
+  toward the man's face?" and the model saw a flat panel, nothing streak-like. 0.045u is about 5% of the kanji's
+  height, so each bar reads as a streak even in a still picture; they are raised to face height and brought closer
+  to him (the fan starts at x 0.67, about 0.12u right of his head) so a still frame shows streaks *between him and
+  the frame edge*, the place air comes from. Each is turned `rotation.z = 0.22` so its low end points down-left at
+  his mouth (the direction they travel), and each **shrinks in flight**: its scale is `1 - k`, `k` its own travel
+  0→1 (see the beats). They are six meshes in a group, **not** an instanced pool: a motion goal needs a track to follow,
+  and an InstancedMesh carries none (motion skips it), while the group named `air` — whose children carry the same
+  name — is exactly one target for the `moves` and `looks` goals, in the built scene and in the blockout alike.
+  In the checked layout (`layout.json`) the fan stands in as **six plain boxes** named `air1` … `air6` — the same
+  (0.14, 0.045, 0.045) u bars, each tilted 12.6° (its `roll` key) so it slants down-left toward him, colour
+  `#e4f4ff`, at the six places above. The seat view and the motion check read them together under the goals' name
+  `air` (a thing matches by part of its name), plus one small marker box (0.03u, blockout only — the built group is
+  that exact name) named `air` floating just in front of the fan at (0.86, 0.645, 0.22), so the goals' exact name
+  `air` has exactly one thing to find (inside a bar it read "0%, covered by air3"); every box's keys slide
+  **0.13u toward him** during
+  the inhale, which is what the `moves` goal measures (≥ 0.1u).
 - **F, the point the air is drawn into** (u): the man's face point, `a.at('mouth')` from `model-kit.js` — about
   (0.46, 0.75, 0.24) with him at x 0.40, z 0.14, turned 22°. Compute it from the model every frame (`who.at('mouth')`),
   never hard-code it, so it follows his head as he tips back.
@@ -83,14 +95,14 @@ and the stream he draws in (goals `big` and `sees` on `air`).
 
 Both `who.pose('Idle', t)` first every frame, before any gesture, then `who.alive(v, { loop: 7, look: airMid, lookK: kLook })` right after it.
 
-`airMid` is the `air` pool's middle in world space, computed from it every frame; `kLook` ramps 0→1→0 inside each
+`airMid` is the `air` group's world position (its own `position` in world space), computed every frame; `kLook` ramps 0→1→0 inside each
 `looks` window. `alive` gives him breath and a weight shift, so he is never frozen.
 
 | Beat | Seconds | What happens |
 |---|---|---|
 | rest | 0.0–0.9 | `Idle`, hands at his sides, `air` hidden (`userData.visible = false` outside 1.2–4.4). |
 | the hands come up | 0.9–1.6 | both hands rise to chest height in front of him, to the two world points below (R 0.50, 0.52, 0.24 and L 0.32, 0.50, 0.22) with `k1 = inOut(v, 0.9, 1.6, 5.0, 0.4)`; his chin lifts a little (`who.turn('Head', -0.06 * inOut(v, 0.9, 1.2, 2.9, 0.5))`). |
-| the air appears and streams in | 1.2–2.9 | `air` visible from 1.2. Every streak travels from its own start point over its own window `kI = smooth(between(v, 1.2 + 0.09 * i, 2.9))`, its position `lerp(start_i, end_i, kI)` (`end_i` = 0.10u short of F along the line from F to `start_i`) and its scale `1 - kI`, so all of them are gone at his face by 2.9. His torso tips back: `who.turn('Torso', -0.07 * inOut(v, 1.3, 1.4, 2.6, 0.5))`; his shoulders rise with the hands. He looks at the streaks (`look` = the pool's middle, `lookK = inOut(v, 1.4, 1.4, 2.9, 0.1)`). |
+| the air appears and streams in | 1.2–2.9 | `air` visible from 1.2. Every streak travels from its own start point over its own window `kI = smooth(between(v, 1.2 + 0.1 * i, 2.9))`, its position moves from `start_i` to `end_i` by `kI` (`end_i` = 0.10u short of F along the line from F to `start_i`) and its scale `1 - kI`, so all of them are gone at his face by 2.9. His torso tips back: `who.turn('Torso', -0.07 * inOut(v, 1.3, 1.4, 2.6, 0.5))`; his shoulders rise with the hands. He looks at the streaks (`look` = the group's position, `lookK = inOut(v, 1.4, 1.4, 2.9, 0.1)`). |
 | **payoff: he holds it** | 2.9–3.9 | every streak is gone by 2.9 (`kI = 1`, scale 0). Nothing moves: hands, head and torso stay where the inhale left them (`inOut(..., 3.9, 0.4)` holds until 3.9), the `still` goal measures his right hand ≤ 0.02u here. Only `alive`'s tiny weight shift goes on. |
 | he settles | 3.9–5.5 | the hold ends: `who.turn('Torso', ...)` and the head tip come back to 0 over 3.9–4.6, both hands ease down to his sides over 5.0–5.5 as the reach's window ends. **No streaks ever leave his face**: an air stream going out would read as 吐く "breathe out", so the release has nothing to see. |
 | rest again | 5.5–7.0 | `Idle` as at 0.0, so the loop ends where it started. |
@@ -110,25 +122,50 @@ Both `who.pose('Idle', t)` first every frame, before any gesture, then `who.aliv
 - File: `src/effects/vignettes/q-inhale.js`, the stub replaced; `export const SCENES = { 'q-inhale': myScene }` with
   `function myScene(ctx, spec, stage)`. Start the file with a one-line comment per beat.
 - Catalog: the line `'q-inhale': VM(...)` in `src/effects/vcat-qw.js` — the builder writes the real description,
-  the models `['guy']` and the cost (`VM(7, '...', ['guy'])`: the man is 6 draw calls, the `air` pool 1).
-- Imports: `acts, inOut, between, lerp, smooth` from `./timeline.js`; `actor` from `./model-kit.js`;
-  `G` from `../pieces/shape-kit.js`; `many` from `../pieces/kit-things.js`; `ADULT` from `./q-common.js`.
+  the models `['guy']` and the cost (`VM(12, '...', ['guy'])`: the man is 6 draw calls, the six streak meshes 6).
+- Imports: `* as THREE from 'three'`; `acts, inOut, between, smooth` from `./timeline.js`; `actor` from
+  `./model-kit.js`; `G, mesh, solid` from `../pieces/shape-kit.js`; `ADULT` from `./q-common.js`.
   No new helpers.
-- The streaks, once at setup:
+- The streaks, once at setup (the group's origin sits at the fan's middle, so the whole fan can slide as one thing):
 
 ```js
-const air = many([[G.box(0.15 * u, 0.02 * u, 0.02 * u, 0, 0, 0), 0xcfe8f5]], 7);
+const air = new THREE.Group();
 air.name = 'air'; air.userData.flies = true;
-for (let i = 0; i < 7; i++) air.set(i, (0.79 + 0.055 * i) * u, (0.46 + 0.042 * i) * u, (0.10 + 0.02 * (i % 3)) * u, 1);
-air.commit(); group.add(air);
+air.position.set(0.86 * u, 0.65 * u, 0.15 * u);
+const geo = G.box(0.14 * u, 0.045 * u, 0.045 * u, 0, 0, 0), mat = solid(0xe4f4ff);
+const bars = [];
+for (let i = 0; i < 6; i++) {
+  const m = mesh(geo, mat); m.name = 'air'; m.rotation.z = 0.22;
+  m.position.set((0.74 + 0.05 * i - 0.86) * u, (0.78 - 0.05 * i - 0.65) * u, (0.13 + 0.025 * (i % 3) - 0.15) * u);
+  bars.push(m); air.add(m);
+}
+group.add(air);
 ```
 
-  Every frame, set each streak's own place and scale from `v` and its index only (no state, no `Math.random`):
-  `const kI = smooth(between(v, 1.2 + 0.09 * i, 2.9))`; the streak sits at `lerp(start_i, end_i, kI)`, where `end_i`
-  is 0.10u short of F along the line from F to `start_i`; its scale is `1 - kI`; outside 1.2–4.4
-  `air.visible = false`. The pool's meshes keep the name `'air'`.
-- Everything is a pure function of `t`; the last streak is gone at 2.9 and the pool is hidden from 4.4, so at the wrap
+  Every frame, from `v` and the index only (no state, no `Math.random`):
+  - the fan slides: `const kSlide = inOut(v, 1.2, 2.9, 4.4, 4.9); air.position.x = (0.86 - 0.13 * kSlide) * u;`
+    (the `moves` goal measures this 0.13u; it eases back while the streaks are hidden, so nothing snaps);
+  - each streak *i*: `const kI = smooth(between(v, 1.2 + 0.1 * i, 2.9))`; its world place is the lerp from its
+    start `S_i = (0.74 + 0.05 i, 0.78 - 0.05 i, 0.13 + 0.025 (i % 3)) * u` to `end_i` — 0.10u short of F along the
+    line from F to `S_i` — and its scale is `1 - kI`; set the mesh's position to that world place **minus
+    `air.position`** (its parent slides), its scale to `Math.max(1 - kI, 1e-3)`, its rotation stays `z = 0.22`;
+  - outside 1.2–4.4 `air.visible = false`. The meshes keep the name `'air'`, like the group.
+- Everything is a pure function of `t`; the last streak is gone at 2.9 and the fan is hidden from 4.4, so at the wrap
   (7 s) the scene is exactly what it was at 0 s.
+
+## Round 2 (the probe fix)
+
+The watcher's picture probe of round 1 ("What is coming toward the man's face?", the word hidden) failed on the
+blockout: its `air` stand-in was one plain box, so the still frame at t 2.2 showed a flat pale rectangle and the
+model answered "unclear". Nothing about the story changed — the man, the beats, the reaches, the payoff and every
+goal stay as in round 1. What changed is only the air's legibility, in the built numbers *and* the layout stand-in:
+six bars instead of seven thin ones, **twice as thick** (0.045u), **paler** (`0xe4f4ff` against the dark blue of
+`sky:day`'s top), raised to face height and moved from x 0.79–1.13 to **x 0.67–1.06** so a still frame shows
+streaks right beside him; the layout stand-in is now six slanted bar-shaped boxes (`air1` … `air6`, each rolled
+12.6°) plus one small marker box named `air` in front of the fan, instead of one flat panel, so the blockout from
+the seat already reads as streaks. The whole fan still slides 0.13u toward him (the `moves` goal) and nothing else
+moves. The streaks are built as a group of six meshes named `air` (the group slides, the meshes shrink into his
+face): an instanced pool carries no motion track, so the `moves` and `looks` goals could not be checked on it.
 
 ## Goals and checks
 

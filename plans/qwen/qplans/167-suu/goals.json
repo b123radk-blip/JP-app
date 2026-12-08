@@ -15,7 +15,7 @@
   "goal": "the stream of air shows big",
   "big": "air",
   "min": 6,
-  "why": "the pale streaks are the visible half of the meaning; they must show at least 5% of the kanji's size",
+  "why": "the pale streaks are the visible half of the meaning; the fan of six bars must show at least 6% of the kanji size on screen",
   "t": [
    1.3,
    2.6
@@ -40,7 +40,7 @@
    1.3,
    2.9
   ],
-  "why": "the streaks travel at least 0.1u toward his face (toward the kanji): air coming IN is what tells 吸う from blowing out"
+  "why": "the streaks travel at least 0.1u toward his face (toward the kanji): air coming IN is what tells 吸う from blowing out; the layout fan slides 0.13u"
  },
  {
   "goal": "his hands rise with the breath",
@@ -70,7 +70,7 @@
   "dir": "down",
   "min": 0.05,
   "t": [
-   5.0,
+   5,
    5.5
   ],
   "why": "after the hold his hands come down again, so the loop ends where it started"
