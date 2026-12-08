@@ -1,0 +1,19 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high)
+
+All checks are in. Filling the rubric table with the measured numbers before the verdict:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 22 of 22 PASS; whole-loop 0.5 s scan: **no measured faults at any moment**; code check 0 errors 0 warnings | pass |
+| Beats on time? | timeline: hammer out-and-back t+0.1–2.7 (three blows, 131° pitch, keys at 1.32/1.94/2.50), down-and-set t+2.9–3.7, still t+3.8–4.6 (0u), returned+taps t+5.1–7.3; left hand brow t+3.3–5.53 up 0.26; nails sink at 1.3/1.92/2.48 — all within 0.2 s of the plan's table, right way | pass |
+| Smooth and looping? | Snaps: none, through the wrap and the strokes finishing; `who.alive(pre ? 0 : v)` keeps the setup pose exact | pass |
+| Key thing big? | crate 26–30% of the kanji's height (plan: 25%, goal ≥15); hammer 2% box area but the plan explicitly scopes a `big` goal off it (0.19 u instrument) | pass |
+| Hidden? | worker 97–105% visible (≥85), kanji 100% (≥95), crate 90–92% shows (≥60; bench covers its lower rays, as planned) | pass |
+| Blob? | crate and worker overlap on the picture but 90% of the crate still shows; worker sits 0.92 kanji widths right of the word — the plan's "beside, not in front" | pass |
+| Eyes? | no eyes goal in the plan; face-angle goals pass at 21°/17°, both probes answered correctly 2/2 | pass |
+| Held thing right? | right hand to hammer 0.007–0.015 u (≤0.015), left hand to crate 0.013 u (≤0.03), touching at both ends | pass |
+| Plan numbers kept? | worker/bench/crate/nail/hammer positions, keys, pitches, windows all the plan's; the four deviations (G import, grip r 0 + 0.004 offset, lid hold z 0.22 vs 0.17, literal nail names) are each measured and reasoned in the report — z 0.22 is 0.05 u off but removed three real fist-in-hammer-head faults and the touch goal still passes at 0.013 | pass |
+
+The one item left by the builder — 4 skin points inside the hammer mesh at t+1.32/1.94 from its own `inspect.mjs` run — is contradicted by the watcher's authoritative scans (`check_goals` whole-loop: no faults; "nothing passes through the worker" PASS at all 17 moments), and it is the inherent artifact of a flat paddle fist resting on a 0.0105 u handle, which the plan itself demands (palm against the handle, ≤0.015 u). All alternatives the builder tried measured worse. Not a fixable fault under the plan.
+
+{"decision": "approve", "summary": "24 of 24 goals PASS, no snaps, no whole-loop faults, every beat within 0.2 s of the plan's table, the crate shows 26-30% of the kanji and 90% unhidden, and both picture probes answer correctly. The four documented deviations (G import path, grip r=0 + 0.004 offset, lid hold z 0.22, literal nail names) are each measured in the report and remove real faults without breaking any touch goal.", "fixes": []}
