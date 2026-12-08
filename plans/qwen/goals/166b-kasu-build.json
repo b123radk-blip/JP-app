@@ -1,0 +1,200 @@
+[
+ {
+  "goal": "hand-over: the owner's palm is on the umbrella while it travels out",
+  "touches": "umbrella",
+  "by": "guy left hand",
+  "within": 0.015,
+  "t": [
+   0.5,
+   1.7
+  ],
+  "why": "the lender's hand stays on the furl from before he offers it until he lets go (verb template, adapted sides: he offers with his left, she takes with her right)"
+ },
+ {
+  "goal": "hand-over: the friend's palm is on it before the owner lets go (both hold it 0.3 s or more)",
+  "touches": "umbrella",
+  "by": "gal2 right hand",
+  "within": 0.015,
+  "t": [
+   1.8,
+   2.7
+  ],
+  "why": "she has it from 1.8 s while he still holds it until 2.8 s: a full second of two hands, not a drop"
+ },
+ {
+  "goal": "hand-over: it waits still while it changes hands",
+  "still": "umbrella",
+  "max": 0.02,
+  "t": [
+   1.9,
+   2.7
+  ],
+  "why": "the umbrella stands still between the two hands while ownership passes"
+ },
+ {
+  "goal": "hand-over: it goes from the owner to the friend",
+  "moves": "umbrella",
+  "dir": "right",
+  "min": 0.15,
+  "t": [
+   0.5,
+   2.8
+  ],
+  "why": "the offer carries it at least 0.15 u to the learner's right (measured 0.23 u on the final layout)"
+ },
+ {
+  "goal": "the lent umbrella comes back to the owner",
+  "moves": "umbrella",
+  "dir": "left",
+  "min": 0.15,
+  "t": [
+   6.2,
+   8.6
+  ],
+  "why": "after she has used it in the rain it travels back left into his hand at least 0.15 u (measured 0.28 u on the final layout) - lending, not giving"
+ },
+ {
+  "goal": "hand-over: she keeps it while she uses it in the rain",
+  "touches": "umbrella",
+  "by": "gal2 right hand",
+  "within": 0.015,
+  "t": [
+   3.8,
+   7.4
+  ],
+  "why": "from the lift to the return her fist never leaves the furl: the rain falls while it is in her hand"
+ },
+ {
+  "goal": "hand-over: no fist inside the thing, owner",
+  "clear": "guy",
+  "why": "his hands rest against the furl or hang free, never inside it"
+ },
+ {
+  "goal": "hand-over: no fist inside the thing, friend",
+  "clear": "gal2",
+  "why": "her hand rests against the furl, never inside it"
+ },
+ {
+  "goal": "the umbrella shows big",
+  "big": "umbrella",
+  "min": 8,
+  "why": "the closed umbrella is a thin furl about 0.44 u long: from the seat it must still show at least 8% as big as the kanji (measured 14% on the final layout)"
+ },
+ {
+  "goal": "nothing hides the umbrella while it changes hands",
+  "sees": "umbrella",
+  "min": 60,
+  "t": [
+   1.8,
+   6.2
+  ],
+  "why": "at least 60% of the umbrella really shows from the seat while it is offered, held and raised"
+ },
+ {
+  "goal": "the learner sees the owner",
+  "visible": "guy",
+  "min": 85,
+  "why": "the lender is the story's focus: at least 85% of him shows"
+ },
+ {
+  "goal": "the learner sees the friend",
+  "visible": "gal2",
+  "min": 80,
+  "why": "the umbrella she raises crosses her from the seat while she holds it up: at least 80% of her still shows (measured 82-100% on the layout; the 18% behind the raised furl is the story)"
+ },
+ {
+  "goal": "the learner sees the kanji",
+  "visible": "kanji",
+  "min": 95,
+  "why": "the word itself must stay readable: the scene plays to its right, never over it"
+ },
+ {
+  "goal": "the owner watches the umbrella go out",
+  "looks": "guy",
+  "at": "gal2",
+  "t": [
+   1.3,
+   2.4
+  ],
+  "max": 45,
+  "why": "he watches the umbrella go into her hand, not into the camera (window inside the gaze ramp; the two stand side by side, so 45 degrees is a full turn toward her)"
+ },
+ {
+  "goal": "the friend watches the umbrella come to her",
+  "looks": "gal2",
+  "at": "guy",
+  "t": [
+   1.7,
+   2.6
+  ],
+  "max": 45,
+  "why": "she watches the owner hand bringing the umbrella to her (window inside the gaze ramp)"
+ },
+ {
+  "goal": "the friend checks with the owner after the rain",
+  "looks": "gal2",
+  "at": "guy",
+  "t": [
+   4.6,
+   5.4
+  ],
+  "max": 45,
+  "why": "after the rain starts she turns back to the man who lent it to her (window inside the gaze ramp)"
+ },
+ {
+  "goal": "the owner watches her off",
+  "looks": "guy",
+  "at": "gal2",
+  "t": [
+   4.3,
+   4.9
+  ],
+  "max": 45,
+  "why": "while he waves he looks at the friend, not at the camera (window inside the gaze ramp)"
+ },
+ {
+  "goal": "the rain spreads across its strip, not in a line",
+  "spread": "rain",
+  "x": 0.25,
+  "z": 0.15,
+  "line": 0.8,
+  "min": 10,
+  "t": [
+   4,
+   6.2
+  ],
+  "why": "the rain is a shower behind and to the right of the two (x 0.85-1.20, z -0.40 to -0.15), never a line of drops"
+ },
+ {
+  "goal": "what the red thing is",
+  "probe": "What is the red-and-cream thing between the two people?",
+  "choices": [
+   "a closed umbrella",
+   "a rolled-up poster",
+   "a fishing rod",
+   "a broom",
+   "a walking stick"
+  ],
+  "answer": "a closed umbrella",
+  "t": 2.2,
+  "why": "the key thing must read without the word: a furl'd red-and-cream umbrella with its gold hook, not a stick or a rod"
+ },
+ {
+  "goal": "what changes from picture 1 to picture 3",
+  "probe": "What changes from picture 1 to picture 3?",
+  "choices": [
+   "the red thing passes from one person's hand to the other's and rain starts to fall",
+   "the red thing changes from red to blue",
+   "a dog picks up the red thing",
+   "the two people shake hands",
+   "the red thing disappears"
+  ],
+  "answer": "the red thing passes from one person's hand to the other's and rain starts to fall",
+  "t": [
+   0.5,
+   2.2,
+   4.6
+  ],
+  "why": "the payoff as a strip: held by him, changing hands, raised while rain falls"
+ }
+]
