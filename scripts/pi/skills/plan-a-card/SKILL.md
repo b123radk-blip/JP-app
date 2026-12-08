@@ -64,6 +64,9 @@ by object tasks BEFORE the build, each checked alone and asked about by a model 
   `probes`: "What is this object?" with 4-6 look-alike choices (what a weak version would look like: a broom -> a
   mop, a rake, a paintbrush) and a yes/no question about the tell (`"kind": "tell"`); a detail's question `"kind":
   "detail"`. Never the card's word or meaning in a question.
+- **The key things show:** every object in objects.json that the meaning rests on gets a `big` goal (min 8 or more) and a
+  `sees` goal (min 60 or more) in goals.json; people stand beside or behind it, never in front. A place the action only
+  happens on (a desk, a bench) gets `"setting": true` instead (plan-lint ERROR key-shows).
 - **Only buildable objects:** a new object is plain shapes with numbers (boxes, slabs, discs, cylinders, cones,
   spheres). plan_lint ERRORs on feeling words ("soft", "drooping", "loose", "wrinkles", "realistic") and on a drawn
   creature or scene on an object (a photo of a dog, a picture of the sun): both failed every round (130's cloth read as
