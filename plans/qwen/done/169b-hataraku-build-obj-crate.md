@@ -15,6 +15,32 @@ strips) to `#7a4a26`, which buckets to `#663333`, still dark wood. Geometry unto
 - before: `FAIL colours that show ...: 2 colours over 1.5%, the second 35.8%` — `#996633 64.2%, #cc9966 35.8%`
 - after: `PASS colours that show ...: 3 colours over 1.5%, the second 35.8%` — `#996633 48.2%, #cc9966 35.8%, #663333 16%`
 
+## Round 3: "the corner posts show" FAILED again at seat size — posts made bolder
+The watcher's round-2 probe (card view, `plans/qwen/objects/out/crate-r2-view1/probe-3.png`) asked "Are there upright
+posts at the corners of the box?" and the model answered "no" once ("flat panel sides, no vertical posts") and "yes"
+once; wanted "yes". On a 2x close-up the posts DO show — they are there but too small at the learner's seat.
+- Fair-angle question: on a real crate the corner posts are the frame — a person notices them from the front straight
+  away, so no `crate-angles.json`; the part had to get bigger and bolder.
+- Changes: post section 0.045 -> **0.06 wide along x** (~20% of the face, what a real crate's framing is; it grows
+  inward from the corner so the outer face stays flush with the lid's edge and the size is unchanged), depth
+  0.03 -> **0.035** (now standing 0.005 proud of the body instead of 0.01; the lid still overhangs it by 0.005),
+  colour `#6f4220` -> **`#5c3316`** so it stays apart from the body's shading even in the corner's dark tone.
+  The braces follow the posts' new inner face automatically (`bl` is computed from `POSTW`).
+- `node scripts/object-verify.mjs` after the change:
+```
+## Object crate: length 0.31u (x), height 0.242u (y), depth 0.274u (z); 1 mesh (draw calls), 144 triangles; about 51 px wide at the learner's seat
+Colours as the card shows it: #996633 38.2%, #663300 32.1%, #cc9966 29.7%   (posts were #663333 24.4%, now 32%)
+Colours from the back: #996633 52%, #663300 31.9%, #cc9966 16.2%
+  PASS length about 0.29u: 0.31u   PASS height about 0.24u: 0.242u   PASS depth about 0.24u: 0.274u
+  PASS rests on y = 0   PASS centred on its origin   PASS draw calls at most 3: 1   PASS triangles at most 8000: 144
+  PASS colours that show (3 or more, the second at least 4%): 3 colours over 1.5%, the second 32.1%
+VERIFY COMPLETE: geometry passed
+```
+- Views opened (`.cache/object/crate/views.png`): as the card shows it, the two posts are now heavy dark upright bands
+  at the face's left and right edges with the light X framed between them — about 10 px wide at the 51 px seat, twice
+  the round-2 sliver. Three-quarter, side and back show them at the corners too; the dark share is ~32% from every
+  side. Nothing else changed.
+
 ## Round 2: the picture question "the corner posts show" FAILED, and what I changed
 The watcher's probe (round 1, card view, `plans/qwen/objects/out/crate-r1-view1/probe-3.png`) asked "Are there upright
 posts at the corners of the box?" and the model answered "no" once ("a plain crate with cross planks and a top board")
@@ -79,9 +105,9 @@ VERIFY COMPLETE: geometry passed
   the crossing would need a notch (one brace split in two) or thinner braces.
 - The saw marks are two continuous thin dark strips, not individual notches: at the seat the object is only ~51 px wide,
   so notches under ~0.014u would vanish; the strips read as saw lines along the lid's edges from above.
-- Post colour is `#6f4220` instead of the brief's `#8a5a30` (the bucket collision above, darkened further in round 2);
-  visually still dark wood.
-- The post section is `0.045` wide along x instead of the brief's `0.03` (its depth stays 0.03). Reason and measurements
-  above: at 0.03 the post was invisible to the picture question from the card view. The post still stands at the corner,
-  y 0..0.20, proud 0.01 of both body faces, its outer face flush with the lid's edge, and the crate's overall size is
-  unchanged (0.31 x 0.242 x 0.274).
+- Post colour is `#5c3316` instead of the brief's `#8a5a30` (the bucket collision above, darkened further in rounds 2
+  and 3); visually still dark wood.
+- The post section is `0.06` wide along x and `0.035` deep instead of the brief's `0.03` (round 3). Reason and
+  measurements above: at 0.03 the post was invisible to the picture question from the card view, at 0.045 the answer
+  was still split. The post still stands at the corner, y 0..0.20, its outer face flush with the lid's edge, and the
+  crate's overall size is unchanged (0.31 x 0.242 x 0.274).
