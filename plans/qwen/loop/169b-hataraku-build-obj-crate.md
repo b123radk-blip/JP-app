@@ -100,3 +100,4 @@ picture question: ## Picture questions: 2 of 3 PASS (the word hidden; a model th
   FAIL the corner posts show: asked "Are there upright posts at the corners of the box?" with the word hidden, the model said "yes" (Dark vertical posts run along the crate's corners, visible on the left, front and right edges of the box.); then "no" (The crate's sides are flat planks with an X-brace; the vertical lines are plank edges and no upright corner posts are visible.); wanted "yes" (look at plans/qwen/objects/out/crate-r3-zoom-1/probe-1.png: at the learner's seat this does not show (the corner posts show): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
 ```
 close-up (2x) of "the corner posts show": unconfirmed from this direction
+## Outcome: NOT DONE: 1 problems after 3 rounds (3.4 min, 0 Opus calls)
