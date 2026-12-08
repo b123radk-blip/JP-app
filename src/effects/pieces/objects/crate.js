@@ -1,9 +1,32 @@
-// crate: made by the object task 169b-hataraku-build-obj-crate.md (replace this stub)
+// crate: a square wooden packing crate resting on y = 0, its 0.29 length along x and its front toward +z: a wood body
+// with dark corner posts standing proud 0.01 at its four corners (flush with the lid's overhang; the task's #8a5a30
+// darkened to #7a4a26 so the flat colour check tells the posts from the body — they bucket to the same colour),
+// two light braces crossing the front face corner to corner (the upper one riding 0.012 proud so they do not interpenetrate at the
+// crossing), and a lid of three boards with 0.01 gaps, overhanging the body by 0.01 on every side, with thin saw-mark
+// strips along its front and back edges. One draw call.
 import * as THREE from 'three';
 import { solidProp } from '../kit-rig.js';
 import { G } from '../shape-kit.js';
-import { S, P, decal } from '../object-parts.js';
+
+const BODY = 0xb07a44, LIGHT = 0xc89a5c, DARK = 0x7a4a26;
 
 export default function build(u, opts = {}) {
-  return solidProp([[G.box(0.3 * u, 0.1 * u, 0.1 * u, 0, 0.05 * u, 0), 0x888888]]);
+  const L = (x) => x * u, W = 0.29, H = 0.20, D = 0.24, POST = 0.03, POP = 0.01;
+  // posts at the body's four corners, proud of both faces by POP, their outer faces flush with the lid's edge
+  const px = W / 2 - POST / 2 + POP, pz = D / 2 - POST / 2 + POP;
+  // the braces: corner to corner on the front face, each end pulled in 0.019 so its cut corner stays clear of the lid;
+  // the second brace rides 0.012 further out so the two cross stacked, not through each other
+  const a = Math.atan2(H, W), bl = Math.hypot(W, H) - 2 * 0.019;
+  const brace = (s, z) => G.box(L(bl), L(0.025), L(0.012), 0, L(H / 2), L(z), s * a);
+  // the lid: three boards along x, each 0.08 deep with 0.01 gaps, overhanging the body by 0.01 on every side
+  const plank = (z) => G.box(L(0.31), L(0.04), L(0.08), 0, L(0.22), L(z));
+  return solidProp([
+    [G.box(L(W), L(H), L(D), 0, L(H / 2), 0), BODY],
+    ...[[px, pz], [-px, pz], [px, -pz], [-px, -pz]].map(([x, z]) => [G.box(L(POST), L(H), L(POST), L(x), L(H / 2), L(z)), DARK]),
+    [brace(1, D / 2 + 0.006), LIGHT], [brace(-1, D / 2 + 0.018), LIGHT],
+    [plank(-0.09), LIGHT], [plank(0), LIGHT], [plank(0.09), LIGHT],
+    // saw marks: thin dark strips along the lid's front and back edges
+    [G.box(L(0.28), L(0.002), L(0.004), 0, L(0.241), L(0.122)), DARK],
+    [G.box(L(0.28), L(0.002), L(0.004), 0, L(0.241), L(-0.122)), DARK],
+  ], 0.12, { roughness: 0.85 });
 }
