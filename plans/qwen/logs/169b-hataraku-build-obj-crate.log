@@ -1,0 +1,12 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.5 min
+
+Done. Both commits are local, nothing pushed.
+
+**What I built** — `src/effects/pieces/objects/crate.js`: one mesh (1 draw call, 144 tris): body box 0.29×0.20×0.24 (`#b07a44`) on y=0; lid of three boards with 0.01 gaps, overhanging 0.01 per side (`#c89a5c`); four corner posts proud 0.01 at the corners, flush with the lid edge; two braces crossing the front face corner-to-corner (stacked 0.012 apart so they don't interpenetrate at the crossing); thin saw-mark strips along the lid's front/back edges.
+
+**Checks** — `object-verify` all PASS: size 0.31/0.242/0.274 (within 25%), rests on 0, centred, 1 mesh ≤ 3, 144 tris, 3 colours show. First run failed the colour goal: the brief's post `#8a5a30` buckets to the same flat colour as the body `#b07a44` (2 colours showed, 64.2%/35.8%); darkening posts to `#7a4a26` gave 48.2/35.8/16 and PASS. Geometry untouched between the runs; before/after recorded in the report.
+
+**Views** — card view reads as a crate (lid, corner posts, X); from above the three boards, gaps and saw strips show; side/back consistent.
+
+**Left open (in the report)** — depth is 0.274 not 0.26 at the lid because the upper stacked brace rides proud (side view shows a thin slat at the front edge; within tolerance but deviates from the brief's wording), saw marks are continuous strips rather than notches (sub-0.014u notches vanish at ~51 px seat width), and the post colour deviates from `#8a5a30` for the bucket reason.
