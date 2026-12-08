@@ -631,5 +631,19 @@
    0.36
   ],
   "k": 1
+ },
+ "ball": {
+  "what": "a round playground ball, seen from any side: a white sphere with one red band round its middle and a small dark valve on top; its length, height and depth are equal, it has no front",
+  "size": [
+   0.285,
+   0.285,
+   0.285
+  ],
+  "real": [
+   0.36,
+   0.36,
+   0.36
+  ],
+  "k": 1
  }
 }
