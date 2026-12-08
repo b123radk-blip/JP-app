@@ -1,0 +1,27 @@
+[
+  {
+    "name": "crate",
+    "library": false,
+    "role": "the wooden box he is nailing shut: the work itself, the thing his labour is on",
+    "what": "a square wooden packing crate seen from the front: its length along x, its front toward +z, its bottom on the object's origin; a lid of three boards on top, corner posts, and two diagonal braces crossing on the front face",
+    "real": [0.55, 0.45, 0.45],
+    "size": [0.29, 0.24, 0.24],
+    "budget": 3,
+    "yaw": 0,
+    "opts": null,
+    "tell": "a square wooden box with a flat lid on top and upright posts at its four corners",
+    "mustHave": [
+      "the body: a box 0.29 u long (x), 0.20 u high (y) and 0.24 u deep (z), wood #b07a44, its bottom on the object's origin (y 0)",
+      "the lid: a box 0.31 u long, 0.04 u high and 0.26 u deep of lighter wood #c89a5c, its bottom at y 0.20, so it overhangs the body by 0.01 u on every side",
+      "four corner posts: boxes 0.03 u by 0.03 u in section and 0.20 u high, dark wood #8a5a30, standing at the four corners of the body from y 0 to y 0.20",
+      "two braces on the front face (+z): thin bars 0.025 u wide and 0.012 u thick, one from the body's lower left corner to its upper right corner and one from its lower right to its upper left, light wood #c89a5c",
+      "the whole crate is 0.29 u long, 0.24 u high (the lid's top at y 0.24) and 0.26 u deep at the lid"
+    ],
+    "details": ["the gaps between the boards of the lid", "the nail heads along the lid's edges"],
+    "probes": [
+      { "goal": "reads as a crate", "probe": "What is this object?", "choices": ["a wooden crate", "a barrel", "a suitcase", "a birdhouse", "a toolbox"], "answer": "a wooden crate" },
+      { "goal": "the lid shows", "probe": "Can you see a flat lid on top of the wooden box?", "choices": ["yes", "no"], "answer": "yes", "kind": "tell" },
+      { "goal": "the corner posts show", "probe": "Are there upright posts at the corners of the box?", "choices": ["yes", "no"], "answer": "yes", "kind": "detail" }
+    ]
+  }
+]
