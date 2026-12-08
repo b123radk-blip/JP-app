@@ -1,6 +1,6 @@
 [
   { "goal": "the learner sees the girl", "visible": "gal2", "min": 85, "why": "she is half the story: at least 85% of her must show from the seat" },
-  { "goal": "the learner sees the boy", "visible": "guy2", "min": 80, "why": "he is the other half: at least 85% of him must show" },
+  { "goal": "the learner sees the boy", "visible": "guy2", "min": 85, "why": "he is the other half: at least 85% of him must show (he stands at 0.98 so the big ball never covers more of him than the girl's)" },
   { "goal": "the learner sees the word", "visible": "kanji", "min": 95, "why": "the scene plays to its right, so the word must stay readable" },
   { "goal": "the ball shows big", "big": "ball", "min": 10, "t": [1.4, 3.4], "why": "the ball is the thing they play with: at least 10% of the kanji's size on screen while it flies" },
   { "goal": "the learner sees the ball", "sees": "ball", "min": 60, "t": [1.5, 3.4], "why": "at least 60% of the ball really shows while it travels between them" },
@@ -18,6 +18,6 @@
   { "goal": "the girl looks at the boy after the catch", "looks": "gal2", "at": "guy2", "t": [3.9, 5.0], "max": 30, "why": "the two of them share the joy of the catch, not the empty air" },
   { "goal": "the girl's free hand goes up with the joy", "moves": "gal2 left hand", "dir": "up", "min": 0.05, "t": [3.7, 4.5], "why": "her left hand rises while her right still holds the ball" },
   { "goal": "the boy's hands go up with the joy", "moves": "guy2 left hand", "dir": "up", "min": 0.05, "t": [3.7, 4.5], "why": "both his hands leave the ball and go up: the catch was fun" },
-  { "goal": "what the two children do with the round thing", "probe": "What are the two children doing with the big round thing?", "choices": ["throwing it to each other and playing", "fighting over it", "sleeping on it", "eating it", "putting it in a box"], "answer": "throwing it to each other and playing", "t": 2.4, "why": "the key thing must read without the word: a game with a ball, not a fight, a meal or packing" },
+  { "goal": "what the two children do with the round thing", "probe": "What are the two children doing with the big round thing?", "choices": ["throwing it to each other and playing", "fighting over it", "sleeping on it", "eating it", "putting it in a box"], "answer": "throwing it to each other and playing", "t": [1.4, 1.7, 2.0], "why": "a strip of the first throw: the ball leaves her hand, flies through the air between them, and arrives in his hands - playing catch, unmistakable across three pictures, not a fight, a meal or packing" },
   { "goal": "what changes from picture 1 to picture 3", "probe": "What changes from picture 1 to picture 3?", "choices": ["the ball goes from one child to the other and both raise their hands", "one child walks away", "the ball turns into a cat", "the children sit down", "the ball disappears"], "answer": "the ball goes from one child to the other and both raise their hands", "t": [0.5, 2.4, 4.4], "why": "the payoff as a strip: holding the ball, the ball in the air, and both hands up after the catch" }
 ]
