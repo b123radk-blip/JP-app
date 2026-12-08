@@ -66,7 +66,8 @@ export const QW = {
   // the streaks and the leaves one draw call each: 10. (objects.json budgets the pinwheel at 4; it builds cheaper.)
   'q-blow': VM(pdc('gal2') + 4, '吹く (gal2): a garden pinwheel stands planted beside the word while a girl beside it leans her body against gusts that sweep past — white streaks, leaves carried off, and its four blades turning round and round, faster with every gust — and on the biggest one she puts her hand up in front of her face against the leaves, then the wind goes, she lowers it and the blades stop where they began', ['gal2']),
   'q-tired': VM(pdc('guy2') + 1, '疲れる (guy2): a tired man stops beside the word, folds forward over his hips and gasps, sags lower until his head hangs; five blue sweat drops flick off his head, arc out toward the word and fall away while he keeps pumping, then he straightens up and stands spent', ['guy2']),
-  'q-bend': VM(1, '(a stub until Qwen builds it from its plan 165; the builder writes the real line)', []),
+  // the stalk, its tip cluster, the five leaves, the gust's streaks and the two loose leaves: five draw calls
+  'q-bend': VM(5, '曲がる (magaru): a tall green reed beside the word bows far over into a deep curve in a gust, holds it while two leaves shake loose, then whips back upright, unbroken (to bend, to curve)', []),
   'q-lend': VM(1, '(a stub until Qwen builds it from its plan 166; the builder writes the real line)', []),
   'q-inhale': VM(1, '(a stub until Qwen builds it from its plan 167; the builder writes the real line)', []),
   'q-play': VM(1, '(a stub until Qwen builds it from its plan 168; the builder writes the real line)', []),
