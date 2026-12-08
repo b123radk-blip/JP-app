@@ -1,0 +1,16 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.4 min
+
+Done. Plan written, checked and committed (nothing pushed).
+
+**Files** (all under `plans/qwen/qplans/167-suu/`, plus the report):
+- `plan.md` — 吸う (すう) "to breathe in; to inhale", scene `q-inhale`, loop 7 s. Three scored ideas (idea 2 marked `[no person]`: a straw and juice climbing it, rejected on sense — it reads as 飲む); **pick: idea 1** — a man stands right of the word, a fan of pale air streaks streams in from the right and is drawn into his face and vanishes there, his hands rise to his chest, his shoulders lift, and he **holds the breath still** 3.0–3.9 s (payoff at 3.0). Full beat table, sizes/colours/positions in u, mesh names (`'air'`), the two reaches, kit calls and imports.
+- `goals.json` — 16 goals: `visible` guy 85 / kanji 95, `big`+`sees`+`moves` (dir left) on `air`, hand `moves` up / `still` / `moves` down, `looks` at the air, `clear: guy`, and two picture questions (key thing at t 2.2, payoff strip [0.5, 2.2, 3.6]).
+- `layout.json` — the real `guy` at ADULT (x 0.40, z 0.14, turn 22°) with two reaches and a `looks`, and the air fan as a plain box stand-in with keys sliding it 0.14u toward him.
+- `objects.json` — `[]`, explained in the plan: air is not a thing an object task can make (a straw/mask/candle would say drink/wear/blow), so the meaning rests on the body plus the streaks; 147, 151 and 165 ship `[]` the same way.
+
+**Checks (last lines):**
+- `plan-lint`: `0 errors, 0 warnings`
+- `plan_check`: `Goals the layout can check: 16 of 16 PASS (2 more only once built)` (the two BUILD lines are the probes), `no measured faults at any moment`, no snaps; reaches 0.25u / 0.26u against a 0.27u arm (OK).
+
+**Rounds:** hands were TOO FAR (moved down/back), the air box slid into his arms (six PASSES INTO → moved right, slide cut to 0.14u), `big` failed while the air was hidden (window added), `still` failed on 7–9° of fist swivel (window 3.1–3.7, `maxTurn: 10`). No scene code written; the report names what could still look unnatural (the air could read as smoke; the body cue is subtle; the reach has no slack).
