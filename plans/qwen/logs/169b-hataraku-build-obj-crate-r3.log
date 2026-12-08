@@ -1,0 +1,11 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.2 min
+
+Done. Committed as `e9eb82e1` (not pushed).
+
+**What I did:**
+- **Verdict on the fair angle:** corner posts on a real crate are the frame — a person sees them from the front straight away. So no `crate-angles.json`; the posts had to get bolder.
+- **`src/effects/pieces/objects/crate.js`:** posts 0.045 → **0.06 wide** along x (growing inward, outer face stays flush with the lid edge), depth 0.03 → **0.035** (now 0.005 proud of the body, lid still overhangs it), colour `#6f4220` → **`#5c3316`** so it holds apart from the body even in the corner shading. Braces follow the posts' inner face automatically.
+- **`object-verify` passes:** all goals green; size unchanged (0.31 × 0.242 × 0.274u), 1 draw call, 144 triangles. The post colour now buckets to `#663300` at 32% of pixels (was 24.4%).
+- **Views opened:** the card view shows two heavy dark upright bands at the face's edges with the light X between them — ~10 px at the 51 px seat, twice the round-2 sliver; three-quarter, side and back all show the posts too.
+- Report updated with a round-3 section; the "left for Opus" notes corrected (post section 0.06, colour `#5c3316`).
