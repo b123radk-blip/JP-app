@@ -1,0 +1,8 @@
+The description matches the brief at a glance: a large white sphere, a wide red band around its middle, and a small dark cap on top — exactly the tell the brief asks for (round white sphere with a red equatorial band). No must-have part is absent, and nothing described suggests a different object.
+
+The oddities are rendering/view artifacts rather than clear mismatches:
+- The "thin dark seam line" through the red band is a shading/geometry artifact, not a described extra part.
+- The top-view "off-center band" and "much smaller ball" are perspective effects from looking down (the band sits at the widest point, so it appears off-center and near the silhouette edge from above) — not a change to the object.
+- "Slightly faceted" is a simple-shape rendering detail, explicitly not a problem.
+
+{"missing": [], "extra": [], "wrong": []}

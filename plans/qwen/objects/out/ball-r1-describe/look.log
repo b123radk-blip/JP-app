@@ -1,0 +1,14 @@
+1. At first glance: a white ball with a wide red band around its middle, seen from five angles against a blue background. It looks like a beach ball or a ball with a stripe (resembling a ball with a red equatorial stripe).
+
+2. Parts:
+- **Body:** A large sphere, white/off-white, smooth and matte. Faintly faceted in places, showing a low-poly look. It occupies the whole view in each panel.
+- **Red band:** A wide red stripe running around the "equator" of the ball, covering roughly one quarter of the sphere's height. There is a thin, dark line running through the middle of the band (visible on the front, side, and back), as if the band were two red rings with a dark seam between them, or as if the band were folded.
+- **Dark spot on top:** A small dark (black/grey) cap or disc on the top of the ball. Visible from the front, three-quarter, and side views as a small dark rim at the north pole, and clearly visible in the "from above" view as a single dark dot in the center of the top — it looks like a small circular button, cap, or nozzle on the top.
+- In the top view, the red band appears lower down and tilted, suggesting either that the object is tilted relative to the camera or that the band does not sit exactly on the equator.
+
+3. Strange/unexpected points:
+- The thin dark line cutting through the middle of the red band looks like a fold or a seam, and on such a ball it does not belong to anything — it makes the band look like two separate stripes rather than one.
+- The small dark dot on top (like a cap/button) is puzzling. It is too small and plain to identify, and looks out of place on a simple striped ball.
+- In the "from above" view, the ball looks much smaller than in the other views, and the red band does not look symmetric, which suggests a camera or scaling quirk rather than the object itself.
+
+{"looks": "white ball with a wide red equatorial band and a small dark cap on top", "parts": ["body: large smooth white sphere, slightly faceted, fills each view", "red band: wide red stripe around the middle with a thin dark line through its center", "top cap: small dark disc/dot at the top of the ball, seen as a rim in side views and a dot from above", "band placement: appears lower/off-center from the top view"], "odd": ["thin dark seam line through the middle of the red band", "small unidentifiable dark button/cap on top", "the top view shows a much smaller ball and an off-center band"]}

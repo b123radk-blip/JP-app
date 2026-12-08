@@ -1,0 +1,8 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "white ball with a wide red equatorial band and a small dark cap on top")
+  seen: body: large smooth white sphere, slightly faceted, fills each view
+  seen: red band: wide red stripe around the middle with a thin dark line through its center
+  seen: top cap: small dark disc/dot at the top of the ball, seen as a rim in side views and a dot from above
+  seen: band placement: appears lower/off-center from the top view
+  odd: thin dark seam line through the middle of the red band
+  odd: small unidentifiable dark button/cap on top
+  odd: the top view shows a much smaller ball and an off-center band
