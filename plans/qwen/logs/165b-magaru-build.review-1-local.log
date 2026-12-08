@@ -1,0 +1,19 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high)
+
+Everything checks out from the numbers. My table against the rubric:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 15/15 PASS, watcher's own run 17/17 (incl. both probes), no measured faults at any moment | pass |
+| Beats on time? | Timeline only tracks the stalk transform (`reed: still`, expected for a vertex-deformed mesh); the builder's measured beats match: tip straight (0u apart) at 0.5, gust present 1.3 sweeping x 73.6–84.1, bow out 0.39u/down 0.24u by 2.6, hold drift 0.01u/1° to 3.45, leaves off at 2.7/2.82 falling to (0.92, 0.34, 0.42), overshoot at 3.9 (tip 0.06u left of x 0.36), straight and identical at 4.8 and 5.6. The one real departure — whip start 3.45 instead of 3.3 — is 0.15 s (under the 0.2 s limit), documented with the measured reason (at 3.3 the `back` ease spends its travel before the goal window at 3.4, measuring only 0.24u of 0.39u) | pass |
+| Snaps / loop closure? | `none: everything moves smoothly, through the wrap`; every k value is back at 0 by 5.4; seat numbers at t+5.6 equal t+0.5 | pass |
+| Big enough? | reed 43% as big as the kanji (box area 7.5% straight, 25.7% arched, 116.9% of the kanji's height) — far over the 8% goal and the ~15% rule for the main thing | pass |
+| Hidden? | reed 97–98% visible (goal ≥ 70, ≥ 60 while bending), kanji 100% (goal ≥ 95); covers only its own leaves/tip | pass |
+| Flat top / blob? | nothing flat; loose leaves at 2.9 sit at the tip by design (they leave from it); no unintended overlaps | pass |
+| Eyes / rain? | no person, no pool besides the 3-streak gust (0.2–16.5% box, fine) | pass |
+| Code slips? | `0 errors, 0 warnings` | pass |
+| Plan numbers kept? | base 0.36u right of B.maxX, arc tip lands at (0.75, 0.56, 0.33) with 80° turn exactly as computed (0.80/1.4 · sin/cos 1.4 checks out); tip travels the plan's 0.39u/0.27u/0.24u. Departures (five leaves per the plan's own code note over its table's six, fixed leaf departure point, fade in/out, whip start) are all explained in the report and none breaks a goal or a rule | pass |
+
+Both probes answered the same way on both runs ("bent far over in a curve by the wind"; "straight, then arched far over, then straight again"). `npm test` passed per the watcher. No fix would improve anything within the plan.
+
+{"decision": "approve", "summary": "All 17 goals pass with no snaps, no faults and a clean code check; the reed bows 0.39u out and 0.24u down, holds the curve (0.01u drift) and whips back, and the arc's tip lands exactly on the plan's (0.75, 0.56, 0.33) at 80° of turn. The one timing departure (whip start 3.45 vs 3.3) is 0.15 s, within tolerance, and documented with the measured reason that the goal window at 3.4 otherwise misses a third of the travel.", "fixes": []}
