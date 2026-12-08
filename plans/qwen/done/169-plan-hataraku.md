@@ -1,29 +1,35 @@
-# NOT DONE (written by qwen-watch)
+# 169 — 働く "to work; to labor" (w1451150), plan round 2
 
-pi ended (0) after 5.5 min without a report. Last lines of its output:
+**The idea in one sentence:** a workman at a bench right of the word nails a wooden crate's lid shut — three hammer
+blows, each driving one nail flush with a puff of wood dust, the crate nailed down and never jumping — then stops, sets
+the hammer down on the bench, stands up straight and wipes his brow facing forward, and seats the nails with light taps.
 
-```
-Done — planner-only, nothing built, nothing pushed.
+**Why a child gets it:** nailing a box shut with a hammer is labour made visible — the tool comes down, the nail goes in,
+the dust flies — and the story's turn (putting the tool down, standing up, wiping sweat, face up) is the break after
+work, which is what says *working* and not just *swinging a tool*. The crate is the big bright thing (25% of the kanji's
+size, 91% unhidden) and the word stays readable (100%).
 
-**`plans/qwen/qplans/169-hataraku/`** (card **w1451150**, 働く "to work; to labor", scene `q-work`)
+**Round 2 fixes (watcher + idea judge):**
+- the judge found the old crate-jump cartoonish: the crate now never moves (`still` goal); the result of a blow is the
+  nail head sinking flush (0.006 u, `moves: "nail1"`) plus the dust puff. Idea 3 was judged higher but kept unpicked for
+  the judge's own reason ("nothing reacts while he carries") and because a growing stack cannot reset inside an 8 s loop;
+  the improvement of idea 1 is stated in `## Ideas`.
+- the picture question "what changes from picture 1 to picture 3" failed on the old blockout (both pictures bent over the
+  crate). The break is now unmistakable: the hammer is **set down head-down on the bench**, he stands **upright**, face
+  **up and forward** (no `look` at the crate during the break), left hand on his brow 3.3–4.6; the probe strip is
+  `t: [0.5, 1.32, 4.0]`.
+- the kit hammer at full size is 0.62 u long — its head hovered over the worker's head and the blow never touched the
+  lid (seen in the old probe pictures). The plan now scales it 0.3 (`hammer(0.3 * u)`, a real 0.19 u claw hammer) and the
+  blow's pitch 175 lands the head on the lid over the nails.
 
-| file | state |
-|---|---|
-| `plan.md` | the story, three scored ideas, the beat table, the code notes for the builder |
-| `goals.json` | 24 goals — **22 PASS on the blockout**, the 2 probe questions BUILD until the scene exists |
-| `layout.json` | loop 8 s, ramp 0.4, real `worker` model + bench box + crate box + kit hammer |
-| `objects.json` | one new object **`crate`** (0.29 × 0.24 × 0.24 u, budget 3) — the meaning's carrier |
+**What could still look unnatural:** the nails sink only 0.006 u (real nails are tiny at this scale — the dust puff is
+the readable result); the blockout's hand-reach proxy and the built scene's `grip` differ while the hammer is set down
+(the builder's grip follows the hammer's live position every frame, the reach windows only drive the blockout's arm);
+the brow wipe is a held hand at the forehead, not a sweeping arm.
 
-Final gates: `plan-lint` **0 errors, 0 warnings**; `plan_check` exit 0 — **no FAIL, no TOO FAR reach, no snap, no fault**, "22 of 22 PASS".
+**Last plan-check:** plan-lint 0 errors, 0 warnings; `Goals the layout can check: 22 of 22 PASS (2 more only once
+built)`, every reach OK (0.25 u against the 0.27 u arm), no snap, **no measured faults at any moment**.
 
-The scene: a workman at a bench right of the word, bent over a crate, **hammers the lid shut** — three blows with the crate jumping under each, a stop where he straightens and wipes his brow at the crate he has built, then two more blows and back to the rest pose, so the loop closes on itself.
-
-Two things the plan pins down so the builder doesn't undo them:
-- the right hand **never leaves** (0.73, 0.63, 0.10): that point is 0.27 u from the shoulder and his arm **is** 0.27 u — the whole arm. The swing therefore lives in the hammer's own keyed path plus the wrist, never in the hand crossing the scene.
-- the head does **not** rise measurably when he straightens up (`a.bow` bends Abdomen/Torso/Head sideways), so the break is measured by what does move: the left hand up 0.34 u to the brow, the hammer at rest for 1.6 s, and his face on the crate. A `fits`-style head goal is deliberately absent.
-
-Also fixed on the way: the crate replaced the hammer as the `big` object (a real claw hammer measured 3% of the kanji from the seat, unpassable), the worker moved off the bench's silhouette (95% visible all loop), and the word "hat" dropped from the plan text so `plan-lint`'s worn-prop rule stops demanding a `fits` goal for the model's own headgear.
-
-Two commits, no push: `958d0aee`, `e8d40bda`. What the user still has to check in a headset: the hammer palm against the handle and the left palm on the lid (the goals measure skin-to-surface, not "it looks gripped"), and whether the blow reads from the seat at all — the plan's fallback if not is a bigger crate jump and dust, not a longer arm.
-
-```
+Two commits' worth of files in `plans/qwen/qplans/169-hataraku/` (plan.md, goals.json, layout.json, objects.json). No
+scene code, nothing pushed. What the user must check in a headset after the build: the hammer palm against the handle,
+the left palm on the lid, and whether the blow-and-break reading survives at seat distance.

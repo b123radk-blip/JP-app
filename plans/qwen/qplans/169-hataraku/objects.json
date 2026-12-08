@@ -17,7 +17,7 @@
       "two braces on the front face (+z): thin bars 0.025 u wide and 0.012 u thick, one from the body's lower left corner to its upper right corner and one from its lower right to its upper left, light wood #c89a5c",
       "the whole crate is 0.29 u long, 0.24 u high (the lid's top at y 0.24) and 0.26 u deep at the lid"
     ],
-    "details": ["the gaps between the boards of the lid", "the nail heads along the lid's edges"],
+    "details": ["the gaps between the boards of the lid", "the saw marks along the lid's edges"],
     "probes": [
       { "goal": "reads as a crate", "probe": "What is this object?", "choices": ["a wooden crate", "a barrel", "a suitcase", "a birdhouse", "a toolbox"], "answer": "a wooden crate" },
       { "goal": "the lid shows", "probe": "Can you see a flat lid on top of the wooden box?", "choices": ["yes", "no"], "answer": "yes", "kind": "tell" },

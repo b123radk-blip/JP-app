@@ -19,7 +19,7 @@
    0.5,
    2.9
   ],
-  "why": "the crate he is building is the work itself: at least 15% of the kanji's size on screen"
+  "why": "the crate he is nailing is the work itself: at least 15% of the kanji's size on screen"
  },
  {
   "goal": "the learner sees the crate",
@@ -62,7 +62,7 @@
    0.5,
    2.4
   ],
-  "why": "he holds the crate with the free hand while he drives the nails"
+  "why": "he holds the crate's side with the free hand while he drives the nails"
  },
  {
   "goal": "the hammer comes down on the first blow",
@@ -70,7 +70,7 @@
   "dir": "down",
   "min": 0.05,
   "t": [
-   1.0,
+   1,
    1.34
   ],
   "why": "the cause: the head falls at least 0.05u from the top of the swing to the crate's lid"
@@ -87,15 +87,15 @@
   "why": "a tool stroke returns: the swing is up-down-up, not a one-way push"
  },
  {
-  "goal": "the crate jumps under the blow",
-  "moves": "crate",
+  "goal": "the first blow drives its nail in",
+  "moves": "nail1",
   "dir": "down",
   "min": 0.005,
   "t": [
    1.3,
-   1.34
+   1.45
   ],
-  "why": "the result of the blow: the crate takes the hammer's shock and drops a little"
+  "why": "the result of the blow, as a real crate takes it: the nail head sinks flush into the lid; the crate itself stays nailed down and does not jump"
  },
  {
   "goal": "the crate stands still between the blows",
@@ -104,16 +104,16 @@
    1.5,
    1.9
   ],
-  "why": "it is nailed down on the bench: it only jumps at a blow, it never creeps"
+  "why": "it is nailed down on the bench: it never creeps and never jumps"
  },
  {
   "goal": "the hammer rests while he takes his break",
   "still": "hammer",
   "t": [
-   3.0,
+   3.8,
    4.6
   ],
-  "why": "he has stopped hammering: the tool stands still over the crate while he straightens up and wipes his brow"
+  "why": "he has stopped hammering: the tool stands set down on the bench while he straightens up and wipes his brow"
  },
  {
   "goal": "he wipes his brow",
@@ -121,7 +121,7 @@
   "dir": "up",
   "min": 0.05,
   "t": [
-   3.3,
+   3.4,
    3.9
   ],
   "why": "the labour shows on him: the free hand goes up to his forehead"
@@ -138,15 +138,15 @@
   "why": "his face is on the work, not on empty air"
  },
  {
-  "goal": "he looks at his work after he stops",
+  "goal": "he looks at his work while he seats the nails",
   "looks": "worker",
   "at": "crate",
   "t": [
-   3.4,
-   4.2
+   5.2,
+   6.8
   ],
   "max": 30,
-  "why": "he checks the crate he has just nailed shut"
+  "why": "after the break he goes back to the crate and his face is on it again"
  },
  {
   "goal": "nothing passes through the worker",
@@ -165,7 +165,7 @@
   ],
   "answer": "nailing a wooden box shut with a hammer",
   "t": [
-   1.0,
+   1,
    1.45,
    2.15
   ],
@@ -184,9 +184,9 @@
   "answer": "he stops hammering, stands up straight and wipes his brow",
   "t": [
    0.5,
-   2.9,
-   4.2
+   1.32,
+   4
   ],
-  "why": "the payoff as a strip: working at the crate, the last blow, and him standing up to wipe his brow"
+  "why": "the payoff as a strip: bent over the crate with the hammer raised, the blow landing on the lid, and him standing up straight with the hammer set down on the bench and his hand on his brow"
  }
 ]
