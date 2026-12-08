@@ -1,0 +1,20 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 12.0 min
+
+Done — built, checked, reported, committed (not pushed).
+
+**What I built** (`src/effects/vignettes/q-bend.js`, 124 lines, replacing the stub; the catalog line in `src/effects/vcat-qw.js` costed at the 5 draw calls it builds): a tall green reed stands right of 曲がる and taller than the word; a gust's three pale streaks sweep past in front of it; the stalk bows far over into a deep C-curve (80° of turn, tip out 0.39 u and down 0.24 u) and holds it while two leaves shake loose; then it whips back upright with a small overshoot and settles straight, so the loop closes on itself. The stalk is **one deformed cylinder** (its vertices carried along an arc each frame) rather than nine overlapping segments — no seams where it bends, one draw call, base always on the floor line.
+
+**Where I left the plan** — one number: the whip's start, 3.45 s instead of the plan's 3.3 s. With the plan's `whip: [3.3, 0.9, 'back']` the plan's own goal fails (`reedTip moves left 0.24u (needs ≥ 0.3)`) because the `back` ease has spent a third of the travel before the goal's window at 3.4 opens; moving only the start keeps the mandated ease, the 4.2 end and the overshoot (~3.9, bend −0.10). Also three small code departures (fixed leave-off point, fade-in/out leaf alpha, five leaves per the code note) and two places where the plan contradicts itself (gust end, settle amplitude), each explained in the report.
+
+**Checks, all on the final code:**
+- `check_goals` — `All checks: 15 of 15 PASS`; snaps `none`; faults `no measured faults at any moment`; code check 0 errors / 0 warnings.
+- `motion` — no snaps, loop ends where it starts; its beat timeline only names `reed: still` (deforming mesh) and skips the `flies` tracks, so every plan beat is held against `measure` in a table in the report.
+- `seat` — reed 117.6% of the kanji's height straight, 94.9% arched, clear of the word and the label.
+- `inspect --goals --loop 6.5` — Goals 6 of 6 PASS, no faults; learner frames at t+2.9/t+3.4 read; card cost `18 draw calls (budget 160)`.
+- `probe.mjs` (basalt) — **2 of 2 PASS**: "bent far over in a curve by the wind", and the strip "straight, then arched far over, then straight again".
+- `check-piece-costs vignette "^q-bend$"` — `751 recipes, 0 cost mismatches`; `npm test` — `fail 0`, `recipe check ok`, 0 pairs ≥ 0.72.
+
+**Commits** on `claude/project-thread-qtx77d`: `785f57ba 曲がる: a reed bows over into a curve in the wind and springs back (plan 165)` and `c4549322 Qwen report: 165b-magaru-build` (report at `plans/qwen/done/165b-magaru-build.md`, render at `plans/qwen/renders/165b-magaru-build.jpg`).
+
+Only you can check on the headset: that the two loose leaves (0.14 × 0.04 u, 0.95 s) are noticeable at all, and that the whip's snap-back reads as a plant springing back rather than a glitch.
