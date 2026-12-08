@@ -1,0 +1,263 @@
+# Inspection of card w1451150
+
+## Goals: 3 of 4 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the learner sees the worker: 21 moments, e.g. t+0: 97% visible (needs ≥ 85)
+  PASS the learner sees the word: 21 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the crate shows big (t+0.5 to t+2.9): 8 moments, e.g. t+0.5: shows 26% as big as the kanji (needs ≥ 15)
+  FAIL nothing passes through the worker: fails at t+1.32, t+1.94 of 21 moments; t+1.32: model worker PASSES INTO mesh grey/brown #8a94a4/#a8703c: 4 skin points inside it, near the bones FistR
+
+## The whole loop, every 0.5 s from t+0 to t+7.5 (numbers only; the T ids differ from moment to moment)
+
+  no measured faults at any moment
+
+## t+0.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model worker: size 0.45 x 0.88 x 0.4, centre [0.77, 0.44, 0.07], bottom 0, top 0.88
+  T2 mesh bench (brown #8a5a30): size 0.36 x 0.24 x 0.26, centre [0.56, 0.12, 0.06], bottom 0, top 0.24
+  T3 mesh dark brown/orange #5c3316/#c89a5c: size 0.31 x 0.24 x 0.27, centre [0.56, 0.36, 0.07], bottom 0.24, top 0.48
+  T4 mesh grey/brown #8a94a4/#a8703c: size 0.1 x 0.21 x 0.16, centre [0.7, 0.74, 0.15], bottom 0.64, top 0.85
+  T5 mesh nail1 (white #d0d8e4): size 0.02 x 0.02 x 0.02, centre [0.69, 0.49, 0.11], bottom 0.48, top 0.49
+  T6 mesh nail2 (white #d0d8e4): size 0.02 x 0.02 x 0.02, centre [0.66, 0.49, 0.11], bottom 0.48, top 0.49
+  T7 mesh nail3 (white #d0d8e4): size 0.02 x 0.02 x 0.02, centre [0.63, 0.49, 0.11], bottom 0.48, top 0.49
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model worker: touches the ground line (bottom of the kanji)
+  T2 mesh bench (brown #8a5a30): is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T3 mesh dark brown/orange #5c3316/#c89a5c: is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T4 mesh grey/brown #8a94a4/#a8703c: is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T5 mesh nail1 (white #d0d8e4): is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T6 mesh nail2 (white #d0d8e4): is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T7 mesh nail3 (white #d0d8e4): is on T1 model worker (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model worker right hand at [0.75,0.65,0.06]: nearest own body part eyes 0.11u away; nearest other thing T4 mesh grey/brown #8a94a4/#a8703c 0.01u away
+  T1 model worker left hand at [0.66,0.5,0.22]: nearest own body part eyes 0.18u away; nearest other thing T3 mesh dark brown/orange #5c3316/#c89a5c 0.02u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model worker: 98% visible (2% behind other things (props, labels)); shows 55% as big as the kanji
+  the crate (1 piece): 91% visible (7% behind other things (props, labels), 2% behind T1 model worker); shows 26% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+1.32 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model worker: size 0.45 x 0.88 x 0.41, centre [0.78, 0.44, 0.07], bottom 0, top 0.88
+  T2 mesh bench (brown #8a5a30): size 0.36 x 0.24 x 0.26, centre [0.56, 0.12, 0.06], bottom 0, top 0.24
+  T3 mesh dark brown/orange #5c3316/#c89a5c: size 0.31 x 0.24 x 0.27, centre [0.56, 0.36, 0.07], bottom 0.24, top 0.48
+  T4 mesh grey/brown #8a94a4/#a8703c: size 0.1 x 0.22 x 0.09, centre [0.7, 0.59, 0.12], bottom 0.48, top 0.7
+  T5 mesh nail1 (white #d0d8e4): size 0.02 x 0.02 x 0.02, centre [0.69, 0.48, 0.11], bottom 0.47, top 0.49
+  T6 mesh nail2 (white #d0d8e4): size 0.02 x 0.02 x 0.02, centre [0.66, 0.49, 0.11], bottom 0.48, top 0.49
+  T7 mesh nail3 (white #d0d8e4): size 0.02 x 0.02 x 0.02, centre [0.63, 0.49, 0.11], bottom 0.48, top 0.49
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model worker: touches the ground line (bottom of the kanji)
+  T2 mesh bench (brown #8a5a30): is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T3 mesh dark brown/orange #5c3316/#c89a5c: is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T4 mesh grey/brown #8a94a4/#a8703c: is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T5 mesh nail1 (white #d0d8e4): is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T6 mesh nail2 (white #d0d8e4): is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T7 mesh nail3 (white #d0d8e4): is on T1 model worker (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  T1 model worker PASSES INTO T4 mesh grey/brown #8a94a4/#a8703c: 4 skin points inside it, near the bones FistR
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model worker right hand at [0.74,0.63,0.06]: nearest own body part eyes 0.09u away; nearest other thing T4 mesh grey/brown #8a94a4/#a8703c 0.02u away
+  T1 model worker left hand at [0.66,0.5,0.22]: nearest own body part eyes 0.18u away; nearest other thing T3 mesh dark brown/orange #5c3316/#c89a5c 0.02u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model worker: 100% visible (0% behind other things (props, labels)); shows 56% as big as the kanji
+  the crate (1 piece): 91% visible (7% behind other things (props, labels), 2% behind T1 model worker); shows 26% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T1 model worker PASSES INTO T4 mesh grey/brown #8a94a4/#a8703c: 4 skin points inside it, near the bones FistR
+
+## t+1.94 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model worker: size 0.46 x 0.88 x 0.41, centre [0.77, 0.44, 0.07], bottom 0, top 0.88
+  T2 mesh bench (brown #8a5a30): size 0.36 x 0.24 x 0.26, centre [0.56, 0.12, 0.06], bottom 0, top 0.24
+  T3 mesh dark brown/orange #5c3316/#c89a5c: size 0.31 x 0.24 x 0.27, centre [0.56, 0.36, 0.07], bottom 0.24, top 0.48
+  T4 mesh grey/brown #8a94a4/#a8703c: size 0.1 x 0.22 x 0.09, centre [0.67, 0.59, 0.12], bottom 0.48, top 0.7
+  T5 mesh nail1 (white #d0d8e4): size 0.02 x 0.02 x 0.02, centre [0.69, 0.48, 0.11], bottom 0.47, top 0.49
+  T6 mesh nail2 (white #d0d8e4): size 0.02 x 0.02 x 0.02, centre [0.66, 0.48, 0.11], bottom 0.47, top 0.49
+  T7 mesh nail3 (white #d0d8e4): size 0.02 x 0.02 x 0.02, centre [0.63, 0.49, 0.11], bottom 0.48, top 0.49
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model worker: touches the ground line (bottom of the kanji)
+  T2 mesh bench (brown #8a5a30): is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T3 mesh dark brown/orange #5c3316/#c89a5c: is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T4 mesh grey/brown #8a94a4/#a8703c: is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T5 mesh nail1 (white #d0d8e4): is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T6 mesh nail2 (white #d0d8e4): is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T7 mesh nail3 (white #d0d8e4): is on T1 model worker (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  T1 model worker PASSES INTO T4 mesh grey/brown #8a94a4/#a8703c: 4 skin points inside it, near the bones FistR
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model worker right hand at [0.72,0.63,0.06]: nearest own body part eyes 0.08u away; nearest other thing T4 mesh grey/brown #8a94a4/#a8703c 0.01u away
+  T1 model worker left hand at [0.66,0.5,0.22]: nearest own body part eyes 0.19u away; nearest other thing T3 mesh dark brown/orange #5c3316/#c89a5c 0.02u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model worker: 100% visible; shows 56% as big as the kanji
+  the crate (1 piece): 91% visible (7% behind other things (props, labels), 2% behind T1 model worker); shows 26% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T1 model worker PASSES INTO T4 mesh grey/brown #8a94a4/#a8703c: 4 skin points inside it, near the bones FistR
+
+## t+2.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model worker: size 0.44 x 0.93 x 0.46, centre [0.77, 0.46, 0.05], bottom 0, top 0.93
+  T2 mesh bench (brown #8a5a30): size 0.36 x 0.24 x 0.26, centre [0.56, 0.12, 0.06], bottom 0, top 0.24
+  T3 mesh dark brown/orange #5c3316/#c89a5c: size 0.31 x 0.24 x 0.27, centre [0.56, 0.36, 0.07], bottom 0.24, top 0.48
+  T4 mesh grey/brown #8a94a4/#a8703c: size 0.1 x 0.22 x 0.09, centre [0.64, 0.59, 0.12], bottom 0.48, top 0.7
+  T5 mesh nail1 (white #d0d8e4): size 0.02 x 0.02 x 0.02, centre [0.69, 0.48, 0.11], bottom 0.47, top 0.49
+  T6 mesh nail2 (white #d0d8e4): size 0.02 x 0.02 x 0.02, centre [0.66, 0.48, 0.11], bottom 0.47, top 0.49
+  T7 mesh nail3 (white #d0d8e4): size 0.02 x 0.02 x 0.02, centre [0.63, 0.48, 0.11], bottom 0.47, top 0.49
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model worker: touches the ground line (bottom of the kanji)
+  T2 mesh bench (brown #8a5a30): is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T3 mesh dark brown/orange #5c3316/#c89a5c: is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T4 mesh grey/brown #8a94a4/#a8703c: is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T5 mesh nail1 (white #d0d8e4): is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T6 mesh nail2 (white #d0d8e4): is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T7 mesh nail3 (white #d0d8e4): is on T1 model worker (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model worker right hand at [0.69,0.63,0.06]: nearest own body part eyes 0.05u away; nearest other thing T4 mesh grey/brown #8a94a4/#a8703c 0.01u away
+  T1 model worker left hand at [0.66,0.5,0.22]: nearest own body part eyes 0.25u away; nearest other thing T3 mesh dark brown/orange #5c3316/#c89a5c 0.02u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model worker: 99% visible (1% behind other things (props, labels)); shows 59% as big as the kanji
+  the crate (1 piece): 90% visible (7% behind other things (props, labels), 2% behind T1 model worker); shows 26% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+4.2 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model worker: size 0.36 x 0.94 x 0.34, centre [0.89, 0.46, -0.01], bottom 0, top 0.93
+  T2 mesh bench (brown #8a5a30): size 0.36 x 0.24 x 0.26, centre [0.56, 0.12, 0.06], bottom 0, top 0.24
+  T3 mesh dark brown/orange #5c3316/#c89a5c: size 0.31 x 0.24 x 0.27, centre [0.56, 0.36, 0.07], bottom 0.24, top 0.48
+  T4 mesh grey/brown #8a94a4/#a8703c: size 0.1 x 0.21 x 0.09, centre [0.78, 0.35, 0.1], bottom 0.25, top 0.46
+  T5 mesh nail1 (white #d0d8e4): size 0.02 x 0.02 x 0.02, centre [0.69, 0.48, 0.11], bottom 0.47, top 0.49
+  T6 mesh nail2 (white #d0d8e4): size 0.02 x 0.02 x 0.02, centre [0.66, 0.48, 0.11], bottom 0.47, top 0.49
+  T7 mesh nail3 (white #d0d8e4): size 0.02 x 0.02 x 0.02, centre [0.63, 0.48, 0.11], bottom 0.47, top 0.49
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model worker: touches the ground line (bottom of the kanji)
+  T2 mesh bench (brown #8a5a30): is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T3 mesh dark brown/orange #5c3316/#c89a5c: is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T4 mesh grey/brown #8a94a4/#a8703c: is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T5 mesh nail1 (white #d0d8e4): touches T3 mesh dark brown/orange #5c3316/#c89a5c
+  T6 mesh nail2 (white #d0d8e4): touches T3 mesh dark brown/orange #5c3316/#c89a5c
+  T7 mesh nail3 (white #d0d8e4): touches T3 mesh dark brown/orange #5c3316/#c89a5c
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model worker right hand at [0.83,0.4,0.06]: nearest own body part chest 0.11u away; nearest other thing T4 mesh grey/brown #8a94a4/#a8703c 0u away
+  T1 model worker left hand at [0.84,0.66,0]: nearest own body part eyes 0.08u away; nearest other thing T4 mesh grey/brown #8a94a4/#a8703c 0.21u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model worker: 98% visible (2% behind other things (props, labels)); shows 55% as big as the kanji
+  the crate (1 piece): 93% visible (7% behind other things (props, labels)); shows 27% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+6.9 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model worker: size 0.43 x 0.93 x 0.46, centre [0.77, 0.46, 0.05], bottom 0, top 0.93
+  T2 mesh bench (brown #8a5a30): size 0.36 x 0.24 x 0.26, centre [0.56, 0.12, 0.06], bottom 0, top 0.24
+  T3 mesh dark brown/orange #5c3316/#c89a5c: size 0.31 x 0.24 x 0.27, centre [0.56, 0.36, 0.07], bottom 0.24, top 0.48
+  T4 mesh grey/brown #8a94a4/#a8703c: size 0.1 x 0.22 x 0.11, centre [0.64, 0.59, 0.13], bottom 0.48, top 0.7
+  T5 mesh beige #d8c9a8: size 0.01 x 0.01 x 0, centre [0.62, 0.52, 0.1], bottom 0.51, top 0.53
+  T6 mesh nail1 (white #d0d8e4): size 0.02 x 0.02 x 0.02, centre [0.69, 0.48, 0.11], bottom 0.47, top 0.49
+  T7 mesh nail2 (white #d0d8e4): size 0.02 x 0.02 x 0.02, centre [0.66, 0.48, 0.11], bottom 0.47, top 0.49
+  T8 mesh nail3 (white #d0d8e4): size 0.02 x 0.02 x 0.02, centre [0.63, 0.48, 0.11], bottom 0.47, top 0.49
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model worker: touches the ground line (bottom of the kanji)
+  T2 mesh bench (brown #8a5a30): is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T3 mesh dark brown/orange #5c3316/#c89a5c: is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T4 mesh grey/brown #8a94a4/#a8703c: is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T5 mesh beige #d8c9a8: in the air on purpose (an effect: a star, a heart)
+  T6 mesh nail1 (white #d0d8e4): is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T7 mesh nail2 (white #d0d8e4): is on T1 model worker (worn or held: check it sits right in the close-ups)
+  T8 mesh nail3 (white #d0d8e4): is on T1 model worker (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model worker right hand at [0.69,0.63,0.06]: nearest own body part eyes 0.04u away; nearest other thing T4 mesh grey/brown #8a94a4/#a8703c 0.02u away
+  T1 model worker left hand at [0.66,0.5,0.22]: nearest own body part eyes 0.25u away; nearest other thing T3 mesh dark brown/orange #5c3316/#c89a5c 0.02u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model worker: 99% visible (1% behind other things (props, labels)); shows 57% as big as the kanji
+  the crate (1 piece): 90% visible (7% behind other things (props, labels), 2% behind T1 model worker); shows 26% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/169-hataraku/overview.jpg
+    1. the whole scene from front, t+0.5 (t0.5-scene-front.jpg)
+    2. the whole scene from right, t+0.5 (t0.5-scene-right.jpg)
+    3. what the learner sees, t+0.5 (t0.5-learner.jpg)
+    4. the whole scene from front, t+1.32 (t1.32-scene-front.jpg)
+    5. the whole scene from right, t+1.32 (t1.32-scene-right.jpg)
+    6. what the learner sees, t+1.32 (t1.32-learner.jpg)
+    7. the whole scene from front, t+1.94 (t1.94-scene-front.jpg)
+    8. the whole scene from right, t+1.94 (t1.94-scene-right.jpg)
+    9. what the learner sees, t+1.94 (t1.94-learner.jpg)
+    10. the whole scene from front, t+2.5 (t2.5-scene-front.jpg)
+    11. the whole scene from right, t+2.5 (t2.5-scene-right.jpg)
+    12. what the learner sees, t+2.5 (t2.5-learner.jpg)
+  plans/qwen/renders/169-hataraku/overview-2.jpg
+    13. the whole scene from front, t+4.2 (t4.2-scene-front.jpg)
+    14. the whole scene from right, t+4.2 (t4.2-scene-right.jpg)
+    15. what the learner sees, t+4.2 (t4.2-learner.jpg)
+    16. the whole scene from front, t+6.9 (t6.9-scene-front.jpg)
+    17. the whole scene from right, t+6.9 (t6.9-scene-right.jpg)
+    18. what the learner sees, t+6.9 (t6.9-learner.jpg)
+  plans/qwen/renders/169-hataraku/faults.jpg
+    1. fault 1 from front (t+1.32): T1 model worker PASSES INTO T4 mesh grey/brown #8a94a4/#a8703c: 4 skin points inside it, near the bones FistR (fault1-front-t1.32.jpg)
+    2. fault 1 from right (t+1.32): T1 model worker PASSES INTO T4 mesh grey/brown #8a94a4/#a8703c: 4 skin points inside it, near the bones FistR (fault1-right-t1.32.jpg)
+  plans/qwen/renders/169-hataraku/held.jpg
+    1. mesh bench (brown #8a5a30): is on model worker (worn or held: check it sits right in the close-ups) (from front, t+0.5) (held-1-front-t0.5.jpg)
+    2. mesh bench (brown #8a5a30): is on model worker (worn or held: check it sits right in the close-ups) (from left, t+0.5) (held-2-left-t0.5.jpg)
+    3. mesh bench (brown #8a5a30): is on model worker (worn or held: check it sits right in the close-ups) (from right, t+0.5) (held-3-right-t0.5.jpg)
+    4. mesh dark brown/orange #5c3316/#c89a5c: is on model worker (worn or held: check it sits right in the close-ups) (from front, t+0.5) (held-4-front-t0.5.jpg)
+    5. mesh dark brown/orange #5c3316/#c89a5c: is on model worker (worn or held: check it sits right in the close-ups) (from left, t+0.5) (held-5-left-t0.5.jpg)
+    6. mesh dark brown/orange #5c3316/#c89a5c: is on model worker (worn or held: check it sits right in the close-ups) (from right, t+0.5) (held-6-right-t0.5.jpg)
+    7. mesh grey/brown #8a94a4/#a8703c: is on model worker (worn or held: check it sits right in the close-ups) (from front, t+0.5) (held-7-front-t0.5.jpg)
+    8. mesh grey/brown #8a94a4/#a8703c: is on model worker (worn or held: check it sits right in the close-ups) (from left, t+0.5) (held-8-left-t0.5.jpg)
+    9. mesh grey/brown #8a94a4/#a8703c: is on model worker (worn or held: check it sits right in the close-ups) (from right, t+0.5) (held-9-right-t0.5.jpg)
+    10. mesh nail1 (white #d0d8e4): is on model worker (worn or held: check it sits right in the close-ups) (from front, t+0.5) (held-10-front-t0.5.jpg)
+    11. mesh nail1 (white #d0d8e4): is on model worker (worn or held: check it sits right in the close-ups) (from left, t+0.5) (held-11-left-t0.5.jpg)
+    12. mesh nail1 (white #d0d8e4): is on model worker (worn or held: check it sits right in the close-ups) (from right, t+0.5) (held-12-right-t0.5.jpg)
+  plans/qwen/renders/169-hataraku/people.jpg
+    1. T1 worker close, from front (t+1.32) (worker-front-t1.32.jpg)
+    2. T1 worker close, from right (t+1.32) (worker-right-t1.32.jpg)
+
+For a closer look at anything: node scripts/inspect.mjs w1451150 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
