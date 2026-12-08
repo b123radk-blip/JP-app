@@ -1,0 +1,15 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.7 min
+
+Done. Summary:
+
+**Object** (`src/effects/pieces/objects/ball.js`, 2 draw calls, 924 tris):
+- White #f2f2f2 sphere (r 0.1425u) resting on y = 0
+- Red #e0402c band as a lathe following the sphere over the middle 0.075u, rims proud 0.0025u
+- Dark #4a4a4a seam rings just outside each band rim (the brief's named detail) + the 0.045u × 0.005u valve disc flat on the crown
+
+**One defect fixed with measured before/after:** the colour check failed with only 2 colours over 1.5% (valve is 0.3% edge-on at the card view) — adding the seam rings took it from `#333333 0.3%` FAIL to `1.5%` PASS (first attempt at 0.014u-wide/0.002u-proud registered nothing at seat size; widened to 0.026u/0.006u-proud).
+
+**Final check:** `VERIFY COMPLETE: geometry passed`, all 9 PASS lines; views opened — round white ball with red band from every side, valve reads from above. `npm test` ok.
+
+**Committed** (not pushed): `6c585cb5` object, `cc00822c` report at `plans/qwen/done/168b-asobu-build-obj-ball.md`. One open item noted in the report: the valve is small at the card view (reads properly from above); if the watcher's questions need it there, a fair-angle entry would be the fix.
