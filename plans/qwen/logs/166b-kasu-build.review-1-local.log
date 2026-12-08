@@ -1,0 +1,21 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high)
+
+The rubric table, filled from my own numbers:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 24 of 24 PASS; the one whole-loop line is gal2 83% visible at t+3.5–6.5 (goal 80) — the plan explains this exact moment ("the raised furl crossing her is the story", 82% planned) | pass |
+| Beats on time? | umbrella offer t+0.6–1 right 0.23, raise t+3–3.4 up 0.22, lower t+6.3–6.7 down 0.22, home t+7.9–8.3 left 0.23 — all exact; heads at 0.73/1.3/2.8/3.9/4.4; guy's left-hand segment starts 6.37 vs the plan's 6.7 but that is idle drift before the [6.7, 7.1] ramp, direction and ends right, and the still/move goals pass | pass |
+| Snaps | none, loop ends where it starts | pass |
+| Key thing big enough? | umbrella 30.6–31.9% of the kanji's height, box area 6.7–7.2%; `big` goal 14% ≥ 8 | pass |
+| Hidden? | umbrella 94–100% shown (worst 6% at t+0.5 by his own hand/arm, goal 60); both people and the kanji 100% | pass |
+| Eyes / faces | the plan declares no `sees` for either face (three-quarter turns) and no `faces` goal — nothing to fail | n/a |
+| Blobs | the people's picture overlaps are their own bodies; the umbrella is never under 94% | pass |
+| Held thing right? | touches goals pass at every moment (28–235 of 475 skin points on the surface), both `clear` goals 18 moments; the builder's `handTo` instead of `grip` is measured and justified (the furl buries a grip fist 72/400 samples) and `heldBy` is the inspector's own exemption the blockout uses — the palms rest on the hook rim, not inside the furl | pass |
+| Rain | t+4.5: 24 drops, spread x 0.35 / y 0.46 / z 0.25, lined up 0.32 ≤ 0.6; scale 0 outside 3.4–6.4, eased 0.15 s at the edges so nothing pops | pass |
+| Code slips | 0 errors, 0 warnings; I re-ran `check-piece-costs vignette "^q-lend$"` myself: 751 recipes, 0 cost mismatches | pass |
+| Plan numbers kept? | path points (0.56/0.79/0.84…), people at x 0.34 / 0.91 turned 35°/−25°, palm points, the rain strip formula — all exactly the plan's; the three deviations (handTo, heldBy, rain edge easing) are documented with measurements in the report and none breaks a goal | pass |
+
+Both probe questions answered correctly twice with shuffled choices. The three plan deviations are real but each is forced by a measurement and the report shows the numbers; the one fault the scan lists is the plan's own explained moment. Nothing in the rubric fails.
+
+{"decision": "approve", "summary": "All 24 checks pass on my own review_numbers run: the four path beats land exactly on the plan's seconds, no snaps, the umbrella reads at 31% of the kanji's height, hands touch the hook without any fist inside, the rain spreads 0.35u unlined, and both probes are answered. The single whole-loop fault (gal2 83% visible while she holds the umbrella raised) is the plan's own explained moment, over its 80 goal, and the three documented deviations (handTo over grip, heldBy marking, rain edge easing) each pass their goals.", "fixes": []}
