@@ -1,0 +1,14 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 16.9 min
+
+Done. Both commits are on the branch I was handed (`claude/project-thread-qtx77d`), nothing pushed, working tree clean.
+
+**Build summary — plan 166, 貸す (card `w1411160`, scene `q-lend`):**
+
+- **`src/effects/vignettes/q-lend.js`** (132 lines): the library `OBJECTS['umbrella'](u, { closed: 1 })` in a named wrapper that carries the path (`REST → OFFERED → RAISED → OFFERED → REST` on the plan's four `timeline` beats) and `rotation.y = π`; hands via `handTo` at the plan's palm points blended with the umbrella's beat (grip windows reproduce the blockout's reach ramps exactly); looks with both heads snapshotted first; one 24-drop `many()` rain pool in the plan's strip, scale 0 outside [3.4, 6.4].
+- **`src/effects/vcat-qw.js`**: real catalog line, 16 dc (6+6 people, 3 umbrella meshes, 1 rain pool).
+- **Three measured departures, all in the report**: `handTo` instead of `grip` (the furl is ~0.011 u from the grip point 0.05 u up the shaft — a grip buries her fist, 72/400 samples inside; `handTo` with the blockout's elbow pole is what `plan_check` measured); per-frame `userData.heldBy` (gal2 [1.2, 7.6], else guy — the inspector's grip exemption, as `q-forget.js` and the blockout do it); 0.15 s eased rain edges so 24 drops don't pop.
+- **Checks**: `node --check` clean; `npm test` 91 tests / 90 pass / 0 fail; costs `0 cost mismatches`; `check_goals` **24 of 24 PASS**, snaps none; `motion` timeline held against every plan beat (table in the report); `seat` confirms the read (scene right of the kanji, loop closes in the picture); full inspect + orbit + probe **2 of 2 PASS** ("a closed umbrella"; "the red thing passes from one person's hand to the other's and rain starts to fall").
+- **Report**: `plans/qwen/done/166b-kasu-build.md`, committed as `Qwen report: 166b-kasu-build`; renders committed under `plans/qwen/renders/166b-kasu-build*`.
+
+The one remaining inspection line is the plan's own explained fault: while she uses the umbrella raised (t+3.5–6.5) 17% of gal2 hides behind the furl — 83% visible, over the 80 goal, and the raised umbrella crossing her is why it was lent.
