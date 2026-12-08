@@ -1,0 +1,30 @@
+[
+ {
+  "goal": "reads as a ball",
+  "probe": "What is this object?",
+  "choices": [
+   "a ball",
+   "an orange",
+   "a bell",
+   "a lamp shade",
+   "a hat"
+  ],
+  "answer": "a ball",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "the red band shows",
+  "probe": "Does this object have a red band around its middle?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.85
+ }
+]
