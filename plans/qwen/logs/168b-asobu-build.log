@@ -1,0 +1,10 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 15.7 min
+
+Done. Plan 168 (`q-play`, card `w1542160`) is built, checked, rendered and committed as `f9c99ff4` — **not pushed**.
+
+**The bug that was blocking it:** the plan's hand points are in the scene's own u frame, but the kit's `handTo` / `grip` / `fist` read and write **world** points, and the scene's group sits inside the vignette holder at the kanji's height. Every reach was landing near the child's own knee (girl's palm 0.165 u off the ball, boy's hands 0.43-0.47 u). Fixed with a `Wp(x, y, z)` = `group.localToWorld(...)` wrapper for every reach target and by reading the ball's centre through `localToWorld` too.
+
+Two smaller deviations, both noted in the report: the girl's palm aim moved 0.02-0.04 u in toward the ball (the plan's point was at the limit of a KID's 0.17 u arm and left 0.126 u of skin off), and `kHold` sums its three windows instead of taking the max (with `Math.max` her hand tore between the eased-off first hold and the follow-through).
+
+**Final checks:** `check_goals` 25 of 25 PASS (6 inspect, 14 motion, 5 seat, code), no measured faults over the loop, no snaps, `npm test` 90 pass / 0 fail, cost check 0 mismatches, scene-lint clean. The motion timeline matches every plan beat (ball t+0.93-2 right 0.24 u, still 2.0-2.6, t+2.6-3.63 left 0.24 u; hands up 3.7-4.5, down 6.1-7.0; gazes at the plan's windows). Report at `plans/qwen/done/168b-asobu-build.md`, render at `plans/qwen/renders/168b-asobu-build.jpg`.
