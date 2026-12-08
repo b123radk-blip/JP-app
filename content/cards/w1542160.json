@@ -8,7 +8,7 @@
   "pos": ["v5b", "vi"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "blocks", "motion": "bounce", "backdrop": "sky:noon" },
+  "effect": {"material": "ivory", "reveal": "draw", "backdrop": "sky:noon", "vignette": {"type": "q-play"}},
   "sentences": [
     {
       "segments": [ { "text": "公園", "reading": "こうえん" }, { "text": "で" }, { "text": "遊", "reading": "あそ" }, { "text": "びましょう。" } ],

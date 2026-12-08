@@ -403,6 +403,16 @@ async function planTask(name, plan, M, t0, base, rec, say) {
       probs.push(...lines.filter((l) => /^\s*FAIL/.test(l)).map((l) => `plan-check ${l.trim()}`));
       probs.push(...pc.out.split(/\r?\n/).filter((l) => /TOO FAR by /.test(l)).map((l) => `plan-check reach ${l.trim()} (move the target or the person by that much and rerun plan_check)`));
       faults.push(...lines.filter((l) => /^\s*- t\+.*(PASSES INTO|SUNK INTO|FLOATS ABOVE)/.test(l) && !/its own/.test(l)).map((l) => `plan-check fault ${l.trim()} (fix the layout, or say in the plan why the built scene won't have it)`));
+      // the plan's own picture questions, asked about the blockout from the seat before anything is built: a scene whose
+      // idea can't be read here (149's parcel lost behind the desk, 147's dark monkey on a dark trunk) is caught in
+      // minutes. Only once every goal the layout can check passes; boxes for objects not yet made are fair to fail on
+      let gs = []; try { gs = JSON.parse(readFileSync(gl, 'utf8')); } catch {}
+      if (!probs.length && gs.some((x) => x?.probe != null) && existsSync(`.cache/plan-check/${card}/layout-effect.json`)) {
+        const pr = await run(process.execPath, ['scripts/probe.mjs', card, '--goals', gl, '--recipe', `.cache/plan-check/${card}/layout-effect.json`, '--model', M.name, '--out', `.cache/plan-probe/${card}`], { ms: 15 * 60000 });
+        const pl = pr.out.split(/\r?\n/).filter((l) => /^## Picture|^\s+(PASS|FAIL) /.test(l));
+        say(`plan picture check: ${pl[0]?.replace(/^## /, '') ?? `no result (exit ${pr.code})`}`); rec.push('```', ...pl, '```');
+        probs.push(...pl.filter((l) => /^\s+FAIL /.test(l)).map((l) => `plan picture ${l.trim()} (this is the blockout from the learner's seat: make the thing the question is about bigger, nearer, brighter against what is behind it and not covered, or make the action plainer; objects not made yet are boxes, so lean on size, place and motion)`));
+      }
     }
     if (md && existsSync(md)) {
       const pl = await run(process.execPath, ['scripts/plan-lint.mjs', md, ...(gl ? ['--goals', gl] : []), ...(lay ? ['--layout', lay] : [])], { ms: 60000 });
@@ -432,6 +442,9 @@ async function planTask(name, plan, M, t0, base, rec, say) {
     findMissing(); if (missing.length) say(`Watcher: outputs still wrong: ${missing.join('; ')}`);
     probs = await verify();
   }
+  // the picture check alone never stops a plan (blockout boxes can be unfair); the outcome says it still failed
+  const picLeft = probs.filter((x) => x.startsWith('plan picture')).length; probs = probs.filter((x) => !x.startsWith('plan picture'));
+  if (picLeft) say(`Watcher: the plan's picture check still fails ${picLeft} question${picLeft > 1 ? 's' : ''} on the blockout; building anyway`);
   if (probs.length) return `NEEDS OPUS: ${probs.length} problem${probs.length > 1 ? 's' : ''} left (plan-check / plan-lint)`;
   if (missing.length) return `NOT DONE: ${missing.length} output${missing.length > 1 ? 's' : ''} missing or broken`;
   // "Build: <name>.md": a clean plan queues its own build (the plan as the queue file, its goals as the build's goals),
@@ -461,7 +474,7 @@ async function planTask(name, plan, M, t0, base, rec, say) {
     git(`add ${Q}/${build} plans/qwen/goals/${bare(build)}.json`); git(`commit -q -m "Queue build ${bare(build)} from Qwen's plan (${bare(name)})"`);
     say(`Watcher: queued the build ${build} from this plan.`);
   }
-  return `PLANNED${seen.length ? ' (blind broken)' : ''}${build ? `, build ${bare(build)} queued` : ''}`;
+  return `PLANNED${seen.length ? ' (blind broken)' : ''}${picLeft ? ` (picture check on the blockout: ${picLeft} still failing)` : ''}${build ? `, build ${bare(build)} queued` : ''}`;
 }
 async function check(name, plan, modelKey = null) {
   const goals = `plans/qwen/goals/${bare(name)}.json`, card = plan.match(/^Card:\s*(\S+)/m)?.[1] ?? plan.match(/\(card (\w+)\)/)?.[1];

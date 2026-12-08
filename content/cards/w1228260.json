@@ -8,7 +8,7 @@
   "pos": ["v5u", "vt"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "particles": ["wind"], "motion": "pulse", "backdrop": "sky:day" },
+  "effect": {"material": "ivory", "reveal": "draw", "backdrop": "sky:day", "vignette": {"type": "q-inhale"}},
   "sentences": [
     {
       "segments": [ { "text": "たばこを" }, { "text": "一服", "reading": "いっぷく" }, { "text": "吸", "reading": "す" }, { "text": "いたい。" } ],

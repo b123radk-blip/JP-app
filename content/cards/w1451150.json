@@ -8,7 +8,7 @@
   "pos": ["v5k", "vi"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "briefcase", "backdrop": "sky:morning" },
+  "effect": {"material": "ivory", "reveal": "draw", "backdrop": "sky:morning", "vignette": {"type": "q-work"}},
   "sentences": [
     {
       "segments": [ { "text": "ほとんど" }, { "text": "働", "reading": "はたら" }, { "text": "けなかった。" } ],

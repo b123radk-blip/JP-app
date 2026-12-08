@@ -8,14 +8,7 @@
   "pos": ["v5r", "vi"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "scene": ["road"],
-    "motion": "turn",
-    "backdrop": "sky:day",
-    "particles": ["motes"]
-  },
+  "effect": {"material": "ivory", "reveal": "draw", "backdrop": "sky:day", "vignette": {"type": "q-bend"}},
   "sentences": [
     {
       "segments": [ { "text": "ネクタイが" }, { "text": "曲", "reading": "ま" }, { "text": "がってるよ。" } ],
