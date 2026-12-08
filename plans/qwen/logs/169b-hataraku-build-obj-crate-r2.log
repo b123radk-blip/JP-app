@@ -1,0 +1,17 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.7 min
+
+Done. Not pushed.
+
+**What was wrong** (checked before editing, per the skill): the posts were *not* occluded — they stand y 0..0.20 and the lid starts at 0.20 — and the question is fair (the brief's tell names them). The problem was legibility: at the brief's `0.03` section a post is a tenth of the 0.29 length (~5 px at the seat, where the whole crate is 51 px), it sits at the extreme corner where the shading is already darkest, and its outer faces were exactly flush with the lid's edge, so nothing about it broke the outline. The picture question could not tell a dark 5 px sliver from the corner shadow.
+
+**Change in `src/effects/pieces/objects/crate.js`** (only that file; no `crate-angles.json` needed — the post is a front-view feature, so the view is right, the part was too small):
+- post section `0.03` → `0.045` along x, growing *inward* from the corner, so the outer face stays flush with the lid's edge and the overall size is untouched;
+- post colour `#7a4a26` → `#6f4220` (still dark wood, still buckets apart from the body);
+- the braces now stop 0.004 short of each post's inner face, so the X is framed by the posts instead of the brace tips cutting them.
+
+**`object-verify` after**: geometry all PASS, 1 draw call / 144 triangles, 0.31 x 0.242 x 0.274u, dark share `#663333` 16% → **24.4%** from the card view (24.2% from the back, so the tell is not front-only). Views checked: dark upright bands at both corners of the front, the near post reads as a column in three-quarter, posts at both edges in the side and back views.
+
+**Report** `plans/qwen/done/169b-hataraku-build-obj-crate.md`: added a round-2 section (why the question failed, the measurement, the deviation from the brief's `0.03`), and kept the open items — depth 0.274u (the stacked upper brace rides proud of the lid's front edge; would need a notched brace to fix), saw marks are continuous strips (notches under 0.014u would vanish at 51 px), post colour not the brief's `#8a5a30`.
+
+For the user: only the local geometry checks ran here — the vision-model probe ("yes" twice) still has to be re-run by the watcher, and nobody has seen this in the headset.
