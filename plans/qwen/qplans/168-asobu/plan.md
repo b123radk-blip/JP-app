@@ -1,0 +1,170 @@
+# Plan 168: 遊ぶ "to play (games, sports)" (card w1542160), scene `q-play`
+
+Card: w1542160
+Model: basalt
+Reviewer: local
+Inspect: --loop 8
+
+The word 遊ぶ (あそぶ), "to play (games, sports)", JLPT N5. A new card: today it has only an emblem and particles, no
+scene. **Blind plan**: written from `plans/qwen/CHEATSHEET.md`, `plans/haiku/PLANNING.md`, the plan-a-card skill,
+`docs/MODELS.md` and the numbers `plan_check` measures; no other card's story was read. The layout is checked on the
+real models (`plans/qwen/qplans/168-asobu/layout.json`), so the numbers below are known to work; a builder writes the
+code (`src/effects/vignettes/q-play.js`, the stub already registered and used by the card) and the goals are
+`plans/qwen/qplans/168-asobu/goals.json`.
+
+**The idea a child should get:** two children play catch to the right of the word. A girl holds a big red-banded ball,
+winds up and **throws it across to the boy**; it arcs up and over and he takes it with both hands; he winds up and
+throws it **back**; she catches it — and then the two of them throw their free hands up, because catching it was fun.
+The ball is the thing the meaning rests on: it is big (about 15% of the kanji from the seat), bright red-white against
+the dark sky, and it **crosses the space between them twice**, once each way.
+
+## Ideas
+1. Two children (gal2 and guy2, both `KID`) stand facing each other right of the word and play catch with a big ball: she throws, he catches with both hands, he throws it back, she catches it, and both throw their free hands up in joy. Scores: instant 3, story 3, life 3, new 2, sense 3 = 14
+2. [no person] A dog (husky) and a ball on the ground: the ball rolls in from the right, the dog gallops after it, pounces on it and shakes it, and it rolls back to where it started. Scores: instant 3, story 3, life 3, new 2, sense 2 = 13
+3. [no person] A yo-yo on its string hangs still, drops and spins at the bottom of the string, then climbs back up to the hand's place and stops. Scores: instant 2, story 3, life 1, new 3, sense 2 = 11
+
+**Pick: idea 1**
+
+Idea 2 is honest but its animal is the reason a child would laugh rather than understand the word: a dog with a ball
+reads as 犬 "dog" first and 遊ぶ second, and the ball never leaves the ground, so nothing shows two people playing a
+*game*. Idea 3 is a toy, not an act: a yo-yo moving by itself has no one playing it, and a child who has never seen a
+yo-yo gets nothing at a glance.
+
+Payoff: 3.5: the girl's hands take the ball back — 0.2 s later (3.7) both children throw their free hands up and the
+girl turns to look at the boy, and the raised hands stay up from 3.7 to 5.2 (1.5 s on screen, well over the 0.4 s the
+rule needs). The joy after the last catch is what says they are *playing*, not passing a thing.
+
+Child test, one sentence: the child sees two children throwing a big ball to each other, catching it, and putting their
+hands up because it was fun — that is playing.
+
+Verb: none
+
+No template in `plans/qwen/verbs/index.json` fits: the closest are `leap` (a jump and a landing) and `eat-drink` (a
+hand to a mouth), and neither is what happens here — nothing is eaten, jumped over or worn. A throw and a catch have no
+template, so the goals of the plan carry it: the ball crossing each way (`moves: "ball"` right and left), the palms on
+the ball at the hold and the catch (`touches`), and the joy after the last catch (`moves ... up` on the free hands).
+
+Skills: `animate-beats` (every beat below, the loop closing on itself), `hold-a-prop` (the girl's palm on the ball
+before the throw and after the last catch, the boy's two palms at the catch), `pose-a-person` (Idle, the reaches, the
+`looks`, the turns), `read-from-the-seat` (the `big`, `sees`, `visible` goals), `fix-a-failing-goal` in every repair
+round.
+
+## Objects
+
+`plans/qwen/qplans/168-asobu/objects.json` names one new object, **`ball`**: a white playground ball 0.36 m across
+(0.19 u) with a red band round its middle and a small dark valve on top. It is not in
+`src/effects/pieces/objects/library.json`, and it is the thing the meaning rests on — it is never kit shapes in the
+layout: a ball drawn as five cylinders or a plain grey sphere would read as an egg or a light. It is built at real size
+(scale 1: 1 m = 0.53 u), it rests on its origin (its centre 0.095 u above it), and the layout places it with
+`"object": "ball"` (until the object task has made it, the layout stands in as its `"box": [0.19, 0.19, 0.19]`).
+Nothing else in the scene is an object: two children are models, and there is no ground prop.
+
+## The people and the ball (lengths in u: x from the kanji's right edge, y up from the ground line, z toward the learner)
+
+| Thing | Name | Where |
+|---|---|---|
+| the girl | `gal2` at `KID` height: `actor('gal2', KID * u)` (`KID` from `q-common.js`) | feet at x **0.28**, z **0.12**, turned **62°** (`a.group.rotation.y = 62 * D`, so she faces the boy and a little the learner) |
+| the boy | `guy2` at `KID` height | feet at x **0.88**, z **0.08**, turned **−62°** (he faces her) |
+| the ball | `ball` — the object above, in a `THREE.Group` named `'ball'`, its origin at the ball's **bottom** | held at (0.44, 0.31, 0.22) at the start; see the keys below |
+
+- Measured on the real models (`plan_check`): a `KID` is 0.57 u tall, hips 0.17, chest 0.28, **shoulders 0.34**, top of
+  the head 0.57, and its **arm is 0.17 u** — a hand reaches up to about 0.51. Every reach below is measured from that
+  shoulder: the girl's right shoulder is at about (0.23, 0.34, 0.21), her left at (0.33, 0.34, 0.03); the boy's right
+  at (0.83, 0.34, 0.00), his left at (0.93, 0.34, 0.17). Do not move the people or the turns without re-running
+  `plan_check`.
+- The ball (r 0.095 u) is bigger than half a child's arm, so **a hand grips its side, never its middle**: the grip
+  point is the ball's centre pushed back 0.115 u toward the hand (r + `FIST_HALF * scale` = 0.095 + 0.037 · 0.55), and
+  the plan gives that point, not the centre, as the reach target. `plan_check` measures 0.13–0.16 u from the shoulder
+  for all eight reaches: OK.
+- Everything stays right of the kanji (x 0.16 … 1.03) and inside the ~1 u of room beside the word; `visible: "kanji",
+  min 95` measures that the word itself stays readable.
+- `ball.userData.flies = true` while it is in the air (1.3–2.0 and 2.7–3.5): it never rests on the ground, so inspect
+  must not report it FLOATS ABOVE. It never touches either body: it stops at the palms.
+
+## Timing (loop 8 s; nothing moves while the strokes draw: `const A = acts(ctx, t, loop), pre = A.u < 0, v = pre ? -1 : A.v`)
+
+Both children call `who.pose('Idle', t)` first every frame, then `who.alive(v, { loop: 8, look: <point>, lookK: <k> })`
+right after it (breath, weight shift, glances), so nobody is ever frozen.
+
+| Beat | Seconds | What happens |
+|---|---|---|
+| rest | 0.0–0.9 | `Idle`. The girl holds the ball in her right palm at chest height, the boy watches it. |
+| the wind-up | 0.9–1.3 | she pulls the ball back and up a little (0.38, 0.35, 0.18) at 1.2, her eyes on it, her left shoulder back. |
+| **throw 1** | 1.3–2.0 | the ball leaves her hand at 1.3 from (0.44, 0.35, 0.22), arcs through (0.58, 0.45, 0.20) at 1.65 and (0.68, 0.38, 0.18) at 1.9, and arrives at his hands at 2.0. Her right hand follows through to (0.345, 0.335, 0.25) and comes back home after 1.9. |
+| **the catch** | 2.0–2.6 | the boy takes it with **both palms** on its sides (the goals measure the palms from 2.1, the reach having eased in since 1.7) (his right at (0.783, 0.309, 0.066), his left at (0.835, 0.309, 0.165)), the ball held still at (0.72, 0.32, 0.16); he looks at it, then at her. |
+| **throw 2** | 2.6–3.5 | he lifts it to (0.72, 0.40, 0.16) at 2.7, lets go, and it arcs through (0.58, 0.46, 0.20) at 3.05 back to her hands at (0.44, 0.34, 0.22) at 3.5. His two hands leave the ball at 2.7 and come down. |
+| **payoff: the joy** | 3.5–6.2 | she catches it (the ball dips to (0.44, 0.32, 0.22) at 3.65 and settles at (0.44, 0.31, 0.22)); her right palm stays on it. At 3.7 her left hand and **both** his hands rise (to (0.38, 0.46, −0.02), (0.92, 0.46, 0.00), (0.98, 0.46, 0.14)), she turns to look at him and he turns to look at her, and a small yellow `burst` pops at (0.5, 0.55, 0.2) at 3.6 and is gone by 4.3. The raised hands stay up until 6.2, so the joy is on screen for 2.5 s. |
+| settling | 6.2–6.9 | the raised hands ease back to the sides (the reaches end at 6.2 and ease out over 0.4 s); both faces turn back to the front. |
+| a last look | 6.4–7.6 | both children glance down at the ball the girl still holds (their `looks` windows), then back up. |
+| rest again | 6.9–8.0 | `Idle`, the ball in her palm exactly where it was at 0.0, so the loop ends where it started. |
+
+- **Reaches** (world points in u; each eases in over `ramp` 0.4 s and out after its window, so the goal windows below
+  start 0.4 s after the reach starts):
+  - girl R: `[0, 1.15]` to **(0.339, 0.321, 0.26)** (the palm on the ball; a reach from 0 is there from the start),
+    then `[1.15, 1.9]` to **(0.345, 0.335, 0.25)** (the follow-through), then `[3.2, 8]` to **(0.339, 0.311, 0.26)**
+    (the palm on the caught ball, and it stays there to the end so the loop closes).
+  - girl L: `[3.7, 6.2]` to **(0.38, 0.46, −0.02)**.
+  - boy R: `[1.7, 2.7]` to **(0.783, 0.309, 0.066)**, then `[3.7, 6.2]` to **(0.92, 0.46, 0.00)**.
+  - boy L: `[1.7, 2.7]` to **(0.835, 0.309, 0.165)**, then `[3.7, 6.2]` to **(0.98, 0.46, 0.14)**.
+- **The ball's keys** `[t, x, y, z]`, straight moves between them (the builder uses eased beats, not straight lines,
+  between the flight keys; the times are the same): `0: (0.44, 0.31, 0.22)`, `0.9: (0.44, 0.31, 0.22)`,
+  `1.2: (0.38, 0.35, 0.18)`, `1.3: (0.44, 0.35, 0.22)`, `1.65: (0.58, 0.45, 0.20)`, `1.9: (0.68, 0.38, 0.18)`,
+  `2.0: (0.72, 0.32, 0.16)`, `2.6: (0.72, 0.32, 0.16)`, `2.7: (0.72, 0.40, 0.16)`, `3.05: (0.58, 0.46, 0.20)`,
+  `3.5: (0.44, 0.34, 0.22)`, `3.65: (0.44, 0.32, 0.22)`, `8: (0.44, 0.31, 0.22)`.
+- **Looks**: the girl at the ball `[0.1, 1.1]`, then at the boy `[3.8, 6.0]`, then down at the ball `[6.4, 7.6]`; the
+  boy at the ball `[1.3, 2.6]`, then at the girl `[3.8, 6.0]`, then down at the ball `[6.4, 7.6]`. Each eases in and
+  out over 0.4 s (`a.alive(v, { look, lookK })`).
+
+## Code notes
+
+- File: `src/effects/vignettes/q-play.js`, the stub replaced; `export const SCENES = { 'q-play': myScene }` with
+  `function myScene(ctx, spec, stage)`. Start the file with a one-line comment per beat.
+- Catalog: the line `'q-play': VM(...)` in `src/effects/vcat-qw.js` — the builder writes the real description, the
+  models `['gal2', 'guy2']` and the cost so the cost check passes (the two children are 6 dc each, the ball object up
+  to its `budget` 3, the burst 1).
+- Imports: `* as THREE from 'three'`; `acts, inOut, between, smooth, bump` from `./timeline.js`; `actor` from
+  `./model-kit.js`; `burst` from `../pieces/kit-things.js`; `KID, pop` from `./q-common.js`;
+  `import { OBJECTS } from '../pieces/objects/index.js'`. No new helpers.
+- The ball once at setup:
+
+```js
+const ballG = new THREE.Group(); ballG.name = 'ball';
+const ball = OBJECTS['ball'](u);            // real size, resting on its origin, parts named
+ballG.add(ball); ballG.position.set(0.44 * u, 0.31 * u, 0.22 * u); group.add(ballG);
+```
+
+  Every frame, from `v` only: the ball's place is the key list above (ease each leg with `smooth` / `between`, never a
+  hard switch), set on `ballG.position` in world u; `ballG.userData.flies = v > 1.3 && v < 2.0 || v > 2.7 && v < 3.5`
+  (and on its meshes). It is **not** parented to a hand: while a hand holds it, the hand grips the point given above
+  and the ball follows the key list, so the two never fight.
+- Holds and grips (skill `hold-a-prop`), each with its own `k` from `inOut(v, ...)`:
+  - girl's right palm on the ball: `const c = ballG.position.clone().add(new THREE.Vector3(0, 0.095 * u, 0));`
+    (the ball's **centre**: the object rests on its origin) then
+    `girl.grip('R', c, new THREE.Vector3(0.9, -0.1, 0.35).normalize(), 0.095 * u, kHold)` — `toward` points from her
+    hand to the ball. `kHold` is 1 on `[0, 1.15]` and on `[3.2, 8]`, 0 between and after 1.9 (ease over 0.4 s).
+  - the boy's two palms at the catch: the same ball centre `c`, `toward` (−0.9, 0.1, 0.35) for `'R'` and
+    (−0.5, 0.1, −0.9) for `'L'` (his hands come from his own sides), r `0.095 * u`, `kCatch` 1 on `[1.7, 2.7]`.
+  - never `a.hold()` here: the ball has its own keyed path, so the hands are placed by `grip` on the live centre
+    **every frame** while they hold it (the skill: pass the prop's live middle every frame, never a fixed point).
+- The burst: `const b = burst(u, { s: 0.05 }); b.name = 'burst'; b.userData.flies = true;` placed at
+  `(0.5, 0.55, 0.2) * u`, shown with `pop(b, k, 0.5 * u, 0.55 * u, 0.2 * u)` where
+  `k = bump(v, 3.6, 0.7)`; it is small (0.05 u wide) and never over either child's eyes.
+- Everything is a pure function of `t`; the last key equals the first, the raised hands are down by 6.2 and the burst
+  is gone by 4.3, so at the wrap (8 s) the scene is exactly what it was at 0 s.
+
+## Goals and checks
+
+- Layout and goals: `plans/qwen/qplans/168-asobu/layout.json`, `plans/qwen/qplans/168-asobu/goals.json`
+  (`node scripts/plan-check.mjs w1542160 plans/qwen/qplans/168-asobu/layout.json --goals
+  plans/qwen/qplans/168-asobu/goals.json`; the last run's Goals line is in the report
+  `plans/qwen/done/168-plan-asobu.md`).
+- After building: `node scripts/motion.mjs w1542160 --goals ...` (no snaps; the beat timeline against the table
+  above), `node scripts/inspect.mjs w1542160 --goals ... --loop 8 --times 0.5,1.7,2.3,3.6,4.4 --out
+  plans/qwen/renders/168-asobu`, then `node scripts/orbit.mjs w1542160 --times 1.7,4.4 --out
+  plans/qwen/renders/168-asobu.jpg`, and `node scripts/check-piece-costs.mjs vignette "^q-play$"`.
+- Ask of every view: would a child see two children throwing a ball to each other and being glad? If the ball ever
+  looks like it is being handed over (both hands together, no arc), the arcs are too flat: raise the peak keys.
+
+## Commit
+
+`遊ぶ: two children play catch with a big ball and cheer the last catch (plan 168)`, then the report as the README says.

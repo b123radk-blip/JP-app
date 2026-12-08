@@ -1,0 +1,25 @@
+[
+  {
+    "name": "ball",
+    "library": false,
+    "role": "the thing the two children throw to each other: the play itself",
+    "what": "a round playground ball, seen from any side: a white sphere with one red band round its middle and a small dark valve on top; its length, height and depth are equal, it has no front",
+    "real": [0.36, 0.36, 0.36],
+    "size": [0.19, 0.19, 0.19],
+    "budget": 3,
+    "yaw": 0,
+    "opts": null,
+    "tell": "a perfectly round white sphere with a red band around its middle",
+    "mustHave": [
+      "a white (#f2f2f2) sphere of diameter 0.19 u, its centre 0.095 u above its origin so it rests on the origin",
+      "a red (#e0402c) cylinder of diameter 0.19 u and height 0.05 u, its axis vertical, centred on the sphere's centre: a band round the sphere's widest part",
+      "a dark grey (#4a4a4a) disc 0.03 u across and 0.005 u thick lying flat on the very top of the sphere (the pump valve)",
+      "the sphere width, height and depth are the same, 0.19 u each: round, not an egg"
+    ],
+    "details": ["the seam where the red band meets the white surface"],
+    "probes": [
+      { "goal": "reads as a ball", "probe": "What is this object?", "choices": ["a ball", "an orange", "a bell", "a lamp shade", "a hat"], "answer": "a ball" },
+      { "goal": "the red band shows", "probe": "Does this object have a red band around its middle?", "choices": ["yes", "no"], "answer": "yes", "kind": "tell" }
+    ]
+  }
+]
