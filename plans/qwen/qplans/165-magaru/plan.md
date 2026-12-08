@@ -49,11 +49,12 @@ Skills: animate-beats, read-from-the-seat (no person and no hands in this scene,
 | the reed | `reed` | one green stalk, base at (0.36, 0, 0.06), 0.80 u tall straight, stem 0.11 u thick at the base tapering to 0.07 u, colour #6aa832; six flat leaves #86c34a along its upper half |
 | its top | `reedTip` | the tip's leaf cluster (two bars 0.24 and 0.20 u long, 0.06 u tall, #86c34a), a **separate** mesh at the stalk's end, so the goals can measure where the tip is |
 | the gust | `gust` | three thin pale streaks (#e8f4ff), each 0.30 x 0.012 x 0.012 u, one `many()` pool |
-| the loose leaves | `leaves` | two small green leaf bars (#9ccf55) 0.14 x 0.04 u, one `many()` pool, only in the air 2.7 – 3.65 s, leaving from the tip's place at 2.7 s (0.84, 0.59, 0.39) |
+| the loose leaves | `leaves` | two small green leaf bars (#9ccf55) 0.14 x 0.04 u, one `many()` pool, only in the air 2.7 – 3.65 s, leaving from the tip's place at 2.7 s (0.78, 0.58, 0.33) |
 
 The reed stands to the **right** of the word (its base 0.36 u right of the kanji's right edge), 0.06 u toward the
 learner, and it bows **right and toward the learner** so the curve is seen broadside and nothing of it crosses a
-stroke: at its deepest the tip is at (0.90, 0.42, 0.44), still inside the picture. The stalk is the tallest thing in
+stroke: at its deepest the tip is at (0.75, 0.56, 0.33) — 80° of turn, the tip's own direction past horizontal —
+still inside the picture. The stalk is the tallest thing in
 the scene (0.80 u against a 1 u kanji) and the only green against a `sky:day` backdrop.
 
 ## The beats (loop 6.5 s; `v` is seconds into the loop)
@@ -62,7 +63,7 @@ the scene (0.80 u against a 1 u kanji) and the only green against a `sky:day` ba
 |---|---|
 | 0 – 0.9 | the reed stands straight, breathing: a slow idle sway of ±0.008 u at the tip |
 | 0.9 – 1.7 | **the gust:** three pale streaks sweep from left to right past the reed at heights 0.30, 0.52 and 0.74, gone by 1.75 |
-| 1.5 – 2.6 | **the bow:** the reed bends into its curve, the tip travelling out to (0.90, 0.42, 0.44) (ease `out`) |
+| 1.5 – 2.6 | **the bow:** the reed bends into its curve, the tip travelling out to (0.75, 0.56, 0.33) (ease `out`) |
 | 2.6 – 3.3 | **payoff — the curve holds:** deepest curve, only a tremble of 0.012 u, on screen 0.7 s |
 | 2.75 – 3.6 | two leaves shake loose from the tip and flutter right and down, shrinking to nothing by 3.6 |
 | 3.3 – 4.2 | **the whip back:** the wind is gone and the reed springs upright, overshooting a little to the left at 3.95 (bend −0.12) |
@@ -104,7 +105,7 @@ move the segments along the arc (a `many()` pool of 9 small cylinders, `reedStem
 ```js
 const B0 = new THREE.Vector3(0.36 * u, 0, 0.06 * u);            // the base, on the ground
 const DIR = new THREE.Vector3(0.82, 0, 0.57).normalize();       // the bow's direction: right and toward the learner
-const L = 0.80 * u, TH = 1.05;                                  // 1.05 rad = 60°: the deepest curve turns the tip 60°
+const L = 0.80 * u, TH = 1.4;                                   // 1.4 rad = 80°: the deepest curve turns the tip past horizontal, "far over"
 const N = 9, stem = many([[G.cyl(0.045 * u, 0.05 * u, 0.10 * u, 0, 0, 0), 0x6aa832]], N);
 stem.name = 'reed';                                             // the goals measure a thing named 'reed'
 group.add(stem);
@@ -113,15 +114,16 @@ const R = TH > 1e-3 ? L / (TH * Math.max(k, 1e-3)) : 0;         // the arc's rad
 for (let i = 0; i < N; i++) {
   const s = (i + 0.5) / N * L, phi = k * TH * s / L;            // the angle turned so far along the stalk
   const p = new THREE.Vector3().copy(B0)
-    .addScaledVector(new THREE.Vector3(0, 1, 0), R * (1 - Math.cos(phi)))
-    .addScaledVector(DIR, R * Math.sin(phi));
+    .addScaledVector(new THREE.Vector3(0, 1, 0), R * Math.sin(phi))
+    .addScaledVector(DIR, R * (1 - Math.cos(phi)));
   stem.set(i, p.x, p.y, p.z, 1);
 }
 stem.commit();
 ```
 
-(`R * (1 - cos φ)` is the height and `R * sin φ` the sideways reach, so the stalk keeps its length 0.80 u whatever
-`k` is; when `k` is 0 the segments stack straight up, and a sway of `k` = 0.015 tips them 0.7° — check that the idle
+(Integrating the tangent: `R * sin φ` is the height gained and `R * (1 - cos φ)` the sideways reach, so the stalk
+keeps its length 0.80 u whatever `k` is; at k = 1 the tip lands at (0.75, 0.56, 0.33) with its direction 80° from
+vertical. When `k` is 0 the segments stack straight up, and a sway of `k` = 0.015 tips them 1.2° — check that the idle
 sway is visible as a breath, not as a jump: ease `bend`'s first branch with `Math.sin`, never a step.)
 
 **Its tip.** `reedTip` is a separate small mesh (two leaf bars, `mesh(merge([...]), solid(0x86c34a))`,
@@ -136,7 +138,7 @@ The five leaves lower down are the same shape at `s = 0.45 L, 0.58 L, 0.70 L, 0.
 ```js
 const g = inOut(v, 0.9, 0.8, 1.7, 0.15);                  // 0, up, 0 again between 0.9 and 1.85
 for (let i = 0; i < 3; i++) gust.set(i, lerp(0.02, 1.05, between(v, 0.9 + 0.12 * i, 1.6 + 0.12 * i)),
-  [0.30, 0.52, 0.74][i] * u, (0.06 + 0.03 * i) * u, g);   // left to right, at three heights
+  [0.30, 0.52, 0.74][i] * u, (0.16 + 0.02 * i) * u, g);   // left to right, at three heights, in FRONT of the reed (z 0.16-0.20) so they pass before it, never through it
 gust.commit();
 ```
 
@@ -147,7 +149,7 @@ gust.commit();
 for (let i = 0; i < 2; i++) {
   const q = between(v, 2.7 + 0.12 * i, 3.5 + 0.15 * i);    // 0 before, 1 when it is gone
   leaves.set(i, Tp.x + (0.18 + 0.08 * i) * u * q, Tp.y - 0.43 * u * q * q + 0.06 * u * Math.sin(Math.PI * q),
-    Tp.z + 0.11 * u * q, q <= 0 || q >= 1 ? 0 : 1 - 0.6 * q);   // starts at the tip, ends near (1.02, 0.16, 0.50)
+    Tp.z + 0.11 * u * q, q <= 0 || q >= 1 ? 0 : 1 - 0.6 * q);   // starts at the tip, ends near (1.0, 0.15, 0.44)
 }
 leaves.commit();
 ```
@@ -159,30 +161,39 @@ segments overlapping (0.10 u long each, 9 of them over 0.80 u) so no gap opens w
 **Objects.** `objects.json` is `[]` on purpose. The thing this card's meaning rests on is a *deformation*: a straight
 stalk becoming an arch and back. An object task makes one static shape (its `opts` are built-in states, not frames),
 so an object `bend-reed` could only be a straight reed or a bent reed, never the bend — and the bend is the whole
-card. The reed is therefore plain kit shapes in the layout (a tapered stem cylinder 0.80 u tall and 0.056 u thick,
-and one box for its tip cluster), measured by `plan_check` like anything else, and `big` / `sees` / `rests` /
-`moves` goals pin it down at the numbers this plan checked.
+card. The reed is therefore plain kit shapes in the layout (five jointed cylinder segments 0.80 u tall and 0.056 u
+thick in total, and one box for its tip cluster), measured by `plan_check` like anything else, and `big` / `sees` /
+`rests` / `moves` goals pin it down at the numbers this plan checked.
 
 ## The layout block (what `plan_check` measures)
 
-`plans/qwen/qplans/165-magaru/layout.json`: the reed as a plain tapered cylinder (`"cyl": [0.028, 0.80]`) and its
-tip as one box (`"box": [0.24, 0.06, 0.02]`, `"pivot": [0, -0.82, 0]`, so it rides 0.82 u above the stalk's base and
-sweeps with it). Both carry the same keys: `turn` −35° puts the bow's plane right-and-toward-the-learner and `roll`
-tips the stalk about its base — −45° is the blockout's rigid stand-in for the built arc's 60° tip turn (the built
-stalk keeps its length and curves; a rigid cylinder cannot), −45° moves the tip the same 0.48 u right, 0.33 u toward
-the learner and 0.24 u down, and the built arc's tip goes further (0.54 u right, 0.38 u down, to (0.90, 0.42, 0.44)).
-The blockout's reed sits 0.016 u above the ground line so a tipping cylinder's bottom edge does not sink into it;
-**the built reed's base is on the floor at y 0** and stays there (only its arc bends). The gust and the loose leaves
-are flying boxes with `hidden` windows (the gust visible 0.85 – 1.75, the leaves 2.7 – 3.65); the leaves' first key is
-the tip's own place at 2.7 s, (0.84, 0.59, 0.39), so they leave from where the stalk is. Its keys and the built beats
-use the same seconds: bow in 1.5 → 2.6, hold to 3.3, whip back 3.3 → 4.2, straight and still from 5.4.
+`plans/qwen/qplans/165-magaru/layout.json`: the reed is **five jointed cylinder segments** `reed1` … `reed5`
+(`"cyl": [0.028, 0.16]` each, #6aa832) plus the tip box `reedTip` (`"box": [0.24, 0.06, 0.02]`, #86c34a). A rigid
+stalk tipped over reads as a *tilted stick*, not a curve, so the blockout instead traces the built arc: every key
+puts each segment's bottom on the arc at `s = 0.16·i` and rolls it by the arc's tangent angle there (`turn` −35° on
+every segment puts the bow's plane right-and-toward-the-learner, `roll` = −tangent degrees). At rest the five stack
+exactly (bottoms y 0.016, 0.176, 0.336, 0.496, 0.656; the tip's key at (0.36, 0.81, 0.06)) — one straight stalk.
+At the deepest curve (keys 2.6 and 3.3, the arc at k = 1, R = 0.571) the bottoms and rolls are (0.36, 0.016, 0.06)
+0 · (0.378, 0.174, 0.073) −16 · (0.432, 0.320, 0.110) −32 · (0.516, 0.441, 0.168) −48 · (0.625, 0.530, 0.244) −64 ·
+tip (0.749, 0.579, 0.330) −80 — a visible fan of joint angles, i.e. a curve, with the tip's own direction past
+horizontal. Mid-keys at 2.05 and 3.75 ride the same arc at k ≈ 0.7 and k ≈ 0.35 so the bow and the whip travel the
+arc, not a straight line. `reed1` is static (`"at"`) and carries the `rests` goal; `reed2` … `reedTip` carry
+`"flies": true` — a blockout-only exemption: when the stalk is arched, a ray straight down from a middle segment
+misses the segment below and inspect would call it FLOATS ABOVE or SUNK INTO its neighbour; the built reed is one
+continuous arc and **its base is on the floor at y 0** and stays there (only its arc bends). The blockout reed sits
+0.016 u above the ground line so the base cylinder's bottom edge does not sink into it. The gust is a flying box
+whose streaks run at z 0.16 – 0.20, **in front of** the reed (never through it), visible 0.85 – 1.75; the loose
+leaves are a flying box, `hidden` 2.7 – 3.65, their first key the tip's own place at 2.7 s, (0.78, 0.58, 0.33), so
+they leave from where the stalk is. Its keys and the built beats use the same seconds: bow in 1.5 → 2.6, hold to
+3.3, whip back 3.3 → 4.2, straight and still from 5.4.
 
 Measured with `node scripts/plan-check.mjs w1239730 plans/qwen/qplans/165-magaru/layout.json --goals
 plans/qwen/qplans/165-magaru/goals.json`: **15 of 15 checkable goals PASS** (the two picture questions are BUILD),
 `no measured faults at any moment`, no snaps, the loop ends where it starts, and every move has a cause. The reed
 shows **28%** as big as the kanji from the seat (goal asks 8), 100% visible, 100% of the kanji visible, its base
-touching the ground line at every moment, and the tip moves right 0.48 u and down 0.24 u while it bows, holds still
-(0 u, 0°) from 2.7 to 3.25 and comes back left 0.48 u.
+touching the ground line at every moment, and the tip moves right 0.39 u, toward the learner 0.27 u and down
+0.23 u while it bows, holds still (0 u, 0°) from 2.7 to 3.25 and comes back left 0.39 u. From the seat the held
+curve reads as an arch with its tip turned past horizontal — the picture the probe asks about.
 
 ## Goals (`goals.json`)
 
@@ -192,7 +203,7 @@ touching the ground line at every moment, and the tip moves right 0.48 u and dow
 | `visible reed >= 70`, `visible kanji >= 95` | the reed is not covered and the word stays readable |
 | `rests reed on ground` | its base is on the floor, not floating and not sunk |
 | `sees reed >= 60` at t 1.2 – 4.4 | nothing hides it while it bends |
-| `moves reedTip >= 0.3 right` and `>= 0.2 down`, t 1.5 – 2.6 | **the cause and the shape**: the tip really travels out and down |
+| `moves reedTip >= 0.3 right` and `>= 0.2 down`, t 1.5 – 2.6 | **the cause and the shape**: the tip really travels out and down (measured 0.39 right, 0.23 down on the layout) |
 | `still reedTip <= 0.05`, t 2.7 – 3.25 | the curve is held long enough to read (the payoff's 0.7 s) |
 | `moves reedTip >= 0.3 left`, t 3.4 – 4.3 | it springs back: the bend is not permanent (not a break) |
 | `reedTip` back at (0.36, 0.80, 0.06) at t 0.15 – 0.8 and t 5.5 – 6.4 | straight at the start and straight at the end: the loop closes |
@@ -201,14 +212,21 @@ touching the ground line at every moment, and the tip moves right 0.48 u and dow
 ## Lint notes
 
 - `looks`: answered — there is no person in the scene, so no `looks` goal; the reed's attention is the wind itself.
-- `rests`: answered — the reed's base is the stalk's own bottom on the floor line (y 0), and the two lifts the plan
-  allows together (the 0.008 u idle sway and the 0.012 u tremble in the held curve) add to 0.02 u, under the 0.025 u
-  the rule allows; the builder keeps every lift inside that.
-- `flies`: answered — `gust` crosses in front of the reed on purpose: wind that stops short of the thing it bends
-  would bend nothing, and the streaks are 0.012 u thin, so they read as air moving past, not as a bar through it.
-- Blockout shapes: the reed and its tip are plain kit shapes in `layout.json` (a tapered cylinder and one box), not
-  `"make"` code, and `objects.json` is `[]`: see "Objects" below for why the meaning's key thing cannot be an object
-  task's shape. `plan_check` measures both at their real sizes (0.80 u tall, 0.056 u thick) and reports no faults.
+- `rests`: answered — the reed's base is the stalk's own bottom on the floor line (y 0), and the three lifts the plan
+  allows never overlap in time: the 0.008 u idle sway lives only in 0 – 0.9, the 0.012 u tremble only in the held
+  curve 2.6 – 3.3, and the 0.02 u settling sway only in 4.2 – 5.4 (damping to 0), so the most the base ever lifts at
+  one moment is 0.02 u, under the 0.025 u the rule allows; the builder keeps every lift inside that.
+- `flies`: answered twice — `gust` crosses **in front of** the reed on purpose (z 0.16 – 0.20): wind that stops
+  short of the thing it bends would bend nothing, and the streaks are 0.012 u thin, so they read as air moving past,
+  not as a bar through it. And `reed2` … `reedTip` carry `"flies": true` in the layout only: a blockout proxy of a
+  bending stalk is five rigid segments, and when the stalk is arched a ray straight down from a middle segment
+  misses the segment below, so inspect would call it FLOATS ABOVE (or SUNK INTO its neighbour); the exemption is for
+  the proxy, and the built reed is one continuous arc rooted at the ground (`rests` still measures `reed1`, which is
+  not exempt and touches the ground line at every moment).
+- Blockout shapes: the reed is five plain cylinder segments (`reed1` … `reed5`) plus one tip box in `layout.json`,
+  not `"make"` code, and `objects.json` is `[]`: see "Objects" below for why the meaning's key thing cannot be an
+  object task's shape. The segments trace the built arc at every key (see "The layout block"), so the held curve
+  shows a fan of joint angles — a curve, not a tilted stick — at the real sizes (0.80 u tall, 0.056 u thick).
 - `probe`: answered — the two picture questions are in `goals.json` (the key thing at t 2.9 and the payoff as a
   strip [0.4, 2.9, 5.0]); the word 曲がる and its meaning never appear in a question's text, only in the answers.
 - Similarity: the deck's only other gust card is the one where a gust blows a boy's headwear off; this scene has no
