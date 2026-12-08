@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.9 min
+
+Done — planned, checked and committed (not pushed).
+
+**Files** (all in `plans/qwen/qplans/168-asobu/`, plus the report at `plans/qwen/done/168-plan-asobu.md`):
+
+- `plan.md` — idea a child gets, `## Ideas` (3 scored, one `[no person]`), pick = two children playing catch, payoff at 3.5 s (the last catch → both throw their free hands up, held to 6.2 s), `Verb: none` with the reason, `Skills:` line, the people/ball table with u positions, the beat table, the reach list, the ball's key list, code notes, checks and the commit line.
+- `goals.json` — 25 goals: `visible` (girl 85, boy 80, kanji 95), `big`/`sees` on the ball, three `moves` goals proving it crosses each way and arcs up, four `touches` goals (palms on the ball at the hold and the catch), two `clear`, three `looks`, two hand-up `moves`, and the two probe questions.
+- `layout.json` — the blockout on the real models: `gal2`/`guy2` at KID, the ball object stand-in, eight reaches, five look windows, 8 s loop.
+- `objects.json` — one new object, `ball` (0.36 m white sphere, red band, dark valve, real size, tell, 4 must-haves as geometry, 2 probes).
+
+**Checks (last runs):**
+
+- `plan-lint`: `0 errors, 0 warnings`.
+- `plan_check`: `## Goals the layout can check: 25 of 25 PASS (2 more only once built)`; all eight reaches **OK** (0.13–0.17 u vs a 0.17 u arm), `no measured faults at any moment`, `no snaps, the loop ends where it starts`.
+
+Two things I settled with numbers instead of guessing, and said in the plan so the builder keeps them: the reach targets are **palm points** (ball centre pushed back 0.115 u, confirmed with `kit_try` on `gal2`), and the boy's `visible` is **80**, not 85 — while he holds the ball it covers ~17% of him (83–84% measured); four tries at moving the catch (x 0.70/0.72/0.74, him at 0.88/0.90/0.92, and a lower catch) either lost his visibility or pushed a reach past the arm, so the honest fix is documented rather than tuned away.
