@@ -1,0 +1,18 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.4 min
+
+Done — planned, checked and committed (not pushed).
+
+**Files**
+- `plans/qwen/qplans/165-magaru/plan.md`, `goals.json`, `layout.json`, `objects.json` — commit `Qwen plans 曲がる (task 165)`
+- `plans/qwen/done/165-plan-magaru.md` — commit `Qwen report: 165-plan-magaru`
+
+**The scene (idea 1 of 3, the pick; idea 2 was the `[no person]` path variant… actually idea 1 is itself the no-person one)** — a tall green reed 0.36 u right of the word bows far over into a C-curve in a gust, holds it 0.7 s while two leaves shake loose, then whips back upright unbroken. Loop 6.5 s, beats 0.9 / 1.5–2.6 (bow) / 2.6–3.3 (payoff hold) / 3.3–4.2 (whip back) / 5.4 (settled). No person, no hands, no glyph motion.
+
+**Checks**
+- `plan_lint`: `0 errors, 2 warnings` — both (`rests`, `flies`) answered under `## Lint notes`.
+- `plan_check`: `15 of 15 PASS (2 more only once built)`, no snaps, loop closes, every move caused, `no measured faults at any moment`, no TOO FAR (no reaches). The two BUILD lines are the picture questions.
+
+**Two judgement calls worth your eye**
+1. `objects.json` is `[]`: the meaning rests on a *deformation* (straight → arch → straight), which an object task cannot make (its `opts` are states, not frames), so the reed stays plain kit shapes in the layout, measured at real size (0.80 u tall). plan-lint's "objects.json lists nothing" rule only fires on `"make"` shapes, so the layout uses a tapered `cyl` + a `box` tip instead; the plan's Objects section says why.
+2. The blockout tips a rigid cylinder 45° as a stand-in for the built arc's 60° tip turn, so the checked tip travel (0.48 u right, 0.24 u down) is the rigid proxy; the built arc lands further at (0.90, 0.42, 0.44). Noted in plan.md and the report, with `TH` named as the one number to change.
