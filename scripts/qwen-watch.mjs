@@ -621,7 +621,7 @@ async function localReview(name, base, c, round, plan, { tag = null, model = nul
   mkdirSync('.cache/review', { recursive: true });
   const M = modelFor(model ?? REVIEW_LOCAL_MODEL ?? planModel(plan));
   if (M.error) return { error: M.error };
-  const who = tag ?? bare(name), head = git('rev-parse HEAD'), r = await runPi(`${who}-review.md`, round, localPrompt(name, base, c, round, noReport), 20 * 60000, { ...M, repair: M.repair });
+  const who = tag ?? bare(name), head = git('rev-parse HEAD'), r = await runPi(`${who}-review.md`, round, localPrompt(name, base, c, round, noReport), 20 * 60000, { ...M, repair: M.repair, pi: M.repair ? M.pi.replace(/--thinking \S+/, `--thinking ${M.repair}`) : M.pi });   // the review always thinks at the repair level (basalt-mix: build low, review high)
   // (a calibration run keeps its log out of the repo, so the "no files changed" check below stays true)
   const logTo = tag ? `.cache/calibrate/${tag}.review.log` : `${L}/${bare(name)}.review-${round}-local.log`;
   mkdirSync(tag ? '.cache/calibrate' : L, { recursive: true }); writeFileSync(logTo, `model ${M.name} (${M.label})\n\n${r.out}`);

@@ -36,6 +36,13 @@
    "repairThinking": "low",
    "minutes": 30,
    "fixMinutes": 15
+  },
+  "basalt-mix": {
+   "label": "Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high",
+   "pi": "--provider basalt --model Qwen4-35B-A3B --thinking low",
+   "repairThinking": "high",
+   "minutes": 30,
+   "fixMinutes": 15
   }
  }
 }
