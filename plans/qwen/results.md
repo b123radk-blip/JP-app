@@ -220,3 +220,4 @@ ERROR: the comparison gave no valid completed JSON (exit 0)
 | 2026-12-07 18:06 | 164-150b-fuku-build-basalt-high | basalt | APPROVED by local basalt | 21/21 | 2 | 15.1 | 0 |
 | 2026-12-08 03:37 | 165-plan-magaru | basalt | PLANNED, build 165b-magaru-build queued | - | 1 | 6.0 | 0 |
 | 2026-12-08 03:49 | 166-plan-kasu | basalt | PLANNED, build 166b-kasu-build queued | - | 1 | 12.7 | 0 |
+| 2026-12-08 03:56 | 167-plan-suu | basalt | PLANNED, build 167b-suu-build queued | - | 1 | 6.7 | 0 |
