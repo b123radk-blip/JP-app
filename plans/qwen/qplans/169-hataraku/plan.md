@@ -159,9 +159,10 @@ const ham = hammer(u); hamG.add(ham); group.add(hamG);
     `toward` (−0.3, 0.9, 0.3).normalize(), r `0.03 * u` (the lid's half thickness) — or simply `worker.handTo('L',
     new THREE.Vector3(0.66 * u, 0.53 * u, 0.12 * u), k)`; the goals measure the skin against the lid, so keep the palm
     on the lid, never inside it.
-- The dust puff at each blow: `const dust = burst(u, { s: 0.04 }); dust.name = 'dust'; dust.userData.flies = true;`
-  shown with `pop(dust, bump(v, blow, 0.3), 0.62 * u, 0.52 * u, 0.10 * u)` at each of the five blows — 0.04 u is a
-  speck's width, it is in the air on purpose, and it is never over his eyes.
+- The dust puff at each blow: `const dust = burst(u, { s: 0.04, color: 0xd8c9a8 }); dust.name = 'dust';` (`burst` in
+  kit-things already marks itself `userData.flies`, so nothing to set) shown with
+  `pop(dust, bump(v, blow, 0.3), 0.62 * u, 0.52 * u, 0.10 * u)` at each of the five blows — 0.04 u is a speck's width,
+  it is in the air on purpose, and it is never over his eyes.
 - Everything is a pure function of `t`; the last key equals the first, the bow is out at both ends of the loop, the
   crate is back on the bench by 6.32 and the dust is gone by 6.5, so at the wrap (8 s) the scene is exactly what it was
   at 0 s (`plan_check`: no snaps, the loop ends where it starts).
