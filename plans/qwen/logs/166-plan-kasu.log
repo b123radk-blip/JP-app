@@ -1,0 +1,19 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 12.1 min
+
+Task 166 is complete and committed. Final state:
+
+**Files** (all in `plans/qwen/qplans/166-kasu/`, committed as `Qwen plans 貸す (task 166)`):
+- `plan.md` — three ideas scored (pick: idea 1, 13), payoff, child test, `Verb: hand-over` (all template goals + the return goal), the people/umbrella tables with measured geometry, the beat table over the 9 s loop, and literal code notes (`q-lend.js`, the `vcat-qw.js` catalog line, `OBJECTS['umbrella'](u, { closed: 1 })`, grip/timeline/many calls with the exact seconds and palm points).
+- `layout.json` — guy (owner, x 0.34, turn 35°), gal2 (friend, x 0.91, turn −25°), the library umbrella keyed with **turn 180°** so the hook faces its owner, rain pool hidden [[0, 3.4], [6.4, 9]], plus the umbrella's real bbox `size` (what plan_lint's hold-check needed).
+- `goals.json` — 20 goals with `why` texts refreshed to the final measurements.
+- `objects.json` — the umbrella, reused from the library.
+
+**The story fix that unlocked the last FAILs:** the grip attempts kept failing because the hand could never reach the hook (0.5 u from his shoulder) — so the umbrella is turned 180° (hook toward the owner), he grips the hook ball, she wraps it 0.05 u up the shaft (fists measured 0.14 u apart, no contact), he lets go at 1.8 after she has it, and the return trip (6.3–8.6 s) is the goal that makes it *lend* rather than give.
+
+**Checks (real last lines):**
+- `plan_lint` → `0 errors, 0 warnings`
+- `plan_check` → `Goals the layout can check: 24 of 24 PASS (2 more only once built)`, no snaps, no TOO FAR, one explained fault (gal2 82% visible while the raised furl crosses her — over the 80 goal; explained in plan.md)
+- `probe.mjs` on the blockout → `Picture questions: 2 of 2 PASS` ("a closed umbrella" and the strip, all 2 times each, choices shuffled)
+
+**Report** committed separately as `Report: 166-plan-kasu`. Nothing pushed, branch untouched (`claude/project-thread-qtx77d`).
