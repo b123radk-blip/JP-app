@@ -1,0 +1,126 @@
+[
+ {
+  "goal": "the learner sees the man",
+  "visible": "guy",
+  "min": 85,
+  "why": "he is the whole story: at least 85% of him must show from the seat"
+ },
+ {
+  "goal": "the learner sees the word",
+  "visible": "kanji",
+  "min": 95,
+  "why": "the scene plays to its right, so at least 95% of the kanji must stay readable"
+ },
+ {
+  "goal": "the stream of air shows big",
+  "big": "air",
+  "min": 6,
+  "why": "the pale streaks are the visible half of the meaning; the fan of six bars must show at least 6% of the kanji size on screen",
+  "t": [
+   1.3,
+   2.6
+  ]
+ },
+ {
+  "goal": "the learner sees the stream of air",
+  "sees": "air",
+  "min": 50,
+  "t": [
+   1.6,
+   2.9
+  ],
+  "why": "at least half of the streaks really show from the seat while they stream in, before they vanish at his face"
+ },
+ {
+  "goal": "the air streams in toward him, not away",
+  "moves": "air",
+  "dir": "left",
+  "min": 0.1,
+  "t": [
+   1.3,
+   2.9
+  ],
+  "why": "the streaks travel at least 0.1u toward his face (toward the kanji): air coming IN is what tells 吸う from blowing out; the layout fan slides 0.13u"
+ },
+ {
+  "goal": "his hands rise with the breath",
+  "moves": "guy right hand",
+  "dir": "up",
+  "min": 0.08,
+  "t": [
+   0.9,
+   1.6
+  ],
+  "why": "both hands lift to chest height as the breath is drawn in: a body cue a child reads as a deep breath"
+ },
+ {
+  "goal": "he holds the breath in, still",
+  "still": "guy right hand",
+  "max": 0.02,
+  "t": [
+   3.1,
+   3.7
+  ],
+  "why": "the air is in and stays in: his hands do not move from the raised place while he holds it (a fist may swivel a few degrees as his arms settle after the look); the payoff stays on screen from 3.0 to 3.9",
+  "maxTurn": 10
+ },
+ {
+  "goal": "he settles back down",
+  "moves": "guy right hand",
+  "dir": "down",
+  "min": 0.05,
+  "t": [
+   5,
+   5.5
+  ],
+  "why": "after the hold his hands come down again, so the loop ends where it started"
+ },
+ {
+  "goal": "he watches the air come to his face",
+  "looks": "guy",
+  "at": "air",
+  "t": [
+   1.6,
+   2.8
+  ],
+  "max": 45,
+  "why": "his face turns to where the air is coming from while it streams in (window inside the gaze ramp)"
+ },
+ {
+  "goal": "nothing passes through the man",
+  "clear": "guy",
+  "why": "no fist inside his own body or the air streaks: his hands rest at chest height, never in a prop"
+ },
+ {
+  "goal": "what comes toward him",
+  "probe": "What is coming toward the man's face?",
+  "choices": [
+   "pale streaks of air",
+   "thin smoke from a fire",
+   "falling leaves",
+   "a spray of water",
+   "small birds"
+  ],
+  "answer": "pale streaks of air",
+  "t": 2.2,
+  "why": "the key thing must read without the word: pale air streaks, not smoke, leaves, spray or birds"
+ },
+ {
+  "goal": "what changes from picture 1 to picture 3",
+  "probe": "What changes from picture 1 to picture 3?",
+  "choices": [
+   "the streaks of air come in at his face and his hands and shoulders stay up",
+   "the man sits down on the ground",
+   "a dog runs in",
+   "the streaks turn red",
+   "the man walks away"
+  ],
+  "answer": "the streaks of air come in at his face and his hands and shoulders stay up",
+  "t": [
+   0.5,
+   2.2,
+   3.6
+  ],
+  "why": "the payoff as a strip: at rest, the air streaming in, and the breath held with his hands and shoulders up"
+ }
+]
