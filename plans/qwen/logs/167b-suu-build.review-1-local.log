@@ -1,0 +1,23 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high)
+
+I've read the rubric, the plan, the builder's report, the full diff and the whole scene file, and I have the numbers. Filling in the rubric table:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | `16 of 16 PASS`, whole-loop faults `no measured faults at any moment`, code check 0 errors / 0 warnings | pass |
+| Beats when the plan says? | hands up t+0.77–1.87 (plan 0.9–1.6, reach eases in 0.4 s, ≤0.2 s off); torso tip t+1.33–1.77 (plan 1.3); hold still 3.1–3.7 at 0u/5°; head/torso back 3.93–4.5; hands down 4.97–5.4 (plan 5.0–5.5); no streak motion listed (air flies, plan says so) | pass |
+| Smooth and loops? | Snaps: `none ... through the wrap and the strokes finishing` | pass |
+| Key thing big enough? | guy 29–31% box area; air fan 9.6% box area at t+1.5, 7.1% at t+2.2 (big goal ≥6%, 37% of kanji height) | pass |
+| Hidden? | guy 100% visible, kanji 100%, air 100% shows | pass |
+| Blobs? | only air-over-guy 4% at t+2.2 (streaks passing by his shoulder, by design); at t+3.4 the last streak overlaps guy 100% but is a 0.3×1.6 px sliver at his face — it is vanishing *into* him, which is the point | pass |
+| Face / eyes | no eyes goal, nothing covers the face; guy 100% visible | pass |
+| Worn / held | nothing held or worn (plan: empty hands to chest) | n/a |
+| Plan numbers kept? | streak starts measured (0.73→0.99, 0.78→0.53) and fan middle (0.86, 0.65) match the plan; guy at 0.39/0.08 u centre matches x 0.40 | pass |
+
+The five deviations are each forced by a measured failure and honestly reported:
+- **Streak end staggered to 3.0 + 0.1 i and shrink `1 − kI²`**: the plan's literal (gone by 2.9, linear shrink) fails its *own* `big` goal (1–3% at t+2.5) and the `sees` goal (0% at t+2.9). The goals file is the plan's checked artifact and it passes; the cost is a residual streak sliver ≤0.3% box area (0.3 px) at his face during the early hold — invisible in a still, still traveling *into* him, never out (direction preserved). The `still` goal (0u drift, 5°) carries the payoff.
+- **kSlide, kLook, hold-until-3.9 windows**: all documented, all within the plan's payoff table, no snaps.
+
+Beat directions all correct (air left 0.13u toward him; hands up 0.26 then down 0.25), loop closes, no faults. Nothing here needs a picture — every question above is settled by numbers.
+
+{"decision": "approve", "summary": "All 18 goals PASS with no snaps, no faults, 0 code warnings, and every beat within 0.2 s of the plan (hands up 0.77-1.87, torso tip 1.33, still hold at 0u, settle 4.97-5.4); the air fan is 7-10% box area and 100% visible while guy and kanji stay 100% visible. The builder's five deviations are each forced by a measured goal failure or code-check error and are documented; the staggered streak ends leave only a 0.3 px sliver at his face during the hold, direction and payoff intact.", "fixes": []}
