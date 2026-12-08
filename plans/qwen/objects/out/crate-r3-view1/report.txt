@@ -1,0 +1,5 @@
+## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as a crate: answered "a wooden crate" all 2 times, choices shuffled (plans/qwen/objects/out/crate-r3-view1/probe-1.png)
+  PASS the lid shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/crate-r3-view1/probe-2.png)
+  FAIL the corner posts show: asked "Are there upright posts at the corners of the box?" with the word hidden, the model said "yes" (The crate's corners show pale vertical posts running from bottom to top, distinct from the darker plank faces.); then "no" (The crate's corners are just edges where flat plank panels meet; no vertical posts stand at them.); wanted "yes" (look at plans/qwen/objects/out/crate-r3-view1/probe-3.png: at the learner's seat this does not show (the corner posts show): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
