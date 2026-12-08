@@ -60,19 +60,20 @@ and the stream he draws in (goals `big` and `sees` on `air`).
 | Thing | Name | Where |
 |---|---|---|
 | the man | `guy` at `ADULT` height: `actor('guy', ADULT * u)` (`ADULT` from `q-common.js`) | feet at x 0.40, z 0.14, turned **22°** toward the learner's right (`a.group.rotation.y = 22 * D`), facing the learner otherwise |
-| the air | `air` (`p.name = 'air'`, every streak mesh named `'air'` too), one `many()` pool of **7** thin pale-blue streaks, colour `0xcfe8f5` | in front of and to the right of him, a fan whose bounding box is about **0.40 x 0.28 x 0.12 u** (x 0.70–1.10, y 0.44–0.72, z 0.08–0.20): streak *i* (i = 0…6) at x `(0.72 + 0.055 i)`, y `(0.46 + 0.05 i)`, z `(0.10 + 0.02 (i % 3))` |
+| the air | `air` (`p.name = 'air'`, every streak mesh named `'air'` too), one `many()` pool of **7** thin pale-blue streaks, colour `0xcfe8f5` | in front of and to the right of him, a fan whose bounding box is **0.34 x 0.28 x 0.12 u** (at rest x 0.79–1.13, y 0.44–0.72, z 0.08–0.20, its middle at x 0.96): streak *i* (i = 0…6) at x `(0.79 + 0.055 i)`, y `(0.46 + 0.042 i)`, z `(0.10 + 0.02 (i % 3))` |
 
 - Both the man and the streaks stay right of the kanji: the streaks reach x 1.05 at their far end, inside the ~1u of
   room beside the word, and `visible: "kanji", min: 95` measures that the word stays readable.
 - **The streaks are air, so they fly:** set `air.userData.flies = true` on the pool (and on each mesh) so inspect does
-  not report them FLOATS ABOVE. They never touch the ground and never touch his body: each one stops **0.06u short** of
-  the face point F below and shrinks to nothing there.
+  not report them FLOATS ABOVE. They never touch the ground and **never touch his body**: each one stops **0.10u short**
+  of the face point F below and has shrunk to nothing there, so every streak's box stays clear of his skin
+  (goal `clear: "guy"` measures that over the whole loop; 0.06u was too close and put skin points inside a streak).
 - The streaks are bars **0.15 u long and 0.02 u thick**, each turned `rotation.z = 0.22` so they read as slanted
   wisps, and each **shrinks in flight**: its scale is `1 - k`, `k` its own travel 0→1 (see the beats). A bar 0.02u
   thick is about 3 px from the seat, which is what a wisp of air should be; the pool is one draw call. In the checked
-  layout (`layout.json`) the fan stands in as one plain `box: [0.40, 0.28, 0.12]` centred at x 0.90 (its bottom at
-  y 0.44, z 0.14) — the same bounding box the built pool shows from the seat — and its keys slide that box **0.22u
-  toward him** during the inhale, which is what the `moves` goal measures.
+  layout (`layout.json`) the fan stands in as one plain `box: [0.34, 0.28, 0.12]` at its bottom middle (x 0.96,
+  y 0.44, z 0.14) — the same bounding box the built pool shows from the seat (43% of the kanji's size there) — and its
+  keys slide that box **0.14u toward him** during the inhale, which is what the `moves` goal measures (≥ 0.1u).
 - **F, the point the air is drawn into** (u): the man's face point, `a.at('mouth')` from `model-kit.js` — about
   (0.46, 0.75, 0.24) with him at x 0.40, z 0.14, turned 22°. Compute it from the model every frame (`who.at('mouth')`),
   never hard-code it, so it follows his head as he tips back.
@@ -88,19 +89,21 @@ Both `who.pose('Idle', t)` first every frame, before any gesture, then `who.aliv
 | Beat | Seconds | What happens |
 |---|---|---|
 | rest | 0.0–0.9 | `Idle`, hands at his sides, `air` hidden (`userData.visible = false` outside 1.2–4.4). |
-| the hands come up | 0.9–1.6 | both hands rise to chest height in front of him: `who.handTo('R', who.local(0.20, 0.60, 0.16), k1)` and `who.handTo('L', who.local(-0.20, 0.60, 0.16), k1)` with `k1 = inOut(v, 0.9, 1.6, 5.0)`... see the reaches below; his chin lifts a little (`who.turn('Head', -0.06 * inOut(v, 0.9, 1.2, 2.9, 0.5))`). |
-| the air appears and streams in | 1.2–2.9 | `air` visible from 1.2. Every streak travels from its own start point to F over its own window `kI = smooth(between(v, 1.2 + 0.09 * i, 2.9))`, its position `lerp(start_i, F + 0.06u back along the line, kI)` and its scale `1 - kI` (so the last ones vanish exactly at his face at 2.9). His torso tips back: `who.turn('Torso', -0.07 * inOut(v, 1.3, 1.4, 2.6, 0.5))`; his shoulders rise with the hands. He looks at the streaks (`look` = the pool's middle, `lookK = inOut(v, 1.4, 1.4, 2.9, 0.1)`). |
+| the hands come up | 0.9–1.6 | both hands rise to chest height in front of him, to the two world points below (R 0.50, 0.52, 0.24 and L 0.32, 0.50, 0.22) with `k1 = inOut(v, 0.9, 1.6, 5.0, 0.4)`; his chin lifts a little (`who.turn('Head', -0.06 * inOut(v, 0.9, 1.2, 2.9, 0.5))`). |
+| the air appears and streams in | 1.2–2.9 | `air` visible from 1.2. Every streak travels from its own start point over its own window `kI = smooth(between(v, 1.2 + 0.09 * i, 2.9))`, its position `lerp(start_i, end_i, kI)` (`end_i` = 0.10u short of F along the line from F to `start_i`) and its scale `1 - kI`, so all of them are gone at his face by 2.9. His torso tips back: `who.turn('Torso', -0.07 * inOut(v, 1.3, 1.4, 2.6, 0.5))`; his shoulders rise with the hands. He looks at the streaks (`look` = the pool's middle, `lookK = inOut(v, 1.4, 1.4, 2.9, 0.1)`). |
 | **payoff: he holds it** | 2.9–3.9 | every streak is gone by 2.9 (`kI = 1`, scale 0). Nothing moves: hands, head and torso stay where the inhale left them (`inOut(..., 3.9, 0.4)` holds until 3.9), the `still` goal measures his right hand ≤ 0.02u here. Only `alive`'s tiny weight shift goes on. |
 | he settles | 3.9–5.5 | the hold ends: `who.turn('Torso', ...)` and the head tip come back to 0 over 3.9–4.6, both hands ease down to his sides over 5.0–5.5 as the reach's window ends. **No streaks ever leave his face**: an air stream going out would read as 吐く "breathe out", so the release has nothing to see. |
 | rest again | 5.5–7.0 | `Idle` as at 0.0, so the loop ends where it started. |
 
-- **Reaches (the two hands, from the layout):** both start at 0.9 and hold to 5.0, at the world points
-  **R (0.52, 0.58, 0.28)** and **L (0.28, 0.58, 0.28)** — chest height, a little forward, one either side of his
-  middle. Each eases in over 0.4 s (so they are there from 1.3) and eases out over 0.4 s after 5.0 (home by 5.4).
-  In kit code that is `who.handTo(side, W(0.52, 0.58, 0.28), k)` / `W(0.28, 0.58, 0.28)` with the same window, or the
-  `local` equivalents above; the arm is 0.27u and the targets are 0.20u from the shoulders, so both are easy.
-- The goal windows follow the ramp: the "hands rise" `moves` goal runs 0.9–1.6 (from the clip's pose, the hand has not
-  arrived before then either), the "holds it" `still` 3.2–3.9, the "settles" `moves` down 5.0–5.5.
+- **Reaches (the two hands, measured by plan_check on the real model):** both start at 0.9 and hold to 5.0, at the
+  world points **R (0.50, 0.52, 0.24)** and **L (0.32, 0.50, 0.22)** — chest height (his shoulders are at 0.53, his
+  chest at 0.44), a little forward, one either side of his middle. Each eases in over 0.4 s (so they are there from
+  1.3) and eases out over 0.4 s after 5.0 (home by 5.4). In kit code: `who.handTo('R', W(0.50, 0.52, 0.24), k)` and
+  `who.handTo('L', W(0.32, 0.50, 0.22), k)` with that window. Measured: **0.25u and 0.26u from the shoulder against a
+  0.27u arm — OK, but with no room to spare**: do not move him, the turns or these points without re-running plan_check.
+- The goal windows follow the ramp: the "hands rise" `moves` goal runs 0.9–1.6 (measured 0.27u up, needs ≥ 0.08), the
+  "holds it" `still` 3.1–3.7 (measured 0u of drift; its `maxTurn` is 10° because the fist swivels a few degrees as his
+  arms settle after the look), the "settles" `moves` down 5.0–5.5 (measured 0.26u down).
 
 ## Code notes
 
@@ -116,13 +119,13 @@ Both `who.pose('Idle', t)` first every frame, before any gesture, then `who.aliv
 ```js
 const air = many([[G.box(0.15 * u, 0.02 * u, 0.02 * u, 0, 0, 0), 0xcfe8f5]], 7);
 air.name = 'air'; air.userData.flies = true;
-for (let i = 0; i < 7; i++) air.set(i, (0.72 + 0.055 * i) * u, (0.46 + 0.05 * i) * u, (0.10 + 0.02 * (i % 3)) * u, 1);
+for (let i = 0; i < 7; i++) air.set(i, (0.79 + 0.055 * i) * u, (0.46 + 0.042 * i) * u, (0.10 + 0.02 * (i % 3)) * u, 1);
 air.commit(); group.add(air);
 ```
 
   Every frame, set each streak's own place and scale from `v` and its index only (no state, no `Math.random`):
   `const kI = smooth(between(v, 1.2 + 0.09 * i, 2.9))`; the streak sits at `lerp(start_i, end_i, kI)`, where `end_i`
-  is 0.06u short of F along the line from F to `start_i`; its scale is `1 - kI`; outside 1.2–4.4
+  is 0.10u short of F along the line from F to `start_i`; its scale is `1 - kI`; outside 1.2–4.4
   `air.visible = false`. The pool's meshes keep the name `'air'`.
 - Everything is a pure function of `t`; the last streak is gone at 2.9 and the pool is hidden from 4.4, so at the wrap
   (7 s) the scene is exactly what it was at 0 s.
