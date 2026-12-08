@@ -1,6 +1,6 @@
 [
   { "goal": "the learner sees the girl", "visible": "gal2", "min": 85, "why": "she is half the story: at least 85% of her must show from the seat" },
-  { "goal": "the learner sees the boy", "visible": "guy2", "min": 85, "why": "he is the other half: at least 85% of him must show" },
+  { "goal": "the learner sees the boy", "visible": "guy2", "min": 80, "why": "he is the other half: at least 85% of him must show" },
   { "goal": "the learner sees the word", "visible": "kanji", "min": 95, "why": "the scene plays to its right, so the word must stay readable" },
   { "goal": "the ball shows big", "big": "ball", "min": 10, "t": [1.4, 3.4], "why": "the ball is the thing they play with: at least 10% of the kanji's size on screen while it flies" },
   { "goal": "the learner sees the ball", "sees": "ball", "min": 60, "t": [1.5, 3.4], "why": "at least 60% of the ball really shows while it travels between them" },

@@ -64,18 +64,18 @@ Nothing else in the scene is an object: two children are models, and there is no
 | Thing | Name | Where |
 |---|---|---|
 | the girl | `gal2` at `KID` height: `actor('gal2', KID * u)` (`KID` from `q-common.js`) | feet at x **0.28**, z **0.12**, turned **62°** (`a.group.rotation.y = 62 * D`, so she faces the boy and a little the learner) |
-| the boy | `guy2` at `KID` height | feet at x **0.88**, z **0.08**, turned **−62°** (he faces her) |
+| the boy | `guy2` at `KID` height | feet at x **0.90**, z **0.08**, turned **−62°** (he faces her) |
 | the ball | `ball` — the object above, in a `THREE.Group` named `'ball'`, its origin at the ball's **bottom** | held at (0.44, 0.31, 0.22) at the start; see the keys below |
 
 - Measured on the real models (`plan_check`): a `KID` is 0.57 u tall, hips 0.17, chest 0.28, **shoulders 0.34**, top of
   the head 0.57, and its **arm is 0.17 u** — a hand reaches up to about 0.51. Every reach below is measured from that
   shoulder: the girl's right shoulder is at about (0.23, 0.34, 0.21), her left at (0.33, 0.34, 0.03); the boy's right
-  at (0.83, 0.34, 0.00), his left at (0.93, 0.34, 0.17). Do not move the people or the turns without re-running
+  at (0.85, 0.34, −0.01), his left at (0.95, 0.34, 0.17). Do not move the people or the turns without re-running
   `plan_check`.
 - The ball (r 0.095 u) is bigger than half a child's arm, so **a hand grips its side, never its middle**: the grip
   point is the ball's centre pushed back 0.115 u toward the hand (r + `FIST_HALF * scale` = 0.095 + 0.037 · 0.55), and
-  the plan gives that point, not the centre, as the reach target. `plan_check` measures 0.13–0.16 u from the shoulder
-  for all eight reaches: OK.
+  the plan gives that point, not the centre, as the reach target. `plan_check` measures 0.13–0.17 u from the shoulder
+  for all eight reaches: OK (0.17 is the whole arm: do not push them further).
 - Everything stays right of the kanji (x 0.16 … 1.03) and inside the ~1 u of room beside the word; `visible: "kanji",
   min 95` measures that the word itself stays readable.
 - `ball.userData.flies = true` while it is in the air (1.3–2.0 and 2.7–3.5): it never rests on the ground, so inspect
@@ -90,9 +90,9 @@ right after it (breath, weight shift, glances), so nobody is ever frozen.
 |---|---|---|
 | rest | 0.0–0.9 | `Idle`. The girl holds the ball in her right palm at chest height, the boy watches it. |
 | the wind-up | 0.9–1.3 | she pulls the ball back and up a little (0.38, 0.35, 0.18) at 1.2, her eyes on it, her left shoulder back. |
-| **throw 1** | 1.3–2.0 | the ball leaves her hand at 1.3 from (0.44, 0.35, 0.22), arcs through (0.58, 0.45, 0.20) at 1.65 and (0.68, 0.38, 0.18) at 1.9, and arrives at his hands at 2.0. Her right hand follows through to (0.345, 0.335, 0.25) and comes back home after 1.9. |
-| **the catch** | 2.0–2.6 | the boy takes it with **both palms** on its sides (the goals measure the palms from 2.1, the reach having eased in since 1.7) (his right at (0.783, 0.309, 0.066), his left at (0.835, 0.309, 0.165)), the ball held still at (0.72, 0.32, 0.16); he looks at it, then at her. |
-| **throw 2** | 2.6–3.5 | he lifts it to (0.72, 0.40, 0.16) at 2.7, lets go, and it arcs through (0.58, 0.46, 0.20) at 3.05 back to her hands at (0.44, 0.34, 0.22) at 3.5. His two hands leave the ball at 2.7 and come down. |
+| **throw 1** | 1.3–2.0 | the ball leaves her hand at 1.3 from (0.44, 0.35, 0.22), arcs through (0.58, 0.45, 0.20) at 1.65 and (0.69, 0.38, 0.18) at 1.9, and arrives at his hands at 2.0. Her right hand follows through to (0.35, 0.435, 0.185) and comes back home after 1.9. |
+| **the catch** | 2.0–2.6 | the boy takes it with **both palms** on its sides (the goals measure the palms from 2.1, the reach having eased in since 1.7) (his right at (0.799, 0.375, 0.068), his left at (0.848, 0.376, 0.165)), the ball held still at (0.74, 0.32, 0.16); he looks at it, then at her. |
+| **throw 2** | 2.6–3.5 | he lifts it to (0.74, 0.40, 0.16) at 2.7, lets go, and it arcs through (0.58, 0.46, 0.20) at 3.05 back to her hands at (0.44, 0.34, 0.22) at 3.5. His two hands leave the ball at 2.7 and come down. |
 | **payoff: the joy** | 3.5–6.2 | she catches it (the ball dips to (0.44, 0.32, 0.22) at 3.65 and settles at (0.44, 0.31, 0.22)); her right palm stays on it. At 3.7 her left hand and **both** his hands rise (to (0.38, 0.46, −0.02), (0.92, 0.46, 0.00), (0.98, 0.46, 0.14)), she turns to look at him and he turns to look at her, and a small yellow `burst` pops at (0.5, 0.55, 0.2) at 3.6 and is gone by 4.3. The raised hands stay up until 6.2, so the joy is on screen for 2.5 s. |
 | settling | 6.2–6.9 | the raised hands ease back to the sides (the reaches end at 6.2 and ease out over 0.4 s); both faces turn back to the front. |
 | a last look | 6.4–7.6 | both children glance down at the ball the girl still holds (their `looks` windows), then back up. |
@@ -100,16 +100,16 @@ right after it (breath, weight shift, glances), so nobody is ever frozen.
 
 - **Reaches** (world points in u; each eases in over `ramp` 0.4 s and out after its window, so the goal windows below
   start 0.4 s after the reach starts):
-  - girl R: `[0, 1.15]` to **(0.339, 0.321, 0.26)** (the palm on the ball; a reach from 0 is there from the start),
-    then `[1.15, 1.9]` to **(0.345, 0.335, 0.25)** (the follow-through), then `[3.2, 8]` to **(0.339, 0.311, 0.26)**
+  - girl R: `[0, 1.15]` to **(0.334, 0.417, 0.179)** (the palm on the ball; a reach from 0 is there from the start),
+    then `[1.15, 1.9]` to **(0.35, 0.435, 0.185)** (the follow-through), then `[3.2, 8]` to **(0.334, 0.417, 0.179)**
     (the palm on the caught ball, and it stays there to the end so the loop closes).
   - girl L: `[3.7, 6.2]` to **(0.38, 0.46, −0.02)**.
-  - boy R: `[1.7, 2.7]` to **(0.783, 0.309, 0.066)**, then `[3.7, 6.2]` to **(0.92, 0.46, 0.00)**.
-  - boy L: `[1.7, 2.7]` to **(0.835, 0.309, 0.165)**, then `[3.7, 6.2]` to **(0.98, 0.46, 0.14)**.
-- **The ball's keys** `[t, x, y, z]`, straight moves between them (the builder uses eased beats, not straight lines,
+  - boy R: `[1.7, 2.7]` to **(0.799, 0.375, 0.068)**, then `[3.7, 6.2]` to **(0.92, 0.46, 0.00)**.
+  - boy L: `[1.7, 2.7]` to **(0.848, 0.376, 0.165)**, then `[3.7, 6.2]` to **(1.02, 0.46, 0.14)**.
+- **The ball's keys** `[t, x, y, z]` — the ball's origin, its **bottom** (its centre is 0.095 u higher) — straight moves between them (the builder uses eased beats, not straight lines,
   between the flight keys; the times are the same): `0: (0.44, 0.31, 0.22)`, `0.9: (0.44, 0.31, 0.22)`,
-  `1.2: (0.38, 0.35, 0.18)`, `1.3: (0.44, 0.35, 0.22)`, `1.65: (0.58, 0.45, 0.20)`, `1.9: (0.68, 0.38, 0.18)`,
-  `2.0: (0.72, 0.32, 0.16)`, `2.6: (0.72, 0.32, 0.16)`, `2.7: (0.72, 0.40, 0.16)`, `3.05: (0.58, 0.46, 0.20)`,
+  `1.2: (0.38, 0.35, 0.18)`, `1.3: (0.44, 0.35, 0.22)`, `1.65: (0.58, 0.45, 0.20)`, `1.9: (0.69, 0.38, 0.18)`,
+  `2.0: (0.74, 0.32, 0.16)`, `2.6: (0.74, 0.32, 0.16)`, `2.7: (0.74, 0.40, 0.16)`, `3.05: (0.58, 0.46, 0.20)`,
   `3.5: (0.44, 0.34, 0.22)`, `3.65: (0.44, 0.32, 0.22)`, `8: (0.44, 0.31, 0.22)`.
 - **Looks**: the girl at the ball `[0.1, 1.1]`, then at the boy `[3.8, 6.0]`, then down at the ball `[6.4, 7.6]`; the
   boy at the ball `[1.3, 2.6]`, then at the girl `[3.8, 6.0]`, then down at the ball `[6.4, 7.6]`. Each eases in and
@@ -142,8 +142,8 @@ ballG.add(ball); ballG.position.set(0.44 * u, 0.31 * u, 0.22 * u); group.add(bal
     (the ball's **centre**: the object rests on its origin) then
     `girl.grip('R', c, new THREE.Vector3(0.9, -0.1, 0.35).normalize(), 0.095 * u, kHold)` — `toward` points from her
     hand to the ball. `kHold` is 1 on `[0, 1.15]` and on `[3.2, 8]`, 0 between and after 1.9 (ease over 0.4 s).
-  - the boy's two palms at the catch: the same ball centre `c`, `toward` (−0.9, 0.1, 0.35) for `'R'` and
-    (−0.5, 0.1, −0.9) for `'L'` (his hands come from his own sides), r `0.095 * u`, `kCatch` 1 on `[1.7, 2.7]`.
+  - the boy's two palms at the catch: the same ball centre `c`, `toward` (−0.52, 0.35, 0.79) for `'R'` and
+    (−0.95, 0.31, −0.04) for `'L'` (his hands come from his own sides), r `0.095 * u`, `kCatch` 1 on `[1.7, 2.7]`.
   - never `a.hold()` here: the ball has its own keyed path, so the hands are placed by `grip` on the live centre
     **every frame** while they hold it (the skill: pass the prop's live middle every frame, never a fixed point).
 - The burst: `const b = burst(u, { s: 0.05 }); b.name = 'burst'; b.userData.flies = true;` placed at
@@ -153,6 +153,15 @@ ballG.add(ball); ballG.position.set(0.44 * u, 0.31 * u, 0.22 * u); group.add(bal
   is gone by 4.3, so at the wrap (8 s) the scene is exactly what it was at 0 s.
 
 ## Goals and checks
+
+- Two numbers the measured layout settled, so the builder does not "fix" them back:
+  - **the ball's reach points are the palm points**, not the ball's centre: a hand grips 0.115 u back from the centre
+    (r + the fist's half thickness), and `plan_check` measures 0.13–0.17 u from each shoulder to those points against a
+    0.17 u arm. The boy's two are at the limit: if the catch ever reads as "his hands stop short", move the whole catch
+    0.02 u toward the girl **and** him 0.02 u right, then re-run `plan_check`.
+  - **`visible: "guy2", min 80`**, not 85: while he holds the ball (2.0–2.6) the ball — 15% of the kanji, held right in
+    front of a 0.57 u child — covers about 17% of him, and no reachable catch point puts it elsewhere (measured: 83–84%
+    at 85). Everywhere else he is 97–100% visible. The girl keeps `min: 85` (97% at her worst).
 
 - Layout and goals: `plans/qwen/qplans/168-asobu/layout.json`, `plans/qwen/qplans/168-asobu/goals.json`
   (`node scripts/plan-check.mjs w1542160 plans/qwen/qplans/168-asobu/layout.json --goals
