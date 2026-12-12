@@ -1,3 +1,4 @@
+import { checkedGoals } from './lib/input-json.mjs';
 // A card's scene checked for how it MOVES, which still pictures and inspect.mjs's 0.5 s scan can't see: snaps (a head,
 // hand or prop that jumps in one frame), a loop whose end doesn't meet its start, a setup pose that jumps when the strokes
 // finish; plus a beat timeline (what moves when, by how much) to hold against the plan's beats, and motion goals
@@ -20,15 +21,16 @@ import { readFileSync } from 'node:fs';
 import { launch, serve, watchPage } from './lib/browser.mjs';
 import { track } from './lib/motion-page.mjs';
 import { analyse } from './lib/motion.mjs';
-import { goalShapes, shapeText } from './lib/plan-shapes.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const id = process.argv[2];
 if (!id || id.startsWith('--')) { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n')); process.exit(id ? 2 : 0); }
-const goals = arg('--goals') ? JSON.parse(readFileSync(arg('--goals'), 'utf8')) : [];
-if (arg('--goals')) { const bad = goalShapes(JSON.parse(readFileSync(arg('--goals'), 'utf8')), 99); if (bad.length) { console.log(shapeText(bad, arg('--goals'))); console.log('stopped before measuring: fix the goals file\'s shapes, then rerun'); process.exit(2); } }
+const goals = checkedGoals(arg('--goals'));
 const step = Number(arg('--step', String(1 / 30))), given = arg('--loop') ? Number(arg('--loop')) : null, MAXLOOP = given ?? 12;
 
+if (!(step >= 0.001 && Number.isFinite(step) && MAXLOOP > 0 && MAXLOOP / step <= 100000)) {
+  console.error('SHAPE motion: use a positive loop and step, at most 100000 samples'); process.exit(2);
+}
 const { base, server } = await serve(), browser = await launch();
 let code = 0;
 try {

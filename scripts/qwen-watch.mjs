@@ -19,13 +19,17 @@
 //   scripts/qwen-models.json (default: the plan's own model), the rubric plans/qwen/REVIEW-RUBRIC.md, the same tools and
 //   the same JSON verdict. A plan line "Reviewer: local" or "Reviewer: opus" wins for that plan.
 //   A queue file with a line "Task: plan" is a planning task: Qwen writes the files its "Out:" line names (a plan, goals
-//   and a layout), plan-check runs on them, and a "Blind:" line lists patterns of files Qwen may not open (logged).
+//   and a layout), plan-check runs on them, and a "Blind:" line lists patterns of files Qwen may not open (direct matches blocked and logged).
 //   --calibrate plans/qwen/calibrate.json [--review-model qwen4]: test the local reviewer on old builds Opus judged, then exit.
 // A plan names its card on a line "Card: <id>" (or "(card <id>)" in its title) and may add inspect flags on a line
 // "Inspect: --loop 9". Without a card or goals file the watcher can't check goals and goes straight to the review.
-import { describeEvidence } from './lib/object-review-io.mjs';
+import { randomBytes } from 'node:crypto';
+import { spawnLocal, launchSpec } from './lib/launch-local.mjs';
+import { schedule, blindPatterns, validScores, taskFile, inspectArgs } from './lib/queue-policy.mjs';
+import { goalShapes } from './lib/plan-shapes.mjs';
+import { probeEvidence, describeEvidence } from './lib/object-review-io.mjs';
 import { objectProbes } from './lib/object-probes.mjs';
-import { execSync, spawn, spawnSync } from 'node:child_process';
+import { execSync, execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, unlinkSync, rmSync } from 'node:fs';
 import { ideasOf } from './lib/plan-rules.mjs';
 import { resolve as resolvePath, dirname } from 'node:path';
@@ -41,19 +45,26 @@ const ROUNDS = Number(arg('--rounds', '4')), REVIEWS = Number(arg('--reviews', '
 const MODELS = JSON.parse(readFileSync('scripts/qwen-models.json', 'utf8')), DEFAULT_MODEL = arg('--model', MODELS.default);
 function modelFor(name) {   // re-read each time: a model added after the watcher started (and pulled) is found
   let all = MODELS; try { all = JSON.parse(readFileSync('scripts/qwen-models.json', 'utf8')); } catch {}
-  const m = all.models[name];
+  const m = Object.hasOwn(all.models,name) && all.models[name];
   if (!m) return { error: `no model "${name}" in scripts/qwen-models.json (there: ${Object.keys(all.models).join(', ')})` };
   if (!process.env.PI_ARGS && /FILL-ME/.test(m.pi)) return { error: `model "${name}" has no pi flags yet (FILL-ME in scripts/qwen-models.json)` };
   const n = (k, d) => Number(arg(k, d));
-  return { name: process.env.PI_ARGS ? 'custom' : name, label: process.env.PI_ARGS ? `custom (PI_ARGS)` : m.label ?? name, pi: process.env.PI_ARGS ?? m.pi,
+  return { name, label: process.env.PI_ARGS ? `custom (PI_ARGS)` : m.label ?? name, pi: process.env.PI_ARGS ?? m.pi,
     repair: process.env.REPAIR_THINKING ?? m.repairThinking ?? 'xhigh', first: n('--minutes', m.minutes ?? 30) * 60000, later: n('--fix-minutes', m.fixMinutes ?? 15) * 60000 };
 }
 const planModel = (plan) => plan.match(/^Model:\s*(\S+)/m)?.[1] ?? DEFAULT_MODEL;
 const REVIEWER = arg('--reviewer', process.env.REVIEWER || 'opus'), REVIEW_LOCAL_MODEL = arg('--review-model', null);
 const planReviewer = (plan) => (plan.match(/^Reviewer:\s*(\S+)/m)?.[1] ?? REVIEWER).toLowerCase() === 'local' ? 'local' : 'opus';
 const WIN = process.platform === 'win32', CLAUDE = process.env.CLAUDE_CMD || findClaude(), MODEL = process.env.REVIEW_MODEL || 'opus', EFFORT = process.env.REVIEW_EFFORT || 'high';
-const SELF = new URL(import.meta.url), SELF_TEXT = readFileSync(SELF, 'utf8');
-const git = (c) => execSync(`git ${c}`, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+const runtime = ['qwen-watch.mjs','lib/queue-policy.mjs','lib/launch-local.mjs','lib/plan-shapes.mjs',
+  'lib/plan-rules.mjs','lib/object-probes.mjs','lib/object-review-io.mjs'].map(f => new URL(f, import.meta.url));
+const fingerprint = () => runtime.map(f => readFileSync(f,'utf8')).join('\0');
+const SELF_TEXT = fingerprint();
+// Existing calls use only space-separated switches and double-quoted literal arguments.
+const gitArgs = (...args) => execFileSync('git', args, {encoding:'utf8', maxBuffer:32 << 20, stdio:['ignore','pipe','pipe']}).trim();
+const git = c => gitArgs(...c.match(/"[^"]*"|[^ ]+/g).map(x => x.replace(/^"|"$/g, '')));
+const connectionLost = r => r.code !== 0 && /ECONNREFUSED|ECONNRESET|Connection error|fetch failed|ENOTFOUND|model server is not answering/i.test(r.out);
+const sessionSuffix = () => randomBytes(5).toString('hex');
 const log = (m) => console.log(`[${new Date().toLocaleTimeString()}] ${m}`);
 const tail = (s, n) => s.split(/\r?\n/).slice(-n).join('\n'), mins = (ms) => (ms / 60000).toFixed(1), bare = (n) => n.replace(/\.md$/, '');
 
@@ -68,14 +79,13 @@ function findClaude() {
   return 'claude';
 }
 // One child process at a time; a timeout or Ctrl+C ends it and everything it started (on Windows, the tree under the
-// cmd.exe that runs pi or claude: only our own child, never the model server). No argument may hold a space (Windows runs
-// these through the shell), so prompts go through a file or stdin.
+// child process for pi or claude). Prompts go through a file or stdin.
 let child = null;
-function run(cmd, args, { ms = 15 * 60000, input = null } = {}) {
+function run(cmd, args, { ms = 15 * 60000, input = null, env = process.env } = {}) {
   return new Promise((ok) => {
     const t0 = Date.now(), out = [];
     let timedOut = false, p;
-    try { p = spawn(cmd, args, { shell: WIN && !/\.exe$/i.test(cmd), detached: !WIN, stdio: [input == null ? 'ignore' : 'pipe', 'pipe', 'pipe'] }); } catch (e) { ok({ code: null, out: e.message, error: e.message, ms: 0 }); return; }
+    try { p = spawnLocal(cmd, args, { env, detached: !WIN, stdio: [input == null ? 'ignore' : 'pipe', 'pipe', 'pipe'] }); } catch (e) { ok({ code: null, out: e.message, error: e.message, ms: 0 }); return; }
     child = p;
     p.stdout.on('data', (d) => out.push(d)); p.stderr.on('data', (d) => out.push(d));
     if (input != null) { p.stdin.on('error', () => {}); p.stdin.end(input); }
@@ -94,7 +104,11 @@ process.on('SIGINT', () => { if (child) { log('Ctrl+C: stopping the running agen
 function runPi(name, round, prompt, ms, M) {
   mkdirSync('.cache', { recursive: true });
   writeFileSync('.cache/qwen-prompt.md', prompt);
-  const sd = `.cache/pi-sessions/${bare(name)}-${M.name}${round > 1 ? `-r${round}` : ''}`;
+  const sd = `.cache/pi-sessions/${bare(name).slice(0,40)}-${sessionSuffix()}`;
+  const task = existsSync(`${Q}/${name}`) ? readFileSync(`${Q}/${name}`, 'utf8') : '';
+  const blind = blindPatterns(task).map(p => p.source);
+  const env = {...process.env, JP_BLIND:JSON.stringify(blind)};
+  if (blind.length && !existsSync('scripts/pi/jp-tools.ts')) throw Error('blind guard extension absent');
   // the JP-app tools (check_goals, measure, try_value: scripts/pi/jp-tools.ts) ride along with every run
   const extra = M.pi.split(' ').filter(Boolean);
   if (round > 1 && M.repair) { const i = extra.indexOf('--thinking'); if (i >= 0) extra[i + 1] = M.repair; else extra.push('--thinking', M.repair); }
@@ -106,8 +120,10 @@ function runPi(name, round, prompt, ms, M) {
   // in our own code twice, ends the round at once (it was going nowhere), not 30 minutes later
   let stuck = null;
   const watch = setInterval(() => { try { stuck = stuck ?? stuckIn(sd); if (stuck && child) { log(`${name}: ${stuck.why}: stopping this round`); kill(child); } } catch {} }, 20000);
-  return run(process.env.PI_CMD || 'pi', args, { ms }).then((r) => {
+  return run(process.env.PI_CMD || 'pi', args, { ms, env }).then((r) => {
     clearInterval(watch); if (!stuck) { try { stuck = stuckIn(sd); } catch {} }
+    if (connectionLost(r)) throw new Error(SERVER_DOWN);
+    if (r.error || (r.code != null && r.code < 0)) throw new Error('pi launch failed: ' + r.out);
     const again = !!stuck && STUCK.get(name) === stuck.sig; if (stuck) STUCK.set(name, stuck.sig);
     return { ...r, sd, args: args.slice(0, -5), stuck: stuck?.why ?? null, stuckLines: stuck?.lines ?? [], stuckAgain: again };
   });
@@ -130,9 +146,10 @@ function stuckIn(sd) {
     const text = typeof m.content === 'string' ? m.content : (m.content ?? []).map((c) => c.text ?? '').join('\n');
     const tc = toolCrash(text);
     if (tc) { sigs.push({ sig: `crash ${tc}`, lines: [tc], crash: true }); continue; }
-    const lines = text.split(/\r?\n/).filter((x) => /^\s*(FAIL|ERROR|SHAPE|BRIEF ERROR)\b/.test(x)).map((x) => x.trim());
+    const lines = text.split(/\r?\n/).filter((x) => /^\s*(FAIL|FIX|ERROR|SHAPE|BRIEF ERROR)\b/.test(x)).map((x) => x.trim());
     const at = Date.parse(r.timestamp ?? '') || 0;
-    if (lines.length) sigs.push({ sig: lines.sort().join('\n'), lines, at }); else if (/^\s*PASS\b|## Goals|Contract OK|VERIFY COMPLETE/m.test(text)) sigs.push({ sig: 'pass', lines: [] });
+    if (lines.length) sigs.push({ sig: lines.sort().join('\n'), lines, at });
+    else sigs.push({ sig: 'pass', lines: [] }); // any later checker ends the no-check timer
   }
   const last = sigs.at(-1); if (!last || last.sig === 'pass') return null;
   // after a failing check, 12 minutes with no check at all: it is reading our code or writing its own tools, not fixing
@@ -153,13 +170,14 @@ const planTaskPrompt = (name, minutes = 30) => `Read plans/qwen/README.md (your 
 const planFixPrompt = (name, why) => `Round 2 of the planning task plans/qwen/queue/${name} (read it again; the skill plan-a-card too). The watcher checked your files and found these problems:\n\n${why}\n\nFix the plan, goals and layout (all three must keep agreeing), run plan-lint and plan-check again until plan-lint shows 0 errors and plan-check no FAIL, update your report, and commit. Write no scene code. Do not push.\n`;
 // files a blind task may not open: each "Blind:" pattern (a regular expression) against every path or command Qwen used
 function peeks(sd, plan, own = '') {
-  const pats = (plan.match(/^Blind:\s*(.+)$/m)?.[1] ?? '').split(/\s*,\s*/).filter(Boolean).map((x) => new RegExp(x));
-  if (!pats.length || !existsSync(sd)) return [];
+  const pats = blindPatterns(plan);
+  if (!pats.length) return [];
+  if (!existsSync(sd) || !readdirSync(sd).some(x => x.endsWith('.jsonl'))) return ['missing audit log'];
   const hits = new Set();
   for (const f of readdirSync(sd).filter((x) => x.endsWith('.jsonl'))) for (const l of readFileSync(`${sd}/${f}`, 'utf8').split(/\r?\n/)) {
     let r; try { r = JSON.parse(l); } catch { continue; }
     // writing its own files, its own report and a `git log --oneline` after its commit are not peeks
-    for (const c of r?.message?.content ?? []) if (c?.type === 'toolCall' && !/^(write|edit)$/i.test(c.name ?? '')) { const a = JSON.stringify(c.arguments ?? {}).replace(/git (log --oneline( -\d+)?|show --stat[^&;|"]*HEAD)/g, '').replace(new RegExp(`plans/qwen/done/${own}`, 'g'), '').replace(/git add [^&;|"]*/g, ''); for (const p of pats) { const m = a.match(p); if (m) hits.add(m[0]); } }
+    for (const c of Array.isArray(r?.message?.content) ? r.message.content : []) if (c?.type === 'toolCall' && !/^(write|edit)$/i.test(c.name ?? '')) { const a = JSON.stringify(c.arguments ?? {}).replace(/git (log --oneline( -\d+)?|show --stat[^&;|"]*HEAD)/g, '').replaceAll(`plans/qwen/done/${own}`, '').replace(/git add [^&;|"]*/g, ''); for (const p of pats) { const m = a.match(p); if (m) hits.add(m[0]); } }
   }
   return [...hits];
 }
@@ -194,7 +212,8 @@ Be strict and honest; do not favour any idea for its position. End with one line
     let depth = 0;
     for (let i = end; i >= 0; i--) { if (r.out[i] === '}') depth++; else if (r.out[i] === '{' && --depth === 0) { try { const x = JSON.parse(r.out.slice(i, end + 1)); if (x?.scores) v = x; } catch {} break; } }
   }
-  if (!v) { say(`Watcher: the idea judge gave no answer (${r.timedOut ? 'timed out' : `exit ${r.code}`})`); return []; }
+  if (connectionLost(r)) throw Error(SERVER_DOWN);
+  if (r.code !== 0 || r.timedOut || !validScores(v?.scores, ideas)) throw Error('idea judge incomplete, keep plan unchanged');
   const K = ['instant', 'story', 'life', 'new', 'sense'], tot = (x) => K.reduce((s, k) => s + (Number(x[k]) || 0), 0);
   const sc = v.scores.filter((x) => ideas.some((i) => i.n === Number(x.idea)));
   const lines = sc.map((x) => `idea ${x.idea}: ${K.map((k) => `${k} ${x[k]}`).join(', ')} = ${tot(x)} (${x.why ?? ''})`);
@@ -202,6 +221,7 @@ Be strict and honest; do not favour any idea for its position. End with one line
   const mine = sc.find((x) => Number(x.idea) === pick), ok = sc.filter((x) => Number(x.sense) >= 2), best = ok.sort((a, b) => tot(b) - tot(a))[0];
   const probs = [];
   if (mine && Number(mine.sense) <= 1) probs.push(`idea judge: a fresh judge who saw only your three ideas gave your pick, idea ${pick}, sense ${mine.sense} ("${mine.why ?? ''}"): its actors do something they would not really do. Rework the idea so every actor has a real-life reason (or pick another), rescore it in ## Ideas, and change the plan to match`);
+  else if (mine && mine.instant < 2) probs.push('idea judge: the chosen action is unclear. Show a visible before, change and result. ' + (mine.why ?? ''));
   else if (mine && best && Number(best.idea) !== pick && tot(best) >= tot(mine) + 2) probs.push(`idea judge: a fresh judge who saw only your three ideas scored idea ${best.idea} ${tot(best)} and your pick, idea ${pick}, ${tot(mine)} (${lines.join('; ')}). Plan idea ${best.idea}, or improve idea ${pick} where the judge found it weak and say how in ## Ideas`);
   return probs;
 }
@@ -218,7 +238,7 @@ function looked(sd, obj) {
   const mine = new RegExp(`objects[\\\\/]+${obj}\\.js`), pic = new RegExp(`object[\\\\/]+${obj}[\\\\/]+views\\.png`);
   for (const f of readdirSync(sd).filter((x) => x.endsWith('.jsonl')).sort()) for (const l of readFileSync(`${sd}/${f}`, 'utf8').split(/\r?\n/)) {
     let r; try { r = JSON.parse(l); } catch { continue; }
-    for (const c of r?.message?.content ?? []) if (c?.type === 'toolCall') {
+    for (const c of Array.isArray(r?.message?.content) ? r.message.content : []) if (c?.type === 'toolCall') {
       n++; const a = String(c.arguments?.path ?? c.arguments?.file_path ?? '');   // the file the call names, not its text
       if (/^(write|edit)$/i.test(c.name ?? '') && mine.test(a)) lastEdit = n;
       if (/^read$/i.test(c.name ?? '') && pic.test(a)) lastLook = n;
@@ -237,7 +257,7 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
   // Real: its real size in metres (the library keeps it; scenes place it at 1 m = 0.53u, the size it is built at);
   // Show: small real-size things (a cup) are drawn k times bigger in the pictures and questions, never in the numbers
   const real = val('Real'), show = val('Show') ?? '1';
-  if (!obj || !/^[a-z][a-z0-9-]*$/.test(obj)) return 'NOT DONE: the task needs "Object: <name>" (lowercase letters, digits, -)';
+  if (!obj || /^(con|prn|aux|nul|com[1-9]|lpt[1-9]|constructor)$/i.test(obj) || !/^[a-z][a-z0-9-]*$/.test(obj)) return 'NOT DONE: the task needs "Object: <name>" (lowercase letters, digits, -)';
   if (opts) { try { JSON.parse(opts); } catch { return 'NOT DONE: the task\'s "Opts:" line is not JSON'; } }
   const verifyArgs = ['scripts/object-verify.mjs', `${Q}/${name}`];
   const preflight = await run(process.execPath, [...verifyArgs, '--lint'], { ms: 30000 });
@@ -256,8 +276,8 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
     }
   }
   const file = `src/effects/pieces/objects/${obj}.js`, idx = 'src/effects/pieces/objects/index.js', fn = `obj_${obj.replace(/-/g, '_')}`;
-  if (!existsSync(file)) {
-    writeFileSync(file, `// ${obj}: made by the object task ${name} (replace this stub)\nimport * as THREE from 'three';\nimport { solidProp } from '../kit-rig.js';\nimport { G } from '../shape-kit.js';\nimport { S, P, decal } from '../object-parts.js';\n\nexport default function build(u, opts = {}) {\n  return solidProp([[G.box(0.3 * u, 0.1 * u, 0.1 * u, 0, 0.05 * u, 0), 0x888888]]);\n}\n`);
+  if (!existsSync(file) || !readFileSync(idx, 'utf8').includes(`OBJECTS['${obj}']`)) {
+    if (!existsSync(file)) writeFileSync(file, `// ${obj}: made by the object task ${name} (replace this stub)\nimport * as THREE from 'three';\nimport { solidProp } from '../kit-rig.js';\nimport { G } from '../shape-kit.js';\nimport { S, P, decal } from '../object-parts.js';\n\nexport default function build(u, opts = {}) {\n  return solidProp([[G.box(0.3 * u, 0.1 * u, 0.1 * u, 0, 0.05 * u, 0), 0x888888]]);\n}\n`);
     const ix = readFileSync(idx, 'utf8');
     if (!ix.includes(`OBJECTS['${obj}']`)) writeFileSync(idx, `${ix.trimEnd()}\nimport ${fn} from './${obj}.js'; OBJECTS['${obj}'] = ${fn};\n`);
     git(`add ${file} ${idx}`); git(`commit -q -m "Object task ${bare(name)}: stub for ${obj}"`);
@@ -265,16 +285,14 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
   const check = `node scripts/object-verify.mjs "${Q}/${name}"`;
   let why = null, outcome = null; const blindO = [];
   for (let round = 1; round <= 3 && !outcome; round++) {
-    const roundBase = git('rev-parse HEAD').trim();
+
     if (Date.now() - t0 > PLAN) { outcome = `NOT DONE: the task's ${mins(PLAN)} min are used`; break; }
     say(`## Round ${round}: Qwen ${round === 1 ? 'makes' : 'fixes'} the ${obj}`);
     const r = await runPi(name, round, round === 1 ? objectPrompt(name, obj, check, Math.round(M.first / 60000)) : objectFixPrompt(name, obj, check, why), round === 1 ? M.first : M.later, M);
     if (r.stuck) say(`Watcher: stopped Qwen's round early: ${r.stuck}`);
     // "Blind: <regex>": files this object task must not open (an A/B test's other version)
     const seenO = peeks(r.sd, plan, name); if (seenO.length) { blindO.push(...seenO); say(`Watcher: BLIND BROKEN: Qwen opened ${seenO.join(', ')}`); }
-    if (r.stuckAgain) { outcome = `NOT DONE: stuck twice on the same thing: ${r.stuckLines.join(' / ').slice(0, 300)}`; break; }
-    // the server went away: undo only this round (earlier rounds' work stays; the whole task restarts from round 1 later)
-    if (r.code !== 0 && r.ms < 3 * 60000 && /ECONNREFUSED|ECONNRESET|Connection error|fetch failed|ENOTFOUND/i.test(r.out)) { try { git(`reset -q --hard ${round === 1 ? base : roundBase}`); } catch {} return SERVER_DOWN; }
+    if (r.stuckAgain) { commitLeftovers('Stuck task ' + name); guard(name,base); outcome = `NOT DONE: stuck twice on the same thing: ${r.stuckLines.join(' / ').slice(0, 300)}`; break; }
     mkdirSync(L, { recursive: true }); mkdirSync(D, { recursive: true });
     const status = r.timedOut ? 'timed out' : r.code ?? r.signal ?? r.error, sfx = round > 1 ? `-r${round}` : '';
     writeFileSync(`${L}/${bare(name)}${sfx}.log`, `model ${M.name} (${M.label}): pi ${r.args.join(' ')}\npi exit ${status} after ${mins(r.ms)} min\n\n${r.out.trim()}\n`);
@@ -282,6 +300,7 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
     if (!existsSync(`${D}/${name}`)) writeFileSync(`${D}/${name}`, `# NOT DONE (written by qwen-watch)\n\npi ended (${status}) after ${mins(r.ms)} min without a report.\n`);
     commitLeftovers(`Qwen (${M.name}): ${name}: round ${round} pi log and anything left uncommitted`);
     const g = guard(name, base); if (g) say(`Watcher: ${g}.`);
+    if (r.code !== 0 && !r.stuck && !r.timedOut) return 'NOT DONE: object process failed';
     // the watcher's own checks: the numbers, then the picture question (the object turning, the word hidden)
     const probs = [];
     const measured = await run(process.execPath, verifyArgs, { ms: 11 * 60000 });
@@ -312,11 +331,12 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
     }
     if (lookProb) probs.push(lookProb);
     commitLeftovers(`Object task ${name}: round ${round} checks`);
+    if (!probs.length && blindO.length) return 'NOT DONE: blind broken, exclude this trial';
     if (!probs.length) {
       outcome = `OBJECT DONE (round ${round})`;
       // into the library's list for planners (what it is, its size), when the task says what it is
       const what = val('What'), lf = 'src/effects/pieces/objects/library.json';
-      if (what && size && existsSync(lf) && !/^Library:\s*no\b/m.test(plan)) { const lib = JSON.parse(readFileSync(lf, 'utf8')); lib[obj] = { what, size: size.split(/[\s,]+/).map(Number), ...(real ? { real: real.split(/[\s,]+/).map(Number), k: 1 } : {}), ...(opts ? { opts: JSON.parse(opts) } : {}) }; writeFileSync(lf, JSON.stringify(lib, null, 1) + '\n'); git(`add ${lf}`); git(`commit -q -m "Object library: ${obj} (${bare(name)})"`); }
+      if (what && size && existsSync(lf) && !/^Library:\s*no\b/m.test(plan)) { const lib = JSON.parse(readFileSync(lf, 'utf8')); lib[obj] = { what, size: size.split(/[\s,]+/).map(Number), ...(real ? { real: real.split(/[\s,]+/).map(Number), k: 1 } : {}), ...(opts ? { opts: JSON.parse(opts) } : {}) }; writeFileSync(lf, JSON.stringify(lib, null, 1) + '\n'); git(`add ${lf}`); if (git('diff --cached --name-only')) git(`commit -q -m "Object library: ${obj} (${bare(name)})"`); }
     }
     else { why = probs.join('\n'); push(name, rec); }
   }
@@ -328,8 +348,8 @@ function queueObjects(objs, plan, M, build, say) {
   const card = plan.match(/^Card:\s*(\S+)/m)?.[1], lib = existsSync('src/effects/pieces/objects/library.json') ? JSON.parse(readFileSync('src/effects/pieces/objects/library.json', 'utf8')) : {};
   const T = [0.05, 0.85, 4.9], files = [];
   for (const o of objs.filter((x) => x && !x.library && /^[a-z][a-z0-9-]*$/.test(x.name ?? '') && !lib[x.name])) {
-    const f = `${bare(build)}-obj-${o.name}.md`, pf = `plans/qwen/objects/${o.name}.probe.json`;
-    if (existsSync(`${Q}/${f}`)) { files.push(f); continue; }
+    const f = `${bare(build)}-obj-${o.name}.md`, pf = `plans/qwen/objects/${bare(f)}.probe.json`;
+    if (!taskFile(f) || existsSync(`${Q}/${f}`) || existsSync(`${D}/${f}`)) throw Error('duplicate object task ' + f);
     const probes = (o.probes ?? []).map((p) => ({ ...p, t: p.t ?? (p.choices?.length === 2 ? 0.85 : T) }));
     mkdirSync('plans/qwen/objects', { recursive: true }); writeFileSync(pf, JSON.stringify(probes, null, 1) + '\n');
     const sz = (o.size ?? []).map(Number), dets = (o.details ?? []).filter(Boolean), show = showFor(sz);
@@ -340,7 +360,7 @@ Object: ${o.name}
 Card: ${card}
 Model: ${M.name}
 Size: ${sz.join(' ')}
-${Array.isArray(o.real) ? `Real: ${o.real.join(' ')}\n` : ''}${show > 1 ? `Show: ${show}\n` : ''}Budget: ${o.budget ?? 3}
+${Array.isArray(o.real) ? `Real: ${o.real.join(' ')}\n` : ''}${show !== 1 ? `Show: ${show}\n` : ''}Budget: ${o.budget ?? 3}
 Yaw: ${o.yaw ?? 0}
 Probe: ${pf}
 ${o.opts ? `Opts: ${JSON.stringify(o.opts)}\n` : ''}${o.stateCheck ? `StateCheck: ${JSON.stringify(o.stateCheck)}\n` : ''}What: ${String(o.what ?? '').replace(/\n/g, ' ')}
@@ -369,7 +389,6 @@ async function planTask(name, plan, M, t0, base, rec, say) {
   say('## Qwen plans');
   let r = await runPi(name, 1, planTaskPrompt(name, Math.round(M.first / 60000)), M.first, M);
   if (r.stuck) say(`Watcher: stopped Qwen's round early: ${r.stuck}`);
-  if (r.code !== 0 && r.ms < 3 * 60000 && /ECONNREFUSED|ECONNRESET|Connection error|fetch failed|ENOTFOUND/i.test(r.out)) { try { git(`reset -q --hard ${base}`); } catch {} return SERVER_DOWN; }
   mkdirSync(L, { recursive: true }); mkdirSync(D, { recursive: true }); mkdirSync(LOOP, { recursive: true });
   const status = r.timedOut ? 'timed out' : r.code ?? r.signal ?? r.error;
   writeFileSync(`${L}/${bare(name)}.log`, `model ${M.name} (${M.label}): pi ${r.args.join(' ')}\npi exit ${status} after ${mins(r.ms)} min\n\n${r.out.trim()}\n`);
@@ -379,41 +398,27 @@ async function planTask(name, plan, M, t0, base, rec, say) {
   if (!existsSync(`${D}/${name}`)) writeFileSync(`${D}/${name}`, `# NOT DONE (written by qwen-watch)\n\npi ended (${status}) after ${mins(r.ms)} min without a report. Last lines of its output:\n\n\`\`\`\n${tail(r.out, 40)}\n\`\`\`\n`);
   commitLeftovers(`Qwen (${M.name}): ${name}: planning pi log and anything left uncommitted`);
   const g = guard(name, base); if (g) say(`Watcher: ${g}.`);
+  if (r.code !== 0 && !r.stuck && !r.timedOut) return 'NOT DONE: planner process failed';
   const seen = peeks(r.sd, plan, name); say(seen.length ? `Watcher: BLIND BROKEN: Qwen opened ${seen.join(', ')}` : 'Watcher: blind kept (no forbidden file opened)');
   // the outputs: each "Out:" path must exist (and parse, for .json); then plan-check on the layout with the goals
   const outs = (plan.match(/^Out:\s*(.+)$/m)?.[1] ?? '').split(/\s*,\s*/).filter(Boolean);
   let missing = [];
-  const findMissing = () => { missing = []; for (const f of outs) { if (!existsSync(f)) { missing.push(`${f} (missing)`); continue; } if (f.endsWith('.json')) { try { JSON.parse(readFileSync(f, 'utf8')); } catch (e) { missing.push(`${f} (not JSON: ${e.message})`); } } } };
+  const findMissing = () => { missing = []; for (const f of outs) { if (!existsSync(f)) { missing.push(`${f} (missing)`); continue; } if (f.endsWith('.json')) { try { JSON.parse(readFileSync(f, 'utf8').replace(/^\uFEFF/,'')); } catch (e) { missing.push(`${f} (not JSON: ${e.message})`); } } } };
   findMissing();
   say(missing.length ? `Watcher: outputs wrong: ${missing.join('; ')}` : `Watcher: outputs there: ${outs.join(', ')}`);
   const card = plan.match(/^Card:\s*(\S+)/m)?.[1], lay = outs.find((f) => /layout/.test(f) && f.endsWith('.json')), gl = outs.find((f) => /goals/.test(f) && f.endsWith('.json'));
   const md = outs.find((f) => f.endsWith('.md'));
+  if (!card || !md || !lay || !gl) return 'NOT DONE: require Card and Out with plan.md, layout.json and goals.json';
   // plan-check (the layout on the real models) and plan-lint (the plan against itself); one fix round if either complains
   let faults = [], crashed = null;
   const verify = async () => {
     const probs = []; faults = [];
-    if (card && lay && gl && existsSync(lay) && existsSync(gl)) {
-      const pc = await run(process.execPath, ['scripts/plan-check.mjs', card, lay, '--goals', gl], { ms: 5 * 60000 });
-      const lines = pc.out.split(/\r?\n/).filter((l) => /^\s*(PASS|FAIL|BUILD)\b|^## Goals|^\s*- t\+/.test(l));
-      say(`plan-check (exit ${pc.code}): ${lines.filter((l) => /^\s*PASS/.test(l)).length} PASS, ${lines.filter((l) => /^\s*FAIL/.test(l)).length} FAIL, ${lines.filter((l) => /^\s*BUILD/.test(l)).length} BUILD`);
-      rec.push('```', ...lines.slice(0, 60), '```');
-      // exit 2: an evaluator (inspect, motion, seat, look) did not finish; exit 1 alone can be a goal FAIL
-      const tc = toolCrash(pc.out); if (tc) crashed = `plan-check crashed in our code: ${tc}`;
-      if (pc.code === 2 || (pc.code !== 0 && !lines.some((l) => /^## Goals/.test(l)))) probs.push(`plan-check could not run on the layout (exit ${pc.code}): ${tail(pc.out, 8)}`);
-      probs.push(...lines.filter((l) => /^\s*FAIL/.test(l)).map((l) => `plan-check ${l.trim()}`));
-      probs.push(...pc.out.split(/\r?\n/).filter((l) => /TOO FAR by /.test(l)).map((l) => `plan-check reach ${l.trim()} (move the target or the person by that much and rerun plan_check)`));
-      faults.push(...lines.filter((l) => /^\s*- t\+.*(PASSES INTO|SUNK INTO|FLOATS ABOVE)/.test(l) && !/its own/.test(l)).map((l) => `plan-check fault ${l.trim()} (fix the layout, or say in the plan why the built scene won't have it)`));
-      // the plan's own picture questions, asked about the blockout from the seat before anything is built: a scene whose
-      // idea can't be read here (149's parcel lost behind the desk, 147's dark monkey on a dark trunk) is caught in
-      // minutes. Only once every goal the layout can check passes; boxes for objects not yet made are fair to fail on
-      let gs = []; try { gs = JSON.parse(readFileSync(gl, 'utf8')); } catch {}
-      if (!probs.length && gs.some((x) => x?.probe != null) && existsSync(`.cache/plan-check/${card}/layout-effect.json`)) {
-        const pr = await run(process.execPath, ['scripts/probe.mjs', card, '--goals', gl, '--recipe', `.cache/plan-check/${card}/layout-effect.json`, '--model', M.name, '--out', `.cache/plan-probe/${card}`], { ms: 15 * 60000 });
-        const pl = pr.out.split(/\r?\n/).filter((l) => /^## Picture|^\s+(PASS|FAIL) /.test(l));
-        say(`plan picture check: ${pl[0]?.replace(/^## /, '') ?? `no result (exit ${pr.code})`}`); rec.push('```', ...pl, '```');
-        probs.push(...pl.filter((l) => /^\s+FAIL /.test(l)).map((l) => `plan picture ${l.trim()} (this is the blockout from the learner's seat: make the thing the question is about bigger, nearer, brighter against what is behind it and not covered, or make the action plainer; objects not made yet are boxes, so lean on size, place and motion)`));
-      }
-    }
+    if (missing.length) return probs;
+    const plannedCard = readFileSync(md,'utf8').match(/^Card:[ \t]*(\S+)/m)?.[1];
+    try { inspectArgs(readFileSync(md,'utf8')); } catch (e) { return [e.message]; }
+    if (plannedCard && plannedCard !== card) return ['plan.md Card must match ' + card];
+    if (!existsSync(`${dirname(md)}/objects.json`) && /^Build:/m.test(plan))
+      return ['write objects.json beside plan.md, use [] only for an actor or simple shapes'];
     if (md && existsSync(md)) {
       const pl = await run(process.execPath, ['scripts/plan-lint.mjs', md, ...(gl ? ['--goals', gl] : []), ...(lay ? ['--layout', lay] : [])], { ms: 60000 });
       const ls = pl.out.split(/\r?\n/).filter((l) => /^(ERROR|WARN) |^ {4}-> |^plan-lint:/.test(l));
@@ -422,7 +427,41 @@ async function planTask(name, plan, M, t0, base, rec, say) {
       if (!ls.some((l) => /^plan-lint:/.test(l)) || (pl.code !== 0 && !ls.some((l) => /^ERROR /.test(l)))) probs.push(`plan-lint did not finish (exit ${pl.code}): ${tail(pl.out, 4)}`);
       ls.forEach((l, i) => { if (/^ERROR /.test(l)) probs.push(`plan-lint ${l}${/^ {4}->/.test(ls[i + 1] ?? '') ? `\n${ls[i + 1]}` : ''}`); });
       // the ideas, judged by fresh eyes (once the Ideas section itself is complete)
-      if (card && !ls.some((l) => /^ERROR ideas/.test(l))) probs.push(...await judgeIdeas(md, card, M, say, rec));
+      if (ls.some(l => /^ERROR crash/.test(l)) || !ls.some(l => /^plan-lint:/.test(l))) throw Error('lint evaluator incomplete: ' + tail(pl.out,4));
+      if (probs.some(p => /^plan-lint ERROR shape/.test(p))) return probs;
+      if (!crashed && card && pl.code === 0) probs.push(...await judgeIdeas(md, card, M, say, rec));
+    }
+    if (card && lay && gl && existsSync(lay) && existsSync(gl)) {
+      const pc = await run(process.execPath, ['scripts/plan-check.mjs', card, lay, '--goals', gl], { ms: 5 * 60000 });
+      const lines = pc.out.split(/\r?\n/).filter((l) => /^ADVISORY edge |^\s*(PASS|FAIL|BUILD)\b|^## Goals|^\s*- t\+/.test(l));
+      say(`plan-check (exit ${pc.code}): ${lines.filter((l) => /^\s*PASS/.test(l)).length} PASS, ${lines.filter((l) => /^\s*FAIL/.test(l)).length} FAIL, ${lines.filter((l) => /^\s*BUILD/.test(l)).length} BUILD`);
+      rec.push('```', ...lines.slice(0, 60), '```');
+      // exit 2: an evaluator (inspect, motion, seat, look) did not finish; exit 1 alone can be a goal FAIL
+      const tc = toolCrash(pc.out); if (tc) crashed = `plan-check crashed in our code: ${tc}`;
+      if (pc.code === 2 && !/^SHAPE /m.test(pc.out) && !tc && !/vignettes[\\/]q-|eval at|<anonymous>/.test(pc.out))
+        throw Error('layout evaluation incomplete: ' + tail(pc.out, 5));
+      if (![0,1].includes(pc.code) || !lines.some(l => /^## Goals/.test(l)) || (pc.code === 1 && !lines.some(l => /^\s*FAIL /.test(l)))) probs.push(`plan-check could not run on the layout (exit ${pc.code}): ${tail(pc.out, 8)}`);
+      probs.push(...lines.filter((l) => /^\s*FAIL/.test(l)).map((l) => `plan-check ${l.trim()}`));
+      probs.push(...pc.out.split(/\r?\n/).filter((l) => /TOO FAR by /.test(l)).map((l) => `plan-check reach ${l.trim()} (move the target or the person by that much and rerun plan_check)`));
+      faults.push(...lines.filter((l) => /^\s*- t\+.*(PASSES INTO|SUNK INTO|FLOATS ABOVE)/.test(l) && !/its own/.test(l)).map((l) => `plan-check fault ${l.trim()} (fix the layout, or say in the plan why the built scene won't have it)`));
+      // Ask only questions answerable with the available shapes. Final builds ask every question.
+      const gs = JSON.parse(readFileSync(gl, 'utf8').replace(/^\uFEFF/, ''));
+      const objectPath = `${dirname(md)}/objects.json`;
+      let proxy = true;
+      try { proxy = existsSync(objectPath) && JSON.parse(readFileSync(objectPath, 'utf8')).some(o => !o.library); } catch {}
+      const qs = Array.isArray(gs) ? gs.filter(g => g?.probe != null && (g.blockout ?? !proxy)) : [];
+      if (!probs.length && !crashed && qs.length && pc.code === 0) {
+        const file = `.cache/plan-check/${card}/questions.json`;
+        writeFileSync(file,JSON.stringify(qs));
+        const pr = await run(process.execPath, ['scripts/probe.mjs', card, '--probes', file, '--recipe', `.cache/plan-check/${card}/layout-effect.json`, '--model', M.name, '--out', `.cache/plan-probe/${card}`], { ms: 15 * 60000 });
+        const incomplete = probeEvidence(pr,qs);
+        if (incomplete) say('Watcher: advisory blockout probe unavailable: ' + incomplete);
+        else {
+          const pl = pr.out.split(/\r?\n/).filter(l => /^## Picture|^\s+(PASS|FAIL) /.test(l));
+          rec.push('Blockout picture check', ...pl);
+          probs.push(...pl.filter(l => /^\s+FAIL /.test(l)).map(l => 'plan picture ' + l.trim()));
+        }
+      }
     }
     return probs;
   };
@@ -438,10 +477,13 @@ async function planTask(name, plan, M, t0, base, rec, say) {
     rec.push(`pi round 2 (${M.name}): ${r.timedOut ? 'timed out' : r.code ?? r.signal ?? r.error} after ${mins(r.ms)} min.`);
     commitLeftovers(`Qwen (${M.name}): ${name}: planning round 2 and anything left uncommitted`);
     const g2 = guard(name, base); if (g2) say(`Watcher: ${g2}.`);
+    if (r.code !== 0 && !r.stuck && !r.timedOut) return 'NOT DONE: planner repair failed';
     const seen2 = peeks(r.sd, plan, name); if (seen2.length) { seen.push(...seen2); say(`Watcher: BLIND BROKEN in round 2: ${seen2.join(', ')}`); }
     findMissing(); if (missing.length) say(`Watcher: outputs still wrong: ${missing.join('; ')}`);
     probs = await verify();
   }
+  if (crashed) return 'NOT DONE: tool crash after planning repair: ' + crashed;
+  if (seen.length) return 'NOT DONE: blind broken, exclude this trial';
   // the picture check alone never stops a plan (blockout boxes can be unfair); the outcome says it still failed
   const picLeft = probs.filter((x) => x.startsWith('plan picture')).length; probs = probs.filter((x) => !x.startsWith('plan picture'));
   if (picLeft) say(`Watcher: the plan's picture check still fails ${picLeft} question${picLeft > 1 ? 's' : ''} on the blockout; building anyway`);
@@ -449,24 +491,36 @@ async function planTask(name, plan, M, t0, base, rec, say) {
   if (missing.length) return `NOT DONE: ${missing.length} output${missing.length > 1 ? 's' : ''} missing or broken`;
   // "Build: <name>.md": a clean plan queues its own build (the plan as the queue file, its goals as the build's goals),
   // so a card goes plan -> build -> review with nobody in between. It runs next (its name sorts right after this task).
-  const build = plan.match(/^Build:\s*(\S+\.md)\s*$/m)?.[1];
-  if (build && md && gl && !existsSync(`${Q}/${build}`)) {
+  const build = plan.match(/^Build:[ \t]*(\S+\.md)[ \t]*$/m)?.[1]?.replace(/^plans\/qwen\/queue\//,'');
+  if (/^Build:/m.test(plan) && !build) return 'NOT DONE: malformed Build filename';
+  if (build && (!taskFile(build) || existsSync(`${Q}/${build}`) || existsSync(`${D}/${build}`)))
+    return 'NOT DONE: invalid or reused Build filename ' + build;
+  if (build && md && gl) {
     const head = `> **Build from Qwen's own plan** (planning task ${name}${seen.length ? '; that task broke its blind' : ''}). Build it exactly as written. Do not look at any other plan, report or loop record for this card.\n\n`;
     let text = readFileSync(md, 'utf8');
-    // watcher lines go after "Card:"; a plan.md without one (094) got none of them and its build ran on the default model
-    const card0 = plan.match(/^Card:\s*(\S+)/m)?.[1] ?? plan.match(/\(card (\w+)\)/)?.[1];
-    if (!/^Card:/m.test(text) && card0) text = `Card: ${card0}\n${text}`;
-    const addLine = (t, k, v) => /^Card:/m.test(t) ? t.replace(/^(Card:.*)$/m, `$1\n${k}: ${v}`) : `${k}: ${v}\n${t}`;
-    for (const [k, v] of [['Model', M.name], ['Reviewer', 'local']]) if (!new RegExp(`^${k}:`, 'm').test(text)) text = addLine(text, k, v);
+    // Keep card identity even when the generated plan omitted the header.
+    text = `Card: ${card}\n` + text.replace(/^Card:[^\r\n]*(?:\r?\n|$)/gm,'');
+    const addLine = (t, k, v) => `${k}: ${v}\n${t}`;
     // "Build model: <key>": the build and its object tasks run on another model than the planning (e.g. plan on high
     // thinking, build on low)
     const bm = plan.match(/^Build model:\s*(\S+)/m)?.[1], MB = bm ? { ...M, name: bm } : M;
-    if (bm) text = text.replace(/^Model:.*$/m, `Model: ${bm}`);
+    if (modelFor(MB.name).error) return 'NOT DONE: unknown build model ' + MB.name;
+    // Derive execution headers from the queue contract, never from generated prose.
+    text = text.replace(/^(?:Model|Reviewer|Wait|Task|Recheck):[^\r\n]*(?:\r?\n|$)/gm, '');
+    text = addLine(addLine(text,'Model', MB.name), 'Reviewer','local');
     // the plan's objects: new ones are made first (object tasks), and the build waits for them
     const of = `${dirname(md)}/objects.json`;
-    let objs = []; try { if (existsSync(of)) objs = JSON.parse(readFileSync(of, 'utf8')); } catch { objs = []; }
+    const objs = JSON.parse(readFileSync(of, 'utf8').replace(/^\uFEFF/, ''));
+    if (objs.some(o => !o.library && (existsSync(`${Q}/${bare(build)}-obj-${o.name}.md`) || existsSync(`${D}/${bare(build)}-obj-${o.name}.md`))))
+      return 'NOT DONE: reused object task name';
     const waits = Array.isArray(objs) && objs.length ? queueObjects(objs, text, MB, build, say) : [];
-    if (waits.length) text = addLine(text, 'Wait', waits.join(', '));
+    if (waits.length) {
+      text = addLine(text, 'Wait', waits.join(', '));
+      const snapshot = `plans/qwen/goals/${bare(build)}.layout.json`;
+      mkdirSync(dirname(snapshot), {recursive:true});
+      writeFileSync(snapshot, readFileSync(lay));
+      text = addLine(text, 'Recheck', snapshot);
+    }
     const used = Array.isArray(objs) ? objs.filter((o) => o?.name).map((o) => o.name) : [];
     const objHead = used.length ? `> **Objects:** ${used.map((n) => `\`${n}\``).join(', ')} come from the object library: \`import { OBJECTS } from '../pieces/objects/index.js'\`, then \`OBJECTS['${used[0]}'](u * scale, opts)\` with the layout's scale (the library's k is its real size beside people: an adult 1.7 m is 0.9u) gives the ready Object3D (resting on its origin, length along x, front toward +z; its parts keep their mesh names). Place, turn and move it as the layout does; never draw your own version of it, never change its file. Count its meshes in the scene's draw calls.\n\n` : '';
     writeFileSync(`${Q}/${build}`, head + objHead + text);
@@ -478,53 +532,68 @@ async function planTask(name, plan, M, t0, base, rec, say) {
 }
 async function check(name, plan, modelKey = null) {
   const goals = `plans/qwen/goals/${bare(name)}.json`, card = plan.match(/^Card:\s*(\S+)/m)?.[1] ?? plan.match(/\(card (\w+)\)/)?.[1];
-  const extra = (plan.match(/^Inspect:\s*(.+)$/m)?.[1] ?? '').split(/\s+/).filter(Boolean);
+  const extra = inspectArgs(plan);
   const t = await run('npm', ['test'], { ms: 10 * 60000 }), testOk = t.code === 0 && !/FAILED/.test(t.out);
   const res = { testOk, test: tail(t.out, 15), goalsFile: existsSync(goals) ? goals : null, card };
-  if (!res.goalsFile || !card) return { ...res, goalsOk: null, ok: testOk };
+  if (t.timedOut || t.error || t.code == null || t.code < 0) throw Error('npm test could not run: ' + tail(t.out,3));
+  if (!res.goalsFile || !card) {
+    if (/Build from Qwen's own plan/.test(plan) || res.goalsFile) throw Error('missing required build goals or Card');
+    return { ...res, goalsOk: null, ok: testOk };
+  }
+  const gl = JSON.parse(readFileSync(goals,'utf8').replace(/^\uFEFF/,''));
+  const bad = goalShapes(gl,99);
+  if (bad.length || !gl.length) throw Error('invalid build goals: ' + (bad[0]?.msg ?? 'empty'));
   const g = await run(process.execPath, ['scripts/inspect.mjs', card, '--goals', goals, '--quick', ...extra, '--out', `.cache/qwen-check/${bare(name)}`], { ms: 10 * 60000 });
   // and how it moves (scripts/motion.mjs: snaps, the loop's seam, the plan's moves / turns / still goals)
   const mo = await run(process.execPath, ['scripts/motion.mjs', card, '--goals', goals, ...extra.filter((a, i) => a === '--loop' || extra[i - 1] === '--loop')], { ms: 5 * 60000 });
   // what the learner sees (seat goals) and the code check (scripts/seat.mjs, scripts/scene-lint.mjs): numbers, no pictures
-  let gl = []; try { gl = JSON.parse(readFileSync(goals, 'utf8')); } catch {}
   const se = gl.some((x) => x.sees != null || x.apart != null || x.spread != null || x.under != null || x.touches != null) ? await run(process.execPath, ['scripts/seat.mjs', card, '--goals', goals, '--times', '0'], { ms: 5 * 60000 }) : null;
   const li = await run(process.execPath, ['scripts/scene-lint.mjs', card, '--goals', goals], { ms: 60000 });
   const ih = g.out.match(/## Goals: (\d+) of (\d+) PASS/), mh = mo.out.match(/## Motion goals: (\d+) of (\d+) PASS/), sh = se?.out.match(/## Seat goals: (\d+) of (\d+) PASS/);
   const codeErr = li.out.split(/\r?\n/).filter((l) => /^ {2}ERROR /.test(l)).map((l) => `  FAIL code check: ${l.trim().slice(6)}`);
   const lines = [...g.out.split(/\r?\n/), ...mo.out.split(/\r?\n/), ...(se?.out.split(/\r?\n/) ?? [])].filter((l) => /^\s+(PASS|FAIL) /.test(l)).concat(codeErr);
+  lines.push(...g.out.split(/\r?\n/).filter(l => /^ADVISORY edge /.test(l)));
   const snaps = mo.out.split(/\r?\n/).filter((l) => /^ {2}- t\+/.test(l));
   const pass = Number(ih?.[1] ?? 0) + Number(mh?.[1] ?? 0) + Number(sh?.[1] ?? 0), total = Number(ih?.[2] ?? 0) + Number(mh?.[2] ?? 0) + Number(sh?.[2] ?? 0) + codeErr.length;
   const head = ih && [`## Goals: ${pass} of ${total} PASS`, pass, total];
   // (a code check error makes pass < total; a code check that could not run at all (exit 2) fails too)
-  const lintOk = li.code !== 2 && /^## Code check/m.test(li.out);
+  const lintOk = li.code === (codeErr.length ? 1 : 0) && /^## Code check/m.test(li.out);
+  for (const [name, run, summary] of [['inspect',g,ih],['motion',mo,mh],['seat',se,sh],['scene-lint',li,lintOk]]) {
+    if (!run) continue;
+    if (run.timedOut || ![0,1].includes(run.code) || !summary) {
+      // A stack in a generated scene is still a builder repair.
+      if (/vignettes[\\/]q-|pieces[\\/]objects[\\/]/.test(run.out)) continue;
+      throw Error(name + ' incomplete. Preserve geometry. ' + tail(run.out,4));
+    }
+  }
   let goalsOk = !!head && head[1] === head[2] && g.code === 0 && !!mh && mo.code === 0 && (!se || (!!sh && se.code === 0)) && lintOk && codeErr.length === 0;
   // picture questions (scripts/probe.mjs): only once every measured goal passes (they take a model call each); the
   // plan's own local model answers from the picture alone, the word hidden
-  let probeLine = null;
-  if (goalsOk && gl.some((x) => x.probe != null)) {
+  if (testOk && goalsOk && gl.some((x) => x.probe != null)) {
     const pr = await run(process.execPath, ['scripts/probe.mjs', card, '--goals', goals, '--model', modelKey ?? DEFAULT_MODEL, '--out', `.cache/qwen-check/${bare(name)}/probe`], { ms: 20 * 60000 });
     const ph = pr.out.match(/## Picture questions: (\d+) of (\d+) PASS/);
-    if (/the model server is not answering/.test(pr.out)) probeLine = '(picture questions skipped: the model server is not answering)';
-    else {
-      lines.push(...pr.out.split(/\r?\n/).filter((l) => /^\s+(PASS|FAIL) /.test(l)).map((l) => l.replace(/^(\s+)(PASS|FAIL) /, '$1$2 picture question: ')));
-      if (ph && head) { head[1] += Number(ph[1]); head[2] += Number(ph[2]); head[0] = `## Goals: ${head[1]} of ${head[2]} PASS`; }
-      goalsOk = !!ph && ph[1] === ph[2] && pr.code === 0;
-      if (!ph) probeLine = `probe.mjs gave no result (exit ${pr.code}):\n${tail(pr.out, 10)}`;
-    }
+    if (connectionLost(pr)) throw Error(SERVER_DOWN);
+    const incomplete = probeEvidence(pr, gl.filter(g => g.probe != null));
+    if (incomplete) throw Error(incomplete + ' ' + tail(pr.out,3));
+    lines.push(...pr.out.split(/\r?\n/).filter(l => /^\s+(PASS|FAIL) /.test(l)).map(l => l.replace(/^(\s+)(PASS|FAIL) /, '$1$2 picture question: ')));
+    head[1] += Number(ph[1]); head[2] += Number(ph[2]); head[0] = `## Goals: ${head[1]} of ${head[2]} PASS`;
+    goalsOk = ph[1] === ph[2] && pr.code === 0;
   }
-  return { ...res, crash: toolCrash([g.out, mo.out, se?.out ?? '', li.out].join('\n')), goalsOk, ok: testOk && goalsOk, goalsLine: head ? head[0] : `inspect gave no Goals result (exit ${g.code}${g.timedOut ? ', timed out' : ''})`, goalLines: [...lines, ...snaps.map((l) => `  SNAP ${l.trim().slice(2)}`), ...(probeLine ? [probeLine] : [])],
+  return { ...res, crash: toolCrash([g.out, mo.out, se?.out ?? '', li.out].join('\n')), goalsOk, ok: testOk && goalsOk, goalsLine: head ? head[0] : `inspect gave no Goals result (exit ${g.code}${g.timedOut ? ', timed out' : ''})`, goalLines: [...lines, ...snaps.map((l) => `  SNAP ${l.trim().slice(2)}`)],
     inspectTail: !ih ? tail(g.out, 20) : !mh ? `motion.mjs gave no result (exit ${mo.code}${mo.timedOut ? ', timed out' : ''}):\n${tail(mo.out, 10)}` : se && !sh ? `seat.mjs gave no result (exit ${se.code}):\n${tail(se.out, 10)}` : !lintOk ? `scene-lint.mjs could not check the code (exit ${li.code}):\n${tail(li.out, 10)}` : '' };
 }
 const checkText = (c) => [c.testOk ? 'npm test: passed' : `npm test FAILED:\n\`\`\`\n${c.test}\n\`\`\``,
   c.goalsOk == null ? '' : `${c.goalsLine}\n${c.goalLines.join('\n')}${c.inspectTail ? `\n\`\`\`\n${c.inspectTail}\n\`\`\`` : ''}`].filter(Boolean).join('\n\n');
 
 // files neither agent may change: the plan, its goals, and the measuring code
-const PROTECTED = (name) => [`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/lib/realism.mjs', 'scripts/lib/body.mjs', 'plans/qwen/verbs/sweep.json', 'plans/qwen/verbs/index.json', ...['hand-over', 'wear-face', 'wear-head', 'unlock-open', 'leap', 'eat-drink'].map((v) => `plans/qwen/verbs/${v}.json`), 'scripts/plan-lint.mjs', 'scripts/lib/plan-lint.mjs', 'scripts/plan-check.mjs', 'scripts/kit-try.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts', 'scripts/probe.mjs', 'scripts/object-check.mjs', 'scripts/object-verify.mjs', 'scripts/lib/object-probes.mjs', 'scripts/lib/object-review-io.mjs', 'scripts/pi/skills/make-an-object/SKILL.md', 'scripts/describe-object.mjs', 'scripts/read-back.mjs', 'src/effects/pieces/objects/library.json', 'scripts/lib/object-lint.mjs', 'src/effects/pieces/object-parts.js', 'src/effects/pieces/shape-kit.js', 'src/effects/vignettes/object-view.js', ...(existsSync(`${Q}/${name}`) ? [readFileSync(`${Q}/${name}`, 'utf8').match(/^Probe:\s*(\S+\.json)\s*$/m)?.[1]].filter(Boolean) : [])];
+const PROTECTED = (name) => ['scripts/lib/input-json.mjs','scripts/lib/queue-policy.mjs','scripts/lib/launch-local.mjs','scripts/lib/plan-shapes.mjs','scripts/lib/plan-rules.mjs','scripts/lib/brief-words.mjs','scripts/lib/browser.mjs','src/effects/vignettes/blockout.js',`plans/qwen/goals/${bare(name)}.layout.json`,`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/lib/realism.mjs', 'scripts/lib/body.mjs', 'plans/qwen/verbs/sweep.json', 'plans/qwen/verbs/index.json', ...['hand-over', 'wear-face', 'wear-head', 'unlock-open', 'leap', 'eat-drink'].map((v) => `plans/qwen/verbs/${v}.json`), 'scripts/plan-lint.mjs', 'scripts/lib/plan-lint.mjs', 'scripts/plan-check.mjs', 'scripts/kit-try.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts', 'scripts/probe.mjs', 'scripts/object-check.mjs', 'scripts/object-verify.mjs', 'scripts/lib/object-probes.mjs', 'scripts/lib/object-review-io.mjs', 'scripts/pi/skills/make-an-object/SKILL.md', 'scripts/describe-object.mjs', 'scripts/read-back.mjs', 'src/effects/pieces/objects/library.json', 'scripts/lib/object-lint.mjs', 'src/effects/pieces/object-parts.js', 'src/effects/pieces/shape-kit.js', 'src/effects/vignettes/object-view.js', ...(existsSync(`${Q}/${name}`) ? [readFileSync(`${Q}/${name}`, 'utf8').match(/^Probe:\s*(\S+\.json)\s*$/m)?.[1]].filter(Boolean) : [])];
 function guard(name, base) {
-  const changed = PROTECTED(name).filter((f) => { try { return git(`diff --name-only ${base} -- "${f}"`) !== ''; } catch { return false; } });
+  const files = PROTECTED(name);
+  const diff = gitArgs('diff','--no-renames','--name-only','-z',base,'--',...files).split('\0').filter(Boolean);
+  const changed = [...new Set(diff)];
   if (!changed.length) return '';
-  for (const f of changed) { try { git(`checkout ${base} -- "${f}"`); } catch { git(`rm -q -f --ignore-unmatch "${f}"`); } }
-  git(`commit -q -m "qwen-watch: put back ${changed.join(', ')} (no agent may change them)"`);
+  gitArgs('restore','--source='+base,'--staged','--worktree','--',...changed);
+  gitArgs('commit','-q','-m','qwen-watch: restore protected files');
   return `put back ${changed.join(', ')}: no agent may change them`;
 }
 // Windows device names (nul, con, aux, prn, com1-9, lpt1-9): a builder's "> nul" in bash makes a real file "nul" that
@@ -537,7 +606,8 @@ function dropReserved() {
     catch (e) { log(`could not remove the stray file ${f}: ${e.message}`); }
   }
 }
-function commitLeftovers(msg) { dropReserved(); git('add -A'); if (git('status --porcelain')) git(`commit -q -m "${msg}"`); }
+let STRAY = [];   // untracked files that were there before the pass: never swept into a task's commit
+function commitLeftovers(msg) { dropReserved(); git('add -A'); if (STRAY.length) try { gitArgs('reset', '-q', '--', ...STRAY); } catch {} if (git('status --porcelain')) git(`commit -q -m "${msg}"`); }
 
 // Opus reviews: Claude Code headless, read-only tools plus the render and inspect scripts; one JSON verdict
 const SETTINGS = '.cache/qwen-review-settings.json';
@@ -583,17 +653,20 @@ function lastVerdict(txt) {
 }
 function verdict(env) {
   let j; try { j = JSON.parse(env); } catch { return { error: `claude's output is not one JSON result: ${tail(env, 5)}` }; }
-  const meta = { session: j.session_id, cost: j.total_cost_usd, turns: j.num_turns, denials: (j.permission_denials ?? []).map((d) => d.tool_name ?? JSON.stringify(d)) };
+  if (!j || typeof j !== 'object') return {error:'invalid review envelope'};
+  const meta = {session:j.session_id, cost:Number.isFinite(j.total_cost_usd) ? j.total_cost_usd : null,
+    turns:j.num_turns, denials:Array.isArray(j.permission_denials) ? j.permission_denials.map(d => d?.tool_name ?? JSON.stringify(d)) : []};
   if (j.type !== 'result' || j.subtype !== 'success' || j.is_error) return { ...meta, error: `claude ended with ${j.subtype ?? j.type} (${j.terminal_reason ?? ''}${j.api_error_status ? `, API ${j.api_error_status}` : ''}): ${String(j.result ?? '').slice(0, 300)}` };
   const txt = String(j.result ?? '').trim().replace(/^```(?:json)?\s*/, '').replace(/\s*```$/, '');
   // Opus sometimes writes a line of prose before the JSON, or leaves "fixes" out of an approve: accept both
   let v; try { v = JSON.parse(txt); } catch { const f = lastVerdict(txt); try { v = JSON.parse(f); } catch { return { ...meta, bad: true, error: 'the verdict is not one JSON object' }; } }
+  if (!v || typeof v !== 'object') return {...meta,bad:true,error:'missing verdict object'};
   const fixes = Array.isArray(v.fixes) ? v.fixes : v.fixes == null && v.decision !== 'fix' ? [] : null, str = (x, n) => typeof x === 'string' && x.trim() && x.length <= n;
   const why = !['approve', 'fix', 'needs_opus'].includes(v.decision) ? 'decision must be approve, fix or needs_opus'
     : !str(v.summary, 2000) ? 'summary missing or too long' : !fixes ? 'fixes must be a list'
     : v.decision === 'approve' && fixes.length ? 'approve with fixes listed' : v.decision === 'fix' && !fixes.length ? 'fix with no fixes'
-    : fixes.length > 12 ? 'more than 12 fixes' : fixes.find((f) => !str(f?.where, 400) || !str(f?.problem, 1500) || !str(f?.change, 1500)) ? 'each fix needs where, problem and change' : '';
-  return why ? { ...meta, bad: true, error: `invalid verdict: ${why}` } : { ...meta, ...v };
+    : fixes.length > 12 ? 'more than 12 fixes' : fixes.some((f) => !str(f?.where, 400) || !str(f?.problem, 1500) || !str(f?.change, 1500)) ? 'each fix needs where, problem and change' : '';
+  return why ? { ...meta, bad: true, error: `invalid verdict: ${why}` } : { ...meta, decision:v.decision, summary:v.summary, fixes };
 }
 async function review(name, base, c, round, retry) {
   mkdirSync('.cache/review', { recursive: true });
@@ -606,13 +679,9 @@ async function review(name, base, c, round, retry) {
     : ['-p', '--model', MODEL, '--effort', EFFORT, '--output-format', 'json', '--permission-mode', 'dontAsk', '--settings', SETTINGS];
   const input = retry ? 'Your last answer was not valid. Answer again with ONLY the JSON object described before, nothing else.\n' : reviewPrompt(name, base, c, round);
   const head = git('rev-parse HEAD'), r = await run(CLAUDE, args, { ms: 20 * 60000, input });
+  if (git('rev-parse HEAD') !== head || git('status --porcelain')) throw Error('reviewer changed files, inspect checkout');
   writeFileSync(`${L}/${bare(name)}.review-${round}${retry ? '-retry' : ''}.json`, r.out);
   const v = r.timedOut ? { error: 'Opus took longer than 20 min' } : verdict(r.out.trim());
-  // a review that changed the repo doesn't count: put it back
-  if (git('rev-parse HEAD') !== head || git('status --porcelain --untracked-files=no')) {
-    git(`reset -q --hard ${head}`);
-    return { ...v, error: 'the reviewer changed files in the repo (put back); this review does not count' };
-  }
   return v;
 }
 // a local model reviews (no Claude): pi with the review model, read-only by rule (a review that changes the repo is put
@@ -635,11 +704,11 @@ async function localReview(name, base, c, round, plan, { tag = null, model = nul
   const M = modelFor(model ?? REVIEW_LOCAL_MODEL ?? planModel(plan));
   if (M.error) return { error: M.error };
   const who = tag ?? bare(name), head = git('rev-parse HEAD'), r = await runPi(`${who}-review.md`, round, localPrompt(name, base, c, round, noReport), 20 * 60000, { ...M, repair: M.repair, pi: M.repair ? M.pi.replace(/--thinking \S+/, `--thinking ${M.repair}`) : M.pi });   // the review always thinks at the repair level (basalt-mix: build low, review high)
+  if (git('rev-parse HEAD') !== head || git('status --porcelain')) throw Error('reviewer changed files, inspect checkout');
   // (a calibration run keeps its log out of the repo, so the "no files changed" check below stays true)
   const logTo = tag ? `.cache/calibrate/${tag}.review.log` : `${L}/${bare(name)}.review-${round}-local.log`;
   mkdirSync(tag ? '.cache/calibrate' : L, { recursive: true }); writeFileSync(logTo, `model ${M.name} (${M.label})\n\n${r.out}`);
-  if (git('rev-parse HEAD') !== head || git('status --porcelain --untracked-files=no')) { git(`reset -q --hard ${head}`); return { error: 'the reviewer changed files in the repo (put back); this review does not count' }; }
-  if (r.timedOut) return { error: 'the local review took longer than 20 min' };
+  if (r.timedOut || r.code !== 0) return { error: 'the local review timed out or exited unsuccessfully' };
   const found = lastVerdict(r.out);
   if (!found) return { bad: true, error: 'the local review gave no JSON verdict' };
   // the same checks as Opus's verdict (an envelope that says success around the reviewer's text)
@@ -653,6 +722,7 @@ async function readbackTask(name, plan, M, say) {
   const out = [`# Read-back: ${name}`, '', `Model: ${M.name} (${M.label}). A fresh model read each brief (no code, no files) and said back what it would build.`, ''];
   let clear = 0, total = 0;
   for (const m of plan.matchAll(/^Brief:\s*(\S+\.md)\s*$/gm)) {
+    if (!existsSync(m[1])) return 'NOT DONE: missing brief ' + m[1];
     const f = m[1], obj = readFileSync(f, 'utf8').match(/^Object:\s*(\S+)/m)?.[1] ?? bare(f);
     const r = await run(process.execPath, ['scripts/read-back.mjs', f, '--model', M.name, '--out', `plans/qwen/objects/out/${obj}-readback`], { ms: 12 * 60000 });
     if (/not answering/.test(r.out)) return SERVER_DOWN;
@@ -675,6 +745,7 @@ async function probeTask(name, plan, M, say) {
     const r = await run(process.execPath, ['scripts/probe.mjs', card, '--probes', file, ...(scene ? ['--scene', scene] : []), '--model', M.name, '--out', `plans/qwen/probes/out/${bare(name)}/${tag}`], { ms: 30 * 60000 });
     if (/not answering/.test(r.out)) return SERVER_DOWN;
     const h = r.out.match(/## Picture questions: (\d+) of (\d+) PASS/);
+    if (!h || ![0,1].includes(r.code) || r.timedOut) return 'NOT DONE: incomplete probe batch for ' + tag;
     if (h) { pass += Number(h[1]); total += Number(h[2]); }
     say(`probe ${tag}: ${h ? `${h[1]} of ${h[2]} PASS` : `no result (exit ${r.code})`}`);
     out.push(`## ${tag}`, '', ...(h ? r.out.split(/\r?\n/).filter((l) => /^\s+(PASS|FAIL) /.test(l)) : ['```', tail(r.out, 12), '```']), '');
@@ -699,8 +770,69 @@ function toolCrash(out) {
   return [out.split(/\r?\n/)[at].trim(), ...frames.slice(0, 3).map((l) => l.trim())].join(' | ');
 }
 async function doPlan(name) {
-  const t0 = Date.now(), base = git('rev-parse HEAD'), plan = readFileSync(`${Q}/${name}`, 'utf8'), M = modelFor(planModel(plan));
+  for (const dir of [L,D,LOOP,'.cache']) mkdirSync(dir,{recursive:true});
+  STUCK.clear();
+  const before = git('rev-parse HEAD'), text = readFileSync(`${Q}/${name}`, 'utf8').replace(/^\uFEFF/,'');
+  const obj = /^Task:[ \t]*object\b/m.test(text) && text.match(/^Object:[ \t]*([a-z][a-z0-9-]*)[ \t]*$/m)?.[1];
+  const idx = 'src/effects/pieces/objects/index.js';
+  const initial = obj && existsSync(idx) ? readFileSync(idx,'utf8') : null;
+  let result;
+  try {
+    blindPatterns(text);
+    const kind = text.replace(/^\uFEFF/,'').match(/^Task:[ \t]*([^\r\n]*)/m)?.[1]?.trim();
+    if (kind != null && !['plan','object','readback','probe','build'].includes(kind)) throw Error('unknown Task type: ' + kind);
+    result = await executeTask(name);
+  } catch (e) {
+    if (e.message.startsWith('reviewer changed files')) throw e;
+    if (e.message === SERVER_DOWN) result = SERVER_DOWN;
+    else {
+      log(name + ': interrupted: ' + e.message);
+      // Never sweep unknown changes into the next task after an unexpected exception.
+      if (git('status --porcelain')) throw e;
+      result = 'NOT DONE: ' + e.message.replace(/\s+/g,' ').slice(0,400);
+    }
+  }
+  if (result === SERVER_DOWN && git('rev-parse HEAD') === before && !git('status --porcelain')) return SERVER_DOWN;
+  if (result === SERVER_DOWN && initial != null && !initial.includes(`OBJECTS['${obj}']`) &&
+      !git('status --porcelain') && git('log -1 --format=%s') === `Object task ${bare(name)}: stub for ${obj}` &&
+      git('rev-parse HEAD~1') === before) {
+    // The only commit is our own stub. Undo that commit without rewriting history.
+    gitArgs('revert','--no-edit','HEAD');
+    return SERVER_DOWN;
+  }
+  if (result === SERVER_DOWN) {
+    // Keep edits for recovery. This branch is a dedicated worker checkout.
+    commitLeftovers('Interrupted local task ' + name);
+    guard(name,before);
+  }
+  if (initial != null && !result.startsWith('OBJECT DONE') && !initial.includes(`OBJECTS['${obj}']`) &&
+      existsSync(idx) && readFileSync(idx,'utf8').startsWith(initial.trimEnd())) {
+    writeFileSync(idx,initial);
+  }
+  const loop = `${LOOP}/${bare(name)}.md`;
+  if (result === SERVER_DOWN || !existsSync(loop) || !readFileSync(loop,'utf8').includes('## Outcome: ' + result + ' (')) {
+    const msg = result === SERVER_DOWN ? 'NOT DONE: server interrupted the task. Inspect saved work before requeue.' : result;
+    writeFileSync(loop, '# Loop: ' + name + '\n\n## Outcome: ' + msg + '\n');
+  }
+  if (!existsSync(`${D}/${name}`)) writeFileSync(`${D}/${name}`, '# Watcher result\n\n' +
+    (result === SERVER_DOWN ? 'NOT DONE: server interrupted the task. Inspect saved work before requeue.' : result) + '\n');
+  commitLeftovers('Watcher final status ' + name);
+  return result;
+}
+
+async function executeTask(name) {
+  const t0 = Date.now(), base = git('rev-parse HEAD'), plan = readFileSync(`${Q}/${name}`, 'utf8').replace(/^\uFEFF/,''), M = modelFor(planModel(plan));
   const rec = [`# Loop: ${name}`, '', `Model: ${M.name} (${M.label}): pi ${M.pi}${M.repair ? `; repair rounds --thinking ${M.repair}` : ''}.`, '', `Started ${new Date().toISOString()} at ${base.slice(0, 7)}.`, ''];
+  const snapshot = `plans/qwen/goals/${bare(name)}.layout.json`;
+  if (/^Recheck:/m.test(plan)) {
+    const card = plan.match(/^Card:[ \t]*(\S+)/m)?.[1];
+    const gl = `plans/qwen/goals/${bare(name)}.json`;
+    if (!card || !existsSync(snapshot) || !existsSync(gl)) throw Error('missing approved-object layout, goals or card');
+    const replay = await run(process.execPath,['scripts/plan-check.mjs',card,snapshot,'--goals',gl,'--require-objects'],{ms:300000});
+    if (replay.code !== 0 || !/^## Goals the layout can check:/m.test(replay.out) || /^\s*FAIL |TOO FAR by /m.test(replay.out))
+      throw Error('real-object layout needs attention: ' + (replay.out.split(/\r?\n/).filter(l => /^\s*FAIL |TOO FAR by /.test(l)).join(' / ') || tail(replay.out,4)));
+    rec.push('Real-object layout rechecked before builder.');
+  }
   let why = null, reviews = 0, outcome = null, lastCheck = null, round = 0, ran = 0;
   const say = (s) => { rec.push(s); log(s.split('\n')[0]); };
   if (M.error) {   // a model the watcher can't run: say so once (a NOT DONE report), don't retry every minute
@@ -721,14 +853,11 @@ async function doPlan(name) {
     say(`## Round ${round}: Qwen ${round === 1 ? 'builds' : 'fixes'}`);
     ran++; const r = await runPi(name, round, round === 1 ? firstPrompt(name, plan) : fixPrompt(name, round, why, plan), Math.min(round === 1 ? M.first : M.later, PLAN - (Date.now() - t0)), M);
     if (r.stuck) say(`Watcher: stopped Qwen's round early: ${r.stuck}`);
-    if (r.stuckAgain) { outcome = `NEEDS OPUS: stuck twice on the same thing: ${r.stuckLines.join(' / ').slice(0, 300)}`; say(`Watcher: ${outcome}`); push(name, rec); break; }
-    // the model's server isn't running (pi can't connect): no round, no report; the plan stays queued for the next pass
-    if (r.code !== 0 && r.ms < 3 * 60000 && /ECONNREFUSED|ECONNRESET|Connection error|fetch failed|ENOTFOUND/i.test(r.out)) {
-      const m = r.out.match(/[^\n]*(ECONNREFUSED|ECONNRESET|Connection error|fetch failed|ENOTFOUND)[^\n]*/i)?.[0].trim();
-      log(`${name}: pi can't reach the ${M.name} model server (${m}). Start the model's server; the plan stays queued and the watcher tries again in a minute.`);
-      try { git(`reset -q --hard ${base}`); } catch {}
-      return SERVER_DOWN;
+    if (peeks(r.sd,plan,name).length) {
+      commitLeftovers('Blind audit hold ' + name); guard(name,base);
+      outcome = 'NOT DONE: blind broken, exclude this trial'; break;
     }
+    if (r.stuckAgain) { commitLeftovers('Stuck task ' + name); guard(name,base); outcome = `NEEDS OPUS: stuck twice on the same thing: ${r.stuckLines.join(' / ').slice(0, 300)}`; say(`Watcher: ${outcome}`); push(name, rec); break; }
     mkdirSync(L, { recursive: true }); mkdirSync(D, { recursive: true }); mkdirSync(LOOP, { recursive: true });
     const sfx = round > 1 ? `-r${round}` : '', status = r.timedOut ? 'timed out' : r.code ?? r.signal ?? r.error;
     writeFileSync(`${L}/${bare(name)}${sfx}.log`, `model ${M.name} (${M.label}): pi ${r.args.join(' ')}\npi exit ${status} after ${mins(r.ms)} min\n\n${r.out.trim()}\n`);
@@ -737,15 +866,20 @@ async function doPlan(name) {
     rec.push(`pi (${M.name}${round > 1 && M.repair ? `, --thinking ${M.repair}` : ''}): ${status} after ${mins(r.ms)} min.`);
     // no report: say so, so Opus sees it and the plan isn't retried forever
     if (!existsSync(`${D}/${name}`)) writeFileSync(`${D}/${name}`, `# NOT DONE (written by qwen-watch)\n\npi ended (${status}) after ${mins(r.ms)} min without a report. Last lines of its output:\n\n\`\`\`\n${tail(r.out, 40)}\n\`\`\`\n`);
-    await run(process.execPath, ['scripts/qtool.mjs', 'restore'], { ms: 60000 });   // a try_value cut off mid-way: put its file back
+    gitArgs('restore','--source='+base,'--staged','--worktree','--','scripts/qtool.mjs','scripts/lib/input-json.mjs','scripts/lib/plan-shapes.mjs');
+    const restore = await run(process.execPath, ['scripts/qtool.mjs', 'restore'], { ms: 60000 });
+    if (restore.code !== 0) throw Error('try_value restore failed: ' + tail(restore.out,3));   // a try_value cut off mid-way: put its file back
     commitLeftovers(`Qwen (${M.name}): ${name}: round ${round} pi log and anything left uncommitted`);
     const g = guard(name, base); if (g) say(`Watcher: ${g}.`);
+    if (r.code !== 0 && !r.stuck && !r.timedOut) { outcome = 'NOT DONE: builder process failed'; break; }
     lastCheck = { ...(await check(name, plan, M.name)), model: M.label };
     say(`Watcher's checks: ${lastCheck.testOk ? 'npm test passed' : 'npm test FAILED'}; ${lastCheck.goalsOk == null ? 'no goals to check' : lastCheck.goalsLine}`);
     if (lastCheck.goalLines?.length) rec.push('```', ...lastCheck.goalLines, '```');
     if (lastCheck.inspectTail) rec.push('```', lastCheck.inspectTail, '```');
     if (!lastCheck.ok && lastCheck.crash) { say(`Watcher: TOOL CRASH: ${lastCheck.crash}`); outcome = `NEEDS OPUS: tool crash (ours, not the build's): ${lastCheck.crash.slice(0, 200)}`; push(name, rec); break; }
     if (!lastCheck.ok) { why = checkText(lastCheck) + (g ? `\n\nAlso: the watcher ${g}.` : ''); push(name, rec); continue; }
+    // The review starts on a clean tree. Checkers can leave tracked render artefacts.
+    commitLeftovers('Build checks ' + name);
     const who = planReviewer(plan) === 'local' ? 'local reviewer' : 'Opus';
     if (reviewOff && who === 'Opus') { outcome = `CHECKS PASS, NOT REVIEWED (review ${reviewOff})`; break; }
     let v = null;
@@ -762,23 +896,20 @@ async function doPlan(name) {
     else if (v.decision === 'needs_opus') outcome = 'NEEDS OPUS: the plan itself needs work (see the summary)';   // (or a new plan from whoever plans)
     else { why = `The ${who === 'Opus' ? 'Opus' : 'local'} reviewer looked at round ${round} and asks for these fixes:\n\n${v.fixes.map((f, i) => `${f.id ?? `F${i + 1}`}. In ${f.where}: ${f.problem}\n   Change: ${f.change}`).join('\n')}`; push(name, rec); }
   }
+  if (ran && /^Task:[ \t]*(plan|object)\b/m.test(plan)) ran = rec.filter(l => /^## Round /.test(l)).length + Number(/^Task:[ \t]*plan\b/m.test(plan));
   const local = planReviewer(plan) === 'local', opusCalls = local ? 0 : reviews;
   say(`## Outcome: ${outcome} (${mins(Date.now() - t0)} min, ${reviews} ${local ? 'local review' : 'Opus'} call${reviews === 1 ? '' : 's'})`);
   // one row per finished plan, so the models can be compared side by side
   const R = 'plans/qwen/results.md', goals = lastCheck?.goalsLine?.match(/(\d+) of (\d+)/);
   if (!existsSync(R)) writeFileSync(R, '# Qwen watcher results\n\nOne row per plan the watcher finished (written by qwen-watch.mjs). Details: plans/qwen/loop/<plan>.md.\n\n| Date | Plan | Model | Outcome | Goals | Rounds | Minutes | Opus calls |\n|---|---|---|---|---|---|---|---|\n');
-  writeFileSync(R, `${readFileSync(R, 'utf8')}| ${new Date().toISOString().slice(0, 16).replace('T', ' ')} | ${bare(name)} | ${M.name ?? planModel(plan)} | ${outcome.replace(/\s*[:(].*$/, '')} | ${goals ? `${goals[1]}/${goals[2]}` : '-'} | ${ran} | ${mins(Date.now() - t0)} | ${opusCalls} |\n`);
+  writeFileSync(R, `${readFileSync(R, 'utf8')}| ${new Date().toISOString().slice(0, 16).replace('T', ' ')} | ${bare(name)} | ${M.name ?? planModel(plan)} | ${outcome.split(/[:(\r\n]/,1)[0].replaceAll('|','/').trim()} | ${goals ? `${goals[1]}/${goals[2]}` : '-'} | ${ran} | ${mins(Date.now() - t0)} | ${opusCalls} |\n`);
   push(name, rec);
   return outcome;
 }
 function push(name, rec) {
   writeFileSync(`${LOOP}/${bare(name)}.md`, `${rec.join('\n')}\n`);
   commitLeftovers(`Qwen loop: ${name}`);
-  try { git(`push -q origin ${BRANCH}`); } catch (e) {
-    // someone pushed to the branch meanwhile (new tools, a queued plan): merge theirs, then push again
-    try { sync(); git(`push -q origin ${BRANCH}`); log('push: merged the branch\'s new commits first'); }
-    catch (e2) { log(`push failed: ${e2.stderr?.toString().trim() || e2.message}`); }
-  }
+  // Local checkpoint only. Synchronize solely between tasks.
 }
 // pull the branch; when this PC has commits it hasn't pushed yet (a failed push), merge instead of stopping for good
 function sync() {
@@ -787,23 +918,51 @@ function sync() {
 }
 
 async function pass() {
-  dropReserved();
-  if (git('status --porcelain --untracked-files=no')) { log('the repo has uncommitted changes: skipping (commit or undo them first)'); return; }
+  const active = gitArgs('rev-parse','--git-path','qwen-active.json');
+  // a marker left by a worker that is gone (window closed, PC restarted) with nothing uncommitted is cleared: the task
+  // was never finished, so it simply runs again. A live worker, or edits left behind, still stop the pass.
+  if (existsSync(active)) {
+    let m = {}; try { m = JSON.parse(readFileSync(active, 'utf8')); } catch {}
+    let alive = true; if (Number.isInteger(m.pid) && m.pid !== process.pid) { try { process.kill(m.pid, 0); } catch (e) { alive = e.code === 'EPERM'; } }
+    if (!alive && !git('status --porcelain --untracked-files=no')) { unlinkSync(active); log(`cleared a stale marker: ${m.name ?? '?'} was interrupted and will run again`); }
+    else throw Error(`Active or interrupted worker (${m.name ?? '?'}, pid ${m.pid ?? '?'}${alive ? ', still running' : ', edits left uncommitted'}). Inspect ${active} before resuming.`);
+  }
+  if (WIN) {
+    launchSpec(process.env.PI_CMD || 'pi', []);
+    launchSpec('npm', []);
+  }
+  // untracked files (a stray download, an editor's temp file) don't stop the watcher; they are named so they can be tidied
+  if (git('status --porcelain --untracked-files=no')) throw Error('the repo has uncommitted changes: skipping (commit or undo them first)');
+  const stray = git('status --porcelain').split(/\r?\n/).filter((l) => l.startsWith('??')); STRAY = stray.map((l) => l.slice(3).replace(/^"|"$/g, '')); if (stray.length) log(`untracked files (left alone): ${stray.slice(0, 5).map((l) => l.slice(3)).join(', ')}${stray.length > 5 ? ` and ${stray.length - 5} more` : ''}`);
   if (git('rev-parse --abbrev-ref HEAD') !== BRANCH) { git(`fetch origin ${BRANCH}`); git(`checkout ${BRANCH}`); }
   sync();
+  if (git('rev-list --count FETCH_HEAD..HEAD') !== '0') gitArgs('push','-q','origin',BRANCH);
   // the pull brought a new watcher: run the new one in this window instead (no Ctrl+C and restart needed)
-  if (readFileSync(SELF, 'utf8') !== SELF_TEXT) {
+  if (fingerprint() !== SELF_TEXT) {
     log('the watcher itself was updated by the pull: restarting with the new version');
     const r = spawnSync(process.execPath, process.argv.slice(1), { stdio: 'inherit' });
     process.exit(r.status ?? 0);
   }
-  // "Wait: a.md, b.md": a task runs only once those are done; "Wait: all": only when nothing else is left to run (builds
-  // a plan queues run on a later pass, so this is how a task goes after them)
-  const waitOf = (f) => (readFileSync(`${Q}/${f}`, 'utf8').match(/^Wait:\s*(.+)$/m)?.[1] ?? '').split(/[,\s]+/).filter(Boolean);
-  const open = existsSync(Q) ? readdirSync(Q).filter((f) => f.endsWith('.md') && !existsSync(`${D}/${f}`)).sort() : [];
-  const rest = open.filter((f) => !waitOf(f).includes('all'));
-  const todo = open.filter((f) => { const w = waitOf(f); return w.includes('all') ? !rest.length : w.every((x) => existsSync(`${D}/${x}`)); });
-  for (const name of todo) { log(`Qwen (${planModel(readFileSync(`${Q}/${name}`, 'utf8'))}) starts ${name}`); const o = await doPlan(name); if (o === SERVER_DOWN) return; log(`${name}: ${o}`); }
+  // No two watcher instances may own a checkout. A crashed worker leaves a visible hold.
+  const attempted = new Set();
+  while (existsSync(Q)) {
+    const rows = readdirSync(Q).filter(f => f.endsWith('.md')).map(name => {
+      const report = existsSync(`${D}/${name}`), file = `${LOOP}/${bare(name)}.md`;
+      return {name,report,text:readFileSync(`${Q}/${name}`,'utf8').replace(/^\uFEFF/,''),loop:report && existsSync(file) ? readFileSync(file,'utf8') : ''};
+    });
+    const {next,waiting} = schedule(rows);
+    if (!next) { waiting.forEach(log); return; }
+    if (attempted.has(next)) throw Error('no queue progress: ' + next);
+    attempted.add(next);
+    log('Starting ' + next);
+    const mark = gitArgs('rev-parse','--git-path','qwen-active.json');
+    writeFileSync(mark, JSON.stringify({name:next,base:git('rev-parse HEAD'),pid:process.pid}), {flag:'wx'});
+    const result = await doPlan(next);
+    unlinkSync(mark);
+    if (git('rev-list --count FETCH_HEAD..HEAD') !== '0') gitArgs('push','-q','origin',BRANCH);
+    log(next + ': ' + result);
+    if (result === SERVER_DOWN) return;
+  }
 }
 
 // --calibrate plans/qwen/calibrate.json: does the local reviewer catch what Opus caught? Each entry puts an old build's
@@ -841,12 +1000,12 @@ if (arg('--calibrate')) {
 
 // Opus runs on your Claude Code login unless ANTHROPIC_API_KEY is set, which would bill the API instead
 if (!reviewOff && process.env.ANTHROPIC_API_KEY && !has('--review-api')) reviewOff = 'off: ANTHROPIC_API_KEY is set, so Claude Code would bill the API instead of your subscription (unset it, or pass --review-api to accept)';
-if (!reviewOff) { const v = await run(CLAUDE, ['--version'], { ms: 60000 }); if (v.code !== 0) reviewOff = `off: "${CLAUDE} --version" failed (${tail(v.out, 2).trim()}): Claude Code is not installed where this window can find it (in PowerShell, \`claude --version\` should print a version; or set CLAUDE_CMD to its full path)`; else log(`Opus reviews with ${CLAUDE} ${v.out.trim()} (model ${MODEL}, ${process.env.ANTHROPIC_API_KEY ? 'API key: billed' : 'your Claude login'})`); }
+if (!reviewOff && REVIEWER !== 'local') { const v = await run(CLAUDE, ['--version'], { ms: 60000 }); if (v.code !== 0) reviewOff = `off: "${CLAUDE} --version" failed (${tail(v.out, 2).trim()}): Claude Code is not installed where this window can find it (in PowerShell, \`claude --version\` should print a version; or set CLAUDE_CMD to its full path)`; else log(`Opus reviews with ${CLAUDE} ${v.out.trim()} (model ${MODEL}, ${process.env.ANTHROPIC_API_KEY ? 'API key: billed' : 'your Claude login'})`); }
 if (reviewOff) log(`Opus review ${reviewOff}`);
 { const M = modelFor(DEFAULT_MODEL); if (M.error) { log(`can't start: ${M.error}`); process.exit(1); }
   log(`watching ${BRANCH} for plans in ${Q} with ${M.label} (pi ${M.pi}${M.repair ? `; repair rounds --thinking ${M.repair}` : ''}); a plan's "Model:" line picks another (Ctrl+C stops)`); }
 for (;;) {
-  try { await pass(); } catch (e) { log(`error: ${e.stderr?.toString().trim() || e.message}`); }
+  try { await pass(); } catch (e) { log(`error: ${e.stderr?.toString().trim() || e.message}`); if (once) process.exitCode = 1; }
   if (once) break;
   await new Promise((ok) => setTimeout(ok, every));
 }

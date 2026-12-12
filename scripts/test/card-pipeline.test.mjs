@@ -1,0 +1,267 @@
+// node --test scripts/test/card-pipeline.test.mjs (Node 22+, Git and npm). No live GPU, server or network.
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync, writeFileSync, mkdtempSync, mkdirSync, rmSync, cpSync, existsSync, chmodSync} from 'node:fs';
+import {execFileSync, spawnSync} from 'node:child_process';
+import {join, dirname} from 'node:path';
+import {tmpdir} from 'node:os';
+import {schedule,dependencyOK,validScores,taskFile,blindPatterns} from '../lib/queue-policy.mjs';
+import {goalShapes,layoutShapes,probeProblem} from '../lib/plan-shapes.mjs';
+import {goalChecker} from '../lib/goals.mjs';
+import {lintObjects} from '../lib/object-lint.mjs';
+import {planRules} from '../lib/plan-rules.mjs';
+import {launchSpec} from '../lib/launch-local.mjs';
+import {probeEvidence} from '../lib/object-review-io.mjs';
+import {installEdgeMeasure} from '../lib/inspect-page.mjs';
+
+const task = (name,text='',report=false,loop='') => ({name,text,report,loop});
+const ok='## Outcome: OBJECT DONE (round 2) (3.1 min, 0 Opus calls)\r\n';
+const wait=task('a.md','Wait: x.md\r\n'), obj=task('x.md','Task: object\r\n'), last=task('b.md','Wait: all');
+test('same pass, CRLF, then drain barrier',()=>{
+  assert.equal(schedule([wait,last,obj]).next,'x.md');
+  const done={...obj,report:true,loop:ok};
+  assert.equal(schedule([wait,last,done]).next,'a.md');
+  assert.equal(schedule([{...wait,report:true},last,done]).next,'b.md');
+});
+test('partial report, ambiguous, failed, blind or missing object cannot unlock build',()=>{
+  for(const loop of ['',ok+'unfinished',ok.replace('OBJECT DONE','NOT DONE'),ok.replace('(round 2)','(round 2) (blind broken)'),'## Outcome: APPROVED by local']) {
+    const done={...obj,report:true,loop};
+    assert.equal(schedule([wait,last,done]).next,undefined);
+    assert.equal(schedule([wait,last,done,task('z.md')]).next,'z.md');
+  }
+  assert.equal(schedule([wait]).next,undefined);
+});
+test('cycle and self-dependency do not spin',()=>{
+  assert.equal(schedule([wait,task('x.md','Wait: a.md')]).waiting.length,2);
+  assert.equal(schedule([task('x.md','Wait: x.md')]).next,undefined);
+});
+test('probe batch requires all and nonzero',()=>{
+  for(const counts of ['0 of 0','1 of 2']) assert.ok(!dependencyOK('Task: probe','## Outcome: PROBED: '+counts+' PASS'));
+  assert.ok(dependencyOK('Task: probe','## Outcome: PROBED: 2 of 2 PASS'));
+});
+test('unicode task names accepted, invalid regex diagnosed, reserved names excluded',()=>{
+  assert.ok(taskFile('012-覚える.md')); for(const n of ['con.md','../x.md','C:/file.md']) assert.ok(!taskFile(n));
+  assert.throws(()=>blindPatterns('Blind: ['));
+});
+test('one judge row per idea and bounded integer scores',()=>{
+  const ideas=[{n:1},{n:2},{n:3}], rows=ideas.map(({n})=>({idea:n,sense:2,instant:2,life:1,new:1,story:3}));
+  assert.ok(validScores(rows,ideas));
+  for(const r of [null,{},rows.slice(1),[...rows.slice(0,2),rows[0]],[...rows.slice(0,2),null]]) assert.ok(!validScores(r,ideas));
+  rows[2].sense=4; assert.ok(!validScores(rows,ideas));
+  assert.ok(planRules('no ideas',[],[]).some(r=>r.rule==='ideas'));
+});
+const q={goal:'which',probe:'Which?',choices:['a','b'],answer:'a',t:2};
+test('scalar probe time valid, broken times, ambiguous choices and empty arrays rejected',()=>{
+  assert.deepEqual(goalShapes([q]),[]);
+  for(const t of [[],[1,2,3,4,5],null,'2',[-1],[[2]]]) assert.ok(probeProblem({...q,t}));
+  assert.ok(probeProblem({...q,choices:['a','A.']}));
+  assert.ok(probeProblem({...q,accept:['b']}));
+  assert.ok(goalShapes([{goal:'prop',big:'bag',min:8,t:2}]).length);
+});
+test('151 alias and duplicate labels cannot give an unmeasured pass',()=>{
+  const g={goal:'head',offset:'head',from:'hips',component:'x',range:[0,1]};
+  assert.ok(goalShapes([g]).length);
+  assert.deepEqual(goalShapes([{goal:'head',offset:'head',from:'hips',x:[0,1]}]),[]);
+  assert.ok(goalShapes([q,q]).length);
+});
+test('type-specific dimensions, ranges, direction and nested arrays',()=>{
+  for(const g of [{strokes:'tool',len:2},{offset:'x',from:'a',x:[]},{touches:'x'},{moves:'x',dir:'north'},{clear:'x',except:'fist'},{big:'x',min:8,sees:'x'}])
+    assert.ok(goalShapes([{goal:'g',...g}]).length);
+  assert.deepEqual(goalShapes([{goal:'rain',spread:'rain',x:0.3}]),[]);
+  for(const a of [{clips:[]},{hands:3},{keys:[]},{worn:{by:'a',t:[1,2]}},{box:[]},{bows:[null]},{looks:{}},{model:1},{pivot:'left'}])
+    assert.ok(layoutShapes({things:[{name:'人',...a}]}).length,JSON.stringify(a));
+});
+test('minimum visible area is measured before rounding and records worst time',()=>{
+  const c=goalChecker([{goal:'size',big:'bag',min:8}]);
+  for(const [dt,seenPx] of [[0,90],[1,80]]) c.note({hidden:[{watch:'bag',area:9,seenPx,glyphPx:1000}]},dt);
+  assert.match(c.lines(()=>'',1).join(' '),/minimum at t\+1.*80\/1000/);
+  c.note({hidden:[{watch:'bag',area:8,seenPx:79,glyphPx:1000}]},2);
+  assert.equal(c.failed(),1);
+});
+test('count without an explicit bound needs at least one match',()=>{
+  const c=goalChecker([{goal:'flock',count:'bird',near:[0,0,0]}]);
+  c.note({items:[]},0);assert.equal(c.failed(),1);
+});
+test('bad object text and nested probes are lint findings',()=>{
+  for(const bad of [{details:1},{probes:[null]},{mustHave:[1,2,3]},{library:'false'}]) {
+    const o={library:false,name:'toy',what:'a toy made from a big round box',tell:'round face',mustHave:['one box','two discs','one bar'],...bad};
+    assert.ok(lintObjects([o],{things:[]}).some(x=>x.level==='error'));
+  }
+});
+test('picture evidence needs all labels and completed votes',()=>{
+  const run={code:0,out:'## Picture questions: 1 of 1 PASS\n  PASS which: all choices'};
+  assert.equal(probeEvidence(run,[q]),null);
+  for(const r of [{...run,code:1},{...run,timedOut:true},{...run,out:run.out.replace('which','other')}]) assert.ok(probeEvidence(r,[q]));
+});
+test('Windows JS paths and arguments with spaces stay separate',()=>{
+  const args=['--session-dir','path a/漢','@task file'];
+  const file='C:\\User Files\\cli.js';
+  assert.deepEqual(launchSpec('pi',args,true,{PI_JS:file}),[process.execPath,[file,...args]]);
+  assert.deepEqual(launchSpec('node.exe',args,true,{}),['node.exe',args]);
+});
+test('synthetic edge statistics ignore image borders and missing alpha',()=>{
+  installEdgeMeasure(); const buf=Buffer.alloc(4*100,255), mask=Buffer.alloc(100);
+  for(let i=0;i<100;i++) if(i%10>=2 && i%10<8 && i>=20 && i<80) {mask[i]=1;buf[i*4]=0;}
+  assert.deepEqual(globalThis.jpEdge(mask,buf,10),{median:255,pairs:24});
+  buf.fill(255); assert.equal(globalThis.jpEdge(mask,buf,10).median,0);
+  buf.fill(0); assert.equal(globalThis.jpEdge(mask,buf,10),null);
+  delete globalThis.jpEdge;
+});
+test('pi hook blocks a named sibling before a read or shell tool',async()=>{
+  const source=readFileSync('scripts/pi/jp-tools.ts','utf8');
+  const extension=(await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'))).default;
+  let hook;
+  process.env.JP_BLIND='["objects/other"]';
+  try {extension({registerTool(){},on(name,fn){if(name==='tool_call')hook=fn;}});} finally {delete process.env.JP_BLIND;}
+  assert.ok(hook({input:{path:'objects\\OTHER.js'}}).block);
+  assert.ok(hook({input:{command:'cat objects/other.js'}}).block);
+  assert.equal(hook({input:{path:'objects/own.js'}}),undefined);
+});
+function temp(t) {
+  const root=mkdtempSync(join(tmpdir(),'jp test '));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  return root;
+}
+test('invalid JSON, wrong root and bad probes fail before Chromium',t=>{
+  const file=join(temp(t),'bad.json');
+  for (const v of ['{','{}','null','[null]']) {
+    writeFileSync(file,v);
+    for(const name of ['seat','motion','inspect','probe']){
+      const r=spawnSync(process.execPath,['scripts/'+name+'.mjs','demo',name==='probe'?'--probes':'--goals',file],{encoding:'utf8'});
+      assert.equal(r.status,2,r.stderr);assert.match(r.stdout+r.stderr,/SHAPE/);
+    }
+  }
+});
+test('lint catches disjoint windows and malformed optional objects',t=>{
+  const dir=temp(t), plan=join(dir,'plan.md');
+  const write=(n,v)=>writeFileSync(join(dir,n+'.json'),JSON.stringify(v));
+  writeFileSync(plan,'Card: demo\r\n');write('layout',{type:'blockout',loop:8,things:[{name:'desk',object:'desk',at:[1,0,0]}]});
+  write('goals',[{goal:'size',big:'desk',min:8,t:[1,2]},{goal:'seen',sees:'desk',min:60,t:[2,3]}]);
+  for(const value of [[{name:'desk',library:true}],null]) {
+    write('objects',value);
+    const r=spawnSync(process.execPath,['scripts/plan-lint.mjs',plan],{encoding:'utf8'});
+    assert.equal(r.status,1); assert.match(r.stdout,value?/together for 0.5/:/not a list/);
+  }
+});
+
+// Full --once watcher with isolated Git origin. Replace the GPU, renderers and pi with
+// deterministic fixtures. Keep real scheduling, child processes, git, guards and evidence parsing.
+function worker(t,mode='ok') {
+  const root=temp(t), cwd=join(root,'repo'), remote=join(root,'origin.git');
+  mkdirSync(cwd);
+  const file=p=>join(cwd,p);
+  const write=(p,data)=>{mkdirSync(dirname(file(p)),{recursive:true});writeFileSync(file(p),data);};
+  const read=p=>readFileSync(file(p),'utf8');
+  const git=(...args)=>execFileSync('git',args,{cwd,encoding:'utf8',stdio:'pipe'});
+  git('init','-q','--bare',remote);git('init','-q','-b','worker');
+  git('config','user.name','Test');git('config','user.email','test@example.invalid');
+  git('config','commit.gpgsign','false');git('config','core.autocrlf','false');
+  git('remote','add','origin',remote);
+  cpSync('scripts',file('scripts'),{recursive:true,filter:p=>!p.includes('node_modules')});
+  write('.gitignore','.cache/\n');
+  write('package.json',JSON.stringify({scripts:{test:'node -e "process.exit(0)"'}}));
+  write('src/effects/pieces/objects/index.js','export const OBJECTS = {};\n');
+  write('src/effects/pieces/objects/library.json','{}');
+  write('content/cards/demo.json','{"effect":{}}');
+  write('plans/qwen/queue/a.md','Task: plan\r\nCard: demo\r\nModel: basalt\r\nBuild model: basalt-mix\r\nBuild: b.md\r\nOut: p/plan.md, p/layout.json, p/goals.json, p/objects.json\r\n');
+  const fake=file('fixture.mjs');
+  write('fixture.mjs',`#!/usr/bin/env node
+import fs from 'node:fs';
+const log=x=>fs.appendFileSync('.cache/calls',x+'\\n');
+const p=fs.readFileSync(process.argv.find(x=>x.startsWith('@')).slice(1),'utf8');
+if(p.includes('you are the planner')) {
+ log('plan');
+ if(process.env.MODE==='offline'){console.log('ECONNREFUSED');process.exit(1);}
+ fs.mkdirSync('p',{recursive:true});
+ fs.writeFileSync('p/plan.md','Card: demo\\nReviewer: opus\\nModel: bogus\\n');
+ fs.writeFileSync('p/layout.json','{"type":"blockout","things":[{"name":"crate","object":"crate","box":[1,1,1]}]}');
+ fs.writeFileSync('p/goals.json',JSON.stringify([${JSON.stringify(q)}]));
+ fs.writeFileSync('p/objects.json','[{"name":"crate","size":[1,1,1],"what":"A crate","probes":[{"goal":"which","probe":"Which?","choices":["a","b"],"answer":"a"}]}]');
+} else if(p.includes('You make ONE object') || p.includes('Next round of the object')) {
+ log('object');fs.writeFileSync('src/effects/pieces/objects/crate.js','// made');
+ fs.writeFileSync('scripts/lib/plan-shapes.mjs','// model edit');
+} else if(p.includes('You are the reviewer')) {
+ log('review'); console.log('{"decision":"approve","summary":"Scene reads.","fixes":[]}');
+} else {log('build');}
+`);
+  chmodSync(fake,0o755);
+  const emit=(name,line)=>write('scripts/'+name+'.mjs','console.log('+JSON.stringify(line)+');');
+  emit('plan-lint','plan-lint: 0 errors, 0 warnings');
+  write('scripts/plan-check.mjs',`if(process.argv.includes('--require-objects')){
+    (await import('node:fs')).appendFileSync('.cache/calls','replay\\n');
+    if(process.env.MODE==='small'){console.log('  FAIL real crate too small');process.exit(1);}
+  } console.log('## Goals the layout can check: 1 of 1 PASS');`);
+  write('scripts/object-verify.mjs',`if(!process.argv.includes('--lint') && process.env.MODE==='failed'){
+    console.log('FIX plain: broken');process.exit(1);
+  } console.log('VERIFY COMPLETE: done');`);
+  emit('describe-object','## Describe it: PASS');
+  emit('inspect','## Goals: 0 of 0 PASS');
+  emit('motion','## Motion goals: 1 of 1 PASS\n  PASS moves smoothly: ok');
+  emit('scene-lint','## Code check: 0 errors');
+  emit('qtool','restored');
+  write('scripts/probe.mjs',`if(process.argv.includes('--goals') && process.env.MODE==='drop'){
+    console.log('ERROR: the model server is not answering');process.exit(2);
+  } console.log('## Picture questions: 1 of 1 PASS\\n  PASS which: a');`);
+  git('add','.');git('commit','-qm','fixture');git('push','-qu','origin','worker');
+  const run=()=>spawnSync(process.execPath,['scripts/qwen-watch.mjs','--once','--no-review','--reviewer','local','--model','basalt'],{
+    cwd,timeout:45000,encoding:'utf8',env:{...process.env,PI_ARGS:'',PI_CMD:fake,PI_JS:fake,MODE:mode,QWEN_BRANCH:'worker',QWEN_PLAN_ONE_ROUND:'1',npm_config_offline:'true'}});
+  return {run,read,write,git,has:p=>existsSync(file(p))};
+}
+for(const [mode,expected] of [['ok','plan object replay build review'],['failed','plan object object object'],['small','plan object replay'],['drop','plan object replay build'],['offline','plan']]) {
+  test('watcher fixture '+mode,t=>{
+    const w=worker(t,mode), r=w.run(), output=r.stdout+r.stderr;
+    assert.equal(r.status,0,output);
+    assert.equal(w.read('.cache/calls').trim().split(/\r?\n/).join(' '),expected,output);
+    assert.equal(w.git('status','--porcelain'),'',output);
+    assert.ok(!w.has('.git/qwen-active.json'));
+    if(mode==='offline'){assert.ok(!w.has('plans/qwen/done/a.md'));return;}
+    assert.ok(w.read('scripts/lib/plan-shapes.mjs').includes('goalShapes'));
+    assert.match(w.read('plans/qwen/queue/b.md'),/Model: basalt-mix/);
+    assert.match(w.read('plans/qwen/queue/b.md'),/Reviewer: local/);
+    if(mode==='failed'){
+      assert.ok(!w.has('plans/qwen/done/b.md'));
+      assert.doesNotMatch(w.read('src/effects/pieces/objects/index.js'),/crate/);
+      assert.match(output,/failed or unverified/);
+      assert.equal(w.run().status,0);
+      assert.equal(w.read('.cache/calls').trim().split(/\r?\n/).length,4);
+    }else{
+      const loop=w.read('plans/qwen/loop/b.md');
+      assert.match(loop,mode==='ok'?/## Outcome: APPROVED by local/:/## Outcome: NOT DONE/);
+      if(mode==='drop') assert.match(loop,/server interrupted/);
+    }
+  });
+}
+test('pre-existing untracked changes and interrupted checkout stay untouched',t=>{
+  const w=worker(t);
+  w.write('notes.txt','keep');assert.match(w.run().stdout,/untracked files \(left alone\): notes\.txt/);
+  assert.ok(!/notes\.txt/.test(w.git('ls-files')));
+  assert.equal(w.read('notes.txt'),'keep');
+  w.write('.git/qwen-active.json','{}');const r=w.run();assert.equal(r.status,1);
+  assert.match(r.stdout,/interrupted worker/);
+});
+
+test('a marker from a worker that is gone, with nothing uncommitted, is cleared and the task runs again',t=>{
+  const w=worker(t);
+  w.write('.git/qwen-active.json',JSON.stringify({name:'x.md',pid:2147483000}));
+  assert.match(w.run().stdout,/cleared a stale marker: x\.md/);
+  assert.ok(!w.has('.git/qwen-active.json'));
+});
+
+test('137 can use a temporary kit proxy and 147 must measure its moving monkey',async()=>{
+  assert.deepEqual(layoutShapes({things:[{name:'hat',object:'straw-hat',make:'return placeholder',box:[1,1,1]}]}),[]);
+  const {lint}=await import('../lib/plan-lint.mjs');
+  const layout={loop:8,things:[{model:'monkey',keys:[[0,0,0,0],[4,0,1,0],[8,0,0,0]]},{name:'tree',cyl:[0.1,1]}]};
+  const g=[{goal:'climb',moves:'monkey',min:0.25,t:[1,3]},{goal:'tree',big:'tree',min:12}];
+  const missed=()=>lint('tree',g,layout).some(x=>x.rule==='actor-shows');
+  assert.ok(missed());
+  g.push({goal:'animal',big:'monkey',min:8},{goal:'seen',visible:'monkey',min:70});
+  assert.ok(!missed());
+});
+
+test('final inspection stays on the shipped scene and keeps its scan', async()=>{
+  const {inspectArgs} = await import('../lib/queue-policy.mjs');
+  assert.deepEqual(inspectArgs('Inspect: --loop 8.4 --times 1,2 --strict\r\nCard: x'),['--loop','8.4','--times','1,2','--strict']);
+  assert.deepEqual(inspectArgs('Inspect:\r\nCard: y'),[]);
+  for (const arg of ['--scan 0','--scan 2','--loop -1','--recipe layout.json','--out somewhere','--loop 8 --loop 1','--times 1,'])
+    assert.throws(()=>inspectArgs('Inspect: '+arg));
+});

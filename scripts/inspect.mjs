@@ -1,3 +1,4 @@
+import { checkedGoals } from './lib/input-json.mjs';
 // A card's scene checked for the faults a picture hides: things floating above or sunk into what they stand on, people
 // hidden behind each other from the learner's seat, hands that miss what they should touch. Measures first (numbers, in
 // u = the kanji's height), then takes close-up pictures on numbered sheets: faults.jpg (each fault once, at its worst
@@ -14,16 +15,14 @@
 //   exit code 1 when one fails. --quick: numbers only, no pictures (about half the time: for the rounds in between).
 import { mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
 import { launch, serve, watchPage } from './lib/browser.mjs';
-import { measure, aim } from './lib/inspect-page.mjs';
+import { measure, aim, installEdgeMeasure } from './lib/inspect-page.mjs';
 import { goalChecker } from './lib/goals.mjs';
-import { goalShapes, shapeText } from './lib/plan-shapes.mjs';
 
 const T0 = Date.now(), arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
 const id = process.argv[2], look = arg('--look'), OUT = arg('--out', `.cache/inspect/${id}`), recipe = arg('--recipe') ? readFileSync(arg('--recipe'), 'utf8') : null;
 const times = look ? [Number(arg('--t', '1.5'))] : arg('--times', '1,2.5').split(',').map(Number), scan = Number(arg('--scan', '0.5'));
 let LOOP = Number(arg('--loop', '7'));
-const goalList = arg('--goals') ? JSON.parse(readFileSync(arg('--goals'), 'utf8')) : [], goals = arg('--goals') ? goalChecker(goalList) : null, quick = process.argv.includes('--quick');
-if (arg('--goals')) { const bad = goalShapes(JSON.parse(readFileSync(arg('--goals'), 'utf8')), 99); if (bad.length) { console.log(shapeText(bad, arg('--goals'))); console.log('stopped before measuring: fix the goals file\'s shapes, then rerun'); process.exit(2); } }
+const goalList = checkedGoals(arg('--goals')), goals = arg('--goals') ? goalChecker(goalList) : null, quick = process.argv.includes('--quick');
 const watch = goals?.watch() ?? [];   // props the goals measure from the learner's seat (visible, big, faces)
 const VIEWS = { front: [0, 0.05], right: [90, 0.1], left: [-90, 0.1], back: [180, 0.1], top: [0, 1.45], low: [0, -0.25], 'front-right': [40, 0.3], 'front-left': [-40, 0.3] };
 if (!id) { console.log('usage: node scripts/inspect.mjs <card id> [--times 1,2.5] [--scan 0.5] [--people] [--strict] [--recipe try.json] [--out dir] | --look T3 [--from right] [--t 1.5] [--zoom 2]'); process.exit(1); }
@@ -34,9 +33,14 @@ await page.goto(`${BASE}?preview=1&cards=${id}&card=${id}&t=0${recipe ? `&recipe
 await page.waitForFunction((i) => window.__app?.ready === true && window.__app.info().player?.id === i, id, { timeout: 90000 })
   .catch((e) => { console.log(why(`card ${id} never got ready at ${BASE}: ${e.message}`)); process.exit(1); });
 await page.addStyleTag({ content: '#ui, #footer { display: none !important; } #cap { position: fixed; left: 8px; top: 6px; font: 18px monospace; color: #fff; background: #000b; padding: 2px 6px; z-index: 9 }' });
+const edges = new Map();
+if (process.env.QWEN_EDGE === '1') await page.evaluate(installEdgeMeasure);
 const end = await page.evaluate(() => window.__app.info().player.strokesEnd);
 // the scene's own loop (what it passes to acts()), unless --loop says otherwise
 if (!arg('--loop')) LOOP = await page.evaluate((t) => { window.__app.seek(t); return window.__app.app.kit.scene.getObjectByName('vignette')?.userData.inspect?.loop; }, end + 0.1) || LOOP;
+if (!times.every(Number.isFinite) || !Number.isFinite(scan) || scan < 0 || !Number.isFinite(LOOP) || LOOP <= 0 || (scan && LOOP / scan > 100000)) {
+  console.error('SHAPE inspect: check times, scan and loop'); process.exit(2);
+}
 // the learner's seat: where the app's camera starts
 const seat = await page.evaluate(() => { const { kit } = window.__app.app; return { pos: kit.camera.position.toArray(), target: kit.controls.target.toArray() }; });
 mkdirSync(OUT, { recursive: true });
@@ -90,11 +94,20 @@ if (look) {
     for (let dt = 0; dt < LOOP - 1e-9; dt += scan) at.push(Math.round(dt * 100) / 100);
     // a goal whose time falls between two scan moments gets its own moment (its middle), so it is never left unmeasured
     for (const g of goalList) if (Array.isArray(g.t) && g.t.length === 2 && g.probe == null && !at.some((x) => x >= g.t[0] && x <= g.t[1])) at.push(Math.round((g.t[0] + g.t[1]) * 50) / 100);
+    // At the payoff, match seat's start, midpoint and end for size as well.
+    for (const g of goalList) if (g.big && g.t) {
+      for (const dt of [g.t[0],(g.t[0]+g.t[1])/2,g.t[1]]) if (!at.some(t => Math.abs(t-dt)<1e-6)) at.push(dt);
+    }
     at.sort((a, b) => a - b);
     for (const dt of at) {
       const m = await page.evaluate(measure, { t: end + dt, cam: seat, watch });
       if (m.error) { console.log(m.error); process.exit(1); }
       note(m, dt); goals?.note(m, dt);
+      for (const h of m.hidden ?? []) if (h.edge) {
+        const name = h.watch ?? m.items.find(x => x.id === h.id)?.name;
+        if (name && (!edges.has(name) || h.edge.median < edges.get(name).median))
+          edges.set(name, {...h.edge,dt});
+      }
     }
     lines.push(`## The whole loop, every ${scan} s from t+0 to t+${at.at(-1)} (numbers only; the T ids differ from moment to moment)`, '');
     if (!seen.size) lines.push('  no measured faults at any moment');
@@ -179,6 +192,7 @@ if (look) {
   if (!people.length) lines.push('  (no people close-ups: no fault names a person or animal; --people adds them)');
   lines.push('', `For a closer look at anything: node scripts/inspect.mjs ${id} --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]`);
   found = seen.size;
+  for (const [name,e] of edges) lines.push(`ADVISORY edge ${name}: minimum median channel gap ${e.median}/255 at t+${e.dt} (${e.pairs} pairs)`);
   if (goals) lines.unshift(...goals.lines(spans, scan || 0.5));
   writeFileSync(`${OUT}/report.txt`, `# Inspection of card ${id}\n\n${lines.join('\n')}\n`);
   console.log(`# Inspection of card ${id}\n\n${lines.join('\n')}\n\n(report saved in ${OUT}/report.txt; done in ${Math.round((Date.now() - T0) / 1000)} s)`);

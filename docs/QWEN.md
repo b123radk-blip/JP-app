@@ -152,3 +152,13 @@ before any building. Task 135 calibrates it on 6 briefs that went wrong and 6 th
 **Plan on one model, build on another:** a plan task's `Build model: basalt-low` line makes the build it queues and
 that build's object tasks run on that model key (the planning itself uses `Model:`). Object tasks take `Blind:` too
 (regexes of files the task must not open, e.g. an A/B twin); the outcome then says "blind broken".
+
+**Astra pipeline review (2026-12-12, plans/../qwen-loop/pipeline-review/RESPONSE.md in project files):** a build waits for
+its objects' real outcome (a NOT DONE object holds only that card); the queue is rescanned after every task, so new
+builds and objects run in the same pass; new objects are re-measured in the layout before the build (`Recheck`,
+`plan-check --require-objects`); goal shapes are stricter (one goal type each, unique labels, offset needs an axis
+range); judge and picture evidence must be complete; child processes start without a shell (Windows: set `PI_JS` to
+pi's cli.js if the watcher says it can't find pi); blind tasks are blocked by a pi tool-call hook; an active-task
+marker (`.git/qwen-active.json`) is cleared by itself when its worker is gone and nothing is uncommitted; untracked
+files no longer stop the watcher and are never swept into a task commit. Optional contrast diagnostic: `QWEN_EDGE=1`.
+Tests: `scripts/test/card-pipeline.test.mjs` (part of npm test).

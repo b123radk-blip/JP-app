@@ -1,3 +1,4 @@
+import { readJSON } from './lib/input-json.mjs';
 // A plan checked before any builder starts: its layout (rough shapes and the real models, vignettes/blockout.js) measured
 // against its goals, so numbers that can't work (a gap narrower than the man, a door lower than the girl, a hand that
 // can't reach the jug, a cake top seen from below) show up while they are still cheap to change. For Opus, per plan.
@@ -11,7 +12,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 // a child script, run alongside the others (each opens its own browser): { status, stdout, stderr } like spawnSync
-const child = (args) => new Promise((ok) => { const c = spawn('node', args), o = [], e = []; c.stdout.on('data', (d) => o.push(d)); c.stderr.on('data', (d) => e.push(d)); c.on('close', (status) => ok({ status, stdout: Buffer.concat(o).toString('utf8'), stderr: Buffer.concat(e).toString('utf8') })); });
+const child = (args) => new Promise((ok) => { const c = spawn(process.execPath, args), o = [], e = []; c.on('error', err => e.push(Buffer.from(err.message))); c.stdout.on('data', (d) => o.push(d)); c.stderr.on('data', (d) => e.push(d)); c.on('close', (status) => ok({ status, stdout: Buffer.concat(o).toString('utf8'), stderr: Buffer.concat(e).toString('utf8') })); });
 import { launch, serve, watchPage } from './lib/browser.mjs';
 import { goalShapes, layoutShapes, shapeText } from './lib/plan-shapes.mjs';
 
@@ -20,14 +21,17 @@ const [id, file] = process.argv.slice(2);
 if (!id || !file || file.startsWith('--')) { console.log('usage: node scripts/plan-check.mjs <card id> <layout.json> [--goals g.json] [--loop 7] [--times 1,3,5] [--out dir]'); process.exit(1); }
 const OUT = arg('--out', `.cache/plan-check/${id}`), goalsFile = arg('--goals'), times = arg('--times', '1,3,5');
 mkdirSync(OUT, { recursive: true });
-const raw = JSON.parse(readFileSync(file, 'utf8')), card = JSON.parse(readFileSync(`content/cards/${id}.json`, 'utf8'));
-const effect = raw.type === 'blockout' ? { ...(typeof card.effect === 'object' ? card.effect : {}), emblem: null, motion: 'none', vignette: raw } : raw;
-if (effect.vignette?.type !== 'blockout') { console.log(`${file}: its scene is not a blockout (vignette.type "blockout")`); process.exit(1); }
+const raw = readJSON(file), card = readJSON(`content/cards/${id}.json`);
+const effect = raw?.type === 'blockout' ? { ...(typeof card.effect === 'object' ? card.effect : {}), emblem: null, motion: 'none', vignette: raw } : raw;
+if (effect?.vignette?.type !== 'blockout') { console.log(`${file}: its scene is not a blockout (vignette.type "blockout")`); process.exit(1); }
 const LOOP = arg('--loop', String(effect.vignette.loop ?? 7)), things = effect.vignette.things ?? [];
 { // wrong shapes crash the checks deep inside: say so here, plainly, and stop
-  let gl = []; if (goalsFile) { try { gl = JSON.parse(readFileSync(goalsFile, 'utf8')); } catch (e) { console.log(`SHAPE ${goalsFile}: not JSON: ${e.message}`); process.exit(2); } }
+  let gl = []; if (goalsFile) { try { gl = readJSON(goalsFile); } catch (e) { console.log(`SHAPE ${goalsFile}: not JSON: ${e.message}`); process.exit(2); } }
   const bad = [...layoutShapes(effect.vignette).map((p) => ({ ...p, f: file })), ...goalShapes(gl, +LOOP).map((p) => ({ ...p, f: goalsFile }))];
   if (bad.length) { console.log(bad.map((p) => shapeText([p], p.f)).join('\n')); console.log(`plan-check stopped before measuring: ${bad.length} shape problem${bad.length > 1 ? 's' : ''} in the files (fix them, then rerun)`); process.exit(2); }
+}
+if (!(+LOOP > 0 && +LOOP <= 99) || !times.split(',').every(x => x.trim() && Number.isFinite(+x))) {
+  console.log('SHAPE invalid loop or moments'); process.exit(2);
 }
 const recipeFile = `${OUT}/layout-effect.json`;
 writeFileSync(recipeFile, JSON.stringify(effect));
@@ -63,6 +67,7 @@ const sizes = await page.evaluate(async () => {
       for (let s = 0; s <= 3; s += 0.1) { a.pose(c, s); const b = box(); lo = Math.min(lo, b.min.y - foot); hi = Math.max(hi, b.min.y - foot); wide = Math.max(wide, b.max.z - b.min.z); }
       return `${c}: soles ${r(lo)} to ${r(hi)} above the ground, up to ${r(wide)} deep facing you`;
     });
+    a.pose('Idle', 0); box();
     g.rotation.y = keep; if (keepR) hd.rotation.copy(keepR); a.group.visible = keepV;
     const s = (b) => b.getSize(V()).toArray().map(r).join(' x ');
     rows.push(`  ${th.model} (h ${th.h ?? 'ADULT'}): facing you ${s(front)} (w x h x d); sideways ${s(side)}; hips ${h('Hips')}, chest ${h('Torso')}, shoulders ${h('UpperArmR')}, head bone ${h('Head')}, top ${r(front.max.y - foot)}; arm ${arm ? r(arm) : '?'} (hand reaches up to about ${arm && at('UpperArmR') ? r(at('UpperArmR').y - foot + arm) : '?'})`, ...clips.map((c) => `      ${c}`));
@@ -80,9 +85,15 @@ const sizes = await page.evaluate(async () => {
     reach.push(`  ${th.model} ${side === 'R' ? 'right' : 'left'} hand -> ${typeof hd.to === 'string' ? hd.to : `[${hd.to.join(', ')}]`} (t ${hd.t ? hd.t.join('-') : 'always'}, at t+${Math.round(mid * 100) / 100}): ${r(far)}u from the shoulder, arm ${r(arm)}u; ${verdict}`);
   }
   window.__app.seek(end);
-  return { rows, reach };
+  return { rows, reach, resolved: list.filter(x => x.resolved).map(x => x.th.object) };
 });
 await browser.close(); server?.close();
+if (process.argv.includes('--require-objects')) {
+  const expected = things.filter(t => t.object).map(t => t.object);
+  if (!expected.length || JSON.stringify(expected) !== JSON.stringify(sizes.resolved)) {
+    console.log('FAIL missing registered object, refusing a placeholder replay'); process.exit(2);
+  }
+}
 out.push('## The models (sizes in u; a gap or door must be bigger than the size it lets through)', '', ...(sizes.rows.length ? sizes.rows : ['  (no models in the layout)']), '');
 if (sizes.reach.length) out.push('## The reaches (in the middle of each window: a hand reaches about its arm\'s length from the shoulder)', '', ...sizes.reach, '');
 
@@ -93,7 +104,7 @@ const names = things.flatMap((t) => [t.name, t.model, ...madeNames(t.make)].filt
 // inspect, motion, seat and the learner's view run at the same time (about the slowest one instead of their sum)
 const MOTION = (g) => g.moves != null || g.turns != null || g.still != null || g.tilt != null || g.strokes != null || g.in != null || g.looks != null;
 const SEAT = (g) => g.sees != null || g.apart != null || g.spread != null || g.under != null || g.touches != null;
-const goalsList = goalsFile ? JSON.parse(readFileSync(goalsFile, 'utf8')) : [];
+const goalsList = goalsFile ? readJSON(goalsFile) : [];
 writeFileSync(`${OUT}/look-recipes.json`, JSON.stringify({ [`${id}~plan`]: effect }));
 const [ins, moRun, seRun, lk] = await Promise.all([
   child(['scripts/inspect.mjs', id, '--recipe', recipeFile, '--scan', '0.25', '--loop', LOOP, '--times', times, '--quick', '--out', `${OUT}/inspect`, ...(goalsFile ? ['--goals', goalsFile] : [])]),
@@ -109,8 +120,10 @@ if (goalsFile) {
   const mo = moRun, se = seRun;
   const lineOf = (g) => {
     const report = MOTION(g) ? mo.stdout : SEAT(g) ? se?.stdout : ins.stdout;
-    return (report ?? '').split('\n').find(l => /^ {2}(PASS|FAIL) /.test(l) &&
-      (l.slice(7).startsWith(`${g.goal}:`) || l.slice(7).startsWith(`${g.goal} (t+`)));
+    const suffix = g.t ? ' (t+' + g.t[0] + ' to t+' + g.t[1] + ')' : '';
+    const prefix = g.goal + suffix + ': ';
+    const hits = (report ?? '').split('\n').filter(l => /^  (PASS|FAIL) /.test(l) && l.slice(7).startsWith(prefix));
+    return hits.length === 1 ? hits[0] : undefined;
   };
   const refs = (g) => [g.point, g.near, g.offset, g.from, g.visible, g.big, g.faces, g.rests, g.on, g.fits, g.clear, g.count, g.moves, g.turns, g.still, g.tilt, g.strokes, g.in, g.of, g.sees, g.touches, g.by, g.looks, g.at, ...[g.apart ?? []].flat()]
     .filter((x) => typeof x === 'string' && !['kanji', 'ground'].includes(x.toLowerCase())).map((x) => x.toLowerCase().split(' ')[0]);
@@ -120,19 +133,21 @@ if (goalsFile) {
     if (missing(g).length) { later++; return `  BUILD ${g.goal}: names something the blockout doesn't have (${missing(g).join(', ')}); checked once built`; }
     if (g.probe != null) { later++; return `  BUILD ${g.goal ?? g.probe}: a picture question (scripts/probe.mjs), asked once built`; }
     const l = lineOf(g);
-    if (!l && MOTION(g)) { fail++; return `  FAIL ${g.goal}: no motion result for a declared target; check its name and rerun motion.mjs with the goals file`; }
-    if (!l) { later++; return `  BUILD ${g.goal}: no measurement on the layout (${MOTION(g) ? 'motion' : SEAT(g) ? 'seat' : 'inspect'} check gave no line); checked once built`; }
+    if (!l) { fail++; return `  FAIL ${g.goal}: no evaluator result for a declared target; check its name and rerun motion.mjs with the goals file`; }
     if (l.startsWith('  PASS')) pass++; else fail++;
     return l;
   });
   // the motion check's own rules on the layout (no snaps, nothing slides by itself, the body works, tools come back)
-  const auto = (mo.stdout ?? '').split('\n').filter((l) => /^ {2}(PASS|FAIL) /.test(l) && !goals.some((g) => l.slice(7).startsWith(`${g.goal}`)));
+  const declared = new Set(goals.filter(MOTION).map(lineOf));
+  const auto = (mo.stdout ?? '').split('\n').filter(l => /^ {2}(PASS|FAIL) /.test(l) && !declared.has(l));
   for (const l of auto) if (l.startsWith('  PASS')) pass++; else fail++;
   out.push(`## Goals the layout can check: ${pass} of ${pass + fail} PASS${later ? ` (${later} more only once built)` : ''}`, '', ...rows, ...auto, '');
+  if (fail) process.exitCode = 1;
   const snaps = (mo.stdout ?? '').split('\n').filter((l) => /^ {2}- t\+.*in one frame/.test(l));
   if (snaps.length) out.push('## Snaps in the layout (a part that jumps in one frame: fix the keys or reaches)', '', ...snaps, '');
   if (mo.status && !/## Motion goals/.test(mo.stdout ?? '')) out.push('motion.mjs failed on the layout:', (mo.stdout ?? '').slice(-1500), (mo.stderr ?? '').slice(-1500));
 }
+out.push(...lines.filter(l => /^ADVISORY edge /.test(l)));
 const loopAt = lines.findIndex((l) => l.startsWith('## The whole loop'));
 if (loopAt >= 0) out.push('## Faults measured over the whole loop', '', ...lines.slice(loopAt + 2, lines.findIndex((l, i) => i > loopAt + 1 && l === '')), '');
 if (ins.status && !report.includes('## Goals')) out.push('inspect.mjs failed:', report.slice(-2000), ins.stderr?.slice(-2000) ?? '');
@@ -148,6 +163,7 @@ const required = [[ins, goalsFile ? /^## Goals:/m : /\S/, 'inspect'],
   ...(seRun ? [[seRun, /^## Seat goals:/m, 'seat']] : [])];
 for (const [run, summary, name] of required) {
   if (![0, 1].includes(run.status) || !summary.test(run.stdout ?? '')) {
+    console.log((run.stderr ?? '').slice(-1500));
     console.log(`  FAIL ${name} did not finish: inspect ${OUT}/report.txt, fix the input or process, then rerun plan-check`);
     process.exitCode = 2;
   }

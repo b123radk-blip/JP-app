@@ -263,18 +263,29 @@ export async function measure({ t, cam, watch = [] }) {
     const bodyNames = new Set(actors.map((x) => x.name.toLowerCase()));
     // (the most specific name first: it owns its meshes, so 'cakeB' and 'cake' can both be watched)
     for (const [w, shownName] of watch.map((n) => [String(n).toLowerCase(), n]).sort((a, b) => b[0].length - a[0].length).filter(([n]) => n !== 'kanji' && ![...bodyNames].some((b) => b === n || b.includes(n)))) {
-      const objs = []; holder.traverse((o) => { if (o !== holder && o.name && o.name.toLowerCase().includes(w) && shown(o) && !objs.some((p) => { for (let q = o.parent; q; q = q.parent) if (q === p) return true; return false; })) objs.push(o); });
+      const objs = []; holder.traverse((o) => { if (o !== holder && (o.name || o.userData.model) && String(o.name || o.userData.model).toLowerCase().includes(w) && shown(o) && !objs.some((p) => { for (let q = o.parent; q; q = q.parent) if (q === p) return true; return false; })) objs.push(o); });
+      const exact = objs.filter(o => [o.name,o.userData.model].some(n => n && n.toLowerCase() === w));
+      if (exact.length) objs.splice(0,objs.length,...exact);
       if (objs.length) { const members = new Set(); objs.forEach((o) => o.traverse((m) => members.add(m))); actors.push({ watch: w, shown: shownName, id: `watch ${w}`, o: { traverse: (f) => objs.forEach((o) => o.traverse(f)) }, objs, members }); }
     }
     const glyph = kit.scene.getObjectByName('glyph'), meaning = kit.scene.getObjectByName('meaning'), K = actors.length, L = K + 1;
-    const flat = (i) => new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(i < 0 ? 0 : (i + 1) * 12 / 255, i < 0 ? 0 : 1, i < 0 ? 1 : 0, THREE.LinearSRGBColorSpace), toneMapped: false, fog: false, side: THREE.DoubleSide });
-    const owner = new Map(); actors.forEach((x, i) => x.o.traverse((m) => { if (!x.watch || !owner.has(m)) owner.set(m, i); }));
+    // The old 12-step red ID saturated above 20, merging actors and the reference glyph.
+    if (L >= 255) throw Error('too many targets to encode in the inspect mask');
+    const flat = (i) => new THREE.MeshBasicMaterial({ color: new THREE.Color().setRGB(i < 0 ? 0 : (i + 1) / 255, i < 0 ? 0 : 1, i < 0 ? 1 : 0, THREE.LinearSRGBColorSpace), toneMapped: false, fog: false, side: THREE.DoubleSide });
+    const owner = new Map(); actors.forEach((x, i) => x.o.traverse((m) => { if (!owner.has(m) || (x.watch && !actors[owner.get(m)]?.watch)) owner.set(m, i); }));
     // the colours a watched prop's own meshes are drawn in (some may belong to a more specific name)
     actors.forEach((x) => { if (x.watch) x.mine = new Set([...x.members].map((m) => owner.get(m))); });
     glyph?.traverse((m) => { if (!owner.has(m)) owner.set(m, K); }); meaning?.traverse((m) => owner.set(m, L));
     // drawn: opaque meshes that are showing now, and labels (they hide what is behind them too); the meaning label only alone;
     // a watched prop even when see-through (a glass), unless faded out
     kit.scene.traverse((m) => { if (m.isMesh || m.isPoints || m.isLine || m.isSprite) saved.push([m, m.material, m.visible, m.isMesh && shown(m) && (owner.get(m) === L || actors[owner.get(m)]?.watch && (m.material?.opacity ?? 1) > 0.05 || !(m.material?.transparent && m.userData.label == null))]); });
+    const previous = r.getRenderTarget(), clear = r.getClearColor(new THREE.Color()), alpha = r.getClearAlpha();
+    let lit = null;
+    if (globalThis.jpEdge) {
+      lit = new Uint8Array(W*H*4);
+      r.setRenderTarget(rt); r.clear(); r.render(kit.scene,kit.camera);
+      r.readRenderTargetPixels(rt,0,0,W,H,lit); r.setRenderTarget(previous);
+    }
     const grey = flat(-1), mats = [...actors, 0, 0].map((_, i) => flat(i));
     // instance colours (a kit person's skin and shirt) would tint the flat colours: off while drawing
     const tints = []; kit.scene.traverse((m) => { if (m.isInstancedMesh && m.instanceColor) { tints.push([m, m.instanceColor]); m.instanceColor = null; } });
@@ -284,23 +295,24 @@ export async function measure({ t, cam, watch = [] }) {
       const buf = new Uint8Array(W * H * 4); r.readRenderTargetPixels(rt, 0, 0, W, H, buf); return buf;
     };
     // (anything not drawn in one of the flat colours reads as 'other')
-    const whoAt = (buf, j) => { if (buf[j + 3] < 128) return null; const i = Math.round(buf[j] / 12) - 1; return buf[j + 1] > 200 && buf[j + 2] < 60 && i >= 0 && i <= L ? i : 'other'; };
+    const whoAt = (buf, j) => { if (buf[j + 3] < 128) return null; const i = buf[j] - 1; return buf[j + 1] > 200 && buf[j + 2] < 60 && i >= 0 && i <= L ? i : 'other'; };
     const alone = [...actors.map((_, i) => draw(i)), glyph ? draw(K) : null], under = meaning ? draw(L) : null, all = draw(null);
     for (const [m, mat, vis] of saved) { m.material = mat; m.visible = vis; }
     for (const [m, c] of tints) m.instanceColor = c;
-    kit.scene.background = bg; rt.dispose();
+    kit.scene.background = bg; r.setClearColor(clear,alpha); r.setRenderTarget(previous); rt.dispose();
     const name = (w) => (w === 'other' ? 'other things (props, labels)' : w === K ? 'the kanji' : actors[w]?.watch ? `the ${actors[w].shown}` : actors[w] ? label(actors[w]) : '?');
     const ndc = V(), inFrame = (a) => { if (a.watch) return 100; const pts = skin(a).pts; return pts.length ? Math.round(100 * pts.filter((p) => { ndc.copy(p).project(kit.camera); return Math.abs(ndc.x) <= 1 && Math.abs(ndc.y) <= 1 && ndc.z < 1; }).length / pts.length) : 100; };
     // how big each one shows: its seen pixels against the kanji's own (the kanji alone, nothing in front)
     let kanjiPx = 0; if (glyph) for (let j = 0; j < W * H * 4; j += 4) if (whoAt(alone[K], j) === K) kanjiPx++;
     const camPos = kit.camera.position.clone();
     [...actors, ...(glyph ? [{ id: 'kanji', glyph: true }] : [])].forEach((a, i) => {
+      const mask = lit && !a.glyph ? new Uint8Array(W*H) : null;
       let n = 0, seen = 0, lab = 0; const by = {};
       for (let j = 0; j < W * H * 4; j += 4) {
         const me = (w) => (a.mine ? a.mine.has(w) : w === i);
         if (!me(whoAt(alone[i], j))) continue; n++;
         if (!a.glyph && under && whoAt(under, j) === L) { lab++; continue; }
-        const w = whoAt(all, j); if (me(w)) seen++; else by[name(w)] = (by[name(w)] ?? 0) + 1;
+        const w = whoAt(all, j); if (me(w)) { seen++; if (mask) mask[j/4] = 1; } else by[name(w)] = (by[name(w)] ?? 0) + 1;
       }
       const who = a.glyph ? 'the kanji' : a.watch ? `the ${a.shown} (${a.objs.length} piece${a.objs.length > 1 ? 's' : ''})` : label(a);
       // a watched prop's top (its own up axis): how far it is turned toward the learner, in degrees (0 = edge-on)
@@ -311,7 +323,7 @@ export async function measure({ t, cam, watch = [] }) {
       const pct = Math.round(100 * seen / n), behind = Object.entries(by).sort((x, y) => y[1] - x[1]).map(([w, c]) => `${Math.round(100 * c / n)}% behind ${w}`).join(', ');
       const frame = a.glyph ? 100 : inFrame(a), area = kanjiPx ? Math.round(100 * seen / kanjiPx) : null;
       const wb = a.watch ? a.objs.reduce((b, o) => b.union(new THREE.Box3().setFromObject(o)), new THREE.Box3()) : null, box = wb && !wb.isEmpty() ? { centre: P(wb.getCenter(V())), size: wb.getSize(V()).toArray().map(U) } : undefined;
-      hidden.push({ id: a.id, watch: a.watch, prop: !!a.watch, pct, glyph: !!a.glyph, frame, area, top, box, text: `${who}: ${pct}% visible${behind ? ` (${behind})` : ''}${frame < 100 ? `; only ${frame}% of it inside the picture` : ''}${area != null && !a.glyph ? `; shows ${area}% as big as the kanji` : ''}${topText}` });
+      hidden.push({ id: a.id, watch: a.watch, prop: !!a.watch, pct, glyph: !!a.glyph, frame, area, top, box, seenPx:seen, glyphPx:kanjiPx, edge:mask ? globalThis.jpEdge(mask,lit,W) : null, text: `${who}: ${pct}% visible${behind ? ` (${behind})` : ''}${frame < 100 ? `; only ${frame}% of it inside the picture` : ''}${area != null && !a.glyph ? `; shows ${area}% as big as the kanji` : ''}${topText}` });
     });
   }
   return { u, origin: [origin.x, floorY, origin.z], items: items.map(({ id, kind, body, name, size, centre, bottom, top, world, radius }) => ({ id, kind, body, name, size, centre, bottom, top, world, radius })), support, through, fits, hands, touching, hidden, bodies };
@@ -322,4 +334,22 @@ export function aim({ target, dist, az, el, t }) {
   const { kit } = window.__app.app, a = az * Math.PI / 180, [x, y, z] = target;
   kit.camera.position.set(x + dist * Math.sin(a) * Math.cos(el), y + dist * Math.sin(el), z + dist * Math.cos(a) * Math.cos(el));
   kit.controls.target.set(x, y, z); kit.controls.update(); window.__app.seek(t);
+}
+
+// Installed with page.evaluate. Use the ordinary lit scene before replacing materials.
+// Advisory only. A transparent canvas can hide an external background.
+export function installEdgeMeasure() {
+  globalThis.jpEdge = (mask, rgba, w) => {
+    const d = [], h = mask.length / w;
+    for (let i = 0; i < mask.length; i++) if (mask[i] && rgba[i*4+3] >= 240) {
+      const x = i % w, y = Math.floor(i / w);
+      for (const j of [x ? i-1 : -1, x+1<w ? i+1 : -1, y ? i-w : -1, y+1<h ? i+w : -1]) {
+        if (j < 0 || mask[j] || rgba[j*4+3] < 240) continue;
+        d.push(Math.max(...[0,1,2].map(k => Math.abs(rgba[i*4+k] - rgba[j*4+k]))));
+      }
+    }
+    if (d.length < 20) return null;
+    d.sort((a,b) => a-b);
+    return {median:d[Math.floor(d.length/2)], pairs:d.length};
+  };
 }

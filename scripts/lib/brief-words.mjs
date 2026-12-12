@@ -34,6 +34,7 @@ export function briefWords({ what = '', tell = '', must = [], details = [] } = {
 export function briefOfTask(text) {
   const what = text.match(/^What:\s*(.+)$/m)?.[1] ?? '';
   const must = (text.match(/\*\*What it must have\*\*[^\n]*\n((?:\s*-\s.*\n?)+)/)?.[1] ?? '').split('\n').map((l) => l.replace(/^\s*-\s*/, '').trim()).filter(Boolean);
-  const tell = text.match(/\*\*Card view[^*]*:\*\*\s*(.+)/)?.[1]?.split(/\. That must/)[0] ?? '';
+  const tell = text.match(/\*\*Card view[^*]*:\*\*\s*(.+)/)?.[1]?.split(/\. That must/)[0]
+    ?? text.match(/\*\*Tell(?: and details)?:\*\*[ \t]*(.+)/)?.[1]?.split(/: it must/)[0] ?? '';
   return { what, tell, must, details: [] };
 }

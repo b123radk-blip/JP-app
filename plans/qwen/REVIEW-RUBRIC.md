@@ -20,8 +20,8 @@ plan's key moments as `--t`. For anything else: `measure` (positions), `seat` (`
 | Is anything wrong in the loop? | `All checks: N of N PASS`; whole-loop faults | any FAIL, any fault the plan doesn't want |
 | Do the beats come when the plan says? | beat timeline | a plan beat missing, more than 0.2 s off, or the wrong way |
 | Does it move smoothly and loop? | Snaps | anything but `none` |
-| Is the key thing big enough? | seat map: "box area N%" (an AREA: a prop a quarter as tall and a quarter as wide is 6%); `big` goal (also an area) | under the plan's size; with no plan number, a held prop under ~4% box area or under ~20% of the kanji's height; the main thing under ~15% |
-| Is it hidden? | `visible` goals; seat map overlaps; "only N% inside the picture" | the key thing under 70% seen, a person under 85% |
+| Is the key thing big enough? | Minimum visible pixels relative to isolated glyph pixels in the big goal window | Below the per-goal minimum. Box area describes framing only. |
+| Is it hidden? | Rendered sees for the prop during the payoff, visible for the actor | Below the declared minimum. Report the time and blocker. |
 | Is a flat top seen edge-on? | `faces` goal / "top turned N°" | under 20° |
 | Two things read as one blob? | `apart` goal; seat map boxes | boxes overlapping where the plan wants two shapes |
 | Can we see the face / eyes? | `seat --sees "<who> eyes"` | under 60% seen while it should show (glasses, umbrella rim, a fist) |

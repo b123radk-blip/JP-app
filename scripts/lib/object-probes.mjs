@@ -11,6 +11,7 @@ export async function objectProbes({ run, tail, SERVER_DOWN }, obj, card, yaw, p
   const dir = `.cache/object/${obj}`, out = `plans/qwen/objects/out/${obj}-r${round}`;
   const angFile = `plans/qwen/objects/out/${obj}-angles.json`, yn = (p) => p.choices?.length === 2 && p.choices.every((c) => /^(yes|no)$/i.test(c));
   let ang = {}; try { if (existsSync(angFile)) ang = JSON.parse(readFileSync(angFile, 'utf8')); } catch { say(`Watcher: ${angFile} is not JSON (ignored)`); }
+  if (!ang || typeof ang !== 'object' || Array.isArray(ang)) ang = {};
   mkdirSync(dir, { recursive: true });
   const base = JSON.parse(readFileSync(`content/cards/${card}.json`, 'utf8')).effect;
   const recipe = (v, f) => { writeFileSync(f, JSON.stringify({ ...base, vignette: { type: 'object-view', name: obj, center: true, show, ...v } })); return f; };

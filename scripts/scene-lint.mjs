@@ -1,3 +1,4 @@
+import { checkedGoals } from './lib/input-json.mjs';
 // Reads a scene's code for the slips that cost the builders review rounds (plans 020-032), without running it:
 // randomness or state between frames, beats that run past the loop, hard clip switches, u applied twice, home-made
 // random numbers, gestures before the pose, and props the goals name but the code never names. Milliseconds; no browser.
@@ -19,7 +20,7 @@ if (!existsSync(what)) {
   file = readdirSync('src/effects/vignettes').map((f) => `src/effects/vignettes/${f}`).find((f) => readFileSync(f, 'utf8').includes(`'${type}':`));
   if (!file) { console.log(`ERROR: no scene file registers '${type}'`); process.exit(2); }
 }
-const goals = arg('--goals') ? JSON.parse(readFileSync(arg('--goals'), 'utf8')) : [];
+const goals = checkedGoals(arg('--goals'));
 const found = lintScene(readFileSync(file, 'utf8'), { goals, type });
 const errors = found.filter((f) => f.level === 'ERROR').length;
 console.log(`## Code check: ${file}${type ? ` (scene ${type})` : ''}: ${errors} error${errors === 1 ? '' : 's'}, ${found.length - errors} warning${found.length - errors === 1 ? '' : 's'}\n`);

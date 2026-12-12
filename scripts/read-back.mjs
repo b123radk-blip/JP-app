@@ -1,3 +1,5 @@
+import { readJSON } from './lib/input-json.mjs';
+import { probeProblem } from './lib/plan-shapes.mjs';
 // "Read it back": before anything is built, a fresh model reads ONLY an object task's brief and says back what it would
 // build, part by part, which answer each picture question should get, and every place the words could mean two
 // visibly different things ("two hands": clock hands or human hands?). Code then checks it:
@@ -8,7 +10,8 @@
 //   (exit 0 clear, 1 unclear, 2 could not run; report in <out>/report.txt)
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
-import { spawn, execSync } from 'node:child_process';
+import { spawnLocal } from './lib/launch-local.mjs';
+import { execSync } from 'node:child_process';
 
 const arg = (k, d = null) => { const i = process.argv.indexOf(k); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : d; };
 const WIN = process.platform === 'win32', file = process.argv[2];
@@ -26,14 +29,19 @@ export function briefText(text) {
 export function mustOf(text) {
   return (text.match(/\*\*What it must have\*\*[^\n]*\n((?:\s*-\s.*\n?)+)/)?.[1] ?? '').split('\n').map((l) => l.replace(/^\s*-\s*/, '').trim()).filter(Boolean);
 }
-const norm = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
-const probeFile = val('Probe'), probes = probeFile && existsSync(probeFile) ? JSON.parse(readFileSync(probeFile, 'utf8')) : [];
+const norm = (s) => String(s ?? '').normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N} ]/gu, ' ').replace(/\s+/g, ' ').trim();
+const probeFile = val('Probe'), probes = probeFile ? readJSON(probeFile) : [];
+if (!Array.isArray(probes) || probes.some(p => probeProblem(p,false))) {
+  console.error('SHAPE invalid readback probes'); process.exit(2);
+}
 const brief = briefText(task), must = mustOf(task);
 mkdirSync(OUT, { recursive: true });
 
 function run(cmd, args, ms) {
   return new Promise((ok) => {
-    const out = [], p = spawn(cmd, args, { shell: WIN && !/\.exe$/i.test(cmd), stdio: ['ignore', 'pipe', 'pipe'] }); let timedOut = false;
+    const out = []; let timedOut = false, p;
+    try { p = spawnLocal(cmd, args, {stdio:['ignore','pipe','pipe']}); }
+    catch (e) { ok({code:2, out:e.message, timedOut}); return; }
     p.stdout.on('data', (d) => out.push(d)); p.stderr.on('data', (d) => out.push(d));
     const timer = setTimeout(() => { timedOut = true; try { if (WIN) execSync(`taskkill /pid ${p.pid} /T /F`, { stdio: 'ignore' }); else p.kill(); } catch {} }, ms);
     p.on('error', (e) => out.push(Buffer.from(`\n${e.message}\n`)));
@@ -56,7 +64,7 @@ async function ask(tag, text) {   // one fresh session, no files: the text is al
   const r = await run(process.env.PI_CMD || 'pi', [...flags, '--session-dir', sess, '-p', `@${pf}`, 'Go.'], 5 * 60000);
   for (const f of [pf, sess]) rmSync(f, { recursive: true, force: true });
   writeFileSync(`${OUT}/${tag}.log`, r.out);
-  if (/ECONNREFUSED|fetch failed|Connection error/i.test(r.out)) { console.log('ERROR: the model server is not answering (start it)'); process.exit(2); }
+  if (/ECONNREFUSED|ECONNRESET|ENOTFOUND|fetch failed|Connection error/i.test(r.out)) { console.log('ERROR: the model server is not answering (start it)'); process.exit(2); }
   return r;
 }
 
@@ -82,7 +90,7 @@ End with one line of JSON:
 {"picture": "...", "parts": ["<part: shape, colour, size, where>", ...], "answers": [${qs.length ? qs.map((_, i) => `"<choice for Q${i + 1}>"`).join(', ') : ''}], "unclear": [{"words": "...", "readings": ["...", "..."]}]}
 `);
 const rb = lastJson(back.out, 'parts');
-if (back.code !== 0 || back.timedOut || typeof rb?.picture !== 'string' || !Array.isArray(rb.parts) || !Array.isArray(rb.unclear) || !Array.isArray(rb.answers)) {
+if (back.code !== 0 || back.timedOut || typeof rb?.picture !== 'string' || !Array.isArray(rb.parts) || !Array.isArray(rb.unclear) || !Array.isArray(rb.answers) || rb.answers.length !== probes.length || !rb.answers.every(x => typeof x === 'string' && x.trim())) {
   console.log(`ERROR: the read-back gave no valid JSON (${back.timedOut ? 'timed out' : `exit ${back.code}`})`); process.exit(2);
 }
 const items = [];

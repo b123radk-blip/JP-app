@@ -84,7 +84,13 @@ by object tasks BEFORE the build, each checked alone and asked about by a model 
   `"box": <its size>` so plan_check can measure it until it is made; size and box agree.
 
 ## Stage 2: layout (layout.json), then plan_check
-Run `plan_check` (card, layout, goals) after every change. Fix every FAIL, TOO FAR reach, snap and fault
+Batch related changes. Run `plan_check` (card, layout, goals) once per batch.
+Use one-line unique goal labels. Use `"x":[lo,hi]` on offset goals.
+Give each key prop matching big and sees windows for at least 0.5 seconds at the payoff.
+Use box = size times layout scale. New objects are placeholders until the watcher replays the layout.
+On plans with new objects, mark only questions answerable from motion or position alone
+`"blockout":true`. Mark details, expressions and effects absent from the layout `"blockout":false`.
+Every question is asked again on the finished scene. Fix every FAIL, TOO FAR reach, snap and fault
 (PASSES INTO, SUNK INTO, FLOATS ABOVE) before Stage 3.
 - **Real shapes:** library objects first (`"object"`). Anything else that goes into, onto or through something (key, fish, broom, cup, glasses, dustpan) is
   `"make": "return solidProp([[G.box(...), color], ...])"`, not a box. Examples: `plans/qwen/layouts/examples/`.

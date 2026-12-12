@@ -14,7 +14,7 @@ export function ideasOf(plan) {
     t = t.replace(/^\n+/, '');
     const n = Number(t.match(/^(\d+)[.)]/)?.[1] ?? t.match(/\bidea\s*(\d)\b/i)?.[1] ?? i + 1);
     const body = t.split(/\bScores?\b\s*:/i)[0].replace(/^(?:\d+[.)]|[-*])\s*/, '').replace(/^\*{0,2}idea\s*\d\*{0,2}[:.]?\s*/i, '').trim();
-    const sc = {}; for (const k of KEYS) { const m = t.match(new RegExp(`\\b${k}\\s*(\\d)`, 'i')); if (m) sc[k] = Number(m[1]); }
+    const sc = {}; for (const k of KEYS) { const m = t.match(new RegExp(`\\b${k}\\s*(\\d+)\\b`, 'i')); if (m) sc[k] = Number(m[1]); }
     return { n, body, scores: sc, total: KEYS.reduce((s, k) => s + (sc[k] ?? 0), 0) };
   }) };
 }
@@ -23,6 +23,10 @@ export function planRules(plan, goals, results, { meaning = '' } = {}) {
   const out = [], say = (level, rule, msg, fix) => out.push({ level, rule, msg, fix });
   // 1. ideas: five scores each (sense too), the pick is the best total and makes sense
   const { pick, ideas } = ideasOf(plan);
+  if (!/^##\s*Ideas\b/m.test(plan)) say('error', 'ideas', 'missing ## Ideas', 'supply three numbered ideas and a pick');
+  if (ideas.length >= 3 && (ideas.length !== 3 || new Set(ideas.map(i => i.n)).size !== 3 ||
+      ideas.some(i => ![1,2,3].includes(i.n) || !i.body || KEYS.some(k => i.scores[k] > 3))))
+    say('error','ideas','use ideas 1, 2, 3 exactly once with scores 0 to 3','');
   if (/^##\s*Ideas\b/m.test(plan) && ideas.filter((i) => Object.keys(i.scores).length).length < 3)
     say('error', 'ideas', `read ${ideas.length} idea${ideas.length === 1 ? '' : 's'} with ${ideas.filter((i) => Object.keys(i.scores).length).length} scored: the ideas are not in the checked form (one free "score 9" is not five scores), so neither the scores nor the fresh judge can check the pick`, 'under ## Ideas write exactly "1. <idea> Scores: instant N, story N, life N, new N, sense N = total", "2. ...", "3. [no person] ..." (one numbered line each, no other items), then "**Pick: idea N**"');
   if (ideas.length >= 3) {

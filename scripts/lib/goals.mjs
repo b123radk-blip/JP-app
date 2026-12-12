@@ -78,7 +78,8 @@ function judge(g, m) {
   if (g.big) {
     const h = seat(m, g.big);
     if (!h || h.area == null) return { ok: false, why: `${g.big} is not in the learner's view` };
-    return { ok: h.area >= g.min, value: h.area, why: `shows ${h.area}% as big as the kanji (needs ≥ ${g.min})` };
+    const area = h.glyphPx ? 100 * h.seenPx / h.glyphPx : h.area;
+    return {ok:area >= g.min, value:area, why:`shows ${area.toFixed(2)}% as big as the kanji (needs ≥ ${g.min})${h.glyphPx ? ` [${h.seenPx}/${h.glyphPx} pixels]` : ''}`};
   }
   if (g.faces) {
     const h = seat(m, g.faces);
@@ -95,7 +96,7 @@ function judge(g, m) {
     const b = where(m, g.near), n = lc(g.count);
     if (!b) return { ok: false, why: `${g.near} is not in the scene` };
     const all = m.items.filter((x) => lc(x.name) === n || lc(x.name).includes(n)), close = all.filter((x) => x.id !== b.x?.id && r2(dist(box(x), b)) <= (g.within ?? 0.3));
-    return { ok: close.length >= (g.min ?? 0) && close.length <= (g.max ?? Infinity), value: close.length, why: `${close.length} of ${all.length} ${g.count} within ${g.within ?? 0.3}u of ${g.near} (needs ${g.max != null ? `≤ ${g.max}` : `≥ ${g.min ?? 1}`})` };
+    return { ok: close.length >= (g.min ?? (g.max == null ? 1 : 0)) && close.length <= (g.max ?? Infinity), value: close.length, why: `${close.length} of ${all.length} ${g.count} within ${g.within ?? 0.3}u of ${g.near} (needs ${g.max != null ? `≤ ${g.max}` : `≥ ${g.min ?? 1}`})` };
   }
   if (g.fits) {
     const x = thing(m, g.fits), f = x && (m.fits ?? []).find((y) => y.id === x.id && (!g.on || lc(m.items.find((z) => z.id === y.who)?.name ?? '').includes(lc(g.on))));
@@ -132,7 +133,7 @@ export function goalChecker(all) {
         if (e.at?.has(dt)) return;
         (e.at ??= new Set()).add(dt); e.n++;
         if (!r.ok) { e.bad.push(dt); (e.why ??= new Map()).has(r.why.replace(/[\d.]+u/g, '#')) || e.why.set(r.why.replace(/[\d.]+u/g, '#'), { dt, ...r }); }
-        else e.ok ??= { dt, ...r };
+        else if (!e.ok || (g.big && r.value < e.ok.value)) e.ok = { dt, ...r };
       });
     },
     failed: () => seen.filter((e) => !e.n || e.bad.length).length,
@@ -143,7 +144,7 @@ export function goalChecker(all) {
         const e = seen[i], when = g.t ? ` (t+${g.t[0]} to t+${g.t[1]})` : '';
         if (!e.n) out.push(`  FAIL ${g.goal ?? JSON.stringify(g)}${when}: no moment measured in its time (add it to --times or use --scan)`);
         else if (e.bad.length) out.push(`  FAIL ${g.goal ?? JSON.stringify(g)}${when}: fails at ${spans(e.bad.sort((a, b) => a - b), step)} of ${e.n} moments; ${[...e.why.values()].slice(0, 3).map((w) => `t+${w.dt}: ${w.why}`).join('; ')}`);
-        else out.push(`  PASS ${g.goal ?? JSON.stringify(g)}${when}: ${e.n} moments, e.g. t+${e.ok.dt}: ${e.ok.why}`);
+        else out.push(`  PASS ${g.goal ?? JSON.stringify(g)}${when}: ${e.n} moments, ${g.big ? 'minimum at' : 'e.g.'} t+${e.ok.dt}: ${e.ok.why}`);
       });
       return [...out, ''];
     },

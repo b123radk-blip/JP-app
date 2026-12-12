@@ -12,7 +12,7 @@ const MAX = 24000;   // characters of a report the model sees (the reports are f
 
 function qtool(cwd, args, signal, script = "scripts/qtool.mjs") {
   return new Promise((resolve, reject) => {
-    const p = spawn("node", [script, ...args], { cwd, shell: false, stdio: ["ignore", "pipe", "pipe"] });
+    const p = spawn(process.execPath, [script, ...args], { cwd, shell: false, stdio: ["ignore", "pipe", "pipe"] });
     const out = [];
     let killed = false;
     const stop = () => { killed = true; p.kill(); };
@@ -36,6 +36,15 @@ function qtool(cwd, args, signal, script = "scripts/qtool.mjs") {
 const str = (description) => ({ type: "string", description });
 
 export default function (pi) {
+  // Block direct reads and commands before execution. This is a trial guard, not OS isolation.
+  const blind = JSON.parse(process.env.JP_BLIND || "[]").map(s => new RegExp(s, "i"));
+  if (blind.length) pi.on("tool_call", event => {
+    const input = event.input ?? {};
+    const fields = [input.path, input.file, input.file_path, input.command, input.layout,
+      input.plan, input.goals, input.pattern, input.glob].filter(x => typeof x === "string");
+    if (fields.some(x => blind.some(re => re.test(x) || re.test(x.replaceAll("\\", "/")))))
+      return {block:true, reason:"Blind trial. This reference is excluded. Continue from the supplied brief."};
+  });
   pi.registerTool({
     name: "check_goals",
     label: "Check goals",
@@ -171,7 +180,7 @@ export default function (pi) {
   pi.registerTool({
     name: "plan_check",
     label: "Plan check",
-    description: "Measure a plan's layout (the blockout: real models, boxes or made shapes, keys, reaches) before anything is built: each model's real sizes and arm, every reach (target distance from the shoulder against the arm: OK, TOO FAR, or the fist stops short), every goal PASS / FAIL / BUILD (inspect, motion and seat goals and the realism rules all run on the layout), snaps, and the faults over the whole loop (PASSES INTO, SUNK INTO, FLOATS ABOVE). About 1-2 minutes. Run it after every layout change; fix every FAIL, TOO FAR, snap and fault before writing goals and code notes.",
+    description: "Measure a plan's layout (the blockout: real models, boxes or made shapes, keys, reaches) before anything is built: each model's real sizes and arm, every reach (target distance from the shoulder against the arm: OK, TOO FAR, or the fist stops short), every goal PASS / FAIL / BUILD (inspect, motion and seat goals and the realism rules all run on the layout), snaps, and the faults over the whole loop (PASSES INTO, SUNK INTO, FLOATS ABOVE). About 1-2 minutes. Group related changes. Run once per batch, then use the measured gaps to correct the layout. Stop on an evaluator error.",
     promptSnippet: "plan_check: the layout measured on the real models (sizes, reaches, goals, snaps, faults)",
     parameters: { type: "object", properties: {
       card: str("the card id"),

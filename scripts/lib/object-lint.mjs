@@ -1,3 +1,5 @@
+import { probeProblem } from './plan-shapes.mjs';
+import { probeCamera } from './object-review-io.mjs';
 // A plan's objects.json read against the object library and the plan's layout (scripts/plan-lint.mjs). The plan names
 // every thing the card depends on: a library object it reuses, or a new one an object task will make before the build
 // (docs/QWEN.md "Plans name their objects"). Pure: lintObjects(objects, layout, { library, meaning }).
@@ -28,10 +30,13 @@ export function lintObjects(objects, layout, { library = {}, meaning = '' } = {}
   const names = new Set(), words = meaning.toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 3 && !/^(something|someone|thing|make|have)$/.test(w));
   for (const o of objects) {
     const n = o?.name ?? '?';
-    if (!NAME.test(n)) { say('error', 'objects', `object name "${n}" is not lowercase letters, digits and -`, 'name it like broom, tea-cup, shoe3'); continue; }
+    if (typeof n !== 'string' || !NAME.test(n) || /^(con|prn|aux|nul|com[1-9]|lpt[1-9]|constructor)$/i.test(n)) { say('error', 'objects', `object name "${n}" is not lowercase letters, digits and -`, 'name it like broom, tea-cup, shoe3'); continue; }
     if (names.has(n)) say('error', 'objects', `${n} is listed twice`, 'list each object once');
     names.add(n);
-    const lib = library[n];
+    if (typeof o.library !== 'boolean' || (o.setting != null && typeof o.setting !== 'boolean')) {
+      say('error','objects', n + ': use booleans for library and setting', 'true or false without quotes'); continue;
+    }
+    const lib = Object.hasOwn(library,n) ? library[n] : null;
     const why = typeof o.scaleWhy === 'string' && o.scaleWhy.length > 15;
     if (o.library) {
       if (!lib) say('error', 'objects', `${n} is marked library but the library has no ${n}`, `pick one from src/effects/pieces/objects/library.json, or set "library": false and describe it so an object task makes it`);
@@ -40,6 +45,13 @@ export function lintObjects(objects, layout, { library = {}, meaning = '' } = {}
     }
     if (lib) { say('error', 'objects', `${n} is already in the library (${lib.what})`, `reuse it ("library": true), or give the new object another name`); continue; }
     const need = (ok, what, fix) => { if (!ok) say('error', 'objects', `${n}: ${what}`, fix); };
+    const line = x => typeof x === 'string' && x.trim() && !/[\r\n]/.test(x);
+    const texts = x => Array.isArray(x) && x.every(line);
+    if (!line(o.what) || !line(o.tell) || !texts(o.mustHave) || (o.details != null && !texts(o.details)) ||
+        (o.role != null && !line(o.role)) || (o.yaw != null && !Number.isFinite(o.yaw)) ||
+        (o.opts != null && (typeof o.opts !== 'object' || Array.isArray(o.opts) || !Object.keys(o.opts).length))) {
+      need(false, 'invalid brief fields', 'use single-line what, tell and role, arrays of text for mustHave and details, numeric yaw and nonempty object opts'); continue;
+    }
     need(typeof o.what === 'string' && o.what.length > 20, 'needs "what": what it is and how it is seen (which way its front and length point)', 'e.g. "a straw broom seen from the side, handle up (+y), bristles fanning out at the bottom"');
     need(Array.isArray(o.real) && o.real.length === 3 && o.real.every((x) => Number.isFinite(x) && x > 0), 'needs "real": its real size [length, height, depth] in metres', 'e.g. a broom [0.3, 1.3, 0.08]');
     need(Array.isArray(o.size) && o.size.length === 3 && o.size.every((x) => Number.isFinite(x) && x > 0 && x < 12), 'needs "size": [length x, height y, depth z] in u', `its real size in u: real x ${M_PER_U} (an adult 1.7 m is 0.9u)`);
@@ -54,8 +66,12 @@ export function lintObjects(objects, layout, { library = {}, meaning = '' } = {}
     need(Array.isArray(o.mustHave) && o.mustHave.length >= 3, 'needs "mustHave": 3-5 parts a child recognises it by', 'parts with their colours and where they sit');
     // literal words: shapes and numbers, never feelings ("soft", "drooping") or drawn creatures (scripts/lib/brief-words.mjs)
     for (const w of briefWords({ what: o.what ?? '', tell: o.tell ?? '', must: Array.isArray(o.mustHave) ? o.mustHave : [], details: Array.isArray(o.details) ? o.details : [] })) say(w.level, 'words', `${n}: ${w.msg}`, w.fix);
-    if (o.budget != null && !(o.budget >= 1 && o.budget <= 4)) say('error', 'objects', `${n}: budget ${o.budget}`, 'draw calls 1-4 (each solidProp is one)');
+    if (o.budget != null && !(Number.isInteger(o.budget) && o.budget >= 1 && o.budget <= 4)) say('error', 'objects', `${n}: budget ${o.budget}`, 'draw calls 1-4 (each solidProp is one)');
     const ps = Array.isArray(o.probes) ? o.probes : [];
+    if (ps.some(p => !line(p?.goal) || probeProblem(p, false)) || new Set(ps.map(p => p.goal)).size !== ps.length) {
+      need(false,'invalid probes','give each a unique goal, question, distinct choices, answer and optional 1–4 moments'); continue;
+    }
+    for (const p of ps) try { probeCamera(p,o.yaw ?? 0,o.opts); } catch (e) { need(false, e.message, ''); }
     if (o.stateCheck && (!o.opts || !checkPair(o.stateCheck, ps))) say('error', 'state', `${n}: invalid state contract`,
       'give five bounds plus matched plain/no and opts/yes probes for the same cue at the card camera');
     const id = ps.filter((p) => !yn(p));
@@ -80,13 +96,13 @@ export function lintObjects(objects, layout, { library = {}, meaning = '' } = {}
     const o = objects.find((x) => x?.name === th.object);
     if (o && !o.library && !library[o.name]) {
       if (!th.box) say('error', 'objects', `the layout's ${th.name ?? th.object} is object ${th.object}, which is not made yet: plan-check needs its "box"`, `give it "box": ${JSON.stringify(o.size ?? [0.2, 0.2, 0.2])} (its planned size) until the object task makes it`);
-      else if (Array.isArray(o.size) && th.box.some((x, i) => Math.abs(x - o.size[i]) > 0.25 * o.size[i])) say('error', 'objects', `the layout's box for ${th.object} ${JSON.stringify(th.box)} is not its planned size ${JSON.stringify(o.size)}`, 'make them the same (the object is built to objects.json)');
+      else if (Array.isArray(o.size) && (!Array.isArray(th.box) || th.box.some((x, i) => Math.abs(x - o.size[i] * (th.scale ?? 1)) > 0.00051))) say('error', 'objects', `the layout's box for ${th.object} ${JSON.stringify(th.box)} is not its planned size ${JSON.stringify(o.size)}`, 'set box = size times layout scale on each axis, rounded to 0.001u');
     }
   }
   // the thing the meaning rests on is always an object (library or made first), never kit shapes drawn in the plan
   const made = (layout?.things ?? []).filter((th) => th.make && !/spectacles\(/.test(th.make));
   if (!objects.length && made.length) say('error', 'objects', `objects.json lists nothing, but the layout draws ${made.map((th) => th.name).join(', ')} from kit shapes`, `the thing the card's meaning rests on (${made[0].name}?) is an object: reuse one from library.json or describe a new one, so an object task makes it and a blind model checks it reads; small plain things (a stool, a puddle, drops) may stay layout shapes`);
-  for (const n of names) if (!things.some((th) => th.object === n)) say('warn', 'objects', `${n} is listed but the layout never places it`, `place it in layout.json with "object": "${n}"`);
+  for (const n of names) if (!things.some((th) => th.object === n)) say('error', 'objects', `${n} is listed but the layout never places it`, `place it in layout.json with "object": "${n}"`);
   return out;
 }
 

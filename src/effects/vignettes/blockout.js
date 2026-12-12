@@ -119,7 +119,7 @@ function blockout(ctx, spec, stage) {
       obj.position.sub(p);
     }
     group.add(holder);
-    return { th, a, obj, holder };
+    return { th, a, obj, holder, resolved: !!(th.object && !th.model && typeof OBJECTS[th.object] === 'function') };
   });
   // a reach's target in world space: a thing's middle (by name) or a point in u
   const target = (to, out) => {

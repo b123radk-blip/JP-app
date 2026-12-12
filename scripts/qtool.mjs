@@ -1,3 +1,4 @@
+import { checkedGoals } from './lib/input-json.mjs';
 // Short, exact answers for a builder (Qwen in pi: scripts/pi/jp-tools.ts; anyone else from the command line), so it
 // spends its time on the scene and not on reading long reports or guessing numbers. Lengths in u (the kanji's height),
 // [x from the kanji's right edge, y above the ground line, z toward the viewer], t in seconds after the last stroke.
@@ -35,13 +36,14 @@ const fail = (m) => { console.log(`ERROR: ${m}`); process.exit(2); };
 function restoreLeftover() {
   if (!existsSync(BACKUP)) return;
   const b = JSON.parse(readFileSync(BACKUP, 'utf8'));
-  rmSync(BACKUP);
   // only when the file still holds the tried text: an edit made since then is kept
   if (existsSync(b.file) && readFileSync(b.file, 'utf8') === b.tried) { writeFileSync(b.file, b.text); console.log(`(put ${b.file} back as it was before an earlier try that did not finish)\n`); }
+  rmSync(BACKUP);
 }
 
 // inspect.mjs --quick, cut to the goals and the whole-loop faults, plus motion.mjs (snaps, loop seam, motion goals)
 function check(goals, loop) {
+  const gl = checkedGoals(goals);
   const args = ['scripts/inspect.mjs', id, '--quick', '--times', '0', '--out', `.cache/qtool/${id}`, ...(goals ? ['--goals', goals] : []), ...(loop ? ['--loop', loop] : [])];
   const r = spawnSync(process.execPath, args, { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 5 * 60000 });
   const out = `${r.stdout ?? ''}${r.stderr ?? ''}`, lines = out.split(/\r?\n/);
@@ -53,12 +55,17 @@ function check(goals, loop) {
   // the snaps and the motion goals (the timeline is long: the motion tool shows it)
   const motion = ms < 0 ? [`(motion check failed: ${`${mo.stdout ?? ''}${mo.stderr ?? ''}`.trim().split('\n').slice(-3).join(' ')})`] : [...mlines.slice(ms, mt < 0 ? undefined : mt), ...(mg >= 0 ? mlines.slice(mg) : [])];
   // what the learner sees (seat goals: sees / apart / spread / under) and the code check (errors fail like a goal)
-  const gl = goals ? JSON.parse(readFileSync(goals, 'utf8')) : [], seatGoals = gl.some((g) => g.sees != null || g.apart != null || g.spread != null || g.under != null || g.touches != null);
+  const seatGoals = gl.some((g) => g.sees != null || g.apart != null || g.spread != null || g.under != null || g.touches != null);
   const se = seatGoals ? spawnSync(process.execPath, ['scripts/seat.mjs', id, '--goals', goals, '--times', '0'], { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 3 * 60000 }) : null;
   const slines = se ? `${se.stdout ?? ''}`.split(/\r?\n/) : [], ss = slines.findIndex((l) => l.startsWith('## Seat goals'));
   const seat = !se ? [] : ss < 0 ? [`(seat check failed: ${`${se.stdout ?? ''}${se.stderr ?? ''}`.trim().split('\n').slice(-3).join(' ')})`] : slines.slice(ss);
   const li = spawnSync(process.execPath, ['scripts/scene-lint.mjs', id, ...(goals ? ['--goals', goals] : [])], { encoding: 'utf8', timeout: 60000 });
   const lint = `${li.stdout ?? ''}`.trim().split(/\r?\n/).filter(Boolean).map((l) => l.replace(/^ {2}ERROR /, '  FAIL code check: ').replace(/^ {2}WARN /, '  - code check (warning): '));
+  for (const [label, run, complete] of [['inspect',r,!goals || /^## Goals:/m.test(out)], ['motion',mo,ms >= 0 && (!goals || mg >= 0)],
+      ['seat',se,ss >= 0], ['code',li,/^## Code check:/m.test(li.stdout ?? '')]]) {
+    if (run && (!complete || ![0,1].includes(run.status) || run.error))
+      return { error: label + ' evaluator incomplete. Keep geometry unchanged. ' + (run.error?.message ?? run.stderr ?? '').slice(-500) };
+  }
   const all = [...lines.slice(start, stop < 0 ? undefined : stop), ...motion, ...seat, '', ...lint];
   const text = all.join('\n').trim();
   const goalsMap = new Map(all.filter((l) => /^ {2}(PASS|FAIL) /.test(l)).map((l) => { const [, s, rest] = l.match(/^ {2}(PASS|FAIL) (.*)$/); return [rest.split(': ')[0], { s, line: l.trim() }]; }));
@@ -66,7 +73,7 @@ function check(goals, loop) {
   const heads = [text.match(/## Goals: (\d+) of (\d+) PASS/), text.match(/## Motion goals: (\d+) of (\d+) PASS/), text.match(/## Seat goals: (\d+) of (\d+) PASS/)].filter(Boolean);
   const codeErr = lint.filter((l) => l.startsWith('  FAIL')).length;
   const head = heads.length ? `## All checks: ${heads.reduce((a, h) => a + Number(h[1]), 0)} of ${heads.reduce((a, h) => a + Number(h[2]), 0) + codeErr} PASS (with motion, seat and code checks)` : null;
-  return { text, goals: goalsMap, head, faults };
+  return { text, goals: goalsMap, head, faults, timeline:mt < 0 ? [] : mlines.slice(mt,mg < 0 ? undefined : mg) };
 }
 
 if (cmd === 'restore') { restoreLeftover(); process.exit(0); }   // for qwen-watch.mjs, after pi stops
@@ -82,7 +89,7 @@ if (cmd === 'goals') {
   if (goals && !existsSync(goals)) fail(`no goals file ${goals}`);
   const c = check(goals, arg('--loop'));
   console.log(c.error ? `ERROR: ${c.error}` : `${c.head ? `${c.head}\n\n` : ''}${c.text}`);
-  process.exit(c.error ? 2 : c.head && !/(\d+) of \1 PASS/.test(c.head) ? 1 : 0);
+  process.exit(c.error ? 2 : c.head && !/All checks: (\d+) of \1 PASS/.test(c.head) ? 1 : 0);
 }
 
 if (cmd === 'review') {
@@ -90,28 +97,29 @@ if (cmd === 'review') {
   const goals = pos[2], loop = arg('--loop');
   if (goals && !existsSync(goals)) fail(`no goals file ${goals}`);
   const c = check(goals, loop);
-  const mo = spawnSync(process.execPath, ['scripts/motion.mjs', id, ...(loop ? ['--loop', loop] : [])], { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 3 * 60000 });
-  const ml = `${mo.stdout ?? ''}`.split(/\r?\n/), mt = ml.findIndex((l) => l.startsWith('## Beat timeline'));
-  const gl = goals ? JSON.parse(readFileSync(goals, 'utf8')) : [];
+  if (c.error) fail(c.error);
+  // check() already collected the same motion timeline with the goals.
+  const gl = checkedGoals(goals);
   const sees = [...new Set(gl.flatMap((g) => [g.sees].filter(Boolean)).concat((arg('--sees') ?? '').split(',').filter(Boolean)))];
   const pools = [...new Set(gl.flatMap((g) => [g.spread, g.under != null ? g.pool : null].filter(Boolean)).concat((arg('--pools') ?? '').split(',').filter(Boolean)))];
   const touches = [...new Set(gl.filter((g) => g.touches && g.by).map((g) => `${g.touches}:${g.by}`).concat((arg('--touches') ?? '').split(',').filter(Boolean)))];
   const t = arg('--t') ?? arg('--times');
   const se = spawnSync(process.execPath, ['scripts/seat.mjs', id, ...(t ? ['--times', t] : []), ...(sees.length ? ['--sees', sees.join(',')] : []), ...(pools.length ? ['--pools', pools.join(',')] : []), ...(touches.length ? ['--touches', touches.join(',')] : [])], { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 3 * 60000 });
-  console.log([`# Review numbers: card ${id}`, '', c.error ? `ERROR: ${c.error}` : `${c.head ?? ''}\n\n${c.text}`, '', ...(mt >= 0 ? ml.slice(mt) : ['(no motion timeline)']), '', `${se.stdout ?? ''}`.trim()].join('\n'));
+  if (!c.timeline.length || se.status !== 0) fail('review timeline or seat unavailable');
+  console.log([`# Review numbers: card ${id}`, '', c.error ? `ERROR: ${c.error}` : `${c.head ?? ''}\n\n${c.text}`, '', ...c.timeline, '', `${se.stdout ?? ''}`.trim()].join('\n'));
   process.exit(0);
 }
 
 if (cmd === 'seat') {
   const r = spawnSync(process.execPath, ['scripts/seat.mjs', id, ...((arg('--t') ?? arg('--times')) ? ['--times', arg('--t') ?? arg('--times')] : []), ...(arg('--sees') ? ['--sees', arg('--sees')] : []), ...(arg('--pools') ? ['--pools', arg('--pools')] : []), ...(arg('--touches') ? ['--touches', arg('--touches')] : [])], { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 3 * 60000 });
   console.log(`${r.stdout ?? ''}${r.stderr ?? ''}`.trim());
-  process.exit(r.status === 2 ? 2 : 0);
+  process.exit(r.status === 0 ? 0 : 2);
 }
 
 if (cmd === 'motion') {
   const r = spawnSync(process.execPath, ['scripts/motion.mjs', id, ...(arg('--what') ? ['--what', arg('--what')] : []), ...(arg('--loop') ? ['--loop', arg('--loop')] : [])], { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 3 * 60000 });
   console.log(`${r.stdout ?? ''}${r.stderr ?? ''}`.trim());
-  process.exit(r.status === 2 ? 2 : 0);
+  process.exit(r.status === 0 ? 0 : 2);
 }
 
 if (cmd === 'measure') {

@@ -109,7 +109,7 @@ export function lint(plan, goals, layout, { loop: loopIn, meaning = '', verbs = 
   const prevOf = (h) => h.t && reaches.find((y) => y !== h && y.who === h.who && y.side === h.side && y.t && (Math.abs(y.t[1] - h.t[0]) < 0.05 || (Math.abs(y.t[1] - loop) < 0.05 && h.t[0] < 0.05)));
   const resolve = (to, v) => (Array.isArray(to) ? to : (() => { const p = props.find((t) => t.name === to); return p ? middle(p, v) : null; })());
   const aim = (h, v) => {                         // where the hand aims at v: eased from the last reach as blockout.js does
-    const p = prevOf(h), f = h.t ? Math.min(1, Math.max(0, (v - h.t[0]) / ramp)) : 1, e = f * f * (3 - 2 * f);
+    const p = prevOf(h), f = h.t && ramp > 0 ? Math.min(1, Math.max(0, (v - h.t[0]) / ramp)) : 1, e = f * f * (3 - 2 * f);
     if (p && f < 1) { const a = resolve(p.to, v), b = resolve(h.to, v); if (a && b) return a.map((x, i) => x + (b[i] - x) * e); }
     return h.to;
   };
@@ -187,6 +187,20 @@ export function lint(plan, goals, layout, { loop: loopIn, meaning = '', verbs = 
   }
 
   // ---- seen from the seat ----
+  // A lone moving actor can be the only clue, even if objects.json is empty (147).
+  const solo = things.filter(t => t.model);
+  if (solo.length === 1 && !things.some(t => t.object)) {
+    const name = solo[0].name ?? solo[0].model;
+    const move = goals.find(g => g.moves === name && g.t && g.min >= 0.15);
+    if (move) {
+      const n = Math.min(0.5,move.t[1]-move.t[0]);
+      const during = g => !g.t || Math.min(g.t[1],move.t[1]) - Math.max(g.t[0],move.t[0]) >= n - 1e-6;
+      if (!goals.some(g => g.big === name && g.min >= 8 && during(g)) ||
+          !goals.some(g => g.visible === name && (g.min ?? 85) >= 70 && during(g)))
+        say('error','actor-shows',name + ' carries the movement but lacks size or visibility evidence',
+          'give ' + name + ' big min 8 and visible min 70 during ' + JSON.stringify(move.t));
+    }
+  }
   if (!goals.some((g) => g.big)) say('error', 'big', 'no `big` goal: nothing makes sure the thing that carries the meaning shows big enough', 'add { "big": "<the key thing>", "min": 8 } (15+ for the main object)');
   for (const g of goals) if (g.big && (g.min ?? 0) < 5 && !(/^wear-face:/.test(g.goal ?? '') && (g.min ?? 0) >= 2)) say('warn', 'big', `"${g.goal}" asks only ${g.min}% of the kanji's size: a couple of pixels from the seat`, 'use at least 5 (a held prop about 8, the main thing 15+)');
   for (const m of models) if (!goals.some((g) => g.visible === m)) say('warn', 'visible', `no \`visible\` goal for ${m}`, `{ "visible": "${m}", "min": 85 }`);

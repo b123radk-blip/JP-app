@@ -10,7 +10,8 @@
 // The brief is read from an object task file: its "What:" line, the "What it must have" list and the tell.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, rmSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
-import { spawn, execSync } from 'node:child_process';
+import { spawnLocal } from './lib/launch-local.mjs';
+import { execSync } from 'node:child_process';
 
 const arg = (k, d = null) => { const i = process.argv.indexOf(k); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : d; };
 const WIN = process.platform === 'win32', name = process.argv[2];
@@ -29,7 +30,9 @@ mkdirSync(OUT, { recursive: true });
 
 function run(cmd, args, ms) {
   return new Promise((ok) => {
-    const out = [], p = spawn(cmd, args, { shell: WIN && !/\.exe$/i.test(cmd), stdio: ['ignore', 'pipe', 'pipe'] }); let timedOut = false;
+    const out = []; let timedOut = false, p;
+    try { p = spawnLocal(cmd, args, {stdio:['ignore','pipe','pipe']}); }
+    catch (e) { ok({code:2, out:e.message, timedOut}); return; }
     p.stdout.on('data', (d) => out.push(d)); p.stderr.on('data', (d) => out.push(d));
     const timer = setTimeout(() => { timedOut = true; try { if (WIN) execSync(`taskkill /pid ${p.pid} /T /F`, { stdio: 'ignore' }); else p.kill(); } catch {} }, ms);
     p.on('error', (e) => out.push(Buffer.from(`\n${e.message}\n`)));
@@ -55,7 +58,7 @@ async function ask(tag, text, img) {
   const r = await run(process.env.PI_CMD || 'pi', [...flags, '--session-dir', sess, '-p', `@${pf}`, 'Go.'], 5 * 60000);
   for (const f of [anon, pf, sess].filter(Boolean)) rmSync(f, { recursive: true, force: true });
   writeFileSync(`${OUT}/${tag}.log`, r.out);
-  if (/ECONNREFUSED|fetch failed|Connection error/i.test(r.out)) { console.log('ERROR: the model server is not answering (start it)'); process.exit(2); }
+  if (/ECONNREFUSED|ECONNRESET|ENOTFOUND|fetch failed|Connection error/i.test(r.out)) { console.log('ERROR: the model server is not answering (start it)'); process.exit(2); }
   return r;
 }
 

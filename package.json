@@ -11,7 +11,7 @@
     "screenshots": "node scripts/screenshots.mjs",
     "build:font": "python3 scripts/build-font.py",
     "check": "node scripts/check-content.mjs",
-    "test": "node --test test/*.test.mjs && node scripts/check-content.mjs && node scripts/check-recipes.mjs",
+    "test": "node --test test/*.test.mjs scripts/test/*.test.mjs && node scripts/check-content.mjs && node scripts/check-recipes.mjs",
     "e2e": "node scripts/e2e-app.mjs",
     "check:recipes": "node scripts/check-recipes.mjs",
     "voice:list": "node scripts/voice-list.mjs",

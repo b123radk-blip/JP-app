@@ -1,3 +1,4 @@
+import { probeProblem } from './lib/plan-shapes.mjs';
 // Run from the project root: node scripts/object-verify.mjs <queue task.md> [--lint]
 import { readFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -15,13 +16,17 @@ function verify(path) {
       !Number.isFinite(yaw) || !Number.isInteger(budget) || budget < 1 ||
       (!dims || dims.length !== 3 || !dims.every(s => Number.isFinite(s) && s > 0)))
     throw Error('Give a valid Object, Show, Yaw, Budget and positive XYZ Size.');
+  if (value('Real')) {
+    const real = value('Real').split(/[\s,]+/).map(Number);
+    if (real.length !== 3 || !real.every(x => Number.isFinite(x) && x > 0)) throw Error('Give three positive Real dimensions.');
+  }
   const opts = value('Opts') ? JSON.parse(value('Opts')) : null;
   if (value('Opts') && (!opts || typeof opts !== 'object' || Array.isArray(opts) || !Object.keys(opts).length))
     throw Error('Opts must be a nonempty JSON object.');
   const spec = value('StateCheck') ? JSON.parse(value('StateCheck')) : null;
   const probes = value('Probe') ? JSON.parse(readFileSync(value('Probe'), 'utf8')) : [];
   if (!Array.isArray(probes) || !probes.some(p => p?.choices?.length >= 4) ||
-      probes.some(p => !p?.goal || !p.probe || !Array.isArray(p.choices) || !p.choices.includes(p.answer)) ||
+      probes.some(p => typeof p?.goal !== 'string' || !p.goal.trim() || probeProblem(p)) ||
       probes.some(p => {
         const times = [p.t].flat();
         return !times.length || times.length > 4 || !times.every(t => Number.isFinite(t) && t >= 0) ||
@@ -57,6 +62,7 @@ function verify(path) {
     if (!printed) throw Error('Missing color report for ' + state + '.');
     shares.push(Object.fromEntries([...printed.matchAll(/(#[0-9a-f]{6}) ([\d.]+)%/g)].map(m => [m[1], +m[2]])));
   }
+  if (shares.some(s => !Object.keys(s).length)) throw Error('No color buckets measured.');
   if (opts && !spec) {
     const [a,b] = shares, colors = new Set([...Object.keys(a), ...Object.keys(b)]);
     const diff = [...colors].reduce((n,k) => n + Math.abs((a[k] ?? 0) - (b[k] ?? 0)), 0) / 2;

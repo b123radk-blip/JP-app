@@ -1,3 +1,5 @@
+import { readJSON } from './lib/input-json.mjs';
+import { probeProblem } from './lib/plan-shapes.mjs';
 // Picture questions: does the scene read without its word? The card is rendered from the learner's seat with the kanji,
 // the meaning label and the buttons hidden, cropped to the scene; a local vision model that never sees the plan, the
 // word or the code gets that picture (or a strip of 2-4 moments in order) and ONE question with a few choices plus
@@ -20,7 +22,8 @@
 //   counts too: one text-only question to the model decides that (cached in .cache/probe-same.json).
 import { readFileSync, writeFileSync, mkdirSync, existsSync, copyFileSync, rmSync } from 'node:fs';
 import { randomBytes } from 'node:crypto';
-import { spawn, execSync } from 'node:child_process';
+import { spawnLocal } from './lib/launch-local.mjs';
+import { execSync } from 'node:child_process';
 import { launch, serve, watchPage } from './lib/browser.mjs';
 
 const arg = (k, d = null) => { const i = process.argv.indexOf(k); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : d; };
@@ -28,10 +31,18 @@ const has = (k) => process.argv.includes(k), WIN = process.platform === 'win32';
 const id = process.argv[2];
 if (!id || id.startsWith('--')) { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\n').filter((l) => l.startsWith('//')).map((l) => l.slice(3)).join('\n')); process.exit(id ? 2 : 0); }
 const PROBE_GOAL = (g) => g && g.probe != null;
-const probes = (arg('--goals') ? JSON.parse(readFileSync(arg('--goals'), 'utf8')) : arg('--probes') ? JSON.parse(readFileSync(arg('--probes'), 'utf8')) : []).filter(PROBE_GOAL);
+const source = readJSON(arg('--goals') ?? arg('--probes') ?? '');
+if (!Array.isArray(source) || (arg('--probes') && (!source.length || !source.every(PROBE_GOAL)))) {
+  console.error('SHAPE expected a list of probes'); process.exit(2);
+}
+const probes = source.filter(PROBE_GOAL);
 if (!probes.length) { console.log('## Picture questions: none in the goals file'); process.exit(0); }
-const bad = probes.map((p) => !Array.isArray(p.choices) || p.choices.length < 2 ? 'needs "choices" (2 or more)' : p.choices.length > 14 ? 'at most 14 choices' : !p.choices.includes(p.answer) ? '"answer" must be one of the choices' : p.t == null ? 'needs "t" (a second or a list of 2-4)' : [p.t].flat().length > 4 ? 'at most 4 moments' : null);
+const bad = probes.map(p => probeProblem(p));
+if (bad.some(Boolean)) { console.error('SHAPE ' + bad.filter(Boolean).join(', ')); process.exit(2); }
 const OUT = arg('--out', `.cache/probe/${id}`), ASKS = Number(arg('--asks', 2)), ZOOM = Math.max(1, Math.min(4, Number(arg('--zoom', 1))));
+if (!Number.isInteger(ASKS) || ASKS < 1 || ASKS > 8 || !Number.isFinite(ZOOM)) {
+  console.error('SHAPE use 1–8 asks and numeric zoom'); process.exit(2);
+}
 mkdirSync(OUT, { recursive: true });
 
 // ---- 1. the pictures
@@ -119,7 +130,9 @@ Pick what you really see, not what would make sense. End your answer with one li
 `;
 function run(cmd, args, ms) {
   return new Promise((ok) => {
-    const out = [], p = spawn(cmd, args, { shell: WIN && !/\.exe$/i.test(cmd), stdio: ['ignore', 'pipe', 'pipe'] }); let timedOut = false;
+    const out = []; let timedOut = false, p;
+    try { p = spawnLocal(cmd, args, {stdio:['ignore','pipe','pipe']}); }
+    catch (e) { ok({code:2, out:e.message, timedOut}); return; }
     p.stdout.on('data', (d) => out.push(d)); p.stderr.on('data', (d) => out.push(d));
     const timer = setTimeout(() => { timedOut = true; try { if (WIN) execSync(`taskkill /pid ${p.pid} /T /F`, { stdio: 'ignore' }); else p.kill(); } catch {} }, ms);
     p.on('error', (e) => out.push(Buffer.from(`\n${e.message}\n`)));
@@ -151,13 +164,14 @@ if (!has('--dry')) {
     const r = await run(process.env.PI_CMD || 'pi', [...flags, '--session-dir', sess, '-p', `@${pf}`, 'Go.'], 5 * 60000);
     for (const f of [anon, pf, sess]) rmSync(f, { recursive: true, force: true });
     writeFileSync(`${OUT}/${tag}.log`, r.out);
-    if (/ECONNREFUSED|fetch failed|Connection error/i.test(r.out) && !lastJson(r.out)) return { error: 'the model server is not answering' };
+    if (/ECONNREFUSED|ECONNRESET|ENOTFOUND|fetch failed|Connection error/i.test(r.out) && r.code !== 0) return { error: 'the model server is not answering' };
+    if (r.code !== 0 || r.timedOut) return {error:r.timedOut ? 'timed out' : 'no JSON answer'};
     return lastJson(r.out) ?? { error: r.timedOut ? 'timed out' : 'no JSON answer' };
   };
   // a wrong choice that is only another name for the answer ("a windmill toy" for "a pinwheel", 150b): one text-only
   // question to a fresh session, no picture; cached per pair
   sameThing = async (want, got) => {
-    const k = `${want.toLowerCase()}|${got.toLowerCase()}`;
+    const k = JSON.stringify([key,want.toLowerCase(),got.toLowerCase()]);
     if (k in SAME) return SAME[k];
     const tok = randomBytes(6).toString('hex'), sess = `.cache/probe-anon/session-${tok}`, pf = `.cache/probe-anon/same-${tok}.md`;
     mkdirSync('.cache/probe-anon', { recursive: true });
@@ -166,6 +180,9 @@ if (!has('--dry')) {
     const r = await run(process.env.PI_CMD || 'pi', [...flags, '--session-dir', sess, '-p', `@${pf}`, 'Go.'], 3 * 60000);
     for (const f of [pf, sess]) rmSync(f, { recursive: true, force: true });
     const v = lastJson(r.out), yes = /^yes/i.test(String(v?.answer ?? ''));
+    if (r.code !== 0 || r.timedOut || !/^(yes|no)$/i.test(v?.answer ?? '')) {
+      console.error('ERROR: synonym judge incomplete. Retry with the same views.'); process.exit(2);
+    }
     SAME[k] = yes; try { writeFileSync(SAME_FILE, JSON.stringify(SAME, null, 1)); } catch {}
     return yes;
   };
@@ -192,6 +209,9 @@ for (const [i, p] of probes.entries()) {
     let ok1 = said === p.answer || (Array.isArray(p.accept) && p.accept.includes(said)), same = false;
     if (!ok1 && idx >= 0 && idx < opts.length - 1 && !/^(yes|no)$/i.test(p.answer) && sameThing) ok1 = same = await sameThing(p.answer, said);
     got.push({ said, note: same ? ` (another name for "${p.answer}": counts)` : '', ok: ok1, why: v.why ?? '', order: opts.slice(0, -1).join() });
+  }
+  if (got.some(x => /^\((timed out|no JSON answer|not a choice:)/.test(x.said))) {
+    console.error('ERROR: incomplete judge answer, keep geometry unchanged'); process.exit(2);
   }
   const ok = got.length > 0 && got.every((x) => x.ok);
   const say = got.map((x) => `"${x.said}"${x.note ?? ''}${x.why ? ` (${String(x.why).slice(0, 160)})` : ''}`).join('; then ');

@@ -21,7 +21,7 @@ export function mapText(m) {
   for (const r of m.rows) {
     const w = r1(r.box[2] - r.box[0]), h = r1(r.box[3] - r.box[1]), bits = [`x ${r1(r.box[0])}-${r1(r.box[2])}, y ${r1(r.box[1])}-${r1(r.box[3])} (${w} x ${h})`];
     if (k && r !== k) {
-      bits.push(`${r1(h / (k.box[3] - k.box[1]) * 100)}% of the kanji's height, ${r1(w / (k.box[2] - k.box[0]) * 100)}% of its width (box area ${r1((w * h) / ((k.box[2] - k.box[0]) * (k.box[3] - k.box[1])) * 100)}%)`);
+      bits.push(`${r1(h / (k.box[3] - k.box[1]) * 100)}% of the kanji's height, ${r1(w / (k.box[2] - k.box[0]) * 100)}% of its width (box area ${r1((w * h) / ((k.box[2] - k.box[0]) * (k.box[3] - k.box[1])) * 100)}%, framing only, different from big)`);
       const g = gap(r.box, k.box, m.aspect); bits.push(g >= 0 ? `${r1(g)} from the kanji's box` : `overlaps the kanji's box by ${overlap(r.box, k.box)}% of its own`);
       const side = (r.box[0] + r.box[2]) / 2 - (k.box[0] + k.box[2]) / 2; if (kw) bits.push(`${Math.abs(r2(side / kw))} kanji widths ${side > 0 ? 'right' : 'left'} of the kanji's middle`);
     }
