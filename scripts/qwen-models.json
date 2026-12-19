@@ -43,6 +43,20 @@
    "repairThinking": "high",
    "minutes": 30,
    "fixMinutes": 15
+  },
+  "glimmer": {
+   "label": "Muse Glimmer 1.5 30B NVFP4 (port 8015)",
+   "pi": "--provider muse-local --model glimmer_1_5 --thinking high",
+   "repairThinking": "high",
+   "minutes": 30,
+   "fixMinutes": 15
+  },
+  "glimmer-mix": {
+   "label": "Muse Glimmer 1.5 30B NVFP4, first round low thinking, repairs high",
+   "pi": "--provider muse-local --model glimmer_1_5 --thinking low",
+   "repairThinking": "high",
+   "minutes": 30,
+   "fixMinutes": 15
   }
  }
 }
