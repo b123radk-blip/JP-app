@@ -18,7 +18,7 @@ if (!want) { console.log(readFileSync(new URL(import.meta.url), 'utf8').split('\
 const plans = readdirSync(Q).filter((f) => f.endsWith('.md')).sort();
 const old = plans.find((f) => f === want || f === `${want}.md` || `${Q}/${f}` === want) ?? plans.find((f) => f.startsWith(`${want.replace(/\.md$/, '')}-`) || `${Q}/${f}` === want) ?? fail(`no plan ${want} in ${Q}`);
 const text = readFileSync(`${Q}/${old}`, 'utf8'), base = old.replace(/\.md$/, '');
-const type = (text.split('\n').find((l) => /^# /.test(l)) ?? '').match(/new scene `(q-[\w-]+)`/)?.[1] ?? fail(`${old}: its title names no new scene (\`q-...\`), so there is no stub to go back to`);
+const type = (text.split('\n').find((l) => /^# /.test(l)) ?? '').match(/(?:new )?scene `(q-[\w-]+)`/)?.[1] ?? fail(`${old}: its title names no new scene (\`q-...\`), so there is no stub to go back to`);
 const file = readdirSync('src/effects/vignettes').map((f) => `src/effects/vignettes/${f}`).find((f) => readFileSync(f, 'utf8').includes(`'${type}':`)) ?? fail(`no scene file registers '${type}'`);
 const first = git(`log --diff-filter=A --format=%H -- ${file}`).split('\n').pop();
 const stub = first && git(`show ${first}:${file}`);
