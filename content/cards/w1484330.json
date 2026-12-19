@@ -8,13 +8,7 @@
   "pos": ["v5r", "vt"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "emblem": "person",
-    "motion": { "type": "drift", "dir": "down" },
-    "backdrop": "sky:noon"
-  },
+  "effect": {"material": "ivory", "reveal": "draw", "backdrop": "sky:noon", "vignette": {"type": "q-put-on-head"}},
   "sentences": [
     {
       "segments": [ { "text": "その" }, { "text": "男", "reading": "おとこ" }, { "text": "はトラの" }, { "text": "面", "reading": "めん" }, { "text": "をかぶっていた。" } ],

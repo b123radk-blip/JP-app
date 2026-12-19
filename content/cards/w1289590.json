@@ -8,13 +8,7 @@
   "pos": ["v5r", "vi"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "emblem": { "type": "question", "color": "#ffd27a" },
-    "motion": "shake",
-    "backdrop": "sky:storm"
-  },
+  "effect": {"material": "ivory", "reveal": "draw", "backdrop": "sky:storm", "vignette": {"type": "q-troubled"}},
   "sentences": [
     {
       "segments": [ { "text": "僕", "reading": "ぼく" }, { "text": "はしばしばお" }, { "text": "金", "reading": "かね" }, { "text": "に" }, { "text": "困", "reading": "こま" }, { "text": "る。" } ],

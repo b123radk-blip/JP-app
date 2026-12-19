@@ -7,7 +7,6 @@
 > **Blind rerun (174-169b-hataraku-build-glimmer-mix-glimmer):** the same plan as 169b-hataraku-build, to measure the builder kit (tag "glimmer"); the scene file is back to its stub. Build it from this plan alone: do not look at earlier versions of the scene in git history or at any report, loop record, log or render in plans/qwen/ from earlier runs of this card.
 
 Card: w1451150
-Wait: 169b-hataraku-build-obj-crate.md
 Model: glimmer-mix
 Reviewer: local
 Inspect: --loop 8
