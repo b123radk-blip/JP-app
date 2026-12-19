@@ -833,7 +833,7 @@ async function executeTask(name) {
       throw Error('real-object layout needs attention: ' + (replay.out.split(/\r?\n/).filter(l => /^\s*FAIL |TOO FAR by /.test(l)).join(' / ') || tail(replay.out,4)));
     rec.push('Real-object layout rechecked before builder.');
   }
-  let why = null, reviews = 0, outcome = null, lastCheck = null, round = 0, ran = 0;
+  let why = null, badNote = null, reviews = 0, outcome = null, lastCheck = null, round = 0, ran = 0;
   const say = (s) => { rec.push(s); log(s.split('\n')[0]); };
   if (M.error) {   // a model the watcher can't run: say so once (a NOT DONE report), don't retry every minute
     mkdirSync(D, { recursive: true }); writeFileSync(`${D}/${name}`, `# NOT DONE (written by qwen-watch)\n\nThe plan's model can't run: ${M.error}.\n`);
@@ -871,13 +871,17 @@ async function executeTask(name) {
     if (restore.code !== 0) throw Error('try_value restore failed: ' + tail(restore.out,3));   // a try_value cut off mid-way: put its file back
     commitLeftovers(`Qwen (${M.name}): ${name}: round ${round} pi log and anything left uncommitted`);
     const g = guard(name, base); if (g) say(`Watcher: ${g}.`);
-    if (r.code !== 0 && !r.stuck && !r.timedOut) { outcome = 'NOT DONE: builder process failed'; break; }
+    // a tool call the server or pi rejected (Glimmer 170: "Tool 'edit' arguments violate 'required' at /edits/0") ends pi
+    // mid-build; that is one bad call, not a dead builder: check what it has and go on with the next round
+    const badCall = r.code !== 0 && !r.stuck && !r.timedOut ? (r.out.match(/Tool '[^']+' arguments [^\n]{0,160}|invalid tool call[^\n]{0,160}|tool_calls?[^\n]{0,40}(invalid|malformed|parse)[^\n]{0,120}/i) ?? [])[0] : null;
+    if (badCall) { say(`Watcher: pi stopped on a rejected tool call (${badCall}); checking what was built and going on`); badNote = `Your last round was cut off because one tool call was rejected: ${badCall}. Give every tool call all its required arguments (an edit needs, for each entry of "edits", both the exact old text and its new text; to change a whole file, use write). Pick up where you stopped: the files you already wrote are still there.`; }
+    else if (r.code !== 0 && !r.stuck && !r.timedOut) { outcome = 'NOT DONE: builder process failed'; break; }
     lastCheck = { ...(await check(name, plan, M.name)), model: M.label };
     say(`Watcher's checks: ${lastCheck.testOk ? 'npm test passed' : 'npm test FAILED'}; ${lastCheck.goalsOk == null ? 'no goals to check' : lastCheck.goalsLine}`);
     if (lastCheck.goalLines?.length) rec.push('```', ...lastCheck.goalLines, '```');
     if (lastCheck.inspectTail) rec.push('```', lastCheck.inspectTail, '```');
     if (!lastCheck.ok && lastCheck.crash) { say(`Watcher: TOOL CRASH: ${lastCheck.crash}`); outcome = `NEEDS OPUS: tool crash (ours, not the build's): ${lastCheck.crash.slice(0, 200)}`; push(name, rec); break; }
-    if (!lastCheck.ok) { why = checkText(lastCheck) + (g ? `\n\nAlso: the watcher ${g}.` : ''); push(name, rec); continue; }
+    if (!lastCheck.ok) { why = (badNote ? `${badNote}\n\n` : '') + checkText(lastCheck) + (g ? `\n\nAlso: the watcher ${g}.` : ''); badNote = null; push(name, rec); continue; }
     // The review starts on a clean tree. Checkers can leave tracked render artefacts.
     commitLeftovers('Build checks ' + name);
     const who = planReviewer(plan) === 'local' ? 'local reviewer' : 'Opus';
