@@ -73,3 +73,4 @@ import obj_pinwheel from './pinwheel.js'; OBJECTS['pinwheel'] = obj_pinwheel;
 import obj_ball from './ball.js'; OBJECTS['ball'] = obj_ball;
 import obj_crate from './crate.js'; OBJECTS['crate'] = obj_crate;
 import obj_watering_can_gl from './watering-can-gl.js'; OBJECTS['watering-can-gl'] = obj_watering_can_gl;
+import obj_step_ladder_gl from './step-ladder-gl.js'; OBJECTS['step-ladder-gl'] = obj_step_ladder_gl;
