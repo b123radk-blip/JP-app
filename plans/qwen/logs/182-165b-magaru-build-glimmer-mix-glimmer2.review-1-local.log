@@ -1,0 +1,5 @@
+model glimmer-mix (Muse Glimmer 1.5 30B NVFP4, first round low thinking, repairs high)
+
+All 15 checks PASS (17/17 including the two probes, per the watcher's run), no whole-loop faults, no snaps, code check clean. Beats measured on `reedTip`: bows right 0.39u / down 0.24u in 1.5–2.6, holds within 0.01u in 2.7–3.25, springs back left 0.39u in 3.4–4.3; straight at start and end (0u apart). Reed is 18.86% min big, 83–86% visible, rests on the ground line, tip at (0.78, 0.53, 0.35) at deepest curve. The whip shift (3.3→3.45) is within 0.2s of the plan and explained; the tube stem and `reedTip` flies flag are explained and measured clean.
+
+{"decision": "approve", "summary": "All goals pass with no faults or snaps; the reed bows 0.39u right/down, holds, and springs back, reading clearly from the seat and in both picture probes.", "fixes": []}

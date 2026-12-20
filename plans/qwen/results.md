@@ -241,3 +241,4 @@ ERROR: the comparison gave no valid completed JSON (exit 0)
 | 2026-12-20 04:03 | 180-plan-tanomu | glimmer | NEEDS OPUS | - | 2 | 43.9 | 0 |
 | 2026-12-20 04:32 | 181-plan-komaru | glimmer | PLANNED, build 181b-komaru-build queued | - | 2 | 28.6 | 0 |
 | 2026-12-20 04:42 | 181b-komaru-build | glimmer-mix | APPROVED by local glimmer-mix | 19/19 | 1 | 9.9 | 0 |
+| 2026-12-20 04:51 | 182-165b-magaru-build-glimmer-mix-glimmer2 | glimmer-mix | APPROVED by local glimmer-mix | 17/17 | 1 | 8.2 | 0 |
