@@ -1,5 +1,24 @@
 # Report: 175-object-watering-can-gl
 
+## Round 2: tell probe FAIL (spout read as mid-side)
+
+The watcher asked "Does a long thin spout rise from the bottom of the container to a tip above it?" and the model
+twice said no: the spout "attaches to the right side of the green container about midway up" (probe-1.png:
+the line emerged ~2/3 up the tank's front face). Cause: the spout's start point was buried at
+`sx = tankX - 0.3 * tankR, sy = 0.22 * tankH`, so although the line itself started low, it crossed the tank's
+front face at y = 0.63 of height — the visible emergence was high.
+
+Fix, only `src/effects/pieces/objects/watering-can-gl.js`:
+- Spout start moved to the tank's bottom-front inside the tank: `sx = tankX + 0.45 * tankR, sy = 0.04 * H`,
+  so it now emerges through the front face at y = 0.037u (0.23 of height, just above the base band) and rises
+  at 40 degrees to the same 0.95-height tip.
+- Tank shifted back (`tankX` -0.15L -> -0.23L) so the longer spout keeps the object centred.
+
+Measured before/after: `object-verify` length 0.217u / centre x (pass) -> 0.292u (limit 0.299u) / centre
+x 0.019u (limit 0.03u), height 0.169u, depth 0.103u, 1 draw call, 1456 triangles, colours 3 (second 15.6%,
+grey 3.8%) — all PASS. Views re-checked: card view now shows the spout leaving the bottom of the tank and
+rising to the grey rose above it; back view mirrors it; side/from-above unchanged in kind.
+
 ## What I changed
 Only `src/effects/pieces/objects/watering-can-gl.js` (the stub). One merged `solidProp` (1 draw call):
 - Tank: green #3c9a4a cylinder, diameter 0.55 of length, 0.8 of height, centred in the back half, z-squashed to the 0.095u depth; dark-green base band (added so a third colour shows).

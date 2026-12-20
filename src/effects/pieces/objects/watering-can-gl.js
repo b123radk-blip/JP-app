@@ -6,10 +6,10 @@ import { G } from '../shape-kit.js';
 const GREEN = 0x3c9a4a, GREY = 0x9a9a9a;
 export default function build(u, opts = {}) {
   const L = 0.239 * u, H = 0.159 * u, D = 0.095 * u;
-  const tankR = 0.55 * L / 2, tankH = 0.8 * H, tankX = -L * 0.15;
+  const tankR = 0.55 * L / 2, tankH = 0.8 * H, tankX = -L * 0.23;
   const tank = G.cyl(tankR, tankR, tankH, tankX, tankH / 2, 0, 0, 0, 0, 24).scale(1, 1, D / (2 * tankR));
   const tipY = 0.95 * H, a = 40 * Math.PI / 180;
-  const sx = tankX - 0.3 * tankR, sy = 0.22 * tankH;                    // buried in the tank, emerges low-front
+  const sx = tankX + 0.45 * tankR, sy = 0.04 * H;                       // starts at the tank's bottom-front, emerges low on its front face
   const tx = sx + (tipY - sy) / Math.tan(a), ty = tipY;
   const spout = G.poly([[sx, sy, 0], [tx, ty, 0]], 0.021 * L);
   const rose = G.cyl(0.06 * L, 0.06 * L, 0.09 * L, tx, ty, 0, 0, 0, -Math.PI / 2 + a, 20);
