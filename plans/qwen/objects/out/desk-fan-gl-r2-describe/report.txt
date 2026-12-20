@@ -1,0 +1,10 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "small pedestal fan")
+  seen: grey round guard ring with thin spokes: circular wire cage standing vertically around the blades
+  seen: three pale-blue fan blades: rounded petal/teardrop shapes radiating from the centre inside the ring
+  seen: white circular hub: disc at the centre of the blades
+  seen: white square motor housing: boxy block behind the hub
+  seen: white vertical pole: thin stand descending from the motor housing
+  seen: flat oval white base: wide disc-like foot at the bottom
+  odd: pale-blue fan blades instead of usual white/grey/black
+  odd: plain boxy white motor housing looks crude compared with the round guard
+  odd: no visible switch, cord, or controls; very toy-like and simplified
