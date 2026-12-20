@@ -87,6 +87,9 @@ ground). Then:
 - To measure a prop by name, give it one in the code (`mesh.name = 'sandbox'`) when the plan asks you to.
 
 ## Your tools
+- **The file tools, exactly:** `edit` takes `path` and `edits`, a list of `{ "oldText": "...", "newText": "..." }`.
+  Spell them `oldText` and `newText` (never old_str, new_str, old_string, new_string): a call with other names is
+  rejected and ends your whole run. To replace a whole file, use `write` (`path`, `content`).
 
 pi gives you three tools for this repo (plans/qwen/CHEATSHEET.md has the details and a scene to copy from):
 - `check_goals` (card, goals): every goal PASS or FAIL with its measured numbers, and the faults over the whole loop.
