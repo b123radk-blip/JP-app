@@ -13,18 +13,24 @@ export default function build(u, opts = {}) {
     [G.torus(R, 0.005 * u, Math.PI * 2, cx, cy, 0.022 * u), GREY], // front cage ring
     [G.torus(R, 0.005 * u, Math.PI * 2, cx, cy, -0.026 * u), GREY], // back cage ring
   ];
-  // 6 spokes: 3 diameters at 0/60/120 deg, in front of blades
+  // 6 spokes: 3 diameters at 0/60/120 deg, in front of blades, thin so they do not cut blades into extra lobes
   for (const a of [0, Math.PI / 3, 2 * Math.PI / 3])
-    parts.push([G.box(2 * R * 0.96, 0.0035 * u, 0.003 * u, 0, 0, 0.026 * u).rotateZ(a).translate(cx, cy, 0), GREY]);
-  // 3 blades: slab ellipses offset from hub, 120 deg apart, slightly behind front ring
+    parts.push([G.box(2 * R * 0.94, 0.0028 * u, 0.0025 * u, 0, 0, 0.026 * u).rotateZ(a).translate(cx, cy, 0), GREY]);
+  // 3 blades only: narrow teardrops (root at the hub, tip just inside the ring), 120 deg apart, one up.
+  // Narrow + separated leaves clear gaps between blades, so a viewer counts 3, not a merged blob.
   for (let i = 0; i < 3; i++) {
-    const s = new THREE.Shape(); s.absellipse(0, 0.052 * u, 0.030 * u, 0.046 * u, 0, Math.PI * 2);
+    const s = new THREE.Shape();
+    s.moveTo(0, 0.012 * u);
+    s.bezierCurveTo(0.016 * u, 0.018 * u, 0.018 * u, 0.040 * u, 0.014 * u, 0.062 * u);
+    s.quadraticCurveTo(0.009 * u, 0.078 * u, 0, 0.084 * u);
+    s.quadraticCurveTo(-0.009 * u, 0.078 * u, -0.014 * u, 0.062 * u);
+    s.bezierCurveTo(-0.018 * u, 0.040 * u, -0.016 * u, 0.018 * u, 0, 0.012 * u);
     const b = G.slab(s, 0.005 * u, 0.15); b.rotateZ(i * Math.PI * 2 / 3); b.translate(cx, cy, 0.004 * u);
     parts.push([b, BLUE]);
   }
   parts.push(
-    [G.cyl(0.019 * u, 0.019 * u, 0.014 * u, cx, cy, 0.012 * u, Math.PI / 2, 0, 0, 16), WHITE], // hub
-    [G.box(0.075 * u, 0.075 * u, 0.05 * u, cx, cy, -0.038 * u), WHITE], // motor behind hub
+    [G.cyl(0.032 * u, 0.032 * u, 0.014 * u, cx, cy, 0.012 * u, Math.PI / 2, 0, 0, 16), WHITE], // hub: blades radiate from it, covers motor front-on
+    [G.box(0.046 * u, 0.046 * u, 0.045 * u, cx, cy, -0.042 * u), WHITE], // motor behind hub (seen from the back)
   );
   return solidProp(parts);
 }
