@@ -42,3 +42,32 @@ local glimmer-mix: fix
 - F1 (src/effects/vignettes/q-lend.js, lend(): the RAISED constant and the raised lerp target in hp): RAISED is (1.25, 0.65, 0.21) vs plan (0.84, 0.488, 0.21) and her raised hand target is (1.10, 0.65, 0.22) vs plan palm (0.773, 0.612, 0.089). At t+3.5 the umbrella centre is [1.26, 0.65, 0.2], beside her head rather than over it, and its box (min x 1.145) just misses her body box (max x 1.14), so the support check reports the canopy SUNK INTO its own dark shaft by -0.21u. -> Set RAISED to (0.84, 0.488, 0.210) and the raised hp target to (0.773, 0.612, 0.089), keeping the lower-bow fudge that mirrors into hp. Re-run check_goals w1411160 with the goals file and loop 9: the t+3.5 fault must be gone. If gal2's touch at 3.8-7.4 exceeds 0.015u, nudge only hp by the direction seat reports ('to meet the hand the umbrella would move ...'), never RAISED.
 - F2 (src/effects/vignettes/q-lend.js, lend(): guy.group.position.set (both the setup line and the per-frame line in step)): guy stands at x 0.42 vs plan 0.34 (spacing to gal2 0.49u vs plan 0.57u); the builder's report is NOT DONE, so no reason for the 0.08u move is recorded. -> Change both guy position sets to B.maxX + 0.34 * u (z 0.16 * u, rotation 35 * D unchanged). His hand targets are world points, so his touch goal should hold; re-run check_goals with loop 9 and confirm the guy touch window 0.5-1.7 still passes at <= 0.015u with no new fault.
 
+## Round 2: Qwen fixes
+pi (glimmer-mix, --thinking high): 0 after 9.3 min.
+Watcher's checks: npm test passed; ## Goals: 22 of 24 PASS
+```
+  PASS hand-over: no fist inside the thing, owner: 18 moments, e.g. t+0: nothing passes into it
+  FAIL hand-over: no fist inside the thing, friend: fails at t+3.5, t+6.5 of 18 moments; t+3.5: model gal2 PASSES INTO mesh white/red #f2ede1/#d63a2f: 5 skin points inside it, near the bones ShoulderR, Neck, ShoulderL; t+6.5: model gal2 PASSES INTO mesh white/red #f2ede1/#d63a2f: 108 skin points inside it, near the bones FistL, FistR, UpperLegL
+  PASS the umbrella shows big: 18 moments, minimum at t+3.5: shows 12.44% as big as the kanji (needs ≥ 8) [83/667 pixels]
+  PASS the learner sees the owner: 18 moments, e.g. t+0: 100% visible (needs ≥ 85)
+  PASS the learner sees the friend: 18 moments, e.g. t+0: 100% visible (needs ≥ 80)
+  PASS the learner sees the kanji: 18 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS moves smoothly: no snaps, the loop ends where it starts: no snaps
+  PASS joints move as a body can: elbows fold one way, necks turn within reach: every elbow and neck stays in a human range
+  PASS alive: nobody stands frozen for 1.5 s (a breath, a glance, a weight shift: kit a.alive): no frozen interval found outside declared rest holds
+  PASS nothing slides by itself: a thing lying on the ground moves along it only while something moving pushes it: every move has a cause
+  PASS the body works with the hands: a long move of a held thing comes with the hips or chest moving: every long move of a held thing has the body in it
+  PASS tools go and come back: a held tool used in strokes returns between them: no held thing creeps one way in steps
+  PASS hand-over: it waits still while it changes hands (t+1.9 to t+2.7): umbrella drifts up to 0u and turns up to 0° (needs ≤ 0.02u, ≤ 5°; worst near t+1.9)
+  PASS hand-over: it goes from the owner to the friend (t+0.5 to t+2.8): umbrella moves right 0.23u (needs ≥ 0.15; all of it: right 0.23, toward you 0.03, up 0.03)
+  PASS the lent umbrella comes back to the owner (t+6.2 to t+8.6): umbrella moves left 0.28u (needs ≥ 0.15; all of it: left (toward the kanji) 0.28, down 0.25)
+  PASS the owner watches the umbrella go out (t+1.3 to t+2.4): guy's face is up to 9° off gal2 (worst near t+1.3) (34 samples, needs ≤ 45°; face the target or move the hold inside the gaze ramp)
+  PASS the friend watches the umbrella come to her (t+1.7 to t+2.6): gal2's face is up to 10° off guy (worst near t+2) (28 samples, needs ≤ 45°; face the target or move the hold inside the gaze ramp)
+  PASS the friend checks with the owner after the rain (t+4.6 to t+5.4): gal2's face is up to 39° off guy (worst near t+4.6) (25 samples, needs ≤ 45°; face the target or move the hold inside the gaze ramp)
+  PASS the owner watches her off (t+4.3 to t+4.9): guy's face is up to 8° off gal2 (worst near t+4.4) (19 samples, needs ≤ 45°; face the target or move the hold inside the gaze ramp)
+  FAIL hand-over: the owner's palm is on the umbrella while it travels out (t+0.5 to t+1.7): fails at 5 of 7 moments; t+1: 0.064u from skin to surface (0 of 475 skin points within 0.01u); to meet the hand the umbrella would move 0.044u left, 0.037u up, 0.028u away (needs ≤ 0.015); t+1.1: 0.068u from skin to surface (0 of 475 skin points within 0.01u); to meet the hand the umbrella would move 0.047u left, 0.039u up, 0.029u away (needs ≤ 0.015); t+1.25: 0.073u from skin to surface (0 of 475 skin points within 0.01u); to meet the hand the umbrella would move 0.052u left, 0.042u up, 0.03u away (needs ≤ 0.015)
+  PASS hand-over: the friend's palm is on it before the owner lets go (both hold it 0.3 s or more) (t+1.8 to t+2.7): 5 moments, e.g. t+1.8: touching (76 of 475 skin points within 0.01u) (needs ≤ 0.015)
+  PASS hand-over: she keeps it while she uses it in the rain (t+3.8 to t+7.4): 19 moments, e.g. t+3.8: touching (20 of 475 skin points within 0.01u) (needs ≤ 0.015)
+  PASS nothing hides the umbrella while it changes hands (t+1.8 to t+6.2): 23 moments, e.g. t+1.8: 99% shows in the picture (needs ≥ 60)
+  PASS the rain spreads across its strip, not in a line (t+4 to t+6.2): 12 moments, e.g. t+4: 24 spread x 0.35u, z 0.25u, not lined up (0.08)
+```
