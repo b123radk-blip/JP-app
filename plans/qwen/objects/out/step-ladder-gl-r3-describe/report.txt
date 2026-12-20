@@ -1,0 +1,10 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "tall orange-and-silver A-frame step ladder")
+  seen: two long straight silver-grey side rails, near-vertical in front/back views and converging into an A in side view
+  seen: small dark grey/black feet at the bottom of each rail
+  seen: four horizontal flat orange rectangular rungs/steps spanning between the rails
+  seen: a larger flat orange rectangular platform/box at the very top, wider than the rungs
+  seen: a thin horizontal silver/grey cross-bar between the rails in the lower half
+  seen: short orange step stubs sticking out to one side in the side view
+  odd: top orange block appears separated by a gap from the rungs below in front/back views
+  odd: orange steps look detached and stub-like in the side view
+  odd: front and back views look almost identical
