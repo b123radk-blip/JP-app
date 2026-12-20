@@ -1,20 +1,13 @@
-# NOT DONE (written by qwen-watch)
+# Plan 179 done: かぶる "to put on (one's head); to wear" (card w1484330)
 
-pi ended (0) after 18.1 min without a report. Last lines of its output:
+Idea: a girl holds a big straw hat in front of her with both hands, raises it up over her head and sets it on her head, where it stays.
 
-```
-Plan 179 committed (`9f70e2d6`), not pushed.
+Why a child gets it: the hat visibly travels from her hands to her head and stays on — hands, head and hat, nothing else. The payoff (3.2 s, worn and still until 6.0 s) is unmistakable from the learner's seat, and the `fits` goal (100% of head and hair covered, 0.02u off-centre) keeps it sitting like a real hat.
 
-**Files** — `plans/qwen/qplans/179-kaburu/`:
-- `plan.md` — gal2 holds a library `straw-hat` in front of her, raises it over her head (hands stay under the brim, arms can't reach higher), sets it on via `wear(..., 0.137)`, bounces/nods, then lifts it off and returns to the hold. 7 s loop.
-- `layout.json` — checked blockout: gal2 at feet x 0.50, z 0.10; hat keys 0 → 1.4 → 1.8 → 2.2 → 3.2 (worn) → 6.0 → 6.2 → 6.5 → 6.8; eight chained hand reaches per side.
-- `goals.json` — 17 goals (wear-head template: `fits` 90, `touches` right hand, `moves` down, `still`, `big` 8; plus `sees` eyes/hat, whole-loop `clear`, `visible` gal2/kanji, two `probe` questions).
-- `objects.json` — `straw-hat` as a library object.
+What could still look unnatural: the arms cannot follow the hat above y 0.78 (arm 0.28u from a shoulder at y 0.54), so the hands stay 0.14u under the brim at the 0.92 plateau and the hat briefly passes above the palms; the builder's `grip` calls must keep the palms against the underside rather than reaching for the centre. The reset (5.6–6.8) is also brisk, and the brim covers 18–19% of her body during the holds.
 
-**Checks:**
-- `plan-lint`: **0 errors**, 1 warning (no `looks` goal — deliberate: the hat is below/above head level, needs a 50°+ neck turn; documented in `## Lint notes`).
-- `plan-check`: **17/17 goals PASS, no TOO FAR reach, no snap** (`fits` 100%, `big` 14.8%, `visible gal2` 83%, `visible kanji` 100%). One residual fault line: FLOATS ABOVE at t+2–2.25 — a blockout artifact (wrist points sit 0.18u below the brim); the built scene grips the brim from below, so the hat is held. Documented in the plan.
+Round 2 fix: the t+2 to t+2.25 FLOATS ABOVE fault (hat 0.07u over the forehead surface at the old 0.96 plateau) is fixed in the layout — the hat now drops to a 0.92 plateau at 2.0–2.2, inside her model's box, so plan-check reports no FLOATS ABOVE / PASSES INTO / SUNK INTO fault. The 1.8–3.2 `moves down` goal still measures 0.08u from the 0.96 peak to the worn 0.88. The one remaining whole-loop line is the `visible gal2` 81% note (min 80), explained in the plan's `## Lint notes`.
 
-**For the builder** (`179b-kaburu-build.md`): use `OBJECTS['straw-hat'](u)` in a `sun-hat` group, two `grip`s from below at the Timing hand points, `wear` 3.2–6.0, `alive` with `glanceK: 0`, catalog cost `pdc('gal2') + pdc(2)`.
-
-```
+Checks:
+- `plan-lint`: **0 errors**, 1 warning (no `looks` goal — deliberate: the hat sits below/above head level, needing a 50°+ neck turn; documented in `## Lint notes`).
+- `plan-check`: **Goals the layout can check: 17 of 17 PASS (2 more only once built)** — no TOO FAR reach, no snap, no FLOATS ABOVE / PASSES INTO / SUNK INTO fault (`fits` 100%, `big` 15.46%, `visible gal2` 83%, `visible kanji` 100%).

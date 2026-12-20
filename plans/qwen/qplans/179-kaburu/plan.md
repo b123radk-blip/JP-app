@@ -9,7 +9,8 @@ A new word card, with **goals** in `plans/qwen/qplans/179-kaburu/goals.json`, th
 `plans/qwen/qplans/179-kaburu/layout.json` and the objects in `plans/qwen/qplans/179-kaburu/objects.json`.
 Read `plans/qwen/CHEATSHEET.md` first and the skills on the `Skills:` line below. You write the code; the plan
 gives the numbers. The layout is checked with the real person (plan-check: **17 of 17 goals PASS, no TOO FAR
-reach, no snap**; the one whole-loop fault line it still lists is explained in `## Lint notes`).
+reach, no snap, and no FLOATS ABOVE / PASSES INTO / SUNK INTO fault**; the one whole-loop line it
+still lists is the `visible gal2` 81% visibility note, explained in `## Lint notes`).
 
 **The idea a child should get:** a girl holds a big **straw hat** in front of her with both hands, **raises it
 up over her head** and **sets it on her head** — and it stays on. The thing everyone cares about is the hat
@@ -59,7 +60,7 @@ Skills: pose-a-person, hold-a-prop, wear-on-head-or-face, animate-beats, read-fr
   measuring `fits` again.
 - **In her hands** (0 to 3.2 and 5.6 to 7.0): both hands `grip` the brim **from below**, every frame,
   at the hand points in `## Timing` (they follow the hat, staying 0.04u under the brim at the hold and
-  0.18u under it once it is above her head — her shoulder at y 0.54 and arm 0.28u cannot reach higher).
+  0.14u under it at the 0.92 plateau above her head — her shoulder at y 0.54 and arm 0.28u cannot reach higher).
   `toward` from the hand to the hat's middle (up and inward, palm against the underside of the brim),
   `r = 0.02 * u`, `k = inOut(v, 0, 0.4, 3.2, 0.4)` (and again from 5.6 to 7.0). The hat itself follows
   the keyed path in `## Timing` — do **not** use `a.hold()` (it places a prop from one palm and would
@@ -83,11 +84,13 @@ Skills: pose-a-person, hold-a-prop, wear-on-head-or-face, animate-beats, read-fr
   under the brim at (0.33, 0.31, 0.18) and (0.67, 0.31, 0.18) — 0.04u under the brim plane, 0.27u from the
   shoulder. Her face and eyes show.
 - **1.0 to 2.2 — the lift and back over her head:** the hat rises to (0.50, 0.72, 0.20) at 1.4, then to
-  (0.50, 0.96, 0.20) at 1.8, just over her head (top y 0.93), and to (0.50, 0.96, 0.10) at 2.2. Both hands
+  (0.50, 0.96, 0.20) at 1.8, just over her head (top y 0.93), drops to (0.50, 0.92, 0.15) at 2.0 and
+  to (0.50, 0.92, 0.10) at 2.2 — the 0.92 plateau keeps the brim's underside inside her model's box
+  (top 0.93–0.94), so the support check sees it on her head, not floating over it. Both hands
   stay under the brim the whole time at (0.38, 0.78, 0.14) and (0.62, 0.78, 0.14) — her arms cannot
   follow the hat above y 0.78, so the hands stay below the brim while it passes them.
-- **2.2 to 3.2 — it comes down onto the head:** (0.50, 0.96, 0.10) → (0.50, 0.88, 0.02), 0.08u down
-  (the template's `moves down` goal), her hands going down with it to (0.30, 0.78, 0.10) and
+- **2.2 to 3.2 — it comes down onto the head:** (0.50, 0.92, 0.10) → (0.50, 0.88, 0.02); the 1.8–3.2
+  descent from the 0.96 peak to the worn 0.88 is the template's `moves down` goal (0.08u), her hands going down with it to (0.30, 0.78, 0.10) and
   (0.70, 0.78, 0.10) (just outside the brim's edges, so the forearms never cross the disc), leaning
   (bow 0.15). From 3.2 `wear` seats it and it stays on her head.
 - **3.2 to 3.4 — let go:** both grips ease to 0; **3.4 to 5.6** her hands rest low in front of her
@@ -106,8 +109,9 @@ Skills: pose-a-person, hold-a-prop, wear-on-head-or-face, animate-beats, read-fr
 - After every change: `check_goals` with card w1484330, goals
   `plans/qwen/qplans/179-kaburu/goals.json`, loop 7.
 - The plan-check of this layout: **17 of 17 goals PASS**, every reach inside the arm, no snaps, the loop
-  closes, `fits` 100%, `big` 15%, `visible gal2` 82%, `visible kanji` 100%. The two remaining whole-loop
-  fault lines are blockout artifacts, explained in `## Lint notes`.
+  closes, `fits` 100%, `big` 15%, `visible gal2` 82%, `visible kanji` 100%, and no FLOATS ABOVE /
+  PASSES INTO / SUNK INTO fault. The one remaining whole-loop line is the `visible gal2` 81%
+  visibility note, explained in `## Lint notes`.
 - If `fits` FAILs after the change, `wear`'s rim radius (0.137) or the crown's radius is wrong; measure
   with `measure --what "gal2 head (middle),sun-hat"` and never shrink the head or resize the hat.
 - If a hand misses the brim in the built scene, `measure` the hand and the hat at the failing moment and
@@ -121,10 +125,12 @@ Skills: pose-a-person, hold-a-prop, wear-on-head-or-face, animate-beats, read-fr
 
 ## Lint notes
 
-- FLOATS ABOVE at t+2 to t+2.25: the hat 0.07u over her head in mid-raise. In the blockout the hands
-  are IK wrist points sitting 0.18u below the brim, so nothing counts as holding it; in the built scene
-  both `grip`s put the palms against the brim's underside the whole time. The `still` / `fits` goals only
-  cover the worn windows, where the blockout measures 100% fit and 0.02u drift.
+- FLOATS ABOVE (fixed in the layout): an earlier 0.96 plateau from 1.8 to 2.2 left the brim's
+  underside 0.07u over the forehead surface under the hat's middle at t+2 to t+2.25 (the ray-down
+  support check, the hands being 0.18u below the brim). The layout now drops the hat to a 0.92
+  plateau at 2.0–2.2, inside her model's box, and plan-check reports no FLOATS ABOVE fault; the
+  `still` / `fits` goals still cover only the worn windows, where the blockout measures 100% fit
+  and 0.02u drift.
 - visible: `visible gal2` is min 80, not 85. While she holds the hat in front of her (0 to 1.0 and 6.5 to
   7) the hat covers 18% of her body — that is the hold itself, and her face and eyes still show (74% at
   t+0.4). The hat cannot be held lower or further forward: her arm is 0.28u from a shoulder at y 0.54.
