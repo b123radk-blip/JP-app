@@ -1,5 +1,28 @@
 # Report: 175-object-watering-can-gl
 
+## Round 3: tell probe FAIL again (spout read as side, not bottom)
+
+The watcher re-asked the same question on the round-2 picture (probe-1.png): first answer "yes"
+("from the lower side"), second "no" ("attaches to the side of the green container, not its bottom").
+Comparing that card view with the geometry: the spout's start was buried 0.55*tankR inside the tank, so the
+visible emergence was at y = 0.23H, just above the dark base band — a side attachment. The 2x close-up passed
+because the low start is visible there; at card scale only the emergence point matters.
+
+Fix, only `src/effects/pieces/objects/watering-can-gl.js`:
+- Spout start moved to just inside the front face (`tankX + tankR - 0.012u`, `sy = 0.03H`), so it now crosses
+  the front face at y ~0.095H, inside the dark base band, and rises at 40 degrees. The end cap no longer
+  pokes below the tank in the side view.
+- Length compensation for the longer visible run: tank diameter 0.55 -> 0.50 of length, tank shifted back
+  (`tankX` -0.23L -> -0.27L), tip 0.95 -> 0.90 of height (still 0.10H above the tank top), rose centred
+  0.02L back along the spout so its tip stays inside the rose.
+
+Measured: first attempt length 0.300u (FAIL, limit 0.299u) -> tip 0.90H: 0.296u -> start raised: final
+length 0.293u, height 0.162u, depth 0.103u, bottom at 0u, centre x 0.016u, 1 draw call, 1456 triangles,
+colours #339933 80.7% / #336633 15.6% / #999999 3.7% — all PASS (`VERIFY COMPLETE: geometry passed`).
+Views re-checked: card / three-quarter / back all show the spout leaving the dark base band and rising to the
+grey rose above the tank; side view nub gone. No `angles.json`: the failing view was the card view itself,
+so geometry, not camera, was the fix.
+
 ## Round 2: tell probe FAIL (spout read as mid-side)
 
 The watcher asked "Does a long thin spout rise from the bottom of the container to a tip above it?" and the model
