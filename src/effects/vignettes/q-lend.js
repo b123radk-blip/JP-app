@@ -16,19 +16,19 @@ const sm = (x) => { x = THREE.MathUtils.clamp(x, 0, 1); return x * x * (3 - 2 * 
 function lend(ctx, spec, stage) {
   const u = stage.u, B = stage.box, group = new THREE.Group(), floor = B.minY;
   const guy = actor('guy', ADULT * u), gal = actor('gal2', ADULT * u);
-  guy.group.position.set(B.maxX + 0.42 * u, floor, 0.16 * u); guy.group.rotation.y = 35 * D;
+  guy.group.position.set(B.maxX + 0.34 * u, floor, 0.16 * u); guy.group.rotation.y = 35 * D;
   gal.group.position.set(B.maxX + 0.91 * u, floor, 0.10 * u); gal.group.rotation.y = -25 * D;
   group.add(guy.group, gal.group);
   const umb = OBJECTS['umbrella'](u, { closed: 1 }); umb.name = 'umbrella'; group.add(umb);
   const rain = many([[G.box(0.012 * u, 0.09 * u, 0.012 * u, 0, 0, 0), 0x9fc8e8]], 24);
   rain.name = 'rain'; rain.userData.flies = true; group.add(rain);
   const P = (x, y, z) => new THREE.Vector3(B.maxX + x * u, floor + y * u, z * u);
-  const REST = P(0.56, 0.24, 0.20), OFFERED = P(0.79, 0.268, 0.230), RAISED = P(1.25, 0.65, 0.21);
+  const REST = P(0.56, 0.24, 0.20), OFFERED = P(0.79, 0.268, 0.230), RAISED = P(0.84, 0.488, 0.210);
   return { group, step(t) {
     const A = acts(ctx, t, LOOP), v = A.u < 0 ? 0 : A.v;
     const T = timeline(v, { offer: [0.6, 0.4], raise: [3.0, 0.4], lower: [6.3, 0.4], home: [7.9, 0.4] });
     guy.pose('Idle', t); gal.pose('Idle', t);
-    guy.group.position.set(B.maxX + 0.42 * u, floor, 0.16 * u); guy.group.rotation.y = 35 * D;
+    guy.group.position.set(B.maxX + 0.34 * u, floor, 0.16 * u); guy.group.rotation.y = 35 * D;
     gal.group.position.set(B.maxX + 0.91 * u, floor, 0.10 * u); gal.group.rotation.y = -25 * D;
     // the umbrella path (rotation.y = PI every frame, so the hook faces the owner)
     const pos = REST.clone().lerp(OFFERED, T.offer).lerp(RAISED, T.raise).lerp(OFFERED, T.lower).lerp(REST, T.home);
@@ -45,7 +45,7 @@ function lend(ctx, spec, stage) {
     const gp = new THREE.Vector3(0.49, 0.36, 0.09).lerp(new THREE.Vector3(0.68, 0.365, 0.105), T.offer).lerp(new THREE.Vector3(0.49, 0.36, 0.09), T.home);
     if (kg > 0) guy.handTo('L', W(gp.x, gp.y, gp.z), kg);
     const kh = sm((v - 1.0) / 0.4) * (1 - sm((v - 7.2) / 0.4));
-    const hp = new THREE.Vector3(0.76, 0.39, 0.21).lerp(new THREE.Vector3(1.10, 0.65, 0.22), T.raise).lerp(new THREE.Vector3(0.76, 0.39, 0.21), T.lower);
+    const hp = new THREE.Vector3(0.76, 0.39, 0.21).lerp(new THREE.Vector3(0.793, 0.582, 0.119), T.raise).lerp(new THREE.Vector3(0.76, 0.39, 0.21), T.lower);
     hp.x += Math.sin(Math.PI * T.lower) * 0.2; hp.y -= Math.sin(Math.PI * T.lower) * 0.1; // same bow as the umbrella
     if (kh > 0) gal.handTo('R', W(hp.x, hp.y, hp.z), kh);
     // his right hand waves good-bye 4.3-5.1, a little wag on top
