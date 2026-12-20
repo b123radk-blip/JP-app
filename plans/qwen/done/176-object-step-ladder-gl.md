@@ -1,5 +1,24 @@
 # Report: 176-object-step-ladder-gl
 
+## Round 3: back rails (watcher describe-it)
+- The fresh model said "a tall orange-and-white step ladder" and the comparison
+  flagged `missing: back rails`. The four rails were all in the geometry, but
+  front and back rails share the same x and thickness, so from straight front
+  and back they project exactly on top of each other -- a viewer only ever
+  counts two rails, and nothing tied the splayed pair in the three-quarter
+  view to the front pair.
+- Only `src/effects/pieces/objects/step-ladder-gl.js`: added three grey braces
+  in the same single `solidProp` (still 1 draw call): a side brace on each side
+  joining the front rail to the back rail at 0.45 of the height, and a cross-bar
+  between the two back rails at 0.5 of the height (`-0.5 * dz` in z). Real
+  step-ladder features; all inside the existing bounding box, so size, steps,
+  cap and rails are unchanged. No `step-ladder-gl-angles.json` was offered or
+  needed -- this was a missing-part fix, not a view-angle failure.
+- Verify: all geometry PASS, 1 mesh, 192 triangles. In the views the grey
+  cross-bar now shows between the front rails in the card view, and the side
+  braces make the back frame read as its own pair in the three-quarter and
+  side views. The pre-existing length/bottom notes below stand.
+
 ## What I changed
 - Round 2 (only `src/effects/pieces/objects/step-ladder-gl.js`): the watcher's fresh-model
   description said "five steps", "top step wider than the lower steps" and "missing orange top cap".

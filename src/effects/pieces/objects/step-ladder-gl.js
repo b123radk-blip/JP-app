@@ -21,6 +21,15 @@ export default function build(u, opts = {}) {
     // Steps span the whole gap between the front rails (1.02 * W, ends embedded).
     parts.push([G.box(1.02 * W, th, depth, 0, y, zf - depth / 2 + t / 2), ORANGE]);
   }
+  // Braces link the front and back frames: a grey bar on each side joining the
+  // front rail to the back rail, and a grey cross-bar between the two back rails.
+  // From straight front/back the back rails line up exactly behind the front
+  // ones, so without these a viewer counts only two rails; the cross-bar shows
+  // between the front rails (behind a step gap) and the side braces show the
+  // second frame splaying away in the three-quarter and side views.
+  const bt = t * 0.7, bf = 0.45;
+  for (const sx of [-1, 1]) parts.push([G.box(bt, bt, 2 * dz * (1 - bf) + t, sx * 0.5 * W, bf * H, 0), GREY]);
+  parts.push([G.box(W + t, bt, bt, 0, 0.5 * H, -0.5 * dz), GREY]);
   // Top cap: a chunky block across the top where front and back rails meet,
   // not a thin board like the steps -- 0.6 of the length wide, deep in z, tall.
   parts.push([G.box(0.6 * W, 0.055 * u, 0.11 * u, 0, H - 0.0275 * u, 0), ORANGE]);
