@@ -1,0 +1,11 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a small white pedestal fan with blue petal blades")
+  seen: flat oval white base at the bottom
+  seen: short straight white vertical pole rising from the centre of the base
+  seen: large thin grey circular cage/ring at the top
+  seen: straight grey spokes radiating across the inside of the cage
+  seen: three light-blue petal-shaped blades inside the cage
+  seen: round white central hub in front view
+  seen: white rectangular box-like motor housing behind the hub, visible from three-quarter and back views
+  odd: the blades look like flower petals rather than conventional fan blades
+  odd: the round front hub becomes a plain white rectangular box from behind
+  odd: the cage is a simple ring with straight spokes rather than a dense fan grille
