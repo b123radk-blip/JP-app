@@ -33,3 +33,22 @@ No Opts in the task, so only the plain state was verified (no option state exist
 ## What still looks wrong
 - Cage top reaches 0.265u (brief's own 1.0-length cage centred at 0.7 height implies this); within the checker's 25% tolerance.
 - Back motor box looks plain white from behind; acceptable per brief (box behind hub).
+
+## Round 3 fix (watcher: views.png not opened after the last change)
+- Re-ran `object-verify` and opened `views.png`, `zoom-front.png` and `zoom-back.png` after the change. All brief lines hold: flat white base disc, white stand, grey ring with 6 front spokes, exactly three light-blue blades 120° apart around a white hub, white motor box behind the hub.
+- Two defects found in the side view: the stand stopped at 0.55 of height, short of the motor box (floating head), and the front/back cage rings were unconnected hoops. Fixes, same file only: stand now runs up into the motor box (z centred on it); 4 short grey struts along z join the two rings at 0/90/180/270°. Also made the base a true flat disc (equal top/bottom radius 0.35 of length).
+- After: depth improved 0.141u -> 0.129u (target 0.133u); side view shows one joined cage frame and the stand meeting the motor; front/back/three-quarter/from-above unchanged in reading (three blades, hub, spokes, motor behind hub).
+
+## Checks (round 3)
+```
+Object desk-fan-gl: length 0.195u (x), height 0.265u (y), depth 0.129u (z); 1 mesh (draw calls), 2836 triangles
+  PASS length about 0.185u: 0.195u
+  PASS height about 0.239u: 0.265u
+  PASS depth about 0.133u: 0.129u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS draw calls at most 4: 1
+  PASS triangles at most 8000: 2836
+  PASS colours that show: 3 colours, the second 32.3%
+VERIFY COMPLETE: geometry passed
+```
