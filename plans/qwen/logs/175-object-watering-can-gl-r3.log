@@ -1,0 +1,14 @@
+model glimmer-mix (Muse Glimmer 1.5 30B NVFP4, first round low thinking, repairs high): pi --provider muse-local --model glimmer_1_5 --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.9 min
+
+Done — committed (`ac743943`), not pushed.
+
+**Diagnosis:** The round-2 spout start was buried inside the tank, so the visible emergence crossed the front face at 0.23H, just above the dark base band — reading as a side attachment. The 2× close-up passed because the low buried start is visible there; at card scale only the emergence point matters.
+
+**Fix** (only `src/effects/pieces/objects/watering-can-gl.js`):
+- Spout start moved to just inside the front face at ground level (`tankX + tankR − 0.012u`, `sy = 0.03H`), so it now emerges at ~0.095H, inside the dark base band.
+- Length compensation for the longer run: tank diameter 0.55 → 0.50 of length, tank shifted back, tip 0.95 → 0.90H (still above the tank top), rose seated slightly back on the tip.
+
+**Verify:** all PASS — length 0.293u, height 0.162u, depth 0.103u, bottom at 0u, centre x 0.016u, 1 draw call, 1456 triangles, 3 colours. Views re-checked after each change: card/three-quarter/back show the spout leaving the base band and rising to the grey rose; the side-view end-cap nub is gone.
+
+No `angles.json` needed — the failing view was the card view itself, so geometry was the right fix. Report updated in `plans/qwen/done/175-object-watering-can-gl.md`.
