@@ -1,0 +1,4 @@
+model glimmer-mix (Muse Glimmer 1.5 30B NVFP4, first round low thinking, repairs high): pi --provider muse-local --model glimmer_1_5 --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.4 min
+
+Done. Desk fan built as a single merged mesh (1 draw call, 2276 triangles), all geometry checks PASS, and the final five views read clearly as a fan from every angle. Report written to `plans/qwen/done/178-object-desk-fan-gl.md` and committed (not pushed).
