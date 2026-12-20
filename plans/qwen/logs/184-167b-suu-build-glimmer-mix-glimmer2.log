@@ -1,0 +1,9 @@
+model glimmer-mix (Muse Glimmer 1.5 30B NVFP4, first round low thinking, repairs high): pi --provider muse-local --model glimmer_1_5 --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.3 min
+
+Done — committed, not pushed.
+
+- **Scene:** `src/effects/vignettes/q-inhale.js` (w1228260 吸う). Fixed three measured defects: a 0-duration `lookK` ramp (54.6° head snap at t+1.4), a fan-slide return ending past the 7s loop (9.3s), and streaks shrinking to invisibility before the `big`/`sees` windows end. Slowed travel to 3.2s and gentled the shrink to `1 - 0.35·kI`.
+- **Checks:** `npm test` 118 pass / 0 fail; cost check 0 mismatches; motion Snaps `none`, 11/11 motion goals; `check_goals` 16/16; inspect 4/4 goals, no faults over the whole loop.
+- **Deviation reported:** a small air cluster still lingers 0.1u short of his face during the hold — the plan's full shrink to zero by 2.9s is measurably incompatible with its own `big`/`sees` goals (tried 0.6× and 0.35× shrink at 2.9s; still 5.70% at 2.6s). Direction (in, never out) is preserved.
+- **Report:** `plans/qwen/done/184-167b-suu-build-glimmer-mix-glimmer2.md`
