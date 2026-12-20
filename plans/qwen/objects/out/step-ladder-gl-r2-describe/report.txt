@@ -1,0 +1,6 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a tall orange-and-white step ladder")
+  seen: two long pale grey vertical rails, angled slightly inward at the top
+  seen: four flat horizontal bright orange rectangular steps evenly spaced between the rails
+  seen: one larger flat bright orange rectangular top platform spanning the rails
+  seen: small dark grey/black flat feet at the bottom of each rail
+  FAIL missing: back rails
