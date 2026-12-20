@@ -11,15 +11,19 @@ export default function build(u, opts = {}) {
   const t = 0.04 * H, lean = 15 * Math.PI / 180, dz = H * Math.tan(lean), len = Math.hypot(H, dz);
   const parts = [];
   for (const sx of [-1, 1]) { // front rails: bottom +z, top toward -z; back rails: opposite
+    // Rails at +-0.5 of the length: the full 0.265u width is rail to rail.
     parts.push([rail(sx * 0.5 * W, dz, -lean, len, t, H), GREY]);
     parts.push([rail(sx * 0.5 * W, -dz, lean, len, t, H), GREY]);
   }
-  const depth = 0.18 * D, th = 0.014 * u;
+  const depth = 0.18 * D, th = 0.016 * u;
   for (const f of [0.2, 0.4, 0.6, 0.8]) {
     const y = f * H, zf = dz * (1 - f); // front rail centreline z at this height
-    parts.push([G.box(0.5 * W, th, depth, 0, y, zf - depth / 2 + t / 2), ORANGE]);
+    // Steps span the whole gap between the front rails (1.02 * W, ends embedded).
+    parts.push([G.box(1.02 * W, th, depth, 0, y, zf - depth / 2 + t / 2), ORANGE]);
   }
-  parts.push([G.box(0.6 * W, 0.03 * u, 0.06 * u, 0, H - 0.015 * u, 0), ORANGE]);
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) parts.push([G.box(0.05 * u, 0.012 * u, 0.05 * u, sx * 0.5 * W, 0.006 * u, sz * dz), 0x3a3d42]);
+  // Top cap: a chunky block across the top where front and back rails meet,
+  // not a thin board like the steps -- 0.6 of the length wide, deep in z, tall.
+  parts.push([G.box(0.6 * W, 0.055 * u, 0.11 * u, 0, H - 0.0275 * u, 0), ORANGE]);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) parts.push([G.box(0.04 * u, 0.012 * u, 0.04 * u, sx * 0.5 * W, 0.006 * u, sz * dz), 0x3a3d42]);
   return solidProp(parts);
 }
