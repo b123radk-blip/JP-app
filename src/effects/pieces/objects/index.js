@@ -75,3 +75,4 @@ import obj_crate from './crate.js'; OBJECTS['crate'] = obj_crate;
 import obj_watering_can_gl from './watering-can-gl.js'; OBJECTS['watering-can-gl'] = obj_watering_can_gl;
 import obj_step_ladder_gl from './step-ladder-gl.js'; OBJECTS['step-ladder-gl'] = obj_step_ladder_gl;
 import obj_post_box_gl from './post-box-gl.js'; OBJECTS['post-box-gl'] = obj_post_box_gl;
+import obj_desk_fan_gl from './desk-fan-gl.js'; OBJECTS['desk-fan-gl'] = obj_desk_fan_gl;
