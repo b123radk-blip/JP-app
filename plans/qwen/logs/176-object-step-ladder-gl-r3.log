@@ -1,0 +1,10 @@
+model glimmer-mix (Muse Glimmer 1.5 30B NVFP4, first round low thinking, repairs high): pi --provider muse-local --model glimmer_1_5 --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.1 min
+
+Done — committed, not pushed (`9c424a4d`).
+
+**Diagnosis:** The four rails were all in the geometry, but front and back rails share the same x and thickness, so from straight front/back they project exactly on top of each other — a viewer only ever counts two rails.
+
+**Fix** (only `src/effects/pieces/objects/step-ladder-gl.js`, still 1 draw call): three grey braces in the same `solidProp` — a side brace on each side joining front↔back rail at 0.45 of the height, and a cross-bar between the back rails at 0.5 height. All inside the existing bounding box; rails, steps, and cap unchanged.
+
+**Verify:** all geometry checks PASS (1 mesh, 192 triangles). In `.cache/object/step-ladder-gl/views.png` the grey cross-bar now shows between the front rails in the card view, and the side braces make the back frame read as its own pair in the three-quarter and side views. Report updated in `plans/qwen/done/176-object-step-ladder-gl.md`.
