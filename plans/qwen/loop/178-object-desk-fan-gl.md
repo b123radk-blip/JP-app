@@ -94,3 +94,48 @@ picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model th
   odd: no visible switch, cord, or controls; very toy-like and simplified
 ```
 Describe it: PASS (a fresh model described the five views without the brief: "small pedestal fan")
+## Round 3: Qwen fixes the desk-fan-gl
+pi (glimmer-mix): 0 after 1.5 min.
+```
+## Object desk-fan-gl: length 0.195u (x), height 0.265u (y), depth 0.129u (z); 1 mesh (draw calls), 2836 triangles; about 48 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #999999 47.2%, #ffffff 32.3%, #66cccc 20.5%
+Colours from the back: #999999 43.9%, #ffffff 34.3%, #66cccc 21.8%
+
+  PASS has something to see: 1 meshes
+  PASS length about 0.185u: 0.195u
+  PASS height about 0.239u: 0.265u
+  PASS depth about 0.133u: 0.129u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS draw calls at most 4: 1
+  PASS triangles at most 8000: 2836
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 32.3%
+
+Pictures: .cache/object/desk-fan-gl/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS identity: answered "an electric fan" all 2 times, choices shuffled (plans/qwen/objects/out/desk-fan-gl-r3-view1/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS tell: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/desk-fan-gl-r3-view2/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 2)
+```
+## Describe it: PASS (a fresh model described the five views without the brief: "a small white pedestal fan with blue petal blades")
+  seen: flat oval white base at the bottom
+  seen: short straight white vertical pole rising from the centre of the base
+  seen: large thin grey circular cage/ring at the top
+  seen: straight grey spokes radiating across the inside of the cage
+  seen: three light-blue petal-shaped blades inside the cage
+  seen: round white central hub in front view
+  seen: white rectangular box-like motor housing behind the hub, visible from three-quarter and back views
+  odd: the blades look like flower petals rather than conventional fan blades
+  odd: the round front hub becomes a plain white rectangular box from behind
+  odd: the cage is a simple ring with straight spokes rather than a dense fan grille
+```
+Describe it: PASS (a fresh model described the five views without the brief: "a small white pedestal fan with blue petal blades")
+## Outcome: OBJECT DONE (round 3) (6.3 min, 0 Opus calls)
