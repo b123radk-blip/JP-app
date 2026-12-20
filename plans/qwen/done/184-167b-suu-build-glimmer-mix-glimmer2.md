@@ -51,3 +51,34 @@ Catalog line already `VM(pdc('guy') + 6, ..., ['guy'])`; no other files changed.
 ## Inspection (POSSIBLE FAULTS lines of the last run)
 - No `POSSIBLE FAULTS` section and no fault close-ups: the report says `No measured faults` at every
   inspected moment and `no measured faults at any moment` over the whole loop. Nothing to excuse.
+
+## Round 2
+
+What I changed: exactly F1, one line in `src/effects/vignettes/q-inhale.js` (`myScene` `step()`): the streaks'
+scale now multiplies the gentle shrink by a fade, so they are gone before the hold window:
+
+- `bars[i].scale.setScalar(Math.max(1 - 0.35 * kI, 1e-3));`
+  → `bars[i].scale.setScalar(Math.max((1 - 0.35 * kI) * (1 - smooth(between(v, 2.9, 3.05))), 1e-3));`
+
+(`smooth` and `between` were already imported.) The 1.3–2.6s big window is untouched by the fade; at t+3.4 the
+inspect listing names only the man, no `air` meshes — the hold is clear.
+
+Checks, in order: `node --check src/effects/vignettes/q-inhale.js` — no output. `npm test` — `pass 118, fail 0`
+(1 skipped); `content check ok: 855 cards`; `recipe check ok`. `node scripts/check-piece-costs.mjs vignette
+"^q-inhale$"` — `754 recipes, 0 cost mismatches`. `node scripts/motion.mjs w1228260 --goals ... --loop 7` — Snaps:
+`none`; `Motion goals: 11 of 11 PASS`. `node scripts/orbit.mjs w1228260 --times 1.8,3.4` — wrote
+`plans/qwen/renders/167-suu.jpg`. `node scripts/inspect.mjs w1228260 --goals ... --loop 7 --times 0.5,1.8,3.4,5.2`
+— exit 0. Goals lines of that last inspect run:
+
+```
+## Goals: 4 of 4 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the learner sees the man: 20 moments, e.g. t+0: 100% visible (needs ≥ 85)
+  PASS the learner sees the word: 20 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the stream of air shows big (t+1.3 to t+2.6): 7 moments, minimum at t+2.6: shows 8.25% as big as the kanji (needs ≥ 6) [42/509 pixels]
+  PASS nothing passes through the man: 20 moments, e.g. t+0: nothing passes into it
+```
+
+Whole loop: `no measured faults at any moment`. The `check_goals` tool agreed before the full run: `All checks:
+16 of 16 PASS`, Snaps `none`, Motion goals 11 of 11 PASS, Seat goals 1 of 1 PASS (one pre-existing code-check
+warning on line 39, `B.maxX` beside a world position — unchanged by this fix).
