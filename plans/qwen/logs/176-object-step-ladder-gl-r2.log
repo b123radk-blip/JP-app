@@ -1,0 +1,15 @@
+model glimmer-mix (Muse Glimmer 1.5 30B NVFP4, first round low thinking, repairs high): pi --provider muse-local --model glimmer_1_5 --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.6 min
+
+Fixed and committed (not pushed): `1b1fccc7`
+
+**Diagnosis:** the steps were only `0.5 * W` wide against rails at `±0.5 * W`, so they floated as short dashes, and the thin top slab read as a fifth, wider step.
+
+**Fix (only `step-ladder-gl.js`):**
+- Steps widened to `1.02 * W` so they span rail to rail, ends embedded in the rails.
+- Top cap made a chunky block — `0.6 * W` wide, `0.055u` tall, `0.11u` deep — flush at the apex where front/back rails meet: taller and deeper than any step, and narrower than the steps, so it reads as a cap, not a step.
+- Rails kept at `±0.5 * W` so the bounding width stays within tolerance; foot pads trimmed slightly.
+
+**Verify:** all checks PASS (0.305 × 0.643 × 0.381u, 1 draw call, 156 triangles). I looked at `views.png` after each change — final view shows four thin steps plus a distinct cap in card, three-quarter, side, back, and overhead views.
+
+Report updated at `plans/qwen/done/176-object-step-ladder-gl.md`.
