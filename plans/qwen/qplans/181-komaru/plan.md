@@ -1,6 +1,11 @@
 # 181 — 困る (komaru) — "to be troubled; to have difficulty"
 
-Card: `w1289590` (困る, こまる). Backdrop in the card: `sky:storm`. Vignette type: `q-troubled`
+Card: w1289590
+Model: glimmer
+Reviewer: local
+Inspect: --loop 8
+
+困る (こまる) — Backdrop in the card: `sky:storm`. Vignette type: `q-troubled`
 (stub exists in `src/effects/vignettes/q-troubled.js`, registered in `qwen-batch.js`, catalog line in
 `src/effects/vcat-qw.js`). Build model: `glimmer-mix`. Loop: **8 s**.
 
