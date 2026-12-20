@@ -1,0 +1,5 @@
+- missing: the orange top cap across the top where the rails meet
+- extra: 
+- wrong: five steps instead of four; the top step is wider than the lower steps
+
+{"missing": ["orange top cap across the top where the rails meet"], "extra": [], "wrong": ["five steps instead of four", "top step wider than the lower steps"]}

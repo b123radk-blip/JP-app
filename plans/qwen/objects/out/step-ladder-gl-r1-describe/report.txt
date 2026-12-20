@@ -1,0 +1,11 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "A-frame ladder with orange steps")
+  seen: Two pairs of long, straight, pale grey angled legs forming an A-frame, meeting near the top
+  seen: Five short, flat, horizontal orange rectangular steps between the front legs, evenly spaced vertically
+  seen: Small dark grey/black feet at the bottom of each leg
+  seen: Solid dark-blue background behind the object in all five views
+  odd: From front and back, the orange steps appear to float between detached vertical bars with no visible side supports
+  odd: From above, the steps appear offset to one side rather than centred between the legs
+  odd: The top step is slightly wider than the lower steps
+  FAIL looks like something else: five steps instead of four
+  FAIL looks like something else: top step wider than the lower steps
+  FAIL missing: orange top cap across the top where the rails meet
