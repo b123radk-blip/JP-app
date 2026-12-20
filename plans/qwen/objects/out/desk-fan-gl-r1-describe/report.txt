@@ -1,0 +1,13 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "small standing desk fan")
+  seen: flat wide white oval base at the bottom
+  seen: thin vertical white pole rising from the base centre
+  seen: large vertical circular grey guard ring above the pole
+  seen: thin grey spokes radiating from the ring centre to the ring
+  seen: four pale-blue rounded petal-like blades inside the ring
+  seen: small white central hub where the blades meet
+  seen: white rectangular box behind the hub, visible from the side and back
+  odd: blades look like soft rounded petals rather than fan blades
+  odd: central hub is almost hidden behind the blades
+  odd: white back box looks like a plain block rather than a detailed motor
+  odd: from above the ring looks tilted and not centred over the base
+  FAIL looks like something else: four blades instead of three
