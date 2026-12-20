@@ -607,6 +607,25 @@ function dropReserved() {
   }
 }
 let STRAY = [];   // untracked files that were there before the pass: never swept into a task's commit
+// .js / .mjs files under src/ or scripts/ changed since `base` (committed or not) that fail a module syntax check.
+function brokenJs(base) {
+  let files = [];
+  try { files = git(`diff --name-only ${base}`).split(/\r?\n/); } catch { return []; }
+  return files.filter(f => /^(src|scripts)\/.*\.m?js$/.test(f) && existsSync(f)).filter(f => {
+    const r = spawnSync(process.execPath, ['--input-type=module', '--check'], { input: readFileSync(f), encoding: 'utf8' });
+    return r.status !== 0;
+  });
+}
+
+// What node says about each changed file that won't parse (file, line, the bad token), for the builder: the page
+// itself only says "Unexpected token" with no file.
+function syntaxNote(base) {
+  const notes = brokenJs(base).map(f => {
+    const r = spawnSync(process.execPath, ['--input-type=module', '--check'], { input: readFileSync(f), encoding: 'utf8' });
+    return `${f}:\n${r.stderr.replace(/\[stdin\]/g, f).split(/\r?\n/).filter(Boolean).slice(0, 6).join('\n')}`;
+  });
+  return notes.length ? `A file you changed does not parse, so the page never loads and every check fails (a // comment in the middle of a line hides the rest of that line):\n\`\`\`\n${notes.join('\n\n')}\n\`\`\`\n\n` : '';
+}
 function commitLeftovers(msg) { dropReserved(); git('add -A'); if (STRAY.length) try { gitArgs('reset', '-q', '--', ...STRAY); } catch {} if (git('status --porcelain')) git(`commit -q -m "${msg}"`); }
 
 // Opus reviews: Claude Code headless, read-only tools plus the render and inspect scripts; one JSON verdict
@@ -809,6 +828,16 @@ async function doPlan(name) {
       existsSync(idx) && readFileSync(idx,'utf8').startsWith(initial.trimEnd())) {
     writeFileSync(idx,initial);
   }
+  // A task that leaves a .js file that won't parse breaks the whole app (every later card's checks time out on
+  // "Unexpected token"), so put such files back as they were before the task, whatever the outcome.
+  const broken = brokenJs(before);
+  if (broken.length) {
+    for (const f of broken) {
+      try { gitArgs('checkout', before, '--', f); } catch { try { unlinkSync(f); } catch {} }
+    }
+    log(name + ': put back files that did not parse: ' + broken.join(', '));
+    if (result !== SERVER_DOWN) result += ` (put back, did not parse: ${broken.join(', ')})`;
+  }
   const loop = `${LOOP}/${bare(name)}.md`;
   if (result === SERVER_DOWN || !existsSync(loop) || !readFileSync(loop,'utf8').includes('## Outcome: ' + result + ' (')) {
     const msg = result === SERVER_DOWN ? 'NOT DONE: server interrupted the task. Inspect saved work before requeue.' : result;
@@ -881,7 +910,7 @@ async function executeTask(name) {
     if (lastCheck.goalLines?.length) rec.push('```', ...lastCheck.goalLines, '```');
     if (lastCheck.inspectTail) rec.push('```', lastCheck.inspectTail, '```');
     if (!lastCheck.ok && lastCheck.crash) { say(`Watcher: TOOL CRASH: ${lastCheck.crash}`); outcome = `NEEDS OPUS: tool crash (ours, not the build's): ${lastCheck.crash.slice(0, 200)}`; push(name, rec); break; }
-    if (!lastCheck.ok) { why = (badNote ? `${badNote}\n\n` : '') + checkText(lastCheck) + (g ? `\n\nAlso: the watcher ${g}.` : ''); badNote = null; push(name, rec); continue; }
+    if (!lastCheck.ok) { why = syntaxNote(base) + (badNote ? `${badNote}\n\n` : '') + checkText(lastCheck) + (g ? `\n\nAlso: the watcher ${g}.` : ''); badNote = null; push(name, rec); continue; }
     // The review starts on a clean tree. Checkers can leave tracked render artefacts.
     commitLeftovers('Build checks ' + name);
     const who = planReviewer(plan) === 'local' ? 'local reviewer' : 'Opus';
