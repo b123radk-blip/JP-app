@@ -1,0 +1,4 @@
+model glimmer-mix (Muse Glimmer 1.5 30B NVFP4, first round low thinking, repairs high): pi --provider muse-local --model glimmer_1_5 --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.6 min
+
+Done. Built `post-box-gl` in `src/effects/pieces/objects/post-box-gl.js` (single merged draw call: red cylinder body to 0.85H, hemispherical dome cap with dark-red ring, black front slot at 0.72H under a red ledge, dark-grey base disc). `object-verify` passes all geometry checks (0.212 × 0.692 × 0.209 u, 1 draw call, 558 triangles); the five views read clearly as a red post box. Report written to `plans/qwen/done/177-object-post-box-gl.md` and both files committed (not pushed).
