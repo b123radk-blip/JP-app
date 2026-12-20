@@ -1,0 +1,10 @@
+model glimmer-mix (Muse Glimmer 1.5 30B NVFP4, first round low thinking, repairs high): pi --provider muse-local --model glimmer_1_5 --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 8.1 min
+
+Done — 181b-komaru-build built, checked, and committed (not pushed).
+
+- **Scene** (`src/effects/vignettes/q-troubled.js`): guy2 steps in, pulls the library door's knob three times (door never moves), "?" pops up, he scratches his head and shrugs. Catalog cost updated (`pdc('guy2') + 3 + 1`).
+- **Checks**: `check_goals` 17/17 PASS (goals 5/5, motion 8/8, seat 4/4, no snaps), `npm test` 118 pass / 0 fail, cost check 0 mismatches, motion timeline matches every plan beat, inspect 5/5 goals.
+- **One deviation, documented in the report**: the pull offset is 0.01u rather than the plan's 0.07u — the larger pull moved the fist off the door surface and failed the plan's own `touches` goal; the smaller pull passes all sampled moments while the door stays still.
+- Remaining inspect faults are only the door object's own sub-meshes measuring each other (plan-explained, not real).
+- Commits: `4f8f495f` (code + renders) and `96ee6c78` (report in `plans/qwen/done/181b-komaru-build.md`).
