@@ -23,7 +23,7 @@ function lend(ctx, spec, stage) {
   const rain = many([[G.box(0.012 * u, 0.09 * u, 0.012 * u, 0, 0, 0), 0x9fc8e8]], 24);
   rain.name = 'rain'; rain.userData.flies = true; group.add(rain);
   const P = (x, y, z) => new THREE.Vector3(B.maxX + x * u, floor + y * u, z * u);
-  const REST = P(0.56, 0.24, 0.20), OFFERED = P(0.79, 0.268, 0.230), RAISED = P(0.84, 0.488, 0.210);
+  const REST = P(0.56, 0.24, 0.20), OFFERED = P(0.744, 0.307, 0.201), RAISED = P(0.80, 0.488, 0.250);
   return { group, step(t) {
     const A = acts(ctx, t, LOOP), v = A.u < 0 ? 0 : A.v;
     const T = timeline(v, { offer: [0.6, 0.4], raise: [3.0, 0.4], lower: [6.3, 0.4], home: [7.9, 0.4] });
@@ -32,7 +32,8 @@ function lend(ctx, spec, stage) {
     gal.group.position.set(B.maxX + 0.91 * u, floor, 0.10 * u); gal.group.rotation.y = -25 * D;
     // the umbrella path (rotation.y = PI every frame, so the hook faces the owner)
     const pos = REST.clone().lerp(OFFERED, T.offer).lerp(RAISED, T.raise).lerp(OFFERED, T.lower).lerp(REST, T.home);
-    pos.y -= Math.sin(Math.PI * T.lower) * 0.1 * u; pos.x += Math.sin(Math.PI * T.lower) * 0.2 * u; // bow right while lowering, clear of her left arm
+    pos.addScaledVector(new THREE.Vector3(1, -0.6, 0.6), 0.04 * Math.sin(Math.PI * T.home) * u); // dip off his fist mid-home, back to REST at the end
+    
     umb.position.copy(pos).addScaledVector(new THREE.Vector3(-0.15, -0.17, 0.12), u); umb.rotation.y = Math.PI; // the builder recentres the furl on its own origin; undo that offset
     // looks: strongest window wins, each eased in and out over 0.4 s (world points, like q-play's W)
     const W = (x, y, z) => group.localToWorld(P(x, y, z));
@@ -42,11 +43,12 @@ function lend(ctx, spec, stage) {
     // palms on the layout's measured points, following the umbrella's beats; k eases in and out over 0.4 s
     const kg = v < 1.8 ? 1 : v < 2.2 ? 1 - sm((v - 1.8) / 0.4) : v < 6.7 ? 0 : v < 7.9 ? sm((v - 6.7) / 0.4) : 1;
     // the hook ball sits at the furl's up-left-back corner (measured from its bbox): palms rest there, hers 0.05u up the shaft
-    const gp = new THREE.Vector3(0.49, 0.36, 0.09).lerp(new THREE.Vector3(0.68, 0.365, 0.105), T.offer).lerp(new THREE.Vector3(0.49, 0.36, 0.09), T.home);
+    const gp = new THREE.Vector3(0.49, 0.36, 0.09).lerp(new THREE.Vector3(0.694, 0.355, 0.110), T.offer).lerp(new THREE.Vector3(0.49, 0.36, 0.09), T.home);
+
     if (kg > 0) guy.handTo('L', W(gp.x, gp.y, gp.z), kg);
     const kh = sm((v - 1.0) / 0.4) * (1 - sm((v - 7.2) / 0.4));
-    const hp = new THREE.Vector3(0.76, 0.39, 0.21).lerp(new THREE.Vector3(0.793, 0.582, 0.119), T.raise).lerp(new THREE.Vector3(0.76, 0.39, 0.21), T.lower);
-    hp.x += Math.sin(Math.PI * T.lower) * 0.2; hp.y -= Math.sin(Math.PI * T.lower) * 0.1; // same bow as the umbrella
+    const hp = new THREE.Vector3(0.705, 0.429, 0.181).lerp(new THREE.Vector3(0.753, 0.582, 0.159), T.raise).lerp(new THREE.Vector3(0.705, 0.429, 0.181), T.lower);
+    
     if (kh > 0) gal.handTo('R', W(hp.x, hp.y, hp.z), kh);
     // his right hand waves good-bye 4.3-5.1, a little wag on top
     const kw = inOut(v, 4.3, 0.4, 5.1, 0.4);
