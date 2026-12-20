@@ -1,0 +1,124 @@
+[
+ {
+  "goal": "the straw hat shows big",
+  "big": "sun-hat",
+  "min": 8
+ },
+ {
+  "goal": "wear-head: it fits the head (covers head and hair, centred)",
+  "fits": "sun-hat",
+  "on": "gal2",
+  "min": 90,
+  "out": 0.02,
+  "off": 0.03,
+  "t": [
+   3.6,
+   5.2
+  ]
+ },
+ {
+  "goal": "wear-head: a hand is on it while it goes on",
+  "touches": "sun-hat",
+  "by": "gal2 right hand",
+  "within": 0.02,
+  "t": [
+   0.6,
+   1.0
+  ]
+ },
+ {
+  "goal": "wear-head: it comes down onto the head",
+  "moves": "sun-hat",
+  "dir": "down",
+  "min": 0.08,
+  "t": [
+   1.8,
+   3.2
+  ]
+ },
+ {
+  "goal": "wear-head: it stays on the head while worn",
+  "still": "sun-hat",
+  "max": 0.03,
+  "t": [
+   4.6,
+   5.0
+  ]
+ },
+ {
+  "goal": "she raises the hat up over her head",
+  "moves": "sun-hat",
+  "dir": "up",
+  "min": 0.15,
+  "t": [
+   1.0,
+   1.8
+  ]
+ },
+ {
+  "goal": "her eyes show while she holds the hat in front of her",
+  "sees": "gal2 eyes",
+  "min": 60,
+  "t": [
+   0.4,
+   0.8
+  ]
+ },
+ {
+  "goal": "the learner sees her",
+  "visible": "gal2",
+  "min": 80
+ },
+ {
+  "goal": "the learner sees the kanji",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "what she does from picture 1 to picture 3",
+  "probe": "What changes from picture 1 to picture 3?",
+  "choices": [
+   "she raises a straw hat and sets it on her head",
+   "she takes a hat off her head",
+   "she puts on a pair of glasses",
+   "she sits down on the floor",
+   "a bird lands on her head"
+  ],
+  "answer": "she raises a straw hat and sets it on her head",
+  "t": [
+   0.6,
+   1.6,
+   3.6
+  ]
+ },
+ {
+  "goal": "what she has put on at the end",
+  "probe": "What has she put on?",
+  "choices": [
+   "a straw hat",
+   "a metal pot",
+   "a paper bag",
+   "a bowl",
+   "a cap with a long peak"
+  ],
+  "answer": "a straw hat",
+  "t": 3.6
+ },
+ {
+  "goal": "gal2's skin never passes into the hat, whole loop",
+  "clear": "gal2",
+  "t": [
+   0,
+   7
+  ]
+ },
+ {
+  "goal": "the learner sees at least 60% of the hat while it is worn",
+  "sees": "sun-hat",
+  "min": 60,
+  "t": [
+   3.4,
+   5.8
+  ]
+ }
+]
