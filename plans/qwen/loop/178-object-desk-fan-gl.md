@@ -50,3 +50,47 @@ picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model th
   FAIL looks like something else: four blades instead of three
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "small standing desk fan")
+## Round 2: Qwen fixes the desk-fan-gl
+pi (glimmer-mix): 0 after 2.0 min.
+```
+## Object desk-fan-gl: length 0.195u (x), height 0.265u (y), depth 0.141u (z); 1 mesh (draw calls), 2708 triangles; about 48 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #999999 46.8%, #ffffff 32.7%, #66cccc 20.5%
+Colours from the back: #999999 43.2%, #ffffff 34.5%, #66cccc 22.3%
+
+  PASS has something to see: 1 meshes
+  PASS length about 0.185u: 0.195u
+  PASS height about 0.239u: 0.265u
+  PASS depth about 0.133u: 0.141u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS draw calls at most 4: 1
+  PASS triangles at most 8000: 2708
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 32.7%
+
+Pictures: .cache/object/desk-fan-gl/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+Watcher: Qwen did not open views.png after its last change
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS identity: answered "an electric fan" all 2 times, choices shuffled (plans/qwen/objects/out/desk-fan-gl-r2-view1/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS tell: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/desk-fan-gl-r2-view2/probe-1.png)
+```
+picture question: ## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture) (view group 2)
+```
+## Describe it: PASS (a fresh model described the five views without the brief: "small pedestal fan")
+  seen: grey round guard ring with thin spokes: circular wire cage standing vertically around the blades
+  seen: three pale-blue fan blades: rounded petal/teardrop shapes radiating from the centre inside the ring
+  seen: white circular hub: disc at the centre of the blades
+  seen: white square motor housing: boxy block behind the hub
+  seen: white vertical pole: thin stand descending from the motor housing
+  seen: flat oval white base: wide disc-like foot at the bottom
+  odd: pale-blue fan blades instead of usual white/grey/black
+  odd: plain boxy white motor housing looks crude compared with the round guard
+  odd: no visible switch, cord, or controls; very toy-like and simplified
+```
+Describe it: PASS (a fresh model described the five views without the brief: "small pedestal fan")
