@@ -1,0 +1,9 @@
+model glimmer-mix (Muse Glimmer 1.5 30B NVFP4, first round low thinking, repairs high): pi --provider muse-local --model glimmer_1_5 --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 9.3 min
+
+Round 2 done — two commits, no push:
+
+- **Code** (`15c62f71`): `RAISED` → plan's `(0.84, 0.488, 0.210)`, raised `hp` → plan's `(0.773, 0.612, 0.089)` with the lower-bow fudge kept, then the sanctioned `hp`-only nudge to `(0.793, 0.582, 0.119)` (seat direction reversed for the hand target), and both `guy` position sets → `B.maxX + 0.34 * u`.
+- **Report** (`cc1a2479`): `## Round 2` appended with the real goals lines.
+
+Results: the t+3.5 SUNK fault is gone; gal2's 3.8–7.4 touch passes; `npm test` pass 118/fail 0, 0 cost mismatches, snaps none. **Two failures remain, reported honestly, not hidden:** guy's touch at 0.5–1.7 (0.064u at t+1 — his arm is at full extension after the 0.08u move; three `gp` nudges tried, none worked, `gp` left at round-1 values) and gal2 `clear` at t+3.5/t+6.5 (umbrella crossing her shoulder/neck and leg under the plan `RAISED` + the existing recentring offset). Both need a design call from Opus rather than more number-chasing.
