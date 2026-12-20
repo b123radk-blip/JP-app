@@ -1,0 +1,9 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "tall red cylindrical post with a dome top")
+  seen: main body: long straight vertical red glossy cylinder, centred and most of the height
+  seen: dome cap: red hemispherical rounded top, slightly wider than the body with a thin rim below it
+  seen: front slot: small horizontal black rectangular slit in the upper front just below the dome
+  seen: bottom base: short thin dark grey/black band around the very bottom
+  seen: background: flat uniform dark-blue field with a black strip along the bottom
+  odd: the black slot looks like a flat rectangle rather than a deep opening
+  odd: the object has no handle, lid, knob, markings or other details apart from the slot
+  odd: in the from-above view the object is tilted diagonally instead of seen straight down
