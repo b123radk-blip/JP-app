@@ -1,0 +1,119 @@
+[
+ {
+  "goal": "his left hand goes out to the knob",
+  "moves": "guy2 left hand",
+  "dir": "right",
+  "min": 0.1,
+  "t": [
+   1,
+   1.4
+  ]
+ },
+ {
+  "goal": "his left hand stays on the knob while he pulls",
+  "touches": "door",
+  "by": "guy2 left hand",
+  "within": 0.015,
+  "t": [
+   1.45,
+   3.2
+  ]
+ },
+ {
+  "goal": "the door does not open: it stays still while he pulls",
+  "still": "door",
+  "max": 0.02,
+  "t": [
+   1.4,
+   3.2
+  ]
+ },
+ {
+  "goal": "his right hand scratches his head",
+  "point": "guy2 right hand",
+  "near": "guy2 head (middle)",
+  "within": 0.15,
+  "t": [
+   4.8,
+   5.5
+  ]
+ },
+ {
+  "goal": "nothing passes through him",
+  "clear": "guy2"
+ },
+ {
+  "goal": "the learner sees him",
+  "visible": "guy2",
+  "min": 85
+ },
+ {
+  "goal": "the learner sees the kanji",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "the door shows big",
+  "big": "door",
+  "min": 15
+ },
+ {
+  "goal": "the learner sees the door",
+  "sees": "door",
+  "min": 60,
+  "t": [
+   0,
+   1
+  ]
+ },
+ {
+  "goal": "the learner sees his eyes when he gives up",
+  "sees": "guy2 eyes",
+  "min": 60,
+  "t": [
+   3.8,
+   6.8
+  ]
+ },
+ {
+  "goal": "what he is doing",
+  "probe": "What is the man doing?",
+  "choices": [
+   "trying to open a door that will not open",
+   "opening a window",
+   "picking flowers",
+   "carrying a box",
+   "reading a book"
+  ],
+  "answer": "trying to open a door that will not open",
+  "t": [
+   1.5,
+   2.5,
+   4.5
+  ],
+  "blockout": true
+ },
+ {
+  "goal": "what is next to the man",
+  "probe": "What is next to the man?",
+  "choices": [
+   "a house door",
+   "a window",
+   "a tree",
+   "a table",
+   "a chair"
+  ],
+  "answer": "a house door",
+  "t": 2,
+  "blockout": true
+ },
+ {
+  "goal": "the learner sees the door while he gives up",
+  "sees": "door",
+  "min": 60,
+  "t": [
+   4.4,
+   5.6
+  ]
+ }
+]
