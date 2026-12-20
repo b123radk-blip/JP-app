@@ -1,0 +1,14 @@
+model glimmer-mix (Muse Glimmer 1.5 30B NVFP4, first round low thinking, repairs high)
+
+| Question | Number |
+|---|---|
+| All checks / faults | 24/24 goals PASS, no snaps, but one whole-loop fault at t+3.5: white/red umbrella mesh SUNK INTO dark-brown mesh by -0.21u (its own shaft) |
+| Beats | Umbrella offer 0.6–1.0, raise 3.0–3.4, lower 6.3–6.7, home 7.9–8.3 — on plan |
+| Big / hidden / visible | Umbrella min 12.14% (needs 8); guy 98%, gal2 100%, kanji 100%; umbrella 99% shown |
+| Hands | All touch goals PASS (worst 0.013u, needs ≤0.015); no fist inside |
+| Plan numbers | RAISED (1.25, 0.65, 0.21) vs plan (0.84, 0.488, 0.21); her raised palm (1.10, 0.65, 0.22) vs plan (0.773, 0.612, 0.089); guy x 0.42 vs plan 0.34 — no reason in report (report is NOT DONE) |
+| Probes | Both answered correctly twice |
+
+The fault is caused by the raised position: at t+3.5 the umbrella box (min x 1.145) just misses gal2's body box (max x 1.14), so the support check no longer treats it as held and flags its own shaft. Restoring the plan's raised position and palm should clear it.
+
+{"decision": "fix", "summary": "All 26 goals, probes and beats pass, but the raised umbrella sits 0.41u right of the plan's position and triggers a whole-loop SUNK fault at t+3.5, and the owner stands 0.08u right of plan with no reason given. Restore both plan positions and re-verify.", "fixes": [{"id": "F1", "where": "src/effects/vignettes/q-lend.js, lend(): the RAISED constant and the raised lerp target in hp", "problem": "RAISED is (1.25, 0.65, 0.21) vs plan (0.84, 0.488, 0.21) and her raised hand target is (1.10, 0.65, 0.22) vs plan palm (0.773, 0.612, 0.089). At t+3.5 the umbrella centre is [1.26, 0.65, 0.2], beside her head rather than over it, and its box (min x 1.145) just misses her body box (max x 1.14), so the support check reports the canopy SUNK INTO its own dark shaft by -0.21u.", "change": "Set RAISED to (0.84, 0.488, 0.210) and the raised hp target to (0.773, 0.612, 0.089), keeping the lower-bow fudge that mirrors into hp. Re-run check_goals w1411160 with the goals file and loop 9: the t+3.5 fault must be gone. If gal2's touch at 3.8-7.4 exceeds 0.015u, nudge only hp by the direction seat reports ('to meet the hand the umbrella would move ...'), never RAISED."}, {"id": "F2", "where": "src/effects/vignettes/q-lend.js, lend(): guy.group.position.set (both the setup line and the per-frame line in step)", "problem": "guy stands at x 0.42 vs plan 0.34 (spacing to gal2 0.49u vs plan 0.57u); the builder's report is NOT DONE, so no reason for the 0.08u move is recorded.", "change": "Change both guy position sets to B.maxX + 0.34 * u (z 0.16 * u, rotation 35 * D unchanged). His hand targets are world points, so his touch goal should hold; re-run check_goals with loop 9 and confirm the guy touch window 0.5-1.7 still passes at <= 0.015u with no new fault."}]}
