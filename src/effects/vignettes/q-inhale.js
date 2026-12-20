@@ -51,7 +51,7 @@ function myScene(ctx, spec, stage) {
       const dir = starts[i].clone().sub(F); dir.setLength(0.10 * u);
       const end = F.clone().add(dir);
       bars[i].position.copy(starts[i].clone().lerp(end, kI).sub(air.position));
-      bars[i].scale.setScalar(Math.max(1 - 0.35 * kI, 1e-3));
+      bars[i].scale.setScalar(Math.max((1 - 0.35 * kI) * (1 - smooth(between(v, 2.9, 3.05))), 1e-3));
     }
   } };
 }

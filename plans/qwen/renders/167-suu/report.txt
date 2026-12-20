@@ -70,32 +70,20 @@ No measured faults. Still look at the pictures: the numbers cannot see everythin
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
   T1 model guy: size 0.36 x 0.93 x 0.4, centre [0.4, 0.46, 0.09], bottom 0, top 0.93
-  T2 mesh air (white #e4f4ff): size 0.1 x 0.05 x 0.03, centre [0.58, 0.7, 0.17], bottom 0.68, top 0.73
-  T3 mesh air (white #e4f4ff): size 0.1 x 0.05 x 0.03, centre [0.59, 0.68, 0.18], bottom 0.66, top 0.71
-  T4 mesh air (white #e4f4ff): size 0.1 x 0.05 x 0.03, centre [0.59, 0.67, 0.19], bottom 0.64, top 0.69
-  T5 mesh air (white #e4f4ff): size 0.1 x 0.05 x 0.03, centre [0.59, 0.65, 0.18], bottom 0.63, top 0.68
-  T6 mesh air (white #e4f4ff): size 0.1 x 0.05 x 0.03, centre [0.59, 0.64, 0.19], bottom 0.62, top 0.67
-  T7 mesh air (white #e4f4ff): size 0.1 x 0.05 x 0.03, centre [0.59, 0.64, 0.19], bottom 0.61, top 0.66
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
   T1 model guy: touches the ground line (bottom of the kanji)
-  T2 mesh air (white #e4f4ff): in the air on purpose (an effect: a star, a heart)
-  T3 mesh air (white #e4f4ff): in the air on purpose (an effect: a star, a heart)
-  T4 mesh air (white #e4f4ff): in the air on purpose (an effect: a star, a heart)
-  T5 mesh air (white #e4f4ff): in the air on purpose (an effect: a star, a heart)
-  T6 mesh air (white #e4f4ff): in the air on purpose (an effect: a star, a heart)
-  T7 mesh air (white #e4f4ff): in the air on purpose (an effect: a star, a heart)
 
 Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
   none
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
-  T1 model guy right hand at [0.5,0.52,0.24]: nearest own body part left shoulder 0.2u away; nearest other thing T7 mesh air (white #e4f4ff) 0.11u away
-  T1 model guy left hand at [0.32,0.5,0.22]: nearest own body part right shoulder 0.11u away; nearest other thing T7 mesh air (white #e4f4ff) 0.25u away
+  T1 model guy right hand at [0.5,0.52,0.24]: nearest own body part left shoulder 0.2u away
+  T1 model guy left hand at [0.32,0.5,0.22]: nearest own body part right shoulder 0.11u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
   T1 model guy: 100% visible; shows 81% as big as the kanji
-  the air (1 piece): 100% visible; shows 4% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the air (1 piece): not in this view at all; its top turned -10° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
 No measured faults. Still look at the pictures: the numbers cannot see everything.
