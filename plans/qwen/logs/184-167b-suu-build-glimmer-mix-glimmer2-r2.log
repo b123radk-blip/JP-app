@@ -1,0 +1,16 @@
+model glimmer-mix (Muse Glimmer 1.5 30B NVFP4, first round low thinking, repairs high): pi --provider muse-local --model glimmer_1_5 --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.0 min
+
+Round 2 done. 
+
+**Fix (F1):** one line in `src/effects/vignettes/q-inhale.js` — the streak scale now multiplies the gentle shrink by a fade over v 2.9–3.05, so the bars collapse before the 3.1–3.7s hold (previously they floored at 0.65 and overlapped the man 68–84% during the hold). The 1.3–2.6s big window is untouched.
+
+**Checks:**
+- `node --check` — clean
+- `npm test` — pass 118, fail 0; content check ok (855 cards); recipe check ok
+- `check-piece-costs` — 0 mismatches
+- `motion` — Snaps: none; 11 of 11 motion goals PASS
+- `check_goals` — 16 of 16 PASS, no whole-loop faults
+- `inspect` (exit 0) — Goals 4 of 4 PASS, `big` minimum 8.25% at t+2.6, no measured faults; at t+3.4 only the man is listed, no air meshes
+
+**Commits:** `26ab9f08` "Qwen: 184-167b-suu-build-glimmer-mix-glimmer2 round 2" (code + renders) and `d90fa96c` with the "## Round 2" report section. Not pushed.
