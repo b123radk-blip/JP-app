@@ -1,0 +1,8 @@
+model glimmer-mix (Muse Glimmer 1.5 30B NVFP4, first round low thinking, repairs high): pi --provider muse-local --model glimmer_1_5 --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.2 min
+
+Done — committed `6c1d3c89` (not pushed).
+
+- Built `src/effects/pieces/objects/step-ladder-gl.js`: four grey rails in an upside-down V (15° lean), four orange steps on the +z front, orange top cap, plus dark foot pads added after the first check failed the 3-colour requirement.
+- Final `object-verify`: all PASS, 1 draw call, 156 triangles, `VERIFY COMPLETE: geometry passed`. The task has no `Opts`/`StateCheck`, so only the plain state exists to check.
+- Report at `plans/qwen/done/176-object-step-ladder-gl.md`, noting the foot pads widen length to 0.315u (within 25% tolerance) and the bottom sits at −0.003u.
