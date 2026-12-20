@@ -1,0 +1,222 @@
+[
+ {
+  "goal": "hand-over: the giver's palm is on the ball while it travels out",
+  "touches": "ball",
+  "by": "gal2 right hand",
+  "within": 0.015,
+  "t": [
+   3.2,
+   3.9
+  ]
+ },
+ {
+  "goal": "hand-over: the taker's palm is on it before the giver lets go (both hold it 0.7 s or more)",
+  "touches": "ball",
+  "by": "guy2 left hand",
+  "within": 0.015,
+  "t": [
+   3.2,
+   3.9
+  ]
+ },
+ {
+  "goal": "hand-over: it waits still while it changes hands",
+  "still": "ball",
+  "max": 0.02,
+  "t": [
+   3.2,
+   3.9
+  ]
+ },
+ {
+  "goal": "hand-over: it goes from the giver to the taker",
+  "moves": "ball",
+  "dir": "right",
+  "min": 0.15,
+  "t": [
+   2.4,
+   3.2
+  ]
+ },
+ {
+  "goal": "hand-over: no fist inside the ball, giver",
+  "clear": "gal2"
+ },
+ {
+  "goal": "hand-over: no fist inside the ball, taker",
+  "clear": "guy2"
+ },
+ {
+  "goal": "hand-over: the ball shows big",
+  "big": "ball",
+  "min": 13.5
+ },
+ {
+  "goal": "the giver's palm rests on the ball at the start",
+  "touches": "ball",
+  "by": "gal2 right hand",
+  "within": 0.015,
+  "t": [
+   0.5,
+   1.6
+  ]
+ },
+ {
+  "goal": "the boy's left palm holds the ball at his chest",
+  "touches": "ball",
+  "by": "guy2 left hand",
+  "within": 0.015,
+  "t": [
+   4.9,
+   5.3
+  ]
+ },
+ {
+  "goal": "the boy draws the ball in to his chest",
+  "moves": "ball",
+  "dir": "down",
+  "min": 0.1,
+  "t": [
+   4.3,
+   4.9
+  ]
+ },
+ {
+  "goal": "the ball waits at his chest before the bounce",
+  "still": "ball",
+  "max": 0.02,
+  "t": [
+   4.9,
+   5.3
+  ]
+ },
+ {
+  "goal": "he hands it back to the middle",
+  "moves": "ball",
+  "dir": "up",
+  "min": 0.1,
+  "t": [
+   5.9,
+   6.9
+  ]
+ },
+ {
+  "goal": "she draws it back to her hand",
+  "moves": "ball",
+  "dir": "left",
+  "min": 0.15,
+  "t": [
+   6.9,
+   7.3
+  ]
+ },
+ {
+  "goal": "she takes it back with her palm on it",
+  "touches": "ball",
+  "by": "gal2 right hand",
+  "within": 0.015,
+  "t": [
+   7.4,
+   7.7
+  ]
+ },
+ {
+  "goal": "he bows to ask (his chest tips forward)",
+  "turns": "guy2 chest",
+  "min": 9,
+  "t": [
+   1,
+   1.9
+  ]
+ },
+ {
+  "goal": "he bows his thanks",
+  "turns": "guy2 chest",
+  "min": 9,
+  "t": [
+   7.2,
+   7.6
+  ]
+ },
+ {
+  "goal": "he watches the ball while he asks",
+  "looks": "guy2",
+  "at": "ball",
+  "max": 30,
+  "t": [
+   0.4,
+   2
+  ]
+ },
+ {
+  "goal": "she watches the boy while he asks",
+  "looks": "gal2",
+  "at": "guy2",
+  "max": 30,
+  "t": [
+   1.4,
+   2
+  ]
+ },
+ {
+  "goal": "the learner sees the woman",
+  "visible": "gal2",
+  "min": 85
+ },
+ {
+  "goal": "the learner sees the boy",
+  "visible": "guy2",
+  "min": 80
+ },
+ {
+  "goal": "the learner sees the kanji",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "the learner sees the ball",
+  "visible": "ball",
+  "min": 70
+ },
+ {
+  "goal": "what the boy does, then what happens",
+  "probe": "What does the boy do, then what happens?",
+  "choices": [
+   "he bows with his hands out and she gives him the ball",
+   "he pushes the ball away from her",
+   "he picks up a book from the floor",
+   "he runs away from the woman",
+   "he sits down on the ball"
+  ],
+  "answer": "he bows with his hands out and she gives him the ball",
+  "t": [
+   1,
+   3.5,
+   5
+  ],
+  "blockout": true
+ },
+ {
+  "goal": "what the boy is holding at the end",
+  "probe": "What is the boy holding?",
+  "choices": [
+   "a round ball",
+   "a square book",
+   "a cup",
+   "a bag",
+   "a phone"
+  ],
+  "answer": "a round ball",
+  "t": 5,
+  "blockout": true
+ },
+ {
+  "goal": "the learner sees the ball (sees)",
+  "sees": "ball",
+  "min": 60,
+  "t": [
+   0.5,
+   7.5
+  ]
+ }
+]
