@@ -35,23 +35,23 @@ function myScene(ctx, spec, stage) {
     const kHands = inOut(v, 0.9, 0.7, 5.0, 0.4);
     const kHead = inOut(v, 0.9, 0.3, 2.9, 0.5);
     const kTorso = inOut(v, 1.3, 0.1, 2.6, 0.5);
-    const kSlide = inOut(v, 1.2, 1.7, 4.4, 4.9);
+    const kSlide = inOut(v, 1.2, 1.7, 4.4, 2.6);
     air.position.x = B.maxX + (0.86 - 0.13 * kSlide) * u;
     air.visible = !pre && v >= 1.2 && v <= 4.4;
     group.updateMatrixWorld(true);
     const airMid = group.localToWorld(air.position.clone());
-    who.alive(v, { loop: 7, look: airMid, lookK: inOut(v, 1.4, 0.0, 2.9, 0.1) });
+    who.alive(v, { loop: 7, look: airMid, lookK: inOut(v, 1.4, 0.3, 2.9, 0.1) });
     who.turn('Head', -0.06 * kHead);
     who.turn('Torso', -0.07 * kTorso);
     who.handTo('R', group.localToWorld(P(0.50, 0.52, 0.24)), kHands);
     who.handTo('L', group.localToWorld(P(0.32, 0.50, 0.22)), kHands);
     const F = group.worldToLocal(who.at('mouth', new THREE.Vector3()));
     for (let i = 0; i < 6; i++) {
-      const kI = smooth(between(v, 1.2 + 0.1 * i, 2.9));
+      const kI = smooth(between(v, 1.2 + 0.1 * i, 3.2));
       const dir = starts[i].clone().sub(F); dir.setLength(0.10 * u);
       const end = F.clone().add(dir);
       bars[i].position.copy(starts[i].clone().lerp(end, kI).sub(air.position));
-      bars[i].scale.setScalar(Math.max(1 - kI, 1e-3));
+      bars[i].scale.setScalar(Math.max(1 - 0.35 * kI, 1e-3));
     }
   } };
 }
