@@ -77,5 +77,5 @@ export const QW = {
   'q-work': VM(pdc('worker') + 7, '働く (hataraku): a workman in a hi-vis vest stands at a bench right of the word, bent over a wooden crate, and nails its lid shut — three hammer blows, each driving a nail flush into the lid with a puff of wood dust — then he stops, sets the hammer down head-down on the bench, stands up straight with his face up and forward and wipes his brow, before going back to seating the nails with light taps', ['worker']),
   'q-put-on-head': VM(pdc('gal2') + 1, 'かぶる (gal2): a girl holds a straw hat in both hands, raises it over her head and sets it on, bounces happily wearing it, then lifts it off and brings it back down to her hands', ['gal2']),
   'q-ask-favor': VM(1, '(a stub until it is built from its plan 180; the builder writes the real line)', []),
-  'q-troubled': VM(1, '(a stub until it is built from its plan 181; the builder writes the real line)', []),
+  'q-troubled': VM(pdc('guy2') + 3 + 1, '困る (guy2): a man steps up to a house door and pulls its knob three times; the door never moves, a ? pops up above his head and he scratches his head and shrugs', ['guy2']),
 };

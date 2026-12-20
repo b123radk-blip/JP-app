@@ -1,0 +1,195 @@
+# Inspection of card w1289590
+
+## Goals: 5 of 5 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS his right hand scratches his head (t+4.8 to t+5.5): 2 moments, e.g. t+5: 0.09u apart (needs ≤ 0.15)
+  PASS nothing passes through him: 18 moments, e.g. t+0: nothing passes into it
+  PASS the learner sees him: 18 moments, e.g. t+0: 100% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 18 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the door shows big: 18 moments, minimum at t+3.5: shows 58.75% as big as the kanji (needs ≥ 15) [450/766 pixels]
+
+## The whole loop, every 0.5 s from t+0 to t+7.5 (numbers only; the T ids differ from moment to moment)
+
+  - t+0 to t+7.5 (worst at t+0): mesh skin #f1e4c8: SUNK INTO mesh orange/dark brown #cf8a42/#5f3a14 (gap -1u)
+  - t+0 to t+7.5 (worst at t+0): mesh yellow/dark brown #f4c445/#3a362e: SUNK INTO mesh orange/dark brown #cf8a42/#5f3a14 (gap -0.87u)
+
+## t+0.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model guy2: size 0.35 x 0.92 x 0.32, centre [1.15, 0.45, 0.14], bottom 0, top 0.91
+  T2 mesh skin #f1e4c8: size 0.48 x 1.06 x 0.05, centre [1.47, 0.53, -0.08], bottom 0, top 1.06
+  T3 mesh orange/dark brown #cf8a42/#5f3a14: size 0.37 x 1 x 0.04, centre [1.46, 0.5, -0.08], bottom 0.01, top 1
+  T4 mesh yellow/dark brown #f4c445/#3a362e: size 0.36 x 0.81 x 0.07, centre [1.45, 0.53, -0.08], bottom 0.13, top 0.93
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model guy2: touches the ground line (bottom of the kanji)
+  T2 mesh skin #f1e4c8: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -1u)
+  T3 mesh orange/dark brown #cf8a42/#5f3a14: touches the ground line (bottom of the kanji)
+  T4 mesh yellow/dark brown #f4c445/#3a362e: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -0.87u)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model guy2 right hand at [1.01,0.26,0.17]: nearest own body part right knee 0.13u away; nearest other thing T2 mesh skin #f1e4c8 0.32u away
+  T1 model guy2 left hand at [1.27,0.27,0.04]: nearest own body part hips 0.15u away; nearest other thing T4 mesh yellow/dark brown #f4c445/#3a362e 0.09u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model guy2: 100% visible; shows 56% as big as the kanji
+  the door (1 piece): 75% visible (25% behind T1 model guy2); shows 89% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T2 mesh skin #f1e4c8: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -1u)
+  - T4 mesh yellow/dark brown #f4c445/#3a362e: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -0.87u)
+
+## t+1.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model guy2: size 0.59 x 0.92 x 0.35, centre [1.4, 0.46, 0.12], bottom 0, top 0.92
+  T2 mesh skin #f1e4c8: size 0.48 x 1.06 x 0.05, centre [1.47, 0.53, -0.08], bottom 0, top 1.06
+  T3 mesh orange/dark brown #cf8a42/#5f3a14: size 0.37 x 1 x 0.04, centre [1.46, 0.5, -0.08], bottom 0.01, top 1
+  T4 mesh yellow/dark brown #f4c445/#3a362e: size 0.36 x 0.81 x 0.07, centre [1.45, 0.53, -0.08], bottom 0.13, top 0.93
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model guy2: touches the ground line (bottom of the kanji)
+  T2 mesh skin #f1e4c8: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -1u)
+  T3 mesh orange/dark brown #cf8a42/#5f3a14: touches the ground line (bottom of the kanji)
+  T4 mesh yellow/dark brown #f4c445/#3a362e: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -0.87u)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model guy2 right hand at [1.14,0.27,0.16]: nearest own body part right knee 0.13u away; nearest other thing T2 mesh skin #f1e4c8 0.23u away
+  T1 model guy2 left hand at [1.6,0.55,-0.01]: nearest own body part left shoulder 0.26u away; nearest other thing T4 mesh yellow/dark brown #f4c445/#3a362e 0.04u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model guy2: 100% visible; shows 59% as big as the kanji
+  the door (1 piece): 51% visible (49% behind T1 model guy2); shows 61% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T2 mesh skin #f1e4c8: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -1u)
+  - T4 mesh yellow/dark brown #f4c445/#3a362e: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -0.87u)
+
+## t+2.25 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model guy2: size 0.59 x 0.92 x 0.35, centre [1.39, 0.45, 0.13], bottom 0, top 0.91
+  T2 mesh skin #f1e4c8: size 0.48 x 1.06 x 0.05, centre [1.47, 0.53, -0.08], bottom 0, top 1.06
+  T3 mesh orange/dark brown #cf8a42/#5f3a14: size 0.37 x 1 x 0.04, centre [1.46, 0.5, -0.08], bottom 0.01, top 1
+  T4 mesh yellow/dark brown #f4c445/#3a362e: size 0.36 x 0.81 x 0.07, centre [1.45, 0.53, -0.08], bottom 0.13, top 0.93
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model guy2: touches the ground line (bottom of the kanji)
+  T2 mesh skin #f1e4c8: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -1u)
+  T3 mesh orange/dark brown #cf8a42/#5f3a14: touches the ground line (bottom of the kanji)
+  T4 mesh yellow/dark brown #f4c445/#3a362e: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -0.87u)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model guy2 right hand at [1.13,0.27,0.16]: nearest own body part right knee 0.13u away; nearest other thing T2 mesh skin #f1e4c8 0.23u away
+  T1 model guy2 left hand at [1.6,0.55,0]: nearest own body part left shoulder 0.25u away; nearest other thing T4 mesh yellow/dark brown #f4c445/#3a362e 0.04u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model guy2: 100% visible; shows 59% as big as the kanji
+  the door (1 piece): 51% visible (49% behind T1 model guy2); shows 61% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T2 mesh skin #f1e4c8: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -1u)
+  - T4 mesh yellow/dark brown #f4c445/#3a362e: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -0.87u)
+
+## t+5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model guy2: size 0.37 x 0.92 x 0.32, centre [1.15, 0.46, 0.09], bottom 0, top 0.92
+  T2 mesh skin #f1e4c8: size 0.48 x 1.06 x 0.05, centre [1.47, 0.53, -0.08], bottom 0, top 1.06
+  T3 mesh orange/dark brown #cf8a42/#5f3a14: size 0.37 x 1 x 0.04, centre [1.46, 0.5, -0.08], bottom 0.01, top 1
+  T4 mesh yellow/dark brown #f4c445/#3a362e: size 0.36 x 0.81 x 0.07, centre [1.45, 0.53, -0.08], bottom 0.13, top 0.93
+  T5 mesh question (yellow #ffd94d): size 0.12 x 0.12 x 0.02, centre [1.26, 1.08, 0.06], bottom 1.02, top 1.14
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model guy2: touches the ground line (bottom of the kanji)
+  T2 mesh skin #f1e4c8: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -1u)
+  T3 mesh orange/dark brown #cf8a42/#5f3a14: touches the ground line (bottom of the kanji)
+  T4 mesh yellow/dark brown #f4c445/#3a362e: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -0.87u)
+  T5 mesh question (yellow #ffd94d): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model guy2 right hand at [1.09,0.72,0.18]: nearest own body part eyes 0.08u away; nearest other thing T2 mesh skin #f1e4c8 0.28u away
+  T1 model guy2 left hand at [1.28,0.27,0.09]: nearest own body part left knee 0.14u away; nearest other thing T4 mesh yellow/dark brown #f4c445/#3a362e 0.13u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model guy2: 100% visible; shows 56% as big as the kanji
+  the door (1 piece): 76% visible (24% behind T1 model guy2); shows 90% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T2 mesh skin #f1e4c8: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -1u)
+  - T4 mesh yellow/dark brown #f4c445/#3a362e: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -0.87u)
+
+## t+6.2 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model guy2: size 0.59 x 0.92 x 0.38, centre [1.06, 0.46, 0.14], bottom 0, top 0.92
+  T2 mesh skin #f1e4c8: size 0.48 x 1.06 x 0.05, centre [1.47, 0.53, -0.08], bottom 0, top 1.06
+  T3 mesh orange/dark brown #cf8a42/#5f3a14: size 0.37 x 1 x 0.04, centre [1.46, 0.5, -0.08], bottom 0.01, top 1
+  T4 mesh yellow/dark brown #f4c445/#3a362e: size 0.36 x 0.81 x 0.07, centre [1.45, 0.53, -0.08], bottom 0.13, top 0.93
+  T5 mesh question (yellow #ffd94d): size 0.12 x 0.12 x 0.02, centre [1.26, 1.08, 0.06], bottom 1.02, top 1.14
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model guy2: touches the ground line (bottom of the kanji)
+  T2 mesh skin #f1e4c8: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -1u)
+  T3 mesh orange/dark brown #cf8a42/#5f3a14: touches the ground line (bottom of the kanji)
+  T4 mesh yellow/dark brown #f4c445/#3a362e: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -0.87u)
+  T5 mesh question (yellow #ffd94d): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model guy2 right hand at [0.85,0.4,0.24]: nearest own body part right shoulder 0.27u away; nearest other thing T2 mesh skin #f1e4c8 0.48u away
+  T1 model guy2 left hand at [1.31,0.4,0.06]: nearest own body part left shoulder 0.15u away; nearest other thing T4 mesh yellow/dark brown #f4c445/#3a362e 0.11u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model guy2: 100% visible; shows 57% as big as the kanji
+  the door (1 piece): 75% visible (25% behind T1 model guy2); shows 90% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T2 mesh skin #f1e4c8: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -1u)
+  - T4 mesh yellow/dark brown #f4c445/#3a362e: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -0.87u)
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/181b-komaru-build/overview.jpg
+    1. the whole scene from front, t+0.5 (t0.5-scene-front.jpg)
+    2. the whole scene from right, t+0.5 (t0.5-scene-right.jpg)
+    3. what the learner sees, t+0.5 (t0.5-learner.jpg)
+    4. the whole scene from front, t+1.5 (t1.5-scene-front.jpg)
+    5. the whole scene from right, t+1.5 (t1.5-scene-right.jpg)
+    6. what the learner sees, t+1.5 (t1.5-learner.jpg)
+    7. the whole scene from front, t+2.25 (t2.25-scene-front.jpg)
+    8. the whole scene from right, t+2.25 (t2.25-scene-right.jpg)
+    9. what the learner sees, t+2.25 (t2.25-learner.jpg)
+    10. the whole scene from front, t+5 (t5-scene-front.jpg)
+    11. the whole scene from right, t+5 (t5-scene-right.jpg)
+    12. what the learner sees, t+5 (t5-learner.jpg)
+  plans/qwen/renders/181b-komaru-build/overview-2.jpg
+    13. the whole scene from front, t+6.2 (t6.2-scene-front.jpg)
+    14. the whole scene from right, t+6.2 (t6.2-scene-right.jpg)
+    15. what the learner sees, t+6.2 (t6.2-learner.jpg)
+  plans/qwen/renders/181b-komaru-build/faults.jpg
+    1. fault 1 from front (t+0.5): T2 mesh skin #f1e4c8: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -1u) (fault1-front-t0.5.jpg)
+    2. fault 1 from right (t+0.5): T2 mesh skin #f1e4c8: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -1u) (fault1-right-t0.5.jpg)
+    3. fault 2 from front (t+0.5): T4 mesh yellow/dark brown #f4c445/#3a362e: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -0.87u) (fault2-front-t0.5.jpg)
+    4. fault 2 from right (t+0.5): T4 mesh yellow/dark brown #f4c445/#3a362e: SUNK INTO T3 mesh orange/dark brown #cf8a42/#5f3a14 (gap -0.87u) (fault2-right-t0.5.jpg)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1289590 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
