@@ -1,0 +1,94 @@
+# Inspection of card w1239730
+
+## Goals: 6 of 6 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the reed shows big: 14 moments, minimum at t+5: shows 18.86% as big as the kanji (needs ≥ 8) [76/403 pixels]
+  PASS the learner sees the reed: 14 moments, e.g. t+0: 86% visible (needs ≥ 70)
+  PASS the learner sees the kanji: 14 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS the reed stands on the ground (t+0.2 to t+6.3): 13 moments, e.g. t+0.5: reed (green #6aa832): touches the ground line (bottom of the kanji)
+  PASS the reed is straight at the start (t+0.15 to t+0.8): 1 moments, e.g. t+0.5: 0u apart (needs ≤ 0.09)
+  PASS the reed is straight again at the end (t+5.5 to t+6.4): 2 moments, e.g. t+5.5: 0u apart (needs ≤ 0.09)
+
+## The whole loop, every 0.5 s from t+0 to t+6 (numbers only; the T ids differ from moment to moment)
+
+  no measured faults at any moment
+
+## t+0.5 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh reed (green #6aa832): size 0.09 x 0.8 x 0.09, centre [0.36, 0.4, 0.06], bottom 0, top 0.8
+  T2 pool reedLeaves (green #86c34a): size 0.17 x 0.42 x 0.16, centre [0.36, 0.55, 0.06], bottom 0.34, top 0.76
+  T3 mesh reedTip (green #86c34a): size 0.28 x 0.12 x 0.2, centre [0.4, 0.83, 0.09], bottom 0.77, top 0.89
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh reed (green #6aa832): touches the ground line (bottom of the kanji)
+  T3 mesh reedTip (green #86c34a): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  the reedTip (1 piece): 89% visible (11% behind the reed); shows 8% as big as the kanji; its top turned -12° toward you (0 = edge-on, 90 = facing you)
+  the reed (1 piece): 86% visible (14% behind other things (props, labels)); shows 19% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+2.9 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh reed (green #6aa832): size 0.46 x 0.61 x 0.35, centre [0.55, 0.3, 0.19], bottom 0, top 0.61
+  T2 pool reedLeaves (green #86c34a): size 0.34 x 0.34 x 0.27, centre [0.54, 0.45, 0.22], bottom 0.28, top 0.62
+  T3 mesh reedTip (green #86c34a): size 0.16 x 0.31 x 0.12, centre [0.78, 0.53, 0.35], bottom 0.38, top 0.69
+  T4 pool leaves (green #9ccf55): size 0.15 x 0.04 x 0.03, centre [0.78, 0.58, 0.35], bottom 0.56, top 0.6
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh reed (green #6aa832): touches the ground line (bottom of the kanji)
+  T3 mesh reedTip (green #86c34a): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  the reedTip (1 piece): 89% visible (9% behind the reed, 2% behind other things (props, labels)); shows 10% as big as the kanji; its top turned 14° toward you (0 = edge-on, 90 = facing you)
+  the reed (1 piece): 83% visible (15% behind other things (props, labels), 2% behind the reedTip); shows 22% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+5 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh reed (green #6aa832): size 0.09 x 0.8 x 0.09, centre [0.36, 0.4, 0.06], bottom 0, top 0.8
+  T2 pool reedLeaves (green #86c34a): size 0.17 x 0.42 x 0.16, centre [0.36, 0.55, 0.06], bottom 0.34, top 0.76
+  T3 mesh reedTip (green #86c34a): size 0.27 x 0.12 x 0.2, centre [0.39, 0.83, 0.08], bottom 0.77, top 0.89
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh reed (green #6aa832): touches the ground line (bottom of the kanji)
+  T3 mesh reedTip (green #86c34a): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  the reedTip (1 piece): 90% visible (10% behind the reed); shows 9% as big as the kanji; its top turned -13° toward you (0 = edge-on, 90 = facing you)
+  the reed (1 piece): 84% visible (16% behind other things (props, labels)); shows 19% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/182-165b-magaru-build-glimmer-mix-glimmer2/overview.jpg
+    1. the whole scene from front, t+0.5 (t0.5-scene-front.jpg)
+    2. the whole scene from right, t+0.5 (t0.5-scene-right.jpg)
+    3. what the learner sees, t+0.5 (t0.5-learner.jpg)
+    4. the whole scene from front, t+2.9 (t2.9-scene-front.jpg)
+    5. the whole scene from right, t+2.9 (t2.9-scene-right.jpg)
+    6. what the learner sees, t+2.9 (t2.9-learner.jpg)
+    7. the whole scene from front, t+5 (t5-scene-front.jpg)
+    8. the whole scene from right, t+5 (t5-scene-right.jpg)
+    9. what the learner sees, t+5 (t5-learner.jpg)
+  (no fault close-ups: no measured faults)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1239730 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
