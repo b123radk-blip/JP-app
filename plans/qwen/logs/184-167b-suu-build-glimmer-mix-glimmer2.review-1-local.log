@@ -1,0 +1,12 @@
+model glimmer-mix (Muse Glimmer 1.5 30B NVFP4, first round low thinking, repairs high)
+
+Review table (numbers from `review_numbers`, `seat`, and `try_value`):
+
+- All checks: 16/16 PASS; no faults, no snaps; `npm test` passed per watcher.
+- Beats: hands up/down and gaze pass; air travel ends at 3.2s instead of the plan's 2.9s.
+- `big`: 8.25% at t+2.6 (needs ≥6). `sees`: air 100%, guy 100%.
+- Payoff failure: at t+3.4/3.6 all six bars still sit at x≈0.58–0.59, y≈0.63–0.70, overlapping the man 68–84% on the picture — the plan requires them gone by 2.9 so the hold reads as breath inside him.
+- Eyes: 35% at t+1.8 (own hand/arm, transient during the reach) and 68% at t+3.4; no eyes goal, hands at chest are plan-intended.
+- A verified fix exists: fading the bars out 2.9–3.05s keeps 16/16 PASS, `big` 8.25%, and clears the hold.
+
+{"decision": "fix", "summary": "All measured goals pass with no snaps, but the air streaks linger as a static cluster at his face through the 2.9-3.9s hold instead of vanishing by 2.9s as the plan's payoff requires; a 2.9-3.05s fade restores the payoff while keeping every goal passing.", "fixes": [{"id": "F1", "where": "src/effects/vignettes/q-inhale.js, myScene step(), bars[i].scale line", "problem": "Travel ends at 3.2s and scale floors at 0.65, so at t+3.4 and t+3.6 all six bars (0.10x0.05u at x 0.58-0.59, y 0.63-0.70) still overlap the man 68-84% on the picture during the hold, where the plan wants every streak gone by 2.9s", "change": "Multiply the existing gentle shrink by a fade: bars[i].scale.setScalar(Math.max((1 - 0.35 * kI) * (1 - smooth(between(v, 2.9, 3.05))), 1e-3)); — smooth/between are already imported. This leaves the 1.3-2.6s big window untouched (verified by try_value: still 16/16 PASS, big 8.25% at t+2.6, sees PASS) and clears the bars before the 3.1-3.7s hold window."}]}
