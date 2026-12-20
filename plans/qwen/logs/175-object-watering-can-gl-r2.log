@@ -1,0 +1,12 @@
+model glimmer-mix (Muse Glimmer 1.5 30B NVFP4, first round low thinking, repairs high): pi --provider muse-local --model glimmer_1_5 --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.9 min
+
+Done — committed as `b6f3694d`, not pushed.
+
+**Diagnosis:** The spout's start point was buried deep inside the tank (`sx = tankX - 0.3·tankR`), so although the line itself began low, it crossed the tank's front face at 63% of height — the visible emergence was mid/high, exactly as the probe model described.
+
+**Fix (only `watering-can-gl.js`):**
+- Spout now starts at the tank's bottom-front inside the tank (`sx = tankX + 0.45·tankR, sy = 0.04·H`) and emerges through the front face at 0.23 of height, just above the base band, rising at 40° to the same tip.
+- Tank shifted back (`tankX` −0.15L → −0.23L) to keep the longer spout centred.
+
+**Checks:** `object-verify` all PASS — length 0.292u (limit 0.299), centre x 0.019u (limit 0.03), height 0.169u, depth 0.103u, 1 draw call, 1456 triangles, 3 colours (second 15.6%). Re-opened `.cache/object/watering-can-gl/views.png`: card view now shows the spout leaving the bottom of the tank and rising to the grey rose above it. Report updated in `plans/qwen/done/175-object-watering-can-gl.md`.
