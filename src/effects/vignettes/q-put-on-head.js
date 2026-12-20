@@ -44,8 +44,9 @@ function putOnHead(ctx, spec, stage) {
       // the hat on its keyed path, eased toward the worn seat while it is on her head
       const hp = keyAt(HAT_KEYS, v, T1);
       hat.position.copy(W(hp, C1)); hat.quaternion.identity();
-      who.wear(worn, group, 0.16); // measured: 0.137 left the brim above the head top at t+4-5; 0.16 seats it
+      who.wear(worn, group, 0.12, { sink: 0.06 });
       const wearK = inOut(v, 3.2, 0.4, 6.0, 0.4);
+      const ws = 1 + 0.2 * wearK; hat.scale.set(ws, 1, ws); // the crown is widened only while worn, so the head fits inside it
       if (wearK > 0) { hat.position.lerp(worn.position, wearK); hat.quaternion.slerp(worn.quaternion, wearK); }
       // both hands grip the brim from below while the hat is in her hands
       const hk = Math.max(inOut(v, 0, 0.4, 3.2, 0.4), inOut(v, 5.6, 0.4, 6.8, 0.2));
