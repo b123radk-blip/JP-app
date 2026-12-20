@@ -1,0 +1,11 @@
+model glimmer-mix (Muse Glimmer 1.5 30B NVFP4, first round low thinking, repairs high): pi --provider muse-local --model glimmer_1_5 --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.1 min
+
+Done — watering can built, verified, and committed (not pushed).
+
+- **Object:** one merged `solidProp` (1 draw call, 1456 triangles) in `src/effects/pieces/objects/watering-can-gl.js`: green tank (0.55×length, 0.8×height, back half, z-squashed to depth), thin spout at 40° rising to 0.95 of height, grey rose disc + collar on the tip, green arch handle 0.2×height above the tank.
+- **Check:** `object-verify` all PASS — size 0.217 × 0.169 × 0.103u vs targets 0.239 × 0.159 × 0.095 (within 25%), rests on y=0, 3 colours showing. The task has no `Opts`, so only the plain state exists.
+- **Fixes recorded:** handle was scaled after translation (buried in tank) — rescaled first; rose initially only 2.2% of pixels — thickened + collar + dark base band.
+- **Views:** card/three-quarter/back all read clearly as a watering can; side and top are foreshortened as expected. Left: base band is a plain ring and the rose reads as a grey cap, not perforated.
+
+Report: `plans/qwen/done/175-object-watering-can-gl.md`. Commit `a3d05967`.
