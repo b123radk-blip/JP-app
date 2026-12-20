@@ -1,0 +1,3 @@
+model glimmer-mix (Muse Glimmer 1.5 30B NVFP4, first round low thinking, repairs high)
+
+{"decision": "approve", "summary": "All 19 goals pass (17 measured + 2 probes answered correctly twice), no snaps, code check clean, and every beat lands on plan timing (step-in 1.0-1.3, scratch 4.4-4.8, shrug 5.6-6.1, rest by 7.3). The two whole-loop SUNK faults are door-object-internal sub-meshes (frame/knob plate into the leaf, confirmed in src/effects/pieces/objects/door.js), exactly as the plan predicted. The pull amplitude (0.01u vs plan 0.07u) is a documented, measured trade-off against the plan's own touches goal, and the probes still read the scene as trying to open a door that will not open.", "fixes": []}
