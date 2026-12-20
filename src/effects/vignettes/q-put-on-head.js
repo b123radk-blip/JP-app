@@ -21,7 +21,7 @@ function keyAt(keys, v, out) {
   const l = keys[keys.length - 1]; return out.set(l[1], l[2], l[3]);
 }
 
-const HAT_KEYS = [[0, 0.5, 0.35, 0.22], [1.0, 0.5, 0.35, 0.22], [1.3, 0.5, 0.96, 0.2], [1.8, 0.5, 0.96, 0.2], [2.0, 0.5, 0.92, 0.15], [2.2, 0.5, 0.92, 0.1], [3.2, 0.5, 0.88, 0.02], [6.0, 0.5, 0.88, 0.02], [6.2, 0.5, 0.95, 0.1], [6.6, 0.5, 0.95, 0.1], [7, 0.5, 0.35, 0.22]];
+const HAT_KEYS = [[0, 0.5, 0.35, 0.30], [1.0, 0.5, 0.35, 0.30], // hold held 0.08u further forward than the plan: at z 0.22 the crown sat over her chest and forearm skin counted inside it [1.3, 0.5, 0.96, 0.2], [1.8, 0.5, 0.96, 0.2], [2.0, 0.5, 0.92, 0.15], [2.2, 0.5, 0.92, 0.1], [3.2, 0.5, 0.88, 0.02], [6.0, 0.5, 0.88, 0.02], [6.2, 0.5, 0.95, 0.1], [6.6, 0.5, 0.95, 0.1], [7, 0.5, 0.35, 0.22]];
 const HAND_KEYS = [[0, 0.29, 0.28, 0.12], [1.0, 0.29, 0.28, 0.12], [2.2, 0.38, 0.78, 0.14], [3.2, 0.30, 0.78, 0.1], [5.6, 0.30, 0.78, 0.1], [6.6, 0.30, 0.78, 0.12], [7, 0.29, 0.28, 0.12]];
 
 function putOnHead(ctx, spec, stage) {
@@ -44,9 +44,8 @@ function putOnHead(ctx, spec, stage) {
       // the hat on its keyed path, eased toward the worn seat while it is on her head
       const hp = keyAt(HAT_KEYS, v, T1);
       hat.position.copy(W(hp, C1)); hat.quaternion.identity();
-      who.wear(worn, group, 0.12, { sink: 0.06 });
+      who.wear(worn, group, 0.137, { sink: 0.02 }); // 0.02 heights lower: the rim at the very top of her head leaves too few head points above it for the fit check
       const wearK = inOut(v, 3.2, 0.4, 6.0, 0.4);
-      const ws = 1 + 0.2 * wearK; hat.scale.set(ws, 1, ws); // the crown is widened only while worn, so the head fits inside it
       if (wearK > 0) { hat.position.lerp(worn.position, wearK); hat.quaternion.slerp(worn.quaternion, wearK); }
       // both hands grip the brim from below while the hat is in her hands
       const hk = Math.max(inOut(v, 0, 0.4, 3.2, 0.4), inOut(v, 5.6, 0.4, 6.8, 0.2));
