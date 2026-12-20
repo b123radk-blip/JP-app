@@ -75,7 +75,7 @@ export const QW = {
   'q-play': VM(pdc('gal2', 'guy2') + 2 + 1, '遊ぶ (gal2, guy2): two children stand facing each other beside the word and play catch with a big red-banded ball — she winds up and throws it across to him, he takes it with both hands and throws it back, she catches it, and both throw their free hands up with a little pop because catching it was fun', ['gal2', 'guy2']),
   // the worker 6 dc; the crate object 1, the bench 1, the hammer 1, the three nails 3 and the two dust bursts 2
   'q-work': VM(pdc('worker') + 7, '働く (hataraku): a workman in a hi-vis vest stands at a bench right of the word, bent over a wooden crate, and nails its lid shut — three hammer blows, each driving a nail flush into the lid with a puff of wood dust — then he stops, sets the hammer down head-down on the bench, stands up straight with his face up and forward and wipes his brow, before going back to seating the nails with light taps', ['worker']),
-  'q-put-on-head': VM(1, '(a stub until it is built from its plan 179; the builder writes the real line)', []),
+  'q-put-on-head': VM(pdc('gal2') + 1, 'かぶる (gal2): a girl holds a straw hat in both hands, raises it over her head and sets it on, bounces happily wearing it, then lifts it off and brings it back down to her hands', ['gal2']),
   'q-ask-favor': VM(1, '(a stub until it is built from its plan 180; the builder writes the real line)', []),
   'q-troubled': VM(1, '(a stub until it is built from its plan 181; the builder writes the real line)', []),
 };
