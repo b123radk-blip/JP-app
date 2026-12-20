@@ -1,0 +1,9 @@
+model glimmer-mix (Muse Glimmer 1.5 30B NVFP4, first round low thinking, repairs high): pi --provider muse-local --model glimmer_1_5 --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 6.9 min
+
+Built `q-bend` for 曲がる (w1239730) and committed (not pushed):
+
+- **Code**: `src/effects/vignettes/q-bend.js` — reed on a 1.4 rad arc driven by one bend value (sway → bow `out` → tremble hold → whip `back` → damped settle), gust streaks in front of it, two leaves shaking loose at 2.7 s, tip as a separate mesh.
+- **Deviations, explained in the report**: stalk as a single tube mesh (a `many()` pool can't be measured by the `rests` goal), tip marked `flies` (it's the stalk's top), whip shifted 3.3 → 3.45 s so the spring-back goal window starts in the full curve.
+- **Checks**: `npm test` ok, 0 cost mismatches, `check_goals` 15/15 PASS (all goals, motion, seat, no snaps, no whole-loop faults), inspect 6/6 goals PASS, orbit + seat verified.
+- **Report**: `plans/qwen/done/182-165b-magaru-build-glimmer-mix-glimmer2.md`, committed as `Qwen report: 182-165b-magaru-build-glimmer-mix-glimmer2.md`.
