@@ -1,0 +1,29 @@
+[
+ {
+  "name": "soap-bar",
+  "library": false,
+  "role": "the bar she rubs to make bubbles",
+  "what": "a rectangular bar of soap lying flat, length along x, top face toward +y, front face with a stripe toward +z",
+  "real": [0.11, 0.04, 0.07],
+  "size": [0.058, 0.021, 0.037],
+  "scaleWhy": "the soap bar is the whole story: shown 5.5x, like a picture book, so a child sees it at a glance from the seat",
+  "budget": 3,
+  "yaw": -35,
+  "tell": "a pale yellow rectangular bar with rounded corners and a pale blue stripe across its front face",
+  "mustHave": [
+   "a rectangular bar 0.11 m long, 0.04 m high and 0.07 m deep, all corners rounded",
+   "pale yellow #f2e6a8 body on every face",
+   "one pale blue #7fb2d9 horizontal stripe across the middle of the front face (+z)",
+   "a shallow oval dent 0.4 of the length wide and 0.3 of the depth wide in the centre of the top face (+y)"
+  ],
+  "details": [
+   "the stripe is one plain pale blue band across the front face", 
+   "the corners are rounded, not sharp"
+  ],
+  "probes": [
+   { "goal": "reads as a bar", "probe": "What is this object?", "choices": ["a bar of soap", "a sponge", "a piece of chalk", "a block of cheese", "a soap dish"], "answer": "a bar of soap" },
+   { "goal": "stripe shows", "probe": "Can you see a pale blue stripe across the front face?", "choices": ["yes", "no"], "answer": "yes", "kind": "tell" },
+   { "goal": "dent on top", "probe": "Does the top face have a shallow oval dent in its centre?", "choices": ["yes", "no"], "answer": "yes", "kind": "detail", "view": "above" }
+  ]
+ }
+]

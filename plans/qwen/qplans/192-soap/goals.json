@@ -1,0 +1,133 @@
+[
+ {
+  "goal": "the soap bar shows big",
+  "big": "soap",
+  "min": 12,
+  "t": [
+   1.8,
+   5.2
+  ]
+ },
+ {
+  "goal": "the learner sees the soap bar",
+  "sees": "soap",
+  "min": 60,
+  "t": [
+   1.8,
+   5.2
+  ]
+ },
+ {
+  "goal": "the learner sees the woman",
+  "visible": "gal2",
+  "min": 85
+ },
+ {
+  "goal": "the learner sees the kanji",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "her right hand holds the soap bar",
+  "touches": "soap",
+  "by": "gal2 right hand",
+  "within": 0.015,
+  "t": [
+   1.6,
+   5.2
+  ]
+ },
+ {
+  "goal": "her left hand rubs the soap bar",
+  "touches": "soap",
+  "by": "gal2 left hand",
+  "within": 0.015,
+  "t": [
+   2,
+   3.2
+  ]
+ },
+ {
+  "goal": "her left hand rubs the soap bar the other way",
+  "touches": "soap",
+  "by": "gal2 left hand",
+  "within": 0.015,
+  "t": [
+   3.6,
+   4.8
+  ]
+ },
+ {
+  "goal": "nothing passes through the woman",
+  "clear": "gal2"
+ },
+ {
+  "goal": "she looks at the soap bar",
+  "looks": "gal2",
+  "at": "soap",
+  "t": [
+   1.8,
+   5.2
+  ],
+  "max": 30
+ },
+ {
+  "goal": "her eyes show",
+  "sees": "gal2 eyes",
+  "min": 60,
+  "t": [
+   1.8,
+   5.2
+  ]
+ },
+ {
+  "goal": "the bar wiggles right as she rubs",
+  "moves": "soap",
+  "min": 0.05,
+  "dir": "right",
+  "t": [
+   1.6,
+   2.8
+  ]
+ },
+ {
+  "goal": "the bubbles swell up at the payoff",
+  "moves": "bubbles",
+  "min": 0.05,
+  "dir": "up",
+  "t": [
+   4,
+   4.4
+  ]
+ },
+ {
+  "goal": "what is she holding up in front of her?",
+  "probe": "What is she holding up in front of her?",
+  "choices": [
+   "a bar of soap",
+   "a sponge",
+   "a book",
+   "a cup"
+  ],
+  "answer": "a bar of soap",
+  "t": 3,
+  "blockout": true
+ },
+ {
+  "goal": "what changes at the payoff?",
+  "probe": "What changes from picture 1 to picture 3?",
+  "choices": [
+   "bubbles grow around her hands",
+   "a cup appears on a table",
+   "she sits down",
+   "her hair falls out"
+  ],
+  "answer": "bubbles grow around her hands",
+  "t": [
+   1.8,
+   4.4,
+   5.6
+  ],
+  "blockout": true
+ }
+]
