@@ -1,0 +1,3 @@
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  PASS dent on top: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/soap-bar-r2-view2/probe-1.png)
