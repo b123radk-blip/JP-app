@@ -81,10 +81,10 @@
   ]
  },
  {
-  "goal": "the bar wiggles right as she rubs",
+  "goal": "the bar pushes toward the learner as she rubs",
   "moves": "soap",
   "min": 0.05,
-  "dir": "right",
+  "dir": "toward",
   "t": [
    1.6,
    2.8

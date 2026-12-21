@@ -11,7 +11,7 @@ models in `layout.json` with `goals.json`; `objects.json` names the one thing th
 
 **The idea a child should get:** a woman holds a big pale-yellow bar up in front of her and rubs it with her
 other hand. Bubbles gather around her hands and swell big at the end. A bar that makes bubbles when you rub it
-*is* soap. The bar is shown 6x its real size (like a picture book) so it reads at a glance from the seat.
+*is* soap. The bar is shown 5.1x its real size (like a picture book) so it reads at a glance from the seat.
 
 ## Ideas
 
@@ -35,21 +35,21 @@ No verb template fits (plans/qwen/verbs/index.json has no wash/lather verb), so 
 
 | Thing | Name | Where |
 |---|---|---|
-| the woman | `gal2`, ADULT height: `actor('gal2', ADULT * u)` | feet at x 0.55, z 0.24, facing the learner (turn 0) |
-| the soap bar | `soap` (`soap.name = 'soap'`), pale yellow #f2e6a8, pale blue #7fb2d9 stripe on its front face | held beside her body to the learner's right, bottom middle about (0.71, 0.55, 0.34), wiggling x 0.69-0.75; see below |
+| the woman | `gal2`, ADULT height: `actor('gal2', ADULT * u)` | feet at x 0.57, z 0.24, facing the learner (turn 0) |
+| the soap bar | `soap` (`soap.name = 'soap'`), pale yellow #f2e6a8, pale blue #7fb2d9 stripe on its front face | held in front of her to the learner's right, bottom middle (0.68, 0.53, 0.40), pushed toward and pulled away from the learner (z 0.36-0.45); see below |
 | the bubbles | `bubbles` (`bubbles.name = 'bubbles'`), clear white many() pool, about 30 small spheres | around the bar and her hands in the built scene; the layout's representative bubble sits clear of her head and arms at (0.88, 0.72, 0.30), rising to y 0.83 at the payoff |
 
-- **The soap is an object, not kit shapes:** `const soap = OBJECTS['soap-bar'](u * 5.5, {}); soap.name = 'soap';`
+- **The soap is an object, not kit shapes:** `const soap = OBJECTS['soap-bar'](u * 5.1, {}); soap.name = 'soap';`
   (from `../pieces/objects/index.js`; `objects.json` describes it, an object task makes it first). Real size
-  [0.11, 0.04, 0.07] m, so at scale 5.5 it is 0.319 x 0.116 x 0.204 u. Tilt it 25° toward the learner
-  (`soapHolder.rotation.x = 25 * D` on its holder group, same as the layout keys) so the top face and the front
+  [0.11, 0.04, 0.07] m, so at scale 5.1 it is 0.296 x 0.107 x 0.189 u. Tilt it 32° toward the learner
+  (33° on the away keys, `soapHolder.rotation.x` on its holder group, same as the layout keys) so the top face and the front
   stripe both show. The bar's length is along x, its top toward +y, its front (stripe) toward +z.
 - **Hold it with the right hand, rub with the left:** the bar is two-handed work, so set its position and turn
-  yourself every frame (a holder group, keyed exactly as the layout keys) and `a.grip` both hands to its live
-  middle — never `a.hold` for both hands (the second call would win). Right hand: grip 0.05u right of the bar's live middle,
+  yourself every frame (a holder group, keyed exactly as the layout keys: x 0.68 throughout, y 0.53, z pushing
+  0.36 to 0.45) and `a.grip` both hands to its live middle — never `a.hold` for both hands (the second call would win). Right hand: grip 0.05u right of the bar's live middle,
   palm facing the bar, `toward` from hand to bar middle, r 0.02u. Left hand: grip 0.05u left of the live
   middle while rubbing, palm facing the bar, r 0.02u. Aim every grip at the bar's live middle every frame, never a fixed
-  point, because the bar wiggles while she rubs.
+  point, because the bar pushes toward and away while she rubs.
 - **The bubbles are flies:** build the pool with `many()` (small white spheres, `userData.flies = true` on
   every piece, `flies()` from kit-things) around the hands from 1.4 s, growing and popping at the 4.4 s
   payoff, then shrinking back to nothing by 6.2 s so the loop ends clean. Never put a bubble over her eyes
@@ -58,19 +58,19 @@ No verb template fits (plans/qwen/verbs/index.json has no wash/lather verb), so 
 ## Timing (loop 7 s; nothing moves while the strokes draw)
 
 - 0 to 1.4: `Idle`, `gal2.alive(v, { loop: 7, look: toWorld(soap middle), lookK: 1 })` right after `pose()`
-  every frame. She already holds the bar beside her body at (0.71, 0.55, 0.34) (bottom middle; middle
-  about (0.71, 0.61, 0.34)), both hands on it, looking at it.
-- 1.4 to 5.2: **she rubs.** The bar wiggles left-right: bottom-middle x 0.71 at 1.4, 0.69 at 2.0,
-  0.75 at 2.8, 0.69 at 3.6, 0.75 at 4.4, 0.71 at 5.0 and 5.2 (y 0.55, z 0.34 throughout, pitch 25°
-  throughout). The right hand grips 0.05u right of the live middle and follows it; the left hand grips
-  0.05u left of the live middle and rubs back and forth with it (left-hand aim (0.67, 0.55, 0.34) for
-  1.6-3.2, then (0.74, 0.55, 0.34) for 3.2-4.8, then back to the bar's middle). Bubbles gather around
+  every frame. She already holds the bar in front of her at (0.68, 0.53, 0.40) (bottom middle; middle
+  about (0.68, 0.58, 0.40)), both hands on it, looking at it.
+- 1.4 to 5.2: **she rubs.** The bar pushes toward and pulls away from the learner: bottom-middle z 0.40 at 1.4,
+  0.36 at 1.6 and 2.0, 0.45 at 2.8, 0.36 at 3.6, 0.45 at 4.4, 0.40 at 5.0 and 5.2 (x 0.68 throughout,
+  y 0.53, y 0.54 on the away keys, pitch 32°, 33° on the away keys). The right hand grips 0.05u right of the live middle and follows it; the left hand grips
+  0.05u left of the live middle and rubs back and forth with it (both hands follow the bar's live middle
+  for the whole loop, no fixed aims). Bubbles gather around
   the hands from 1.4 s. She looks at the bar throughout.
 - 4.4: **payoff.** The bubble pool swells (its representative bubble rises from y 0.72 to 0.83 and the pool
   pieces pop larger), then settles back by 5.6. She looks down at her hands (the `looks` goal window
   1.8-5.2 covers this) and nods gently once, 4.4-5.0, using
   `a.turn('Head', 0.25 * inOut(v, 4.4, 0.15, 5.0, 0.15))` — not `a.nod`.
-- 5.2 to 6.8: she keeps rubbing gently (bar bottom-middle x 0.75 at 5.6, 0.69 at 6.2, back to 0.71 at 6.8),
+- 5.2 to 6.8: she keeps rubbing gently (bar bottom-middle z 0.45 at 5.6, 0.36 at 6.2, back to 0.40 at 6.8),
   bubbles shrink to nothing by 6.2.
 - 6.8 to 7.0: `Idle` holding the bar exactly as at t = 0, so the loop ends where it started.
 
@@ -86,10 +86,10 @@ No verb template fits (plans/qwen/verbs/index.json has no wash/lather verb), so 
   `import { OBJECTS } from '../pieces/objects/index.js';` Use `const { L, W, toWorld } = places(stage, group);`
   — `L` for every `.position`, `W` / `toWorld` for every hand, grip or look.
 - Loop 7: `const A = acts(ctx, t, 7), pre = A.u < 0, v = pre ? -1 : A.v;` Bar path: a helper
-  `barX(v)` returning the wiggle keyed above (piecewise smoothstep between the keys, eased), holder
-  `.position.copy(L(barX(v), 0.55, 0.34))`, pitch 25° constant. Grip each frame after `pose()` and
+  `barZ(v)` returning the push-pull keyed above (piecewise smoothstep between the keys, eased), holder
+  `.position.copy(L(0.68, 0.53, barZ(v)))` (y 0.54 on the away keys, pitch 32°, 33° on the away keys). Grip each frame after `pose()` and
   `alive()`: right `a.grip('R', toWorld(barMiddle), toward, 0.02 * u, kR)`, left `a.grip('L', ...)`,
-  where `barMiddle` is the holder's live middle (holder position + 0.058u up). `toward` is a unit vector
+  where `barMiddle` is the holder's live middle (holder position + 0.054u up). `toward` is a unit vector
   from the hand toward the bar middle.
 - Bubbles: one `many()` pool named `bubbles`, pieces positioned by `rand(i, k)` offsets around the bar
   middle, kept at least 0.02u clear of her skin (above and to the sides of the bar, not inside the
@@ -111,13 +111,12 @@ No verb template fits (plans/qwen/verbs/index.json has no wash/lather verb), so 
 
 `石鹸: gal2 rubs a big soap bar and bubbles swell (plan 192)`
 
-## Known limit (plan-check, final layout)
+## Final plan-check (round 2)
 
-- `her eyes show` (`sees: gal2 eyes, min 60`) measures 52-58% in the blockout while she looks at the bar:
-  turning her head toward the bar beside her body puts her own hair/arm in the eye rays. This is the one
-  goal that does not pass in plan-check (17 of 18; no faults, no TOO FAR reach, no snaps). Do not lower
-  the goal to hide it: try `alive(..., lookK: 0.6)` (a half turn) in the built scene first, then re-measure;
-  if eyes still read under 60, report it rather than tuning the head further.
+- 18 of 18 goals PASS, no measured faults, no TOO FAR reach, no snaps. The bar now pushes toward and
+  pulls away from the learner at constant x 0.68 instead of wiggling left-right: the head turn stays
+  small, so `her eyes show` passes at 72-88% (example t+1.8: 73%) and `the learner sees the woman`
+  passes at 85% or more. `big` passes at 12.27% minimum (away keys tilted 33°).
 
 ## Lint notes
 
