@@ -8,14 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "particles": ["bubbles"],
-    "backdrop": "sky:day",
-    "emblem": "hand",
-    "motion": "float"
-  },
+  "effect": {"material": "ivory", "reveal": "draw", "backdrop": "sky:day", "vignette": {"type": "q-soap"}},
   "sentences": [
     {
       "segments": [ { "text": "石鹸", "reading": "せっけん" }, { "text": "がありません。" } ],

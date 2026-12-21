@@ -8,7 +8,7 @@
   "pos": ["adj-i"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "motion": "float", "particles": ["motes"], "backdrop": "sky:day" },
+  "effect": {"material": "ivory", "reveal": "draw", "backdrop": "sky:day", "vignette": {"type": "q-light-weight"}},
   "sentences": [
     {
       "segments": [ { "text": "私", "reading": "わたし" }, { "text": "は" }, { "text": "軽", "reading": "かる" }, { "text": "い" }, { "text": "昼食", "reading": "ちゅうしょく" }, { "text": "をとった。" } ],
