@@ -59,7 +59,9 @@ by object tasks BEFORE the build, each checked alone and asked about by a model 
   `mustHave` written in SHAPES, never in words with a second meaning (the object maker is literal: "two hands" became
   human hands on a clock): each part as geometry, colour and place ("hour hand: a thick black bar from the centre to 0.5
   of the radius"; "tea: a flat green disc just below the rim, not above it"),
-  `tell` (THE feature that says what it is: it must read at the learner's seat from every side), `mustHave` (3-5
+  `tell` (THE feature that says what it is: it must read at the learner's seat. The learner looks almost level, so
+  something on TOP of a low thing (a pattern on a tray) does not show: pick a feature of the outline or the front, or
+  have the scene tilt the object), `mustHave` (3-5
   parts a child recognises it by, with colours), `details` (right up close, seen from where a person notices them),
   `probes`: "What is this object?" with 4-6 look-alike choices (what a weak version would look like: a broom -> a
   mop, a rake, a paintbrush) and a yes/no question about the tell (`"kind": "tell"`); a detail's question `"kind":

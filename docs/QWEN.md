@@ -130,6 +130,18 @@ errors when a layout places a library object off its `k` by more than 20%, or a 
 unless its objects.json entry has `scaleWhy`. Too big for the frame is staged, not shrunk. Small things get `Show: k`
 (object-check `--show`, and the picture questions): drawn bigger in the pictures only.
 
+**Six views, one repair round, best version** (brad, 2026-12-21): in the first end-to-end trial two of three cards were
+held over one part of an object that was already recognised (grooves on top of a flat bar, asked from a level camera; a
+feather's dark tip a few pixels wide), after three rounds each. Now (`lib/object-probes.mjs`, `lib/object-rounds.mjs`):
+- "What is this object?" still counts from the card view only, and always.
+- A yes/no question about a part that fails there is asked once more on one picture of six sides (`probe.mjs --six`,
+  `lib/object-views.mjs`), at the same pixels. Any side that shows it plainly is a PASS, and the build is told which side.
+- A part no side shows, or that the free description leaves out, gets one repair round; then the card goes ahead with a
+  note in the build's queue file ("## Notes from the ... check").
+- Two answers that disagree are settled by a third (`--tie`, object questions only).
+- After three rounds the best version tried is put back, not the last; if that one is recognised, the card goes ahead.
+- Not opening views.png after the last edit no longer costs a round of its own.
+
 ## Read it back (2026-12-07)
 Many misses came from the brief's words, not the building ("two hands" on a clock gave human hands). `node
 scripts/read-back.mjs <object task.md> --model basalt`: a fresh model reads only the brief (no files, no code) and says

@@ -10,7 +10,8 @@ import { probeProblem } from './lib/plan-shapes.mjs';
 //   node scripts/probe.mjs <card id> --probes p.json --scene q-wait  (a list of probes; --scene: the card with that
 //     vignette type instead of its own; --recipe r.json: another recipe)
 //   --dry: pictures only (.cache/probe/<card>/), no model; --asks 1: ask once; --thinking low: the model's thinking;
-//   --zoom 2: a close-up (the same crop, twice the pixels)
+//   --zoom 2: a close-up (the same crop, twice the pixels); --six: one object (object-view) from six sides on one picture,
+//     for a question about a part (lib/object-views.mjs); --tie: two answers that disagree are settled by a third
 // Probe goal (in a plan's goals file, next to the others; times in seconds after the strokes, like every goal):
 //   { "goal": "the thing on the stand reads as a shoe", "probe": "What is the object on the wooden stand?",
 //     "choices": ["a shoe", "a box", "a loaf of bread", "a stone"], "answer": "a shoe", "t": 2 }
@@ -25,6 +26,7 @@ import { randomBytes } from 'node:crypto';
 import { spawnLocal } from './lib/launch-local.mjs';
 import { execSync } from 'node:child_process';
 import { launch, serve, watchPage } from './lib/browser.mjs';
+import { SIX } from './lib/object-views.mjs';
 
 const arg = (k, d = null) => { const i = process.argv.indexOf(k); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : d; };
 const has = (k) => process.argv.includes(k), WIN = process.platform === 'win32';
@@ -43,6 +45,7 @@ const OUT = arg('--out', `.cache/probe/${id}`), ASKS = Number(arg('--asks', 2)),
 if (!Number.isInteger(ASKS) || ASKS < 1 || ASKS > 8 || !Number.isFinite(ZOOM)) {
   console.error('SHAPE use 1–8 asks and numeric zoom'); process.exit(2);
 }
+const VIEWS = has('--six') ? SIX : null;
 mkdirSync(OUT, { recursive: true });
 
 // ---- 1. the pictures
@@ -66,10 +69,12 @@ try {
     await page.evaluate(() => { window.__app.app.screen.update = () => {}; for (const e of document.querySelectorAll('#ui, #footer')) e.style.display = 'none'; });
     const end = await page.evaluate(() => window.__app.info().player.strokesEnd);
     // where the scene's shown meshes land on the screen at one moment (word, label, story panel and buttons hidden)
-    const measure = (dt) => page.evaluate(async (t) => {
+    // side: [yaw, tilt] added to an object-view's own turn (--six)
+    const measure = (dt, side = null) => page.evaluate(async ({ t, side }) => {
       const THREE = await import('three');
       const app = window.__app, { kit } = app.app; app.seek(t);
       const vg = kit.scene.getObjectByName('vignette'); if (!vg) return { error: 'this card has no scene' };
+      if (side) { const h = vg.children[0]?.children[0]; if (!h) return { error: 'no object to turn' }; h.rotation.set(side[1] * Math.PI / 180, h.rotation.y + side[0] * Math.PI / 180, 0, 'YXZ'); }
       let card = vg; while (card.parent && !card.parent.children.some((c) => c.name === 'meaning')) card = card.parent;
       for (const c of card.parent?.children ?? []) if (c !== card) c.visible = false;
       kit.scene.traverse((o) => { if (o.name === 'glyph' || /^preview-|^exit$/.test(o.name)) o.visible = false; });
@@ -86,11 +91,12 @@ try {
       });
       if (!xs.length) return { error: 'nothing of the scene shows' };
       return { x0: Math.max(0, Math.min(...xs)), x1: Math.min(W, Math.max(...xs)), y0: Math.max(0, Math.min(...ys)), y1: Math.min(H, Math.max(...ys)), W, H };
-    }, end + dt);
+    }, { t: end + dt, side });
     for (const [i, p] of probes.entries()) {
       if (bad[i] || fatal) { pics.push(null); continue; }
-      const ts = [p.t].flat(), boxes = [];
-      for (const t of ts) { const b = await measure(t); if (b.error) { fatal = b.error; break; } boxes.push(b); }
+      // the moments of a strip, or one moment from six sides
+      const shots = VIEWS ? VIEWS.map(([, y, tilt]) => [0.05, [y, tilt]]) : [p.t].flat().map((t) => [t, null]), ts = shots, boxes = [];
+      for (const [t, side] of shots) { const b = await measure(t, side); if (b.error) { fatal = b.error; break; } boxes.push(b); }
       if (fatal) { pics.push(null); continue; }
       // ONE square crop for every moment (the union of the boxes, padded): each moment at the same scale and place
       const { W, H } = boxes[0], x0 = Math.min(...boxes.map((b) => b.x0)), x1 = Math.max(...boxes.map((b) => b.x1));
@@ -98,16 +104,17 @@ try {
       const side = Math.min(W, H, Math.max(64, Math.ceil(Math.max(x1 - x0, y1 - y0) * 1.2))), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
       const clip = { x: Math.max(0, Math.min(W - side, Math.floor(cx - side / 2))), y: Math.max(0, Math.min(H - side, Math.floor(cy - side / 2))), width: side, height: side };
       const imgs = [];
-      for (const t of ts) {
-        await page.evaluate((tt) => { const a = window.__app; a.seek(tt); a.app.kit.renderer.render(a.app.kit.scene, a.app.kit.camera); }, end + t);
+      for (const [t, side] of shots) {
+        await measure(t, side);
+        await page.evaluate(() => { const { kit } = window.__app.app; kit.renderer.render(kit.scene, kit.camera); });
         await page.waitForTimeout(30);
         imgs.push((await page.screenshot({ clip, type: 'png' })).toString('base64'));
       }
       // one picture, the moments side by side, numbered in order (no other text); a tile is the seat crop, shown at
       // least 224 px (the model's eye needs that many pixels; enlarging adds no detail the seat does not have)
-      const tile = Math.max(224, side * ZOOM), gap = 6;
-      const sheet = await browser.newPage({ viewport: { width: tile * ts.length + gap * (ts.length - 1), height: tile } });
-      await sheet.setContent(`<body style="margin:0;background:#222;display:flex;gap:${gap}px">${imgs.map((b, k) => `<div style="position:relative;width:${tile}px;height:${tile}px;flex:none"><img src="data:image/png;base64,${b}" style="width:${tile}px;height:${tile}px;display:block">${ts.length > 1 ? `<span style="position:absolute;left:4px;top:2px;color:#fff;background:#000a;font:bold 16px sans-serif;padding:0 4px">${k + 1}</span>` : ''}</div>`).join('')}</body>`);
+      const tile = Math.max(224, side * ZOOM), gap = 6, cols = VIEWS ? 3 : ts.length, rows = Math.ceil(ts.length / cols);
+      const sheet = await browser.newPage({ viewport: { width: tile * cols + gap * (cols - 1), height: tile * rows + gap * (rows - 1) } });
+      await sheet.setContent(`<body style="margin:0;background:#222;display:flex;flex-wrap:wrap;gap:${gap}px">${imgs.map((b, k) => `<div style="position:relative;width:${tile}px;height:${tile}px;flex:none"><img src="data:image/png;base64,${b}" style="width:${tile}px;height:${tile}px;display:block">${ts.length > 1 ? `<span style="position:absolute;left:4px;top:2px;color:#fff;background:#000a;font:bold 16px sans-serif;padding:0 4px">${k + 1}</span>` : ''}</div>`).join('')}</body>`);
       const file = `${OUT}/probe-${i + 1}.png`;
       await sheet.screenshot({ path: file }); await sheet.close();
       pics.push(file);
@@ -121,7 +128,7 @@ const seeded = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^
 const shuffle = (a, r) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 const L = 'ABCDEFGHIJKLMNOP';
 const prompt = (p, file, opts) => `Open the picture ${file} with your read tool and look at it carefully. Use no other tool and read no other file: the answer must come from the picture alone.
-${[p.t].flat().length > 1 ? `\nThe picture shows ${[p.t].flat().length} moments of one short animation, in order, numbered 1 to ${[p.t].flat().length}.\n` : '\nThe picture is one moment of a short animation.\n'}
+${VIEWS ? `\nThe picture shows ONE object that stands still, from six sides, numbered: ${VIEWS.map(([l], k) => `${k + 1} ${k ? l : 'from the front'}`).join(', ')}. Left and right mean as in view 1.\nA part counts as there when you can really see it in at least one view; it need not show in all. In "why", name the views that show it ("view 2 shows ...").\n` : [p.t].flat().length > 1 ? `\nThe picture shows ${[p.t].flat().length} moments of one short animation, in order, numbered 1 to ${[p.t].flat().length}.\n` : '\nThe picture is one moment of a short animation.\n'}
 Question: ${p.probe}
 Choices:
 ${opts.map((o, k) => `${L[k]}. ${o}`).join('\n')}
@@ -193,7 +200,7 @@ for (const [i, p] of probes.entries()) {
   if (bad[i]) { res.push([false, label, `the probe ${bad[i]}`]); continue; }
   if (!ask) { res.push([true, label, `picture ${pics[i]} (--dry: not asked)`]); continue; }
   const r = seeded(`${id}|${p.probe}`), got = [];
-  for (let k = 0; k < ASKS; k++) {
+  for (let k = 0; k < ASKS || (has('--tie') && k === 2 && ASKS === 2 && got[0].ok !== got[1].ok); k++) {
     const opts = [...shuffle(p.choices, r), 'unclear: I cannot tell from the picture'];
     if (k && opts.slice(0, -1).join() === got[k - 1]?.order) opts.splice(0, opts.length - 1, ...[...opts.slice(0, -1)].reverse());
     const v = await ask(p, opts, `p${i + 1}-a${k + 1}`, pics[i]);
@@ -213,9 +220,9 @@ for (const [i, p] of probes.entries()) {
   if (got.some(x => /^\((timed out|no JSON answer|not a choice:)/.test(x.said))) {
     console.error('ERROR: incomplete judge answer, keep geometry unchanged'); process.exit(2);
   }
-  const ok = got.length > 0 && got.every((x) => x.ok);
+  const ok = got.length > 0 && (got.length > ASKS ? got.filter((x) => x.ok).length * 2 > got.length : got.every((x) => x.ok));
   const say = got.map((x) => `"${x.said}"${x.note ?? ''}${x.why ? ` (${String(x.why).slice(0, 160)})` : ''}`).join('; then ');
-  res.push([ok, label, ok ? `answered "${p.answer}"${got.some((x) => x.note) ? ` or another name for it (${[...new Set(got.filter((x) => x.note).map((x) => x.said))].join(', ')})` : ''} ${got.length === 1 ? 'once' : `all ${got.length} times`}, choices shuffled (${pics[i]})`
+  res.push([ok, label, ok ? `answered "${p.answer}"${got.some((x) => x.note) ? ` or another name for it (${[...new Set(got.filter((x) => x.note).map((x) => x.said))].join(', ')})` : ''} ${got.length === 1 ? 'once' : got.every((x) => x.ok) ? `all ${got.length} times` : `${got.filter((x) => x.ok).length} of ${got.length} times (split, settled by a third)`}, choices shuffled (${pics[i]})${VIEWS ? ` ${got.filter((x) => x.ok).map((x) => `"${String(x.why).slice(0, 160)}"`).join('; ')}` : ''}`
     : `asked "${p.probe}" with the word hidden, the model said ${say}; wanted "${p.answer}" (look at ${pics[i]}: ${/^(yes|no)$/i.test(p.answer) ? `at the learner's seat this does not show (${label}): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows` : `make the ${p.answer.replace(/^(a|an|the) /, '')} unmistakable from the learner's seat: its outline, its size, what it does`}, then run probe again)`]);
 }
 const out = [`## Picture questions: ${res.filter((x) => x[0]).length} of ${res.length} PASS (the word hidden; a model that sees only the picture)`, '', ...res.map(([ok, l, w]) => `  ${ok ? 'PASS' : 'FAIL'} ${l}: ${w}`), ''];

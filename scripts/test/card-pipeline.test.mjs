@@ -12,6 +12,8 @@ import {lintObjects} from '../lib/object-lint.mjs';
 import {planRules} from '../lib/plan-rules.mjs';
 import {launchSpec} from '../lib/launch-local.mjs';
 import {probeEvidence} from '../lib/object-review-io.mjs';
+import {verdict,best,usable} from '../lib/object-rounds.mjs';
+import {viewsNamed} from '../lib/object-views.mjs';
 import {installEdgeMeasure} from '../lib/inspect-page.mjs';
 
 const task = (name,text='',report=false,loop='') => ({name,text,report,loop});
@@ -176,9 +178,9 @@ if(p.includes('you are the planner')) {
  fs.writeFileSync('p/plan.md','Card: demo\\nReviewer: opus\\nModel: bogus\\n');
  fs.writeFileSync('p/layout.json','{"type":"blockout","things":[{"name":"crate","object":"crate","box":[1,1,1]}]}');
  fs.writeFileSync('p/goals.json',JSON.stringify([${JSON.stringify(q)}]));
- fs.writeFileSync('p/objects.json','[{"name":"crate","size":[1,1,1],"what":"A crate","probes":[{"goal":"which","probe":"Which?","choices":["a","b"],"answer":"a"}]}]');
+ fs.writeFileSync('p/objects.json','[{"name":"crate","size":[1,1,1],"what":"A crate","probes":[{"goal":"which","probe":"Which?","choices":["a","b"],"answer":"a"}'+(/^(detail|above|worse|odd)$/.test(process.env.MODE)?',{"goal":"grooves","probe":"Grooves?","choices":["yes","no"],"answer":"yes","kind":"tell"}':'')+']}]');
 } else if(p.includes('You make ONE object') || p.includes('Next round of the object')) {
- log('object');fs.writeFileSync('src/effects/pieces/objects/crate.js','// made');
+ log('object');fs.writeFileSync('src/effects/pieces/objects/crate.js','// made '+fs.readFileSync('.cache/calls','utf8').split('object').length);
  fs.writeFileSync('scripts/lib/plan-shapes.mjs','// model edit');
 } else if(p.includes('You are the reviewer')) {
  log('review'); console.log('{"decision":"approve","summary":"Scene reads.","fixes":[]}');
@@ -201,13 +203,23 @@ if(p.includes('you are the planner')) {
   emit('qtool','restored');
   write('scripts/probe.mjs',`if(process.argv.includes('--goals') && process.env.MODE==='drop'){
     console.log('ERROR: the model server is not answering');process.exit(2);
+  }
+  const at=process.argv.indexOf('--probes'), mode=process.env.MODE;
+  if(at>0 && /^(detail|above|worse|odd)$/.test(mode)){
+    const fs=await import('node:fs'), six=process.argv.includes('--six');
+    const first=/made 2$/.test(fs.readFileSync('src/effects/pieces/objects/crate.js','utf8'));
+    const rows=JSON.parse(fs.readFileSync(process.argv[at+1],'utf8')).map(p=>[p.goal,p.goal==='which'?(mode!=='worse'||first):(mode==='above'&&six)]);
+    const n=rows.filter(x=>x[1]).length;
+    console.log('## Picture questions: '+n+' of '+rows.length+' PASS');
+    for(const [g,ok] of rows) console.log(ok?'  PASS '+g+': answered "yes" "view 5 shows it"':'  FAIL '+g+': asked "?" with the word hidden, the model said "no"; wanted "yes" (look at x.png: y, then run probe again)');
+    process.exit(n===rows.length?0:1);
   } console.log('## Picture questions: 1 of 1 PASS\\n  PASS which: a');`);
   git('add','.');git('commit','-qm','fixture');git('push','-qu','origin','worker');
   const run=()=>spawnSync(process.execPath,['scripts/qwen-watch.mjs','--once','--no-review','--reviewer','local','--model','basalt'],{
     cwd,timeout:45000,encoding:'utf8',env:{...process.env,PI_ARGS:'',PI_CMD:fake,PI_JS:fake,MODE:mode,QWEN_BRANCH:'worker',QWEN_PLAN_ONE_ROUND:'1',npm_config_offline:'true'}});
   return {run,read,write,git,has:p=>existsSync(file(p))};
 }
-for(const [mode,expected] of [['ok','plan object replay build review'],['failed','plan object object object'],['small','plan object replay'],['drop','plan object replay build'],['offline','plan']]) {
+for(const [mode,expected] of [['detail','plan object object replay build review'],['above','plan object replay build review'],['worse','plan object object object replay build review'],['ok','plan object replay build review'],['failed','plan object object object'],['small','plan object replay'],['drop','plan object replay build'],['offline','plan']]) {
   test('watcher fixture '+mode,t=>{
     const w=worker(t,mode), r=w.run(), output=r.stdout+r.stderr;
     assert.equal(r.status,0,output);
@@ -226,7 +238,12 @@ for(const [mode,expected] of [['ok','plan object replay build review'],['failed'
       assert.equal(w.read('.cache/calls').trim().split(/\r?\n/).length,4);
     }else{
       const loop=w.read('plans/qwen/loop/b.md');
-      assert.match(loop,mode==='ok'?/## Outcome: APPROVED by local/:/## Outcome: NOT DONE/);
+      assert.match(loop,/^(ok|detail|above|worse)$/.test(mode)?/## Outcome: APPROVED by local/:/## Outcome: NOT DONE/);
+      const b=w.read('plans/qwen/queue/b.md'), obj=()=>w.read('plans/qwen/loop/b-obj-crate.md');
+      if(mode==='detail'){assert.match(obj(),/OBJECT DONE \(round 2\) \(went ahead, 1 part not clear/);assert.match(b,/"grooves" is not clear/);}
+      if(mode==='above'){assert.match(obj(),/OBJECT DONE \(round 1\) \(\d/);assert.match(b,/only from above/);}
+      if(mode==='worse'){assert.match(obj(),/kept round 1's version/);assert.match(obj(),/OBJECT DONE \(round 1\) \(went/);assert.equal(w.read('src/effects/pieces/objects/crate.js'),'// made 2');}
+      if(mode==='ok') assert.doesNotMatch(b,/Notes from/);
       if(mode==='drop') assert.match(loop,/server interrupted/);
     }
   });
@@ -264,4 +281,16 @@ test('final inspection stays on the shipped scene and keeps its scan', async()=>
   assert.deepEqual(inspectArgs('Inspect:\r\nCard: y'),[]);
   for (const arg of ['--scan 0','--scan 2','--loop -1','--recipe layout.json','--out somewhere','--loop 8 --loop 1','--times 1,'])
     assert.throws(()=>inspectArgs('Inspect: '+arg));
+});
+
+test('an object that is not recognised never goes ahead; an unclear part gets one repair round',()=>{
+  assert.equal(verdict({},1),'done');
+  assert.equal(verdict({soft:['x']},1),'again'); assert.equal(verdict({soft:['x']},2),'accept');
+  for(const bad of [{hard:['x']},{measured:['x']}]) assert.equal(verdict({...bad,soft:['x']},3),'again');
+  const a={n:1,asked:true,soft:['x']}, b={n:2,asked:true,hard:['x']}, c={n:3,asked:false,measured:['x']};
+  assert.equal(best([a,b,c]).n,1); assert.ok(usable(a)); assert.ok(!usable(b)); assert.ok(!usable(c)); assert.ok(!usable(undefined));
+  assert.equal(best([a,{...a,n:2}]).n,2);
+  assert.ok(!usable({...a,odd:['looks like a gift box']}));
+  assert.deepEqual(viewsNamed('View 5 shows two bands; views 2, 3 and 6 hint at them'),[2,3,5,6]);
+  assert.deepEqual(viewsNamed('two bands across the top'),[]);
 });

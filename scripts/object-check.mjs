@@ -12,6 +12,7 @@
 import { readFileSync, mkdirSync } from 'node:fs';
 import { boundKeys, validBounds } from './lib/object-review-io.mjs';
 import { launch, serve, watchPage } from './lib/browser.mjs';
+import { FIVE } from './lib/object-views.mjs';
 
 const arg = (k, d = null) => { const i = process.argv.indexOf(k); return i > 0 && process.argv[i + 1] != null ? process.argv[i + 1] : d; };
 const name = process.argv[2];
@@ -105,7 +106,7 @@ async function measureAll(page, errors) {
     return out;
   }, { t: end + 0.01, name, yaw });
   // the pictures
-  const views = [['as the card shows it', yaw, 0], ['three-quarter', yaw + 35, 0], ['side', yaw + 90, 0], ['back', yaw + 180, 0], ['from above', yaw + 20, 50]];
+  const views = FIVE.map(([label, y, tilt]) => [label, yaw + y, tilt]);
   const imgs = [];
   for (const [label, y, tilt] of views) {
     const clip = await page.evaluate(async ({ t, name, y, tilt }) => {
