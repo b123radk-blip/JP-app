@@ -2,6 +2,18 @@
 import * as THREE from 'three';
 import { clamp01 } from '../pieces/util.js';
 
+// Plan coordinates (x from the kanji's right edge, y above the ground, z toward the viewer, in u) to the two kinds of point
+// a scene needs. The scene's group does NOT sit at the world's origin, so they are different places:
+//   L(x, y, z)  a point in the scene's group: for .position of people, props and drops
+//   W(x, y, z)  the same place in the world:  for everything a person does with it (handTo, grip, point, write, look)
+//   toWorld(p)  a scene point you already have (umb.position, a lerp of two L points) as a world point; p is not changed
+// const { L, W, toWorld } = places(stage, group);   (once, after `group` is made; kit_try has the same L and W)
+export function places(stage, group) {
+  const { u, box: B } = stage, L = (x, y, z) => new THREE.Vector3(B.maxX + x * u, B.minY + y * u, z * u);
+  const toWorld = (p) => { group.updateWorldMatrix(true, false); return group.localToWorld(p.clone()); };
+  return { L, W: (x, y, z) => toWorld(L(x, y, z)), toWorld };
+}
+
 // moves the kanji: shift (dx, dy) and turn by a about the point (px, py) of the kanji (a corner) instead of its middle
 export function poseGlyph(stage, dx, dy, a = 0, px = 0, py = 0, scale = 1) {
   const g = stage.glyph, B = g.userData.base, c = Math.cos(a), s = Math.sin(a);

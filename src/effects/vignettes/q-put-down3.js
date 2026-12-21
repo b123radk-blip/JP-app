@@ -47,7 +47,7 @@ function putDown3(ctx, spec, stage) {
   const stand = solidProp([[G.lathe([[0.118 * u, 0], [0.118 * u, 0.02 * u], [0.114 * u, 0.1 * u], [0.105 * u, 0.1 * u], [0.105 * u, 0.02 * u], [0, 0.015 * u]], 0, 0, 0), 0x5a3d26]], 0.3);
   stand.name = 'stand'; stand.position.copy(L(1.0, 0, 0.26));
   // the closed umbrella: stood up out of the library's 55° lean, flipped tip-down, and re-centred on its tip
-  const um = OBJECTS['umbrella'](u, { closed: 1 });
+  const um = OBJECTS['umbrella'](u, { closed: 1 }).children[0];   // the leaning umbrella inside the library's holder
   um.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(-Math.SQRT1_2, 0, Math.SQRT1_2), -0.9599));
   um.rotateX(Math.PI);
   um.updateMatrixWorld(true);

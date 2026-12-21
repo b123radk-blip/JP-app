@@ -36,9 +36,9 @@ into a glass). It shows everything below in about 80 lines.
 import * as THREE from 'three';
 import { acts, timeline, bump, inOut, rand } from './timeline.js';
 import { actor } from './model-kit.js';
-import { between } from './helpers.js';
+import { between, places } from './helpers.js';
 function myScene(ctx, spec, stage) {
-  const u = stage.u, B = stage.box, group = new THREE.Group(), floor = B.minY;   // B.maxX: the kanji's right edge
+  const u = stage.u, group = new THREE.Group(), { L, W, toWorld } = places(stage, group);   // plan points (below)
   const who = actor('gal2', 0.9 * u);              // ADULT 0.9, TEEN 0.75, KID 0.55 (q-common.js)
   group.add(who.group);
   const loop = 6;
@@ -46,7 +46,8 @@ function myScene(ctx, spec, stage) {
     const A = acts(ctx, t, loop), pre = A.u < 0, v = pre ? -1 : A.v;   // pre: the strokes are still drawing
     const T = timeline(v, { lift: [0, 1.2], back: [4, 0.6] });         // each beat eases 0 -> 1
     who.pose('Idle', t);                           // ALWAYS first, every frame, before any gesture
-    who.group.position.set(B.maxX + 1 * u, floor, 0.05 * u);
+    who.group.position.copy(L(1, 0, 0.05));        // a person's or prop's .position: L
+    who.handTo('R', W(0.8, 0.5, 0.2), T.lift * (1 - T.back));   // a hand or a look: W
   } };
 }
 export const SCENES = { 'my-scene': myScene };
@@ -55,7 +56,15 @@ export const SCENES = { 'my-scene': myScene };
 Rules: every frame is a pure function of t (no state, no `Math.random`). The end of the loop must look like its start.
 Register the scene in `vignettes/index.js` and its catalog entry where the plan says.
 
-## People (model-kit.js), all positions in world space
+## Two kinds of point (read this once; mixing them up is the costliest mistake there is)
+
+The scene's group does not sit at the world's origin. `const { L, W, toWorld } = places(stage, group);` gives both:
+- `L(x, y, z)`: a plan point in the scene. For every `.position` (people, props, rain).
+- `W(x, y, z)`: the same place in the world. For everything a person does with it: `handTo`, `grip`, `point`, `write`, `look`.
+- `toWorld(p)`: a scene point you already have (`umb.position`, a lerp of two `L` points), for a hand or a look.
+`kit_try` has the same `L` and `W`. The code check fails a hand or look that gets an `L` point, and a `.lerp(point)` with no amount.
+
+## People (model-kit.js): hands and looks take world points (`W`, `toWorld`, `a.at`, `a.local`)
 
 - `a.pose(clip, t)` first. Each model has its own clips (docs/MODELS.md lists them; most people have `Idle`, `Walk`,
   `Run`, `SitDown`, `Victory`, `PickUp`). Use only a clip that row lists.

@@ -162,3 +162,16 @@ pi's cli.js if the watcher says it can't find pi); blind tasks are blocked by a 
 marker (`.git/qwen-active.json`) is cleared by itself when its worker is gone and nothing is uncommitted; untracked
 files no longer stop the watcher and are never swept into a task commit. Optional contrast diagnostic: `QWEN_EDGE=1`.
 Tests: `scripts/test/card-pipeline.test.mjs` (part of npm test).
+
+## What confused the builders on 貸す (2026-12-21)
+186 (Glimmer) wrote over 200K tokens on a scene whose first version took 5K. Its own log showed why, and most of it was ours:
+- **Two kinds of point.** Positions are in the scene's group, hands and looks take world points, and plans wrote `W(x, y, z)`
+  for both. `places(stage, group)` in `vignettes/helpers.js` now gives `L`, `W` and `toWorld` (the same names kit_try has),
+  and the code check fails a hand or look that gets a scene point.
+- **A library object that was itself moved and turned** (the closed umbrella's lean): placing it wiped that out, so no
+  number of the plan fitted. An object's own place and turn are zero now: `object-check` and `test/hands.test.mjs` check it.
+- **A crash instead of an answer:** `.lerp(point)` with no amount made the arm NaN and `seat` threw. The code check names
+  the line; `motion` and `seat` say which hand or prop is nowhere.
+- **plan-check skips a fist, arm or head inside a held thing; the built scene's check does not.** plan-check says so now,
+  and plan 166 was corrected from a scene that was really built (24 of 24).
+- **A new round remembers nothing:** `scripts/lib/round-notes.mjs` passes the last round's own findings to the next one.

@@ -112,6 +112,7 @@ export async function pixelTruth({ times, cam, sees = [], touches = [], need = n
       if (!hand.length || !tris.length) { touch.push({ ...q, error: !hand.length ? `no skin found on ${q.by}` : `${q.thing} has no surface` }); continue; }
       let best = Infinity, bh = null, bp = null, patch = 0; const cp = V();
       for (const h of hand) { let d = Infinity, p = null; for (const tr of tris) { tr.closestPointToPoint(h, cp); const e = cp.distanceTo(h); if (e < d) { d = e; p = cp.clone(); } } if (d / u <= 0.01) patch++; if (d < best) { best = d; bh = h; bp = p; } }
+      if (!bh || !bp) { const lost = hand.every((h) => !Number.isFinite(h.x + h.y + h.z)); touch.push({ ...q, error: `${lost ? q.by : q.thing} is nowhere: its position is not a number (NaN). In the scene, look for a .lerp(point) with no amount, an undefined name or a missing array entry in what places it` }); continue; }
       touch.push({ ...q, d: r3(best / u), patch, of: hand.length, off: [bh.x - bp.x, bh.y - bp.y, bh.z - bp.z].map((v) => r3(v / u)) });
     }
     out.push({ t, seen, touch });

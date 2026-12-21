@@ -9,7 +9,7 @@ description: Pose a person or animal model (clips, turning, reaching, bending, s
 1. `a.pose(clip, t)` FIRST (only clips listed for that model in docs/MODELS.md).
 2. Position and turn the person: `a.group.position.set(...)`, `a.group.rotation.y` (0 faces the viewer,
    `-Math.PI/2` faces left toward the kanji). Move the things they look at or reach for to this frame's place too.
-3. `a.alive(v, { loop, look, lookK, seed })`: breath, weight shift, glances, and the head turned toward `look` (a world
+3. `a.alive(v, { loop, look, lookK, seed })`: breath, weight shift, glances, and the head turned toward `look` (`W(x, y, z)`: a world
    point: what the person watches; lookK 0..1, ease it with the beat). The motion check FAILS a person frozen for 1.5 s
    and a `looks` goal measures where the face points. Give each person its own seed (fixed, not from a list order
    that changes).

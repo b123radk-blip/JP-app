@@ -45,8 +45,9 @@ try {
   const dts = []; for (let dt = -0.5; dt <= MAXLOOP + 0.5 + 1e-9; dt += step) dts.push(Math.round(dt * 1000) / 1000);
   const r = await page.evaluate(track, { times: dts.map((d) => end + d) });
   if (r.error) { console.log(`ERROR: ${r.error}`); process.exit(2); }
+  const notes = await page.evaluate(() => Object.values(globalThis.__kitNotes ?? {}));   // model-kit.js: hands sent to impossible places
   r.samples.forEach((s, i) => { s.dt = dts[i]; });
-  const out = analyse(r, { loop: given, maxLoop: MAXLOOP, goals, step, what: (arg('--what') ?? '').split(',').map((w) => w.trim().toLowerCase()).filter(Boolean), all: process.argv.includes('--all') });
+  const out = analyse(r, { loop: given, maxLoop: MAXLOOP, goals, step, notes, what: (arg('--what') ?? '').split(',').map((w) => w.trim().toLowerCase()).filter(Boolean), all: process.argv.includes('--all') });
   console.log(`# Motion: card ${id}\n\n${out.text}`);
   code = out.bad ? 1 : 0;
 } finally { await browser.close(); server?.close(); }

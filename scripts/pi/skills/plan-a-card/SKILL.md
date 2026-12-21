@@ -133,6 +133,10 @@ name (`lensL.name = 'lensL'`). Then run `plan_check` again with the goals.
 Write the kit calls into plan.md with the **same seconds and positions** as the layout. Try any call you are unsure of
 with `kit_try` (`mark('aim', point)` shows how far a reach falls short; `snap` at a beat change shows what jumps).
 - `a.local(x, y, z)` is in the person's own heights (y 0.55 = chest), not u.
+- Write points as `L(x, y, z)` for a `.position` and `W(x, y, z)` for a hand or a look, and put `places` (`./helpers.js`)
+  in the Imports line: `const { L, W, toWorld } = places(stage, group)`.
+- **plan_check does not see a fist, arm or head inside a held thing; the built scene's check does.** Aim every grip at a
+  thin part (a handle, a hook), never at the fat of the thing, and keep a raised thing clear of the head.
 - `a.hold(prop, side, ...)` is for one hand. A two-hand prop: set its position and turn yourself every frame and
   `a.grip` both hands.
 - `a.grip(side, centre, ...)`: pass the prop's live middle every frame, never a fixed point while the prop moves.

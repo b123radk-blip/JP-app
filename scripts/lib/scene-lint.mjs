@@ -109,6 +109,21 @@ export function lintScene(src, { goals = [], type = null } = {}) {
     while ((m = r.exec(code))) add('WARN', m.index, `\`${n}\` is a point in the scene already (world units, kanji edge and floor included): ${m[0].trim()} scales or shifts it again (plan 030: the rain missed the canopy)`);
   }
   each(/[^\n]*\bB\.maxX\b[^\n]*/g, (m) => { if (/\.(at|local|getWorldPosition|worldToLocal)\(|\bpos(ition)?\.[xyz]\b/.test(m[0]) && !/\bconst\s+\w+\s*=\s*B\.maxX\b/.test(m[0])) add('WARN', m.index, 'B.maxX on the same line as a world position (a.at, a.local, getWorldPosition, .position): is the kanji edge added twice? (plan 030)'); });
+  // 6b. a lerp with no amount: the point becomes NaN and whatever uses it vanishes (186: 10 minutes lost)
+  // 6c. hands and eyes given a point of the scene's group: they need world points (186: both rounds lost to it)
+  const closeAt = (i) => { let depth = 0; for (; i < code.length; i++) { if ('([{'.includes(code[i])) depth++; else if (')]}'.includes(code[i]) && --depth === 0) return i; } return code.length; };
+  const argsOf = (open) => { const end = closeAt(open), parts = []; let depth = 0, cur = '', at = open + 1; for (let i = open + 1; i < end; i++) { const c = code[i]; if ('([{'.includes(c)) depth++; else if (')]}'.includes(c)) depth--; if (c === ',' && !depth) { parts.push({ text: cur, at }); cur = ''; at = i + 1; } else cur += c; } parts.push({ text: cur, at }); return parts; };
+  each(/\.lerp\s*\(/g, (m) => { const a = argsOf(m.index + m[0].length - 1); if (a.length === 1 && a[0].text.trim() && !a[0].text.trim().startsWith('...')) add('ERROR', m.index, '.lerp(point) has no amount, so the result is NaN and the thing it places vanishes: .lerp(point, amount). (Check the brackets: the amount may be inside the wrong call.)'); });
+  const LOCAL = /\bnew\s+THREE\.Vector3\s*\(\s*[^;]*\b(?:B|box)\.maxX\b/, WORLD = /\b(localToWorld|toWorld|getWorldPosition)\s*\(|\.(at|local|fist|fistMid)\s*\(/;
+  const localFns = new Set(), localVars = new Set();
+  each(/\b([A-Za-z_$][\w$]*)\s*=\s*\(([^()]*)\)\s*=>\s*/g, (m) => { let i = m.index + m[0].length, depth = 0; const from = i; for (; i < code.length; i++) { if ('([{'.includes(code[i])) depth++; else if (')]}'.includes(code[i])) { if (!depth) break; depth--; } else if ((code[i] === ';' || code[i] === ',') && !depth) break; } const body = code.slice(from, i); if (!WORLD.test(body) && (LOCAL.test(body) || [...localFns].some((f) => new RegExp(`(?<![.\\w$])${f}\\s*\\(`).test(body)))) localFns.add(m[1]); });
+  each(/\{[^{}]*\}\s*=\s*places\s*\(/g, (m) => { if (/\bL\b(?!\s*:)/.test(m[0])) localFns.add('L'); for (const x of m[0].matchAll(/\bL\s*:\s*([A-Za-z_$][\w$]*)/g)) localFns.add(x[1]); });
+  const isLocal = (x) => !WORLD.test(x) && (LOCAL.test(x) || [...localFns].some((f) => new RegExp(`(?<![.\\w$])${f}\\s*\\(`).test(x)) || [...localVars].some((v) => new RegExp(`(?<![.\\w$])${v}(?![\\w$]|\\s*[:(]|\\.[xyz]\\b)`).test(x)));
+  // (a name converted in place, group.localToWorld(p), or declared twice, is left out)
+  each(/\b(?:const|let)\s+([A-Za-z_$][\w$]*)\s*=\s*([^;]*)/g, (m) => { if (decls[m[1]] === 1 && !param(m[1]) && !new RegExp(`localToWorld\\(\\s*${m[1]}\\s*\\)`).test(code) && !/=>/.test(m[2]) && isLocal(m[2].split(/,\s*[A-Za-z_$][\w$]*\s*=/)[0])) localVars.add(m[1]); });
+  const fixW = 'Make it with W from places(stage, group) (helpers.js: L for .position, W for hands and looks), or wrap it: toWorld(point)';
+  each(/\b([A-Za-z_$][\w$]*)\.(handTo|grip|point|write)\s*\(/g, (m) => { const a = argsOf(m.index + m[0].length - 1)[1]; if (a && isLocal(a.text)) add('ERROR', m.index, `${m[1]}.${m[2]}() gets a point of the scene's group (${a.text.trim().slice(0, 50)}), but hands need a world point: the reach misses by the group's offset. ${fixW}`); });
+  each(/\blook\s*:\s*/g, (m) => { let i = m.index + m[0].length, depth = 0; const from = i; for (; i < code.length; i++) { if ('([{'.includes(code[i])) depth++; else if (')]}'.includes(code[i])) { if (!depth) break; depth--; } else if (code[i] === ',' && !depth) break; } const x = code.slice(from, i); if (isLocal(x)) add('ERROR', m.index, `look: gets a point of the scene's group (${x.trim().slice(0, 50)}), but a look needs a world point: the head turns the wrong way. ${fixW}`); });
   // 7. home-made random numbers
   each(/\b(?:const|let|function)\s+(rnd|rand|random|hash|noise|prng|seeded)\w*\b\s*(?:=|\()/gi, (m) => add('WARN', m.index, `a home-made random number (${m[1]}): use rand(i, k) from timeline.js with a different k for x, z and the phase (plan 025: the rain lined up)`));
   // 8. props the goals name that the code never names
@@ -130,5 +145,5 @@ export function lintScene(src, { goals = [], type = null } = {}) {
     if (dynamic && [...strings].some((x) => x === n || x.includes(n))) continue;
     add(dynamic ? 'WARN' : 'ERROR', 0, `the goals name "${r}" but no prop is named that in this file (mesh.name = '${r}'): goals and the measuring tools find things by name`);
   }
-  return out.sort((a, b) => a.line - b.line);
+  return out.filter((r, i) => out.findIndex((x) => x.line === r.line && x.text === r.text) === i).sort((a, b) => a.line - b.line);
 }

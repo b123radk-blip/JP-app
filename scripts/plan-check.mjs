@@ -141,7 +141,8 @@ if (goalsFile) {
   const declared = new Set(goals.filter(MOTION).map(lineOf));
   const auto = (mo.stdout ?? '').split('\n').filter(l => /^ {2}(PASS|FAIL) /.test(l) && !declared.has(l));
   for (const l of auto) if (l.startsWith('  PASS')) pass++; else fail++;
-  out.push(`## Goals the layout can check: ${pass} of ${pass + fail} PASS${later ? ` (${later} more only once built)` : ''}`, '', ...rows, ...auto, '');
+  out.push(`## Goals the layout can check: ${pass} of ${pass + fail} PASS${later ? ` (${later} more only once built)` : ''}`, '', ...rows, ...auto, '',
+    ...(goals.some((g) => g.clear) ? ['  (`clear` here skips a fist, arm or head inside a thing the hand is on: the built scene is checked for that too. Grip a thin part, and keep a raised thing off the head.)', ''] : []));
   if (fail) process.exitCode = 1;
   const snaps = (mo.stdout ?? '').split('\n').filter((l) => /^ {2}- t\+.*in one frame/.test(l));
   if (snaps.length) out.push('## Snaps in the layout (a part that jumps in one frame: fix the keys or reaches)', '', ...snaps, '');

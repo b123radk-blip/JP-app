@@ -23,6 +23,9 @@ const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3
 const q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), q3 = new THREE.Quaternion(), qa = new THREE.Quaternion();
 const SHAPES = new Map();                        // each model's head shape (a.shape), measured once
 
+// what a scene asked of a hand that cannot be right, for scripts/motion.mjs to report (nothing is drawn or changed by it)
+const note = (key, text) => { const n = (globalThis.__kitNotes ??= {}); n[key] ??= text; };
+
 // turn `bone` by the WORLD rotation q (keeps its children attached)
 function turnWorld(bone, q) {
   bone.getWorldQuaternion(q2); bone.parent.getWorldQuaternion(q3);
@@ -73,6 +76,9 @@ export function actor(name, h, { tint = SKIN } = {}) {
       const S = up.getWorldPosition(new THREE.Vector3()), E = lo.getWorldPosition(new THREE.Vector3()), W = fist.getWorldPosition(new THREE.Vector3());
       const la = S.distanceTo(E), lb = E.distanceTo(W), T = target.clone(), d = T.clone().sub(S);
       if (!(la > 0 && lb > 0)) return;
+      const who = `${name}'s ${side === 'R' ? 'right' : 'left'} hand`;
+      if (![target.x, target.y, target.z, k].every(Number.isFinite)) { note(`${who} nan`, `${who} is sent to a place that is not a number (NaN), so it was left alone: look for a .lerp(point) with no amount, an undefined name or a missing array entry in that target`); return; }
+      if (d.length() > 6 * (la + lb)) note(`${who} far`, `${who} is sent ${Math.round(d.length() / (la + lb))} arm lengths away: the target is a point in the scene group, and hands need world points. Make it with W from places(stage, group) (helpers.js), or wrap it: toWorld(point)`);
       const maxBend = 155 * Math.PI / 180; // match the existing body check
       const near = Math.sqrt(la * la + lb * lb + 2 * la * lb * Math.cos(maxBend));
       const dist = THREE.MathUtils.clamp(d.length(), near, (la + lb) * 0.999);

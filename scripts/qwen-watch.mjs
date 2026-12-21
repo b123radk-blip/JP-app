@@ -23,6 +23,7 @@
 //   --calibrate plans/qwen/calibrate.json [--review-model qwen4]: test the local reviewer on old builds Opus judged, then exit.
 // A plan names its card on a line "Card: <id>" (or "(card <id>)" in its title) and may add inspect flags on a line
 // "Inspect: --loop 9". Without a card or goals file the watcher can't check goals and goes straight to the review.
+import { roundNotes } from './lib/round-notes.mjs';
 import { randomBytes } from 'node:crypto';
 import { spawnLocal, launchSpec } from './lib/launch-local.mjs';
 import { schedule, blindPatterns, validScores, taskFile, inspectArgs } from './lib/queue-policy.mjs';
@@ -161,7 +162,7 @@ function stuckIn(sd) {
 }
 const skillsFor = (plan) => { const m = plan.match(/^Skills:\s*(.+)$/m); return m ? ` Before you start, read the SKILL.md of each skill the plan names (${m[1].trim()}); read any other listed skill when its job comes up.` : ' Read a listed skill (scripts/pi/skills) when its job comes up.'; };
 const firstPrompt = (name, plan = '') => `Read plans/qwen/README.md (your standing rules), plans/qwen/CHEATSHEET.md (how to build a scene and use your tools check_goals, measure, try_value, motion, seat and review_numbers: numbers instead of pictures), your skill animate-beats (every scene moves: it says how to turn the plan's beats into code and keep the loop smooth) and then the plan plans/qwen/queue/${name}, and do exactly what the plan says.${skillsFor(plan)} Before your report, run the motion tool and check every beat of the plan against its timeline, and the seat tool for what the learner sees (skill read-from-the-seat). Finish with your report in plans/qwen/done/${name}, committed, as the rules say. Do not push.\n`;
-const fixPrompt = (name, round, why, plan = '') => `Read plans/qwen/README.md (your standing rules), plans/qwen/CHEATSHEET.md (your tools: measure the things a FAIL names before changing a number), your skill fix-a-failing-goal${/SNAP|moves smoothly|FAIL .*\b(moves|turns|still)\b/.test(why) ? ', your skill animate-beats (a snap or a motion goal failed)' : ''}${/FAIL (nothing slides|the body works|tools go and come back|joints move|alive:)|FAIL .*(above the floor \(lowest|back-and-forth stroke|over the [a-z]+ at worst)/.test(why) ? ', your skills act-it-out and pose-a-person (a realism or body check failed: how things are pushed, how the body joins in, strokes come back, a.alive, elbows and necks)' : ''}${/FAIL .*(% seen|apart on the picture|overlap on the picture|under the|lined up|spread [xyz]|flat sheet)/.test(why) ? ', your skill read-from-the-seat (a seat goal failed: use the seat tool)' : ''}, and the plan plans/qwen/queue/${name}.${skillsFor(plan)} You already worked on this plan (your commits and your report plans/qwen/done/${name}, if it is there). This is round ${round}. The watcher checked your work, and this is what is still wrong:\n\n${why}\n\nFix exactly these, in the files the plan lets you change, in the plan's style. Run the checks again as the rules say (with the goals file when the plan has one). Commit the code as "Qwen: ${bare(name)} round ${round}". Then add a section "## Round ${round}" at the end of your report (create the report as the rules say if it is missing): what you changed, and the real Goals lines of your last inspect run. Commit the report. Do not push, and never edit the goals file or the plan.\n`;
+const fixPrompt = (name, round, why, plan = '', notes = '') => `Read plans/qwen/README.md (your standing rules), plans/qwen/CHEATSHEET.md (your tools: measure the things a FAIL names before changing a number), your skill fix-a-failing-goal${/SNAP|moves smoothly|FAIL .*\b(moves|turns|still)\b/.test(why) ? ', your skill animate-beats (a snap or a motion goal failed)' : ''}${/FAIL (nothing slides|the body works|tools go and come back|joints move|alive:)|FAIL .*(above the floor \(lowest|back-and-forth stroke|over the [a-z]+ at worst)/.test(why) ? ', your skills act-it-out and pose-a-person (a realism or body check failed: how things are pushed, how the body joins in, strokes come back, a.alive, elbows and necks)' : ''}${/FAIL .*(% seen|apart on the picture|overlap on the picture|under the|lined up|spread [xyz]|flat sheet)/.test(why) ? ', your skill read-from-the-seat (a seat goal failed: use the seat tool)' : ''}, and the plan plans/qwen/queue/${name}.${skillsFor(plan)} You already worked on this plan (your commits and your report plans/qwen/done/${name}, if it is there). This is round ${round}. The watcher checked your work, and this is what is still wrong:\n\n${why}\n\n${notes ? `${notes}\n\n` : ''}Fix exactly these, in the files the plan lets you change, in the plan's style. Run the checks again as the rules say (with the goals file when the plan has one). Commit the code as "Qwen: ${bare(name)} round ${round}". Then add a section "## Round ${round}" at the end of your report (create the report as the rules say if it is missing): what you changed, and the real Goals lines of your last inspect run. Commit the report. Do not push, and never edit the goals file or the plan.\n`;
 
 // the watcher's own checks, after Qwen stops: npm test, then the goals (numbers only)
 // A planning task (a queue file with "Task: plan"): Qwen writes a plan, goals and a layout for a card, as Opus does
@@ -862,7 +863,7 @@ async function executeTask(name) {
       throw Error('real-object layout needs attention: ' + (replay.out.split(/\r?\n/).filter(l => /^\s*FAIL |TOO FAR by /.test(l)).join(' / ') || tail(replay.out,4)));
     rec.push('Real-object layout rechecked before builder.');
   }
-  let why = null, badNote = null, reviews = 0, outcome = null, lastCheck = null, round = 0, ran = 0;
+  let why = null, badNote = null, notes = '', reviews = 0, outcome = null, lastCheck = null, round = 0, ran = 0;
   const say = (s) => { rec.push(s); log(s.split('\n')[0]); };
   if (M.error) {   // a model the watcher can't run: say so once (a NOT DONE report), don't retry every minute
     mkdirSync(D, { recursive: true }); writeFileSync(`${D}/${name}`, `# NOT DONE (written by qwen-watch)\n\nThe plan's model can't run: ${M.error}.\n`);
@@ -880,7 +881,7 @@ async function executeTask(name) {
     if (round > ROUNDS) { outcome = `NOT DONE: ${ROUNDS} Qwen rounds used`; break; }
     if (Date.now() - t0 > PLAN) { outcome = `NOT DONE: the plan's ${mins(PLAN)} min are used`; break; }
     say(`## Round ${round}: Qwen ${round === 1 ? 'builds' : 'fixes'}`);
-    ran++; const r = await runPi(name, round, round === 1 ? firstPrompt(name, plan) : fixPrompt(name, round, why, plan), Math.min(round === 1 ? M.first : M.later, PLAN - (Date.now() - t0)), M);
+    ran++; const r = await runPi(name, round, round === 1 ? firstPrompt(name, plan) : fixPrompt(name, round, why, plan, notes), Math.min(round === 1 ? M.first : M.later, PLAN - (Date.now() - t0)), M);
     if (r.stuck) say(`Watcher: stopped Qwen's round early: ${r.stuck}`);
     if (peeks(r.sd,plan,name).length) {
       commitLeftovers('Blind audit hold ' + name); guard(name,base);
@@ -891,6 +892,7 @@ async function executeTask(name) {
     const sfx = round > 1 ? `-r${round}` : '', status = r.timedOut ? 'timed out' : r.code ?? r.signal ?? r.error;
     writeFileSync(`${L}/${bare(name)}${sfx}.log`, `model ${M.name} (${M.label}): pi ${r.args.join(' ')}\npi exit ${status} after ${mins(r.ms)} min\n\n${r.out.trim()}\n`);
     const ss = existsSync(r.sd) ? readdirSync(r.sd).filter((f) => f.endsWith('.jsonl')).sort() : [];
+    notes = ''; if (ss.length) try { notes = roundNotes(readFileSync(`${r.sd}/${ss.at(-1)}`, 'utf8')); } catch {}   // for the next round: a fresh session remembers nothing
     if (ss.length) { const tm = await run(process.execPath, ['scripts/qwen-times.mjs', `${r.sd}/${ss.at(-1)}`], { ms: 60000 }); if (tm.code === 0) writeFileSync(`${L}/${bare(name)}${sfx}.times.md`, `Model: ${M.name} (${M.label})\n\n${tm.out}`); }
     rec.push(`pi (${M.name}${round > 1 && M.repair ? `, --thinking ${M.repair}` : ''}): ${status} after ${mins(r.ms)} min.`);
     // no report: say so, so Opus sees it and the plan isn't retried forever

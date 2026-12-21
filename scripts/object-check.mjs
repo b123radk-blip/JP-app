@@ -57,6 +57,7 @@ async function measureAll(page, errors) {
     const holder = obj.parent; holder.rotation.set(0, 0, 0); holder.updateMatrixWorld(true);
     const u = vg.userData.inspect.u * vg.getWorldScale(new THREE.Vector3()).y * show;
     const box = new THREE.Box3().setFromObject(obj), hp = holder.getWorldPosition(new THREE.Vector3());
+    const root = obj.position.length() / u < 1e-4 && 1 - Math.abs(obj.quaternion.w) < 1e-6 && obj.scale.distanceTo(new THREE.Vector3(1, 1, 1)) < 1e-6;
     let meshes = 0, tris = 0;
     obj.traverse((o) => {
       if (!o.isMesh || !o.visible) return; meshes++;
@@ -64,7 +65,7 @@ async function measureAll(page, errors) {
     });
     const r = (x) => Math.round(x * 1000) / 1000;
     return { len: r((box.max.x - box.min.x) / u), h: r((box.max.y - box.min.y) / u), d: r((box.max.z - box.min.z) / u), bottom: r((box.min.y - hp.y) / u),
-      cx: r(((box.min.x + box.max.x) / 2 - hp.x) / u), cz: r(((box.min.z + box.max.z) / 2 - hp.z) / u), meshes, tris: Math.round(tris), empty: box.isEmpty() };
+      cx: r(((box.min.x + box.max.x) / 2 - hp.x) / u), cz: r(((box.min.z + box.max.z) / 2 - hp.z) / u), meshes, tris: Math.round(tris), root, empty: box.isEmpty() };
   }, { t: end + 0.01, name, show });
   if (m.error) { fatal = `${m.error}${errors.length ? `\n${errors.join('\n')}` : ''}`; return; }
   // the colours that really show: the object drawn flat (each part its own colour, no light), as the card shows it and
@@ -143,6 +144,7 @@ async function measureAll(page, errors) {
   if (size && !bounds) ['length', 'height', 'depth'].forEach((k, i) => { const got = [m.len, m.h, m.d][i], want = size[i], tol = Math.max(0.25 * want, 0.008); if (want > 0) fail(Math.abs(got - want) <= tol, `${k} about ${want}u`, `${got}u${Math.abs(got - want) > tol ? (got > 0 ? ` (scale that axis by ${(want / got).toFixed(2)})` : ' (nothing there)') : ''}`); });
   fail(Math.abs(m.bottom) <= 0.01, 'rests on y = 0', `bottom at ${m.bottom}u${Math.abs(m.bottom) > 0.01 ? ` (move everything by ${-m.bottom}u in y)` : ''}`);
   if (!bounds) fail(Math.abs(m.cx) <= 0.03 && Math.abs(m.cz) <= 0.03, 'centred on its origin (x and z)', `middle at x ${m.cx}u, z ${m.cz}u`);
+  fail(m.root, 'its own place and turn are zero', m.root ? 'a scene can set them safely' : 'the object you return is itself moved, turned or scaled, and a scene that places it wipes that out: put it inside a plain group and return the group (return new THREE.Group().add(group))');
   fail(m.meshes <= budget, `draw calls at most ${budget}`, `${m.meshes}${m.meshes > budget ? ' (merge parts of one material: solidProp([[geometry, colour], ...]) is one mesh)' : ''}`);
   fail(m.tris <= maxTris, `triangles at most ${maxTris}`, `${m.tris}${m.tris > maxTris ? ' (fewer curve segments: G.slab(shape, depth, bevel, { curveSegments: 8 }), lower seg on cylinders and lathes)' : ''}`);
   const cs = big(shares.card), second = shares.card.list[1]?.[1] ?? 0;

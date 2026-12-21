@@ -48,5 +48,6 @@ export default function build(u, opts = {}) {
     const box = new THREE.Box3().setFromObject(group);
     group.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2);
   }
-  return group;
+  // the lean lives inside: the object a scene gets has its own place and turn at zero, so setting them loses nothing
+  return new THREE.Group().add(group);
 }

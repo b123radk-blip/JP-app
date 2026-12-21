@@ -8,7 +8,8 @@ description: Make a person hold, carry, pour from, drink from or hand over a pro
 The fist has no fingers. A held thing rests against the PALM side at the edge of the fist. It never sits inside the fist.
 
 ## Code (every frame, after `a.pose`)
-1. Reach: `a.grip('R', centre, toward, r, k)`. `centre` = where the thing's middle should be (world), `toward` = unit
+1. Reach: `a.grip('R', centre, toward, r, k)`. `centre` = where the thing's middle should be, a WORLD point: `W(x, y, z)`
+   or `toWorld(prop.position)` from `places(stage, group)` (cheat sheet), never an `L` point; `toward` = unit
    vector from the hand to the thing, `r` = the thing's radius at the grip (world units).
 2. Place: `a.hold(prop, 'R', group, r)`. It puts the prop r out from the palm. Use the same r as in grip.
 3. Name it: `prop.name = 'cup'`, so goals and `measure` find it.

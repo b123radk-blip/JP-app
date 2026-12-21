@@ -77,7 +77,7 @@ function axisWord(a, b) {
   return ['tips (about the left-right axis)', 'turns (about the up axis)', 'rolls (about the front-back axis)'][k];
 }
 
-export function analyse(r, { loop = null, maxLoop = 12, goals = [], step = 1 / 30, what = [], all = false } = {}) {
+export function analyse(r, { loop = null, maxLoop = 12, goals = [], step = 1 / 30, what = [], all = false, notes = [] } = {}) {
   const S = series(r), dts = r.samples.map((s) => s.dt), T = r.tracks, out = [];
   const at = (dt) => { let b = 0; dts.forEach((d, i) => { if (Math.abs(d - dt) < Math.abs(dts[b] - dt)) b = i; }); return b; };
   const L = loop ?? r.loop ?? findLoop(r, S, step, maxLoop), how = loop ? 'given' : r.loop ? "the scene's own acts() loop" : 'found: the scene repeats after it';
@@ -203,10 +203,11 @@ export function analyse(r, { loop = null, maxLoop = 12, goals = [], step = 1 / 3
     }
   }
   const joints = bodyRules(r, S, T, dts, { from, to, goals });
-  if (goals.length || joints.length) {
+  if (goals.length || joints.length || notes.length) {
     const real = realism(T, S, B, dts, { step, from, to });
     res.unshift(...real.res);
     res.unshift(...joints);
+    res.unshift(...notes.map((n) => [false, 'hands are sent to real places', n]));   // (only when something is wrong)
     res.unshift([!uniqueSnaps.length, 'moves smoothly: no snaps, the loop ends where it starts', uniqueSnaps.length ? `${uniqueSnaps.length} snap${uniqueSnaps.length > 1 ? 's' : ''} (listed above)` : 'no snaps']);
     out.push(`## Motion goals: ${res.filter((x) => x[0]).length} of ${res.length} PASS`, '', ...res.map(([ok, l, w]) => `  ${ok ? 'PASS' : 'FAIL'} ${l}: ${w}`), '');
   }
