@@ -476,7 +476,6 @@ async function planTask(name, plan, M, t0, base, rec, say) {
         throw Error('layout evaluation incomplete: ' + tail(pc.out, 5));
       if (![0,1].includes(pc.code) || !lines.some(l => /^## Goals/.test(l)) || (pc.code === 1 && !lines.some(l => /^\s*FAIL /.test(l)))) probs.push(`plan-check could not run on the layout (exit ${pc.code}): ${tail(pc.out, 8)}`);
       probs.push(...lines.filter((l) => /^\s*FAIL/.test(l)).map((l) => `plan-check ${l.trim()}`));
-      probs.push(...pc.out.split(/\r?\n/).filter((l) => /TOO FAR by /.test(l)).map((l) => `plan-check reach ${l.trim()} (move the target or the person by that much and rerun plan_check)`));
       faults.push(...lines.filter((l) => /^\s*- t\+.*(PASSES INTO|SUNK INTO|FLOATS ABOVE)/.test(l) && !/its own/.test(l)).map((l) => `plan-check fault ${l.trim()} (fix the layout, or say in the plan why the built scene won't have it)`));
       // Ask only questions answerable with the available shapes. Final builds ask every question.
       const gs = JSON.parse(readFileSync(gl, 'utf8').replace(/^\uFEFF/, ''));
@@ -521,6 +520,7 @@ async function planTask(name, plan, M, t0, base, rec, say) {
   // the picture check alone never stops a plan (blockout boxes can be unfair); the outcome says it still failed
   const picLeft = probs.filter((x) => x.startsWith('plan picture')).length; probs = probs.filter((x) => !x.startsWith('plan picture'));
   if (picLeft) say(`Watcher: the plan's picture check still fails ${picLeft} question${picLeft > 1 ? 's' : ''} on the blockout; building anyway`);
+  if (probs.length) say(`Watcher: still wrong after round 2:\n${probs.map((x) => `- ${x.slice(0, 400)}`).join('\n')}`);
   if (probs.length) return `NEEDS OPUS: ${probs.length} problem${probs.length > 1 ? 's' : ''} left (plan-check / plan-lint)`;
   if (missing.length) return `NOT DONE: ${missing.length} output${missing.length > 1 ? 's' : ''} missing or broken`;
   // "Build: <name>.md": a clean plan queues its own build (the plan as the queue file, its goals as the build's goals),

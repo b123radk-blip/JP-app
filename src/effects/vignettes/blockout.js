@@ -139,7 +139,7 @@ function blockout(ctx, spec, stage) {
   return {
     group,
     step(t) {
-      for (const it of list) if (!it.a) delete it.obj.userData.heldBy;   // set again below by each reach that is on it
+      for (const it of list) if (!it.a) { delete it.obj.userData.heldBy; delete it.obj.userData.gripBy; }   // set again below by each reach that is on it
       const A = acts(ctx, t, loop), v = A.v < 0 ? 0 : A.v;
       // every thing in place first, then the models' clips and reaches (a hand can reach for a thing listed after it)
       for (const { th, obj, holder } of list) {
@@ -207,12 +207,13 @@ function blockout(ctx, spec, stage) {
           a.handTo(side(hd), w, k, { out: 0.4, down: 0.6 });
           // a reach to a thing by name, mostly arrived: that person holds it (inspect: a fist gripping a brim or a handle
           // is the grip, not a body passing through the thing, and a held thing stands on nothing)
-          if (k > 0.5) {
+          // gripBy: everyone whose hand is on it or on its way to or from it: in a hand-over that is two people at once
+          if (k > 0.05) {
             // (by name, or the thing whose box the fist itself ends in or touches: an arm can fall short of its target)
             a.group.updateWorldMatrix(true, true); const f = a.fist(side(hd), new THREE.Vector3());
             const it = typeof hd.to === 'string' ? list.find((x) => !x.a && x.th.name === hd.to)
               : list.find((x) => !x.a && [w, f].some((p) => new THREE.Box3().setFromObject(x.obj).expandByScalar(0.06 * u).containsPoint(p)));
-            if (it) it.obj.userData.heldBy = a.group.uuid;
+            if (it) { if (k > 0.5) it.obj.userData.heldBy = a.group.uuid; (it.obj.userData.gripBy ??= []).push(a.group.uuid); }
           }
         }
       }
