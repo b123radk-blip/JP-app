@@ -1,5 +1,0 @@
-## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture)
-
-  PASS reads as soap: answered "a bar of soap" all 2 times, choices shuffled (plans/qwen/objects/out/soap-r3-view1/probe-1.png)
-  FAIL grooves show: asked "Can you see two thin grooves across the top?" with the word hidden, the model said "unclear: I cannot tell from the picture" (The top is small, white and pixelated, so any thin grooves across it cannot be clearly distinguished.); then "no" (The top is smooth white with only a single pink rim line and no two distinct thin grooves are visible.); wanted "yes" (look at plans/qwen/objects/out/soap-r3-view1/probe-2.png: at the learner's seat this does not show (grooves show): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
-  PASS wider than tall: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/soap-r3-view1/probe-3.png)

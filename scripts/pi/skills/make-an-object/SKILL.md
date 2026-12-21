@@ -75,9 +75,9 @@ A thing reads by its **outline** first, then by a few parts in **different colou
 3. Open the generated plain and option views after the last edit. Check the outline from the card camera and the placement of each detail from the declared view. Keep one-sided decoration on its intended surface.
 4. For a measured defect, fix its named part and repeat the check. Stop editing once the numbers and views meet the brief. Record the last results and any unresolved issue in the report.
 
-The watcher repeats the measurements and asks the anonymous picture questions twice with different choice orders. A yes/no detail may use a declared overhead view. The card tell must read in the card view at the evaluation scale. A 2x render samples the same direction. It cannot establish what is behind an opaque wall. A tool failure calls for an evaluator rerun on the same source.
+The watcher repeats the measurements and asks the anonymous picture questions twice with different choice orders; two answers that disagree are settled by a third. **What it is** must read from the card view alone. **A part** (a yes/no question) that the card view does not show is asked again on one picture of six sides: front, three-quarter, side, back, from above, from low in front. It passes when any one side shows it plainly at that size. A tool failure calls for an evaluator rerun on the same source.
 
-**A detail that fails from the turning view** (laces seen from straight beside a shoe): if a person would not notice it
-from there on the real thing either, write `plans/qwen/objects/out/<name>-angles.json`:
-`{ "<the question's goal>": { "yaw": 30, "tilt": 45, "why": "laces sit on top: seen from above and in front" } }`.
-The watcher then asks that question from there; the part must be plain from that view. Only after such a failure.
+**Which problem first:** being recognised beats every part. A part that no side shows gets one repair round, then the
+card goes ahead without it, and the watcher keeps the best version, not the last. So never trade a shape that already
+reads for a louder detail: put the part where its side is
+seen, in a contrasting colour, and leave the outline alone.

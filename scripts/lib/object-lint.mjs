@@ -78,7 +78,7 @@ export function lintObjects(objects, layout, { library = {}, meaning = '' } = {}
     need(id.some((p) => p.choices?.length >= 4 && p.choices.includes(p.answer)), 'needs an identity question in "probes": "What is this object?" with 4-6 choices (look-alikes: things a weak version would look like) and the answer among them', 'e.g. a broom: a mop, a rake, a paintbrush, a torch');
     for (const p of ps) {
       if (!p.goal || !p.probe || !Array.isArray(p.choices) || !p.choices.includes(p.answer)) say('error', 'objects', `${n}: probe "${p.goal ?? p.probe}" needs goal, probe, choices and an answer among them`, '');
-      if (yn(p) && p.kind && !/^(tell|detail)$/.test(p.kind)) say('error', 'objects', `${n}: probe "${p.goal}" kind "${p.kind}"`, 'kind is "tell" (must show at the seat) or "detail" (may be seen from a fair angle)');
+      if (yn(p) && p.kind && !/^(tell|detail)$/.test(p.kind)) say('error', 'objects', `${n}: probe "${p.goal}" kind "${p.kind}"`, 'kind is "tell" (what says what it is) or "detail" (a part right up close)');
       const leak = words.find((w) => (p.probe ?? '').toLowerCase().includes(w));
       if (leak) say('error', 'objects', `${n}: probe "${p.goal}" says "${leak}", a word of the card's meaning`, 'ask about the object, never with the card\'s word or meaning');
     }

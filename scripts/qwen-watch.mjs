@@ -31,6 +31,7 @@ import { schedule, blindPatterns, validScores, taskFile, inspectArgs } from './l
 import { goalShapes } from './lib/plan-shapes.mjs';
 import { probeEvidence, describeEvidence } from './lib/object-review-io.mjs';
 import { objectProbes } from './lib/object-probes.mjs';
+import { verdict as objectVerdict, best, usable } from './lib/object-rounds.mjs';
 import { execSync, execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, unlinkSync, rmSync } from 'node:fs';
 import { ideasOf } from './lib/plan-rules.mjs';
@@ -243,11 +244,30 @@ function looked(sd, obj) {
   }
   return { edited: lastEdit >= 0, ok: lastLook > lastEdit };
 }
-const objectPrompt = (name, obj, check, minutes) => `Read plans/qwen/README.md (your standing rules), then the skill make-an-object, then the task plans/qwen/queue/${name}. You make ONE object, ${obj}, in the file src/effects/pieces/objects/${obj}.js (a stub is there) and nothing else: no scene, no plan, no other file except your report. Read the task's probes. Sketch the silhouette, fixed support, and one measurable feature at the named view. Build, run \`${check}\` for the plain AND option state, and open the resulting views for each. Check the main outline at the card view and each detail at its assigned angle. Change geometry only for a named defect and record the measured before/after. After a clean final check, open the final pictures and stop editing. The watcher repeats that same measurement, then runs the blind shuffled questions (both answers must agree), then a blind five-view description and comparison. A tool error needs a rerun on unchanged geometry. You have about ${minutes} minutes: get a first version committed early. Finish with a short report in plans/qwen/done/${name} (what the object is made of, the last check lines, what still looks wrong) and commit. Do not push.\n`;
-const objectFixPrompt = (name, obj, check, why) => `Next round of the object task plans/qwen/queue/${name} (read it again, and the skill make-an-object). The watcher checked src/effects/pieces/objects/${obj}.js and found:\n\n${why}\n\nFix the object (only that file, plus plans/qwen/objects/out/${obj}-angles.json if a line above offers it), run \`${check}\` and look at the picture after each change, update your report plans/qwen/done/${name}, and commit. Do not push.\n`;
+const objectPrompt = (name, obj, check, minutes) => `Read plans/qwen/README.md (your standing rules), then the skill make-an-object, then the task plans/qwen/queue/${name}. You make ONE object, ${obj}, in the file src/effects/pieces/objects/${obj}.js (a stub is there) and nothing else: no scene, no plan, no other file except your report. Read the task's probes. Sketch the silhouette, fixed support, and one measurable feature at the named view. Build, run \`${check}\` for the plain AND option state, and open the resulting views for each. Check the main outline at the card view and each detail at its assigned angle. Change geometry only for a named defect and record the measured before/after. After a clean final check, open the final pictures and stop editing. The watcher repeats that same measurement, then runs the blind shuffled questions (what it is: from the card view only; a part: from six sides if the card view does not show it), then a blind five-view description and comparison. A tool error needs a rerun on unchanged geometry. You have about ${minutes} minutes: get a first version committed early. Finish with a short report in plans/qwen/done/${name} (what the object is made of, the last check lines, what still looks wrong) and commit. Do not push.\n`;
+const objectFixPrompt = (name, obj, check, why) => `Next round of the object task plans/qwen/queue/${name} (read it again, and the skill make-an-object). The watcher checked src/effects/pieces/objects/${obj}.js and found:\n\n${why}\n\nFix only what is named above and keep what already works (only that file), run \`${check}\` and look at the picture after each change, update your report plans/qwen/done/${name}, and commit. Do not push.\n`;
 // a small real-size thing (a cup is 0.05u) is drawn bigger in its pictures and questions: its longest side about 0.4u
 // and a big one (a bus is 5.8u) smaller, its longest side about 1u, or the picture questions crop it to a wheel
 const showFor = (sz) => { const m = Math.max(...sz.filter((x) => x > 0)); return m > 0 && m < 0.25 ? Math.round(0.4 / m * 2) / 2 : m > 1.2 ? Math.max(0.05, Math.round(1 / m * 20) / 20) : 1; };
+// -> { odd: [it looks like something else, or has a part a real one lacks], missing: [parts the description leaves out] }
+async function describeObject(name, obj, M, n, rec, say) {
+  const dr = await run(process.execPath, ['scripts/describe-object.mjs', obj, '--brief', `${Q}/${name}`, '--model', M.name, '--out', `plans/qwen/objects/out/${obj}-r${n}-describe`], { ms: 12 * 60000 });
+  if (/not answering/.test(dr.out)) return SERVER_DOWN;
+  const dl = dr.out.split(/\r?\n/).filter((l) => /^## Describe|^\s+(seen|odd|FAIL)/.test(l)); rec.push('```', ...dl, '```');
+  say(dl[0]?.replace(/^## /, '') ?? `describe it: no result (exit ${dr.code})`);
+  if (!describeEvidence(dr)) return { toolError: `NOT DONE: evaluation incomplete for ${obj}: rerun describe on the same views (${tail(dr.out, 4)})` };
+  const said = (dl[0].match(/: "(.*)"\)$/) ?? [])[1] ?? '?', fails = dl.filter((l) => /^\s+FAIL/.test(l)).map((l) => l.trim().replace(/^FAIL /, ''));
+  const line = (l) => `describe it: a fresh model looked at your five views without the brief, said "${said}", and comparing that with the brief found it ${l}. Make the part look like what the brief means, the way a picture book draws it (read the brief's words as a child would see the real thing, not literally)`;
+  return { odd: fails.filter((l) => !/^missing:/.test(l)).map(line), missing: fails.filter((l) => /^missing:/.test(l)).map(line) };
+}
+// What the checks learned about an object goes into the build that waits for it (its queue file is <build>-obj-<name>.md)
+function noteForBuild(name, obj, soft, notes) {
+  const f = `${Q}/${name.replace(/-obj-.*$/, '.md')}`, short = soft.map((l) => l.match(/FAIL (.*?): asked/)?.[1] ?? l.match(/found it (missing: .*?)\. Make the part/)?.[1] ?? 'a part');
+  const lines = [...notes, ...short.map((g) => `"${g}" is not clear on it from any side: don't build the action on that part.`)];
+  if (!lines.length || !/-obj-/.test(name) || !existsSync(f)) return;
+  writeFileSync(f, `${readFileSync(f, 'utf8').trimEnd()}\n\n## Notes from the ${obj} check\n\n${lines.map((l) => `- ${l}`).join('\n')}\n`);
+  git(`add ${f}`); git(`commit -q -m "Notes from the ${obj} check for ${bare(f.split('/').pop())}"`);
+}
 async function objectTask(name, plan, M, t0, base, rec, say) {
   const val = (k) => plan.match(new RegExp(`^${k}:[ \\t]*(.+?)[ \\t]*$`, 'm'))?.[1]?.trim();
   const obj = val('Object'), card = val('Card') ?? 'w1523940', size = val('Size'), budget = val('Budget') ?? '4', yaw = val('Yaw') ?? '0', probe = val('Probe'), opts = val('Opts');
@@ -279,8 +299,15 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
     if (!ix.includes(`OBJECTS['${obj}']`)) writeFileSync(idx, `${ix.trimEnd()}\nimport ${fn} from './${obj}.js'; OBJECTS['${obj}'] = ${fn};\n`);
     git(`add ${file} ${idx}`); git(`commit -q -m "Object task ${bare(name)}: stub for ${obj}"`);
   }
+  // into the library's list for planners (what it is, its size), when the task says what it is
+  const library = () => {
+    const what = val('What'), lf = 'src/effects/pieces/objects/library.json';
+    if (what && size && existsSync(lf) && !/^Library:\s*no\b/m.test(plan)) { const lib = JSON.parse(readFileSync(lf, 'utf8')); lib[obj] = { what, size: size.split(/[\s,]+/).map(Number), ...(real ? { real: real.split(/[\s,]+/).map(Number), k: 1 } : {}), ...(opts ? { opts: JSON.parse(opts) } : {}) }; writeFileSync(lf, JSON.stringify(lib, null, 1) + '\n'); git(`add ${lf}`); if (git('diff --cached --name-only')) git(`commit -q -m "Object library: ${obj} (${bare(name)})"`); }
+  };
   const check = `node scripts/object-verify.mjs "${Q}/${name}"`;
-  let why = null, outcome = null; const blindO = [];
+  let why = null, outcome = null; const blindO = [], tries = [];
+  const goesAhead = (n, soft, notes) => { noteForBuild(name, obj, soft, notes); return `OBJECT DONE (round ${n})${soft.length ? ` (went ahead, ${soft.length} part${soft.length > 1 ? 's' : ''} not clear, see its notes)` : ''}`; };
+  const describe = () => describeObject(name, obj, M, tries.length, rec, say);
   for (let round = 1; round <= 3 && !outcome; round++) {
 
     if (Date.now() - t0 > PLAN) { outcome = `NOT DONE: the task's ${mins(PLAN)} min are used`; break; }
@@ -299,43 +326,53 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
     const g = guard(name, base); if (g) say(`Watcher: ${g}.`);
     if (r.code !== 0 && !r.stuck && !r.timedOut) return 'NOT DONE: object process failed';
     // the watcher's own checks: the numbers, then the picture question (the object turning, the word hidden)
-    const probs = [];
+    const t = { round, src: readFileSync(file, 'utf8'), measured: [], hard: [], soft: [], odd: [], notes: [], asked: false }; tries.push(t);
     const measured = await run(process.execPath, verifyArgs, { ms: 11 * 60000 });
     rec.push('```', measured.out.trim(), '```');
-    const fixes = measured.out.split(/\r?\n/).filter(l => l.startsWith('FIX '));
+    t.measured = measured.out.split(/\r?\n/).filter(l => l.startsWith('FIX '));
     if (measured.timedOut || (measured.code !== 1 && measured.code !== 0) ||
-        (measured.code === 1 && !fixes.length) || (measured.code === 0 && !/^VERIFY COMPLETE:/m.test(measured.out)))
+        (measured.code === 1 && !t.measured.length) || (measured.code === 0 && !/^VERIFY COMPLETE:/m.test(measured.out)))
       return `NOT DONE: evaluation incomplete for ${obj}: ${tail(measured.out, 4)}`;
-    probs.push(...fixes);
-    // did it look at its own pictures after its last change? (only the picture tells a shoe from a box)
+    // did it look at its own pictures after its last change? (said along with a real problem; no round of its own)
     const lk = looked(r.sd, obj); let lookProb = null;
-    if (lk?.edited && !lk.ok) { say('Watcher: Qwen did not open views.png after its last change'); if (round < 3) lookProb = (`you did not open .cache/object/${obj}/views.png after your last change to ${file}: run \`${check}\`, open the picture with your read tool, and check every line of the task's "What it must have" against each view`); }
-    if (probe && !probs.length) {
-      const pq = await objectProbes({ run, tail, SERVER_DOWN }, obj, card, yaw, probe, M, round, rec, say, Number(show) || 1, opts ? JSON.parse(opts) : null);
-      if (pq === SERVER_DOWN) return SERVER_DOWN;
-      if (pq.toolError) return `NOT DONE: evaluation incomplete for ${obj}: ${pq.toolError}`;
-      probs.push(...pq);
+    if (lk?.edited && !lk.ok) { say('Watcher: Qwen did not open views.png after its last change'); lookProb = `you did not open .cache/object/${obj}/views.png after your last change to ${file}: run \`${check}\`, open the picture with your read tool, and check every line of the task's "What it must have" against each view`; }
+    if (!t.measured.length) {
+      if (probe) {
+        const pq = await objectProbes({ run, tail, SERVER_DOWN }, obj, card, yaw, probe, M, round, rec, say, Number(show) || 1, opts ? JSON.parse(opts) : null);
+        if (pq === SERVER_DOWN) return SERVER_DOWN;
+        if (pq.toolError) return `NOT DONE: evaluation incomplete for ${obj}: ${pq.toolError}`;
+        Object.assign(t, pq);
+      }
+      t.asked = true;
     }
     // "describe it": a fresh model says in its own words what the five views show, a second one compares that with this
     // brief (a literal builder drew a clock's "hands" as human hands and every multiple-choice question still passed)
-    if (!probs.length) {
-      const dr = await run(process.execPath, ['scripts/describe-object.mjs', obj, '--brief', `${Q}/${name}`, '--model', M.name, '--out', `plans/qwen/objects/out/${obj}-r${round}-describe`], { ms: 12 * 60000 });
-      if (/not answering/.test(dr.out)) return SERVER_DOWN;
-      const dl = dr.out.split(/\r?\n/).filter((l) => /^## Describe|^\s+(seen|odd|FAIL)/.test(l)); rec.push('```', ...dl, '```');
-      say(dl[0]?.replace(/^## /, '') ?? `describe it: no result (exit ${dr.code})`);
-      if (!describeEvidence(dr)) return `NOT DONE: evaluation incomplete for ${obj}: rerun describe on the same views (${tail(dr.out, 4)})`;
-      if (dr.code === 1) probs.push(...dl.filter((l) => /^\s+FAIL/.test(l)).map((l) => `describe it: a fresh model looked at your five views without the brief, said "${(dl[0].match(/: "(.*)"\)$/) ?? [])[1] ?? '?'}", and comparing that with the brief found it ${l.trim().replace(/^FAIL /, '')}. Make the part look like what the brief means, the way a picture book draws it (read the brief's words as a child would see the real thing, not literally)`));
+    if (objectVerdict(t, round) !== 'again') {
+      const d = await describe(); if (d === SERVER_DOWN) return SERVER_DOWN; if (d.toolError) return d.toolError;
+      t.odd = d.odd; t.soft.push(...d.missing); t.described = true;
     }
-    if (lookProb) probs.push(lookProb);
+    const v = objectVerdict({ ...t, hard: [...t.hard, ...t.odd] }, round);
+    const probs = [...t.measured, ...t.hard, ...t.odd, ...t.soft];
+    if (lookProb && probs.length) probs.push(lookProb);
     commitLeftovers(`Object task ${name}: round ${round} checks`);
-    if (!probs.length && blindO.length) return 'NOT DONE: blind broken, exclude this trial';
-    if (!probs.length) {
-      outcome = `OBJECT DONE (round ${round})`;
-      // into the library's list for planners (what it is, its size), when the task says what it is
-      const what = val('What'), lf = 'src/effects/pieces/objects/library.json';
-      if (what && size && existsSync(lf) && !/^Library:\s*no\b/m.test(plan)) { const lib = JSON.parse(readFileSync(lf, 'utf8')); lib[obj] = { what, size: size.split(/[\s,]+/).map(Number), ...(real ? { real: real.split(/[\s,]+/).map(Number), k: 1 } : {}), ...(opts ? { opts: JSON.parse(opts) } : {}) }; writeFileSync(lf, JSON.stringify(lib, null, 1) + '\n'); git(`add ${lf}`); if (git('diff --cached --name-only')) git(`commit -q -m "Object library: ${obj} (${bare(name)})"`); }
-    }
+    if (v !== 'again' && blindO.length) return 'NOT DONE: blind broken, exclude this trial';
+    if (v !== 'again') { outcome = goesAhead(round, t.soft, t.notes); library(); }
     else { why = probs.join('\n'); push(name, rec); }
+  }
+  // three rounds and still not clean: keep the best version tried, not the last; the card goes ahead with it when it is
+  // recognised and only a part is unclear
+  if (!outcome && tries.length) {
+    const b = best(tries);
+    if (b.src !== readFileSync(file, 'utf8')) {
+      writeFileSync(file, b.src); say(`Watcher: kept round ${b.round}'s version (the best of ${tries.length})`);
+      await run(process.execPath, verifyArgs, { ms: 11 * 60000 });   // its views again, for the description
+    }
+    if (usable(b) && !b.described) {
+      const d = await describe(); if (d === SERVER_DOWN) return SERVER_DOWN; if (d.toolError) return d.toolError;
+      b.odd = d.odd; b.soft.push(...d.missing);
+    }
+    commitLeftovers(`Object task ${name}: keep round ${b.round}'s version`);
+    if (usable(b) && !blindO.length) { outcome = goesAhead(b.round, b.soft, b.notes); library(); }
   }
   return `${outcome ?? `NOT DONE: ${why?.split('\n').length ?? 0} problems after 3 rounds`}${blindO.length ? ` (blind broken: ${[...new Set(blindO)].join(', ')})` : ''}`;
 }
@@ -370,7 +407,7 @@ ${blind}${o.opts ? `Opts: ${JSON.stringify(o.opts)}\n` : ''}${o.stateCheck ? `St
 **What it must have** (the parts a child recognises it by):
 ${(o.mustHave ?? []).map((x) => `- ${x}`).join('\n')}
 
-**Tell and details:** the tell is ${o.tell}: it must read in the declared card view. Check each detail from the view named in its probe.${dets.length ? ` Details (right up close, and seen where a person would really notice them; see the skill: fair angles): ${dets.join('; ')}.` : ''}
+**Tell and details:** the tell is ${o.tell}: best in the card view; at least plain from one of six sides (see the skill).${dets.length ? ` Details (right up close, seen where a person would really notice them): ${dets.join('; ')}.` : ''}
 
 **Size:** about ${sz[0]}u long (x), ${sz[1]}u tall (y), ${sz[2]}u deep (z), within 25%. At most ${o.budget ?? 3} draw calls.${o.opts ? ` Options: ${JSON.stringify(o.opts)} (checked by object-verify).` : ''}
 **Check:** \`node scripts/object-verify.mjs "${Q}/${f}"\`, then open
@@ -583,7 +620,7 @@ const checkText = (c) => [c.testOk ? 'npm test: passed' : `npm test FAILED:\n\`\
   c.goalsOk == null ? '' : `${c.goalsLine}\n${c.goalLines.join('\n')}${c.inspectTail ? `\n\`\`\`\n${c.inspectTail}\n\`\`\`` : ''}`].filter(Boolean).join('\n\n');
 
 // files neither agent may change: the plan, its goals, and the measuring code
-const PROTECTED = (name) => ['scripts/lib/input-json.mjs','scripts/lib/queue-policy.mjs','scripts/lib/launch-local.mjs','scripts/lib/plan-shapes.mjs','scripts/lib/plan-rules.mjs','scripts/lib/brief-words.mjs','scripts/lib/browser.mjs','src/effects/vignettes/blockout.js',`plans/qwen/goals/${bare(name)}.layout.json`,`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/lib/realism.mjs', 'scripts/lib/body.mjs', 'plans/qwen/verbs/sweep.json', 'plans/qwen/verbs/index.json', ...['hand-over', 'wear-face', 'wear-head', 'unlock-open', 'leap', 'eat-drink'].map((v) => `plans/qwen/verbs/${v}.json`), 'scripts/plan-lint.mjs', 'scripts/lib/plan-lint.mjs', 'scripts/plan-check.mjs', 'scripts/kit-try.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts', 'scripts/probe.mjs', 'scripts/object-check.mjs', 'scripts/object-verify.mjs', 'scripts/lib/object-probes.mjs', 'scripts/lib/object-review-io.mjs', 'scripts/pi/skills/make-an-object/SKILL.md', 'scripts/describe-object.mjs', 'scripts/read-back.mjs', 'src/effects/pieces/objects/library.json', 'scripts/lib/object-lint.mjs', 'src/effects/pieces/object-parts.js', 'src/effects/pieces/shape-kit.js', 'src/effects/vignettes/object-view.js', ...(existsSync(`${Q}/${name}`) ? [readFileSync(`${Q}/${name}`, 'utf8').match(/^Probe:\s*(\S+\.json)\s*$/m)?.[1]].filter(Boolean) : [])];
+const PROTECTED = (name) => ['scripts/lib/input-json.mjs','scripts/lib/queue-policy.mjs','scripts/lib/launch-local.mjs','scripts/lib/plan-shapes.mjs','scripts/lib/plan-rules.mjs','scripts/lib/brief-words.mjs','scripts/lib/browser.mjs','src/effects/vignettes/blockout.js',`plans/qwen/goals/${bare(name)}.layout.json`,`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/lib/realism.mjs', 'scripts/lib/body.mjs', 'plans/qwen/verbs/sweep.json', 'plans/qwen/verbs/index.json', ...['hand-over', 'wear-face', 'wear-head', 'unlock-open', 'leap', 'eat-drink'].map((v) => `plans/qwen/verbs/${v}.json`), 'scripts/plan-lint.mjs', 'scripts/lib/plan-lint.mjs', 'scripts/plan-check.mjs', 'scripts/kit-try.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts', 'scripts/probe.mjs', 'scripts/object-check.mjs', 'scripts/object-verify.mjs', 'scripts/lib/object-probes.mjs', 'scripts/lib/object-views.mjs', 'scripts/lib/object-rounds.mjs', 'scripts/lib/object-review-io.mjs', 'scripts/pi/skills/make-an-object/SKILL.md', 'scripts/describe-object.mjs', 'scripts/read-back.mjs', 'src/effects/pieces/objects/library.json', 'scripts/lib/object-lint.mjs', 'src/effects/pieces/object-parts.js', 'src/effects/pieces/shape-kit.js', 'src/effects/vignettes/object-view.js', ...(existsSync(`${Q}/${name}`) ? [readFileSync(`${Q}/${name}`, 'utf8').match(/^Probe:\s*(\S+\.json)\s*$/m)?.[1]].filter(Boolean) : [])];
 function guard(name, base) {
   const files = PROTECTED(name);
   const diff = gitArgs('diff','--no-renames','--name-only','-z',base,'--',...files).split('\0').filter(Boolean);
