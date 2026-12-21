@@ -1,0 +1,10 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.8 min
+
+Done. Built `q-lend` exactly as planned in `src/effects/vignettes/q-lend.js` — umbrella path REST→OFFERED→RAISED→OFFERED→REST, both hands gripping the live hook, wave and looks, 24-drop rain visible 3.4–6.4 s.
+
+- **Goals: 24 of 24 PASS** (check_goals, loop 9); motion 13/13, seat 5/5, snaps none, code check clean.
+- `npm test` passes; `check-piece-costs` 0 mismatches (catalog already correct).
+- Motion timeline matches every plan beat (offer 0.6–1.0, raise 3.0–3.4, lower 6.3–6.7, home 7.9–8.3).
+- Only fault in inspect: gal2 84% visible behind the raised furl at t+4.5–6 — the plan's explained fault, above the 80 goal.
+- Committed scene + renders, then the report to `plans/qwen/done/187-166b-kasu-build-glimmer-basalt-mix-fixed.md`. Not pushed.
