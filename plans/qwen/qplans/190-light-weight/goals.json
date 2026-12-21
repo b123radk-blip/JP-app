@@ -1,0 +1,20 @@
+[
+  { "goal": "the feather shows big", "big": "feather", "min": 15, "t": [1, 4.5] },
+  { "goal": "the feather is really seen", "sees": "feather", "min": 60, "t": [1, 4.5] },
+  { "goal": "the learner sees gal2", "visible": "gal2", "min": 85 },
+  { "goal": "the learner sees the kanji", "visible": "kanji", "min": 95 },
+  { "goal": "her right hand holds the feather at the start", "touches": "feather", "by": "gal2 right hand", "within": 0.015, "t": [1.2, 2.4] },
+  { "goal": "her right hand holds the feather again at the end", "touches": "feather", "by": "gal2 right hand", "within": 0.015, "t": [4.8, 5.6] },
+  { "goal": "nothing passes through gal2", "clear": "gal2" },
+  { "goal": "she looks at the feather while she holds it", "looks": "gal2", "at": "feather", "t": [1.2, 2.6], "max": 30 },
+  { "goal": "the feather floats up", "moves": "feather", "dir": "up", "min": 0.4, "t": [1.8, 3.2] },
+  { "goal": "the feather leaves her hand", "point": "feather", "near": "gal2 right hand", "beyond": 0.25, "t": [3.2, 3.8] },
+  { "goal": "leap: she rises off the ground", "moves": "gal2", "dir": "up", "min": 0.2, "t": [2.8, 3.2] },
+  { "goal": "leap: she comes back down", "moves": "gal2", "dir": "down", "min": 0.2, "t": [3.2, 3.5] },
+  { "goal": "leap: the learner sees her in the air", "visible": "gal2", "min": 70, "t": [3.0, 3.4] },
+  { "goal": "leap: she shows big in the air", "big": "gal2", "min": 8, "t": [3.0, 3.4] },
+  { "goal": "the stone stays put", "still": "stone", "max": 0.02, "t": [0, 6] },
+  { "goal": "the stone rests on the ground", "rests": "stone", "on": "ground", "t": [0, 6] },
+  { "goal": "reads as a feather floating up", "probe": "What is floating up away from her hand?", "choices": ["a feather", "a balloon", "a leaf", "a paper plane"], "answer": "a feather", "t": 3 },
+  { "goal": "the payoff reads in the strip", "probe": "What changes from the first picture to the last?", "choices": ["she lets go and it floats up", "she picks something up", "she walks away", "she drops something"], "answer": "she lets go and it floats up", "t": [1, 3, 4.5] }
+]
