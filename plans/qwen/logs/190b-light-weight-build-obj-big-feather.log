@@ -1,0 +1,10 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.5 min
+
+Done and committed (not pushed).
+
+**Object** (`src/effects/pieces/objects/big-feather.js`): one merged prop — large cream upper vane + smaller lower vane (flat ellipse slabs), thin brown shaft along x (0.9 of the length), dark tip cap (last 10% of shaft), pale quill base (first 5%).
+
+**Final check**: all PASS — 0.12 × 0.046 × 0.01u, rests on y=0, 1 draw call, 1180 triangles, `VERIFY COMPLETE: geometry passed`. The task had no Opts, so only the plain state was verified.
+
+**Known imperfections** (recorded in the report): vanes are plain smooth ellipses with no barbs, and the tip cap reads as a small dark block rather than a tapered cap.
