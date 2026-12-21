@@ -1,0 +1,10 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.5 min
+
+Done. Built the `q-play` scene for 遊ぶ (w1542160) exactly from plan 188-168b: two KID children play catch with the library `ball`, throwing both ways, catching with grips on the live centre, then raising free hands in joy.
+
+Checks: `npm test` clean, `0 cost mismatches`, `check_goals` **25 of 25 PASS** (goals 6/6, motion 14/14, seat 5/5, no snaps), inspect **6 of 6 goals PASS**, orbit render reviewed — ball arcing at t+1.7, girl holding it with hands up at t+4.4. The only inspect faults are expected: the ball is held/in the air (never grounded by design), and the band/valve parts are inside the ball object's own sphere.
+
+Small documented departures (all in the report): catch grip ramps at 3.0 and releases by 8.0 (avoided fist-inside-ball and a wrap snap), follow-through starts at 1.5, boy's grips at r 0.16u, hold keys z 0.23.
+
+Committed as `3d05d790` (scene + renders) and `6b560ae4` (report in `plans/qwen/done/`). Not pushed, as instructed.
