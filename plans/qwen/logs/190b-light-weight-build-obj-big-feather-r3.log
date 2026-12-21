@@ -1,0 +1,10 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.1 min
+
+Done — committed (`e1c97fb7`), not pushed.
+
+**What changed** (`src/effects/pieces/objects/big-feather.js` only):
+- The fan cues were a smooth oval blade, long parallel ribs, and a straight stick shaft. Now: scalloped fluffy fringe on both vanes, ~28 short tapered hair triangles per vane with hash-jittered length/angle (dense hair texture instead of a comb/ladder), and a tapered shaft thick only at the base, pointed at the tip.
+- Brief geometry preserved: shaft 0.9 of the 0.133u length, dark tip cap over the last 0.1, pale quill over the first 0.05, upper vane ~2× the lower, 2 draw calls.
+
+**Verification:** `node scripts/object-verify.mjs "plans/qwen/queue/190b-light-weight-build-obj-big-feather.md"` — all checks PASS (0.133 × 0.045 × 0.012u, 3324 tris). Views in `.cache/object/big-feather/views.png` inspected after each change — all five views now read as a feather. Report updated in `plans/qwen/done/190b-light-weight-build-obj-big-feather.md`.
