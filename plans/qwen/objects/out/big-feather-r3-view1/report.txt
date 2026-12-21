@@ -1,5 +1,0 @@
-## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture)
-
-  PASS reads as a feather: answered "a feather" all 2 times, choices shuffled (plans/qwen/objects/out/big-feather-r3-view1/probe-1.png)
-  PASS shaft and vanes show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/big-feather-r3-view1/probe-2.png)
-  FAIL dark tip shows: asked "Is the right-hand end of the shaft capped in dark brown?" with the word hidden, the model said "unclear: I cannot tell from the picture" (The low-resolution image shows only a thin dark horizontal shaft ending in a blurred point, with no distinct dark-brown cap separable from the shaft.); then "yes" (The thin shaft protruding past the fin on the right ends in a dark brown tip.); wanted "yes" (look at plans/qwen/objects/out/big-feather-r3-view1/probe-3.png: at the learner's seat this does not show (dark tip shows): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
