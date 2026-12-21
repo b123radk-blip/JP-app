@@ -71,3 +71,36 @@ picture question: ## Picture questions: 1 of 3 PASS (the word hidden; a model th
   FAIL grooves show: asked "Can you see two thin grooves across the top?" with the word hidden, the model said "unclear: I cannot tell from the picture" (The top is viewed at a shallow angle and appears as a narrow pale strip, so two distinct grooves cannot be clearly distinguished.); then "unclear: I cannot tell from the picture" (The top surface is too small and washed-out for thin grooves to be clearly distinguished.); wanted "yes" (look at plans/qwen/objects/out/soap-r2-zoom-2/probe-1.png: at the learner's seat this does not show (grooves show): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
 ```
 close-up (2x) of "grooves show": unconfirmed from this direction
+## Round 3: Qwen fixes the soap
+pi (glimmer-basalt-mix): 0 after 1.5 min.
+```
+## Object soap: length 0.058u (x), height 0.019u (y), depth 0.035u (z); 1 mesh (draw calls), 1068 triangles; about 67 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #ff9999 72%, #cc6699 22.2%, #ffffff 5.9%
+Colours from the back: #ff9999 72%, #cc6699 22.2%, #ffffff 5.9%
+
+  PASS has something to see: 1 meshes
+  PASS length about 0.058u: 0.058u
+  PASS height about 0.019u: 0.019u
+  PASS depth about 0.032u: 0.035u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS its own place and turn are zero: a scene can set them safely
+  PASS draw calls at most 2: 1
+  PASS triangles at most 8000: 1068
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 22.2%
+
+Pictures: .cache/object/soap/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture)
+  PASS reads as soap: answered "a bar of soap" all 2 times, choices shuffled (plans/qwen/objects/out/soap-r3-view1/probe-1.png)
+  FAIL grooves show: asked "Can you see two thin grooves across the top?" with the word hidden, the model said "unclear: I cannot tell from the picture" (The top is small, white and pixelated, so any thin grooves across it cannot be clearly distinguished.); then "no" (The top is smooth white with only a single pink rim line and no two distinct thin grooves are visible.); wanted "yes" (look at plans/qwen/objects/out/soap-r3-view1/probe-2.png: at the learner's seat this does not show (grooves show): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
+  PASS wider than tall: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/soap-r3-view1/probe-3.png)
+```
+picture question: ## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Picture questions: 0 of 1 PASS (the word hidden; a model that sees only the picture)
+  FAIL grooves show: asked "Can you see two thin grooves across the top?" with the word hidden, the model said "unclear: I cannot tell from the picture" (The pink box's white top is small and low-detail, so any thin grooves across it are not clearly distinguishable.); then "no" (The white top shows no two distinct thin grooves running across it.); wanted "yes" (look at plans/qwen/objects/out/soap-r3-zoom-1/probe-1.png: at the learner's seat this does not show (grooves show): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
+```
+close-up (2x) of "grooves show": unconfirmed from this direction
