@@ -1,0 +1,12 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.4 min
+
+Fixed and committed (`3f41f36d`, not pushed).
+
+**The fault:** the blue stripe was 0.96× the bar's width and stood proud of the front face, so its ends sat over the body's corner bevel and read as a separate lid/handle stuck on.
+
+**The fix** (`src/effects/pieces/objects/soap-bar.js` only):
+- Stripe shortened to 0.048u — inside the flat front face (the bevel shrinks the flat by 0.18·H at each end), so it ends before the rounded corners.
+- Sunk into the body (0.0012u thick, centred 0.0002u behind the front plane) so only a hair shows — a stripe painted on the face, not a raised bar.
+
+**Check:** `node scripts/object-verify.mjs` passes all geometry checks (0.058 × 0.021 × 0.037u, 1 draw call, 804 triangles, blue 21.1% of pixels). In the new `views.png`, the stripe now ends cleanly on the flat front in the card, three-quarter, side, and above views, with no overhang. Report updated in `plans/qwen/done/192b-soap-build-obj-soap-bar.md`.
