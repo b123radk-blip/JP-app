@@ -250,3 +250,4 @@ ERROR: the comparison gave no valid completed JSON (exit 0)
 | 2026-12-21 22:17 | 188-168b-asobu-build-glimmer-basalt-mix-fixed | glimmer-basalt-mix | APPROVED by local glimmer-basalt-mix | 27/27 | 1 | 3.3 | 0 |
 | 2026-12-21 22:30 | 189-plan-soap | glimmer-basalt | PLANNED, build 189b-soap-build queued | - | 1 | 5.7 | 0 |
 | 2026-12-21 22:35 | 189b-soap-build-obj-soap | glimmer-basalt-mix | NOT DONE | - | 3 | 5.0 | 0 |
+| 2026-12-21 22:41 | 190-plan-light-weight | glimmer-basalt | PLANNED, build 190b-light-weight-build queued | - | 2 | 6.0 | 0 |
