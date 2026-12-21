@@ -1,0 +1,15 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.5 min
+
+Done — committed (`d6775df0`), not pushed.
+
+**Diagnosis:** the grooves weren't a sampling problem; they were occluded. The old flush inlays sat 0.0012 u *behind* the body front face and were white on pale pink, so from the near-horizontal spin view only a sliver showed. Also, `grooves show` is a `tell` probe, so an angles file would be ignored — the grooves had to read in the spin view itself.
+
+**Changes** (`src/effects/pieces/objects/soap.js` only):
+- Lower body unchanged (pink #f28aa8, rounded corners).
+- New domed cap: arch profile extruded along x in deeper rose #e45f90 (rise exaggerated to 0.0038 u), replacing the flat pale slab that read as an eraser's paper top — and giving the grooves a dark surface to contrast against.
+- Two white grooves (x = ±0.019 u, 0.0105 u wide) following the dome's arch, just 0.0003 u proud of the top and 0.0009 u proud of the front/back faces, shortened so only a thin tick shows on the front edge. (Raising them 0.0013 u made them wrap over the dome like a lid — tried and reverted.)
+
+**Check:** `object-verify` passes — 0.058 × 0.019 × 0.035 u, 1 draw call, 1068 triangles, colours 72% / 22.2% / 5.9% white. Views show two clear white bands across the rose dome from above/three-quarter.
+
+Residual weakness (noted in the report): dead-front, the groove ends merge into a near-continuous white line along the top edge; the two-groove read relies on the spin's later moments.
