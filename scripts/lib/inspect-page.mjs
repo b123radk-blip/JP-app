@@ -67,6 +67,11 @@ export async function measure({ t, cam, watch = [] }) {
     for (let p = x.o; p; p = p.parent) if (p.userData?.heldBy) { const hb = p.userData.heldBy; return models().find((m) => { for (let q = m.o; q; q = q.parent) if (q.uuid === hb) return true; return !!m.o.getObjectByProperty('uuid', hb); }) ?? null; }
     return null;
   };
+  // is a's hand on x, or on its way to or from it? (a hand-over has two holders at once; heldBy names only one)
+  const gripsIt = (a, x) => {
+    for (let p = x.o; p; p = p.parent) if (p.userData?.gripBy) return p.userData.gripBy.some((id) => { for (let q = a.o; q; q = q.parent) if (q.uuid === id) return true; return !!a.o.getObjectByProperty('uuid', id); });
+    return false;
+  };
 
   const skins = new Map(), q = V();
   const KIT_BONES = { FistR: 'handR', FistL: 'handL', Head: 'head', Neck: 'head', Torso: 'body', Hips: 'body', UpperArmR: 'armR', UpperArmL: 'armL', LowerArmR: 'foreR', LowerArmL: 'foreL', LowerLegR: 'shinR', LowerLegL: 'shinL', FootR: 'footR', FootL: 'footL' };
@@ -150,7 +155,7 @@ export async function measure({ t, cam, watch = [] }) {
       // its own things (worn, carried): only a hand inside counts (held things rest against the palm, not in the fist)
       // a thing this person holds by hand in a layout: the hand and arm round it are the grip, and a hat being taken off
       // or put on sits on the head; only the rest of the body (chest, hips, legs) inside it counts
-      const held = holderOf(b) === a;
+      const held = holderOf(b) === a || gripsIt(a, b);
       const mine = carrierOf(b) === a, hits = held ? inside.filter((p) => !/^(Fist|hand|LowerArm|UpperArm|Head|head|Neck|neck|hair)/.test(boneAt(p))) : mine ? inside.filter((p) => /^(Fist|hand)/.test(boneAt(p))) : inside;
       if (hits.length < 4) continue;
       const parts = {};

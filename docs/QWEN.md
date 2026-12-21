@@ -142,6 +142,14 @@ feather's dark tip a few pixels wide), after three rounds each. Now (`lib/object
 - After three rounds the best version tried is put back, not the last; if that one is recognised, the card goes ahead.
 - Not opening views.png after the last edit no longer costs a round of its own.
 
+**Hand-overs and reaches in plan-check** (2026-12-21): 忙しい's practice plan took 41 minutes and was still turned down.
+- A layout thing remembered one holder, so in a hand-over the other person's hand was "inside the parcel". Now everyone
+  whose hand is on it, or on its way to or from it, counts as gripping (`userData.gripBy`, blockout + inspect-page).
+- "28 of 28 PASS" hid a TOO FAR reach that the watcher then failed the plan for. The reaches are now one more counted line
+  ("every hand can reach what it goes for"), the exit code agrees, and the loop record lists what is still wrong.
+- A point with nothing near it only steers an arm and can't be too far; up to 0.04u past the arm is "stops short"
+  (contact itself is a `touches` goal).
+
 ## Read it back (2026-12-07)
 Many misses came from the brief's words, not the building ("two hands" on a clock gave human hands). `node
 scripts/read-back.mjs <object task.md> --model basalt`: a fresh model reads only the brief (no files, no code) and says

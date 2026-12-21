@@ -81,7 +81,10 @@ const sizes = await page.evaluate(async () => {
     const sh = a.node(`UpperArm${side}`)?.getWorldPosition(V()), lo = a.node(`LowerArm${side}`)?.getWorldPosition(V()), fi = a.node(`Fist${side}`)?.getWorldPosition(V());
     if (!sh || !lo || !fi) continue;
     const arm = sh.distanceTo(lo) + lo.distanceTo(fi), far = sh.distanceTo(tgt), gap = fi.distanceTo(tgt);
-    const verdict = far > arm * 1.02 ? `TOO FAR by ${r(far - arm)}u` : gap > 0.04 * u ? `the fist stops ${r(gap)}u short` : 'OK';
+    // a point with nothing and nobody near it only steers the arm (a hand leaving a box): out of reach there is no fault.
+    // Up to 0.04u past the arm the hand stops that much short, as below; whether the palm is on it is a `touches` goal
+    const onIt = typeof hd.to === 'string' || list.some((x) => x.a !== a && new THREE.Box3().setFromObject(x.a?.group ?? x.obj).expandByScalar(0.12 * u).containsPoint(tgt));
+    const verdict = far - arm > 0.04 * u && onIt ? `TOO FAR by ${r(far - arm)}u` : far > arm * 1.02 ? (onIt ? `OK, the arm is straight and stops ${r(far - arm)}u short` : 'OK, open space past the arm: only a direction') : gap > 0.04 * u ? `the fist stops ${r(gap)}u short` : 'OK';
     reach.push(`  ${th.model} ${side === 'R' ? 'right' : 'left'} hand -> ${typeof hd.to === 'string' ? hd.to : `[${hd.to.join(', ')}]`} (t ${hd.t ? hd.t.join('-') : 'always'}, at t+${Math.round(mid * 100) / 100}): ${r(far)}u from the shoulder, arm ${r(arm)}u; ${verdict}`);
   }
   window.__app.seek(end);
@@ -141,6 +144,10 @@ if (goalsFile) {
   const declared = new Set(goals.filter(MOTION).map(lineOf));
   const auto = (mo.stdout ?? '').split('\n').filter(l => /^ {2}(PASS|FAIL) /.test(l) && !declared.has(l));
   for (const l of auto) if (l.startsWith('  PASS')) pass++; else fail++;
+  // a reach nobody's arm can make is a FAIL like any other, so the count and the exit code say what the watcher will say
+  // (191: "28 of 28 PASS", then turned down over one reach the summary never mentioned)
+  const short = sizes.reach.filter((l) => /TOO FAR by /.test(l)).map((l) => l.trim());
+  if (sizes.reach.length) { if (short.length) fail++; else pass++; auto.push(short.length ? `  FAIL every hand can reach what it goes for: ${short.join('; ')} (move the target or the person by that much)` : '  PASS every hand can reach what it goes for'); }
   out.push(`## Goals the layout can check: ${pass} of ${pass + fail} PASS${later ? ` (${later} more only once built)` : ''}`, '', ...rows, ...auto, '',
     ...(goals.some((g) => g.clear) ? ['  (`clear` here skips a fist, arm or head inside a thing the hand is on: the built scene is checked for that too. Grip a thin part, and keep a raised thing off the head.)', ''] : []));
   if (fail) process.exitCode = 1;
