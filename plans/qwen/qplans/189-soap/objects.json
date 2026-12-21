@@ -1,0 +1,66 @@
+[
+ {
+  "name": "soap",
+  "library": false,
+  "role": "the bar of soap she picks up and rubs with foam",
+  "what": "a wide low bar of soap seen from the front, length along x, front toward +z, a flat slightly domed top",
+  "real": [
+   0.11,
+   0.035,
+   0.06
+  ],
+  "size": [
+   0.058,
+   0.019,
+   0.032
+  ],
+  "budget": 2,
+  "yaw": 0,
+  "scaleWhy": "the soap bar is the whole story: shown 6x like a picture book so a child can see it held in a palm from the seat; still about a hand’s length across",
+  "tell": "a wide low bright-pink bar with a flat domed top and two thin white grooves across the top",
+  "mustHave": [
+   "a wide low rounded rectangular bar, length along x, bright pink #f28aa8",
+   "a flat top domed 0.004 m above the sides, wider along x than tall",
+   "two thin white grooves across the top, running along z",
+   "smooth rounded sides, corner radius 0.01 m, no handle, no hole"
+  ],
+  "details": [
+   "the grooves cut across the top near the two ends, not in the middle",
+   "the ends are rounded, not sharp corners"
+  ],
+  "probes": [
+   {
+    "goal": "reads as soap",
+    "probe": "What is this object?",
+    "choices": [
+     "a bar of soap",
+     "a brick",
+     "a loaf of bread",
+     "a pink eraser",
+     "a sponge"
+    ],
+    "answer": "a bar of soap"
+   },
+   {
+    "goal": "grooves show",
+    "probe": "Can you see two thin grooves across the top?",
+    "choices": [
+     "yes",
+     "no"
+    ],
+    "answer": "yes",
+    "kind": "tell"
+   },
+   {
+    "goal": "wider than tall",
+    "probe": "Is the object wider than it is tall?",
+    "choices": [
+     "yes",
+     "no"
+    ],
+    "answer": "yes",
+    "kind": "detail"
+   }
+  ]
+ }
+]
