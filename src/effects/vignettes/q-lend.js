@@ -43,7 +43,7 @@ function lend(ctx, spec, stage) {
       const lkGuy = Math.max(inOut(v, 0.9, 0.4, 2.8, 0.4), inOut(v, 3.9, 0.4, 5.0, 0.4));
       const lkGal = Math.max(inOut(v, 1.3, 0.4, 2.8, 0.4), inOut(v, 4.4, 0.4, 5.6, 0.4));
       guy.alive(v, { loop, seed: 1 }); guy.turn('Head', 0, 0.9 * lkGuy, 0);
-      gal.alive(v, { loop, seed: 2, k: 1 - 0.5 * (between(v, 6.4, 6.8) - between(v, 7.2, 7.6)) }); gal.turn('Head', 0, -1.1 * lkGal, 0);
+      gal.alive(v, { loop, seed: 2, k: 1 - 0.5 * (between(v, 6.4, 6.8) - between(v, 7.9, 8.3)) }); gal.turn('Head', 0, -1.1 * lkGal, 0);
       // umbrella path: origin REST -> OFFERED -> RAISED -> OFFERED -> REST, hook toward the owner
       umb.position.copy(W(...REST).lerp(W(...OFFERED), T.offer).lerp(W(...RAISED), T.raise).lerp(W(...OFFERED), T.lower).lerp(W(...REST), T.home));
       umb.rotation.set(umbLeanX, Math.PI, umbLeanZ); umb.quaternion.premultiply(TILT);
@@ -51,10 +51,10 @@ function lend(ctx, spec, stage) {
       // handTo works in world space, W is group-local: convert (the effect group sits at a seat offset)
       const guyPalm = group.localToWorld(W(...PALM_GUY_REST).lerp(W(...PALM_GUY_OFFERED), T.offer).lerp(W(...PALM_GUY_REST), T.release).lerp(W(...PALM_GUY_OFFERED), T.retake).lerp(W(...PALM_GUY_REST), T.home));
       guy.handTo('L', guyPalm, 1);
-      const kGal = THREE.MathUtils.clamp(between(v, 1.0, 1.4) - between(v, 7.4, 7.8), 0, 1);
+      const kGal = THREE.MathUtils.clamp(between(v, 1.0, 1.4) - between(v, 8.0, 8.4), 0, 1);
       if (kGal > 0) { // her right palm on the furl's axis point, 0.105u out: the fist rests on the shell, never in it
         const centre = group.localToWorld(umb.position.clone().add(new THREE.Vector3(0.068, 0.163, -0.11).multiplyScalar(u)));
-        gal.grip('R', centre, new THREE.Vector3(-0.376, -0.137, 0.9).normalize(), (0.13 + 0.025 * (1 - inOut(v, 3.0, 0.4, 6.3, 0.4))) * u, kGal);
+        gal.grip('R', centre, new THREE.Vector3(-0.376, -0.137, 0.9).normalize(), (0.13 + 0.025 * (1 - inOut(v, 3.0, 0.4, 6.3, 0.4))) * u, kGal, { out: 1.2, down: 0.4 });
       }
       // he waves good-bye while watching her
       const kWave = inOut(v, 4.3, 0.4, 5.1, 0.4);
