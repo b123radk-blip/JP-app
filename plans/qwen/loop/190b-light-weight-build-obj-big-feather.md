@@ -98,3 +98,4 @@ picture question: ## Picture questions: 2 of 3 PASS (the word hidden; a model th
   PASS dark tip shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/big-feather-r3-zoom-1/probe-1.png)
 ```
 close-up (2x) of "dark tip shows": passes at higher sampling
+## Outcome: NOT DONE: 1 problems after 3 rounds (3.6 min, 0 Opus calls)
