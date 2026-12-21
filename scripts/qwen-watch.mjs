@@ -24,6 +24,7 @@
 // A plan names its card on a line "Card: <id>" (or "(card <id>)" in its title) and may add inspect flags on a line
 // "Inspect: --loop 9". Without a card or goals file the watcher can't check goals and goes straight to the review.
 import { roundNotes } from './lib/round-notes.mjs';
+import { peeked, blindLines } from './lib/blind.mjs';
 import { randomBytes } from 'node:crypto';
 import { spawnLocal, launchSpec } from './lib/launch-local.mjs';
 import { schedule, blindPatterns, validScores, taskFile, inspectArgs } from './lib/queue-policy.mjs';
@@ -173,14 +174,9 @@ const planFixPrompt = (name, why) => `Round 2 of the planning task plans/qwen/qu
 function peeks(sd, plan, own = '') {
   const pats = blindPatterns(plan);
   if (!pats.length) return [];
-  if (!existsSync(sd) || !readdirSync(sd).some(x => x.endsWith('.jsonl'))) return ['missing audit log'];
-  const hits = new Set();
-  for (const f of readdirSync(sd).filter((x) => x.endsWith('.jsonl'))) for (const l of readFileSync(`${sd}/${f}`, 'utf8').split(/\r?\n/)) {
-    let r; try { r = JSON.parse(l); } catch { continue; }
-    // writing its own files, its own report and a `git log --oneline` after its commit are not peeks
-    for (const c of Array.isArray(r?.message?.content) ? r.message.content : []) if (c?.type === 'toolCall' && !/^(write|edit)$/i.test(c.name ?? '')) { const a = JSON.stringify(c.arguments ?? {}).replace(/git (log --oneline( -\d+)?|show --stat[^&;|"]*HEAD)/g, '').replaceAll(`plans/qwen/done/${own}`, '').replace(/git add [^&;|"]*/g, ''); for (const p of pats) { const m = a.match(p); if (m) hits.add(m[0]); } }
-  }
-  return [...hits];
+  const files = existsSync(sd) ? readdirSync(sd).filter((x) => x.endsWith('.jsonl')) : [];
+  if (!files.length) return ['missing audit log'];
+  return [...new Set(files.flatMap((f) => peeked(readFileSync(`${sd}/${f}`, 'utf8'), pats, own)))];
 }
 // A fresh judge for the plan's ideas: a short pi session that sees only the card's word and meaning and the three
 // ideas (no scores, no pick, no reasons), and scores each 0-3 on instant / story / life / new / sense. The planner
@@ -345,7 +341,7 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
 }
 // A plan's objects.json (beside plan.md): each new object becomes an object task that runs before the build (the build
 // waits for them), with the plan's brief, tell, details and picture questions. Returns the queue files written.
-function queueObjects(objs, plan, M, build, say) {
+function queueObjects(objs, plan, M, build, say, blind = '') {
   const card = plan.match(/^Card:\s*(\S+)/m)?.[1], lib = existsSync('src/effects/pieces/objects/library.json') ? JSON.parse(readFileSync('src/effects/pieces/objects/library.json', 'utf8')) : {};
   const T = [0.05, 0.85, 4.9], files = [];
   for (const o of objs.filter((x) => x && !x.library && /^[a-z][a-z0-9-]*$/.test(x.name ?? '') && !lib[x.name])) {
@@ -364,7 +360,7 @@ Size: ${sz.join(' ')}
 ${Array.isArray(o.real) ? `Real: ${o.real.join(' ')}\n` : ''}${show !== 1 ? `Show: ${show}\n` : ''}Budget: ${o.budget ?? 3}
 Yaw: ${o.yaw ?? 0}
 Probe: ${pf}
-${o.opts ? `Opts: ${JSON.stringify(o.opts)}\n` : ''}${o.stateCheck ? `StateCheck: ${JSON.stringify(o.stateCheck)}\n` : ''}What: ${String(o.what ?? '').replace(/\n/g, ' ')}
+${blind}${o.opts ? `Opts: ${JSON.stringify(o.opts)}\n` : ''}${o.stateCheck ? `StateCheck: ${JSON.stringify(o.stateCheck)}\n` : ''}What: ${String(o.what ?? '').replace(/\n/g, ' ')}
 
 **You make one object and nothing else**: \`src/effects/pieces/objects/${o.name}.js\` (skill make-an-object; parts kit
 \`src/effects/pieces/object-parts.js\`). No scene, no plan. Focus everything on making it read at a glance from the learner's seat.
@@ -508,13 +504,13 @@ async function planTask(name, plan, M, t0, base, rec, say) {
     if (modelFor(MB.name).error) return 'NOT DONE: unknown build model ' + MB.name;
     // Derive execution headers from the queue contract, never from generated prose.
     text = text.replace(/^(?:Model|Reviewer|Wait|Task|Recheck):[^\r\n]*(?:\r?\n|$)/gm, '');
-    text = addLine(addLine(text,'Model', MB.name), 'Reviewer','local');
+    text = blindLines(plan) + addLine(addLine(text.replace(/^Blind:[^\r\n]*(?:\r?\n|$)/gm, ''),'Model', MB.name), 'Reviewer','local');   // what the planner may not open, the builder may not either
     // the plan's objects: new ones are made first (object tasks), and the build waits for them
     const of = `${dirname(md)}/objects.json`;
     const objs = JSON.parse(readFileSync(of, 'utf8').replace(/^\uFEFF/, ''));
     if (objs.some(o => !o.library && (existsSync(`${Q}/${bare(build)}-obj-${o.name}.md`) || existsSync(`${D}/${bare(build)}-obj-${o.name}.md`))))
       return 'NOT DONE: reused object task name';
-    const waits = Array.isArray(objs) && objs.length ? queueObjects(objs, text, MB, build, say) : [];
+    const waits = Array.isArray(objs) && objs.length ? queueObjects(objs, text, MB, build, say, blindLines(plan)) : [];
     if (waits.length) {
       text = addLine(text, 'Wait', waits.join(', '));
       const snapshot = `plans/qwen/goals/${bare(build)}.layout.json`;
