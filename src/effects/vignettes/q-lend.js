@@ -15,8 +15,8 @@ import { G } from '../pieces/shape-kit.js';
 import { between } from './helpers.js';
 
 // umbrella origin (pivot) by beat, and the palms that hold it (layout palm points, in u)
-const REST = [0.44, 0.24, 0.20], OFFERED = [0.66, 0.34, 0.32], RAISED = [0.60, 0.55, 0.45];
-const PALM_GUY_REST = [0.48, 0.44, 0.07], PALM_GUY_OFFERED = [0.592, 0.432, 0.21];
+const REST = [0.44, 0.24, 0.20], OFFERED = [0.61, 0.34, 0.32], RAISED = [0.60, 0.55, 0.45];
+const PALM_GUY_REST = [0.409, 0.442, 0.07], PALM_GUY_OFFERED = [0.53, 0.403, 0.21];
 const PALM_GAL_OFFERED = [0.92, 0.464, 0.055], PALM_GAL_RAISED = [0.903, 0.68, 0.182];
 
 function lend(ctx, spec, stage) {
@@ -26,6 +26,8 @@ function lend(ctx, spec, stage) {
   guy.group.position.copy(W(0.34, 0, 0.16)); guy.group.rotation.y = 35 * Math.PI / 180;
   gal.group.position.copy(W(0.91, 0, 0.10)); gal.group.rotation.y = -25 * Math.PI / 180;
   const umb = OBJECTS['umbrella'](u, { closed: 1 }); umb.name = 'umbrella';
+  const umbLeanX = umb.rotation.x, umbLeanZ = umb.rotation.z;
+  const TILT = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 0, 1), 0.349);
   const rain = many([[G.box(0.012 * u, 0.09 * u, 0.012 * u, 0, 0, 0), 0x9fc8e8]], 24);
   rain.name = 'rain'; rain.userData.flies = true;
   group.add(guy.group, gal.group, umb, rain);
@@ -44,16 +46,15 @@ function lend(ctx, spec, stage) {
       gal.alive(v, { loop, seed: 2, k: 1 - 0.5 * (between(v, 6.4, 6.8) - between(v, 7.2, 7.6)) }); gal.turn('Head', 0, -1.1 * lkGal, 0);
       // umbrella path: origin REST -> OFFERED -> RAISED -> OFFERED -> REST, hook toward the owner
       umb.position.copy(W(...REST).lerp(W(...OFFERED), T.offer).lerp(W(...RAISED), T.raise).lerp(W(...OFFERED), T.lower).lerp(W(...REST), T.home));
-      umb.rotation.y = Math.PI;
+      umb.rotation.set(umbLeanX, Math.PI, umbLeanZ); umb.quaternion.premultiply(TILT);
       // palms follow the same beats as the umbrella they hold
       // handTo works in world space, W is group-local: convert (the effect group sits at a seat offset)
       const guyPalm = group.localToWorld(W(...PALM_GUY_REST).lerp(W(...PALM_GUY_OFFERED), T.offer).lerp(W(...PALM_GUY_REST), T.release).lerp(W(...PALM_GUY_OFFERED), T.retake).lerp(W(...PALM_GUY_REST), T.home));
       guy.handTo('L', guyPalm, 1);
       const kGal = THREE.MathUtils.clamp(between(v, 1.0, 1.4) - between(v, 7.4, 7.8), 0, 1);
       if (kGal > 0) { // her right palm on the furl's axis point, 0.105u out: the fist rests on the shell, never in it
-        const down = between(v, 6.3, 6.5) - between(v, 6.7, 6.85); // mid-lower: grab a little higher, on the thinner part of the furl
-        const centre = group.localToWorld(umb.position.clone().add(new THREE.Vector3(0.12 + 0.045 * down, 0.13 + 0.0425 * down, -0.11 - 0.015 * down).multiplyScalar(u)));
-        gal.grip('R', centre, new THREE.Vector3(-0.4, 0, 0.9).normalize(), 0.13 * u, kGal);
+        const centre = group.localToWorld(umb.position.clone().add(new THREE.Vector3(0.068, 0.163, -0.11).multiplyScalar(u)));
+        gal.grip('R', centre, new THREE.Vector3(-0.376, -0.137, 0.9).normalize(), (0.13 + 0.025 * (1 - inOut(v, 3.0, 0.4, 6.3, 0.4))) * u, kGal);
       }
       // he waves good-bye while watching her
       const kWave = inOut(v, 4.3, 0.4, 5.1, 0.4);
