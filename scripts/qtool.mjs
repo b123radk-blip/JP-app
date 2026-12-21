@@ -23,8 +23,10 @@ import { checkedGoals } from './lib/input-json.mjs';
 //       [{ "old": "exact text", "new": "replacement" }] }; runs the goals before and after, then puts the file back
 //   node scripts/qtool.mjs restore
 //       puts back a file a killed try left changed (only if nobody edited it since)
-import { readFileSync, writeFileSync, existsSync, rmSync, mkdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, rmSync, mkdirSync, readdirSync, statSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { spawnLocal } from './lib/launch-local.mjs';
+import { createHash } from 'node:crypto';
 import { resolve, relative, sep } from 'node:path';
 
 const argv = process.argv.slice(2), arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d; };
@@ -41,25 +43,62 @@ function restoreLeftover() {
   rmSync(BACKUP);
 }
 
+// one checker as its own process, awaited (the three checkers only read the repo, so they run side by side)
+const sh = (args, ms) => new Promise((ok) => {
+  const o = [], e = []; let error = null, p;
+  try { p = spawnLocal(process.execPath, args, { stdio: ['ignore', 'pipe', 'pipe'] }); } catch (err) { ok({ status: null, stdout: '', stderr: err.message, error: err }); return; }
+  p.stdout.on('data', (d) => o.push(d)); p.stderr.on('data', (d) => e.push(d));
+  const timer = setTimeout(() => { error = new Error(`timed out after ${ms / 60000} min`); p.kill(); }, ms);
+  p.on('error', (err) => { error = err; });
+  p.on('close', (status, signal) => { clearTimeout(timer); ok({ status, signal, error, stdout: Buffer.concat(o).toString('utf8'), stderr: Buffer.concat(e).toString('utf8') }); });
+});
+
+// The same files give the same numbers: a finished check is kept under a fingerprint of everything it reads (the app,
+// the checkers, the card, the goals), so try_value does not measure the unchanged scene again. Any edit gives a new
+// fingerprint. Only complete results are kept. The watcher runs the checkers itself and never reads this.
+const KEEP = '.cache/qtool-checks';
+const walk = (d) => (existsSync(d) ? readdirSync(d).sort().flatMap((f) => { const p = `${d}/${f}`; return statSync(p).isDirectory() ? walk(p) : [p]; }) : []);
+function fingerprint(goals, loop) {
+  const h = createHash('sha256').update(JSON.stringify([id, goals ?? null, loop ?? null, process.version]));
+  for (const f of ['index.html', 'package.json', ...walk('src'), ...walk('scripts').filter((x) => x.endsWith('.mjs')), `content/cards/${id}.json`, ...walk('content/decks'), ...(goals ? [goals] : [])])
+    if (existsSync(f)) h.update(`\0${f}\0`).update(readFileSync(f));
+  // models and stroke data are big and never edited by a builder: their size and time are enough
+  for (const f of [...walk('assets/models'), ...walk('vendor')]) { const st = statSync(f); h.update(`\0${f}\0${st.size}\0${st.mtimeMs}`); }
+  return h.digest('hex').slice(0, 32);
+}
+async function check(goals, loop) {
+  if (process.env.QTOOL_FRESH) return measureAll(goals, loop);
+  const file = `${KEEP}/${fingerprint(goals, loop)}.json`;
+  if (existsSync(file)) try { const c = JSON.parse(readFileSync(file, 'utf8')); return { ...c, goals: new Map(c.goals) }; } catch {}
+  const c = await measureAll(goals, loop);
+  if (!c.error) {
+    mkdirSync(KEEP, { recursive: true });
+    const old = readdirSync(KEEP); if (old.length > 200) for (const f of old) rmSync(`${KEEP}/${f}`, { force: true });
+    writeFileSync(file, JSON.stringify({ ...c, goals: [...c.goals] }));
+  }
+  return c;
+}
+
 // inspect.mjs --quick, cut to the goals and the whole-loop faults, plus motion.mjs (snaps, loop seam, motion goals)
-function check(goals, loop) {
+async function measureAll(goals, loop) {
   const gl = checkedGoals(goals);
   const args = ['scripts/inspect.mjs', id, '--quick', '--times', '0', '--out', `.cache/qtool/${id}`, ...(goals ? ['--goals', goals] : []), ...(loop ? ['--loop', loop] : [])];
-  const r = spawnSync(process.execPath, args, { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 5 * 60000 });
+  const seatGoals = gl.some((g) => g.sees != null || g.apart != null || g.spread != null || g.under != null || g.touches != null);
+  const [r, mo, se, li] = await Promise.all([
+    sh(args, 5 * 60000),
+    sh(['scripts/motion.mjs', id, ...(goals ? ['--goals', goals] : []), ...(loop ? ['--loop', loop] : [])], 3 * 60000),
+    seatGoals ? sh(['scripts/seat.mjs', id, '--goals', goals, '--times', '0'], 3 * 60000) : null,
+    sh(['scripts/scene-lint.mjs', id, ...(goals ? ['--goals', goals] : [])], 60000)]);
   const out = `${r.stdout ?? ''}${r.stderr ?? ''}`, lines = out.split(/\r?\n/);
   const start = lines.findIndex((l) => l.startsWith('## Goals') || l.startsWith('## The whole loop'));
   const stop = lines.findIndex((l, i) => i > start && l.startsWith('## t+'));
   if (start < 0) return { error: `inspect did not measure the scene (exit ${r.status}${r.signal ? `, ${r.signal}` : ''}):\n${lines.filter(Boolean).slice(-15).join('\n')}` };
-  const mo = spawnSync(process.execPath, ['scripts/motion.mjs', id, ...(goals ? ['--goals', goals] : []), ...(loop ? ['--loop', loop] : [])], { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 3 * 60000 });
   const mlines = `${mo.stdout ?? ''}`.split(/\r?\n/), ms = mlines.findIndex((l) => l.startsWith('## Snaps')), mt = mlines.findIndex((l) => l.startsWith('## Beat timeline')), mg = mlines.findIndex((l) => l.startsWith('## Motion goals'));
   // the snaps and the motion goals (the timeline is long: the motion tool shows it)
   const motion = ms < 0 ? [`(motion check failed: ${`${mo.stdout ?? ''}${mo.stderr ?? ''}`.trim().split('\n').slice(-3).join(' ')})`] : [...mlines.slice(ms, mt < 0 ? undefined : mt), ...(mg >= 0 ? mlines.slice(mg) : [])];
   // what the learner sees (seat goals: sees / apart / spread / under) and the code check (errors fail like a goal)
-  const seatGoals = gl.some((g) => g.sees != null || g.apart != null || g.spread != null || g.under != null || g.touches != null);
-  const se = seatGoals ? spawnSync(process.execPath, ['scripts/seat.mjs', id, '--goals', goals, '--times', '0'], { encoding: 'utf8', maxBuffer: 64 << 20, timeout: 3 * 60000 }) : null;
   const slines = se ? `${se.stdout ?? ''}`.split(/\r?\n/) : [], ss = slines.findIndex((l) => l.startsWith('## Seat goals'));
   const seat = !se ? [] : ss < 0 ? [`(seat check failed: ${`${se.stdout ?? ''}${se.stderr ?? ''}`.trim().split('\n').slice(-3).join(' ')})`] : slines.slice(ss);
-  const li = spawnSync(process.execPath, ['scripts/scene-lint.mjs', id, ...(goals ? ['--goals', goals] : [])], { encoding: 'utf8', timeout: 60000 });
   const lint = `${li.stdout ?? ''}`.trim().split(/\r?\n/).filter(Boolean).map((l) => l.replace(/^ {2}ERROR /, '  FAIL code check: ').replace(/^ {2}WARN /, '  - code check (warning): '));
   for (const [label, run, complete] of [['inspect',r,!goals || /^## Goals:/m.test(out)], ['motion',mo,ms >= 0 && (!goals || mg >= 0)],
       ['seat',se,ss >= 0], ['code',li,/^## Code check:/m.test(li.stdout ?? '')]]) {
@@ -87,7 +126,7 @@ restoreLeftover();
 if (cmd === 'goals') {
   const goals = pos[2];
   if (goals && !existsSync(goals)) fail(`no goals file ${goals}`);
-  const c = check(goals, arg('--loop'));
+  const c = await check(goals, arg('--loop'));
   console.log(c.error ? `ERROR: ${c.error}` : `${c.head ? `${c.head}\n\n` : ''}${c.text}`);
   process.exit(c.error ? 2 : c.head && !/All checks: (\d+) of \1 PASS/.test(c.head) ? 1 : 0);
 }
@@ -96,7 +135,7 @@ if (cmd === 'review') {
   // everything a reviewer needs, as text: the checks, the beat timeline, and the seat map at the moments asked for
   const goals = pos[2], loop = arg('--loop');
   if (goals && !existsSync(goals)) fail(`no goals file ${goals}`);
-  const c = check(goals, loop);
+  const c = await check(goals, loop);
   if (c.error) fail(c.error);
   // check() already collected the same motion timeline with the goals.
   const gl = checkedGoals(goals);
@@ -170,14 +209,14 @@ if (cmd === 'try') {
     const s = spawnSync(process.execPath, ['--check', '.cache/qtool-syntax.mjs'], { encoding: 'utf8' });
     if (s.status !== 0) fail(`the changed file would not parse, so nothing was tried:\n${(s.stderr ?? '').split('\n').filter(Boolean).slice(0, 6).join('\n')}`);
   }
-  const before = check(goals, loop);
+  const before = await check(goals, loop);
   if (before.error) fail(`could not measure the scene before the change: ${before.error}`);
   mkdirSync('.cache', { recursive: true });
   writeFileSync(BACKUP, JSON.stringify({ file: rel, text: original, tried: text }));
   const putBack = () => { if (existsSync(BACKUP)) { writeFileSync(rel, original); rmSync(BACKUP); } };
   for (const s of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(s, () => { putBack(); process.exit(130); });
   let after;
-  try { writeFileSync(rel, text); after = check(goals, loop); } finally { putBack(); }
+  try { writeFileSync(rel, text); after = await check(goals, loop); } finally { putBack(); }
   const out = [`# Tried ${changes.length} change${changes.length > 1 ? 's' : ''} to ${rel} (now put back: to keep them, make the same edit yourself)`, ''];
   if (after.error) { out.push(`The scene did not run with the change: ${after.error}`); console.log(out.join('\n')); process.exit(1); }
   if (before.head) out.push(`Before: ${before.head.slice(3)}`, `After:  ${after.head.slice(3)}`, '');
