@@ -1,0 +1,10 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 9.3 min
+
+Round 4 complete — all 24 goals PASS, no whole-loop faults.
+
+**Fix** (only `src/effects/vignettes/q-lend.js`): the t+7.5 clip was marginal — her hand and the umbrella were identical at t+7.0/7.5, but her `alive` sway recovering (k 0.5→1) shifted her shoulder ~0.02u into the furl. Held the sway damping through the retake (`between(v, 7.2, 7.6)` → `between(v, 7.9, 8.3)`), plus two supporting tweaks: an elbow pole `{ out: 1.2, down: 0.4 }` on her grip (touches improved 21→40 skin points) and her release moved to 8.0–8.4 so she lets go as the umbrella travels home.
+
+**Checks:** `node --check` clean, `npm test` passed, `check-piece-costs` 0 mismatches, motion snaps `none` (13/13 motion goals), full inspect 6 of 6 goal groups with `no measured faults at any moment`. Rendered overview confirms the hand-over, rain raise, and return.
+
+Committed as `Qwen: 186-166b-kasu-build-glimmer-basalt-mix-server round 4` and the report (with `## Round 4`) as `Qwen report: …`. Not pushed.
