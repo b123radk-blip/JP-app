@@ -1,0 +1,17 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high)
+
+Table (measured, from `review_numbers` + `measure`):
+
+| Question | Number | Verdict |
+|---|---|---|
+| Any loop fault? | All checks 16/16 PASS (watcher: 18/18 incl. both probes); no measured faults at any moment | Pass |
+| Beats on time? | Hands up 0.77–1.7 (up 0.28), air left 0.13, hands down 4.97–5.4 (down 0.25), hold drift 0u at 3.1–3.7; travel ends 3.1 vs plan 2.9 (0.2s, still inside the hold, `still` goal starts 3.1) | Pass |
+| Smooth / loop? | Snaps: none | Pass |
+| Key thing big enough? | `big` air: minimum 7.07% (36/509 px) at t+2.6, needs ≥ 6 | Pass |
+| Hidden? | guy 100% visible; air `sees` 100% at t+1.6–2.9 | Pass |
+| Blob / overlap? | Seat t+1.8: guy x 64.4–73.1, first air bar x 73.4+ — no overlap | Pass |
+| Face / gaze? | `looks` guy→air: max 12° off, needs ≤ 45 | Pass |
+| Held / worn thing? | None held or worn; hands measured [0.50, 0.53, 0.23] / [0.32, 0.51, 0.22] vs plan [0.50, 0.52, 0.24] / [0.32, 0.50, 0.22] | Pass |
+| Code slips? | 0 errors, 1 warning (line 49 `B.maxX` + `.position`): false positive — `air.position` is group-local and `P()` already includes `B.maxX`; line 49 matches the initial `P(0.86, …)` exactly. Bar size 0.16×0.06 with 0.6 scale floor and 3.1 end deviate from plan, but builder measured plan size/shrink-to-zero at ~5px (`big` FAIL); the change passes `big`, both probes, and `measure` confirms no air at t+3.4 (the seat t+3.4 air box is an invisible-mesh enumeration artifact, 0% seen) | Pass |
+
+{"decision": "approve", "summary": "All 18 goals pass with no snaps or whole-loop faults: the air streams 0.13u into his face (big 7.07% at t+2.6, seen 100%), hands rise and hold still, and both picture probes answer correctly. The only deviations (larger bars, 0.6 scale floor, travel ending 3.1 instead of 2.9) are measured necessities to pass the big goal and stay inside the hold.", "fixes": []}

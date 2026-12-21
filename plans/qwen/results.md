@@ -244,3 +244,4 @@ ERROR: the comparison gave no valid completed JSON (exit 0)
 | 2026-12-20 04:51 | 182-165b-magaru-build-glimmer-mix-glimmer2 | glimmer-mix | APPROVED by local glimmer-mix | 17/17 | 1 | 8.2 | 0 |
 | 2026-12-20 06:08 | 183-166b-kasu-build-glimmer-mix-glimmer2 | glimmer-mix | APPROVED by local glimmer-mix | 26/26 | 4 | 77.7 | 0 |
 | 2026-12-20 06:19 | 184-167b-suu-build-glimmer-mix-glimmer2 | glimmer-mix | APPROVED by local glimmer-mix | 18/18 | 2 | 10.5 | 0 |
+| 2026-12-21 20:30 | 185-167b-suu-build-glimmer-basalt-mix-server | glimmer-basalt-mix | APPROVED by local glimmer-basalt-mix | 18/18 | 1 | 4.9 | 0 |
