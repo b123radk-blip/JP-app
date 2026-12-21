@@ -1,0 +1,16 @@
+model glimmer-basalt (Muse Glimmer 1.5 Unbound (Basalt), first round high thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 8.9 min
+
+Done — plan written, checked, and committed (not pushed).
+
+**Idea:** gal2 holds a big pale-yellow bar (5.5×, pitched 25° so the stripe and top show) beside her body and rubs it with her other hand; bubbles gather and swell at the 4.4 s payoff. A bar that makes bubbles when rubbed *is* soap.
+
+**Files** (`plans/qwen/qplans/192-soap/`): `plan.md`, `goals.json`, `layout.json`, `objects.json` (new `soap-bar` object: real [0.11, 0.04, 0.07] m, blue stripe on the front face, dent on top, with probes).
+
+**Checks:**
+- `plan-lint`: 0 errors, 0 warnings
+- `plan-check`: **17 of 18 PASS**, all reaches OK, no snaps, **no measured faults** over the loop. The 2 remaining are BUILD-only probe questions.
+
+**One known limit** (recorded in plan.md, not hidden): `her eyes show` measures 52–58% vs min 60 in the blockout — turning her head toward the bar puts her own hair/arm in the eye rays. The plan tells the builder to try `alive(..., lookK: 0.6)` in the built scene and re-measure rather than lowering the goal.
+
+Report committed at `plans/qwen/done/192-plan-soap.md`.
