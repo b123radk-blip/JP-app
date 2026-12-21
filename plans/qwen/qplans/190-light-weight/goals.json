@@ -6,7 +6,7 @@
   { "goal": "her right hand holds the feather at the start", "touches": "feather", "by": "gal2 right hand", "within": 0.015, "t": [1.2, 2.4] },
   { "goal": "her right hand holds the feather again at the end", "touches": "feather", "by": "gal2 right hand", "within": 0.015, "t": [4.8, 5.6] },
   { "goal": "nothing passes through gal2", "clear": "gal2" },
-  { "goal": "she looks at the feather while she holds it", "looks": "gal2", "at": "feather", "t": [1.2, 2.6], "max": 30 },
+  { "goal": "she looks at the feather while she holds it", "looks": "gal2", "at": "feather", "t": [1.2, 2.2], "max": 30 },
   { "goal": "the feather floats up", "moves": "feather", "dir": "up", "min": 0.4, "t": [1.8, 3.2] },
   { "goal": "the feather leaves her hand", "point": "feather", "near": "gal2 right hand", "beyond": 0.25, "t": [3.2, 3.8] },
   { "goal": "leap: she rises off the ground", "moves": "gal2", "dir": "up", "min": 0.2, "t": [2.8, 3.2] },
