@@ -104,3 +104,4 @@ picture question: ## Picture questions: 2 of 3 PASS (the word hidden; a model th
   FAIL grooves show: asked "Can you see two thin grooves across the top?" with the word hidden, the model said "unclear: I cannot tell from the picture" (The pink box's white top is small and low-detail, so any thin grooves across it are not clearly distinguishable.); then "no" (The white top shows no two distinct thin grooves running across it.); wanted "yes" (look at plans/qwen/objects/out/soap-r3-zoom-1/probe-1.png: at the learner's seat this does not show (grooves show): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
 ```
 close-up (2x) of "grooves show": unconfirmed from this direction
+## Outcome: NOT DONE: 1 problems after 3 rounds (5.0 min, 0 Opus calls)
