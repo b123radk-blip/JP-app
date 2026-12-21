@@ -65,3 +65,36 @@ VERIFY COMPLETE: geometry passed
   PASS dark tip shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/big-feather-r2-view1/probe-3.png)
 ```
 picture question: ## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture) (view group 1)
+## Round 3: Qwen fixes the big-feather
+pi (glimmer-basalt-mix): 0 after 1.1 min.
+```
+## Object big-feather: length 0.133u (x), height 0.045u (y), depth 0.012u (z); 2 meshes (draw calls), 3324 triangles; about 64 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #ffffcc 53.1%, #663333 18.1%, #cccc99 13.8%, #cc9966 12.9%, #ffcccc 1.2%, #333300 1%
+Colours from the back: #ffffcc 53.5%, #663333 18%, #cccc99 13.4%, #cc9966 12.8%, #ffcccc 1.3%, #333300 1%
+
+  PASS has something to see: 2 meshes
+  PASS length about 0.133u: 0.133u
+  PASS height about 0.048u: 0.045u
+  PASS depth about 0.008u: 0.012u
+  PASS rests on y = 0: bottom at 0.001u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS its own place and turn are zero: a scene can set them safely
+  PASS draw calls at most 2: 2
+  PASS triangles at most 8000: 3324
+  PASS colours that show (3 or more, the second at least 4% of the object): 4 colours over 1.5%, the second 18.1%
+
+Pictures: .cache/object/big-feather/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture)
+  PASS reads as a feather: answered "a feather" all 2 times, choices shuffled (plans/qwen/objects/out/big-feather-r3-view1/probe-1.png)
+  PASS shaft and vanes show: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/big-feather-r3-view1/probe-2.png)
+  FAIL dark tip shows: asked "Is the right-hand end of the shaft capped in dark brown?" with the word hidden, the model said "unclear: I cannot tell from the picture" (The low-resolution image shows only a thin dark horizontal shaft ending in a blurred point, with no distinct dark-brown cap separable from the shaft.); then "yes" (The thin shaft protruding past the fin on the right ends in a dark brown tip.); wanted "yes" (look at plans/qwen/objects/out/big-feather-r3-view1/probe-3.png: at the learner's seat this does not show (dark tip shows): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
+```
+picture question: ## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS dark tip shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/big-feather-r3-zoom-1/probe-1.png)
+```
+close-up (2x) of "dark tip shows": passes at higher sampling
