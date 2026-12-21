@@ -1,21 +1,24 @@
-# Done: big-feather
+# Object done: big-feather (for w1252560)
 
-Built in `src/effects/pieces/objects/big-feather.js` (only file changed, plus this report).
+Watcher probe failures fixed in `src/effects/pieces/objects/big-feather.js` only:
 
-What it is made of: one merged `solidProp` (1 draw call, 1180 triangles) — two flat cream
-ellipse slabs (`G.slab` + `absellipse`): a large upper vane (0.10u wide, 0.036u tall) and a
-smaller lower vane (0.075u wide, 0.016u tall, about half the upper's height), a thin brown
-shaft box along x (0.12u = 0.9 of the length, proud of the vanes in z), a dark-brown tip cap
-covering the last 0.1 of the shaft, and a pale quill base covering the first 0.05. Resting on
-y = 0, centred on x/z.
+- "reads as a feather" — was a single pale oval with a thin stick (leaf / fan).
+  Now a pointed upper vane about twice the lower vane's height, both crossed by
+  a thick dark shaft, with diagonal barb ticks inside each vane angled toward
+  the tip. The shaft protrudes past the upper vane's point to a dark tip cap.
+- "shaft and vanes show" — the shaft was 0.004u thick at the bottom edge of the
+  upper oval, so the lower vane read as a sliver. Shaft is now 0.0075u thick,
+  darker, and proud of the vanes in z, crossing the overlap of both vanes.
 
-Last check (`node scripts/object-verify.mjs "plans/qwen/queue/190b-light-weight-build-obj-big-feather.md"`):
-all PASS — length 0.12u, height 0.046u, depth 0.01u, rests on y=0, 1 draw call, 3 colours
-(second 11.6%). VERIFY COMPLETE: geometry passed. No Opts/option state in the task, so plain only.
+Dimensions: shaft 0.9 of the 0.133u length; tip cap covers the last 0.1
+(0.0533..0.0666), pale quill the first 0.05 (-0.0666..-0.0599). Length exactly
+0.133u, height 0.043u (brief 0.048, within 25%), 2 draw calls (vanes+shaft,
+barbs mirrored to both faces).
 
-Fix made: first build had the shaft only touching the vanes' edges and a too-thin lower vane;
-shifted the upper vane down and the lower vane up so the shaft crosses both, then re-verified.
+Check: `node scripts/object-verify.mjs "plans/qwen/queue/190b-light-weight-build-obj-big-feather.md"`
+— VERIFY COMPLETE: geometry passed (all checks PASS). Views in
+`.cache/object/big-feather/views.png` inspected after each change: front,
+three-quarter, side, back and from above all show shaft through both vanes,
+barbs inside the outline, dark tip right, pale quill left.
 
-Still looks wrong: the vanes are plain smooth ellipses with no barbs/feather texture, and the
-tip cap reads as a small dark block rather than a tapered cap; acceptable at card size, but a
-slight taper would help. The back view is identical to the front (flat, no asymmetry).
+No `big-feather-angles.json`: no probe needed a different yaw/tilt.
