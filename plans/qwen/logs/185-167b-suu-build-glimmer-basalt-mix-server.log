@@ -1,0 +1,9 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.6 min
+
+Done — built, checked, rendered and reported for plan 185-167b (吸う, `q-inhale`).
+
+- **Scene**: `src/effects/vignettes/q-inhale.js` — guy at x 0.40 turned 22°, six pale `air` bars stream in from the right and vanish 0.10u short of his mouth, hands rise to chest height, chin/torso tip back, breath held, then he settles. Loop 7 s.
+- **Checks**: `npm test` clean (0 pairs ≥ 0.72), piece costs 0 mismatches, motion snaps `none` with 11/11 motion goals, `check_goals` 16/16 PASS, inspect 4/4 goals with no whole-loop faults.
+- **Deviations from the plan** (detailed in the report): group-local vs world coordinates needed `localToWorld` (as in q-call); ramp durations corrected so hands/fan actually arrive by their windows; streaks enlarged (0.16×0.06u, 0.6 scale floor, travel ends 3.1) to pass the `big` goal at t+2.5–2.6 — the only change needed after measurement.
+- Committed `66dcf569` (scene + orbit render) and `36b57084` (report in `plans/qwen/done/`). Not pushed, as instructed.

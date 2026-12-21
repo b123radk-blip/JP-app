@@ -4,7 +4,7 @@
 
   PASS the learner sees the man: 20 moments, e.g. t+0: 100% visible (needs ≥ 85)
   PASS the learner sees the word: 20 moments, e.g. t+0: 100% visible (needs ≥ 95)
-  PASS the stream of air shows big (t+1.3 to t+2.6): 7 moments, minimum at t+2.6: shows 8.25% as big as the kanji (needs ≥ 6) [42/509 pixels]
+  PASS the stream of air shows big (t+1.3 to t+2.6): 7 moments, minimum at t+2.6: shows 7.07% as big as the kanji (needs ≥ 6) [36/509 pixels]
   PASS nothing passes through the man: 20 moments, e.g. t+0: nothing passes into it
 
 ## The whole loop, every 0.5 s from t+0 to t+6.5 (numbers only; the T ids differ from moment to moment)
@@ -35,13 +35,13 @@ No measured faults. Still look at the pictures: the numbers cannot see everythin
 ## t+1.8 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
-  T1 model guy: size 0.39 x 0.95 x 0.47, centre [0.39, 0.47, 0.07], bottom 0, top 0.94
-  T2 mesh air (white #e4f4ff): size 0.14 x 0.07 x 0.04, centre [0.71, 0.77, 0.12], bottom 0.73, top 0.8
-  T3 mesh air (white #e4f4ff): size 0.14 x 0.07 x 0.04, centre [0.76, 0.73, 0.14], bottom 0.69, top 0.76
-  T4 mesh air (white #e4f4ff): size 0.14 x 0.07 x 0.04, centre [0.81, 0.68, 0.17], bottom 0.65, top 0.72
-  T5 mesh air (white #e4f4ff): size 0.14 x 0.07 x 0.04, centre [0.87, 0.63, 0.13], bottom 0.6, top 0.67
-  T6 mesh air (white #e4f4ff): size 0.14 x 0.07 x 0.04, centre [0.93, 0.58, 0.15], bottom 0.55, top 0.62
-  T7 mesh air (white #e4f4ff): size 0.15 x 0.07 x 0.04, centre [0.99, 0.53, 0.18], bottom 0.49, top 0.57
+  T1 model guy: size 0.38 x 0.95 x 0.47, centre [0.39, 0.47, 0.06], bottom 0, top 0.94
+  T2 mesh air (white #e4f4ff): size 0.13 x 0.07 x 0.05, centre [0.71, 0.77, 0.12], bottom 0.73, top 0.8
+  T3 mesh air (white #e4f4ff): size 0.14 x 0.08 x 0.05, centre [0.76, 0.73, 0.14], bottom 0.69, top 0.76
+  T4 mesh air (white #e4f4ff): size 0.15 x 0.08 x 0.05, centre [0.81, 0.68, 0.17], bottom 0.64, top 0.72
+  T5 mesh air (white #e4f4ff): size 0.15 x 0.08 x 0.05, centre [0.87, 0.63, 0.12], bottom 0.59, top 0.68
+  T6 mesh air (white #e4f4ff): size 0.16 x 0.09 x 0.06, centre [0.92, 0.58, 0.15], bottom 0.54, top 0.63
+  T7 mesh air (white #e4f4ff): size 0.17 x 0.09 x 0.06, centre [0.98, 0.53, 0.18], bottom 0.49, top 0.58
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
   T1 model guy: touches the ground line (bottom of the kanji)
@@ -56,12 +56,12 @@ Bodies passing into things (a hand resting ON a thing may show a few points; a h
   none
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
-  T1 model guy right hand at [0.5,0.52,0.24]: nearest own body part neck 0.23u away; nearest other thing T3 mesh air (white #e4f4ff) 0.27u away
-  T1 model guy left hand at [0.32,0.5,0.22]: nearest own body part right shoulder 0.13u away; nearest other thing T2 mesh air (white #e4f4ff) 0.41u away
+  T1 model guy right hand at [0.5,0.53,0.23]: nearest own body part neck 0.22u away; nearest other thing T3 mesh air (white #e4f4ff) 0.26u away
+  T1 model guy left hand at [0.32,0.51,0.22]: nearest own body part right shoulder 0.12u away; nearest other thing T2 mesh air (white #e4f4ff) 0.4u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
   T1 model guy: 100% visible; shows 77% as big as the kanji
-  the air (1 piece): 100% visible; shows 16% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the air (1 piece): 100% visible; shows 21% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
 No measured faults. Still look at the pictures: the numbers cannot see everything.
@@ -69,7 +69,7 @@ No measured faults. Still look at the pictures: the numbers cannot see everythin
 ## t+3.4 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
-  T1 model guy: size 0.36 x 0.93 x 0.4, centre [0.4, 0.46, 0.09], bottom 0, top 0.93
+  T1 model guy: size 0.36 x 0.93 x 0.42, centre [0.39, 0.46, 0.07], bottom 0, top 0.93
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
   T1 model guy: touches the ground line (bottom of the kanji)
@@ -78,12 +78,12 @@ Bodies passing into things (a hand resting ON a thing may show a few points; a h
   none
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
-  T1 model guy right hand at [0.5,0.52,0.24]: nearest own body part left shoulder 0.2u away
-  T1 model guy left hand at [0.32,0.5,0.22]: nearest own body part right shoulder 0.11u away
+  T1 model guy right hand at [0.5,0.53,0.23]: nearest own body part left shoulder 0.2u away
+  T1 model guy left hand at [0.32,0.51,0.22]: nearest own body part right shoulder 0.11u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
-  T1 model guy: 100% visible; shows 81% as big as the kanji
-  the air (1 piece): not in this view at all; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  T1 model guy: 100% visible; shows 80% as big as the kanji
+  the air (1 piece): not in this view at all; its top turned -11° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
 No measured faults. Still look at the pictures: the numbers cannot see everything.
