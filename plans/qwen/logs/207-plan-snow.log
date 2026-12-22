@@ -1,0 +1,15 @@
+model glimmer-basalt (Muse Glimmer 1.5 Unbound (Basalt), first round high thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 6.4 min
+
+Done — planned idea 3 for 雪 (w1386500), no scene code written, not pushed.
+
+**Files committed:**
+- `plans/qwen/qplans/207-snow/plan.md` — gal2 holds a shallow tray out by its two rims; flakes fall in, heap grows 0→1.3 (0.8–5.5 s), payoff hold 5.5–6.0, shrink back by 7.6, hands ease off by 8.0.
+- `goals.json` (14 goals), `layout.json` (blockout), `objects.json` (new `snow-tray`, 1.3× picture-book scale).
+- `plans/qwen/done/207-plan-snow.md` — report.
+
+**Checks:**
+- `plan_lint`: **0 errors** (1 `idle` warning, answered in `## Lint notes` — layout pool is static, flakes fall continuously in the built scene).
+- `plan_check`: **20 of 20 PASS** (2 probes are BUILD-only), no snaps, no TOO FAR reach. Nudge cleared the one failing visibility goal by moving the girl to x 0.604, z 0.142.
+
+**Known soft spots (in the report):** right arm is nearly straight at the grip — builder must not move the tray right/forward; heap half-width must stay inside the rim edges at full scale; `snow-tray` still needs its object task (layout used a placeholder box).
