@@ -1,0 +1,11 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a flat round blue eye")
+  seen: outer disc: large thin circular flat glossy white disc, front and back
+  seen: middle ring: concentric blue slightly domed ring/disc inside the white
+  seen: centre: small round glossy black domed disc in the middle of the blue
+  seen: highlight: small white specular dot on upper-left of the black centre
+  odd: flat thin white disc rather than a spherical eyeball
+  odd: blue and black parts are raised layered domes visible from the side
+  odd: back is completely plain blank white like a button or plate
+  FAIL looks like something else: flat thin white disc instead of a flattened sphere with a domed white front
+  FAIL looks like something else: first-glance blue eye rather than a white eye with a dark pupil
+  FAIL has what a real one doesn't: blue middle ring between the white and the pupil
