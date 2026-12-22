@@ -116,3 +116,7 @@ layout already passes all 13 checkable goals (2 picture questions are BUILD-only
 ## Commit
 
 `戸: a shiba nudges the door open, goes through, and looks back (plan 215)`
+
+## Notes from the panel-door check
+
+- "panels show" is not right on it yet: don't build the action on that part.

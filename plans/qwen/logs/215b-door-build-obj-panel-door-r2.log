@@ -1,0 +1,8 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.9 min
+
+Fixed and committed (not pushed).
+
+- **Change** (`src/effects/pieces/objects/panel-door.js` only): shifted every x by −0.27u — slab centred on x, panels at ±0.135, knob at +0.21, hinge barrels at the −x edge. z untouched (0.006u already passed). Appearance unchanged.
+- **Verify**: `node scripts/object-verify.mjs "plans/qwen/queue/215b-door-build-obj-panel-door.md"` — all PASS, including `centred on its origin (x and z): middle at x -0.015u, z 0.006u`. Checked `.cache/object/panel-door/views.png`: front shows four panels, left-only hinges, gold knob near the free edge; back plain, side thin.
+- **Report** updated at `plans/qwen/done/215b-door-build-obj-panel-door.md`, noting a hinge-placing scene should offset x by +0.27u. Commit `da4bdad5`.
