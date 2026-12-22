@@ -75,9 +75,9 @@ function snowScene(ctx, spec, stage) {
       dog.group.rotation.order = 'YXZ';
       dog.group.rotation.set(pitch * D, turn * D, roll * D);
       const sgn = turn >= 0 ? 1 : -1;
-      put(snowBack, 0.065, 0, 0.36, [[1.1, 3.6], [6.6, 7.15]], 0.4, v, pre, x, z);
-      put(snowHead, 0.05, sgn * 0.34, 0.43, [[1.7, 3.6], [6.3, 7.15]], 0.3, v, pre, x, z);
-      put(snowTail, 0.04, -sgn * 0.38, 0.34, [[2.3, 3.6], [6.9, 7.15]], 0.4, v, pre, x, z);
+      put(snowBack, 0.065, 0, 0.36, [[1.1, 3.6], [5.8, 7.15]], 0.4, v, pre, x, z);
+      put(snowHead, 0.05, sgn * 0.34, 0.43, [[1.7, 3.6], [5.8, 7.15]], 0.3, v, pre, x, z);
+      put(snowTail, 0.04, -sgn * 0.38, 0.34, [[2.3, 3.6], [6.2, 7.15]], 0.4, v, pre, x, z);
       for (const { g, win } of rings) {
         g.visible = !pre && v >= win[0] && v <= win[1];
         if (g.visible) g.scale.setScalar(0.3 + 0.7 * ((v - win[0]) / (win[1] - win[0])));
