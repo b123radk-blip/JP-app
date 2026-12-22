@@ -261,3 +261,4 @@ ERROR: the comparison gave no valid completed JSON (exit 0)
 | 2026-12-22 00:34 | 194-plan-busy | glimmer-basalt | PLANNED, build 194b-busy-build queued | - | 2 | 22.7 | 0 |
 | 2026-12-22 01:17 | 192b-soap-build | glimmer-basalt-mix | NOT DONE | 19/20 | 4 | 41.7 | 0 |
 | 2026-12-22 01:20 | 193b-light-weight-build-obj-light-parcel | glimmer-basalt-mix | OBJECT DONE | - | 2 | 2.3 | 0 |
+| 2026-12-22 01:30 | 193b-light-weight-build | glimmer-basalt-mix | NOT DONE | 27/28 | 4 | 10.2 | 0 |

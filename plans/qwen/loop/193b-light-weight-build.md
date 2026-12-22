@@ -141,3 +141,4 @@ Watcher's checks: npm test passed; ## Goals: 27 of 28 PASS
   FAIL picture question: reads as a heavy iron weight: asked "What is on the ground in front of her?" with the word hidden, the model said "a heavy iron weight" (A black dome-shaped object with a top handle sits on the ground at her side, resembling a heavy iron weight.); then "a small parcel" (A white wrapped box with a red ribbon lies on the ground in front of her.); wanted "a heavy iron weight" (look at .cache/qwen-check/193b-light-weight-build/probe/probe-1.png: make the heavy iron weight unmistakable from the learner's seat: its outline, its size, what it does, then run probe again)
   PASS picture question: reads as heavy then light: answered "She lifts a light parcel and jumps" all 2 times, choices shuffled (.cache/qwen-check/193b-light-weight-build/probe/probe-2.png)
 ```
+## Outcome: NOT DONE: 4 Qwen rounds used (10.2 min, 1 local review call)
