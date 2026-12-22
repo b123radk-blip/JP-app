@@ -1,25 +1,23 @@
 # Done: place-ring
 
 Built in `src/effects/pieces/objects/place-ring.js` only. One merged mesh (1 draw call, 432 triangles):
-a gold disc 0.34u across and 0.03u tall (bright gold #ffd75e top 0.02u over a darker bronze
-base band 0.01u, so the side reads in bands while the top stays pure gold all the way round),
-with a warm-brown mat disc (0.26u across, bottom at 0.001u, top at 0.035u) set in the middle,
-0.005u proud of the gold. Whole object 0.34 x 0.035 x 0.34 u.
+a gold disc 0.34u across (bright gold #ffd75e band 0.009u over a darker bronze base 0.008u, top at
+0.017u) with a dark-brown mat disc (0.29u across, top at 0.035u, bottom at 0.001u) set in the middle,
+0.018u proud of the gold. Whole object 0.34 x 0.035 x 0.34 u.
 
-Fix for the watcher's colour FAIL (was 1 colour over 1.5%, second 0%): the seat camera is
-almost level with the disc, so the inset was hidden behind the gold rim and the gold side
-was one tone. Widened the brown disc 0.23 -> 0.26u and raised it to its spec-max top of
-0.035u so its top clears the rim, and split the gold side into bright gold over a darker
-bronze band. First attempt kept the brown bottom coplanar with the gold's (y=0), giving a
-brown z-fighting star on the underside; raised it to 0.001u, top unchanged.
+Fix for the watcher's picture-question FAIL (seat view read as "a thin blurry yellow oval"):
+the brown inset was only 0.005u proud of the gold rim, so from the low seat camera it hid behind
+the rim and showed as a 1-2px sliver. Lowered the gold top to 0.017u and kept the brown top at
+its spec-max 0.035u, widened the brown disc 0.26 -> 0.29u and darkened it (#8a5a33 -> #6e4018),
+so from the seat a dark brown band now spans most of the width above the gold disc, and from
+above it is a gold ring round a brown disc. The gold ring is 0.025u wide radially from above.
 
 Last check (`node scripts/object-verify.mjs "plans/qwen/queue/205b-everyone-build-obj-place-ring.md"`):
 all PASS — length 0.34u, height 0.035u, depth 0.34u, rests on y=0, centred, own place/turn
-zero, 1 draw call (max 2), 432 triangles. Colours as the card shows it: #cc9933 58.4%,
-#ffcc66 39.3%, #996633 2.3% (3 colours over 1.5%, second 39.3%). Pictures in
-`.cache/object/place-ring/views.png`: from above a clear gold ring round a brown disc;
-from the seat a thin gold disc with a bronze base and a dark brown line along the top edge
-(the brown top is mostly hidden behind the rim at seat level, as the flat 0.035u spec implies).
+zero, 1 draw call (max 2), 432 triangles. Colours as the card shows it: #996633 54.9%,
+#663300 26.7%, #ffcc66 18.4% (3 colours over 1.5%, second 26.7%). Pictures in
+`.cache/object/place-ring/views.png`: from the seat / three-quarter / side / back a gold disc
+with a clear dark-brown band on top; from above a gold ring round a brown disc.
 
-Still looks wrong: nothing. The brown inset reads strongly from above/three-quarter and
-only as a sliver from the low seat — inherent to a 0.035u-flat ring, as specified.
+Still looks wrong: nothing. The gold ring from above is a thin border (0.025u) because the
+brown inset is wide enough to show from the low seat — the trade-off the seat view forces.
