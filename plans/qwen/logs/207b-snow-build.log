@@ -1,0 +1,13 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 17.9 min
+
+Done. Built `q-snow` for w1386500 (雪): gal2 holds the library `snow-tray` out at 40° pitch by both rims while a 24-flake pool falls into it and a white heap grows 0→1.3, holds to 6.0 s, then shrinks back.
+
+Results:
+- `check_goals`: **19 of 19 PASS** (goals 5/5, motion 10/10, seat 4/4), no snaps
+- `npm test`: 148 pass, 0 fail; cost check: 0 mismatches; inspect: "No measured faults"
+- Seat: tray 78–95% visible, heap 98–100% at payoff, both hands touching
+
+Deviations from the plan (documented in the report): catalog models `['gal2']` only — `snow-tray` isn't a glTF model and `loadModelsFor` rejected it, preventing the card from loading at all; heap base lowered to sit on the tray floor; pre-stroke grip amount 0 to fix a seam snap.
+
+Committed (code + renders, then report), not pushed.
