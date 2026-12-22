@@ -64,3 +64,53 @@ and read "mail1 is hidden at t+1.3". `userData.flies` starts at the same moment,
   goals (what she holds, what the child does, the tower growing) are for the watcher now that every measured goal
   passes.
 - The letters bundle reads as paper (red band, five edges) at 1.15 scale from the seat.
+## Round 2
+
+**What the watcher found:** 31 of 32 goals PASS; the one FAIL was the probe "what she holds reads as letters" —
+both attempts called the bundle "a low-resolution blob / a small pale flat slab at chest height with no
+distinguishing detail" (`.cache/qwen-check/200b-busy-build/probe/probe-1.png`), with the instruction to make the
+bundle unmistakable from the seat: its outline, its size, what it does.
+
+**What I changed** (one number in `src/effects/vignettes/q-busy.js`): the `letters` scale from 1.15 to **1.45**.
+The bundle is a library object I may not redraw, so size was the only lever: at 1.15 it showed 20/239 pixels
+(8.37%), a featureless pale slab; at 1.45 it shows 33/239 pixels (13.81%, the `big` minimum is 8) and the probe
+model reads "a bundle of letters" — its red band and paper edges now survive the seat's resolution. The tilt stays
+at the plan's 35°: I tried 45° first (it made probe 1 pass but turned the tilted stack into "an open book with a
+red spine" for probe 2, t+1.15), and 35° at 1.3 also failed both probes ("a bar of soap", "giving a flower").
+Scale 1.45 at the plan's 35° tilt is the configuration where all three probes pass.
+
+**Probe runs on the final code** (`node scripts/probe.mjs w1519290 --goals plans/qwen/qplans/200-busy/goals.json --model basalt`, twice in a row, choices shuffled):
+- 3 of 3 PASS both times: "what she holds reads as letters" answered "a bundle of letters" all 2 times;
+  "what the child does" answered "pulling at the woman's arm" all 2 times; "the tower of letters grows" answered
+  "a pile of letters grows at her feet" all 2 times.
+
+**Cost of the change, measured honestly:** the bigger bundle stands a little more in front of the child. The goal
+"the learner sees the child" now passes at its exact minimum: 75% at t+6.5 (needs ≥ 75), and the whole-loop fault
+scan lists the same fault the round-1 baseline already had (guy2 partly behind the letters — he stands at the
+bundle's edge watching the tower, which is the staging): 75% visible at t+6.5 (15% behind props/labels, 10% behind
+the letters) vs 79% at 1.15. Every other goal keeps its margin. No other number moved; the touches goals still pass
+(his hand touching at tug 1, her palm touching all loop).
+
+**Final checks on the committed code** (real lines):
+- `node --check`: silent. `npm test`: ends "recipe check ok", 0 pairs ≥ 0.72.
+- `node scripts/check-piece-costs.mjs vignette "^q-busy$"`: `757 recipes, 0 cost mismatches`.
+- `check_goals` (goals `plans/qwen/qplans/200-busy/goals.json`, loop 8): `All checks: 29 of 29 PASS` —
+  goals 8/8, motion 17/17, seat 4/4, code check `0 errors, 0 warnings`. Snaps: none.
+- `inspect --loop 8 --goals`: `## Goals: 8 of 8 PASS`; whole loop lists only the guy2-behind-the-letters fault above.
+- orbit + inspect sheets re-rendered to `plans/qwen/renders/200b-busy-build(.jpg)`; from the six views the bundle
+  reads as a strapped stack of paper in her arm, the child beside it, the tower at her feet.
+
+**Goals lines of the last inspect run** (t 1.15, 2, 6):
+
+```
+## Goals: 8 of 8 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the bundle of letters shows big: 17 moments, minimum at t+1: shows 13.81% as big as the kanji (needs ≥ 8) [33/239 pixels]
+  PASS the bundle's top face shows: 17 moments, e.g. t+0: its top is turned 25° toward you (needs ≥ 20)
+  PASS nothing passes through the woman: 17 moments, e.g. t+0: nothing passes into it
+  PASS nothing passes through the child: 17 moments, e.g. t+0: nothing passes into it
+  PASS the learner sees the woman: 17 moments, minimum at t+0: 95% visible (needs ≥ 75)
+  PASS the learner sees the child: 17 moments, minimum at t+6.5: 75% visible (needs ≥ 75)
+  PASS the learner sees the kanji: 17 moments, minimum at t+0: 100% visible (needs ≥ 95)
+  PASS the learner sees the letters: 17 moments, minimum at t+1: 80% visible (needs ≥ 60)
+```
