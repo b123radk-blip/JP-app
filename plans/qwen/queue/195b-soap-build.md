@@ -109,3 +109,7 @@ Skills: hold-a-prop, pose-a-person, animate-beats, read-from-the-seat
 ## Commit
 
 `石鹸: woman rubs a pink bar until foam and bubbles pop up (plan 195)`, then the report as the README says.
+
+## Notes from the soap-bar check
+
+- "has what a real one doesn't: thin darker-pink flat plate underneath, slightly wider than the body" is not right on it yet: don't build the action on that part.
