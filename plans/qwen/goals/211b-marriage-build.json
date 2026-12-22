@@ -1,0 +1,165 @@
+[
+ {
+  "goal": "the man shows",
+  "visible": "suitMan",
+  "min": 80
+ },
+ {
+  "goal": "the woman shows",
+  "visible": "suitWoman",
+  "min": 80
+ },
+ {
+  "goal": "the kanji stays clear",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "his ring shows big",
+  "big": "ringA",
+  "min": 8
+ },
+ {
+  "goal": "her ring shows big",
+  "big": "ringB",
+  "min": 8
+ },
+ {
+  "goal": "the learner sees his ring",
+  "sees": "ringA",
+  "min": 60
+ },
+ {
+  "goal": "the learner sees her ring",
+  "sees": "ringB",
+  "min": 60
+ },
+ {
+  "goal": "nothing through the man",
+  "clear": "suitMan"
+ },
+ {
+  "goal": "nothing through the woman",
+  "clear": "suitWoman"
+ },
+ {
+  "goal": "his hand holds his ring",
+  "point": "suitMan left hand",
+  "near": "ringA",
+  "within": 0.2,
+  "t": [
+   0.4,
+   7.6
+  ]
+ },
+ {
+  "goal": "her hand holds her ring",
+  "point": "suitWoman right hand",
+  "near": "ringB",
+  "within": 0.2,
+  "t": [
+   0.4,
+   7.6
+  ]
+ },
+ {
+  "goal": "his ring comes to the middle",
+  "moves": "ringA",
+  "dir": "right",
+  "min": 0.1,
+  "t": [
+   1.5,
+   3.2
+  ]
+ },
+ {
+  "goal": "her ring comes to the middle",
+  "moves": "ringB",
+  "dir": "left",
+  "min": 0.08,
+  "t": [
+   1.5,
+   3.2
+  ]
+ },
+ {
+  "goal": "her ring tilts to link",
+  "turns": "ringB",
+  "min": 50,
+  "t": [
+   3.2,
+   4
+  ]
+ },
+ {
+  "goal": "the rings hang linked, side by side",
+  "offset": "ringB",
+  "from": "ringA",
+  "x": [
+   0.24,
+   0.28
+  ],
+  "y": [
+   -0.04,
+   0.04
+  ],
+  "z": [
+   -0.02,
+   0.02
+  ],
+  "t": [
+   4.4,
+   6.4
+  ]
+ },
+ {
+  "goal": "he looks at her at the payoff",
+  "looks": "suitMan",
+  "at": "suitWoman",
+  "t": [
+   4.5,
+   6
+  ],
+  "max": 30
+ },
+ {
+  "goal": "she looks at him at the payoff",
+  "looks": "suitWoman",
+  "at": "suitMan",
+  "t": [
+   4.5,
+   6
+  ],
+  "max": 30
+ },
+ {
+  "goal": "they hold two linked rings",
+  "probe": "What are the two people holding up between them?",
+  "choices": [
+   "two large gold rings, linked together",
+   "two balloons",
+   "a pair of shoes",
+   "a bouquet of flowers"
+  ],
+  "answer": "two large gold rings, linked together",
+  "t": 5,
+  "blockout": false
+ },
+ {
+  "goal": "they step closer and link",
+  "probe": "What changes from picture 1 to picture 3?",
+  "choices": [
+   "the two people step closer and their rings link together",
+   "the people run away from each other",
+   "one person sits down",
+   "the rings turn into stars"
+  ],
+  "answer": "the two people step closer and their rings link together",
+  "t": [
+   1,
+   3.5,
+   5.5
+  ],
+  "blockout": false
+ }
+]
