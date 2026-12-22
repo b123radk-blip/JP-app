@@ -1,0 +1,30 @@
+[
+ {
+  "goal": "reads as a box",
+  "probe": "What is this object?",
+  "choices": [
+   "an open empty box",
+   "a book",
+   "a shoe",
+   "a loaf of bread",
+   "a hat"
+  ],
+  "answer": "an open empty box",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "it is open and empty",
+  "probe": "Can you see into an open, empty box with no lid?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.85
+ }
+]
