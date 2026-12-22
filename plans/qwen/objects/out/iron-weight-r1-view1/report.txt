@@ -1,0 +1,5 @@
+## Picture questions: 3 of 3 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as an iron weight: answered "a kettlebell weight" all 2 times, choices shuffled (plans/qwen/objects/out/iron-weight-r1-view1/probe-1.png)
+  PASS handle shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/iron-weight-r1-view1/probe-2.png)
+  PASS base is flat and round: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/iron-weight-r1-view1/probe-3.png)

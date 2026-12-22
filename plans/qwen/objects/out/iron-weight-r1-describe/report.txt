@@ -1,0 +1,9 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "grey bell-shaped weight with black handle on black disc")
+  seen: grey bell/egg-shaped smooth body, widest at bottom tapering to pointed top, centred on base, bright highlight on left-front
+  seen: thick black inverted-U handle rising from top of body with two legs and horizontal top bar
+  seen: flat wide black cylindrical disc base underneath grey body, wider than body
+  seen: solid flat blue background filling each panel
+  odd: handle looks like a kettle handle but body tapers to a point like a bell or egg
+  odd: body sits directly on disc with no stem or neck
+  odd: body is plain smooth grey with no markings or details
+  FAIL looks like something else: bell body is grey, not black iron as specified

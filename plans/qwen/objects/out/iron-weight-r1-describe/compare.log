@@ -1,0 +1,5 @@
+- missing: []
+- extra: []
+- wrong: ["bell body is grey, not black iron as specified"]
+
+{"missing": [], "extra": [], "wrong": ["bell body is grey, not black iron as specified"]}
