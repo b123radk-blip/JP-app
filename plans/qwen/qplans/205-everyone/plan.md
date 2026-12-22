@@ -1,0 +1,8 @@
+## Ideas
+1. A boy stands alone beside a large tree while a loose ring of people waits around its trunk with one wide gap left open beside him. People arrive from different sides and shuffle into the ring, turning to face the tree, until the gap is the only empty place left. A woman hurries around the trunk, steps into the gap, and the last thing seen is an unbroken ring of people around the tree with no gap remaining. Scores: instant 3, story 3, life 2, new 2, sense 3 = 13
+2. [no person] A single bird calls from a bare branch while other birds are still spread out across several nearby trees. Birds fly in one by one and settle along the branch, shuffling nearer to their neighbours, until the branch is thick with birds and only a short bare stretch remains near the end. The last bird lands on that stretch, tucks its head down, and the last thing seen is a branch crowded with birds from one end to the other with no bare perch left. Scores: instant 1, story 2, life 3, new 3, sense 3 = 12
+3. A photographer sets a camera on a low tripod while a loose cluster of people gathers behind a fence, one place at the front of the cluster left empty. People shift and joke among themselves, then turn toward the camera one by one as the photographer counts down, until only the empty front place is left. A last man hurries in, steps into that front place, waves, and the last thing seen is the cluster turned toward the camera as the flash fires, with no empty place in front. Scores: instant 2, story 2, life 3, new 1, sense 3 = 11
+
+**Pick: idea 3**
+
+Settled: idea 3 (tested on a fresh model before the plan)
