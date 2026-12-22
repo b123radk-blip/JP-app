@@ -86,6 +86,6 @@ export const QW = {
   'q-marriage': VM(1, '(a stub until it is built from its plan 204; the builder writes the real line)', []),
   'q-everyone': VM(1, '(a stub until it is built from its plan 205; the builder writes the real line)', []),
   'q-face': VM(1, '(a stub until it is built from its plan 206; the builder writes the real line)', []),
-  'q-snow': VM(1, '(a stub until it is built from its plan 207; the builder writes the real line)', []),
+  'q-snow': VM(pdc('gal2') + 3, '雪 (gal2): a girl holds a shallow tray out flat with both hands and white flakes fall into it, heaping up in the tray until it is full, then the snow shrinks back', ['gal2']),
   'q-door-to': VM(1, '(a stub until it is built from its plan 208; the builder writes the real line)', []),
 };
