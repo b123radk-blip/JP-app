@@ -1,0 +1,9 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.6 min
+
+Done — committed (`ca0c12b1`), not pushed.
+
+- **Object**: `src/effects/pieces/objects/panel-door.js` — one merged mesh: warm-brown 0.54×1.02×0.05u slab (origin at left hinge edge, extending +x), four raised panels (upper pair lighter, lower pair darker), gold 0.03u knob on a stem at x 0.48/y 0.55, three dark hinge barrels on the left edge only.
+- **Final check**: 9 of 10 PASS — length/height/depth, rests on y=0, 1 draw call, 1952 tris, 4 colours showing. The only FAIL is the generic centring check (middle x 0.255u), which directly contradicts the task's hinge-edge origin — kept per spec, noted in the report.
+- **Views** all read as a door; the knob is just a gold dot from the front (its specified size vs. the 1.02u leaf) — flagged in the report.
+- Report at `plans/qwen/done/215b-door-build-obj-panel-door.md`.
