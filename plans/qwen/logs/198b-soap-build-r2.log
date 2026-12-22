@@ -1,0 +1,16 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.9 min
+
+Done. Round 2 summary:
+
+**Changed (reviewer F1, exactly as instructed):** `src/effects/vignettes/q-soap.js` — the flinch head beat's sign flipped: `who.turn('Head', -0.19 * inOut(v, 5.5, 0.4, 5.9, 0.4))`. Timings and 0.19 rad kept. Measured: eyes y now rises 0.54 → 0.55 → 0.56 across t+5.45–5.95 (was falling 0.54 → 0.52 → 0.51), back to 0.53 by 6.3 — the head lifts as the bubble pops.
+
+**Checks:**
+- `node --check`: clean; `npm test`: `recipe check ok`, 0 pairs ≥ 0.72; cost check: `0 cost mismatches`
+- `motion --goals`: Snaps `none`, Motion goals 11/11 PASS
+- `check_goals` (loop 8): **21 of 21 PASS** — all 7 goals PASS, seat goals 3/3, code check 0 errors, "she watches the lather" reads 12° off soap (limit 30)
+- orbit rendered to `plans/qwen/renders/198b-soap-build.jpg`; full inspect with `--goals` run at the end
+
+**One honest finding:** the full inspect (which I ran at t+5.7 explicitly) shows `nothing passes through the girl` FAIL at t+5.7 — 14 FistR skin points graze the soap's top-back corner. I verified this is **pre-existing, not from the sign flip**: with the old +0.19 sign the identical fault appears, and the head pitch moves no hand point. It comes from the plan's straight REST (0.438, 0.36, 0.04) → FLINCH (0.363, 0.60, 0.12) line passing the bar's corner; the reviewer said flip the sign only, so I documented it in the report for Opus instead of restaging.
+
+**Commits** (on `claude/project-thread-qtx77d`, not pushed): `Qwen: 198b-soap-build round 2` (code + renders) and `Qwen report: 198b-soap-build round 2` (## Round 2 section appended with the real Goals lines). Tree is clean.
