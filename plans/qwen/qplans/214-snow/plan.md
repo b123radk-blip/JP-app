@@ -38,8 +38,8 @@ Verb: none
 |---|---|---|
 | the dog | `shiba` model, height 0.5u | feet on the ground (y 0), z 0.05, trotting along x (see Timing) |
 | snow on its back | `snowBack` (white ball, r 0.065u) | on its back, y 0.36, tracking the dog's x (see Timing) |
-| snow on its head | `snowHead` (white ball, r 0.05u) | on top of its head, y 0.46, tracking the dog's x |
-| snow on its tail | `snowTail` (white ball, r 0.045u) | at its tail tip, y 0.34, tracking the dog's x |
+| snow on its head | `snowHead` (white ball, r 0.05u) | on the forehead, ahead of the ears, bottom y 0.45, tracking the dog's x |
+| snow on its tail | `snowTail` (white ball, r 0.04u) | at its tail tip, bottom y 0.34, tracking the dog's x; `flies` |
 | the shake rings | `snowRingSmall` (r 0.20), `snowRingMid` (r 0.32), `snowRingLarge` (r 0.44): 12 white spheres each, r 0.03u, in a flat ring in the xy plane | centred on the dog at (0.95, 0.30, 0.28) during the shake only |
 | the falling flakes | `flake0` to `flake7` (white balls, r 0.022-0.032u) | fall from y 1.35 to y 0.04 at their own x and z, on staggered cycles (see Timing) |
 
@@ -52,9 +52,11 @@ The dog's keys (t, x, y, z, turn in degrees, pitch, roll; turn 90 faces +x, -90 
 - 0.0 to 0.3: `Idle` at x 0.25 (the loop opens on Idle, as it closes). 0.3 to 2.0: `Walk`, trotting from x 0.25
   to x 0.95 (turn 90). Flakes fall all loop.
 - 1.1 to 3.6: `snowBack` grows in on the dog (hidden before 1.1); `snowHead` from 1.7; `snowTail` from 2.3.
-  The patches sit on the dog's surface, never sunk into it, and track its x every frame (back: dog x, y 0.36,
-  z 0.05; head: dog x + 0.27 while facing +x, dog x - 0.27 while facing -x, y 0.46, z 0.05; tail: dog x - 0.38
-  while facing +x, dog x + 0.38 while facing -x, y 0.34, z 0.05).
+  The patches sit on the dog's surface, never sunk into it, and track its x every frame (back: dog x, bottom y 0.36,
+  z 0.05; head: dog x + 0.34 while facing +x, dog x - 0.34 while facing -x, bottom y 0.45, z 0.05, on the forehead
+  ahead of the ears, so no ear skin is inside it and it touches the forehead; tail: dog x - 0.38 while facing +x, dog x + 0.38 while facing -x
+  (0.63 at t+7.2, while it trots back facing -x), bottom y 0.34, z 0.05, clear of the tail fur). `snowTail` is
+  `flies` (it rides the raised tail tip in the air).
 - 2.0 to 3.6: `Idle`, standing still at x 0.95 while the white builds up.
 - 3.6 to 5.0: the shake. `Idle` clip, roll alternates 0 to -12 to +12 degrees every 0.2 s (keys at 3.8, 4.0, 4.2,
   4.4, 4.6, 4.8), back to 0 at 5.0. The snow patches hide at 3.6 (they are shaken off). The rings show in
@@ -81,8 +83,8 @@ radii and stagger above are what the layout checks.
 - Snow patches: white spheres (`G.sphere(r * u)`, colour 0xffffff) named with `snowBack.name = 'snowBack'`,
   `snowHead.name = 'snowHead'`, `snowTail.name = 'snowTail'`. Place them from the dog's current x every frame
   (offsets in Timing), scale them 0 to 1 over 0.4 s as they appear and back to 0 over 0.15 s as they hide, and
-  set `visible = false` while hidden. They sit on the surface: do not let them sink into the body. During the
-  shake they are hidden.
+  set `visible = false` while hidden. They sit on the surface: do not let them sink into the body (head patch
+  on the forehead ahead of the ears, bottom y 0.45; tail patch `userData.flies = true`). During the shake they are hidden.
 - Rings: build each as a Group of 12 white spheres (r 0.03u) at angles i/12 * 2π on a circle of its radius in the
   xy plane, named with `snowRingSmall.name = 'snowRingSmall'`, `snowRingMid.name = 'snowRingMid'`,
   `snowRingLarge.name = 'snowRingLarge'`, `userData.flies = true` on the group and every sphere. Centre
@@ -103,8 +105,9 @@ within the loop and comes back to upright.
 
 - big: snowBack and snowHead are small patches on the dog (min 3 and 2, not 8); the shiba itself carries the big goal (min 15).
 - flies: flakes and rings are in the air on purpose (falling snow, shaken-off snow).
-- passes-into: the snow patches sit ON the dog (back, head top, tail tip), so skin points inside a patch are the patch resting on the fur, not a body through a prop; the built scene must keep each patch on the surface and never sunk into the body.
-- floats: snowTail rides the tail tip in the air while the dog waits; it is attached to the dog, not a free prop.
+- passes-into: no patch is sunk into the dog: the head patch sits on the forehead ahead of the ears (offset ±0.34, bottom y 0.45) and touches the forehead; the back patch (bottom y 0.36) clears the back; the tail patch (offset ±0.38) clears the tail fur. plan-check reports no PASSES INTO, FLOATS ABOVE or FITS BADLY for any patch.
+- floats / flies: `snowTail` is `flies: true` in the layout (and `userData.flies = true` built) because it rides the raised tail tip in the air, bottom y 0.34; the flakes and rings are `flies` too. It is attached to the dog, not a free prop.
+- flies: snowTail's box overlaps snowBack's at t+5.4 only while both are hidden (snowBack hidden 3.6-6.6, snowTail hidden 3.6-6.9); they never show together, and plan-check reports no PASSES INTO between them.
 
 ## Commit
 
