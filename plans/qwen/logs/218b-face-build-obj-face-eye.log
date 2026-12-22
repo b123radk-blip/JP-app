@@ -1,0 +1,9 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.2 min
+
+Done — `face-eye` built, verified, and committed (not pushed).
+
+- **Object:** white flattened sphere (0.17u across) + dark pupil sphere (#1a1a22) protruding 0.045u past the white front, plus a small pale glint — 2 draw calls, resting on y = 0.
+- **Check:** `VERIFY COMPLETE: geometry passed` — length/height 0.17u, depth 0.088u, 2 draw calls, 3 colours showing. One geometry-only fix was needed: interpreting 0.09u as the overall depth (white 0.045u + pupil protrusion).
+- **Views:** card view reads clearly as an eye; side shows the pupil sticking out; back is a plain white dome as specified.
+- Report: `plans/qwen/done/218b-face-build-obj-face-eye.md`.

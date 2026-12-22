@@ -1,0 +1,9 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "flat white oval with black pupil")
+  seen: main body: smooth glossy off-white oval disc, centred, thin from the side
+  seen: black patch: small near-circular black pupil, centre-right of front face, protruding slightly
+  seen: highlight: small glossy white oval spot on upper-left edge of black patch
+  seen: back: plain smooth white oval, unmarked
+  odd: object is very flat, like a disc rather than a sphere
+  odd: black pupil is off-centre and protrudes slightly
+  odd: back has no features at all
+  FAIL looks like something else: pupil is off-centre (centre-right) instead of centred in the middle of the white front

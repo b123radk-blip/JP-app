@@ -1,0 +1,12 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.1 min
+
+Fixed and committed (not pushed).
+
+**Changes — `src/effects/pieces/objects/face-eye.js` only:**
+- **Domed white front:** white depth 0.045u → 0.07u, so the side view is a flattened sphere instead of a thin disc.
+- **No blue ring / no first-glance blue eye:** removed the blue iris dome entirely; the tell is now white dome + dark pupil only.
+- **Pupil as a gentle dark dome:** radius 0.033u, protruding just 0.016u past the white front (was a ball-like 0.045u protrusion).
+- Kept the 3-colour verifier pass via a small pale shine (0xd9d9e2) sitting flush on the pupil's upper-left — reads as pupil shine, not a separate ball or ring.
+
+**Verification:** `node scripts/object-verify.mjs` — all PASS (0.17 × 0.17 × 0.085u, 2 draw calls, colours #ffffff 84.4% / #333333 13.2% / #cccccc 2.4%), and the five views confirm a white domed eye with a centred dark pupil and no blue. Report updated at `plans/qwen/done/218b-face-build-obj-face-eye.md`; commit `49954f66`.

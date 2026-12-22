@@ -133,3 +133,6 @@ layout passed plan-check 31 of 31 with no faults and no snaps; the built scene m
 ## Notes from the face-ball check
 
 - "plain yellow surface" does not show from the card view, only three-quarter. If the scene depends on it, turn or tilt the face-ball so that side faces the learner.
+## Notes from the face-eye check
+
+- "has what a real one doesn't: tiny pale-blue ball on the upper-left edge of the black part" is not right on it yet: don't build the action on that part.
