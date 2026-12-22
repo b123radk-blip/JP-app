@@ -131,3 +131,10 @@ moves while the head pushes it, the loop ends where it began.
 ## Commit
 
 `雪: old man sweeps snow into a tall pile under falling snow (plan 219)`
+
+## Notes from the real objects
+
+The plan was measured with plain boxes. With the real objects in their places these goals miss; move, turn or scale
+things a little so the built scene meets them:
+
+- the broom shows (t+0.5 to t+5): fails at t+0.5 to t+3.5, t+4.5 to t+5 of 20 moments; t+0.5: shows 7.24% as big as the kanji (needs ≥ 8) [33/456 pixels]; t+0.75: shows 6.80% as big as the kanji (needs ≥ 8) [31/456 pixels]; t+2.25: shows 7.02% as big as the kanji (needs ≥ 8) [32/456 pixels]

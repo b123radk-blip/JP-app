@@ -1,0 +1,9 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 5.7 min
+
+Done. Committed (not pushed):
+
+- `2aaa8199` — scene: `q-snow` built in `src/effects/vignettes/q-snow.js` + real catalog line in `src/effects/vcat-qw.js`, render included.
+- `8929aa65` — report at `plans/qwen/done/219b-snow-build.md`.
+
+Results: all 20 checks pass (`check_goals`), motion 12/12 with beats matching the plan, `npm test` clean, 0 cost mismatches. The only staging addition was the broom pulling back/forward on the three holds to satisfy the `strokes` verb goal. Two pre-existing faults remain and are documented in the report: the broom object's own red band overlapping its bristles, and the bristles brushing the pile base for one frame at t+5.2.
