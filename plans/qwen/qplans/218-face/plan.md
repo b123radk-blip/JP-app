@@ -1,0 +1,8 @@
+## Ideas
+1. A huge plain yellow ball floats in the middle, blank. One after another things fly in and stick to its front: a big round eye, a second eye, a nose, a wide red mouth, two ears at the sides. Then it blinks, smiles wider and winks at us. Staging: the ball 0.7 wide and facing us straight on, each part 0.12 or more and dark against the yellow, nothing else in the scene, no body and no person; the last two seconds are the finished, smiling, blinking round head. Scores: instant 3, story 2, life 2, new 2, sense 3 = 12
+2. A girl stands holding a big round mirror beside her at the height of her head. The mirror is empty at first; then two eyes, a nose and a mouth appear in it one by one, large, and the mirror smiles; she points at each part of her own head as it appears. Staging: the mirror 0.6 wide and turned to us, twice as big as her head, its parts bold and simple; she stands left of it, turned to us; it ends with the big smiling mirror picture and her pointing at her own nose. Scores: instant 3, story 2, life 2, new 2, sense 3 = 12
+3. A snowman's big white head sits in the middle, bare. A child walks up beside it and puts on a black eye, another black eye, an orange carrot nose and a row of black dots for a mouth, stepping back after each; at the end the head looks out at us, smiling, and turns left and right. Staging: only the head (0.65 wide) on the ground, no body, facing us; the child on the right, never in front of it; the last two seconds show nothing but the finished head and the child beside it. Scores: instant 3, story 2, life 2, new 2, sense 3 = 12
+
+**Pick: idea 1**
+
+Settled: idea 1 (tested on a fresh model before the plan)
