@@ -732,5 +732,19 @@
    0.28
   ],
   "k": 1
+ },
+ "school-gate": {
+  "what": "a school entrance gate seen from the front (+z): two dark blue square posts at the ends, a horizontal top rail joining them, a lower horizontal rail, and a small rectangular sign board on the top rail; the opening between the posts is clear",
+  "size": [
+   1.01,
+   0.9,
+   0.08
+  ],
+  "real": [
+   1.9,
+   1.7,
+   0.15
+  ],
+  "k": 1
  }
 }
