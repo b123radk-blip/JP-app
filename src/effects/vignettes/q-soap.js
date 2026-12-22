@@ -14,9 +14,9 @@ import { solidProp } from '../pieces/kit-rig.js';
 import { OBJECTS } from '../pieces/objects/index.js';
 
 const KEYS = [ // [v, y, z, pitchDeg] for the bar's bottom middle at x 0.68 (layout.json)
-  [0, 0.53, 0.40, 32], [1.4, 0.53, 0.40, 32], [1.6, 0.54, 0.36, 33], [2.0, 0.54, 0.36, 33],
-  [2.8, 0.53, 0.45, 32], [3.6, 0.54, 0.36, 33], [4.4, 0.53, 0.45, 32], [5.0, 0.53, 0.40, 32],
-  [5.2, 0.53, 0.40, 32], [5.6, 0.53, 0.45, 32], [6.2, 0.54, 0.36, 33], [6.8, 0.53, 0.40, 32], [7, 0.53, 0.40, 32],
+  [0, 0.53, 0.40, 38], [1.4, 0.53, 0.40, 38], [1.6, 0.535, 0.385, 38], [2.0, 0.535, 0.385, 38],
+  [2.8, 0.53, 0.44, 38], [3.6, 0.535, 0.385, 38], [4.4, 0.53, 0.44, 38], [5.0, 0.53, 0.40, 38],
+  [5.2, 0.53, 0.40, 38], [5.6, 0.53, 0.44, 38], [6.2, 0.535, 0.385, 38], [6.8, 0.53, 0.40, 38], [7, 0.53, 0.40, 38],
 ];
 function keyAt(v) { // piecewise smoothstep between the keys
   if (v <= KEYS[0][0]) return KEYS[0];
@@ -40,15 +40,15 @@ function soapScene(ctx, spec, stage) {
     const A = acts(ctx, t, 7), pre = A.u < 0, v = pre ? -1 : A.v, vv = pre ? 0 : v;
     const [_, by, bz, pitch] = keyAt(vv);
     gal.pose('Idle', t);
-    gal.group.position.copy(L(0.57, 0, 0.24)); gal.group.rotation.y = 0;
-    holder.position.copy(L(0.68, by, bz)); holder.rotation.x = pitch * Math.PI / 180;
+    gal.group.position.copy(L(0.57, 0, 0.27)); gal.group.rotation.y = 0;
+    holder.position.copy(L(0.67, by, bz)); holder.rotation.x = pitch * Math.PI / 180; // x 0.67: 0.66 fixes the fist but covers her to 84%
     const midLocal = holder.position.clone().add(new THREE.Vector3(0, 0.054 * u, 0));
     const mid = toWorld(midLocal);
-    gal.alive(vv, { loop: 7, look: mid, lookK: 1 });
+    gal.alive(vv, { loop: 7, look: mid, lookK: 0.5 });
     gal.turn('Head', 0.25 * inOut(vv, 4.4, 0.15, 5.0, 0.15));
-    const mkToward = (dx) => new THREE.Vector3(-dx * 0.4, 0, -1).normalize();
-    gal.grip('R', mid.clone().add(new THREE.Vector3(0.17 * u, 0, 0)), new THREE.Vector3(-1, 0, 0), 0.06 * u, 1);
-    gal.grip('L', mid.clone().add(new THREE.Vector3(-0.14 * u, 0, 0)), new THREE.Vector3(1, 0, 0), 0.04 * u, 1);
+    const th = pitch * Math.PI / 180; // palm on the lower-front point (local y 0.03, z -0.05) of each end face:
+    gal.grip('R', mid.clone().add(new THREE.Vector3(-0.048 * u, (0.03 * Math.cos(th) + 0.05 * Math.sin(th) - 0.054) * u, (0.03 * Math.sin(th) - 0.05 * Math.cos(th)) * u)), new THREE.Vector3(1, 0, 0), 0.1 * u, 1);
+    gal.grip('L', mid.clone().add(new THREE.Vector3(0.054 * u, (0.03 * Math.cos(th) + 0.05 * Math.sin(th) - 0.054) * u, (0.03 * Math.sin(th) - 0.05 * Math.cos(th)) * u)), new THREE.Vector3(-1, 0, 0), 0.1 * u, 1);
     const rise = between(vv, 4.0, 4.4) * (1 - between(vv, 5.2, 5.6));
     const amp = pre ? 0 : between(vv, 1.4, 2.0) * (1 - between(vv, 5.2, 6.2)) * (0.8 + 0.5 * rise + 0.4 * bump(vv, 4.4, 0.6));
     const c = L(0.92, 0.72 + 0.11 * rise, 0.34);
