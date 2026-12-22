@@ -124,3 +124,5 @@ picture question: ## Picture questions: 2 of 2 PASS (the word hidden; a model th
   FAIL looks like something else: pupil is off-centre (centre-right) instead of centred in the middle of the white front
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "flat white oval with black pupil")
+Watcher: kept round 1's version (the best of 3)
+## Outcome: OBJECT DONE (round 1) (went ahead, 1 part not clear, see its notes) (7.2 min, 0 Opus calls)
