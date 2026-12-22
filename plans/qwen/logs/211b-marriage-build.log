@@ -1,0 +1,12 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.8 min
+
+Built plan 211 (結婚, card w1254790, scene `q-marriage`) and committed — no push.
+
+- Scene: `src/effects/vignettes/q-marriage.js` — suitMan and suitWoman hold big gold `ring` objects out at chest height, `poseBlend` Walk toward each other (1.3–3.4 / 6.4–7.7), ringB tilts 60° to link through ringA (3.2–4.0, back 6.6–7.6), mutual eye looks, hands gripping the live bottom rim every frame.
+- Catalog: `src/effects/vcat-qw.js` — `VM(pdc('suitMan', 'suitWoman') + 2, …)` (each ring builds as 1 draw call).
+- Deviations (in the report): ringA dropped 0.165u and ringB wrapped so keyed positions are true centres (the object origin is its bottom; tilting about it shifted the linked pair's centre and failed the offset goal); grip at 0.18u below the rim instead of 0.135u (fist overlapped the torus tube); one small nod for the man during the static payoff.
+- Checks: `check_goals` 24/24 PASS (goals 10/10, motion 12/12, seat 2/2, snaps none), `npm test` OK, `check-piece-costs` 0 mismatches, motion timeline matches the plan's beats, seat shows both people and rings fully, orbit render inspected.
+- Only remaining flag: ringB's inner mesh listed as FLOATS ABOVE the ground — it's held in the woman's hand at chest height, as intended (noted in the report).
+
+Commits: `57b50a09` (scene + catalog + render) and `fcc69cda` (report in `plans/qwen/done/211b-marriage-build.md`).
