@@ -1,0 +1,48 @@
+[
+  {
+    "name": "school-gate",
+    "library": false,
+    "role": "the school gate the boy walks through alone, before the bell rings",
+    "what": "a school entrance gate seen from the front (+z): two dark blue square posts at the ends, a horizontal top rail joining them, a lower horizontal rail, and a small rectangular sign board on the top rail; the opening between the posts is clear",
+    "real": [1.9, 1.7, 0.15],
+    "size": [1.01, 0.9, 0.08],
+    "budget": 3,
+    "yaw": 0,
+    "tell": "two tall posts joined by a top rail with a clear opening between them, seen from the front",
+    "mustHave": [
+      "two square dark blue posts at the left and right ends, taller than the rails",
+      "one horizontal top rail joining the tops of the two posts",
+      "a horizontal box slab rail 0.9 of the width and 0.06 high joining the posts at 0.33 of the height",
+      "a light box slab sign board 0.3 of the width and 0.18 of the height centred on the top rail, front facing +z",
+      "a clear empty opening 0.7 wide and 0.8 high between the posts below the top rail"
+    ],
+    "details": ["the posts have flat square box caps 0.06 thick on top", "the sign board is a plain light slab with 3 thin dark box bars across its front"],
+    "probes": [
+      { "goal": "reads as a gate", "probe": "What is this?", "choices": ["a gate", "a fence", "a bridge", "a shelf"], "answer": "a gate" },
+      { "goal": "opening shows", "probe": "Is there a clear opening between the two posts?", "choices": ["yes", "no"], "answer": "yes", "kind": "tell" },
+      { "goal": "sign shows", "probe": "Is there a small board on the top rail?", "choices": ["yes", "no"], "answer": "yes", "kind": "detail" }
+    ]
+  },
+  {
+    "name": "school-bag",
+    "library": false,
+    "role": "the school bag the boy carries in his left hand through the gate",
+    "what": "a child's school satchel bag seen from the front (+z): a tall rectangular blue body, a darker flap across the top, and a small front pocket; length along x, front toward +z",
+    "real": [0.34, 0.42, 0.14],
+    "size": [0.18, 0.22, 0.07],
+    "budget": 3,
+    "yaw": 0,
+    "tell": "a tall blue rectangular bag with a darker flap across its top",
+    "mustHave": [
+      "a tall rectangular blue box body 0.18 wide and 0.22 high, taller than it is wide",
+      "a darker blue box flap 0.18 wide and 0.06 high across the top third of the front",
+      "a smaller lighter box pocket 0.1 wide and 0.08 high centred on the lower front",
+      "flat box sides 0.07 deep, with 0 wheels and 0 handles on top"
+    ],
+    "details": ["the front pocket is centred on the lower front face"],
+    "probes": [
+      { "goal": "reads as a school bag", "probe": "What is this?", "choices": ["a school bag", "a lunch box", "a book", "a lunchbox on wheels"], "answer": "a school bag" },
+      { "goal": "flap shows", "probe": "Does a darker flap cover the top of the front?", "choices": ["yes", "no"], "answer": "yes", "kind": "tell" }
+    ]
+  }
+]
