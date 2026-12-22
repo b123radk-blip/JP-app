@@ -49,7 +49,7 @@ function soapScene(ctx, spec, stage) {
       who.group.position.copy(L(0.6, 0, 0.107)); who.group.rotation.y = 0;   // facing the learner
       const look = W(0.458, 0.385, 0.17);                      // world point: the group is placed by the app, not here
       who.alive(v, { loop, seed: 3, look, lookK: inOut(v, 4.4, 0.4, 6.4, 0.4) });   // she watches the lather from 4.4 to 6.8
-      who.turn('Head', 0.19 * inOut(v, 5.5, 0.4, 5.9, 0.4));                 // the head lifts with the flinch, back to 0 by 6.3
+      who.turn('Head', -0.19 * inOut(v, 5.5, 0.4, 5.9, 0.4));                // the head lifts with the flinch (negative pitch lifts), back to 0 by 6.3
       // the left hand holds the bar at hip height the whole loop: the palm against its side face, the bar never inside the fist
       who.grip('L', W(HOLD[0], HOLD[1], HOLD[2]), new THREE.Vector3(-1, 0, 0), 0.012 * u, 1);
       soap.position.copy(L(0.458, 0.3, 0.17));                 // the bar does not move this loop: one place, hip height
