@@ -659,5 +659,19 @@
    0.03
   ],
   "k": 1
+ },
+ "lightbox": {
+  "what": "an open empty cardboard box (a carton) seen three-quarter from the front (+z): four upright light-brown walls with no lid, the inside floor a little darker, its open top facing up (+y)",
+  "size": [
+   0.127,
+   0.106,
+   0.127
+  ],
+  "real": [
+   0.24,
+   0.2,
+   0.24
+  ],
+  "k": 1
  }
 }
