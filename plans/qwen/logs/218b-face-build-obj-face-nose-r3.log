@@ -1,0 +1,9 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.8 min
+
+Fixed and committed (not pushed): `7504dda2`.
+
+- **Change** (`src/effects/pieces/objects/face-nose.js` only): removed the tan cap and both dark nostril ovals. The object is now a single ellipsoid with a smooth top-to-bottom shading gradient between browns a few steps from #3a2418 — no visible parts or seams. A hard-band version showed a dark maroon stripe, so I switched to per-vertex gradient shading.
+- **Verify**: all PASS — 0.16 × 0.14 × 0.108u, 1 draw call, 396 triangles, 3 flat colour buckets (second 12.9%), `VERIFY COMPLETE`.
+- **Views** (`.cache/object/face-nose/views.png`): plain brown round dome from all five angles — no patch, no ovals.
+- Report updated at `plans/qwen/done/218b-face-build-obj-face-nose.md`.
