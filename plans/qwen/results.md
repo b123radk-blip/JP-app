@@ -306,3 +306,4 @@ ERROR: the comparison gave no valid completed JSON (exit 0)
 | 2026-12-22 07:19 | 215b-door-build-obj-panel-door | glimmer-basalt-mix | OBJECT DONE | - | 2 | 3.6 | 0 |
 | 2026-12-22 07:21 | 211-plan-marriage | glimmer-basalt | PLANNED, build 211b-marriage-build queued | - | 1 | 33.6 | 0 |
 | 2026-12-22 07:22 | 211b-marriage-build-obj-ring | glimmer-basalt-mix | OBJECT DONE | - | 1 | 0.7 | 0 |
+| 2026-12-22 07:28 | 211b-marriage-build | glimmer-basalt-mix | APPROVED by local glimmer-basalt-mix | 26/26 | 1 | 6.7 | 0 |

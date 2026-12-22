@@ -1,0 +1,5 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high)
+
+Checks: 24/24 in `review_numbers` (10 inspect + 12 motion + 2 seat) plus the watcher's 2 probe passes; no snaps, all beats on time (walk 1.5–3.2 and 6.6–7.6, ringB tilt 3.23–3.97, linked offset [0.25, 0, 0] at payoff), ring centres and hand gaps (0.06u) match the plan, and the single FLOATS fault is the held ringB mesh at chest height (hand within 0.06u, `clear` PASS) — a held-prop false positive, as the builder explained.
+
+{"decision": "approve", "summary": "All 26 goals pass with no snaps: the couple steps closer, ringB tilts 60° and links through ringA, both rings stay big, seen and held at chest height. The only whole-loop fault is the held ringB mesh flagged as floating, which is intended since it is gripped in her hand all loop.", "fixes": []}
