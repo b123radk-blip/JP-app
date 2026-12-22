@@ -1,35 +1,44 @@
-# Report: 197-plan-busy
+# Report 197: plan the card 忙しい "busy; occupied" (card w1519290)
 
-## Idea
+Round 2. The watcher judged idea 3 (14) above the picked idea 1 (12) and faulted idea 3 for having
+no payoff. I planned idea 3 and gave it the payoff the judge asked for: the door opens fully (70°)
+and the friend steps out and stands in the doorway, with her waving at him. Answering the phone and
+pouring the tea stay deliberately unfinished — that contrast is the busy.
 
-A woman writes at a desk; the phone rings, so she grabs it with her free hand and talks while her
-other hand keeps writing — two jobs at once, with a clock on the wall.
+## The idea in one sentence
 
-Why a child gets it: one hand is on the phone at her ear and the other never leaves the paper. Doing
-two things at the same time because a third thing (the ringing phone) demands attention is what busy
-looks like. The payoff (phone at her ear, pen still moving, 3.4-5.2 s) is the last thing that matters
-before she hangs up and goes back to writing.
+A woman leaves her writing to open the door for a friend, while the phone rings unanswered and a cup
+of tea steams untouched on the desk.
 
-## Checks
+## Why a child gets it
 
-- `plan-lint`: **0 errors, 0 warnings**.
-- `plan-check` (last run): **Goals the layout can check: 21 of 21 PASS** (2 more only once built:
-  the two picture probes). No TOO FAR reach (both hands OK: left 0.28u, right 0.27u against a 0.28u
-  arm), no snaps, loop closes. Faults: one note only — at t+3.6 to t+4.75 she measures 84% visible,
-  13% behind the phone held in front of her toward the learner; the `visible` goal passes as close
-  enough and the plan says explicitly not to chase 85% by moving the phone behind her.
-- `guess_meaning` on the three ideas: idea 1 **PICKED** (chosen over the judge's own guesses, both
-  times); idea 2 LOST (reads as "waiting" — dropped, as planned); idea 3 GUESSED but scored lower.
+Three demands are all visible at once — writing, a ringing phone (16% as big as the kanji), a waiting
+cup — and only the door gets done. The payoff is the largest thing on screen: the open door shows
+147% as big as the kanji and the friend is 98% visible in the doorway, so "too much at once" reads
+at a glance without the word.
 
 ## What could still look unnatural
 
-- The phone is shown at 4x real size (needed: at 2x it measured 2.51% as big as the kanji against the
-  8% floor; at 4x it measures ~21%). It is still held by its middle against her ear, but a builder
-  should double-check the fist does not sink into the phone's face in the built scene (`clear: gal2`
-  skips a fist on a held thing in plan-check).
-- Her left hand writes from t+0.5 to t+7.4 with no break; the `write` gesture wiggle has to sell it.
-  If it looks frozen, split the writing into two reaches with a short rest — but then the
-  `touches: paper` window [1.0, 7.0] must shrink with it.
-- The clock is static decoration (`wall-clock2`, setting). The busyness comes from the phone and the
-  writing, not from moving clock hands; a spinning minute hand would help but the library object has
-  no animated hand in the blockout.
+- The friend is hidden until 3.4 in the layout and steps forward behind the leaf in the built scene;
+  if the step is timed after the leaf has fully swung, he may read as popping in rather than stepping
+  out. The plan times his step to the opening (3.4-4.2) for this reason.
+- She faces the door at turn -135 while gripping the knob; the wave is a gesture on top of the grip,
+  so the builder must keep the fist on the knob through the wave or the hand will visibly leave it.
+- The door swings toward the learner across her shoulder space; the layout keeps her head clear of
+  the leaf by 0.03u, so a pose tweak in the built scene could bring her head back into the swing.
+
+## Checks
+
+- `plan-lint`: 0 errors, 0 warnings.
+- `plan-check`: Goals the layout can check: 26 of 26 PASS (2 more only once built), no TOO FAR, no
+  snaps. Remaining faults are blockout artefacts only, explained in plan.md: the friend passes into
+  the solid blockout wall (the built wall has a real doorway gap), the frame and doorway are sunk
+  into the wall because they are mounted on it, the cup's `tea` part floats because it is steam, and
+  the knob is sunk into the door because it sits in the leaf's face.
+
+## Rounds
+
+- Round 1: picked idea 1 (phone to ear while writing) — returned by the judge, idea 3 scored higher.
+- Round 2: re-staged as idea 3 with a completed door payoff; 26 of 26 PASS on plan-check after
+  resequencing the grip (door shut until the hand arrives at 3.4, open 3.4-4.2, grip held through
+  the close at 5.6).

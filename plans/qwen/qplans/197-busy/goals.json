@@ -1,35 +1,100 @@
 [
  {
-  "goal": "the phone shows on the desk before she grabs it",
-  "sees": "phone",
-  "min": 60,
-  "t": [
-   0,
-   2
-  ]
- },
- {
-  "goal": "the phone shows big while held to her ear",
+  "goal": "the ringing phone shows big on the desk",
   "big": "phone",
   "min": 8,
   "t": [
-   3.6,
-   5
+   1.2,
+   2.2
   ]
  },
  {
-  "goal": "the learner sees the phone while held to her ear",
+  "goal": "the learner sees the ringing phone",
   "sees": "phone",
   "min": 60,
   "t": [
-   3.6,
-   5
+   1.2,
+   2.2
+  ]
+ },
+ {
+  "goal": "the waiting cup shows big on the desk",
+  "big": "teacup",
+  "min": 8,
+  "t": [
+   0,
+   1.5
+  ]
+ },
+ {
+  "goal": "the learner sees the waiting cup",
+  "sees": "teacup",
+  "min": 60,
+  "t": [
+   0,
+   1.5
+  ]
+ },
+ {
+  "goal": "the open door shows big",
+  "big": "door",
+  "min": 8,
+  "t": [
+   3.8,
+   4.8
+  ]
+ },
+ {
+  "goal": "the learner sees the open door",
+  "sees": "door",
+  "min": 60,
+  "t": [
+   3.8,
+   4.8
+  ]
+ },
+ {
+  "goal": "the door swings open",
+  "turns": "door",
+  "min": 60,
+  "t": [
+   3.4,
+   4.2
+  ]
+ },
+ {
+  "goal": "the door stays open while the friend steps out",
+  "still": "door",
+  "t": [
+   4.3,
+   4.7
+  ],
+  "max": 0.02,
+  "maxTurn": 5
+ },
+ {
+  "goal": "the woman steps toward the door",
+  "moves": "gal2",
+  "min": 0.1,
+  "dir": "toward",
+  "t": [
+   2.2,
+   3
   ]
  },
  {
   "goal": "the learner sees the woman",
   "visible": "gal2",
   "min": 85
+ },
+ {
+  "goal": "the learner sees the friend in the doorway",
+  "visible": "guy2",
+  "min": 85,
+  "t": [
+   4.2,
+   4.8
+  ]
  },
  {
   "goal": "the learner sees the kanji",
@@ -45,39 +110,39 @@
   "looks": "gal2",
   "at": "phone",
   "t": [
-   1.4,
+   1.6,
    2.2
   ],
   "max": 30
  },
  {
-  "goal": "her right hand touches the phone on the desk",
-  "touches": "phone",
-  "by": "gal2 right hand",
-  "within": 0.015,
+  "goal": "she looks at the friend in the doorway",
+  "looks": "gal2",
+  "at": "guy2",
   "t": [
-   2.6,
-   3
-  ]
+   4.2,
+   4.8
+  ],
+  "max": 30
  },
  {
-  "goal": "her right hand touches the phone at her ear",
-  "touches": "phone",
+  "goal": "the friend looks at her",
+  "looks": "guy2",
+  "at": "gal2",
+  "t": [
+   4.5,
+   4.8
+  ],
+  "max": 30
+ },
+ {
+  "goal": "her right hand touches the knob as she opens the door",
+  "touches": "knob",
   "by": "gal2 right hand",
   "within": 0.015,
   "t": [
    3.8,
-   4.8
-  ]
- },
- {
-  "goal": "her right hand touches the phone back on the desk",
-  "touches": "phone",
-  "by": "gal2 right hand",
-  "within": 0.015,
-  "t": [
-   5.8,
-   6.2
+   4.2
   ]
  },
  {
@@ -87,66 +152,46 @@
   "within": 0.015,
   "t": [
    1,
-   7
+   2
   ]
  },
  {
-  "goal": "the phone goes up to her ear",
-  "moves": "phone",
-  "min": 0.1,
-  "dir": "up",
+  "goal": "her left hand touches the paper when she writes again",
+  "touches": "paper",
+  "by": "gal2 left hand",
+  "within": 0.015,
   "t": [
-   3,
-   3.4
-  ]
- },
- {
-  "goal": "the phone stays at her ear while she talks",
-  "still": "phone",
-  "t": [
-   3.6,
-   5
-  ],
-  "max": 0.02,
-  "maxTurn": 5
- },
- {
-  "goal": "the phone comes back down to the desk",
-  "moves": "phone",
-  "min": 0.1,
-  "dir": "down",
-  "t": [
-   5.2,
-   6.2
+   7,
+   8
   ]
  },
  {
   "goal": "what changes from picture 1 to picture 3",
   "probe": "What changes from picture 1 to picture 3?",
   "choices": [
-   "she picks up a ringing phone and talks while writing",
+   "a door opens to a friend while a phone keeps ringing",
    "she sits down at the desk",
    "she walks away from the desk",
    "she puts on a hat"
   ],
-  "answer": "she picks up a ringing phone and talks while writing",
+  "answer": "a door opens to a friend while a phone keeps ringing",
   "t": [
    1.5,
-   3.4,
-   4.6
+   4.2,
+   7.2
   ],
   "blockout": true
  },
  {
-  "goal": "what is the woman doing while she writes",
-  "probe": "What is the woman doing while she writes?",
+  "goal": "who is at the door",
+  "probe": "What is at the door?",
   "choices": [
-   "talking on a phone",
-   "reading a book",
-   "drinking tea",
-   "sleeping"
+   "a friend",
+   "a cat",
+   "a package",
+   "nothing"
   ],
-  "answer": "talking on a phone",
+  "answer": "a friend",
   "t": 4.2,
   "blockout": true
  }
