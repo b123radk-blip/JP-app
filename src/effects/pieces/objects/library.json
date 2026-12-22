@@ -802,5 +802,19 @@
    0.004
   ],
   "k": 1
+ },
+ "face-eye": {
+  "what": "a round white eye seen from the front, flat side toward +z, a dark pupil in the middle of its front",
+  "size": [
+   0.17,
+   0.17,
+   0.09
+  ],
+  "real": [
+   0.03,
+   0.025,
+   0.01
+  ],
+  "k": 1
  }
 }
