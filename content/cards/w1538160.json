@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "pill", "backdrop": "sky:day" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:day","vignette":{"type":"q-medicine"}},
   "sentences": [
     {
       "segments": [ { "text": "もう" }, { "text": "薬", "reading": "くすり" }, { "text": "を" }, { "text": "飲", "reading": "の" }, { "text": "みましたか？" } ],

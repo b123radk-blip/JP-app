@@ -1,0 +1,12 @@
+1: pyjamas, bedtime, puppy, star
+2: exercise, grandmother, sick, cold
+3: sick, healthy, soup, better
+4: voice, sound, throat, ribbon
+5: voice, lost, sore, quiet
+6: same, copy, bicycle, identical
+7: missing, giraffe, gap, shape
+8: voice, throat, speech, ribbon
+9: voice, jar, speak, bottle
+10: lazy, healthy, bored, tired
+11: want, wish, money, poor
+12: doctor, healthy, better, well
