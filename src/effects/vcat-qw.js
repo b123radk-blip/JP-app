@@ -79,6 +79,6 @@ export const QW = {
   'q-ask-favor': VM(1, '(a stub until it is built from its plan 180; the builder writes the real line)', []),
   'q-troubled': VM(pdc('guy2') + 3 + 1, '困る (guy2): a man steps up to a house door and pulls its knob three times; the door never moves, a ? pops up above his head and he scratches his head and shrugs', ['guy2']),
   'q-soap': VM(9, '石鹸 (gal2): a woman holds a big pale-yellow bar of soap up in front of her and rubs it with her other hand, the bar pushing toward and away from the learner; bubbles gather around her hands and swell big at the payoff', ['gal2']),
-  'q-light-weight': VM(pdc('gal2') + 7, '軽い (gal2): a girl strains under a big black iron weight, lifts it only a little and gives up, then picks up a small white parcel with one hand and leaps into the air, happy', ['gal2']),
+  'q-light-weight': VM(pdc('gal2') + 5, '軽い (gal2): a girl strains under a big black iron weight, lifts it only a little and gives up, then picks up a small white parcel with one hand and leaps into the air, happy', ['gal2']),
   'q-busy': VM(1, '(a stub until it is built from its plan 194; the builder writes the real line)', []),
 };

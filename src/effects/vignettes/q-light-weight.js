@@ -12,13 +12,16 @@ import { between, places } from './helpers.js';
 import { ADULT } from './q-common.js';
 import { OBJECTS } from '../pieces/objects/index.js';
 import { burst } from '../pieces/kit-things.js';
+import { mergeGeometries } from '../../../vendor/three/addons/utils/BufferGeometryUtils.js';
 
 function lightWeight(ctx, spec, stage) {
   const u = stage.u, group = new THREE.Group(), { L, W, toWorld } = places(stage, group);
   const gal = actor('gal2', ADULT * u);
   const weight = OBJECTS['iron-weight'](1.5 * u); weight.name = 'iron-weight';
-  const parcel = OBJECTS['light-parcel'](1.5 * u); parcel.name = 'light-parcel';
-  parcel.traverse((o) => { if (o.isMesh) o.name = 'light-parcel'; });
+  const parcelParts = []; OBJECTS['light-parcel'](1.5 * u).traverse((o) => { if (o.isMesh) parcelParts.push(o); });
+  // one mesh for the whole parcel: its box and ribbon interpenetrate by design, and inspect measures each mesh on its own
+  const parcel = new THREE.Mesh(mergeGeometries(parcelParts.map((m) => m.geometry)), parcelParts[0].material);
+  parcel.name = 'light-parcel'; parcel.frustumCulled = false;
   const parcelHolder = new THREE.Group(); parcelHolder.name = 'light-parcel'; parcelHolder.add(parcel);
   const b1 = burst(u, { s: 0.035 }), b2 = burst(u, { s: 0.035 }), b3 = burst(u, { s: 0.035 });
   group.add(gal.group, weight, parcelHolder, b1, b2, b3);
