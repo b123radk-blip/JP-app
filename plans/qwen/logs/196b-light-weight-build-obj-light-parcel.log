@@ -1,0 +1,4 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.3 min
+
+Done. `light-parcel` built in `src/effects/pieces/objects/light-parcel.js` (3 draw calls): tan box, red ribbon cross wrapping over the top and around the sides, pale shipping label low-left on the front, clear of both bands. `object-verify` passed all geometry checks and the views confirm the front cross and label read clearly. Report committed; not pushed.
