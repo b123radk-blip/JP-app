@@ -1,0 +1,40 @@
+[
+ {
+  "goal": "reads as a marked place",
+  "probe": "What is this object?",
+  "choices": [
+   "A gold ring on a brown disc on the ground",
+   "A plate with food on it",
+   "A hat on a stand",
+   "A wheel"
+  ],
+  "answer": "A gold ring on a brown disc on the ground",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "the gold is a ring round a plainer disc",
+  "probe": "Is the gold part a ring round a plainer disc in the middle?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.85
+ },
+ {
+  "goal": "nothing stands on the disc",
+  "probe": "Is anything standing on the disc?",
+  "choices": [
+   "no",
+   "yes"
+  ],
+  "answer": "no",
+  "kind": "detail",
+  "t": 0.85
+ }
+]
