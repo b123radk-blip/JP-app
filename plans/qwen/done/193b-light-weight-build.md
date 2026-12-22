@@ -62,3 +62,50 @@ was verified numerically: gal2 up 0.18u at 5.2-5.5, parcel bottom 0.58 at the pe
   reverse — T3 and T4 are the two meshes of the same library parcel (box and full-height ribbon); left as
   reported above, for the object owner. The parcel's bottom is 0 in every tile.
 - No other POSSIBLE FAULTS lines. No FLOATS ABOVE at the leap (flies set 5.2-5.8).
+
+## Round 2
+
+### What I changed
+- `src/effects/vignettes/q-light-weight.js`: the two failing `rests` goals were not a position error —
+  inspect measures each mesh of the library parcel on its own, and the ribbon wraps the box (only 0.001u
+  proud, full height), so the white box's support ray hit the ribbon's top and reported
+  `SUNK INTO ... (gap -0.2u)`, and vice versa. I dropped the round-1 rename of every parcel mesh to
+  `light-parcel` and instead merge the object's three meshes into one mesh at setup
+  (`mergeGeometries` from the vendored BufferGeometryUtils, first mesh's material — all three are
+  `solidProp` vertex-colour meshes, so the white box, red ribbon and feather render unchanged). The
+  merged mesh is named `light-parcel` and sits in the existing holder group, which is still moved by
+  `L(...)` every frame. No object file, goal or plan touched.
+- `src/effects/vcat-qw.js`: `q-light-weight` cost `pdc('gal2') + 7` -> `+ 5` (the parcel is now 1 draw
+  call, not 3). `node scripts/check-piece-costs.mjs vignette "^q-light-weight$"` reports 0 cost mismatches.
+
+### Checks
+- `node --check` on both changed files: clean.
+- `npm test`: 98 pass, 0 fail (1 skipped), content check ok, recipe check ok, 0 pairs >= 0.72.
+- `node scripts/motion.mjs w1252560 --loop 8`: snaps `none`; beats match the plan (iron-weight up
+  t+2.7-3.3, down t+3.47-3.93; light-parcel up t+4.63-5.8, down t+6.23-6.77; gal2 up 0.18u t+5.2-5.8).
+- Full inspect (`--times 0,1.5,3,5.5 --loop 8 --goals ...`): `## Goals: 9 of 9 PASS`, whole loop
+  `no measured faults at any moment`, no POSSIBLE FAULTS. Orbit render re-done; overview sheet checked:
+  parcel with red ribbon cross intact, girl grips the kettlebell handle, leap at t+5.5 holding the parcel.
+
+### Goals (real lines, last check_goals run)
+```
+All checks: 26 of 26 PASS (with motion, seat and code checks)
+
+## Goals: 9 of 9 PASS
+  PASS the iron weight shows big: 17 moments, minimum at t+3: shows 13.32% as big as the kanji (needs ≥ 8) [85/638 pixels]
+  PASS the light parcel shows big: 17 moments, minimum at t+0: shows 21.32% as big as the kanji (needs ≥ 8) [136/638 pixels]
+  PASS the learner sees the girl: 17 moments, e.g. t+0: 100% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 17 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS nothing passes through the girl: 17 moments, e.g. t+0: nothing passes into it
+  PASS the weight rests on the ground at rest (t+0 to t+1): 3 moments, e.g. t+0: iron-weight (dark brown/black #4d4d4d/#0d0d0d): touches the ground line (bottom of the kanji)
+  PASS the weight rests on the ground again (t+4.5 to t+5.2): 2 moments, e.g. t+4.5: iron-weight (dark brown/black #4d4d4d/#0d0d0d): touches the ground line (bottom of the kanji)
+  PASS the parcel rests on the ground at rest (t+0 to t+4.2): 9 moments, e.g. t+0: light-parcel (white/skin #fdf3c9/#e8d28a): touches the ground line (bottom of the kanji)
+  PASS the parcel rests on the ground again (t+7.6 to t+8): 1 moments, e.g. t+7.8: light-parcel (white/skin #fdf3c9/#e8d28a): touches the ground line (bottom of the kanji)
+```
+- Motion goals 12 of 12 PASS, seat goals 5 of 5 PASS, code check 0 errors / 0 warnings, snaps `none`.
+
+### Left as before
+- The merged parcel's `colours()` label now reads `white/skin #fdf3c9/#e8d28a` (the feather's cream is the
+  most frequent vertex colour) instead of the white box's `#f7f5ef`; purely a label, all goals find it by name.
+  The library object itself still returns three meshes — merging in the scene works around it, so the object
+  file was not changed.
