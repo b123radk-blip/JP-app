@@ -1,0 +1,9 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "blue H-shaped frame with a white striped plaque")
+  seen: two tall vertical blue rectangular posts, left and right
+  seen: upper horizontal blue bar connecting the posts near the top
+  seen: lower thinner horizontal blue bar connecting the posts about halfway down
+  seen: small flat blue caps on top of each vertical post
+  seen: small white rectangular plaque centered on the front of the top bar with three dark horizontal lines
+  odd: no feet, base, or supports visible; the frame appears to float
+  odd: lower bar stops well above the bottoms of the posts
+  odd: white plaque is on the front face only and does not wrap around the bar
