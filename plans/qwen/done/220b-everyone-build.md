@@ -115,3 +115,69 @@ Checks:
   looked at the pictures myself: probe-2.png (t+6.2) now shows all six right arms raised above
   shoulder height from the learner's seat, instead of the previous frame's face-height fists.
   The watcher should re-run the two probe goals against the model.
+
+## Round 3
+
+The watcher failed only the probe "all six are waving at the end" (t+6.2): the model said
+"unclear: I cannot tell from the picture" — raised arms were visible, but a single still does
+not show waving motion, and the hands sat close to vertical beside the heads (salutes, not waves).
+
+What I changed (only `src/effects/vignettes/q-everyone.js`, wave-hand targets):
+- Shifted every person's x range outward by ~0.06–0.07u (e.g. guy [-0.20, 0.03] -> [-0.26, -0.04],
+  gal3 [1.55, 1.86] -> [1.48, 1.78]) so the hands sit diagonal out to the side of the heads
+  instead of vertical beside them. Measured hand offsets from the shoulders are now
+  -0.09 to -0.17 in x (was -0.02 to -0.12), at varied heights, so the six fists read as
+  mid-wave. Heights/forwardness were left as in round 2: pushing the hands further toward the
+  learner first (try_value) dropped all six eyes goals to 33–58%, and raising gal2's y/z
+  dropped hers to 56% at one moment, so both were reverted.
+- The probe-2 picture (t+6.2, regenerated with `probe.mjs --dry`) now shows six distinct
+  raised right arms at varied angles from the learner's seat, including the far-right child,
+  whose arm was confirmed up in a close-up (`inspect --look T6 --from front --t 6.2`).
+
+Checks:
+- `node --check src/effects/vignettes/q-everyone.js`: no output.
+- `npm test`: exit 0; `content check ok: 855 cards`, `recipe check ok`, 0 pairs >= 0.72.
+- `node scripts/check-piece-costs.mjs vignette "^q-everyone$"`: `764 recipes, 0 cost mismatches`.
+- `motion` (loop 8): `Snaps: none`, `Motion goals: 7 of 7 PASS`; right hands rise from
+  t+1.0 in 0.8 s steps and come down by t+7.4.
+- `inspect --times 1.5,3.5,6.2 --goals plans/qwen/qplans/220-everyone/goals.json`:
+  `Goals: 25 of 25 PASS`, whole-loop list only `guy: 84% visible` at t+2 and
+  `gal2: 82% visible` at t+4.5 (both above their 75 goals; arc overlap as planned).
+- Probe: the model server still does not answer here (`node scripts/probe.mjs ... --model
+  basalt` -> "the model server is not answering"), so I could not re-ask the two probe goals;
+  `--dry` regenerated both pictures and I checked probe-2 by eye. The watcher should re-run
+  the probes against the model.
+
+Full Goals lines of the last `check_goals` run (loop 8):
+
+```
+All checks: 38 of 38 PASS (with motion, seat and code checks)
+
+## Goals: 25 of 25 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the kanji stays clear: 26 moments, minimum at t+0: 100% visible (needs ≥ 95)
+  PASS the first child shows: 26 moments, minimum at t+2: 84% visible (needs ≥ 75)
+  PASS the second man shows: 26 moments, minimum at t+3: 99% visible (needs ≥ 75)
+  PASS the third girl shows: 26 moments, minimum at t+0: 100% visible (needs ≥ 75)
+  PASS the fourth man shows: 26 moments, minimum at t+0: 100% visible (needs ≥ 75)
+  PASS the fifth girl shows: 26 moments, minimum at t+4.5: 82% visible (needs ≥ 75)
+  PASS the sixth child shows: 26 moments, minimum at t+5.199999999999999: 86% visible (needs ≥ 75)
+  PASS the first child shows big (t+1.4 to t+6.6): 21 moments, minimum at t+2: shows 31.82% as big as the kanji (needs ≥ 8) [98/308 pixels]
+  PASS the second man shows big (t+2.2 to t+6.6): 18 moments, minimum at t+4.8: shows 99.35% as big as the kanji (needs ≥ 8) [306/308 pixels]
+  PASS the third girl shows big (t+3 to t+6.6): 16 moments, minimum at t+5.6: shows 74.03% as big as the kanji (needs ≥ 8) [228/308 pixels]
+  PASS the fourth man shows big (t+3.8 to t+6.6): 15 moments, minimum at t+5.4: shows 150.65% as big as the kanji (needs ≥ 8) [464/308 pixels]
+  PASS the fifth girl shows big (t+4.6 to t+6.6): 10 moments, minimum at t+4.6: shows 75.65% as big as the kanji (needs ≥ 8) [233/308 pixels]
+  PASS the sixth child shows big (t+5.4 to t+6.6): 6 moments, minimum at t+5.4: shows 39.61% as big as the kanji (needs ≥ 8) [122/308 pixels]
+  PASS nothing through the first child: 26 moments, e.g. t+0: nothing passes into it
+  PASS nothing through the second man: 26 moments, e.g. t+0: nothing passes into it
+  PASS nothing through the third girl: 26 moments, e.g. t+0: nothing passes into it
+  PASS nothing through the fourth man: 26 moments, e.g. t+0: nothing passes into it
+  PASS nothing through the fifth girl: 26 moments, e.g. t+0: nothing passes into it
+  PASS nothing through the sixth child: 26 moments, e.g. t+0: nothing passes into it
+  PASS the first child's right hand is up (t+1.4 to t+6.6): 21 moments, e.g. t+1.4: at [-0.11, 0.11, 0.06] from guy right shoulder
+  PASS the second man's right hand is up (t+2.2 to t+6.6): 18 moments, e.g. t+2.2: at [-0.16, 0.21, 0.11] from guy2 right shoulder
+  PASS the third girl's right hand is up (t+3 to t+6.6): 16 moments, e.g. t+3: at [-0.14, 0.17, 0.08] from gal right shoulder
+  PASS the fourth man's right hand is up (t+3.8 to t+6.6): 14 moments, e.g. t+3.8: at [-0.17, 0.24, 0.07] from guy3 right shoulder
+  PASS the fifth girl's right hand is up (t+4.6 to t+6.6): 10 moments, e.g. t+4.6: at [-0.16, 0.14, 0.09] from gal2 right shoulder
+  PASS the sixth child's right hand is up (t+5.4 to t+6.6): 6 moments, e.g. t+5.4: at [-0.09, 0.15, 0.03] from gal3 right shoulder
+```
