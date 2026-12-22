@@ -1,9 +1,8 @@
-// gold-ring: made by the object task 204b-marriage-build-obj-gold-ring.md (replace this stub)
-import * as THREE from 'three';
+// gold-ring: one plain polished gold torus band, outer diameter 0.01u, band thickness / depth 0.004u,
+// in the x-y plane (round face toward +z), centred on the origin. No gems, no decorations.
 import { solidProp } from '../kit-rig.js';
 import { G } from '../shape-kit.js';
-import { S, P, decal } from '../object-parts.js';
 
 export default function build(u, opts = {}) {
-  return solidProp([[G.box(0.3 * u, 0.1 * u, 0.1 * u, 0, 0.05 * u, 0), 0x888888]]);
+  return solidProp([[G.torus(0.003 * u, 0.002 * u, Math.PI * 2, 0, 0, 0), 0xd4af37]], 0.25, { roughness: 0.2, metalness: 0.85 });
 }
