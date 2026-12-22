@@ -1,0 +1,10 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "teal pleated bell-shaped dome / cap")
+  seen: wide flared pleated lower body: bell/truncated-cone shape, teal-green, vertical ridges, widest at bottom
+  seen: thin flat dark navy/black rim: horizontal underside along the bottom edge
+  seen: smooth hemispherical dome cap: teal-green, centred on top
+  seen: thin light teal ring/band: horizontal line separating dome from pleated body, with small dark dashes/notches along it
+  odd: no handle, opening, or other feature — just pleats and a dome
+  odd: dark underside suggests a hollow interior but no opening is visible from the side
+  odd: from above the object looks tilted, showing side and underside
+  FAIL looks like something else: skirt is a flared bell/truncated cone widest at the bottom instead of a straight cylinder, reading as a cap/dome rather than a tall baggy hood
+  FAIL has what a real one doesn't: vertical pleats/ridges on the skirt body

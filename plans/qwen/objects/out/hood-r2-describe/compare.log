@@ -1,0 +1,4 @@
+- wrong: the skirt is described as a wide, flared, bell/truncated-cone body widest at the bottom, not a straight cylinder; at first glance it reads as a pleated bell-shaped cap/dome, not a tall baggy hood hanging over the head
+- extra: vertical pleats/ridges on the skirt body, which a smooth straight-cylinder hood skirt does not have
+
+{"missing": [], "extra": ["vertical pleats/ridges on the skirt body"], "wrong": ["skirt is a flared bell/truncated cone widest at the bottom instead of a straight cylinder, reading as a cap/dome rather than a tall baggy hood"]}
