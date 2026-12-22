@@ -1,0 +1,4 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.6 min
+
+Done. Built `school-gate` as a single merged mesh (1 draw call): two dark blue posts with caps, top and lower rails, clear 0.7u opening, and a light sign with 3 dark bars on the top rail. `object-verify` passes all geometry checks (1.025 × 0.9 × 0.094u), and the five views read as a gate from the front and three-quarter views. Report written and committed (`6bddeb4b`); not pushed.
