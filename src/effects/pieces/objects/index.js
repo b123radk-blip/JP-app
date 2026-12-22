@@ -77,3 +77,4 @@ import obj_step_ladder_gl from './step-ladder-gl.js'; OBJECTS['step-ladder-gl'] 
 import obj_post_box_gl from './post-box-gl.js'; OBJECTS['post-box-gl'] = obj_post_box_gl;
 import obj_desk_fan_gl from './desk-fan-gl.js'; OBJECTS['desk-fan-gl'] = obj_desk_fan_gl;
 import obj_soap_bar from './soap-bar.js'; OBJECTS['soap-bar'] = obj_soap_bar;
+import obj_iron_weight from './iron-weight.js'; OBJECTS['iron-weight'] = obj_iron_weight;
