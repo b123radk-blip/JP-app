@@ -687,5 +687,19 @@
    0.24
   ],
   "k": 1
+ },
+ "parcel": {
+  "what": "a cardboard parcel box seen from the front (+z), length along x: a brown box with a red ribbon band down the front face, a pale shipping label low on the front, a red ribbon bow on top, and red ribbon tails merged into the body mesh running over the top and down the front and back faces",
+  "size": [
+   0.29,
+   0.2,
+   0.24
+  ],
+  "real": [
+   0.55,
+   0.38,
+   0.45
+  ],
+  "k": 1
  }
 }
