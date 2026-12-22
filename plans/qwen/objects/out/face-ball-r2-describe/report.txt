@@ -1,0 +1,6 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a plain yellow ball / sphere")
+  seen: single round sphere, pale yellow with a bright highlight at upper-left shading to golden-yellow below, centred in each panel
+  seen: plain brown-to-orange gradient background in each panel, separated by thin dark vertical bars
+  odd: completely featureless and identical from every angle, with no markings, opening, handle or other parts
+  odd: surface looks very slightly faceted rather than perfectly smooth
+  odd: appears noticeably smaller in the 'from above' view than in the other views

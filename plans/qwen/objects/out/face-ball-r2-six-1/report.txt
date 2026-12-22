@@ -1,0 +1,3 @@
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  PASS plain yellow surface: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/face-ball-r2-six-1/probe-1.png) "View 1 shows a plain yellow round sphere with no marks, as do views 2-6."; "View 1 shows a plain yellow round object with no marks, as do views 2-6."
