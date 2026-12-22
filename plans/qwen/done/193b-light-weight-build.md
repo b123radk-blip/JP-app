@@ -109,3 +109,44 @@ All checks: 26 of 26 PASS (with motion, seat and code checks)
   most frequent vertex colour) instead of the white box's `#f7f5ef`; purely a label, all goals find it by name.
   The library object itself still returns three meshes — merging in the scene works around it, so the object
   file was not changed.
+
+## Round 3
+
+### What I changed
+- `src/effects/vignettes/q-light-weight.js` only (F1): the `look` chain's parcel ramp at v 3.9-4.3 used raw
+  `between(v, 3.9, 4.3)`, so gal2's head turned 33.4° in one frame at the first frame of that ramp (a `--loop 8`
+  scan stops before the second wrap and missed it; the default scan / real playback showed it). Added
+  `import { smooth } from '../pieces/util.js';` and eased only that ramp:
+  `.lerp(W(px, py + 0.1, pz), smooth(between(v, 3.9, 4.3)))`. No other ramp, goal, plan or catalog touched.
+  `try_value` first: 26 of 26 PASS before and after, 0 faults both ways (that scan does not catch the wrap
+  snap, so the `motion` run below is the evidence); then the same edit kept with the edit tool.
+
+### Checks
+- `node --check src/effects/vignettes/q-light-weight.js`: no output.
+- `npm test`: 98 pass, 0 fail (1 skipped); content check ok: 855 cards; recipe check ok.
+- `node scripts/check-piece-costs.mjs vignette "^q-light-weight$"`: `757 recipes, 0 cost mismatches`.
+- `node scripts/motion.mjs w1252560 --loop 8`: Snaps `none` (checked every 0.03333 s from t-0.5 past the loop's
+  wrap); head now turns over t+3.37-4.27 in the timeline, no single-frame jump; motion goals 6 of 6 PASS.
+- `node scripts/orbit.mjs w1252560`: re-rendered, same as round 2 (girl, black kettlebell, white/red parcel
+  read in all six views; only the look easing changed).
+- Full inspect (`--times 0,1.5,3,5.5 --loop 8 --goals plans/qwen/goals/193b-light-weight-build.json`):
+  `## Goals: 9 of 9 PASS`, whole loop `no measured faults at any moment`, no POSSIBLE FAULTS.
+
+### Goals (real lines, last inspect / check_goals run)
+```
+All checks: 26 of 26 PASS (with motion, seat and code checks)
+
+## Goals: 9 of 9 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the iron weight shows big: 17 moments, minimum at t+3: shows 13.32% as big as the kanji (needs ≥ 8) [85/638 pixels]
+  PASS the light parcel shows big: 17 moments, minimum at t+0: shows 21.32% as big as the kanji (needs ≥ 8) [136/638 pixels]
+  PASS the learner sees the girl: 17 moments, e.g. t+0: 100% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 17 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS nothing passes through the girl: 17 moments, e.g. t+0: nothing passes into it
+  PASS the weight rests on the ground at rest (t+0 to t+1): 3 moments, e.g. t+0: iron-weight (dark brown/black #4d4d4d/#0d0d0d): touches the ground line (bottom of the kanji)
+  PASS the weight rests on the ground again (t+4.5 to t+5.2): 2 moments, e.g. t+4.5: iron-weight (dark brown/black #4d4d4d/#0d0d0d): touches the ground line (bottom of the kanji)
+  PASS the parcel rests on the ground at rest (t+0 to t+4.2): 9 moments, e.g. t+0: light-parcel (white/skin #fdf3c9/#e8d28a): touches the ground line (bottom of the kanji)
+  PASS the parcel rests on the ground again (t+7.6 to t+8): 1 moments, e.g. t+7.8: light-parcel (white/skin #fdf3c9/#e8d28a): touches the ground line (bottom of the kanji)
+```
+- Motion goals 12 of 12 PASS, seat goals 5 of 5 PASS, code check 0 errors / 0 warnings, snaps `none`.
+  Whole loop: `no measured faults at any moment`.
