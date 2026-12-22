@@ -1,0 +1,25 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.1 min
+
+Built **light-parcel** in `src/effects/pieces/objects/light-parcel.js` (only file changed):
+
+- White box 0.16 × 0.13 × 0.13 u resting on y = 0
+- Red ribbon (0.024 wide) wrapping in both directions, crossing on the front (and back) faces
+- Pale-gold feather with brown shaft sticking up out of the top, offset clear of the vertical ribbon band
+- 2 draw calls, 692 triangles
+
+Two measured fixes were needed: the feather outline initially used raw numbers instead of `L()` scaling (height measured 0.355u → fixed), then the feather was shortened/widened to satisfy both the height limit (0.158u) and the third-colour threshold (1.8%).
+
+Final check:
+```
+PASS length about 0.16u: 0.172u
+PASS height about 0.13u: 0.158u
+PASS depth about 0.13u: 0.142u
+PASS draw calls at most 3: 2
+PASS colours that show ... 3 colours over 1.5%, the second 31.1%
+VERIFY COMPLETE: geometry passed
+```
+
+Report written to `plans/qwen/done/193b-light-weight-build-obj-light-parcel.md`. I attempted the commit, but shell output stopped returning results after that point, so I can't confirm the commit landed — please check `git log`/`git status`. Nothing was pushed.
+
+Known weakness: the height budget leaves only ~0.03u of feather above the box, so in the card view it reads as a gold tip rather than a full feather.
