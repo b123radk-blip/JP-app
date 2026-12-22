@@ -1,0 +1,5 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high)
+
+All checks pass on my own run: 13 of 13 (plus the watcher's 2 probe goals), no faults, no snaps, 0 code errors. Beats match the plan exactly — door turns 60° at t+3.6–4.6 and t+6.0–6.8, shiba moves away 0.91u through the doorway and back toward 0.6u, turns 90°/180° on schedule. The only plan-number deviations are the builder's explained 0.01u frame clearances (posts at ±0.31 instead of ±0.30 so the leaf doesn't overlap them, lintel 0.01u above the leaf top); I verified the 0.27u hinge offset against the panel-door object file (width 0.54, origin at bottom middle) and it is correct. The shut door shows 98% at the payoff, 113% of kanji height, and the shiba stays 100% visible throughout.
+
+{"decision": "approve", "summary": "All 13 goals pass with no faults or snaps; beats, door swing, and dog path match the plan, and the 0.27u hinge offset and 0.01u frame clearances are verified against the panel-door object. The payoff reads: shut door 98% visible at 113% of kanji height, shiba looking back beside it.", "fixes": []}

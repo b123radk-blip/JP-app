@@ -1,0 +1,9 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.4 min
+
+Done — plan 215b built, checked, and reported (not pushed).
+
+- **Scene** (`src/effects/vignettes/q-door-to.js`): shiba follows the plan's DOG/DOOR/CLIP keys over a 10 s loop; the `panel-door` library object swings on a hinge wrapper (its real origin is bottom-middle, so it's offset 0.27u inside the rotating `door` group). Catalog line updated with cost 10.
+- **One fix during checking**: a single merged frame mesh's bounding box contained the door, flagging a false "SUNK INTO" fault every closed moment — split into named `postL`/`postR`/`lintel` pieces with a 0.015u clearance.
+- **Results**: `npm test` clean, `0 cost mismatches`, `check_goals` 13/13 PASS with no whole-loop faults and no snaps, motion timeline matches every plan beat, seat shows shiba 99–100% and door 84–98% visible, inspect 4/4 goals.
+- **Committed**: `041fea20` (scene + catalog + orbit render) and `aea84b9e` (report in `plans/qwen/done/215b-door-build.md`).
