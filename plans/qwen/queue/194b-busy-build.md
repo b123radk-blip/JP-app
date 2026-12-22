@@ -139,3 +139,7 @@ Skills: pose-a-person, hold-a-prop, animate-beats, read-from-the-seat
 `忙しい: hands-full woman cannot take the parcel (plan 194)`, then the report as the README says.
 
 ## Lint notes
+
+## Notes from the parcel check
+
+- "ribbon band shows on the front" does not show from the card view, only three-quarter / from low in front. If the scene depends on it, turn or tilt the parcel so that side faces the learner.
