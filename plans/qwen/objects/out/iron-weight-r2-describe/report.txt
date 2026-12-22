@@ -1,9 +1,0 @@
-## Describe it: PASS (a fresh model described the five views without the brief: "black bell or kettle on a flat round base with a top handle")
-  seen: flat wide short black cylindrical disc base at the bottom
-  seen: rounded dome-shaped glossy black body sitting on the disc, swelling in the middle and narrowing at the top
-  seen: thin light-grey horizontal band around the middle of the dome
-  seen: thick black inverted-U handle on top, with two vertical legs joined by a flat horizontal bar
-  odd: handle is solid and tubular with no neck or spout on the body
-  odd: no spout, pouring lip, knob or opening visible
-  odd: flat disc looks like a separate stand or plinth rather than part of the body
-  odd: from-above view shows the object tipped diagonally instead of upright

@@ -1,8 +1,0 @@
-model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
-pi exit 0 after 0.6 min
-
-Done. `light-parcel` built and committed (`65b34952`, not pushed).
-
-- White 0.16×0.13×0.13u box with a red ribbon cross wrapping all faces (0.024u bands), plus a grey-blue feather with tan shaft sticking out of the top — 3 draw calls.
-- `object-verify`: all PASS — length 0.162u, height 0.159u, depth 0.132u, 3 draw calls, 940 triangles, 3 colours showing (white 67.8%, red 29.7%, feather 2.3%).
-- Final views inspected: cross reads instantly front/back/three-quarter; the feather is small at the top edge (height budget caps it ~0.03u above the box) — noted in the report at `plans/qwen/done/193b-light-weight-build-obj-light-parcel.md`.

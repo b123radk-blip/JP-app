@@ -1,4 +1,0 @@
-model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
-pi exit 0 after 0.3 min
-
-Done. Rebuilt `parcel` as a single `solidProp` mesh named `parcel` (1 draw call): cardboard box, red band over the top and down front/back at x +0.125, pale label low on the front, knot with two loops on top, and both ribbon tails merged into the body geometry. `object-verify` passes all checks (length 0.327u, height 0.245u, 1308 tris, 3 colours), views inspected. Report written to `plans/qwen/done/194b-busy-build-obj-parcel.md` and committed (not pushed). One noted imperfection: bow loops stick out sideways like ears.

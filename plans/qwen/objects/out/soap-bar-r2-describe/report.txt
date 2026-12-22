@@ -1,9 +1,0 @@
-## Describe it: PASS (a fresh model described the five views without the brief: "plain pale-yellow rounded rectangular block with a blue side stripe")
-  seen: main body: wide short rectangular block with rounded/beveled edges, pale cream-yellow, centred in each view
-  seen: blue panel: long thin horizontal rectangle inset into one long side face, light blue in front views and darker blue-grey from the side
-  seen: top surface: flat pale yellow with a slightly darker irregular oval patch in the middle, visible from above
-  seen: end faces: plain pale yellow with no markings, handles, or openings, with a subtle stepped edge at the blue panel
-  odd: no handle, lid, knob, feet, or opening suggesting a function
-  odd: blue stripe sits in a barely visible shallow recess
-  odd: top oval patch looks like a flat smudge or sticker rather than a raised part
-  odd: low-detail prop with no recognizable real-world counterpart

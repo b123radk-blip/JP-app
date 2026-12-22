@@ -1,9 +1,0 @@
-## Describe it: FAIL (a fresh model described the five views without the brief: "pale yellow rounded rectangular block with a blue bar")
-  seen: main body: wide short rectangular block with rounded/beveled corners, pale creamy yellow, centre of frame
-  seen: top surface: slightly inset pale yellow irregular oval, on top, visible from above
-  seen: blue bar: long thin straight rectangular strip, light sky-blue front / darker blue-grey side, horizontally across front face near middle, protruding slightly past left and right edges
-  seen: side and back faces: plain smooth pale yellow, no markings or features
-  odd: blue bar looks like a separate lid, handle, label or strap stuck on and sticking out past the sides
-  odd: no legs, opening, seam, text, buttons or other details on the plain block
-  odd: top oval inset looks like a flat patch or shallow depression with no obvious function
-  FAIL has what a real one doesn't: blue stripe protrudes past the left and right edges, looking like a separate lid, handle or strap stuck on instead of a stripe across the front face

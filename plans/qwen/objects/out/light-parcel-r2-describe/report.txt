@@ -1,9 +1,0 @@
-## Describe it: FAIL (a fresh model described the five views without the brief: "white gift box with red cross ribbon")
-  seen: main body: large white cube, plain faces with light grey shading on angled sides, thin dark grey strip at bottom
-  seen: ribbon: flat red vertical band down centre of front and back, crossed by flat red horizontal band around box forming a plus
-  seen: top lump: pale cream rounded blob sticking up out of top edge behind ribbon
-  seen: stick: thin short brown vertical stem rising from pale lump
-  seen: background: solid dark blue in all views
-  odd: pale lump and brown stick poke out of top with no lid or bow
-  odd: no lid, bow, handle or clasp visible; red cross is only decoration
-  FAIL missing: a white feather sticking up out of the top of the box
