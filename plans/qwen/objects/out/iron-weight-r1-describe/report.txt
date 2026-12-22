@@ -1,8 +1,0 @@
-## Describe it: PASS (a fresh model described the five views without the brief: "dark grey domed weight with a silver arched handle on a black base")
-  seen: main body: large smooth dark grey squashed dome, centred, with a white highlight on upper left
-  seen: handle: thick light silver inverted-U arch rising from the top of the dome, two legs at front, a single post from the side
-  seen: base: thin flat black oval disc sitting directly under the dome
-  seen: background: flat solid medium-blue field in all five panels
-  odd: handle legs sink into / disappear behind the top edge of the dome instead of attaching cleanly
-  odd: in the from above view the object appears tilted, with the black base only a crescent sliver underneath
-  odd: no markings, text, seams or extra details anywhere

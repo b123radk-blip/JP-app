@@ -1,5 +1,0 @@
-## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture)
-
-  FAIL reads as a bar of soap: asked "What is this object?" with the word hidden, the model said "a pink eraser" (A solid pink rectangular block with segmented raised sections on top looks like a pink eraser.); then "a pink eraser" (It is a smooth pink rounded rectangular bar with small raised tabs on top, like a pink eraser, with no sponge holes, chocolate segments, or dish tray.); wanted "a bar of soap" (look at plans/qwen/objects/out/soap-bar-r2-view1/probe-1.png: make the bar of soap unmistakable from the learner's seat: its outline, its size, what it does, then run probe again)
-  PASS ridges show on top: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/soap-bar-r2-view1/probe-2.png)
-  PASS front face is plain: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/soap-bar-r2-view1/probe-3.png)

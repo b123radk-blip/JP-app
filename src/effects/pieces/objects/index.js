@@ -76,6 +76,3 @@ import obj_watering_can_gl from './watering-can-gl.js'; OBJECTS['watering-can-gl
 import obj_step_ladder_gl from './step-ladder-gl.js'; OBJECTS['step-ladder-gl'] = obj_step_ladder_gl;
 import obj_post_box_gl from './post-box-gl.js'; OBJECTS['post-box-gl'] = obj_post_box_gl;
 import obj_desk_fan_gl from './desk-fan-gl.js'; OBJECTS['desk-fan-gl'] = obj_desk_fan_gl;
-import obj_soap_bar from './soap-bar.js'; OBJECTS['soap-bar'] = obj_soap_bar;
-import obj_iron_weight from './iron-weight.js'; OBJECTS['iron-weight'] = obj_iron_weight;
-import obj_light_parcel from './light-parcel.js'; OBJECTS['light-parcel'] = obj_light_parcel;

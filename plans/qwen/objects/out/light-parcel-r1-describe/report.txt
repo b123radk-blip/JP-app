@@ -1,8 +1,0 @@
-## Describe it: PASS (a fresh model described the five views without the brief: "brown cardboard box with red ribbon")
-  seen: main body: large roughly cubic rectangular box, flat tan/light-brown cardboard, filling most of each panel
-  seen: red bands: bright red flat bands wrapping vertically and horizontally around the box, crossing in a plus on front and back, short ends sticking out past the sides
-  seen: label: small white rectangle on lower-left of front face with dark grey horizontal lines and a black barcode strip along the bottom
-  seen: base edge: very thin dark brown strip along the bottom of the box
-  odd: ribbon bands stick out past the sides instead of sitting flush
-  odd: no lid, handle, tape, opening or other detail on the box
-  odd: label only on the front; all other faces plain
