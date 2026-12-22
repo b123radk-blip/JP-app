@@ -1,0 +1,19 @@
+model glimmer-basalt (Muse Glimmer 1.5 Unbound (Basalt), first round high thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.8 min
+
+Done — plan for 軽い (w1252560) written and committed, nothing pushed.
+
+**Idea:** A girl strains to lift a big black iron weight one-handed, manages only a little and gives up, then picks up a small white parcel with one hand and leaps into the air — heavy = hard, light = easy and fun.
+
+**Files committed:**
+- `plans/qwen/qplans/193-light-weight/plan.md` — 3 scored ideas (pick: idea 1, 14/15), payoff at 5.2, exact positions/hands/beats for `q-light-weight`
+- `goals.json` — 29 goals (big/sees/visible/clear/touches/moves/rests/looks + 2 probes)
+- `layout.json` — gal2 at 0.55, iron-weight at 0.18, light-parcel at 0.94 (beside her, never hiding her)
+- `objects.json` — two new hard-shape objects: `iron-weight` (kettlebell) and `light-parcel` (ribbon + feather), both at 1.5× scale with probes
+- `plans/qwen/done/193-plan-light-weight.md` — planner report
+
+**Checks:**
+- `plan-lint`: **0 errors, 0 warnings**
+- `plan-check`: **27 of 27 PASS** (2 more are picture probes, asked once built), no TOO FAR reach, no snaps. The only whole-loop fault is the intended jump (girl 0.12u airborne at 5.5).
+
+The main struggle was reach geometry: the shoulder sits higher/forward than expected, so the weight hand point had to go to its top corner [0.28, 0.35, 0.22], and the props needed clear gaps from her bounding box for the `rests` checks.
