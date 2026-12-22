@@ -101,3 +101,39 @@ Left: `nothing passes through the woman` still FAILs on 5 skin points at t+3.5 o
 points at local (0.04, -0.02) / (0.03, -0.06) / (0.02, -0.05) - left the count at 4-7, so this is a
 fist/head skin-sample graze at one interpolation moment, not a pose error; the other 17 goals pass with
 margin and I did not trade them for it).
+
+## Round 4
+What I changed (all in `src/effects/vignettes/q-soap.js`, one line): the pitch on the away keys
+1.6, 2.0 and 3.6 went 38 -> 44 deg. Diagnosis: the 5 inside points were not fists (widening the grip
+radius 0.1 -> 0.12 kept the count at exactly 5 and broke all three touches goals); they were her chest
+skin, nearest the Neck bone, with the bar's tilted back face intruding at chest height when the bar
+pulled away to z 0.385. At 44 deg the back face sits forward of her chest at mid-height, clearing the
+graze; 50 deg also cleared it but dropped `the learner sees the woman` to 83% at t+1.8-2.0, so 44 is
+the smallest pitch that clears. The 6.2 key stays at 38 (the scan passes there). Grips, positions and
+all other keys unchanged.
+Checks (last run): `node --check` clean; `npm test` pass 98, fail 0 (content check ok, recipe check ok);
+`check-piece-costs vignette "^q-soap$"` 0 mismatches; `motion` Snaps none; full `inspect --loop 7
+--times 2,4.4 --goals ...`: "## Goals: 4 of 4 PASS", "no measured faults at any moment" (POSSIBLE
+FAULTS: none at t+2 or t+4.4); `check_goals` (loop 7): **18 of 18 PASS**. Overview: she holds the big
+pale-yellow bar with the blue stripe in both hands at chest height, bubbles gathered to her right and
+swollen at 4.4; front and side views show the hands on the bar's ends.
+Goals lines (last check_goals):
+  PASS the soap bar shows big (t+1.8 to t+5.2): 9 moments, minimum at t+5: shows 12.38% as big as the kanji (needs ≥ 12) [112/905 pixels]
+  PASS the learner sees the woman: 16 moments, e.g. t+0: 87% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 16 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS nothing passes through the woman: 16 moments, e.g. t+0: nothing passes into it
+  PASS moves smoothly: no snaps, the loop ends where it starts: no snaps
+  PASS joints move as a body can: elbows fold one way, necks turn within reach: every elbow and neck stays in a human range
+  PASS alive: nobody stands frozen for 1.5 s (a breath, a glance, a weight shift: kit a.alive): no frozen interval found outside declared rest holds
+  PASS nothing slides by itself: a thing lying on the ground moves along it only while something moving pushes it: every move has a cause
+  PASS the body works with the hands: a long move of a held thing comes with the hips or chest moving: every long move of a held thing has the body in it
+  PASS tools go and come back: a held tool used in strokes returns between them: no held thing creeps one way in steps
+  PASS she looks at the soap bar (t+1.8 to t+5.2): gal2's face is up to 11° off soap (worst near t+1.83) (103 samples, needs ≤ 30°; face the target or move the hold inside the gaze ramp)
+  PASS the bar pushes toward the learner as she rubs (t+1.6 to t+2.8): soap moves toward 0.05u (needs ≥ 0.05; all of it: toward you 0.05)
+  PASS the bubbles swell up at the payoff (t+4 to t+4.4): bubbles moves up 0.11u (needs ≥ 0.05; all of it: up 0.11)
+  PASS the learner sees the soap bar (t+1.8 to t+5.2): 21 moments, e.g. t+1.8: 100% shows in the picture (needs ≥ 60); covered by gal2 (own body: hand, arm or hair)
+  PASS her right hand holds the soap bar (t+1.6 to t+5.2): 23 moments, e.g. t+1.6: 0.005u from skin to surface (13 of 475 skin points within 0.01u); to meet the hand the soap would move 0.005u left (needs ≤ 0.015)
+  PASS her left hand rubs the soap bar (t+2 to t+3.2): 7 moments, e.g. t+2: 0.01u from skin to surface (0 of 475 skin points within 0.01u); to meet the hand the soap would move 0.01u right (needs ≤ 0.015)
+  PASS her left hand rubs the soap bar the other way (t+3.6 to t+4.8): 8 moments, e.g. t+3.6: 0.008u from skin to surface (16 of 475 skin points within 0.01u); to meet the hand the soap would move 0.008u right (needs ≤ 0.015)
+  PASS her eyes show (t+1.8 to t+5.2): 21 moments, e.g. t+1.8: 74% shows in the picture (needs ≥ 60)
+Left: nothing. All 18 goals PASS and the whole-loop scan is clean.
