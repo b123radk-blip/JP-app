@@ -1,5 +1,5 @@
 // JP-app tools for Qwen in pi: check_goals, measure, try_value, motion, seat, review_numbers, and for planning plan_lint,
-// kit_try and plan_check. Each runs scripts/qtool.mjs and returns its short
+// kit_try, plan_check, nudge and guess_meaning. Each runs scripts/qtool.mjs and returns its short
 // report, so Qwen gets exact numbers instead of reading long reports or guessing. Load it with
 //   pi --extension scripts/pi/jp-tools.ts
 // (qwen-watch.mjs does this for every plan). Plain JavaScript in a .ts file and no imports from pi itself, so it works
@@ -44,6 +44,12 @@ export default function (pi) {
       input.plan, input.goals, input.pattern, input.glob].filter(x => typeof x === "string");
     if (fields.some(x => blind.some(re => re.test(x) || re.test(x.replaceAll("\\", "/")))))
       return {block:true, reason:"Blind trial. This reference is excluded. Continue from the supplied brief."};
+  });
+  // A shell command has no time limit of its own: one `while(true){}` cost a whole 15-minute round (192b, 2026-12-22).
+  const LIMIT = 240;
+  pi.on("tool_call", event => {
+    if (event.toolName !== "bash" || !event.input) return;
+    if (!(event.input.timeout > 0) || event.input.timeout > LIMIT) event.input.timeout = LIMIT;
   });
   pi.registerTool({
     name: "check_goals",
@@ -190,6 +196,36 @@ export default function (pi) {
     }, required: ["card", "layout"], additionalProperties: false },
     async execute(_id, p, signal, _onUpdate, ctx) {
       return qtool(ctx?.cwd ?? process.cwd(), [p.card, p.layout, ...(p.goals ? ["--goals", p.goals] : []), ...(p.times ? ["--times", String(p.times)] : [])], signal, "scripts/plan-check.mjs");
+    },
+  });
+  pi.registerTool({
+    name: "nudge",
+    label: "Auto-nudge",
+    description: "Clear the last few failing goals of a layout by trying hundreds of small moves for you (up to a minute): places of things and people, heights of held things, pitches, hand points, and the scale of things with a size goal. It changes only numbers, never the staging, the timing or the goals, and writes the result into the layout file. Use it as soon as 4 goals or fewer fail, INSTEAD of tuning numbers by hand. It says what it moved (copy those into plan.md) or which goals no small move can clear (then change the staging or the goal, not the numbers).",
+    promptSnippet: "nudge: solves the last failing layout goals by itself (small moves only); use it instead of tuning numbers by hand",
+    parameters: { type: "object", properties: {
+      card: str("the card id"),
+      layout: str("the layout.json file (changed in place)"),
+      goals: str("the goals.json file"),
+      keep: str("things that must not move, comma-separated names"),
+    }, required: ["card", "layout", "goals"], additionalProperties: false },
+    async execute(_id, p, signal, _onUpdate, ctx) {
+      return qtool(ctx?.cwd ?? process.cwd(), [p.card, p.layout, "--goals", p.goals, "--write", ...(p.keep ? ["--keep", p.keep] : [])], signal, "scripts/nudge.mjs");
+    },
+  });
+  if (process.env.JP_MODEL) pi.registerTool({
+    name: "guess_meaning",
+    label: "Guess the meaning",
+    description: "Does your idea teach the word? A fresh model that never sees the word reads your three ideas (as a story) and says what each one teaches: GUESSED, PICKED (chosen over its own guesses) or LOST, with what it reads as instead. Run it in Stage 1, before any layout. With a layout it looks at the rough scene instead.",
+    promptSnippet: "guess_meaning: a fresh model guesses the word from your ideas (Stage 1) or from the rough scene",
+    parameters: { type: "object", properties: {
+      card: str("the card id"),
+      plan: str("the plan.md file with its ## Ideas list"),
+      layout: str("the layout.json file: look at the rough scene instead of the ideas"),
+    }, required: ["card", "plan"], additionalProperties: false },
+    async execute(_id, p, signal, _onUpdate, ctx) {
+      const cwd = ctx?.cwd ?? process.cwd(), m = ["--model", process.env.JP_MODEL];
+      return qtool(cwd, p.layout ? [p.card, "--layout", p.layout, "--plan", p.plan, ...m] : [p.card, "--ideas", p.plan, ...m], signal, "scripts/guess.mjs");
     },
   });
 }

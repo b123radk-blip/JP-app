@@ -30,6 +30,11 @@ stop tuning it: say in plan.md what fails and why, and go on (a builder or Opus 
   ```
   Three numbered lines, nothing else in the list; the pick is the highest total with sense at least 2 (both checked). A fresh judge then scores your three ideas without your scores; if
   it rates another idea 2 or more higher, or your pick low on sense, the plan comes back to you.
+- **Does it say the word?** Run `guess_meaning` (card, plan) on the three ideas before any layout. A fresh model that never
+  sees the word says what each one teaches. LOST names what it reads as instead: change what happens, or pick another.
+- **One idea, nothing extra:** every person, thing and beat must add to the meaning; cut the rest. The LAST thing that
+  happens is what gets remembered, so end on the meaning (a second story after it, a gift, a dance of joy, teaches that
+  instead). At most two people and three things that matter.
 - **Payoff:** a line `Payoff: <second>: <what happens>`: the moment the meaning lands (the bus finally comes and he
   jumps; the light comes on and the cat blinks). Something reacts to it, 0.15-0.55 s after it, and the result stays on
   screen at least 0.4 s inside the loop.
@@ -87,6 +92,10 @@ by object tasks BEFORE the build, each checked alone and asked about by a model 
 
 ## Stage 2: layout (layout.json), then plan_check
 Batch related changes. Run `plan_check` (card, layout, goals) once per batch.
+**Do not tune numbers by hand.** As soon as 4 goals or fewer fail, call `nudge` (card, layout, goals): it tries hundreds of
+small moves and writes the ones that work into the layout. If it says no small move clears a goal, two goals pull against
+each other: change the staging (another side, another height, fewer things) or the goal, then nudge again. Things that show
+within 3% of the number asked count as close enough.
 Use one-line unique goal labels. Use `"x":[lo,hi]` on offset goals.
 Give each key prop matching big and sees windows for at least 0.5 seconds at the payoff.
 Use box = size times layout scale. New objects are placeholders until the watcher replays the layout.

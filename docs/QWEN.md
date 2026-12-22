@@ -156,6 +156,21 @@ for good; a rounded thing covers less picture than the box the plan was tuned on
 only a check that can't finish holds the card. In describe-it only "looks like something else" counts as not recognised;
 a part missing or odd is a part (one repair round, then a note).
 
+## Faster planning (2026-12-22)
+Measured on 99 minutes of planning: 56% was waiting for plan-check, and half its runs were 0.01u nudges.
+- **Checkers 3-4 times faster, same numbers** (`quiet()` in `lib/browser.mjs`): a page that is only measured no longer draws
+  itself 60 times a second, works out a posed skin once per moment (not once per ray), and steps forward in time instead of
+  replaying the card for every moment. plan-check measures the sizes alongside the rest.
+- **Auto-nudge** (`scripts/nudge.mjs`, tool `nudge`; `lib/check-engine.mjs`, `lib/nudge.mjs`): clears the last 1-4 failing goals
+  of a layout with small moves. Plain moves of whole things first (three roads side by side), then an evolution strategy. Half
+  the cores, at most 8 browsers. The watcher runs it after a planning round that ends 1-4 goals short; the model then
+  only brings plan.md into line. "No small move clears it" means two goals pull against each other: change the staging.
+- **Close enough:** `visible`, `big` and `sees` pass within 3% of the number asked (`CLOSE` in `lib/goals.mjs`), and say so.
+- **What does it teach?** (`scripts/guess.mjs`, tool `guess_meaning`): a fresh model that never sees the word guesses it, from
+  the ideas as text (Stage 1), from the rough scene (once, after every number passes; LOST goes into the repair round), and
+  from the finished scene (on record in the loop file, no verdict yet: calibrate it on cards brad has judged first).
+- Shell commands in pi stop after 240 s (`jp-tools.ts`): one `while(true){}` had cost a whole round.
+
 ## Read it back (2026-12-07)
 Many misses came from the brief's words, not the building ("two hands" on a clock gave human hands). `node
 scripts/read-back.mjs <object task.md> --model basalt`: a fresh model reads only the brief (no files, no code) and says

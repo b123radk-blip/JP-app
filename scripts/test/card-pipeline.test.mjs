@@ -77,7 +77,7 @@ test('minimum visible area is measured before rounding and records worst time',(
   const c=goalChecker([{goal:'size',big:'bag',min:8}]);
   for(const [dt,seenPx] of [[0,90],[1,80]]) c.note({hidden:[{watch:'bag',area:9,seenPx,glyphPx:1000}]},dt);
   assert.match(c.lines(()=>'',1).join(' '),/minimum at t\+1.*80\/1000/);
-  c.note({hidden:[{watch:'bag',area:8,seenPx:79,glyphPx:1000}]},2);
+  c.note({hidden:[{watch:'bag',area:8,seenPx:77,glyphPx:1000}]},2);
   assert.equal(c.failed(),1);
 });
 test('count without an explicit bound needs at least one match',()=>{
@@ -112,12 +112,14 @@ test('synthetic edge statistics ignore image borders and missing alpha',()=>{
 test('pi hook blocks a named sibling before a read or shell tool',async()=>{
   const source=readFileSync('scripts/pi/jp-tools.ts','utf8');
   const extension=(await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'))).default;
-  let hook;
+  const hooks=[], hook=e=>hooks.map(h=>h(e)).find(Boolean);
   process.env.JP_BLIND='["objects/other"]';
-  try {extension({registerTool(){},on(name,fn){if(name==='tool_call')hook=fn;}});} finally {delete process.env.JP_BLIND;}
+  try {extension({registerTool(){},on(name,fn){if(name==='tool_call')hooks.push(fn);}});} finally {delete process.env.JP_BLIND;}
   assert.ok(hook({input:{path:'objects\\OTHER.js'}}).block);
   assert.ok(hook({input:{command:'cat objects/other.js'}}).block);
   assert.equal(hook({input:{path:'objects/own.js'}}),undefined);
+  const run=(toolName,input)=>{hook({toolName,input});return input.timeout;};
+  assert.equal(run('bash',{command:'x'}),240);assert.equal(run('bash',{command:'x',timeout:9999}),240);assert.equal(run('bash',{command:'x',timeout:30}),30);assert.equal(run('read',{path:'x'}),undefined);
 });
 function temp(t) {
   const root=mkdtempSync(join(tmpdir(),'jp test '));
@@ -193,7 +195,9 @@ if(p.includes('you are the planner')) {
     (await import('node:fs')).appendFileSync('.cache/calls','replay\\n');
     if(process.env.MODE==='gone'){console.log('FAIL missing registered object, refusing a placeholder replay');process.exit(2);}
     if(process.env.MODE==='small'){console.log('## Goals the layout can check: 0 of 1 PASS\\n  FAIL real crate too small');process.exit(1);}
-  } console.log('## Goals the layout can check: 1 of 1 PASS');`);
+  }
+  if(process.env.MODE==='nudge' && !(await import('node:fs')).existsSync('p/nudged')){console.log('## Goals the layout can check: 0 of 1 PASS\\n  FAIL crate shows big: 9%');process.exit(1);}
+  console.log('## Goals the layout can check: 1 of 1 PASS');`);
   write('scripts/object-verify.mjs',`if(!process.argv.includes('--lint') && process.env.MODE==='failed'){
     console.log('FIX plain: broken');process.exit(1);
   } console.log('VERIFY COMPLETE: done');`);
@@ -202,6 +206,8 @@ if(p.includes('you are the planner')) {
   emit('motion','## Motion goals: 1 of 1 PASS\n  PASS moves smoothly: ok');
   emit('scene-lint','## Code check: 0 errors');
   emit('qtool','restored');
+  emit('guess','## What does it teach? READS (x)\n\n  GUESSED the scene: said "a crate" first');
+  write('scripts/nudge.mjs',`(await import('node:fs')).writeFileSync('p/nudged','x');console.log('All pass: 1 of 1\\nMoved: crate x -0.042u');`);
   write('scripts/probe.mjs',`if(process.argv.includes('--goals') && process.env.MODE==='drop'){
     console.log('ERROR: the model server is not answering');process.exit(2);
   }
@@ -217,10 +223,10 @@ if(p.includes('you are the planner')) {
   } console.log('## Picture questions: 1 of 1 PASS\\n  PASS which: a');`);
   git('add','.');git('commit','-qm','fixture');git('push','-qu','origin','worker');
   const run=()=>spawnSync(process.execPath,['scripts/qwen-watch.mjs','--once','--no-review','--reviewer','local','--model','basalt'],{
-    cwd,timeout:45000,encoding:'utf8',env:{...process.env,PI_ARGS:'',PI_CMD:fake,PI_JS:fake,MODE:mode,QWEN_BRANCH:'worker',QWEN_PLAN_ONE_ROUND:'1',npm_config_offline:'true'}});
+    cwd,timeout:45000,encoding:'utf8',env:{...process.env,PI_ARGS:'',PI_CMD:fake,PI_JS:fake,MODE:mode,QWEN_BRANCH:'worker',...(mode==='nudge'?{}:{QWEN_PLAN_ONE_ROUND:'1'}),npm_config_offline:'true'}});
   return {run,read,write,git,has:p=>existsSync(file(p))};
 }
-for(const [mode,expected] of [['detail','plan object object replay build review'],['above','plan object replay build review'],['worse','plan object object object replay build review'],['ok','plan object replay build review'],['failed','plan object object object'],['small','plan object replay build review'],['gone','plan object replay'],['odd','plan object object replay build review'],['drop','plan object replay build'],['offline','plan']]) {
+for(const [mode,expected] of [['nudge','plan build object replay build review'],['detail','plan object object replay build review'],['above','plan object replay build review'],['worse','plan object object object replay build review'],['ok','plan object replay build review'],['failed','plan object object object'],['small','plan object replay build review'],['gone','plan object replay'],['odd','plan object object replay build review'],['drop','plan object replay build'],['offline','plan']]) {
   test('watcher fixture '+mode,t=>{
     const w=worker(t,mode), r=w.run(), output=r.stdout+r.stderr;
     assert.equal(r.status,0,output);
@@ -239,10 +245,12 @@ for(const [mode,expected] of [['detail','plan object object replay build review'
       assert.equal(w.read('.cache/calls').trim().split(/\r?\n/).length,4);
     }else{
       const loop=w.read('plans/qwen/loop/b.md');
-      assert.match(loop,/^(ok|detail|above|worse|small|odd)$/.test(mode)?/## Outcome: APPROVED by local/:/## Outcome: NOT DONE/);
+      assert.match(loop,/^(ok|detail|above|worse|small|odd|nudge)$/.test(mode)?/## Outcome: APPROVED by local/:/## Outcome: NOT DONE/);
       const b=w.read('plans/qwen/queue/b.md'), obj=()=>w.read('plans/qwen/loop/b-obj-crate.md');
       if(mode==='detail'){assert.match(obj(),/OBJECT DONE \(round 2\) \(went ahead, 1 part not clear/);assert.match(b,/"grooves" is not right/);}
       if(mode==='small') assert.match(b,/Notes from the real objects[\s\S]*real crate too small/);
+      if(mode==='nudge'){const a=w.read('plans/qwen/loop/a.md');assert.match(a,/Auto-nudge: All pass/);assert.match(a,/Round 2: Qwen fixes 1 problem/);assert.match(a,/PLANNED/);}
+      if(mode==='ok') assert.match(loop,/GUESSED the scene/);
       if(mode==='gone') assert.match(loop,/could not be measured/);
       if(mode==='odd') assert.match(b,/has what a real one doesn't: a fin/);
       if(mode==='above'){assert.match(obj(),/OBJECT DONE \(round 1\) \(\d/);assert.match(b,/only from above/);}

@@ -11,7 +11,8 @@ import { probeProblem } from './lib/plan-shapes.mjs';
 //     vignette type instead of its own; --recipe r.json: another recipe)
 //   --dry: pictures only (.cache/probe/<card>/), no model; --asks 1: ask once; --thinking low: the model's thinking;
 //   --zoom 2: a close-up (the same crop, twice the pixels); --six: one object (object-view) from six sides on one picture,
-//     for a question about a part (lib/object-views.mjs); --tie: two answers that disagree are settled by a third
+//     for a question about a part (lib/object-views.mjs); --tags layout.json: the layout's stand-in boxes (objects not made
+//     yet) with their names written on them (scripts/guess.mjs); --tie: two answers that disagree are settled by a third
 // Probe goal (in a plan's goals file, next to the others; times in seconds after the strokes, like every goal):
 //   { "goal": "the thing on the stand reads as a shoe", "probe": "What is the object on the wooden stand?",
 //     "choices": ["a shoe", "a box", "a loaf of bread", "a stone"], "answer": "a shoe", "t": 2 }
@@ -46,6 +47,8 @@ if (!Number.isInteger(ASKS) || ASKS < 1 || ASKS > 8 || !Number.isFinite(ZOOM)) {
   console.error('SHAPE use 1–8 asks and numeric zoom'); process.exit(2);
 }
 const VIEWS = has('--six') ? SIX : null;
+// stand-ins: a layout's objects that are still only a box -> [mesh name, what it will be]
+const TAGS = arg('--tags') ? (readJSON(arg('--tags')).things ?? []).filter((t) => t.object && t.box).map((t) => [t.name ?? t.object, String(t.object).replace(/-/g, ' ')]) : [];
 mkdirSync(OUT, { recursive: true });
 
 // ---- 1. the pictures
@@ -108,13 +111,17 @@ try {
         await measure(t, side);
         await page.evaluate(() => { const { kit } = window.__app.app; kit.renderer.render(kit.scene, kit.camera); });
         await page.waitForTimeout(30);
-        imgs.push((await page.screenshot({ clip, type: 'png' })).toString('base64'));
+        const tags = TAGS.length ? await page.evaluate(async (list) => {
+          const THREE = await import('three'), { kit } = window.__app.app, vg = kit.scene.getObjectByName('vignette'), blank = vg.children.find((c) => c.userData.blockout)?.userData.blockout ?? [];
+          return list.map(([n, say]) => { const it = blank.find((x) => x.th.name === n); if (!it || it.resolved || !it.obj.visible) return null; kit.scene.updateMatrixWorld(true); kit.camera.updateMatrixWorld(true); const v = new THREE.Box3().setFromObject(it.obj, true).getCenter(new THREE.Vector3()).project(kit.camera); return { say, x: (v.x + 1) / 2 * innerWidth, y: (1 - v.y) / 2 * innerHeight }; }).filter(Boolean);
+        }, TAGS) : [];
+        imgs.push([(await page.screenshot({ clip, type: 'png' })).toString('base64'), tags.map((g) => ({ say: g.say, x: (g.x - clip.x) / clip.width, y: (g.y - clip.y) / clip.width }))]);
       }
       // one picture, the moments side by side, numbered in order (no other text); a tile is the seat crop, shown at
       // least 224 px (the model's eye needs that many pixels; enlarging adds no detail the seat does not have)
       const tile = Math.max(224, side * ZOOM), gap = 6, cols = VIEWS ? 3 : ts.length, rows = Math.ceil(ts.length / cols);
       const sheet = await browser.newPage({ viewport: { width: tile * cols + gap * (cols - 1), height: tile * rows + gap * (rows - 1) } });
-      await sheet.setContent(`<body style="margin:0;background:#222;display:flex;flex-wrap:wrap;gap:${gap}px">${imgs.map((b, k) => `<div style="position:relative;width:${tile}px;height:${tile}px;flex:none"><img src="data:image/png;base64,${b}" style="width:${tile}px;height:${tile}px;display:block">${ts.length > 1 ? `<span style="position:absolute;left:4px;top:2px;color:#fff;background:#000a;font:bold 16px sans-serif;padding:0 4px">${k + 1}</span>` : ''}</div>`).join('')}</body>`);
+      await sheet.setContent(`<body style="margin:0;background:#222;display:flex;flex-wrap:wrap;gap:${gap}px">${imgs.map(([b, tags], k) => `<div style="position:relative;width:${tile}px;height:${tile}px;flex:none"><img src="data:image/png;base64,${b}" style="width:${tile}px;height:${tile}px;display:block">${tags.map((g) => `<span style="position:absolute;left:${(100 * g.x).toFixed(1)}%;top:${(100 * g.y).toFixed(1)}%;transform:translate(-50%,-50%);color:#111;background:#ffffffd0;font:11px sans-serif;padding:0 3px;border-radius:2px;white-space:nowrap">${g.say}</span>`).join('')}${ts.length > 1 ? `<span style="position:absolute;left:4px;top:2px;color:#fff;background:#000a;font:bold 16px sans-serif;padding:0 4px">${k + 1}</span>` : ''}</div>`).join('')}</body>`);
       const file = `${OUT}/probe-${i + 1}.png`;
       await sheet.screenshot({ path: file }); await sheet.close();
       pics.push(file);

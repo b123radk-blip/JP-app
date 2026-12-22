@@ -110,7 +110,7 @@ function runPi(name, round, prompt, ms, M) {
   const sd = `.cache/pi-sessions/${bare(name).slice(0,40)}-${sessionSuffix()}`;
   const task = existsSync(`${Q}/${name}`) ? readFileSync(`${Q}/${name}`, 'utf8') : '';
   const blind = blindPatterns(task).map(p => p.source);
-  const env = {...process.env, JP_BLIND:JSON.stringify(blind)};
+  const env = {...process.env, JP_BLIND:JSON.stringify(blind), JP_MODEL:M.name ?? ''};
   if (blind.length && !existsSync('scripts/pi/jp-tools.ts')) throw Error('blind guard extension absent');
   // the JP-app tools (check_goals, measure, try_value: scripts/pi/jp-tools.ts) ride along with every run
   const extra = M.pi.split(' ').filter(Boolean);
@@ -132,7 +132,7 @@ function runPi(name, round, prompt, ms, M) {
   });
 }
 const STUCK = new Map();
-const CHECK_TOOLS = /^(check_goals|plan_check|plan_lint|motion|seat|review_numbers|kit_try)$/i, CHECK_CMD = /\bnode(\.exe)?\s+"?(\.[\\/])?scripts[\\/](inspect|plan-check|plan-lint|object-verify|object-check|motion|seat|qtool|probe)\.mjs/;
+const CHECK_TOOLS = /^(check_goals|plan_check|plan_lint|motion|seat|review_numbers|kit_try|nudge|guess_meaning)$/i, CHECK_CMD = /\bnode(\.exe)?\s+"?(\.[\\/])?scripts[\\/](inspect|plan-check|plan-lint|object-verify|object-check|motion|seat|qtool|probe)\.mjs/;
 // a tool result that is a check: its FAIL / ERROR / SHAPE lines are its signature
 function stuckIn(sd) {
   if (!existsSync(sd)) return null;
@@ -169,7 +169,7 @@ const fixPrompt = (name, round, why, plan = '', notes = '') => `Read plans/qwen/
 // the watcher's own checks, after Qwen stops: npm test, then the goals (numbers only)
 // A planning task (a queue file with "Task: plan"): Qwen writes a plan, goals and a layout for a card, as Opus does
 // (plans/haiku/PLANNING.md), and checks them with plan-check; nobody builds anything. Output: the files the task names.
-const planTaskPrompt = (name, minutes = 30) => `Read plans/qwen/README.md (your standing rules), then the skill plan-a-card (how to plan, the checks, and the kit facts plans got wrong before), then the task plans/qwen/queue/${name}, and do exactly what it says: you are the planner this time, not the builder. Write no scene code. Work in the skill's four stages (story and beats; layout checked with the tool plan_check; goals from the checked numbers; code notes), each checked before the next. Try any kit call you are unsure of with the tool kit_try. Before you commit, the tool plan_lint must show 0 errors and plan_check no FAIL, no TOO FAR reach, no snap. You have about ${minutes} minutes: write every output file early (rough is fine) and commit, then improve them; if one goal still fails after 4 tries of the same kind, stop tuning it and say in plan.md what fails and why. Finish with the files the task asks for, committed. Do not push.\n`;
+const planTaskPrompt = (name, minutes = 30) => `Read plans/qwen/README.md (your standing rules), then the skill plan-a-card (how to plan, the checks, and the kit facts plans got wrong before), then the task plans/qwen/queue/${name}, and do exactly what it says: you are the planner this time, not the builder. Write no scene code. Work in the skill's four stages (story and beats; layout checked with the tool plan_check; goals from the checked numbers; code notes), each checked before the next. Try any kit call you are unsure of with the tool kit_try. Before you commit, the tool plan_lint must show 0 errors and plan_check no FAIL, no TOO FAR reach, no snap. You have about ${minutes} minutes: write every output file early (rough is fine) and commit, then improve them; never tune numbers by hand: once 4 goals or fewer fail, the tool nudge clears them, and what it cannot clear needs another staging or goal; say in plan.md what still fails and why. Finish with the files the task asks for, committed. Do not push.\n`;
 const planFixPrompt = (name, why) => `Round 2 of the planning task plans/qwen/queue/${name} (read it again; the skill plan-a-card too). The watcher checked your files and found these problems:\n\n${why}\n\nFix the plan, goals and layout (all three must keep agreeing), run plan-lint and plan-check again until plan-lint shows 0 errors and plan-check no FAIL, update your report, and commit. Write no scene code. Do not push.\n`;
 // files a blind task may not open: each "Blind:" pattern (a regular expression) against every path or command Qwen used
 function peeks(sd, plan, own = '') {
@@ -421,6 +421,15 @@ model that sees only the picture and asks what it is, and yes/no questions about
   if (files.length) say(`Watcher: queued ${files.length} object task${files.length > 1 ? 's' : ''} before the build: ${files.join(', ')}`);
   return files;
 }
+// What does it teach? (scripts/guess.mjs) A fresh model guesses the word from the picture alone. -> the LOST line, or null
+async function guessMeaning(card, M, args, rec, say) {
+  const r = await run(process.execPath, ['scripts/guess.mjs', card, '--model', M.name, ...args], { ms: 12 * 60000 });
+  if (/not answering/.test(r.out)) throw Error(SERVER_DOWN);
+  const lines = r.out.split(/\r?\n/).filter((l) => /^## What does it teach|^\s+(GUESSED|PICKED|LOST) /.test(l));
+  if (![0, 1].includes(r.code) || lines.length < 2) { say(`Guess the meaning: could not run (${tail(r.out, 1)})`); return null; }
+  rec.push('```', ...lines, '```'); say(`Guess the meaning: ${lines[1].trim().slice(0, 300)}`);
+  return r.code === 1 ? lines.find((l) => /^\s+LOST /.test(l)).trim() : null;
+}
 async function planTask(name, plan, M, t0, base, rec, say) {
   say('## Qwen plans');
   let r = await runPi(name, 1, planTaskPrompt(name, Math.round(M.first / 60000)), M.first, M);
@@ -446,7 +455,7 @@ async function planTask(name, plan, M, t0, base, rec, say) {
   const md = outs.find((f) => f.endsWith('.md'));
   if (!card || !md || !lay || !gl) return 'NOT DONE: require Card and Out with plan.md, layout.json and goals.json';
   // plan-check (the layout on the real models) and plan-lint (the plan against itself); one fix round if either complains
-  let faults = [], crashed = null;
+  let faults = [], crashed = null, guessed = false;
   const verify = async () => {
     const probs = []; faults = [];
     if (missing.length) return probs;
@@ -497,15 +506,35 @@ async function planTask(name, plan, M, t0, base, rec, say) {
           probs.push(...pl.filter(l => /^\s+FAIL /.test(l)).map(l => 'plan picture ' + l.trim()));
         }
       }
+      // every number is right: does the rough scene say the word? Asked once; a plan that still reads as something else
+      // after its repair round is built anyway, with that on record for the person who judges it
+      if (!probs.length && !crashed && pc.code === 0) {
+        const lostTo = await guessMeaning(card, M, ['--layout', lay, '--plan', md], rec, say);
+        if (lostTo && !guessed) probs.push(`plan picture, what it teaches: a fresh model saw only the rough scene. ${lostTo} Change the staging or the ending so the last thing seen is the meaning, and cut what does not add to it`);
+        guessed = true;
+      }
     }
     return probs;
   };
   let probs = await verify();
   if (crashed) { say(`Watcher: TOOL CRASH: ${crashed}`); return `NEEDS OPUS: tool crash (ours, not the plan's): ${crashed.slice(0, 200)}`; }
+  // 1-4 measured goals short: the computer clears those (scripts/nudge.mjs), the model only brings its plan into line
+  let moved = null;
+  const numeric = probs.filter((x) => /^plan-check FAIL /.test(x));
+  if (numeric.length && numeric.length <= 4 && !missing.length && !process.env.QWEN_PLAN_ONE_ROUND) {
+    const n = await run(process.execPath, ['scripts/nudge.mjs', card, lay, '--goals', gl, '--write'], { ms: 5 * 60000 });
+    const lines = n.out.split(/\r?\n/).filter((l) => /^(Start|All pass|Better|No better|Moved|Still short)/.test(l));
+    say(`Auto-nudge: ${lines.filter((l) => !/^Start/.test(l)).join(' ').slice(0, 500) || `could not run (${tail(n.out, 1)})`}`);
+    if (/^(All pass|Better)/m.test(n.out)) {
+      moved = lines.find((l) => l.startsWith('Moved'));
+      commitLeftovers(`Auto-nudge: ${name}`); probs = await verify();
+      if (crashed) return `NEEDS OPUS: tool crash (ours, not the plan's): ${crashed.slice(0, 200)}`;
+    }
+  }
   // faults the layout shows go to the fix round too, but only goal FAILs, lint ERRORs and a broken check need Opus after it
   // a missing output (round 1 ran out of time) gets the same one extra round: finish the files first
-  if ((probs.length || faults.length || missing.length) && !process.env.QWEN_PLAN_ONE_ROUND) {
-    const all = [...missing.map((m) => `output ${m}: write it (round 1 ran out of time; read what you already wrote and finish, don't start over)`), ...probs, ...faults];
+  if ((probs.length || faults.length || missing.length || moved) && !process.env.QWEN_PLAN_ONE_ROUND) {
+    const all = [...missing.map((m) => `output ${m}: write it (round 1 ran out of time; read what you already wrote and finish, don't start over)`), ...(moved ? [`the watcher moved some numbers in layout.json so its goals pass (${moved}). Read the layout and bring plan.md and objects.json into line with it: same places, same scales. Do not tune them again`] : []), ...probs, ...faults];
     say(`## Round 2: Qwen fixes ${all.length} problem${all.length > 1 ? 's' : ''}`);
     r = await runPi(name, 2, planFixPrompt(name, all.join("\n")), M.first, M);
     if (r.stuck) say(`Watcher: stopped Qwen's round early: ${r.stuck}`);
@@ -959,6 +988,8 @@ async function executeTask(name) {
     if (!lastCheck.ok) { why = syntaxNote(base) + (badNote ? `${badNote}\n\n` : '') + checkText(lastCheck) + (g ? `\n\nAlso: the watcher ${g}.` : ''); badNote = null; push(name, rec); continue; }
     // The review starts on a clean tree. Checkers can leave tracked render artefacts.
     commitLeftovers('Build checks ' + name);
+    // on record for the person who judges the scene: what a fresh pair of eyes takes it to mean (no verdict yet)
+    if (lastCheck.card ?? plan.match(/^Card:[ \t]*(\S+)/m)?.[1]) await guessMeaning(plan.match(/^Card:[ \t]*(\S+)/m)[1], M, [], rec, say);
     const who = planReviewer(plan) === 'local' ? 'local reviewer' : 'Opus';
     if (reviewOff && who === 'Opus') { outcome = `CHECKS PASS, NOT REVIEWED (review ${reviewOff})`; break; }
     let v = null;

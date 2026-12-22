@@ -8,7 +8,7 @@ const near = (a, b, d) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < d;
 // a loop still closes; a hand's point close to a thing moves along with that thing and has a small move of its own.
 //   keep: names that must stay; big: names with a size goal (their scale may change a little)
 export function knobs(things, { keep = [], big = [], reach = 0.08 } = {}) {
-  const out = [], places = [];
+  const out = [], places = [], sizes = new Map();
   // whole: moves a whole thing (tried first, one at a time); the rest are one place or one hand point
   const add = (name, max, apply, whole = false) => out.push({ name, max, apply, whole });
   things.forEach((th, i) => {
@@ -31,7 +31,7 @@ export function knobs(things, { keep = [], big = [], reach = 0.08 } = {}) {
       if (!th.model && !(p.rest && seen.length > 1) && !(p.rest && low < 0.02)) add(`${label} y`, reach, (v) => { p.d[1] = v; }, one);
       if (Math.abs(p.pitch) > 1) add(`${label} pitch`, 12, (v) => { p.dp = v; }, one);
     }
-    if (!fixed && !th.model && !th.pivot && big.some((b) => b.toLowerCase() === name.toLowerCase())) add(`${name} scale`, 0.12, (v) => { th.__scale = v; }, true);
+    if (!fixed && !th.model && !th.pivot && big.some((b) => b.toLowerCase() === name.toLowerCase())) add(`${name} scale`, 0.12, (v) => { sizes.set(i, v); }, true);
   });
   // hand points
   const hands = [];
@@ -53,7 +53,7 @@ export function knobs(things, { keep = [], big = [], reach = 0.08 } = {}) {
       if (t.keys) { const k = t.keys[a]; while (k.length < 4) k.push(0); for (let q = 0; q < 3; q++) k[q + 1] = r3((k[q + 1] ?? 0) + p.d[q] + p.all.d[q]); const dp = Math.abs(k[5] ?? 0) > 1 ? (p.dp ?? 0) + (p.all.dp ?? 0) : 0; if (dp) k[5] = Math.round((k[5] + dp) * 10) / 10; }
       else t.at = at3([0, ...(t.at ?? [0.9, 0, 0])]).map((v, q) => r3(v + p.d[q] + p.all.d[q]));
     }
-    ts.forEach((t, i) => { const s = things[i].__scale; delete t.__scale; if (s) t.scale = r3((t.scale ?? 1) * (1 + s)); });
+    ts.forEach((t, i) => { const s = sizes.get(i); if (s) t.scale = r3((t.scale ?? 1) * (1 + s)); });
     for (const h of hands) ts[h.i].hands[h.j].to = h.to.map((v, q) => r3(v + h.d[q] + (h.host ? h.host.d[q] + h.host.all.d[q] : 0)));
     return ts;
   };
