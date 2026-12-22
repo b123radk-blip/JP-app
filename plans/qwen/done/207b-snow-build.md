@@ -64,3 +64,48 @@ The only whole-loop note in `check_goals` is gal2 84% visible at t+2.5 (14% behi
 things) — the tray held in front of her is the scene; the girl-shows goal is measured as "close enough"
 (84% vs 85) and passes 18/18 moments. The plan's own real-objects note (tray visibility 54–56% in the
 blockout) is resolved in the built scene: seat shows 78–95%.
+
+## Round 2
+
+Watcher: two fresh models saw only the finished scene and took it for steam/food ("tray of food with white
+steam/bubbles rising from it"), though all goals passed. Diagnosis from the round-1 overview: the flakes were
+smooth white spheres (bubbles) in a wide column over her head, and the heap was a flat white pancake
+(height 0.049u vs width 0.164u) on the tray's pale floor — an egg on a plate from the front.
+
+What I changed (only `src/effects/vignettes/q-snow.js`, story/goals untouched):
+- Flakes are now six-pointed stars (three crossed 0.026u bars in one `many()` draw call, as the frost in
+  `actions.js`), tumbling as they fall (`flakes.set` rotation from `f` and `i`), 28 of them, in a narrower
+  column centred at x 0.73 (spread 0.18u, over the tray's right half, off her face) falling onto the heap's
+  top (`0.55 + 0.09 * grow`).
+- Heap domed instead of flattened: sphere centre y 0.0225→0.028u, geometry scale y 0.6→0.85, heap scale
+  y 0.9→1.05 and z 1.3→1.55 (wider in depth, so it fills the tray from above/front-right without raising
+  its top over her chest); growth starts at 0.4 instead of 0.8, so the heap is bigger earlier; payoff
+  hold 5.5–6.0 unchanged, last thing seen still the full tray.
+- Tried and rejected (each 18/19): a taller heap (y scale 1.1, top 0.656u) and a wider heap (x 1.45, z 1.9,
+  also shifted to x 0.73) — both dropped her to 82% visible at t+6. The kept heap is at the girl-visibility
+  cap (83%, "close enough").
+
+Checks (real last lines):
+- `node --check src/effects/vignettes/q-snow.js`: no output. `npm test`: pass 110, fail 0 (1 skipped);
+  `content check ok: 855 cards`; `recipe check ok`.
+- `node scripts/check-piece-costs.mjs vignette "^q-snow$"`: `764 recipes, 0 cost mismatches` (stars merge
+  into the one `many()` draw call, cost unchanged).
+- `node scripts/motion.mjs w1386500 --goals plans/qwen/qplans/207-snow/goals.json --loop 8`: `Snaps: none`;
+  `Motion goals: 10 of 10 PASS`; hands ease in t+0–0.4 and back t+7.6–8, head tips to the tray t+0.4–1.23.
+- `node scripts/inspect.mjs w1386500 --goals ... --loop 8 --times 0.5,2,4.5,6.0`: Goals 5 of 5 PASS;
+  POSSIBLE FAULTS only `T1 model gal2: 83% visible (13% behind the tray, 5% behind other things)` at t+6
+  (the tray held in front of her is the scene; 83% is "close enough" to 85, as in round 1). Hands touch
+  the tray at 0u, no body passes into anything.
+- Orbit: `plans/qwen/renders/207-snow.jpg` (t 2, 4.5, 6.0). Front view: star flakes clearly falling into
+  the tray and the white heap growing in it by t+6; right/top views show the heap piled in the tray's
+  depth. The front view still reads weakest (heap seen as a white oval on the pale floor), but the falling
+  stars — not rising bubbles — are now the moving cue.
+
+Goals lines of the last inspect run:
+  PASS the tray shows big (t+1 to t+6.4): 13 moments, minimum at t+3.5: shows 15.13% as big as the kanji (needs ≥ 8) [69/456 pixels]
+  PASS the tray's top is turned toward the learner (t+1 to t+6.4): 13 moments, e.g. t+1: its top is turned 29° toward you (needs ≥ 20)
+  PASS the girl shows: 18 moments, minimum at t+6: 83% visible (needs ≥ 85, close enough)
+  PASS the kanji shows: 18 moments, minimum at t+0: 100% visible (needs ≥ 95)
+  PASS nothing passes through the girl: 18 moments, e.g. t+0: nothing passes into it
+
+`check_goals` after the final edit: `All checks: 19 of 19 PASS` (Goals 5 of 5, motion 10 of 10, seat 4 of 4).
