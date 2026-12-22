@@ -13,10 +13,13 @@ export default function build(u, opts = {}) {
     [G.box(R, H + 0.002 * u, D + 0.002 * u, 0, H / 2, 0), RED],
     [G.box(W + 0.002 * u, R, D + 0.002 * u, 0, H * 0.55, 0), RED],
   ]);
-  // feather: pale teardrop vane + tan shaft, leaning slightly, base tucked into the top
-  const vane = G.slab(S.poly([[-0.024 * u, 0], [0.024 * u, 0], [0.025 * u, 0.026 * u], [0.012 * u, 0.038 * u], [0, 0.048 * u], [-0.012 * u, 0.038 * u], [-0.025 * u, 0.026 * u]], 0.007 * u), 0.006 * u, 0.15)
-    .rotateZ(-0.18).translate(0.045 * u, H - 0.02 * u, 0.055 * u);
-  const shaft = G.poly([[0.045 * u, H - 0.02 * u, 0.055 * u], [0.036 * u, H + 0.028 * u, 0.055 * u]], 0.0022 * u);
-  const feather = solidProp([[vane, 0x8fa8bc], [shaft, 0xc9a86a]]);
+  // feather: wide cream teardrop vane (0.074u wide, tip ~0.025u above the top, total height stays in size)
+  // at the front-right of the top, facing the learner (+z) with a second vane turned sideways, bold tan shaft proud of the front
+  const base = [0.038 * u, H - 0.04 * u, 0.048 * u];
+  const vaneShape = S.poly([[-0.016 * u, 0], [0.016 * u, 0], [0.037 * u, 0.02 * u], [0.038 * u, 0.038 * u], [0.02 * u, 0.058 * u], [0, 0.07 * u], [-0.022 * u, 0.054 * u], [-0.034 * u, 0.032 * u]], 0.008 * u);
+  const vane = G.slab(vaneShape, 0.012 * u, 0.15).rotateZ(-0.13).translate(...base);
+  const vaneSide = G.slab(vaneShape, 0.012 * u, 0.15).rotateZ(-0.13).rotateY(0.65).translate(base[0] - 0.006 * u, base[1], base[2] - 0.012 * u);
+  const shaft = G.poly([[base[0] - 0.004 * u, base[1], base[2] + 0.009 * u], [base[0] - 0.014 * u, H + 0.026 * u, base[2] + 0.009 * u]], 0.0036 * u);
+  const feather = solidProp([[vane, 0xfdf3c9], [vaneSide, 0xe8d28a], [shaft, 0xb07d3c]]);
   const g = new THREE.Group(); g.add(box, ribbon, feather); return g;
 }
