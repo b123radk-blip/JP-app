@@ -18,20 +18,22 @@ Six people, all facing the learner (turn 0), `Idle` clip, standing on the ground
 in a shallow arc (z staggered so neighbours do not hide each other). Distinct models so
 each is nameable in goals:
 
-| name | model | height | at (x, z) u | wave hand y, z | hand x extremes | starts |
+| name | model | height | at (x, z) u | wave hand y, z | hand x extremes (outer / inner) | starts |
 |---|---|---|---|---|---|---|
-| p1 | guy | KID | 0.14, -0.20 | 0.45, -0.15 | -0.02 / 0.055 | 1.0 |
-| p2 | guy2 | ADULT | 0.48, -0.05 | 0.64, 0.00 | 0.31 / 0.385 | 1.8 |
-| p3 | gal | TEEN | 0.80, 0.02 | 0.57, 0.04 | 0.65 / 0.725 | 2.6 |
-| p4 | guy3 | ADULT | 1.16, 0.28 | 0.66, 0.44 | 0.95 / 1.025 | 3.4 |
-| p5 | gal2 | TEEN | 1.50, 0.18 | 0.57, 0.23 | 1.35 / 1.425 | 4.2 |
-| p6 | gal3 | KID | 1.88, -0.10 | 0.45, -0.05 | 1.70 / 1.775 | 5.0 |
+| p1 | guy | KID | 0.14, -0.20 | 0.435, -0.183 | -0.036 / 0.024 | 1.0 |
+| p2 | guy2 | ADULT | 0.438, -0.05 | 0.740, -0.015 | 0.183 / 0.283 | 1.8 |
+| p3 | gal | TEEN | 0.80, 0.02 | 0.614, 0.048 | 0.556 / 0.636 | 2.6 |
+| p4 | guy3 | ADULT | 1.16, 0.28 | 0.795, 0.324 | 0.853 / 0.953 | 3.4 |
+| p5 | gal2 | TEEN | 1.50, 0.18 | 0.614, 0.208 | 1.256 / 1.336 | 4.2 |
+| p6 | gal3 | KID | 1.88, -0.10 | 0.445, -0.083 | 1.704 / 1.764 | 5.0 |
 
-Wave hands sit beside each head, just above shoulder height, behind the face plane —
-arm lengths are short (kids 0.16u, teens 0.23u, adults 0.28–0.30u), so a hand above the
-head is unreachable; beside the head still reads as a wave from the seat. Elbow pole
-`a.local(-0.16, -0.03, 0.03)` (person-height units; out to the side, not across the face).
-No props: the people *are* the meaning (`objects.json` is `[]`).
+Wave hands sit high beside each head, above the head bone (kids 0.37–0.39, teens 0.53,
+adults 0.63–0.68) and clear of the head's side, and a little toward the learner. The
+targets are points just inside arm's length from the shoulder (kids 0.16u, teens 0.23u,
+adults 0.28–0.30u): a target far past the arm only steers the arm and lands inside the
+neighbour's box, which is what made the first version's hands read as hands-to-faces
+from the seat. Elbow out to the side: `handTo(..., { out: 0.9, down: 0.4 })`, never across
+the face. No props: the people *are* the meaning (`objects.json` is `[]`).
 
 ## Beats (loop 8 s, ramp 0.4)
 
@@ -51,12 +53,12 @@ Imports: `acts, timeline, inOut` from `./timeline.js`; `actor` from `./model-kit
 
 ```js
 const people = [
-  { a: actor('guy', KID * u),     name: 'p1', at: [0.14, 0, -0.20], x: [-0.02, 0.055],  y: 0.45, z: -0.15, start: 1.0 },
-  { a: actor('guy2', ADULT * u),  name: 'p2', at: [0.48, 0, -0.05], x: [0.31, 0.385],   y: 0.64, z: 0.00,  start: 1.8 },
-  { a: actor('gal', TEEN * u),    name: 'p3', at: [0.80, 0, 0.02],  x: [0.65, 0.725],   y: 0.57, z: 0.04,  start: 2.6 },
-  { a: actor('guy3', ADULT * u),  name: 'p4', at: [1.16, 0, 0.28],  x: [0.95, 1.025],   y: 0.66, z: 0.44,  start: 3.4 },
-  { a: actor('gal2', TEEN * u),   name: 'p5', at: [1.50, 0, 0.18],  x: [1.35, 1.425],   y: 0.57, z: 0.23,  start: 4.2 },
-  { a: actor('gal3', KID * u),    name: 'p6', at: [1.88, 0, -0.10], x: [1.70, 1.775],   y: 0.45, z: -0.05, start: 5.0 },
+  { a: actor('guy', KID * u),     name: 'p1', at: [0.14, 0, -0.20], x: [-0.036, 0.024],  y: 0.435, z: -0.183, start: 1.0 },
+  { a: actor('guy2', ADULT * u),  name: 'p2', at: [0.438, 0, -0.05], x: [0.183, 0.283],  y: 0.740, z: -0.015, start: 1.8 },
+  { a: actor('gal', TEEN * u),    name: 'p3', at: [0.80, 0, 0.02],  x: [0.556, 0.636],  y: 0.614, z: 0.048,  start: 2.6 },
+  { a: actor('guy3', ADULT * u),  name: 'p4', at: [1.16, 0, 0.28],  x: [0.853, 0.953],  y: 0.795, z: 0.324,  start: 3.4 },
+  { a: actor('gal2', TEEN * u),   name: 'p5', at: [1.50, 0, 0.18],  x: [1.256, 1.336], y: 0.614, z: 0.208,  start: 4.2 },
+  { a: actor('gal3', KID * u),    name: 'p6', at: [1.88, 0, -0.10], x: [1.704, 1.764], y: 0.445, z: -0.083, start: 5.0 },
 ];
 ```
 
@@ -64,19 +66,21 @@ Every frame, for each person, in this order: `a.pose('Idle', t)`;
 `a.alive(v, { loop, look, lookK })` with `look` a fixed point in front of them toward
 the learner (never a moving hand), `lookK: inOut(v, 0.4, 0.4, 7.6, 0.4)`;
 `group.position.copy(L(...at))` and `group.rotation.y = 0`; then the right hand:
-`a.handTo('R', W(lerp between the two x values by sin(2 * Math.PI * (v - start) / 1.1), y, z),
-inOut(v, start, 0.4, 7.0, 0.4))` with elbow pole
-`a.local(-0.16, -0.03, 0.03)` (person-height units, as the layout measures). No other hand, turn or prop anywhere.
-The left hand never moves: leave it to the Idle clip. Do not use `wave()`: it swings
-about the head on its own phase and would not match the checked layout's heights.
+`a.handTo('R', W((x[0] + x[1]) / 2 - (x[1] - x[0]) / 2 * Math.sin(2 * Math.PI * (v - start) / 1.1), y, z),
+inOut(v, start, 0.4, 7.0, 0.4), { out: 0.9, down: 0.4 })` — the hand swings between the
+two measured x extremes (outer first), y and z fixed. No other hand, turn or prop anywhere.
+The left hand never moves: leave it to the Idle clip. Do not use `wave()`: it aims at
+0.98 of the person's height, far past the arm, and would not match the checked layout.
 
 ## Goals and checks
 
 `check_goals` with card w1202150, goals `plans/qwen/qplans/220-everyone/goals.json`,
 loop 8, after every change. The rules for every card count too: every face visible, no
-hand in a face, no snap, the loop closes. `plan_check` on the layout: 39 of 39 PASS,
-no TOO FAR reach, no snap, no faults. Two `probe` goals (crowd waving; six waving at
-the end) are only measurable once built.
+hand in a face, no snap, the loop closes. `plan_check` on the layout: 39 of 39 PASS
+(2 `probe` goals only measurable once built), no TOO FAR reach, no snap, no faults.
+Round 2: the first version's hands sat at shoulder height beside the faces and only
+the leftmost child read as waving; the hands are now high beside the heads (see
+Staging), and the last probe must be re-run on the new blockout.
 
 ## Lint notes
 
