@@ -1,0 +1,4 @@
+## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture)
+
+  FAIL reads as a hood: asked "What is this object?" with the word hidden, the model said "a metal helmet" (The object is a smooth teal domed cylinder with a curved top and a dark base, matching a helmet rather than a bag, towel, hat with a brim, or hood.); then "a metal helmet" (The solid rounded-top, straight-sided dome with a band near the top looks like a metal helmet, not a wide-brimmed hat, hood, towel, or bag.); wanted "a hood" (look at plans/qwen/objects/out/hood-r3-view1/probe-1.png: make the hood unmistakable from the learner's seat: its outline, its size, what it does, then run probe again)
+  PASS no front hole: answered "no" all 2 times, choices shuffled (plans/qwen/objects/out/hood-r3-view1/probe-2.png)
