@@ -1,0 +1,4 @@
+## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture)
+
+  FAIL reads as a nose bump: asked "What is this object?" with the word hidden, the model said "unclear: I cannot tell from the picture" (The picture shows only a smooth dark-brown ball with no features to identify it as a button, berry, stone, or nose bump.); then "a berry" (The picture shows a smooth dark round glossy ball with a highlight, like a berry.); wanted "a nose bump" (look at plans/qwen/objects/out/face-nose-r3-view1/probe-1.png: make the nose bump unmistakable from the learner's seat: its outline, its size, what it does, then run probe again)
+  PASS one brown bump: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/face-nose-r3-view1/probe-2.png)
