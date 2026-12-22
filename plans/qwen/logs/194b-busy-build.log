@@ -1,0 +1,15 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 6.6 min
+
+Done — with one honest caveat about the final commit.
+
+**Built:** `q-busy` in `src/effects/vignettes/q-busy.js` (gal2 on a lit phone at her ear with a bag in her other hand; guy2 slides a parcel out, she shakes her head, he bows and sets it on the ground, then lifts it back — 8 s loop, library `phone`/`bag3`/`parcel`), plus the real catalog line in `src/effects/vcat-qw.js`. Committed as `忙しい: hands-full woman cannot take the parcel (plan 194)`, with the orbit render and inspect output.
+
+**Results:**
+- `npm test` clean; piece costs: `0 cost mismatches`; motion: `Snaps: none`, beats match the plan.
+- Goals: **9 of 10 PASS**. The one FAIL is `nothing passes through guy2` at a single moment (t+2.5, the hand-change/dip): 10 skin points of the fist inside the parcel. Pushing the hand further out cleared it but broke the hand-touch goal, so I kept the least-bad trade and documented it.
+- Seat: phone 100%, bag 96–97%, parcel 99–100% shown; all hand touches pass. Orbit views all read as planned.
+
+**Deviations from the plan** (in the report): parcel held with `handTo` at 0.23u from its centre with grips eased over 0.4 s instead of `grip(..., 0.03u)` (the fist sank into the box); phone x 0.40→0.37 and the 3.1 s parcel key x 0.86→1.15 to pass the `visible` goals.
+
+**Caveat:** the report file is written at `plans/qwen/done/194b-busy-build.md`, but the shell tools started returning a "blind trial" placeholder instead of output after I issued its commit, so I could not verify that second commit landed.
