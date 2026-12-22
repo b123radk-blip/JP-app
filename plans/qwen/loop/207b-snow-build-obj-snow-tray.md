@@ -68,3 +68,51 @@ picture question: ## Picture questions: 0 of 2 PASS (the word hidden; a model th
   PASS it is open and shallow: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/snow-tray-r2-six-2/probe-1.png) "View 5 from above shows an open rectangular interior surrounded by low walls with no lid covering it, and views 1-4 show its shallow, low-profile sides."; "View 5 shows an open rectangular recess with low frame walls and no lid, and views 1 and 3 confirm its shallow height."
 ```
 six views of "it is open and shallow": shows (side, from above), not from the card view
+## Round 3: Qwen fixes the snow-tray
+pi (glimmer-basalt-mix): 0 after 5.6 min.
+```
+## Object snow-tray: length 0.205u (x), height 0.033u (y), depth 0.152u (z); 1 mesh (draw calls), 440 triangles; about 68 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #666633 41.9%, #333300 33.9%, #ffcc66 24.1%
+Colours from the back: #666633 41.9%, #333300 33.9%, #ffcc66 24.1%
+
+  PASS has something to see: 1 meshes
+  PASS length about 0.201u: 0.205u
+  PASS height about 0.027u: 0.033u
+  PASS depth about 0.148u: 0.152u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS its own place and turn are zero: a scene can set them safely
+  PASS draw calls at most 2: 1
+  PASS triangles at most 8000: 440
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 33.9%
+
+Pictures: .cache/object/snow-tray/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture)
+  PASS reads as a tray: answered "a shallow open tray" all 2 times, choices shuffled (plans/qwen/objects/out/snow-tray-r3-view1/probe-1.png)
+  FAIL it is open and shallow: asked "Is this a shallow, open tray with low walls and no lid?" with the word hidden, the model said "yes" (The object is a thin, wide rectangle with a low side wall and an exposed flat top and no lid covering it.); then "unclear: I cannot tell from the picture" (Only a thin side profile is visible, with no view of an interior or lid.); then "unclear: I cannot tell from the picture" (Only the thin side edge is visible and the open top/interior cannot be seen clearly.); wanted "yes" (look at plans/qwen/objects/out/snow-tray-r3-view1/probe-2.png: at the learner's seat this does not show (it is open and shallow): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
+```
+picture question: ## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+  PASS it is open and shallow: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/snow-tray-r3-six-1/probe-1.png) "View 5 from above shows a light open interior surrounded by low walls with no lid covering it, and view 2 also shows the hollow top."; "View 5 from above shows an open rectangular interior surrounded by low walls and no lid."
+```
+six views of "it is open and shallow": shows (three-quarter, from above), not from the card view
+```
+## Describe it: FAIL (a fresh model described the five views without the brief: "long flat brown rectangular tray/frame")
+  seen: dark brown rectangular outer rim: long, flat, horizontal frame, centre of each panel
+  seen: light tan/cream recessed top panel: flat rectangle inside the rim, clearest from above
+  seen: thin dark vertical dividers: inside the front face, dividing light panel into about five rectangular sections
+  seen: darker brown lower base/lip: thin protruding strip along full bottom edge
+  seen: lighter tan inner top lining: thin edge around the rim, visible in three-quarter and above views
+  odd: empty hollow interior with no contents, handle, legs, lid or feet
+  odd: front divisions look like separate compartments but merge into one flat surface from above
+  odd: lower base protrudes like a thin shelf under the main rim
+  FAIL has what a real one doesn't: thin dark vertical dividers dividing the front into about five compartments
+  FAIL has what a real one doesn't: protruding lower base/lip like a thin shelf under the main rim
+  FAIL missing: four low upright walls around the bottom
+```
+Describe it: FAIL (a fresh model described the five views without the brief: "long flat brown rectangular tray/frame")
+## Outcome: OBJECT DONE (round 3) (went ahead, 3 parts not clear, see its notes) (15.2 min, 0 Opus calls)
