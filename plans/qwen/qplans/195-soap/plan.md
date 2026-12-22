@@ -27,17 +27,17 @@ Child test: a pink bar between her palms with white foam growing on it *is* a ba
 
 | Thing | Name | Where |
 |---|---|---|
-| the woman | `gal2` at `ADULT` height: `actor('gal2', ADULT * u)` | feet at x 0.55, z 0.08, facing the learner (turn 0) |
-| the soap bar | `soap` (`soap.name = 'soap'`), object `soap-bar` | bottom middle at (0.55, 0.44, 0.30), pitch 35° (top toward the learner), held between her palms |
+| the woman | `gal2` at `ADULT` height: `actor('gal2', ADULT * u)` | feet at x 0.65, z 0.22, facing the learner (turn 0) |
+| the soap bar | `soap` (`soap.name = 'soap'`), object `soap-bar` | bottom middle at (0.85, 0.44, 0.34), pitch 35° (top toward the learner), held between her palms, to her side so it does not hide her |
 | the foam | `foam` (`foam.name = 'foam'`), white | a puff cluster on top of the soap, growing from 2.6 to 3.2, gone by 6.6 |
 | three bubbles | `bubble1`, `bubble2`, `bubble3` | rise from the foam at 4.6 to 5.6, gone by 5.9 |
 
-- The soap is a library-style object made first from `objects.json` (`soap-bar`, scale 4, box
-  [0.232, 0.076, 0.148] u): `OBJECTS['soap-bar'](u * 4)`, resting on its origin, length along x, top face up.
+- The soap is a library-style object made first from `objects.json` (`soap-bar`, scale 4.5, box
+  [0.261, 0.086, 0.167] u): `OBJECTS['soap-bar'](u * 4.5)`, resting on its origin, length along x, top face up.
   Place it in a Group and move/turn the Group as the keys say; never draw your own version. Its pink top
   (#f08aa8 body, pale pink front) must read against the sky behind it.
 - Both hands grip the bar by its two short ends, palm against the end face, never inside the bar:
-  right hand on the +x end, left hand on the -x end. Aim each grip at the end face centre, radius 0.012u.
+  right hand on the -x end (0.72, 0.44, 0.34), left hand on the +x end (0.98, 0.44, 0.34). Aim each grip at the end face centre, radius 0.012u.
   While rubbing, pass each frame the bar's live end position (its position plus/minus half its length along
   its own x, tilted by the pitch) to `a.grip`, then place the bar from the hands: keep the bar's centre
   between the two grip points, so the bar moves with the hands, never the other way round.
@@ -48,21 +48,21 @@ Child test: a pink bar between her palms with white foam growing on it *is* a ba
 
 ## Timing (loop 7 s; nothing moves while the strokes draw)
 
-- 0 to 1.0: `Idle`, both hands already gripping the bar ends at (0.55, 0.44, 0.30), pitch 35°. She looks at
+- 0 to 1.0: `Idle`, both hands already gripping the bar ends at (0.85, 0.44, 0.34), pitch 35°. She looks at
   the bar from 1.2 on.
-- 2.0 to 4.4: **rubbing.** The bar slides x 0.55 -> 0.58 -> 0.52 -> 0.58 -> 0.52 -> 0.58 -> 0.52 (every
-  0.4 s), y 0.44 -> 0.45 on the rightward strokes, back to 0.44 on the leftward ones, z and pitch unchanged.
+- 1.9 to 4.3: **rubbing.** The bar slides x 0.85 -> 0.89 -> 0.81 -> 0.89 -> 0.81 -> 0.89 -> 0.81 (first stroke 1.9 to 2.3, then every 0.4 s),
+  y 0.44 -> 0.45 on the rightward strokes, back to 0.44 on the leftward ones, z and pitch unchanged.
   Both grips follow the live end positions every frame. Her chest leans slightly toward the bar with each
   stroke (`a.turn('Torso', ...)` up to 0.06, in step with the strokes).
 - 2.6 to 3.2: foam grows on the bar's top (scale 0.35 to 1.0). 3.2 to 5.9: foam stays full.
-- 4.6 to 5.6: **payoff.** The three bubbles rise from the foam: bubble1 (0.50, 0.55, 0.33) to (0.45, 0.88,
-  0.36), bubble2 (0.60, 0.55, 0.32) to (0.66, 0.84, 0.35), bubble3 (0.55, 0.56, 0.34) to (0.55, 0.92, 0.40).
+- 4.6 to 5.6: **payoff.** The three bubbles rise from the foam: bubble1 (0.98, 0.62, 0.34) to (0.95, 0.90,
+  0.36), bubble2 (0.90, 0.62, 0.33) to (0.96, 0.86, 0.36), bubble3 (0.84, 0.62, 0.35) to (0.84, 0.94, 0.41).
   She nods (0.15 to 0.55 s after the bubbles start, at 4.8 to 5.3, using
   `a.turn('Head', 0.25 * inOut(v, 4.8, 0.15, 5.15, 0.15))`, not `a.nod`) and keeps looking at the foam.
-- 5.9 to 6.6: bubbles hidden, foam scales back to 0.35. 6.6 to 7.0: `Idle`, bar back at (0.55, 0.44, 0.30)
+- 5.9 to 6.6: bubbles hidden, foam scales back to 0.35. 6.6 to 7.0: `Idle`, bar back at (0.85, 0.44, 0.34)
   pitch 35°, hands on its ends: the loop ends where it started.
 
-Every frame: `a.pose('Idle', t)` first, then `a.alive(v, { loop: 7, look: W(0.55, 0.5, 0.31), lookK: ... })`
+Every frame: `a.pose('Idle', t)` first, then `a.alive(v, { loop: 7, look: W(0.85, 0.48, 0.35), lookK: ... })`
 (lookK 1 from 1.2 to 5.8, easing in and out over 0.4 s), then the grips. Keep the recipe's motion `none`.
 
 ## Code notes
@@ -75,7 +75,7 @@ Every frame: `a.pose('Idle', t)` first, then `a.alive(v, { loop: 7, look: W(0.55
   `const { L, W, toWorld } = places(stage, group);` Points for `.position` are `L`, points for hands and
   looks are `W` (or `toWorld` of a live prop position).
 - The bar's end points each frame: take the bar Group's world position, offset by half its length
-  (0.116u) along the bar's own x after the 35° pitch, convert with `toWorld` for `a.grip`. Grip
+  (0.131u) along the bar's own x after the 35° pitch, convert with `toWorld` for `a.grip`. Grip
   signature: `a.grip(side, centre, toward, r, k)` with `toward` from the hand toward the bar end
   (for the right hand, -x in the bar's frame; for the left hand, +x), `r = 0.012 * u`, `k = 1` while
   gripping (ease k in 0.4 s at 0.4). Do not use `a.hold` (one hand only); two hands grip and the bar is
@@ -93,7 +93,7 @@ Every frame: `a.pose('Idle', t)` first, then `a.alive(v, { loop: 7, look: W(0.55
 - `check_goals` with card w1382590, goals `plans/qwen/qplans/195-soap/goals.json`, loop 7.
 - If a `touches` goal FAILs, `measure` the hand and the soap at the failing moment and move the grip point
   to the end face, never into the bar. If `big`/`sees` on the soap FAILs, raise the pitch toward 40° or
-  bring the bar to z 0.34; do not shrink the hands' reach.
+  keep the bar at z 0.34; do not shrink the hands' reach.
 - When every goal passes: `node --check` on the changed files, `npm test`,
   `node scripts/check-piece-costs.mjs vignette "^q-soap$"`, one full inspect run, then the orbit render.
 
