@@ -1,0 +1,10 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "flat rounded pink slab with a pale oval and a cream bar on its front")
+  seen: body: rectangular thin slab, rose pink, rounded corners and bevelled edges
+  seen: oval: large pale-pink ellipse on the front face, centred below the bar, looks like a shallow plate or inset
+  seen: bar: thin ivory rounded strip near the top front edge, wraps slightly over the top, like a slot or display
+  seen: back: plain featureless pink face
+  seen: side: thin profile, tiny sliver of cream bar visible past the edge
+  odd: no buttons, screen, dial or markings anywhere
+  odd: oval on a boxy body reads like a scale-pan or badge that doesn't belong
+  odd: completely blank back, so the object is one-sided
+  odd: ambiguous identity: could be soap, a scale, a phone or a wallet
