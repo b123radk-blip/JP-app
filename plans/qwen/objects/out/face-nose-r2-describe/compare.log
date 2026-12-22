@@ -1,0 +1,5 @@
+- "extra": tan patch / light beige oval on the upper front
+- "extra": two black ovals at the lower front
+- "wrong": first glance is a dark brown ball with a tan patch and two black ovals, not a plain brown bump
+
+{"missing": [], "extra": ["tan patch", "two black ovals"], "wrong": ["first glance is a dark brown ball with a tan patch and two black ovals, not a plain brown bump"]}

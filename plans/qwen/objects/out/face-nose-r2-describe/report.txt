@@ -1,0 +1,10 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "dark brown round ball with a tan patch and two black ovals")
+  seen: main body: large smooth dark chocolate-brown flattened sphere / oval, centre, plain from the back
+  seen: tan patch: flat light beige oval on the upper front/top of the body, like a lid or cap
+  seen: two black ovals: small glossy black oval blobs side by side at the lower front, like feet or eyes
+  odd: back is completely plain with no patch or black ovals
+  odd: tan patch looks pasted on and sits off-centre from above
+  odd: black ovals look like separate balls attached underneath, not surface markings
+  FAIL looks like something else: first glance is a dark brown ball with a tan patch and two black ovals, not a plain brown bump
+  FAIL has what a real one doesn't: tan patch
+  FAIL has what a real one doesn't: two black ovals

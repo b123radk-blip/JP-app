@@ -1,0 +1,4 @@
+## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as a nose bump: answered "a nose bump" 2 of 3 times (split, settled by a third), choices shuffled (plans/qwen/objects/out/face-nose-r2-view1/probe-1.png)
+  PASS one brown bump: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/face-nose-r2-view1/probe-2.png)
