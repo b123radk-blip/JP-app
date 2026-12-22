@@ -85,7 +85,7 @@ export const QW = {
   'q-early': VM(1, '(a stub until it is built from its plan 217; the builder writes the real line)', []),
   'q-marriage': VM(pdc('suitMan', 'suitWoman') + 2, '結婚 (suitMan, suitWoman): a suited man and woman face each other holding big gold rings out, step closer and tilt her ring through his so the two rings link between them', ['suitMan', 'suitWoman']),
   'q-everyone': VM(1, '(a stub until it is built from its plan 220; the builder writes the real line)', []),
-  'q-face': VM(1, '(a stub until it is built from its plan 218; the builder writes the real line)', []),
+  'q-face': VM(9, '顔 (no people): a blank yellow ball floats in the middle; an eye, a second eye, a nose, a wide red mouth and an ear at each side fly in one after another and stick on its front; it smiles wider, blinks and winks', []),
   'q-snow': VM(1, '(a stub until it is built from its plan 219; the builder writes the real line)', []),
   'q-door-to': VM(10, '戸 (shiba): a shiba trots up to a closed panel door, lowers its head and nudges it, the door swings open, the shiba goes through, and the door shuts behind it while the shiba looks back at the learner', ['shiba']),
 };
