@@ -1,0 +1,17 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 11.7 min
+
+Done — built `q-busy` for 忙しい (w1519290), committed, not pushed.
+
+**Result: 22 of 24 checks pass** (check_goals), Snaps: none, beat timeline matches the plan (files drop at 1.0/2.5/3.9/5.0, three pull windows, sweat + head shake at the end). Cost check: 0 mismatches. `npm test` failures are pre-existing on a clean tree (verified via `git stash`).
+
+**Deviations from the plan** (documented in the report):
+- Handset scale 2.0 instead of 2.2 and file4 scale 1.35 instead of 1.15, sweat drops 0.032u instead of 0.022u — the plan scales failed the `big` goals and put the phone centre just past the on-head exemption, causing a head-swing fault.
+
+**Two goals left failing, both plan-faithful trade-offs:**
+- `nothing through her`: 5–8 forearm skin points inside the handset at her ear (the grip). Smaller handsets reduced it but broke the phone `big` goal.
+- `she looks at the new file`: face up to 68° off file4 at 5.1s, since the file is still high while she looks at its resting spot. Looking at the fall path's middle passes that goal but breaks the phone `big` goal instead.
+
+Render (`plans/qwen/renders/201-busy-build.jpg`) reads clearly from all six views: phone at her ear, stack on her arm, boy pulling at her shirt.
+
+Commits: `c13502ea` (scene + catalog + render), `4117504c` (report in `plans/qwen/done/201-busy-build.md`).
