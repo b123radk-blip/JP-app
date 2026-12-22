@@ -1,0 +1,15 @@
+1. What it looks like at first glance: a plain yellow ball / sphere.
+
+2. Every part you can see:
+- A single round, smooth-looking sphere centred in each of the five panels, labelled "as the card shows it", "three-quarter", "side", "back", and "from above".
+- The sphere is pale yellow / lemon-yellow, brightest near the upper-left where a soft highlight sits, shading gradually to deeper golden-yellow / ochre around the lower and right edges.
+- Its outline is essentially a circle in the front, three-quarter, side and back views; in the "from above" view it appears smaller and still round.
+- The background in every panel is a plain gradient, dark brown at the top fading to burnt orange / rust at the bottom, divided by thin dark vertical bars between panels.
+- There are no other visible parts: no lid, handle, opening, markings, seams, legs, face, or surface detail of any kind on the sphere.
+
+3. Anything odd, surprising or that does not belong:
+- The object is completely featureless and identical-looking from every angle, including the back and from above.
+- The sphere's surface looks very slightly faceted / low-polygon on close inspection, rather than perfectly smooth.
+- In the "from above" view the sphere is noticeably smaller than in the other views, although it still fills much of its panel.
+
+{"looks": "a plain yellow ball / sphere", "parts": ["single round sphere, pale yellow with a bright highlight at upper-left shading to golden-yellow below, centred in each panel", "plain brown-to-orange gradient background in each panel, separated by thin dark vertical bars"], "odd": ["completely featureless and identical from every angle, with no markings, opening, handle or other parts", "surface looks very slightly faceted rather than perfectly smooth", "appears noticeably smaller in the 'from above' view than in the other views"]}
