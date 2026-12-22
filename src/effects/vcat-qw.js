@@ -83,7 +83,7 @@ export const QW = {
   'q-busy': VM(pdc('gal2', 'guy2') + 10, '忙しい (gal2, guy2): a woman holds a red phone to her ear and a file stack on her other arm while files drop onto the stack and a small boy pulls at her shirt; at the end sweat flies off her shaking head', ['gal2', 'guy2']),
   'q-difficult': VM(1, '(a stub until it is built from its plan 209; the builder writes the real line)', []),
   'q-early': VM(1, '(a stub until it is built from its plan 210; the builder writes the real line)', []),
-  'q-marriage': VM(1, '(a stub until it is built from its plan 211; the builder writes the real line)', []),
+  'q-marriage': VM(pdc('suitMan', 'suitWoman') + 2, '結婚 (suitMan, suitWoman): a suited man and woman face each other holding big gold rings out, step closer and tilt her ring through his so the two rings link between them', ['suitMan', 'suitWoman']),
   'q-everyone': VM(1, '(a stub until it is built from its plan 212; the builder writes the real line)', []),
   'q-face': VM(1, '(a stub until it is built from its plan 213; the builder writes the real line)', []),
   'q-snow': VM(1, '(a stub until it is built from its plan 214; the builder writes the real line)', []),
