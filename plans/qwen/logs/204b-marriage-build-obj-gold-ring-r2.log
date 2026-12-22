@@ -1,0 +1,10 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.8 min
+
+Done — committed, not pushed.
+
+**Fix:** `src/effects/pieces/objects/gold-ring.js` only. The single flat `0xd4af37` quantised to one colour bucket in the unlit check. The band is now eight 45° torus arcs stepping through tints of the same gold (light → base `0xd4af37` → dark → mid), still one plain gold band, 1 draw call, same 0.01u × 0.01u × 0.004u dimensions.
+
+**Verify:** `VERIFY COMPLETE` — all PASS, including colours: 4 over 1.5%, second 25.4% (`#ffcc66` 37.2%, `#996633` 25.4%, `#cc9933` 24.6%, `#cccc33` 12.8%). The views sheet still reads as a plain gold ring from all five sides (first 4-arc attempt passed but had hard quadrant seams; 8 arcs softened them).
+
+Report updated at `plans/qwen/done/204b-marriage-build-obj-gold-ring.md`; commit `e00d3b3c`.

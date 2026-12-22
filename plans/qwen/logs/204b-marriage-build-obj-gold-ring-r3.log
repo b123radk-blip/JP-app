@@ -1,0 +1,12 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.8 min
+
+Done — committed (not pushed): `9abd7b84`.
+
+**What was wrong:** the round torus left a hole only 20% of the diameter, so the band took 40% of the width — a fat donut/bangle, which is why the probe couldn't separate ring / bracelet / hoop earring.
+
+**Fix** (`src/effects/pieces/objects/gold-ring.js` only): elliptical cross-section — base torus R 0.0063333u, tube 0.002u, squashed 0.6 in x/y. Bounding box stays exactly 0.01 × 0.01 × 0.004u (depth still 0.004u), but the hole opens to 52% of the diameter and the band is thin across — a finger ring. Also smoothed the eight arc tints into a gentle light→dark→light gradient, removing the pie-slice seams seen in the probe pictures. Still 1 draw call, plain gold, no gems/decorations.
+
+**Checks:** `object-verify.mjs` passes all (5 colour buckets, second 25%); viewed `.cache/object/gold-ring/views.png` — front now reads as a thin gold ring with a large hole from every side.
+
+**Unresolved:** the blind probe couldn't be re-run from here — the model server isn't answering (`describe-object.mjs`: "the model server is not answering"). The watcher should re-run it after this commit; noted in the updated report.
