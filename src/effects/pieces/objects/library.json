@@ -802,5 +802,19 @@
    0.004
   ],
   "k": 1
+ },
+ "face-ball": {
+  "what": "a plain round yellow ball, front toward +z, no marks on it",
+  "size": [
+   0.7,
+   0.7,
+   0.7
+  ],
+  "real": [
+   0.22,
+   0.22,
+   0.22
+  ],
+  "k": 1
  }
 }
