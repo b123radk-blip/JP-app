@@ -1,0 +1,14 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 14.1 min
+
+Round 2 done — committed as `Qwen: 192b-soap-build round 2` plus the report commit (not pushed).
+
+**Root cause found:** the grips were swapped. gal2's right shoulder is on the −x side, but the right hand was gripping the east end of the bar (and vice versa), so both arms crossed her body and stopped short — 41–77 skin points inside the soap at every moment.
+
+**Fixes, all in `src/effects/vignettes/q-soap.js`:**
+- Each hand now grips its own end face, palm on the lower-front point of the face
+- Pitch 32°/33° → 38°, push-pull compressed to z 0.385–0.44 (`big` 11.0% → min 12.38%)
+- gal2 z 0.24 → 0.27, holder x 0.68 → 0.67 (`visible` 83–84% → 87%)
+- `alive()` lookK 1 → 0.5 (eyes 54–57% → 74% minimum)
+
+**Result: 17 of 18 goals PASS** (motion: no snaps, 9/9; seat 5/5; `npm test` and cost check clean). One residual: `nothing passes through the woman` — 5 skin points at the single t+3.5 sample only, after ~12 `try_value` variants left it at 4–7 points. The full report, with the real Goals lines, is appended as "## Round 2" in `plans/qwen/done/192b-soap-build.md`.
