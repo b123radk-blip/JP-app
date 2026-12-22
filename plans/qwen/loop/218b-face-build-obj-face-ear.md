@@ -46,3 +46,43 @@ picture question: ## Picture questions: 2 of 2 PASS (the word hidden; a model th
   FAIL missing: smooth dome front 0.18u across
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "dark round disc with C-shaped rings on one face")
+## Round 2: Qwen fixes the face-ear
+pi (glimmer-basalt-mix): 0 after 2.2 min.
+```
+## Object face-ear: length 0.2u (x), height 0.25u (y), depth 0.103u (z); 1 mesh (draw calls), 678 triangles; about 49 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #333333 55.8%, #333300 33.2%, #000000 10.9%
+Colours from the back: #333300 89.1%, #000000 10.9%
+
+  PASS has something to see: 1 meshes
+  PASS length about 0.24u: 0.2u
+  PASS height about 0.22u: 0.25u
+  PASS depth about 0.11u: 0.103u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0.014u
+  PASS its own place and turn are zero: a scene can set them safely
+  PASS draw calls at most 1: 1
+  PASS triangles at most 8000: 678
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 33.2%
+
+Pictures: .cache/object/face-ear/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+  PASS reads as an ear: answered "an ear" all 2 times, choices shuffled (plans/qwen/objects/out/face-ear-r2-view1/probe-1.png)
+  PASS taller than wide: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/face-ear-r2-view1/probe-2.png)
+```
+picture question: ## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Describe it: PASS (a fresh model described the five views without the brief: "dark rounded oval pad with a domed front")
+  seen: dark brown-black faceted oval outer shell, taller than wide, with flat dark base at bottom
+  seen: lighter brown smooth domed circular disc inset and bulging from the front face, centred
+  seen: thin dark vertical edge/rim in side view, with lighter brown dome protruding to one side
+  seen: plain featureless dark brown-black oval back with thin lighter line near bottom
+  seen: dark ring around flat lighter brown oval in top view, with small pale highlight at top edge
+  odd: no handle, lid, opening or appendages visible
+  odd: front dome looks like a separate pad set into a thick dark rim
+  odd: back is completely plain compared with domed front
+```
+Describe it: PASS (a fresh model described the five views without the brief: "dark rounded oval pad with a domed front")
+## Outcome: OBJECT DONE (round 2) (5.5 min, 0 Opus calls)
