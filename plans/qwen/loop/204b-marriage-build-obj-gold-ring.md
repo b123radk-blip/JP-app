@@ -79,3 +79,4 @@ VERIFY COMPLETE: geometry passed
   PASS gold circle band shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/gold-ring-r3-view1/probe-2.png)
 ```
 picture question: ## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture) (view group 1)
+## Outcome: NOT DONE: 1 problems after 3 rounds (2.4 min, 0 Opus calls)
