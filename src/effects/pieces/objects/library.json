@@ -673,5 +673,19 @@
    0.3
   ],
   "k": 1
+ },
+ "light-parcel": {
+  "what": "a cardboard parcel box seen from the front (+z): a rectangular cardboard box, length along x, front toward +z, with a red ribbon crossing its front in two directions and a pale shipping label on the front face",
+  "size": [
+   0.191,
+   0.159,
+   0.148
+  ],
+  "real": [
+   0.36,
+   0.3,
+   0.28
+  ],
+  "k": 1
  }
 }
