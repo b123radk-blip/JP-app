@@ -1,0 +1,165 @@
+[
+ {
+  "goal": "the school gate shows big",
+  "big": "school-gate",
+  "min": 15
+ },
+ {
+  "goal": "the school bag shows",
+  "big": "schoolBag",
+  "min": 8
+ },
+ {
+  "goal": "the learner sees the boy",
+  "visible": "guy2",
+  "min": 85
+ },
+ {
+  "goal": "the learner sees the gate",
+  "visible": "school-gate",
+  "min": 70
+ },
+ {
+  "goal": "the learner really sees the gate while he waits and at the payoff",
+  "sees": "school-gate",
+  "min": 60,
+  "t": [
+   0,
+   1
+  ]
+ },
+ {
+  "goal": "the learner really sees the gate at the payoff",
+  "sees": "school-gate",
+  "min": 60,
+  "t": [
+   3.9,
+   4.8
+  ]
+ },
+ {
+  "goal": "the learner sees the kanji",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "his eyes show when he faces the learner at the bell",
+  "sees": "guy2 eyes",
+  "min": 60,
+  "t": [
+   3.9,
+   4.6
+  ]
+ },
+ {
+  "goal": "his left hand holds the bag the whole loop",
+  "touches": "schoolBag",
+  "by": "guy2 left hand",
+  "within": 0.03,
+  "t": [
+   0,
+   9.2
+  ]
+ },
+ {
+  "goal": "the learner really sees the bag while he waits",
+  "sees": "schoolBag",
+  "min": 60,
+  "t": [
+   0,
+   1
+  ]
+ },
+ {
+  "goal": "the learner really sees the bag at the payoff",
+  "sees": "schoolBag",
+  "min": 60,
+  "t": [
+   3.9,
+   4.8
+  ]
+ },
+ {
+  "goal": "the boy walks through the gate to the left",
+  "moves": "guy2",
+  "dir": "left",
+  "min": 0.5,
+  "t": [
+   1,
+   3.3
+  ]
+ },
+ {
+  "goal": "the boy walks back out to the right before the loop ends",
+  "moves": "guy2",
+  "dir": "right",
+  "min": 0.5,
+  "t": [
+   7,
+   8.8
+  ]
+ },
+ {
+  "goal": "the bell clapper swings away as it rings",
+  "moves": "clapper",
+  "dir": "away",
+  "min": 0.03,
+  "t": [
+   3.9,
+   4.2
+  ]
+ },
+ {
+  "goal": "the boy looks at the gate while he waits",
+  "looks": "guy2",
+  "at": "school-gate",
+  "t": [
+   0.5,
+   0.8
+  ],
+  "max": 30
+ },
+ {
+  "goal": "nothing passes through the boy",
+  "clear": "guy2"
+ },
+ {
+  "goal": "the gate rests on the ground",
+  "rests": "school-gate",
+  "on": "path",
+  "t": [
+   0,
+   9.2
+  ]
+ },
+ {
+  "goal": "the gate reads as a gate",
+  "probe": "What stands in front of the boy?",
+  "choices": [
+   "a gate",
+   "a fence",
+   "a bridge",
+   "a shelf"
+  ],
+  "answer": "a gate",
+  "t": 0.5,
+  "blockout": true
+ },
+ {
+  "goal": "the payoff reads: he is through before the bell",
+  "probe": "What happens after the boy goes through?",
+  "choices": [
+   "the bell rings and he cheers",
+   "the bell rings before he goes through",
+   "he walks back out",
+   "he climbs over"
+  ],
+  "answer": "the bell rings and he cheers",
+  "t": [
+   1.5,
+   2.5,
+   4.3
+  ],
+  "blockout": true
+ }
+]
