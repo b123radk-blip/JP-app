@@ -1,0 +1,30 @@
+[
+ {
+  "goal": "reads as a ring",
+  "probe": "What is this object?",
+  "choices": [
+   "a ring",
+   "a bracelet",
+   "a coin",
+   "a necklace",
+   "a hoop earring"
+  ],
+  "answer": "a ring",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "gold circle band shows",
+  "probe": "Is it a plain gold circle band standing upright?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.85
+ }
+]
