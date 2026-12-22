@@ -12,7 +12,7 @@ import {lintObjects} from '../lib/object-lint.mjs';
 import {planRules} from '../lib/plan-rules.mjs';
 import {launchSpec} from '../lib/launch-local.mjs';
 import {probeEvidence} from '../lib/object-review-io.mjs';
-import {verdict,best,usable} from '../lib/object-rounds.mjs';
+import {verdict,best,usable,easeBig} from '../lib/object-rounds.mjs';
 import {viewsNamed} from '../lib/object-views.mjs';
 import {installEdgeMeasure} from '../lib/inspect-page.mjs';
 
@@ -178,7 +178,7 @@ if(p.includes('you are the planner')) {
  fs.writeFileSync('p/plan.md','Card: demo\\nReviewer: opus\\nModel: bogus\\n');
  fs.writeFileSync('p/layout.json','{"type":"blockout","things":[{"name":"crate","object":"crate","box":[1,1,1]}]}');
  fs.writeFileSync('p/goals.json',JSON.stringify([${JSON.stringify(q)}]));
- fs.writeFileSync('p/objects.json','[{"name":"crate","size":[1,1,1],"what":"A crate","probes":[{"goal":"which","probe":"Which?","choices":["a","b"],"answer":"a"}'+(/^(detail|above|worse|odd)$/.test(process.env.MODE)?',{"goal":"grooves","probe":"Grooves?","choices":["yes","no"],"answer":"yes","kind":"tell"}':'')+']}]');
+ fs.writeFileSync('p/objects.json','[{"name":"crate","size":[1,1,1],"what":"A crate","probes":[{"goal":"which","probe":"Which?","choices":["a","b"],"answer":"a"}'+(/^(detail|above|worse)$/.test(process.env.MODE)?',{"goal":"grooves","probe":"Grooves?","choices":["yes","no"],"answer":"yes","kind":"tell"}':'')+']}]');
 } else if(p.includes('You make ONE object') || p.includes('Next round of the object')) {
  log('object');fs.writeFileSync('src/effects/pieces/objects/crate.js','// made '+fs.readFileSync('.cache/calls','utf8').split('object').length);
  fs.writeFileSync('scripts/lib/plan-shapes.mjs','// model edit');
@@ -191,12 +191,13 @@ if(p.includes('you are the planner')) {
   emit('plan-lint','plan-lint: 0 errors, 0 warnings');
   write('scripts/plan-check.mjs',`if(process.argv.includes('--require-objects')){
     (await import('node:fs')).appendFileSync('.cache/calls','replay\\n');
-    if(process.env.MODE==='small'){console.log('  FAIL real crate too small');process.exit(1);}
+    if(process.env.MODE==='gone'){console.log('FAIL missing registered object, refusing a placeholder replay');process.exit(2);}
+    if(process.env.MODE==='small'){console.log('## Goals the layout can check: 0 of 1 PASS\\n  FAIL real crate too small');process.exit(1);}
   } console.log('## Goals the layout can check: 1 of 1 PASS');`);
   write('scripts/object-verify.mjs',`if(!process.argv.includes('--lint') && process.env.MODE==='failed'){
     console.log('FIX plain: broken');process.exit(1);
   } console.log('VERIFY COMPLETE: done');`);
-  emit('describe-object','## Describe it: PASS');
+  write('scripts/describe-object.mjs',`if(process.env.MODE==='odd'){console.log('## Describe it: FAIL (a fresh model described the five views without the brief: "a crate")\\n  FAIL has what a real one doesn\\'t: a fin\\n  FAIL missing: the lid');process.exit(1);} console.log('## Describe it: PASS');`);
   emit('inspect','## Goals: 0 of 0 PASS');
   emit('motion','## Motion goals: 1 of 1 PASS\n  PASS moves smoothly: ok');
   emit('scene-lint','## Code check: 0 errors');
@@ -205,7 +206,7 @@ if(p.includes('you are the planner')) {
     console.log('ERROR: the model server is not answering');process.exit(2);
   }
   const at=process.argv.indexOf('--probes'), mode=process.env.MODE;
-  if(at>0 && /^(detail|above|worse|odd)$/.test(mode)){
+  if(at>0 && /^(detail|above|worse)$/.test(mode)){
     const fs=await import('node:fs'), six=process.argv.includes('--six');
     const first=/made 2$/.test(fs.readFileSync('src/effects/pieces/objects/crate.js','utf8'));
     const rows=JSON.parse(fs.readFileSync(process.argv[at+1],'utf8')).map(p=>[p.goal,p.goal==='which'?(mode!=='worse'||first):(mode==='above'&&six)]);
@@ -219,7 +220,7 @@ if(p.includes('you are the planner')) {
     cwd,timeout:45000,encoding:'utf8',env:{...process.env,PI_ARGS:'',PI_CMD:fake,PI_JS:fake,MODE:mode,QWEN_BRANCH:'worker',QWEN_PLAN_ONE_ROUND:'1',npm_config_offline:'true'}});
   return {run,read,write,git,has:p=>existsSync(file(p))};
 }
-for(const [mode,expected] of [['detail','plan object object replay build review'],['above','plan object replay build review'],['worse','plan object object object replay build review'],['ok','plan object replay build review'],['failed','plan object object object'],['small','plan object replay'],['drop','plan object replay build'],['offline','plan']]) {
+for(const [mode,expected] of [['detail','plan object object replay build review'],['above','plan object replay build review'],['worse','plan object object object replay build review'],['ok','plan object replay build review'],['failed','plan object object object'],['small','plan object replay build review'],['gone','plan object replay'],['odd','plan object object replay build review'],['drop','plan object replay build'],['offline','plan']]) {
   test('watcher fixture '+mode,t=>{
     const w=worker(t,mode), r=w.run(), output=r.stdout+r.stderr;
     assert.equal(r.status,0,output);
@@ -238,9 +239,12 @@ for(const [mode,expected] of [['detail','plan object object replay build review'
       assert.equal(w.read('.cache/calls').trim().split(/\r?\n/).length,4);
     }else{
       const loop=w.read('plans/qwen/loop/b.md');
-      assert.match(loop,/^(ok|detail|above|worse)$/.test(mode)?/## Outcome: APPROVED by local/:/## Outcome: NOT DONE/);
+      assert.match(loop,/^(ok|detail|above|worse|small|odd)$/.test(mode)?/## Outcome: APPROVED by local/:/## Outcome: NOT DONE/);
       const b=w.read('plans/qwen/queue/b.md'), obj=()=>w.read('plans/qwen/loop/b-obj-crate.md');
-      if(mode==='detail'){assert.match(obj(),/OBJECT DONE \(round 2\) \(went ahead, 1 part not clear/);assert.match(b,/"grooves" is not clear/);}
+      if(mode==='detail'){assert.match(obj(),/OBJECT DONE \(round 2\) \(went ahead, 1 part not clear/);assert.match(b,/"grooves" is not right/);}
+      if(mode==='small') assert.match(b,/Notes from the real objects[\s\S]*real crate too small/);
+      if(mode==='gone') assert.match(loop,/could not be measured/);
+      if(mode==='odd') assert.match(b,/has what a real one doesn't: a fin/);
       if(mode==='above'){assert.match(obj(),/OBJECT DONE \(round 1\) \(\d/);assert.match(b,/only from above/);}
       if(mode==='worse'){assert.match(obj(),/kept round 1's version/);assert.match(obj(),/OBJECT DONE \(round 1\) \(went/);assert.equal(w.read('src/effects/pieces/objects/crate.js'),'// made 2');}
       if(mode==='ok') assert.doesNotMatch(b,/Notes from/);
@@ -292,5 +296,7 @@ test('an object that is not recognised never goes ahead; an unclear part gets on
   assert.equal(best([a,{...a,n:2}]).n,2);
   assert.ok(!usable({...a,odd:['looks like a gift box']}));
   assert.deepEqual(viewsNamed('View 5 shows two bands; views 2, 3 and 6 hint at them'),[2,3,5,6]);
+  const g=[{goal:'soap big',big:'soap',min:12},{goal:'desk big',big:'desk',min:20},{goal:'ring big',big:'ring',min:3}];
+  assert.equal(easeBig(g,['  FAIL soap big (t+1): shows 9%','FAIL ring big: 2%']).length,1); assert.deepEqual(g.map(x=>x.min),[8,20,3]);
   assert.deepEqual(viewsNamed('two bands across the top'),[]);
 });

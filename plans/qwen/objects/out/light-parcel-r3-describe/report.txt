@@ -1,9 +1,0 @@
-## Describe it: FAIL (a fresh model described the five views without the brief: "white gift box with red cross ribbon")
-  seen: main body: large flat-sided off-white cube, centred, darker grey shading on side/bottom faces
-  seen: red ribbon: bright red flat band wrapping vertically and horizontally around the box, forming a cross on front and back, projecting slightly past the edges
-  seen: top object: small irregular light blue-grey jagged fan/gear-like shape peeking from behind the top edge, with a dark brown narrow strip through its middle
-  seen: background: flat solid dark-blue field with black dividers and white angle labels at the top
-  odd: top object looks like a saw blade or gear rather than a gift bow
-  odd: no bow, knot or lid seam visible on the box
-  FAIL has what a real one doesn't: jagged fan/gear-like saw-blade shape on top
-  FAIL missing: white feather sticking up out of the top

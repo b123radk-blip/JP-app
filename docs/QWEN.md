@@ -150,6 +150,12 @@ feather's dark tip a few pixels wide), after three rounds each. Now (`lib/object
 - A point with nothing near it only steers an arm and can't be too far; up to 0.04u past the arm is "stops short"
   (contact itself is a `touches` goal).
 
+**No dead ends between objects and build** (2026-12-21, 192 and 193): the re-check with real objects used to stop a build
+for good; a rounded thing covers less picture than the box the plan was tuned on. Now a size goal above the card rule
+(`big` 8) that the real object misses becomes 8, every other miss goes into the build's queue file for the builder, and
+only a check that can't finish holds the card. In describe-it only "looks like something else" counts as not recognised;
+a part missing or odd is a part (one repair round, then a note).
+
 ## Read it back (2026-12-07)
 Many misses came from the brief's words, not the building ("two hands" on a clock gave human hands). `node
 scripts/read-back.mjs <object task.md> --model basalt`: a fresh model reads only the brief (no files, no code) and says
