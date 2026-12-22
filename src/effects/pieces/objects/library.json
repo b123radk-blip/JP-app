@@ -718,5 +718,19 @@
   "opts": {
    "colour": 1
   }
+ },
+ "snow-tray": {
+  "what": "a shallow rectangular wooden tray seen three-quarter from the front (+z): a flat bottom board with four low upright walls and no lid, its open top facing up (+y), length along x",
+  "size": [
+   0.201,
+   0.027,
+   0.148
+  ],
+  "real": [
+   0.38,
+   0.05,
+   0.28
+  ],
+  "k": 1
  }
 }

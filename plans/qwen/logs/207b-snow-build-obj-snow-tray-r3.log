@@ -1,0 +1,11 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 5.6 min
+
+Done — committed, not pushed (`5894a520`).
+
+**Fix** (`src/effects/pieces/objects/snow-tray.js` only): the round-2 front profile was three plain horizontal bands (dark rim / light wall / dark base), which reads as a book edge-on. The wall band now has dark vertical plank seams on all four walls (4 on the long walls, 2 on the short, tilted to follow the flare) plus dark corner posts, breaking the horizontal banding into a framed, plank-walled tray. Dimensions, flare, rim band, base lip and open pale floor unchanged. Caught and fixed a first-attempt slip (front/back rims built at wall thickness instead of length W) in the zoomed front view before verifying.
+
+**Checks:**
+- `object-verify`: all PASS — 0.205 × 0.033 × 0.152u, 1 draw call, 440 triangles, 3 colours showing (second 33.9%).
+- Views + probe pictures re-run `--dry` (still and spinning): front and three-quarter now show plank divisions and corner posts under the rim; from above still clearly an open tray.
+- Live probe couldn't be asked locally — the model server isn't answering; the watcher still needs to run the picture questions.

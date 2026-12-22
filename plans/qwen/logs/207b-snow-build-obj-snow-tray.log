@@ -1,0 +1,6 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.6 min
+
+Done. Snow-tray built in `src/effects/pieces/objects/snow-tray.js` — one draw call, 0.203 × 0.027 × 0.15 u: flat bottom board, four low light-wood walls, darker rim band on all four top edges, pale open interior floor, no lid. `object-verify` ends `VERIFY COMPLETE: geometry passed` (all 9 checks PASS). Report written to `plans/qwen/done/207b-snow-build-obj-snow-tray.md` and committed (not pushed).
+
+One note: from the front/side the tray is unavoidably a thin slab at its real height; the open-tray reading is clear from above/three-quarter.

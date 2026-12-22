@@ -1,0 +1,10 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.8 min
+
+Fixed and committed (`202ba97f`, not pushed).
+
+**Problem:** the seat camera looks level with the object, so the interior can never show — the old 0.027u slab of near-identical wood shades read as "a flat lid".
+
+**Change** (`src/effects/pieces/objects/snow-tray.js` only): the tray now reads from its front profile — height raised to 0.033u (+22%, within tolerance), darker base plank protruding past walls set in 0.011u, light flared walls recessed between base and a dark rim ledge on all four top edges, pale empty interior floor. One draw call, 248 triangles.
+
+**Verified:** `object-verify` — all PASS (3 colours showing, second 30%). Views checked after each edit: front/side show three distinct bands with end notches; from above it's plainly an open tray. Probe pictures regenerated (`--dry`, pictures only — the watcher still needs to ask the model). Report updated in `plans/qwen/done/207b-snow-build-obj-snow-tray.md`.

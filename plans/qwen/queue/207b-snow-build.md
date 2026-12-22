@@ -115,3 +115,10 @@ holding a tray while snow falls into it, so no `Verb:` line and no template goal
 
 `雪: girl holds a tray as snow falls and heaps up in it (plan 207)`, then the report as the README says. Paste the
 last Goals lines, and add one line per round: what you changed, and the N of M PASS you got.
+
+## Notes from the snow-tray check
+
+- "it is open and shallow" does not show from the card view, only three-quarter / from above. If the scene depends on it, turn or tilt the snow-tray so that side faces the learner.
+- "has what a real one doesn't: thin dark vertical dividers dividing the front into about five compartments" is not right on it yet: don't build the action on that part.
+- "has what a real one doesn't: protruding lower base/lip like a thin shelf under the main rim" is not right on it yet: don't build the action on that part.
+- "missing: four low upright walls around the bottom" is not right on it yet: don't build the action on that part.

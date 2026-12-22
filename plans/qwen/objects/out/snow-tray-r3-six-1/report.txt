@@ -1,0 +1,3 @@
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  PASS it is open and shallow: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/snow-tray-r3-six-1/probe-1.png) "View 5 from above shows a light open interior surrounded by low walls with no lid covering it, and view 2 also shows the hollow top."; "View 5 from above shows an open rectangular interior surrounded by low walls and no lid."
