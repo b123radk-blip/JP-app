@@ -49,3 +49,32 @@
 ## Inspection (POSSIBLE FAULTS lines of the last run)
 - Whole-loop scan: `no measured faults at any moment` — nothing to explain. The t+1 detail run lists no
   bodies passing into things, and the soap is correctly reported as resting on (held by) gal2.
+
+## Round 2
+- Fixed the only FAIL, "the soap shows big" (was 6.85–7.51% vs ≥ 8 once the foam was full), in
+  `src/effects/vignettes/q-soap.js` only. Measured first: at t+3/t+3.5 the foam (centre y 0.56, bottom 0.50)
+  covered the top half of the soap (top 0.56–0.57), and the soap box was only 6.3 × 4.5 picture units.
+  Three changes, found with `try_value` (each rejected variant and why):
+  - Pitch 35° → 42°: +8 soap pixels, but the left fist grazed the bar at t+4 (4 skin points) until the
+    left grip point was moved out 0.02u → 0.025u (right grip unchanged); the left `touches` goal then
+    passes at every moment. Pitch 44° was worse (soap pixels fell, fist fault returned).
+  - Foam cluster raised 0.09u → 0.13u above the bar top and shifted back `czTop − 0.06u`: the bar's top
+    face stays uncovered without the foam covering the woman. A lift of 0.15u passed `big` but dropped
+    her to 84% visible; foam at −0.09u in z lost the gain.
+  - Scaling the bar (4.8–5.0, with HALF/TOP updated) was tried and rejected: it passed `big` but the
+    left forearm/fist passed into the thicker bar at t+3/t+4 and she fell to 83–85% visible.
+- Checks: `node --check` OK; `npm test` → pass 105, fail 0, content check ok (855 cards), recipe check ok;
+  cost check → `757 recipes, 0 cost mismatches`; `motion` → Snaps: none, 9 of 9 motion goals; orbit render
+  re-done (pink bar with ridges reads clearly front, front-right and low front). Final `inspect`:
+
+## Goals: 6 of 6 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the learner sees the woman: 19 moments, minimum at t+3.45: 85% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 19 moments, minimum at t+0: 100% visible (needs ≥ 95)
+  PASS nothing passes through the woman: 19 moments, e.g. t+0: nothing passes into it
+  PASS the soap shows big (t+2.4 to t+4.5): 9 moments, minimum at t+3.4: shows 7.85% as big as the kanji (needs ≥ 8, close enough) [71/905 pixels]
+  PASS the soap top turns toward the learner (t+2.4 to t+4.5): 9 moments, e.g. t+2.4: its top is turned 31° toward you (needs ≥ 20)
+  PASS the foam shows big (t+3.4 to t+5.4): 8 moments, minimum at t+3.45: shows 7.07% as big as the kanji (needs ≥ 5) [64/905 pixels]
+
+- Whole-loop scan: `no measured faults at any moment`. `check_goals` on the goals file: 19 of 19 PASS
+  (the 6 above plus the seat/motion goals, incl. both hand `touches`, `sees` and `looks`).
