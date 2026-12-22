@@ -78,6 +78,9 @@ export function layoutShapes(layout) {
     if (th.name != null) { if (typeof th.name !== 'string') say(`${who}: "name" must be text`, ''); else if (names.has(th.name)) say(`${who}: two things are named "${th.name}"`, 'give each thing its own name'); names.add(th.name); }
     if (!th.name && !th.model) say(`${who} has neither "name" nor "model"`, 'name every prop; people have "model"');
     for (const k of ['name','model','object','make']) if (th[k] != null && !(k === 'make' ? typeof th[k] === 'string' : label(th[k]))) say(who + ': invalid ' + k, 'use text');
+    if (th.weather != null && !['snow','rain','leaves','petals','wind'].includes(th.weather)) say(`${who}: no weather "${th.weather}"`, 'one of snow, rain, leaves, petals, wind');
+    if (th.weather != null && th.cover != null && !pair(th.cover)) say(who + ': cover needs [start, done] seconds', '');
+    if (th.weather != null && th.on != null && !(Array.isArray(th.on) && th.on.every(pair))) say(who + ': on needs [[start, end]]', '');
     for (const k of ['scale','ball','turn']) if (th[k] != null && (!num(th[k]) || (k !== 'turn' && th[k] <= 0))) say(who + ': invalid ' + k, '');
     if (th.h != null && !['ADULT','TEEN','KID'].includes(th.h) && !(num(th.h) && th.h > 0)) say(who + ': invalid height', '');
     if (th.pivot != null && th.pivot !== 'middle' && !nums(th.pivot,3)) say(who + ': pivot needs middle or [x,y,z]', '');

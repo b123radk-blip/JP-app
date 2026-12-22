@@ -1,6 +1,7 @@
 // Queue words for the local model to plan and build, without anyone writing a task by hand.
 //   node scripts/queue-words.mjs --next 8 --go          the next 8 words of the deck that have no scene yet
 //   node scripts/queue-words.mjs 難しい 早い --go          these words (or card ids: w1460850)
+//   Words listed in plans/qwen/ideas.json use the ideas written there (--no-ideas: the model's own).
 //   --again: words that already have a scene made this way start over from an empty one; --model / --build-model: other keys of
 //   scripts/qwen-models.json (default: "words" there); without --go it only says what it would do.
 // For each word: a scene file (a stub), its registration, the card's recipe, and the planning task (template
@@ -26,6 +27,7 @@ else pick = [...cards].filter(([, c]) => teachable(c) && !sceneOf(c)).slice(0, M
 
 const used = [Q, 'plans/qwen/qplans'].flatMap((d) => readdirSync(d)).map((f) => Number(/^(\d+)/.exec(f)?.[1] ?? 0));
 let n = Math.max(...used) + 1, batch = readFileSync(BATCH, 'utf8'), cat = readFileSync(CAT, 'utf8');
+const IDEAS = existsSync('plans/qwen/ideas.json') ? JSON.parse(readFileSync('plans/qwen/ideas.json', 'utf8')) : {};
 const T = readFileSync('plans/qwen/templates/plan-word.md', 'utf8').replace(/\r\n/g, '\n'), files = [BATCH, CAT], writes = [], taken = new Set(readdirSync(V).map((f) => f.replace(/\.js$/, '')));
 for (const [id, c] of pick) {
   const old = sceneOf(c), mine = old && /^q-/.test(old) && existsSync(`${V}/${old}.js`);
@@ -38,6 +40,9 @@ for (const [id, c] of pick) {
   let text = T.replace(/\{\{(\w+)\}\}/g, (_, k) => put[k]);
   // a fresh start: its own earlier plans and reports are closed to it
   if (old) text = text.replace(/^Blind: (.*)$/m, (_, b) => `Blind: ${b}, plans/qwen/\\w+/(?!${n})\\d+b?-(?:plan-)?${slug}`);
+  // ideas someone wrote for this word (plans/qwen/ideas.json): staged instead of the model's own
+  const own = has('--no-ideas') ? [] : IDEAS[word] ?? [];
+  if (own.length) text = text.replace(/^Blind:/m, () => `${own.map((i) => `Idea: ${i.replace(/\s+/g, ' ')}`).join('\n')}\nBlind:`);
   writes.push([task, text]);
   writes.push([`${V}/${scene}.js`, `// ${word} (${task}, then its build): a stub that shows nothing; the builder replaces this file with the scene.\nimport * as THREE from 'three';\nfunction scene() { return { group: new THREE.Group(), step() {} }; }\nexport const SCENES = { '${scene}': scene };\n`]);
   if (!batch.includes(`'./${scene}.js'`)) { const up = scene.replace(/-/g, '_').toUpperCase(); batch = batch.replace('export const SCENES = {', `import { SCENES as ${up} } from './${scene}.js';\nexport const SCENES = {`).replace(/\s*\};\s*$/, `, ...${up} };\n`); }
@@ -53,7 +58,7 @@ for (const [id, c] of pick) {
     if (!out || JSON.stringify(JSON.parse(out).effect) !== JSON.stringify(e)) { console.log(`${word}: its recipe could not be rewritten: skipped`); continue; }
     writes.push([p, out]);
   }
-  console.log(`${n}  ${word} (${c.meaning.split(';')[0]})  ${scene}`); n++;
+  console.log(`${n}  ${word} (${c.meaning.split(';')[0]})  ${scene}${own.length ? `  (${own.length} given ideas)` : ''}`); n++;
 }
 if (!writes.length) process.exit(0);
 if (!has('--go')) { console.log('\nNothing written. Add --go to queue them.'); process.exit(0); }

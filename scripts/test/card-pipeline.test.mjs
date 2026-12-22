@@ -167,7 +167,7 @@ function worker(t,mode='ok') {
   write('src/effects/pieces/objects/index.js','export const OBJECTS = {};\n');
   write('src/effects/pieces/objects/library.json','{}');
   write('content/cards/demo.json','{"effect":{}}');
-  write('plans/qwen/queue/a.md','Task: plan\r\nCard: demo\r\nModel: basalt\r\nBuild model: basalt-mix\r\nBuild: b.md\r\n'+(/^(ideas|repair|hopeless)$/.test(mode)?'':'Idea: a crate\r\n')+'Out: p/plan.md, p/layout.json, p/goals.json, p/objects.json\r\n');
+  write('plans/qwen/queue/a.md','Task: plan\r\nCard: demo\r\nModel: basalt\r\nBuild model: basalt-mix\r\nBuild: b.md\r\n'+(mode==='given'?'Idea: idea 3 happens\r\nIdea: idea 8 happens\r\nIdea: idea 9 happens\r\n':'')+'Out: p/plan.md, p/layout.json, p/goals.json, p/objects.json\r\n');
   const fake=file('fixture.mjs');
   write('fixture.mjs',`#!/usr/bin/env node
 import fs from 'node:fs';
@@ -219,8 +219,9 @@ if(p.includes('stage one idea')) {
     if(process.argv.includes('--ideas')){ const again=fs.readFileSync('p/plan.md','utf8').includes('New idea');
       console.log('## What does it teach? READS\\n\\n'+[1,2,3,4].map(n=>again&&n!==1?'  GUESSED idea '+n+': said "a crate" first':'  LOST idea '+n+(n===1?' (your pick)':'')+': reads as "a bus"').join('\\n'));process.exit(1); }
     const lay=process.argv[process.argv.indexOf('--layout')+1]; if(process.argv.includes('--layout')&&/rough-/.test(lay)){
-      const ok=mode==='ideas'?/idea [34] /.test(JSON.parse(fs.readFileSync(lay)).idea):mode==='repair'?JSON.parse(fs.readFileSync(lay)).again:false;
+      const ok=mode==='ideas'||mode==='given'?/idea [34] /.test(JSON.parse(fs.readFileSync(lay)).idea):mode==='repair'?JSON.parse(fs.readFileSync(lay)).again:false;
       console.log('## What does it teach? '+(ok?'READS':'LOST')+' (x)\\n\\n  '+(ok?'GUESSED the rough scene: said "a crate" first':'LOST the rough scene: reads as "a bus" (guesses: "a bus")'));process.exit(ok?0:1); }
+    if(mode==='lucky'&&!process.argv.includes('--layout')){const n=fs.readFileSync('.cache/calls','utf8').split('guess').length;fs.appendFileSync('.cache/calls','guess\\n');console.log('## What does it teach? READS (x)\\n\\n  '+(n%2?'GUESSED the scene: said "a crate" first':'PICKED the scene: chose it'));process.exit(0);}
     const lost=mode==='reads'&&!process.argv.includes('--layout')||mode==='roughlost'&&process.argv.includes('--layout');
     console.log('## What does it teach? '+(lost?'LOST':'READS')+' (x)\\n\\n  '+(lost?'LOST the scene: reads as "a bus" (guesses: "a bus")':'GUESSED the scene: said "a crate" first'));process.exit(lost?1:0);`);
   write('scripts/compare-scenes.mjs',`(await import('node:fs')).appendFileSync('.cache/calls','compare\\n');console.log('SECOND: clearer');`);
@@ -240,7 +241,7 @@ if(p.includes('stage one idea')) {
   } console.log('## Picture questions: 1 of 1 PASS\\n  PASS which: a');`);
   git('add','.');git('commit','-qm','fixture');git('push','-qu','origin','worker');
   const run=(...more)=>spawnSync(process.execPath,['scripts/qwen-watch.mjs','--once','--no-review','--reviewer','local','--model','basalt',...more,'--agents','1'],{
-    cwd,timeout:45000,encoding:'utf8',env:{...process.env,PI_ARGS:'',PI_CMD:fake,PI_JS:fake,MODE:mode,QWEN_BRANCH:'worker',QWEN_AGENTS_DIR:join(root,'agents'),...(mode==='nudge'?{}:{QWEN_PLAN_ONE_ROUND:'1'}),npm_config_offline:'true'}});
+    cwd,timeout:45000,encoding:'utf8',env:{...process.env,PI_ARGS:'',PI_CMD:fake,PI_JS:fake,MODE:mode,QWEN_BRANCH:'worker',QWEN_AGENTS_DIR:join(root,'agents'),...(mode==='nudge'?{}:{QWEN_PLAN_ONE_ROUND:'1'}),...(/^(ideas|repair|hopeless|given)$/.test(mode)?{}:{QWEN_NO_IDEA_STAGE:'1'}),npm_config_offline:'true'}});
   return {run,read,write,git,has:p=>existsSync(file(p))};
 }
 for(const [mode,expected] of [['nudge','plan build object replay build review'],['detail','plan object object replay build review'],['above','plan object replay build review'],['worse','plan object object object replay build review'],['ok','plan object replay build review'],['failed','plan object object object'],['small','plan object replay build review'],['gone','plan object replay'],['odd','plan object object replay build review'],['drop','plan object replay build'],['offline','plan']]) {
@@ -283,6 +284,15 @@ test('ideas come first: none says the word, so new ones; the best three are stag
   assert.match(w.read('.cache/planner.md'),/rough scenes were made[\s\S]*holds the winner \(idea/);
   assert.match(w.read('plans/qwen/loop/a.md'),/3 of 4 ideas say the word; staging ideas 3, 2, 4/);
   assert.match(w.read('plans/qwen/loop/a.md'),/Rough scenes: number 3 wins/);
+});
+test('ideas given in the task are staged as they are, with no idea round',t=>{
+  const w=worker(t,'given'), r=w.run(), out=r.stdout+r.stderr;
+  assert.equal(w.read('.cache/calls').trim().split(/\r?\n/).slice(0,4).join(' '),'rough rough rough plan',out);
+  assert.match(w.read('plans/qwen/loop/a.md'),/Ideas from the task: staging 3[\s\S]*Rough scenes: number 1 wins/);
+});
+test('one good guess is not enough: the second fresh model must say the word too',t=>{
+  const w=worker(t,'lucky'), r=w.run(), out=r.stdout+r.stderr;
+  assert.match(w.read('plans/qwen/loop/b.md'),/\(2 of 2\): PICKED[\s\S]*## Outcome: NEEDS A LOOK/,out);
 });
 test('no staged idea says the word: one repair of the best; read then, it is planned; still lost, it is held at once',t=>{
   const w=worker(t,'repair'); w.run();

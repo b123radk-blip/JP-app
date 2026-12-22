@@ -6,6 +6,8 @@ import { goalChecker } from '../scripts/lib/goals.mjs';
 import { ideaVerdicts, settle, setPick, finalists, ideasSection, leaders, kindOf } from '../scripts/lib/idea-stage.mjs';
 import { ideasOf, planRules } from '../scripts/lib/plan-rules.mjs';
 import { guessPrompt } from '../scripts/lib/guess.mjs';
+import { layoutShapes } from '../scripts/lib/plan-shapes.mjs';
+import { lint } from '../scripts/lib/plan-lint.mjs';
 import { mergeText } from '../scripts/merge-keys.mjs';
 import { readyTasks } from '../scripts/lib/queue-policy.mjs';
 
@@ -54,4 +56,10 @@ test('nine ideas become three finalists in the form plan_lint reads; ties among 
   assert.deepEqual(leaders([{ verdict: 'GUESSED', first: true }, { verdict: 'LOST' }, { verdict: 'GUESSED', first: true }]), [0, 2]);
   assert.match(kindOf('n'), /noun/); assert.match(kindOf('adj-i'), /QUALITY/); assert.match(kindOf('v5u,vt'), /ACTION/); assert.equal(kindOf('adv'), null);
   assert.match(guessPrompt({ text: 'x', kind: kindOf('n') }), /The word is the NAME/); assert.match(guessPrompt({ text: 'x' }), /a thing, an action/);
+});
+test('weather in a layout: a known kind passes, an unknown one is named, and nobody is "inside" the snow', () => {
+  const dog = { model: 'shiba', h: 0.45, at: [0.7, 0, 0] }, snow = { weather: 'snow', name: 'snow', at: [0.65, 0, 0], cover: [1, 4] };
+  assert.deepEqual(layoutShapes({ loop: 8, things: [dog, snow] }), []);
+  assert.match(layoutShapes({ loop: 8, things: [{ ...snow, weather: 'hail' }] })[0].msg, /no weather "hail"/);
+  assert.ok(!lint('snow shiba', [{ goal: 'g', big: 'shiba', min: 8 }], { loop: 8, things: [dog, snow] }).some((x) => /inside snow/.test(x.msg)));
 });

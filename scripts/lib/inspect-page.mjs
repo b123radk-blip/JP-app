@@ -59,7 +59,7 @@ export async function measure({ t, cam, watch = [] }) {
     x.size = [U(s.x), U(s.y), U(s.z)]; x.centre = P(x.box.getCenter(V())); x.bottom = U(x.box.min.y - floorY); x.top = U(x.box.max.y - floorY);
     x.world = x.box.getCenter(V()).toArray(); x.radius = s.length() / 2;
   });
-  const solid = items.filter((x) => x.kind === 'model' || x.kind === 'mesh'), models = () => items.filter((x) => x.kind === 'model');
+  const solid = items.filter((x) => (x.kind === 'model' || x.kind === 'mesh') && !x.o.userData.weather /* feet stand in lying snow */), models = () => items.filter((x) => x.kind === 'model');
   const label = (x) => `${x.id} ${x.kind} ${x.name}`;
   // the person or animal a thing hangs on (a prop on a hand bone, a veil, a plough held by a model): it moves with them
   const carrierOf = (x) => models().find((m) => m !== x && m.body && (() => { for (let p = x.o.parent; p; p = p.parent) if (p === m.o) return true; return false; })());

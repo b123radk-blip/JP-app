@@ -184,8 +184,11 @@ were approved, and taught another word. So:
 - The guesser is told the kind of word (thing, action, quality), as the learner is: 戸 "door" was LOST for "enter".
 - An object nobody recognises on its own no longer stops its card: the scene goes ahead with a note and has its own test.
 - **LOST means another round.** Asked again by a second fresh model first (one LOST can be bad luck). A rough scene that is
-  still LOST after its repair round is held (NEEDS OPUS), not built. A finished one goes back to the builder once, then ends as
-  `NEEDS A LOOK`, never APPROVED.
+  still LOST after its repair round is held (NEEDS OPUS), not built. A FINISHED scene is approved only when two fresh models in
+  a row say the word themselves (`guessedTwice`; chosen from a list or one lucky answer is not enough: みんな and 雪 were approved
+  that way). Otherwise it goes back to the builder once, then ends as `NEEDS A LOOK`.
+- **Words that got stuck**: three ideas in `plans/qwen/ideas.json` go into the task and are staged instead of the model's own.
+- **Weather** (`kit-weather.js`: snow rain leaves petals wind) fills a scene or a layout, ready-made.
 - **Every card** (inspect goals, `ALWAYS` in `scripts/lib/goals.mjs`; motion): a phone beside a head is at the ear and in a hand,
   nothing someone holds is in another person's face, stacked things touch, and no head swings along with a thing going
   quickly back and forth (石鹸). Checked on 190 existing cards: no false alarm.

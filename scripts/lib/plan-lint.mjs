@@ -46,7 +46,7 @@ function split(s, models) {
 
 export function lint(plan, goals, layout, { loop: loopIn, meaning = '', verbs = {}, verbGoals = {} } = {}) {
   const out = [], say = (level, rule, msg, fix) => out.push({ level, rule, msg, fix });
-  const things = layout?.things ?? [], models = things.filter((t) => t.model).map((t) => t.model);
+  const things = (layout?.things ?? []).filter((t) => !t.weather), models = things.filter((t) => t.model).map((t) => t.model);
   const props = things.filter((t) => !t.model);
   const loop = layout?.loop ?? loopIn ?? 8, ramp = layout?.ramp ?? 0.4;
   const text = plan ?? '';

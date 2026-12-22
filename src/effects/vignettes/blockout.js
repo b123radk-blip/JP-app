@@ -39,6 +39,9 @@
 // lensR rims hingeL hingeR arms; about 3% of the kanji from the seat, so a `big` goal on glasses asks min 3).
 // A phone at the ear: `"worn": { "by": "gal2", "on": "ear", "side": "R", "t": [[0, 8]] }` (a.phoneAtEar): the phone lies
 // against that side of the head and that hand holds it, so give the hand no `hands` entry in those windows.
+// Weather over the whole scene (kit-weather.js): `{ "weather": "snow", "name": "snow", "at": [0.65, 0, 0], "cover": [1, 4], "on": [[0, 8]] }`
+// (snow rain leaves petals wind; `cover`: when it starts and is done piling up on the ground, gone again by the loop's end;
+// `on`: when it falls; `amount`, `size` [w, h, d]). Never make snow or rain from balls.
 // Library objects: `"object": "shoe3"` places the ready object (src/effects/pieces/objects/, list in library.json;
 // `"scale": 1.2`, `"opts": {"on": 1}`), resting on its origin like a made thing. An object the plan's objects.json still
 // has to make (not in the library yet) stands in as its `box` [x, y, z] (its planned size) until it is built.
@@ -52,6 +55,7 @@ import * as PROPS from '../pieces/kit-props.js';
 import * as THINGS from '../pieces/kit-things.js';
 import { ADULT, TEEN, KID } from './q-common.js';
 import { spectacles } from './kit-worn.js';
+import { weather } from './kit-weather.js';
 import { OBJECTS } from '../pieces/objects/index.js';
 
 const SIZES = { ADULT, TEEN, KID }, D = Math.PI / 180, w = new THREE.Vector3(), w2 = new THREE.Vector3();
@@ -95,6 +99,8 @@ function blockout(ctx, spec, stage) {
       actors[th.name ?? th.model] ??= a; actors[th.model] ??= a;
       obj = a.group;
       if (th.name) obj.userData.actorName = th.name;
+    } else if (th.weather) {
+      const [w, h, d] = th.size ?? []; obj = weather(th.weather, u, { loop, ...(w ? { w, h, d } : {}), ...(th.amount ? { amount: th.amount } : {}), ...(th.color ? { color: colour(th.color) } : {}) });
     } else if (th.object && OBJECTS[th.object]) {
       obj = OBJECTS[th.object](u * (th.scale ?? 1), th.opts ?? {});
     } else if (th.make) {
@@ -105,7 +111,7 @@ function blockout(ctx, spec, stage) {
         : th.cyl ? G.cyl(th.cyl[0] * u, th.cyl[0] * u, th.cyl[1] * u, 0, th.cyl[1] * u / 2, 0) : G.sphere((th.ball ?? 0.05) * u, 0, (th.ball ?? 0.05) * u, 0);
       obj = solidProp([[geo, c]], 0.3);
     }
-    if (!th.model) {
+    if (!th.model && !th.weather) {
       obj.name = th.name ?? 'prop';
       const own = th.make || (th.object && OBJECTS[th.object]);   // made things and objects keep their parts' names
       obj.traverse((m) => { if (m.isMesh) { if (!own || !m.name) m.name = obj.name; if (th.flies) m.userData.flies = true; } });
@@ -148,6 +154,10 @@ function blockout(ctx, spec, stage) {
         const [x, y, z, turn = 0, pitch = 0, roll = 0] = at(th, v), [tx, tz] = th.tilt ?? [0, 0];
         holder.position.set(B.maxX + x * u, B.minY + y * u, z * u);
         holder.rotation.set((tx + pitch) * D, turn * D, (tz + roll) * D);
+        if (th.weather) {
+          const c = th.cover, k = c ? Math.min(ease((v - c[0]) / Math.max(0.1, c[1] - c[0])), ease((loop - v) / 0.6)) : 0;
+          obj.step(v, { on: th.on ? (th.on.some(([a, b]) => v >= a && v <= b) ? 1 : 0) : 1, cover: k });
+        }
         if (th.hidden) obj.visible = !th.hidden.some(([a, b]) => v >= a && v <= b);
       }
       group.updateWorldMatrix(true, true);

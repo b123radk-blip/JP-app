@@ -79,6 +79,9 @@ The scene's group does not sit at the world's origin. `const { L, W, toWorld } =
 - On the phone: `a.phoneAtEar('R', handset, group, k)` every frame, last: it lays the phone at the ear, turns it and puts the hand
   on it (set nothing else). Use the library's red `handset` (scale about 2), the person facing the learner; a smartphone at an
   ear vanishes behind the hand. Holding a phone by coordinates failed (it floated beside her head).
+- Snow, rain, leaves, petals, wind (`import { weather } from './kit-weather.js'`): `const snow = weather('snow', u, { loop }); group.add(snow);
+  snow.position.copy(L(0.65, 0, 0));`, then every frame `snow.step(v, { on: 1, cover: inOut(v, 1, 3, 7.2, 0.6) })` (`cover`: how much lies on
+  the ground). Fills the whole scene, 2 draw calls, closes over the loop. The options (`w h d amount color`) as in the layout.
 - Gestures (k from 0 to 1): `toMouth sip toEar cupEar shadeEyes wave point holdOut bow nod shake write`.
 - Bend: `a.turn('Abdomen' | 'Torso' | 'Head', ax, ay, az)` (+ax tips forward).
 - Body points: `a.at('mouth' | 'eyes' | 'earR' | 'chest' | 'lap' | 'over')`.

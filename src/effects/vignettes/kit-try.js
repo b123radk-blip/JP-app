@@ -18,6 +18,7 @@ import * as PROPS from '../pieces/kit-props.js';
 import * as THINGS from '../pieces/kit-things.js';
 import { ADULT, TEEN, KID, pop } from './q-common.js';
 
+import { weather } from './kit-weather.js';
 import { OBJECTS } from '../pieces/objects/index.js';
 const SIZES = { ADULT, TEEN, KID }, D = Math.PI / 180, K = { ...PROPS, ...THINGS };
 
@@ -35,8 +36,8 @@ function kitTry(ctx, spec, stage) {
     if (!marks[name]) { marks[name] = solidProp([[G.sphere(0.01 * u), 0xff00ff]]); marks[name].name = `mark ${name}`; group.add(marks[name]); }
     marks[name].position.copy(group.worldToLocal(v.clone()));
   };
-  const names = ['THREE', 'G', 'merge', 'mesh', 'solid', 'smooth', 'clamp01', 'L', 'solidProp', 'many', 'burst', 'DROP', 'PUFF', 'timeline', 'inOut', 'between', 'bump', 'lerp', 'rand', 'pop', 'a', 'p', 'group', 'u', 'W', 'D', 'K', 'OBJECTS', 'mark'];
-  const lib = [THREE, G, merge, mesh, solid, smooth, clamp01, L, solidProp, many, burst, DROP, PUFF, timeline, inOut, between, bump, lerp, rand, pop, a, p, group, u, W, D, K, OBJECTS, mark];
+  const names = ['THREE', 'G', 'merge', 'mesh', 'solid', 'smooth', 'clamp01', 'L', 'solidProp', 'many', 'burst', 'DROP', 'PUFF', 'timeline', 'inOut', 'between', 'bump', 'lerp', 'rand', 'pop', 'a', 'p', 'group', 'u', 'W', 'D', 'K', 'OBJECTS', 'weather', 'mark'];
+  const lib = [THREE, G, merge, mesh, solid, smooth, clamp01, L, solidProp, many, burst, DROP, PUFF, timeline, inOut, between, bump, lerp, rand, pop, a, p, group, u, W, D, K, OBJECTS, weather, mark];
   // eslint-disable-next-line no-new-func
   const fail = (part, e) => { if (!globalThis.__kitError) globalThis.__kitError = `${part}: ${e.message}`; };
   try { new Function(...names, spec.setup ?? '')(...lib); } catch (e) { fail('setup', e); }

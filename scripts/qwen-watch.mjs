@@ -437,11 +437,14 @@ model that sees only the picture and asks what it is, and yes/no questions about
 }
 // The ideas come first, on their own: a short session writes nine, a fresh model guesses the word from each and a fresh
 // judge scores them. The best three are STAGED (stageThem below), because an idea that reads in words often stops reading
-// once it stands there (2026-12-22: 雪, 戸 and 難しい).  -> { ideas, scores, why } or null (a task line "Idea: ..." skips this)
+// once it stands there (2026-12-22: 雪, 戸 and 難しい).  -> { ideas, scores, why } or null (task lines "Idea: ..." are staged as they are)
 const IDEAS = 9, FINAL = 3;
 const wordFacts = (card) => { const c = JSON.parse(readFileSync(`content/cards/${card}.json`, 'utf8')); return { c, kind: kindOf(c.pos) }; };
 async function ideaStage(name, plan, md, card, M, say, rec) {
-  if (/^Idea:/m.test(plan) || process.env.QWEN_NO_IDEA_STAGE || !card || !md) return null;
+  if (process.env.QWEN_NO_IDEA_STAGE || !card || !md) return null;
+  // ideas given in the task (plans/qwen/ideas.json, written by a person or Opus for a word that got stuck): straight to staging
+  const given = [...plan.matchAll(/^Idea:[ \t]*(\S[^\r\n]*)/gm)].map((m, i) => ({ n: i + 1, body: m[1].trim() })).slice(0, FINAL);
+  if (given.length) { mkdirSync(dirname(md), { recursive: true }); say(`Ideas from the task: staging ${given.length}`); return { ideas: given, scores: given.map((i) => ({ idea: i.n, instant: 3, story: 2, life: 2, new: 2, sense: 3 })), verdicts: {}, hits: given.length }; }
   const { c, kind } = wordFacts(card);
   let told = '', got = null;
   for (let n = 1; n <= 2; n++) {
@@ -455,7 +458,8 @@ Write ${IDEAS} really different ideas to the file ${md}, with nothing else in th
 (the scores and the pick stay as they are: others will score them)
 
 Each idea says who or what acts, what changes, and the LAST thing seen, which must be the meaning itself.
-- Only these can act: ${ACTORS}. No cat, bird, mouse or insect: there is no good model. At most two people or animals.
+- Only these can act: ${ACTORS}. No cat, bird, mouse or insect: there is no good model. At most two people or animals, unless the word is about many (everyone, a family, a class): then four to six real people, never stand-ins made of shapes.
+- Snow, rain, falling leaves or petals and wind are ready-made and fill the whole scene.
 - At least three ideas have no person in them.
 - Things are simple shapes (boxes, discs, cylinders): no soft cloth, no drawings, no tiny details, no writing.
 - A naming word: that thing itself is big, in the middle, and does something only it does. A quality: the same thing twice, or before and after, so the difference is the point. Weather fills the whole scene, not a small spot.
@@ -495,6 +499,8 @@ How it must look, from the learner's seat straight in front:
 - People face the learner (turn within 40 degrees of 0) unless their back is the point; nobody stands in front of anybody; faces are free of hands, hair and props.
 - Only what the idea needs: no markers on the ground, no walls or floors that add nothing.
 - The action is large (moves of 0.3 or more) and the payoff stays on screen for at least 1.5 seconds.
+- Snow, rain, leaves, petals, wind: { "weather": "snow", "name": "snow", "at": [0.65, 0, 0], "cover": [1, 4] } (see blockout.js), never balls or boxes of your own.
+- People are models (several are fine for a word about many), never figures made of shapes.
 - A new thing that is not in the library: "make" it from simple coloured shapes (kit code), so the picture shows it, not a grey box.
 Then run: node scripts/plan-check.mjs ${card} ${f} --times 1,${'<payoff>'},7 and open .cache/plan-check/${card}/seat.jpg with your read tool. Look at it as a child would: is it plain what this is about? Fix what is hidden, small, sunk or turned away, and look again, at most three times. No goals, no plan, no code, no commit.${more}`, Math.min(M.first, 10 * 60000), M);
     rec.push(`pi, rough scene ${k} (idea ${idea.n}): ${r.timedOut ? 'timed out' : r.code ?? r.signal ?? r.error} after ${mins(r.ms)} min.`);
@@ -515,10 +521,10 @@ Then run: node scripts/plan-check.mjs ${card} ${f} --times 1,${'<payoff>'},7 and
   for (const [i, idea] of got.ideas.entries()) await rough(i + 1, idea);
   if (!versions.length) return null;
   let win = await choose();
-  if (win.verdict === 'LOST') { await rough(versions.length + 1, win.idea, `\n\nAn earlier staging of this idea is in ${win.f}. ${win.text}\nStart from it and change what you must so the picture says the right thing.`); win = await choose(); }
+  if (win.verdict !== 'GUESSED') { await rough(versions.length + 1, win.idea, `\n\nAn earlier staging of this idea is in ${win.f}. ${win.text}\nStart from it and change what you must so the picture says the right thing.`); win = await choose(); }
   writeFileSync(md, ideasSection(got.ideas, got.scores, got.ideas.indexOf(win.idea) + 1));
   writeFileSync(lay, readFileSync(win.f)); commitLeftovers(`Ideas and rough scenes: ${name}`);
-  if (win.verdict === 'LOST') return { lost: win.text };
+  if (win.verdict !== 'GUESSED') return { lost: win.text };
   say(`Rough scenes: number ${win.k} wins`);
   const n = got.ideas.indexOf(win.idea) + 1;
   return { n, body: ideasOf(readFileSync(md, 'utf8')).ideas.find((i) => i.n === n).body, text: `The idea and its staging are settled. ${versions.length} rough scenes were made and a fresh model guessed the word from their pictures: ${lay} holds the winner (idea ${n} in ${md}: ${win.text}). Keep its Ideas section, who stands where, what is biggest and how it ends. Your job is the rest: make that layout exact (reaches, resting, no faults), write the goals from its numbers, the objects and the plan. If you must move something, keep the picture saying the same thing.` };
@@ -533,6 +539,19 @@ async function guessMeaning(card, M, args, rec, say, again = false) {
   rec.push('```', ...lines, '```'); say(`Guess the meaning: ${lines[1].trim().slice(0, 300)}`);
   if (r.code === 1 && !again) return guessMeaning(card, M, args, rec, say, true);
   return r.code === 1 ? lines.find((l) => /^\s+LOST /.test(l)).trim() : null;
+}
+// A finished scene is approved only when two fresh models in a row say the word without help. Choosing it from a list
+// (PICKED: みんな) or one lucky answer after a miss (雪) is not enough. -> what it reads as instead, or null
+async function guessedTwice(card, M, rec, say) {
+  for (let k = 1; k <= 2; k++) {
+    const r = await run(process.execPath, ['scripts/guess.mjs', card, '--model', M.name], { ms: 12 * 60000 });
+    if (/not answering/.test(r.out)) throw Error(SERVER_DOWN);
+    const lines = r.out.split(/\r?\n/).filter((l) => /^## What does it teach|^\s+(GUESSED|PICKED|LOST) /.test(l));
+    if (![0, 1].includes(r.code) || lines.length < 2) { say(`Guess the meaning: could not run (${tail(r.out, 1)})`); return null; }
+    rec.push('```', ...lines, '```'); say(`Guess the meaning (${k} of 2): ${lines[1].trim().slice(0, 300)}`);
+    if (!/^\s+GUESSED /.test(lines[1])) return lines[1].trim();
+  }
+  return null;
 }
 async function planTask(name, plan, M, t0, base, rec, say) {
   const outs = (plan.match(/^Out:\s*(.+)$/m)?.[1] ?? '').split(/\s*,\s*/).filter(Boolean), card = plan.match(/^Card:\s*(\S+)/m)?.[1], md = outs.find((f) => f.endsWith('.md'));
@@ -1099,13 +1118,13 @@ async function executeTask(name) {
     if (!lastCheck.ok) { why = syntaxNote(base) + (badNote ? `${badNote}\n\n` : '') + checkText(lastCheck) + (g ? `\n\nAlso: the watcher ${g}.` : ''); badNote = null; push(name, rec); continue; }
     // The review starts on a clean tree. Checkers can leave tracked render artefacts.
     commitLeftovers('Build checks ' + name);
-    // what two fresh pairs of eyes take it to mean. Another word: one round to fix that, then the card waits for a person
+    // what two fresh pairs of eyes take it to mean (both must say the word themselves). Another word: one round to fix that, then the card waits for a person
     // instead of being approved (2026-12-22: both 忙しい scenes passed every number, were approved, and taught another word)
-    const lostTo = plan.match(/^Card:[ \t]*(\S+)/m)?.[1] ? await guessMeaning(plan.match(/^Card:[ \t]*(\S+)/m)[1], M, [], rec, say) : null;
-    if (lostTo && sentBack) { outcome = `NEEDS A LOOK: every number passes, but it reads as another word: ${lostTo.replace(/\s+/g, ' ').slice(0, 220)}`; break; }
+    const lostTo = plan.match(/^Card:[ \t]*(\S+)/m)?.[1] ? await guessedTwice(plan.match(/^Card:[ \t]*(\S+)/m)[1], M, rec, say) : null;
+    if (lostTo && sentBack) { outcome = `NEEDS A LOOK: every number passes, but two fresh models did not both say the word: ${lostTo.replace(/\s+/g, ' ').slice(0, 220)}`; break; }
     if (lostTo && round < ROUNDS) {
-      sentBack = true; why = `Every measured goal passes, but two fresh models that saw only the finished scene took it for another word.\n\n${lostTo}\n\nKeep the plan's story and goals. Make what says the meaning bigger, clearer and last, and make what says the other word smaller or quieter, then check the goals again.`;
-      say('Watcher: sent back, it reads as another word'); push(name, rec); continue;
+      sentBack = true; why = `Every measured goal passes, but the scene is approved only when two fresh models in a row say the word from the picture alone, and one did not.\n\n${lostTo}\n\nKeep the plan's story and goals. Make what says the meaning bigger, clearer and last, and make what says the other word smaller or quieter, then check the goals again.`;
+      say('Watcher: sent back, the word was not guessed twice'); push(name, rec); continue;
     }
     const who = planReviewer(plan) === 'local' ? 'local reviewer' : 'Opus';
     if (reviewOff && who === 'Opus') { outcome = `CHECKS PASS, NOT REVIEWED (review ${reviewOff})`; break; }

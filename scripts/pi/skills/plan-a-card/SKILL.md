@@ -35,7 +35,7 @@ stop tuning it: say in plan.md what fails and why, and go on (a builder or Opus 
 - **Does it say the word?** Run `guess_meaning` (card, plan) on the three ideas before any layout. A fresh model that never
   sees the word says what each one teaches. LOST names what it reads as instead: change what happens, or pick another.
 - **One idea, nothing extra:** every person, thing and beat must add to the meaning; cut the rest. The LAST thing that
-  happens is what gets remembered, so end on the meaning (a second story after it teaches that second story instead). At most two people and three things that matter.
+  happens is what gets remembered, so end on the meaning (a second story after it teaches that second story instead). At most two people (a word about many, such as everyone or a family: four to six real people) and three things that matter.
 - **Payoff:** a line `Payoff: <second>: <what happens>`: the moment the meaning lands (the bus finally comes and he
   jumps; the light comes on and the cat blinks). Something reacts to it, 0.15-0.55 s after it, and the result stays on
   screen at least 0.4 s inside the loop.
@@ -100,7 +100,9 @@ by object tasks BEFORE the build, each checked alone and asked about by a model 
 from it. Keep who stands where, what is biggest and the ending; make it exact, don't restage it.
 **What the learner must see** (each of these sank a plan on 2026-12-22):
 - The thing the word is about is the biggest or brightest thing, in the middle, unhidden. A small prop with the meaning on it fails:
-  雪 fell on one tray by her face and read as "blowing". Weather fills the whole scene.
+  雪 fell on one tray by her face and read as "blowing". Weather fills the whole scene:
+  layout `{ "weather": "snow", "name": "snow", "at": [0.65, 0, 0], "cover": [1, 4] }` (snow rain leaves petals wind), in the code
+  `weather('snow', u, { loop })` from `./kit-weather.js`. Never balls of your own.
 - Only animals that read at a glance: shiba, husky, pug, fox, wolf, deer, horse, cow, pig, sheep, llama, elephant, chick, fish,
   whale, dolphin, shark. The `cat` and the birds are static grey shapes: 難しい's cat was taken for a donkey.
 - No markers on the ground (rings, pads, arrows), and no object the story works without: みんな stopped on a gold ring nobody needed.

@@ -22,7 +22,7 @@ const text = readJSON(file), layout = text.vignette ?? text, goals = checkedGoal
 const effect = { ...JSON.parse(readFileSync(`content/cards/${id}.json`, 'utf8')).effect, ...(text.vignette ? text : {}), vignette: layout };
 const keep = String(arg('--keep', '')).split(',').map((s) => s.trim()).filter(Boolean), names = layout.things.map((t) => String(t.name ?? t.model).toLowerCase());
 const lost = keep.filter((k) => !names.includes(k.toLowerCase())); if (lost.length) { console.log(`--keep: not in the layout: ${lost.join(', ')} (it has ${names.join(', ')})`); process.exit(2); }
-const { list, build } = knobs(layout.things, { keep, big: goals.filter((g) => g.big).map((g) => g.big), reach: Number(arg('--reach', 0.12)) });
+const { list, build } = knobs(layout.things, { keep: [...keep, ...layout.things.filter((t) => t.weather).map((t) => String(t.name).toLowerCase())], big: goals.filter((g) => g.big).map((g) => g.big), reach: Number(arg('--reach', 0.12)) });
 if (!list.length) { console.log('nothing may move'); process.exit(2); }
 
 // (a worker is a browser of its own: a page's work runs on one core. Two cores stay free for the model and the server)
