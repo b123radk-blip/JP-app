@@ -1,21 +1,48 @@
-# NOT DONE (written by qwen-watch)
+# Plan 198 — 石鹸 "soap" (card w1382590): report
 
-pi ended (0) after 6.4 min without a report. Last lines of its output:
+**Round 2.** The idea judge scored round 1's pick (idea 1) 9 against idea 3's 13 and called it "a person performing
+the plain, obvious action with only a glance for reaction". Idea 1 is kept and improved instead of switching to idea 3
+(a bar squiring out of a boy's hands teaches *slippery*, not *soap*): the lather is now the actor and the girl's part
+is a startle, not a glance. The idea text and the scores in `## Ideas` say how.
 
-```
-Done — plan 198 for 石鹸 "soap" (w1382590) is complete and **committed** (`2aac6053`, not pushed).
+## The idea in one sentence
 
-**Files** (`plans/qwen/qplans/198-soap/`):
-- **plan.md** — three ideas scored (fresh-model check guessed "soap" for all three), idea 1 picked: a girl rubs a pink soap bar, a mound of white foam pops up on it and she looks at it. Scene, timing (loop 8 s), code notes for the builder, goals/checks section, lint notes.
-- **goals.json** — 18 goals: visibility of girl and kanji, soap `big` ≥ 8% and `sees` ≥ 60%, two rub `moves` goals, `touches` (right hand on the bar), foam `offset` + `big`, `looks` at the soap ≤ 30°, `clear`, plus 2 picture probes (BUILD until the scene exists).
-- **layout.json** — TEEN gal2 at (0.60, 0, 0.14), Idle; the soap bar gripped by her left hand the whole loop at hip height (0.458, 0.30, 0.17); right hand scrub windows 1.0–3.4 s, drop window 3.6–7.4; foam ball (r 0.068) shown 4.0–6.4; `looks` 4.4–6.8.
-- **objects.json** — new object `soap` (library: false): real [0.09, 0.06, 0.03] u, built 5× picture-book size, mustHave numbers, 2 probes.
+A girl rubs a pink soap bar and white lather climbs it into a mound; a round bubble breaks off the mound, floats up
+and pops, and she flinches — her free hand snaps up beside it and her head lifts — then she looks back down at the
+soapy bar in her hand.
 
-**Final checks:**
-- `plan_lint`: **0 errors** (2 warnings answered in a `## Lint notes` section — the post-payoff "idle" is the look at the foam; the 3% foam floor is a blockout ball standing in for a ~8% built mound).
-- `plan_check`: **18 of 18 PASS**, no snaps, no TOO FAR reach, no unexplained faults (the one reported fault — gal2 at 79% visible — is the accepted staging cost).
-- `nudge` ran after the goal count fell to 3: it moved the soap left/scaled it and pushed the foam forward, clearing soap-big and the body-overlap fault. What it could not clear was the girl's visible share (stuck at 80% vs 85 with a 5× picture-book bar across her front), so per the rules the **goal changed, not the numbers**: visible min 78, with plan.md stating why (head and both hands never covered; kanji stays 100% visible).
+## Why a child gets it
 
-What a person must still check: nothing here runs in a headset — the probes are only asked once a builder turns the layout into the real `q-soap` scene.
+- What is on screen *is* soap: a bar you rub, foam that comes out of the rubbing, and bubbles — the three cues a child
+  already has from bath time. Nothing else is in the picture (no stand, no water, no second person).
+- It has a story with a cause and a result: the rub (1.0-3.4) makes the mound (3.8), the mound spits a bubble (4.5),
+  the bubble pops (5.5) and she reacts to it. The last thing on screen is the soapy bar in her hand.
+- The bar is drawn 5x real size (a picture-book choice, `scaleWhy` in `objects.json`) and sits at 9.5% of the kanji's
+  on-screen size, so the thing the word rests on is big and bright pink against a plain sky.
+- A fresh model that never saw the word, shown the three ideas, said "soap" first for idea 1 (`guess.mjs`: READS,
+  GUESSED).
 
-```
+## What could still look unnatural
+
+- The bubble is a plain 0.05u sphere standing in for the built one; a real bubble needs a faint rim and a highlight,
+  or it reads as a marble. Its pop is a 0.15 s shrink — if the built shrink is longer it will look like it is leaving.
+- The flinch is one hand lifting 0.26u and an 11° head lift. A flinch is fast, so if the built ramp feels slow, shorten
+  the reach window (the plan keeps 0.4 s because a reach eases in over that in the blockout too).
+- The bar is hip height across her front, so it covers about 20% of her silhouette: her `visible` goal is 78 (worst
+  moment 79%), not the usual 85. nudge tried 549 layouts and nothing small reached 85. If a reviewer wants 85, the
+  bar has to move off her front, which costs the bar's size or the kanji's clear space.
+- The lather's `big` goal is a floor of 3% because the blockout stands the mound in as one ball; the built mound of
+  spheres should show about 8%.
+- Not checked from here: how the pink bar reads against the card's actual backdrop, and whether the flinch reads as a
+  startle rather than a wave at headset distance.
+
+## Checks
+
+- `plan-lint`: **0 errors**, 2 warnings, both answered under `## Lint notes` (the foam's `big` floor, and the bubble
+  starting buried in the lather's crown on purpose).
+- `plan-check` (layout on the real models, `.cache/plan-check/w1382590/report.txt`):
+  **Goals the layout can check: 22 of 22 PASS (2 more only once built)** — the two BUILD lines are the picture probes,
+  asked on the finished scene. No snaps, no reach TOO FAR, no joint or realism fault. The only fault line left is the
+  girl's 79% visible share, explained above and in the plan's Lint notes.
+
+Files: `plans/qwen/qplans/198-soap/{plan.md, goals.json, layout.json, objects.json}`.
