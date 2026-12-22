@@ -1,0 +1,8 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.2 min
+
+Done. Built `q-light-weight` for card w1252560 and committed (not pushed).
+
+**Result:** 24 of 26 checks PASS — all 12 motion goals, all 5 seat goals, snaps `none`, `npm test` and cost check clean (17 draw calls). The girl grips the kettlebell handle, strains and lifts it 0.14u, gives up, picks up the parcel and leaps 0.18u with it.
+
+**Two goals left FAIL, both object-internal:** the parcel's `rests` goals report its white box "sunk into" its own red ribbon mesh (the ribbon spans the full box height, so the checker sees the parcel's meshes inside each other). The parcel itself sits exactly on the ground — this was flagged in the plan's notes and needs the object owner / Opus, since I'm not allowed to edit library objects. Full details in `plans/qwen/done/193b-light-weight-build.md`.
