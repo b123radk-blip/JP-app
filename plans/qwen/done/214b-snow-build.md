@@ -21,3 +21,21 @@
 - No fault left that the numbers or pictures show. (The dog faces the learner around t+5.5 because the layout interpolates its turn 90→−90 over 5.0–5.8; built exactly as keyed.)
 ## Inspection (paste the POSSIBLE FAULTS lines of the last run, and say for each why it is fine or what is left)
 - `No measured faults.` — nothing to explain; held close-ups list snowBack and snowHead as `is on model shiba`, as intended.
+
+## Round 2
+
+Fix F1 only, in `src/effects/vignettes/q-snow.js` `step()`: changed the second-window start of each patch's `put()` call, keeping grow durations (0.4/0.3/0.4) and the 7.15 hide — `snowBack` `[6.6, 7.15]` → `[5.8, 7.15]`, `snowHead` `[6.3, 7.15]` → `[5.8, 7.15]`, `snowTail` `[6.9, 7.15]` → `[6.2, 7.15]`. Starting at 5.8, after the 5.0–5.8 turn finishes, avoids the ±offset flip snap; full sizes now land at 6.2 (back), 6.1 (head) and 6.6 (tail), so the dog trots back (5.8–7.2) dusted again. Nothing else changed; goals and plan untouched.
+
+Checks: `node --check` clean; `npm test` — 111 pass, 0 fail, `content check ok: 855 cards … recipe check ok`; `check-piece-costs` — `764 recipes, 0 cost mismatches`. `check_goals w1386500 --loop 8` — `All checks: 15 of 15 PASS`, Snaps `none`, whole loop `no measured faults at any moment`. `motion` — Snaps `none`; `snowBack` and `snowHead` now `appears at t+5.83` (was 6.63/6.33) and disappear at t+7.17. Full `inspect --loop 8 --times 1,2.5,4.3,5.5,6.5 --goals …` — `No measured faults.` at every time, including t+6.5 (dusted trot back).
+
+Goals lines of the last inspect run:
+
+```
+## Goals: 5 of 5 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the shiba shows: 19 moments, minimum at t+4.3: 91% visible (needs ≥ 85)
+  PASS the kanji stays clear: 19 moments, minimum at t+0: 100% visible (needs ≥ 95)
+  PASS the shiba is the biggest thing: 19 moments, minimum at t+5.5: shows 32.68% as big as the kanji (needs ≥ 15) [149/456 pixels]
+  PASS snow sits on its back while it waits (t+2 to t+3.4): 5 moments, minimum at t+2: shows 5.26% as big as the kanji (needs ≥ 3) [24/456 pixels]
+  PASS snow sits on its head while it waits (t+2 to t+3.4): 5 moments, minimum at t+2: shows 3.29% as big as the kanji (needs ≥ 2) [15/456 pixels]
+```
