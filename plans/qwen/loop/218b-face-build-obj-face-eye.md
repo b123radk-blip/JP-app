@@ -44,3 +44,44 @@ picture question: ## Picture questions: 2 of 2 PASS (the word hidden; a model th
   FAIL has what a real one doesn't: tiny pale-blue ball on the upper-left edge of the black part
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "thin white disc with a black pupil-like sphere")
+## Round 2: Qwen fixes the face-eye
+pi (glimmer-basalt-mix): 0 after 1.6 min.
+```
+## Object face-eye: length 0.17u (x), height 0.17u (y), depth 0.084u (z); 2 meshes (draw calls), 1188 triangles; about 70 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #ffffff 61.8%, #336699 23.4%, #333333 14.8%
+Colours from the back: #ffffff 100%
+
+  PASS has something to see: 2 meshes
+  PASS length about 0.17u: 0.17u
+  PASS height about 0.17u: 0.17u
+  PASS depth about 0.09u: 0.084u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0.02u
+  PASS its own place and turn are zero: a scene can set them safely
+  PASS draw calls at most 2: 2
+  PASS triangles at most 8000: 1188
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 23.4%
+
+Pictures: .cache/object/face-eye/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+  PASS reads as an eye: answered "an eye" all 2 times, choices shuffled (plans/qwen/objects/out/face-eye-r2-view1/probe-1.png)
+  PASS pupil shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/face-eye-r2-view1/probe-2.png)
+```
+picture question: ## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Describe it: FAIL (a fresh model described the five views without the brief: "a flat round blue eye")
+  seen: outer disc: large thin circular flat glossy white disc, front and back
+  seen: middle ring: concentric blue slightly domed ring/disc inside the white
+  seen: centre: small round glossy black domed disc in the middle of the blue
+  seen: highlight: small white specular dot on upper-left of the black centre
+  odd: flat thin white disc rather than a spherical eyeball
+  odd: blue and black parts are raised layered domes visible from the side
+  odd: back is completely plain blank white like a button or plate
+  FAIL looks like something else: flat thin white disc instead of a flattened sphere with a domed white front
+  FAIL looks like something else: first-glance blue eye rather than a white eye with a dark pupil
+  FAIL has what a real one doesn't: blue middle ring between the white and the pupil
+```
+Describe it: FAIL (a fresh model described the five views without the brief: "a flat round blue eye")
