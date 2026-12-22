@@ -1,0 +1,4 @@
+## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as a ring of balls: answered "a ring of white balls" all 2 times, choices shuffled (plans/qwen/objects/out/snow-ring-r2-view1/probe-1.png)
+  PASS gap in the middle shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/snow-ring-r2-view1/probe-2.png)

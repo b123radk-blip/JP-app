@@ -1,0 +1,7 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "a ring of floating balls")
+  seen: twelve separate smooth round balls in a circle, alternating white, pale blue-grey and darker steel blue
+  seen: empty circular centre with no connecting ring, base or other structure
+  odd: balls float with no visible support or connection
+  odd: from the side the ring collapses into a thin vertical line of overlapping ovals
+  odd: the centre is completely empty
+  FAIL looks like something else: balls are alternating white, pale blue-grey and darker steel blue instead of all white
