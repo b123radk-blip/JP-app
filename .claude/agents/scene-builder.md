@@ -69,6 +69,7 @@ Every frame, first the pose, then the place:
 - `h.pose(a, b, k)` from a to b. Poses: 'relaxed' 'open' 'flat' 'rest' (lying palm down) 'fist' 'point' 'thumb' (up); `h.pinch(gap)` thumb and index pads `gap` apart (a coin: its thickness; opening: 0.12*u); `h.grip(r)` closed round a bar, rope or cloth roll of radius r. Lengths in the group's units (x u).
 - `h.place({ at, by, fingers, palm, elbow })`: `at` = where the point `by` goes ('palm' 'pinch' 'grip' 'index' 'wrist'), `fingers` = the way the fingers point, `palm` = the way the palm FACES (on a table [0, -1, 0]; toward the viewer [0, 0, 1]), `elbow` = where the sleeve leads (give it: down and toward the viewer, or off to the side, never at the camera, the sleeve is open at its far end and fades).
 - `h.point('pinch')` etc. = where that point is now: put the held thing there; `h.along()` = the direction of a gripped bar. The pinched thing lies across the line from `h.point('thumb')` to `h.point('index')`.
+A wrist hardly bends: put the elbow roughly in line behind the fingers (at most about 35 degrees off), so choose where the arm comes from first, then the finger direction. Size for a hand beside furniture or a window: about 0.27 u; for a close-up of hands: 0.40.
 A resting hand: pose 'rest', by 'palm', about 0.02 u above the table. Move a hand by moving `at`, ease between directions with lerp. Review sheet: vignette `hand-lineup`, page 1-3.
 
 # Shapes (all lengths x u)

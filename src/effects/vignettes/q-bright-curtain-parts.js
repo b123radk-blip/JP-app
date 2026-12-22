@@ -37,39 +37,18 @@ export const COMMON = /* glsl */`
 `;
 export const END = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n';
 export function shared() { return { uK: { value: 0 }, uGap: { value: 0.01 }, uInv: { value: new THREE.Matrix4() } }; }
-// vertex-coloured (or instance-coloured) surface. opts: patch, gloss, fade (the arms: soft ends at the sides)
-export function roomMat(U, { patch = 1, gloss = 0.1, instanced = false, fade = null, side = THREE.FrontSide } = {}) {
+// vertex-coloured surface. opts: patch (how strong the window's shapes show), gloss
+export function roomMat(U, { patch = 1, gloss = 0.1 } = {}) {
   return new THREE.ShaderMaterial({
-    uniforms: { ...U, uPatch: { value: patch }, uGloss: { value: gloss }, ...(fade ? { uA: fade } : {}) },
-    vertexColors: !instanced, side, transparent: !!fade,
+    uniforms: { ...U, uPatch: { value: patch }, uGloss: { value: gloss } }, vertexColors: true,
     vertexShader: `uniform mat4 uInv; varying vec3 vP, vN, vC;
       void main() {
         mat4 m = uInv * modelMatrix;
-        #ifdef USE_INSTANCING
-          m = m * instanceMatrix;
-        #endif
-        vec4 p = m * vec4(position, 1.0); vP = p.xyz; vN = mat3(m) * normal;
-        vC = vec3(1.0);
-        #ifdef USE_COLOR
-          vC *= color;
-        #endif
-        #ifdef USE_INSTANCING_COLOR
-          vC *= instanceColor;
-        #endif
-        vec4 mv = modelViewMatrix * (
-        #ifdef USE_INSTANCING
-          instanceMatrix *
-        #endif
-          vec4(position, 1.0));
-        gl_Position = projectionMatrix * mv;
+        vP = (m * vec4(position, 1.0)).xyz; vN = mat3(m) * normal; vC = color;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
       }`,
-    fragmentShader: `uniform float uPatch, uGloss; ${fade ? 'uniform float uA;' : ''} varying vec3 vP, vN, vC; ${COMMON}
-      void main() {
-        vec3 n = normalize(vN); if (!gl_FrontFacing) n = -n;
-        float a = 1.0;
-        ${fade ? 'a = uA * smoothstep(0.17, 0.26, vP.x) * (1.0 - smoothstep(1.43, 1.52, vP.x));' : ''}
-        gl_FragColor = vec4(room(vC, n, vP, uPatch, uGloss), a); ${END}
-      }`,
+    fragmentShader: `uniform float uPatch, uGloss; varying vec3 vP, vN, vC; ${COMMON}
+      void main() { gl_FragColor = vec4(room(vC, normalize(vN), vP, uPatch, uGloss), 1.0); ${END} }`,
   });
 }
 export function prop(U, list, name, opts) {
@@ -186,13 +165,4 @@ export function carafe(U) {
   glassy([[0, 0.012], [0.072, 0.014], [0.082, 0.05], [0.08, 0.095], [0.064, 0.135], [0.055, 0.148], [0, 0.148]], 0x62c4e8, 0.55, 'water', 2);
   glassy([[0, 0.002], [0.07, 0], [0.09, 0.04], [0.09, 0.095], [0.068, 0.15], [0.034, 0.19], [0.03, 0.235], [0.047, 0.28], [0.04, 0.281], [0.026, 0.24]], 0xbfe6f0, 0.14, 'glass', 3);
   return g;
-}
-// an adult's plain sleeve with a cuff and the wrist, along +y from the elbow (length len), for the hand kit's arm bone
-export function sleeve(U, fade, len, hu) {
-  const knit = 0x5878a8, cuff = 0x46628c, skin = 0xe9ad86;
-  return prop(U, [
-    [lathe([[0, -0.02], [0.2 * hu, -0.01], [0.2 * hu, 0.05], [0.12 * hu, len - 0.09 * hu], [0.11 * hu, len - 0.08 * hu]], 1, 24), knit],
-    [lathe([[0.1 * hu, len - 0.16 * hu], [0.128 * hu, len - 0.14 * hu], [0.128 * hu, len - 0.05 * hu], [0.1 * hu, len - 0.03 * hu], [0.07 * hu, len - 0.035 * hu]], 1, 24), cuff],
-    [lathe([[0.076 * hu, len - 0.12 * hu], [0.074 * hu, len + 0.02 * hu], [0.09 * hu, len + 0.1 * hu], [0, len + 0.12 * hu]], 0.75, 20), skin],
-  ], 'sleeve', { fade, patch: 0.3, side: THREE.DoubleSide });
 }

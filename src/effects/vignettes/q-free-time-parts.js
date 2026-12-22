@@ -1,10 +1,9 @@
-// Props for 暇 q-free-time: the desk, the coins, the closed laptop, the empty in-tray, the coffee, the clock, the hands'
-// shirt sleeves and the window light. All built in u = 1 (the desk group is scaled by u); y is up out of the desk top.
+// Props for 暇 q-free-time: the desk, the coins, the closed laptop, the empty in-tray, the coffee,
+// the clock and the window light. All built in u = 1 (the desk group is scaled by u); y is up out of the desk top.
 import * as THREE from 'three';
 import { G } from '../pieces/shape-kit.js';
 import { kitMaterial, mergeColored } from '../pieces/kit-rig.js';
 import { still, pillow, ball, lathe } from './toy-people-kit.js';
-import { createHand } from '../pieces/kit-hand.js';
 
 export const COIN_R = 0.056, COIN_H = 0.027;
 const cyl = (rt, rb, h, x, y, z, seg = 40) => new THREE.CylinderGeometry(rt, rb, h, seg).translate(x, y, z);
@@ -83,40 +82,6 @@ export function coins(u, n) {
   const mesh = new THREE.InstancedMesh(geo, kitMaterial(0.28, { roughness: 0.32, metalness: 0.45 }), n);
   mesh.name = 'coins'; mesh.frustumCulled = false;
   return mesh;
-}
-// a kit hand with a plain shirt sleeve and buttoned cuff over its forearm
-export function shirtHand(u, side) {
-  const s = 0.62, hand = createHand({ u: s * u, side, sleeve: 0xb4cdea, skin: 0xe9ae8a, arm: 0.9, glow: 0.22 });
-  const len = 0.9 * s;
-  const sleeve = still(u, [
-    [lathe([[0, -len - 0.02], [0.05, -len - 0.01], [0.066, -len + 0.04], [0.062, -len * 0.6], [0.05, -0.085], [0.047, -0.07]]), 0xa9c4e6],
-    [lathe([[0.047, -0.08], [0.055, -0.076], [0.055, -0.006], [0.05, 0], [0.038, 0]]), 0xf4f7fc],
-    [ball(0.009, 0, -0.04, -0.055), 0x6f86a8],
-  ], 'sleeve', { glow: 0.22 });
-  // the shirt fades out towards the elbow: the rest of the man is out of the picture
-  const m = sleeve.material, was = m.onBeforeCompile;
-  m.transparent = true;
-  m.onBeforeCompile = (sh) => {
-    was(sh);
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vArm;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvArm = position.y;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vArm;')
-      .replace('#include <dithering_fragment>', `#include <dithering_fragment>\ngl_FragColor.a *= smoothstep(${(-len * u).toFixed(5)}, ${(-len * 0.55 * u).toFixed(5)}, vArm);`);
-  };
-  m.customProgramCacheKey = () => 'q-free-time-sleeve';
-  hand.rig.attach('arm', sleeve, 1);
-  hand.rig.hide('arm'); hand.update();
-  backOfHand(u, hand, s);
-  return hand;
-}
-// knuckles and fingernails on the back, so a hand lying on the desk plainly shows its back (palm down)
-function backOfHand(u, hand, s) {
-  const k = s, knuckles = [-0.105, -0.035, 0.035, 0.105].map((x) => [ball(0.026 * k, x * k, -0.004, -0.045 * k, 1, 1.25, 0.6), 0xd8937a]);
-  hand.rig.attach('palm', still(u, knuckles, 'knuckles', { glow: 0.2 }), 0.98);
-  for (const bone of ['f0b', 'f1b', 'f2b', 'f3b', 'tb']) {
-    const nail = still(u, [[ball(0.022 * k, 0, 0, 0, 0.9, 1.5, 0.4), 0xffd9d2]], 'nail', { glow: 0.3, roughness: 0.25 });
-    nail.position.set(0, -0.012 * u, -(bone === 'tb' ? 0.033 : 0.028) * k * u);
-    hand.rig.attach(bone, nail, 1);
-  }
 }
 // a window's patch of light lying on the desk: two by two soft panes
 export function windowLight(u) {

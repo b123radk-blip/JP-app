@@ -77,4 +77,6 @@ each, three at a time; no scene was rebuilt. Small repairs afterwards: a scene l
 vignette), cars driving off the land, flames cut off at the top of their sheet, a sky that swallowed the props (looked at two others with
 `look.mjs --recipes`), resting hands lying palm up.
 - The page of direction is what lifts the result: say what the light does, what is held longest, and what the scene must NOT become.
-- Weakest part: close-up hands (`createHand` has capsule fingers). A better hand would lift every [hands] scene.
+- Close-up hands were the weakest part (`createHand` has capsule fingers). Since then: `src/effects/pieces/real-hand.js`, a realistic hand (generic-hand of the WebXR input
+  profiles, MIT, refined by `scripts/build-hand.mjs`) with poses, a pinch and a grip that fit the thing held. 暇 and 明るい use it; about 38 older scene files still have the old one.
+- Realistic hands need realistic arms: the elbow in line behind the fingers, coming in from the side.

@@ -5,7 +5,9 @@
 import * as THREE from 'three';
 import { acts, inOut, bump, lerp, EASE } from './timeline.js';
 import { places, between } from './helpers.js';
-import { desk, laptop, tray, coffee, steam, clock, coins, shirtHand, windowLight, COIN_H as H } from './q-free-time-parts.js';
+import { desk, laptop, tray, coffee, steam, clock, coins, windowLight, COIN_H as H, COIN_R as CR } from './q-free-time-parts.js';
+import { realHand } from '../pieces/real-hand.js';
+import { HAND_POSES, mixPose } from '../pieces/real-hand-pose.js';
 
 const LOOP = 10, N = 7, P = 0.75, TILT = 0.62, V = (x, y, z) => new THREE.Vector3(x, y, z);
 const TX = 0.72, TZ = 0.01, HX = 1.0, HZ = 0.11;                    // the tower and the heap, on the desk
@@ -18,7 +20,7 @@ const slot = (i) => V(TX + 0.003 * Math.sin(i * 2.7), H * (i + 0.5), TZ + 0.003 
 const AXIS = V(0.45, 0, 0.9).normalize(), DIR = V(-0.9, 0, 0.45).normalize(), UP = V(0, 1, 0);
 const smooth = (a, b, v) => EASE.smooth(between(v, a, b));
 
-// right hand: [time, point, pose weights {pinch, point}, yaw]; the point is the finger tips (pinch), the index tip or the palm
+// right hand: [time, point, pinch weight, pointing weight of the path]; the point is the coin, the index pad or the palm
 const REST = V(1.07, 0.11, 0.13);
 const RIGHT = (() => {
   const k = [[0, REST, 1, 0]];
@@ -29,23 +31,31 @@ const RIGHT = (() => {
       [t + 0.86 * P, slot(i), 1, 0], [t + 0.93 * P, slot(i), 1, 0]);
   }
   const top = H * N;
-  k.push([5.5, V(TX + 0.19, top + 0.04, 0.07), 0, 0.3], [5.85, V(TX + 0.1, top - 0.02, 0.01), 0, 1], [6.07, V(TX + 0.1, top - 0.02, 0.01), 0, 1],
-    [6.27, V(TX - 0.005, top - 0.03, 0.02), 0, 1], [6.6, V(TX + 0.13, top, 0.07), 0, 0.7], [7.2, V(1.02, 0.056, 0.13), 0, 0],
-    [8.35, V(1.02, 0.056, 0.13), 0, 0], [8.8, V(1.15, 0.058, 0.15), 0, 0], [9.55, V(1.15, 0.058, 0.15), 0, 0], [LOOP, REST, 1, 0]);
+  k.push([5.5, V(TX + 0.2, top + 0.07, 0.08), 0, 0], [5.85, V(TX + 0.11, top + 0.012, 0.03), 0, 0], [6.07, V(TX + 0.052, top + 0.002, 0.012), 0, 0],
+    [6.27, V(TX - 0.01, top - 0.004, 0.03), 0, 0], [6.6, V(TX + 0.15, top + 0.03, 0.09), 0, 0], [7.2, V(1.04, 0.03, 0.13), 0, 0],
+    [8.35, V(1.04, 0.03, 0.13), 0, 0], [8.8, V(1.18, 0.04, 0.16), 0, 0], [9.55, V(1.18, 0.04, 0.16), 0, 0], [LOOP, REST, 1, 0]);
   return k;
 })();
-const L0 = V(0.4, 0.056, 0.17);
-const LEFT = [[0, L0], [6.9, L0], [8.35, L0], [8.6, V(0.34, 0.09, 0.08)], [8.85, V(0.36, 0.052, 0.06)], [9.55, V(0.85, 0.052, 0.1)], [9.68, V(0.83, 0.08, 0.14)], [9.99, L0], [LOOP, L0]];
+const L0 = V(0.42, 0.03, 0.15);
+const LEFT = [[0, L0], [6.9, L0], [8.35, L0], [8.6, V(0.34, 0.11, 0.08)], [8.85, V(0.36, 0.04, 0.14)], [9.55, V(0.85, 0.04, 0.17)], [9.68, V(0.83, 0.11, 0.12)], [9.99, L0], [LOOP, L0]];
 function follow(keys, v, out) {
   let i = 1; while (i < keys.length - 1 && keys[i][0] < v) i++;
   const a = keys[i - 1], b = keys[i], k = smooth(a[0], b[0], v);
   out.lerpVectors(a[1], b[1], k);
-  return [lerp(a[2] ?? 0, b[2] ?? 0, k), lerp(a[3] ?? 0, b[3] ?? 0, k)];
+  return lerp(a[2] ?? 0, b[2] ?? 0, k);
 }
-const PINCH = { f: [0.28, 0.9, 0.95, 1], spread: 0.1, thumb: [0.8, 0.3] }, POINT = { f: [0, 0.95, 1, 1], spread: 0.1, thumb: [0.8, 0.7] };
-const REL = { f: [0.05, 0.06, 0.08, 0.11], spread: 0.9, thumb: [0.05, 0.1] };
-const EDGE = { f: [0.08, 0.1, 0.12, 0.16], spread: 0, thumb: [0.55, 0.3] };   // fingers together, to sweep with
-const mix = (a, b, k) => ({ f: a.f.map((x, i) => lerp(x, b.f[i], k)), spread: lerp(a.spread, b.spread, k), thumb: a.thumb.map((x, i) => lerp(x, b.thumb[i], k)) });
+// the drumming pose: rest with the index finger raised
+const TAP = HAND_POSES.rest.map((x, i) => (i === 0 ? -0.4 : i === 1 ? 0.05 : i === 2 ? 0.02 : x));
+// (flat fingers for the sweep, a touch of the resting curl)
+const EDGE = mixPose(HAND_POSES.flat, HAND_POSES.rest, 0.4);
+const PADS = ['thumb', 'index', 'middle', 'ring', 'pinky'];
+// which way the fingers point (turned `yaw` to the left of straight away, dipping by `dip`) and the palm, rolled from
+// facing down by `roll` (+: toward +x)
+function aim(yaw, dip, roll, f, p) {
+  f.set(-Math.sin(yaw) * Math.cos(dip), -Math.sin(dip), -Math.cos(yaw) * Math.cos(dip));
+  p.set(0, -1, 0).addScaledVector(f, f.y).normalize().applyAxisAngle(f, -roll);
+  if (Math.abs(roll) > 0.01 && Math.sign(p.x) !== Math.sign(roll)) p.applyAxisAngle(f, 2 * roll);
+}
 
 function make(ctx, spec, stage) {
   const u = stage.u, group = new THREE.Group(), { L } = places(stage, group);
@@ -61,25 +71,51 @@ function make(ctx, spec, stage) {
   const ck = clock(u); at(ck.group, 1.17, 0.175, -0.27, -0.12); ck.group.rotation.x = -TILT * 0.85;
   const sun = windowLight(u); at(sun.mesh, 0.5, 0.004, 0);
   const money = coins(u, N); top.add(money);
-  const R = shirtHand(u, -1), Lh = shirtHand(u, 1); R.group.name = 'hand-right'; Lh.group.name = 'hand-left'; top.add(R.group, Lh.group);
+  const look = { size: 0.4, skin: 'light', sleeve: 0xa9c4e6, cuff: 0xf4f7fc, arm: 0.52 };
+  const R = realHand(u, { side: 'R', ...look }), Lh = realHand(u, { side: 'L', ...look }); top.add(R.group, Lh.group);
+  // the sleeves come toward the learner, so fade them out well before their closed far end
+  for (const h of [R, Lh]) h.group.traverse((o) => {
+    if (!o.name.startsWith('sleeve') || !o.isMesh) return;
+    const at = o.geometry.getAttribute('position'), c = o.geometry.getAttribute('color');
+    for (let i = 0; i < at.count; i++) c.setW(i, c.getW(i) * EASE.smooth(between(at.getY(i), -0.88, -0.45)));
+    o.renderOrder = 3;
+  });
 
-  const p = V(0, 0, 0), a = V(0, 0, 0), b = V(0, 0, 0), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), e = new THREE.Euler();
-  const m = new THREE.Matrix4(), one = V(1, 1, 1), pos = V(0, 0, 0), pivot = V(0, 0, 0), qf = new THREE.Quaternion();
-  // place a hand so that its working point (index+thumb, index tip or palm) is at p
-  function place(hand, target, pinch, point, yaw, pitch) {
-    const rig = hand.rig, anchor = rig.pointOn('palm', 0.6, a);
-    if (pinch > 0) anchor.lerp(rig.pointOn('f0b', 1, b).add(rig.pointOn('tb', 1, pos)).multiplyScalar(0.5), pinch);
-    if (point > 0) anchor.lerp(rig.pointOn('f0b', 1, b), point);
-    q.setFromAxisAngle(UP, yaw).multiply(q2.setFromEuler(e.set(-Math.PI / 2 - pitch, 0, 0))).multiply(q2.setFromAxisAngle(UP, Math.PI));
-    hand.group.quaternion.copy(q);
-    hand.group.position.copy(target).multiplyScalar(u).sub(anchor.applyQuaternion(q));
+  const p = V(0, 0, 0), a = V(0, 0, 0), pos = V(0, 0, 0), pivot = V(0, 0, 0), elbow = V(0, 0, 0), qf = new THREE.Quaternion(), q2 = new THREE.Quaternion(), e = new THREE.Euler();
+  const m = new THREE.Matrix4(), one = V(1, 1, 1), f = V(0, 0, 0), n = V(0, 0, 0), f2 = V(0, 0, 0), n2 = V(0, 0, 0);
+  // the two holds: thumb under and index over the coin's near edge, and a little wider to let it go
+  const HOLD = R.pinch(H * u), OPEN = R.pinch((H + 0.05) * u), hold = [], rpose = [];
+  // the roll (a natural slant, knuckles toward the learner) that sets the index over the thumb
+  R.pose(HOLD).place({ by: 'wrist', fingers: [0, 1, 0], palm: [0, 0, 1] });
+  const across = R.point('index').sub(R.point('thumb'));                       // in the hand's own frame
+  const level = (yaw, dip) => {
+    let best = 0, least = 1e9;
+    for (let roll = -1.35; roll <= 1.35; roll += 0.02) {
+      aim(yaw, dip, 0, f, n); n.applyAxisAngle(f, roll);
+      const y = across.y * f.y + across.z * n.y + across.x * a.crossVectors(f, n).y, cost = -y / across.length() + 0.3 * roll * roll;
+      if (cost < least) { least = cost; best = roll; }
+    }
+    return best;
+  };
+  const GY = 1.0, GD = 0.4, ROLL = level(GY, GD);
+  // place a hand so that its working point (the coin, the index pad or the palm) is at `target`, its pads above the wood
+  function place(h, target, pinch, index, fingers, palm, out, floor, down) {
+    h.place({ by: 'wrist', fingers, palm });
+    const anchor = h.point('palm');
+    if (pinch > 0) anchor.lerp(h.point('pinch'), pinch);
+    if (index > 0) anchor.lerp(h.point('index'), index);
+    const at = V(target.x * u, target.y * u, target.z * u).sub(anchor), free = Math.max(0, 1 - pinch - index);
+    let low = 1e9; for (const k of PADS) low = Math.min(low, at.y + h.point(k).y);
+    at.y += (Math.max(0, floor * u - low) * (1 - down) + (-0.018 * u - low) * down) * free;   // on its edge: right down on the wood
+    elbow.set(at.x + out[0] * u, at.y - 0.07 * u, at.z + out[1] * u);              // dipping off the near edge
+    h.place({ at, by: 'wrist', fingers, palm, elbow });
   }
   // coin i at v: heap -> carried -> tower -> tipped -> flung / rolled -> lying -> swept back into the heap
   function coin(i, v, front) {
-    const t = i * P;
+    const t = i * P, ox = -Math.sin(GY) * (CR - 0.004), oz = -Math.cos(GY) * (CR - 0.004);
     qf.identity();
     if (v < t + 0.44 * P) return pos.copy(HEAP[i]);
-    if (v < t + 0.88 * P) { follow(RIGHT, v, pos); return pos; }
+    if (v < t + 0.88 * P) { follow(RIGHT, v, pos); pos.x += ox; pos.z += oz; return pos; }
     if (v < 6.2) return pos.copy(slot(i));
     const fall = between(v, 6.2, 6.65), phi = 1.3 * fall * fall;
     pivot.set(TX, 0, TZ).addScaledVector(DIR, 0.056);
@@ -110,23 +146,26 @@ function make(ctx, spec, stage) {
 
   return { group, step(t) {
     const A = acts(ctx, t, LOOP), v = A.u < 0 ? 0 : A.v;
-    // right hand
-    const [pinch, yawK] = follow(RIGHT, v, p);
-    const point = inOut(v, 5.25, 0.4, 6.55, 0.35), pin = pinch * (1 - point);
-    let pose = mix(REL, PINCH, pin);
-    const i = Math.floor(v / P), f = v / P - i, open = v < N * P ? (f < 0.35 ? 1 - smooth(0, 0.35, f) : smooth(0.8, 1, f)) : 1 - smooth(N * P, 5.6, v) + smooth(9.4, LOOP, v);
-    pose = mix(pose, { ...PINCH, f: [0.1, 0.9, 0.95, 1], thumb: [0.55, 0.15] }, open * pin);
-    R.pose(mix(pose, POINT, point));
-    place(R, p, pin, point, lerp(0.16, 1.0, yawK), 0.1 + 0.1 * pin);
+    // right hand: pinching while it builds, one finger for the tower, flat at rest, on its edge for the sweep
+    const pin = follow(RIGHT, v, p), point = inOut(v, 5.25, 0.45, 6.55, 0.4);
+    const i = Math.floor(v / P), fr = v / P - i, open = v < N * P ? (fr < 0.35 ? 1 - smooth(0, 0.35, fr) : smooth(0.8, 1, fr)) : 1 - smooth(N * P, 5.6, v) + smooth(9.4, LOOP, v);
+    const edge = inOut(v, 8.35, 0.45, 9.55, 0.4);
+    mixPose(HOLD, OPEN, open, hold); mixPose(mixPose(HAND_POSES.rest, EDGE, edge, rpose), hold, pin, rpose);
+    R.pose(rpose, 'point', point);
+    if (v < N * P) { p.x += Math.sin(GY) * (CR - 0.004) * pin; p.z += Math.cos(GY) * (CR - 0.004) * pin; }
+    else { p.x += Math.sin(GY) * (CR - 0.004) * pin * (1 - smooth(N * P, 5.6, v) + smooth(9.55, LOOP, v)); p.z += Math.cos(GY) * (CR - 0.004) * pin * (1 - smooth(N * P, 5.6, v) + smooth(9.55, LOOP, v)); }
+    aim(0.85, 0.06 - 0.02 * edge, -0.7 * edge, f, n);                                   // at rest (palm down) or on its edge
+    aim(GY, GD, 0, f2, n2); n2.applyAxisAngle(f2, ROLL); f.lerp(f2, pin); n.lerp(n2, pin);
+    aim(1.2, 0.34, 0, f2, n2); f.lerp(f2, point).normalize(); n.lerp(n2, point).normalize();
+    place(R, p, pin, point, f, n, [0.4, 0.3], 0.008, edge);
     // left hand
     follow(LEFT, v, p);
-    const sweep = inOut(v, 8.35, 0.45, 9.55, 0.4);
-    Lh.pose(mix(REL, EDGE, sweep));
-    const drum = bump(v, 7.45, 0.34) + bump(v, 7.9, 0.34);
-    Lh.bone('f0a').rotation.x -= 0.75 * drum; Lh.update();
-    place(Lh, p, 0, 0, lerp(-0.4, -0.12, sweep), 0.07 + 0.05 * sweep);
+    const sweep = inOut(v, 8.35, 0.45, 9.55, 0.4), drum = bump(v, 7.45, 0.34) + bump(v, 7.9, 0.34);
+    Lh.pose(sweep > 0 ? mixPose(HAND_POSES.rest, EDGE, sweep) : HAND_POSES.rest, TAP, drum);
+    aim(lerp(-0.75, -0.2, sweep), 0.06 - 0.02 * sweep, 0.9 * sweep, f, n);
+    place(Lh, p, 0, 0, f, n, [lerp(-0.2, -0.38, sweep), lerp(0.4, 0.3, sweep)], 0.008, sweep);
     // the coins
-    const front = v > 8.85 ? p.x + 0.13 : 0;
+    const front = v > 8.85 ? p.x + 0.09 : 0;
     for (let c = 0; c < N; c++) {
       coin(c, v, front);
       money.setMatrixAt(c, m.compose(pos.multiplyScalar(u), qf, one));

@@ -4,33 +4,35 @@
 // 3.6-4.3 they leave; 4-6.4 the bright room holds; 6.2-6.9 they return; 7-8.4 they close; 8.4-9 they leave, dim.
 import * as THREE from 'three';
 import { acts, inOut, rand, lerp } from './timeline.js';
-import { places, between, handTo } from './helpers.js';
-import { createHand } from '../pieces/kit-hand.js';
+import { places, between } from './helpers.js';
+import { realHand } from '../pieces/real-hand.js';
 import { G } from '../pieces/shape-kit.js';
-import { WIN, TABLE, CARAFE, COMMON, END, shared, roomMat, walls, floor, table, things, carafe, sleeve } from './q-bright-curtain-parts.js';
+import { WIN, TABLE, CARAFE, COMMON, END, shared, roomMat, walls, floor, table, things, carafe } from './q-bright-curtain-parts.js';
 
-const LOOP = 9, SHUT = 0.007, OPEN = 0.29, HU = 0.34, ARM = 1.6, MOTES = 70;
+const LOOP = 9, SHUT = 0.007, OPEN = 0.29, MOTES = 70;
+const GRIP_Y = [0.84, 0.78], CLOTH_Z = WIN.z + 0.095, BAR = 0.02;        // where each hand holds; the gathered edge
 const ease = (x) => x * x * x * (x * (x * 6 - 15) + 10);                  // a long soft pull
 const open = (v) => ease(between(v, 1.55, 3.55)) - ease(between(v, 6.9, 8.4));
 
 // one curtain as a sheet: s runs from the fixed outer edge to the free inner edge; the folds deepen as it gathers
 function curtain(U, name) {
-  const uni = { ...U, uOuter: { value: 0 }, uInner: { value: 1 }, uLag: { value: 0 } };
+  const uni = { ...U, uOuter: { value: 0 }, uInner: { value: 1 }, uLag: { value: 0 }, uHold: { value: 0.7 }, uPinch: { value: 0 } };
   const geo = new THREE.PlaneGeometry(1, 1, 132, 30).translate(0.5, 0.5, 0);
   const m = new THREE.Mesh(geo, new THREE.ShaderMaterial({
     uniforms: uni, side: THREE.DoubleSide,
-    vertexShader: `uniform float uOuter, uInner, uLag; varying vec3 vP, vN; varying vec2 vS; varying float vFold;
+    vertexShader: `uniform float uOuter, uInner, uLag, uHold, uPinch; varying vec3 vP, vN; varying vec2 vS; varying float vFold;
       void main() {
         float s = position.x, h = position.y;
-        float hang = 1.0 - smoothstep(0.35, 0.66, h) * 0.0;
-        float inner = uInner + uLag * (abs(h - 0.6) * 1.5) * hang;
+        float inner = uInner + uLag * abs(h - uHold) * 1.5;
+        inner += sign(inner - uOuter) * 0.026 * uPinch * exp(-pow((h - uHold) / 0.085, 2.0));   // gathered into the fist
         float w = inner - uOuter;
         float bunch = 1.0 - clamp((abs(w) - 0.1) / 0.33, 0.0, 1.0);
         float amp = mix(0.017, 0.034, bunch) * (0.65 + 0.35 * (1.0 - h));
         float a = s * 6.2832 * 4.5 + 0.6;
         float x = uOuter + w * s + 0.006 * sin(a * 0.5 + h * 3.0) * (1.0 - h) * s * (1.0 - s) * 4.0;
         float y = mix(0.025, 1.075, h) - 0.012 * (0.5 - 0.5 * cos(a)) * smoothstep(0.93, 1.0, h);
-        float z = ${(WIN.z + 0.095).toFixed(3)} + amp * sin(a);
+        float flat_ = 1.0 - 0.9 * smoothstep(0.86, 1.0, s) * (1.0 - smoothstep(0.08, 0.24, abs(h - uHold)));
+        float z = ${(WIN.z + 0.095).toFixed(3)} + amp * sin(a) * flat_;
         float slope = amp * cos(a) * 6.2832 * 4.5 / w;
         vN = normalize(vec3(-slope * 0.8, 0.0, 1.0)); vS = vec2(s, h); vFold = sin(a); vP = vec3(x, y, z);
         gl_Position = projectionMatrix * modelViewMatrix * vec4(x, y, z, 1.0);
@@ -127,22 +129,31 @@ function make(ctx, spec, stage) {
   };
   set.add(back, view(U), ...curtains, tip(0.24, 0, -0.33, floor(U)), tip(0.27, TABLE, 0.08, table(U), things(U), carafe(U), spot(U)), beam(U));
 
-  // the two hands, backs toward us, thumbs up, fingers curling behind the cloth's edge
-  const hands = [-1, 1].map((s) => {
-    const fade = { value: 0 };
-    const h = createHand({ u: HU, side: s, arm: ARM, skin: 0xe9ad86, sleeve: 0x5878a8 });
-    h.rig.hide('arm');
-    const mat = roomMat(U, { instanced: true, fade, patch: 0.3 });
-    h.group.traverse((o) => { if (o.isInstancedMesh) { o.material = mat; o.renderOrder = 6; } });
-    const sl = sleeve(U, fade, ARM * HU, HU); sl.renderOrder = 6; h.rig.attach('arm', sl, 0);
-    h.group.name = s < 0 ? 'hand-left' : 'hand-right';
-    h.group.rotation.order = 'ZYX'; h.group.rotation.set(0, Math.PI, -s * -1.22);
+  // two real hands, backs toward us, the fingers hooking round the free edge of the cloth
+  const hands = [-1, 1].map((s, i) => {
+    const h = realHand(1, { side: s < 0 ? 'L' : 'R', size: 0.27, skin: 'light', sleeve: 0x5878a8, arm: 0.42 });
     set.add(h.group);
-    return { h, s, fade };
+    const tints = [];
+    h.group.traverse((o) => {
+      if (!o.isMesh) return;
+      o.material.transparent = true; o.renderOrder = 6;
+      tints.push({ m: o.material, color: o.material.color.clone(), glow: o.material.emissive.clone() });
+    });
+    return { h, s, y: GRIP_Y[i], tints };
   });
+  const grey = new THREE.Color(), dim = new THREE.Color(0.2, 0.175, 0.16);
+  // the hands live in the same light as the room: dim grey-brown, then their own colour
+  function light({ m, color, glow }, k, alpha) {
+    for (const [out, from] of [[m.color, color], [m.emissive, glow]]) {
+      const lum = 0.3 * from.r + 0.55 * from.g + 0.15 * from.b;
+      out.copy(from).lerp(grey.setRGB(lum, lum, lum), 0.65 * (1 - k));
+      out.r *= lerp(dim.r, 1, k); out.g *= lerp(dim.g, 1, k); out.b *= lerp(dim.b, 1, k);
+    }
+    m.opacity = alpha;
+  }
 
   // dust hanging in the beam
-  const dust = new THREE.InstancedMesh(G.sphere(0.0052), new THREE.MeshBasicMaterial({ color: 0xffe7b0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }), MOTES);
+  const dust = new THREE.InstancedMesh(G.sphere(0.0046), new THREE.MeshBasicMaterial({ color: 0xffe7b0, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }), MOTES);
   dust.name = 'dust'; dust.frustumCulled = false; dust.userData.flies = true; dust.renderOrder = 7; set.add(dust);
   const m4 = new THREE.Matrix4();
 
@@ -156,16 +167,17 @@ function make(ctx, spec, stage) {
       const s = i ? 1 : -1, n = c.userData.uni;
       n.uOuter.value = WIN.cx + s * (WIN.hw + 0.06); n.uInner.value = WIN.cx + s * gap; n.uLag.value = -s * 0.055 * vel;
     });
-    const here = Math.max(inOut(v, 0.3, 0.9, 3.75, 0.8), inOut(v, 5.9, 0.9, 8.5, 0.48));
-    const close = Math.max(inOut(v, 0.95, 0.45, 3.7, 0.4), inOut(v, 6.55, 0.35, 8.4, 0.35));   // fingers round the edge
-    for (const { h, s, fade } of hands) {
-      const away = 1 - here;
-      h.pose('open', 'grip', 0.12 + 0.6 * close);
-      h.group.position.set(0, 0, 0);
-      handTo(h, WIN.cx + s * (gap + 0.012 + 0.2 * away), 0.775 - 0.12 * away, WIN.z + 0.115 + 0.07 * away);
-      fade.value = Math.min(1, here * 1.6);
+    const here = Math.max(inOut(v, 0.3, 0.9, 3.85, 0.75), inOut(v, 5.9, 0.9, 8.55, 0.45));
+    const close = Math.max(inOut(v, 0.95, 0.5, 3.6, 0.45), inOut(v, 6.5, 0.45, 8.4, 0.35));   // fingers round the edge
+    hands.forEach(({ h, s, y, tints }, i) => {
+      const away = 1 - here, hold = h.grip(BAR);
+      if (close > 0) h.pose('open', hold, close); else h.pose('relaxed', 'open', here);
+      const at = [WIN.cx + s * (gap + 0.2 * away), y - 0.14 * away, CLOTH_Z + 0.1 * away + 0.035 * (1 - close)];
+      h.place({ at, by: 'grip', fingers: [-s, 0.36 + 0.12 * (1 - close), 0], palm: [0, 0, -1], elbow: [at[0] + s * 0.66, at[1] - 0.34, CLOTH_Z + 0.16] });
       h.group.visible = here > 0.001;
-    }
+      for (const tint of tints) light(tint, k, Math.min(1, here * 1.6));
+      const cloth = curtains[i].userData.uni; cloth.uHold.value = (y - 0.025) / 1.05; cloth.uPinch.value = close;
+    });
     // motes drift down the beam; each turns a whole number of times a loop
     const p = v / LOOP;
     for (let i = 0; i < MOTES; i++) {
