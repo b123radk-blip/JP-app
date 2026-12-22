@@ -1,0 +1,41 @@
+[
+ {
+  "goal": "reads as a broom",
+  "probe": "What is this object?",
+  "choices": [
+   "a broom",
+   "a mop",
+   "a rake",
+   "a paintbrush",
+   "a torch"
+  ],
+  "answer": "a broom",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "bristles show",
+  "probe": "Does this object end in a wide flat fan of bristles?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.85
+ },
+ {
+  "goal": "handle leans",
+  "probe": "Does the handle lean sideways instead of standing straight up?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "detail",
+  "t": 0.85
+ }
+]
