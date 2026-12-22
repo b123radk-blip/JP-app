@@ -1,0 +1,153 @@
+[
+ {
+  "goal": "the phone shows on the desk before she grabs it",
+  "sees": "phone",
+  "min": 60,
+  "t": [
+   0,
+   2
+  ]
+ },
+ {
+  "goal": "the phone shows big while held to her ear",
+  "big": "phone",
+  "min": 8,
+  "t": [
+   3.6,
+   5
+  ]
+ },
+ {
+  "goal": "the learner sees the phone while held to her ear",
+  "sees": "phone",
+  "min": 60,
+  "t": [
+   3.6,
+   5
+  ]
+ },
+ {
+  "goal": "the learner sees the woman",
+  "visible": "gal2",
+  "min": 85
+ },
+ {
+  "goal": "the learner sees the kanji",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "nothing passes through the woman",
+  "clear": "gal2"
+ },
+ {
+  "goal": "she looks at the phone when it rings",
+  "looks": "gal2",
+  "at": "phone",
+  "t": [
+   1.4,
+   2.2
+  ],
+  "max": 30
+ },
+ {
+  "goal": "her right hand touches the phone on the desk",
+  "touches": "phone",
+  "by": "gal2 right hand",
+  "within": 0.015,
+  "t": [
+   2.6,
+   3
+  ]
+ },
+ {
+  "goal": "her right hand touches the phone at her ear",
+  "touches": "phone",
+  "by": "gal2 right hand",
+  "within": 0.015,
+  "t": [
+   3.8,
+   4.8
+  ]
+ },
+ {
+  "goal": "her right hand touches the phone back on the desk",
+  "touches": "phone",
+  "by": "gal2 right hand",
+  "within": 0.015,
+  "t": [
+   5.8,
+   6.2
+  ]
+ },
+ {
+  "goal": "her left hand touches the paper while writing",
+  "touches": "paper",
+  "by": "gal2 left hand",
+  "within": 0.015,
+  "t": [
+   1,
+   7
+  ]
+ },
+ {
+  "goal": "the phone goes up to her ear",
+  "moves": "phone",
+  "min": 0.1,
+  "dir": "up",
+  "t": [
+   3,
+   3.4
+  ]
+ },
+ {
+  "goal": "the phone stays at her ear while she talks",
+  "still": "phone",
+  "t": [
+   3.6,
+   5
+  ],
+  "max": 0.02,
+  "maxTurn": 5
+ },
+ {
+  "goal": "the phone comes back down to the desk",
+  "moves": "phone",
+  "min": 0.1,
+  "dir": "down",
+  "t": [
+   5.2,
+   6.2
+  ]
+ },
+ {
+  "goal": "what changes from picture 1 to picture 3",
+  "probe": "What changes from picture 1 to picture 3?",
+  "choices": [
+   "she picks up a ringing phone and talks while writing",
+   "she sits down at the desk",
+   "she walks away from the desk",
+   "she puts on a hat"
+  ],
+  "answer": "she picks up a ringing phone and talks while writing",
+  "t": [
+   1.5,
+   3.4,
+   4.6
+  ],
+  "blockout": true
+ },
+ {
+  "goal": "what is the woman doing while she writes",
+  "probe": "What is the woman doing while she writes?",
+  "choices": [
+   "talking on a phone",
+   "reading a book",
+   "drinking tea",
+   "sleeping"
+  ],
+  "answer": "talking on a phone",
+  "t": 4.2,
+  "blockout": true
+ }
+]

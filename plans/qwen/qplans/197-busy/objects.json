@@ -1,0 +1,20 @@
+[
+ {
+  "name": "phone",
+  "library": true,
+  "role": "the phone that rings and goes to her ear",
+  "scaleWhy": "the ringing phone is the whole story: shown 4x its real size, like a picture book, still held in one hand"
+ },
+ {
+  "name": "desk",
+  "library": true,
+  "role": "the desk she writes at",
+  "setting": true
+ },
+ {
+  "name": "wall-clock2",
+  "library": true,
+  "role": "the clock on the wall behind the desk, time pressure",
+  "setting": true
+ }
+]
