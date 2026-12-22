@@ -115,3 +115,5 @@ picture question: ## Picture questions: 3 of 3 PASS (the word hidden; a model th
   FAIL has what a real one doesn't: white balls sitting on and beside the bars on top
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "pink rounded rectangular block with white bars and balls on top")
+Watcher: kept round 1's version (the best of 3)
+## Outcome: OBJECT DONE (round 1) (went ahead, 1 part not clear, see its notes) (4.6 min, 0 Opus calls)
