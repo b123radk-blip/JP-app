@@ -1,0 +1,23 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high)
+
+Review of card w1519290 (`q-busy`), round 2, base `406da91`.
+
+**Numbers (all from my own runs, not the builder's):**
+
+| Check | Number |
+|---|---|
+| All checks | 29 of 29 PASS; goals 32/32 PASS (watcher) / 8/8 inspect goals here |
+| Whole-loop faults | one: `guy2` 75% visible at t+6.5 (15% props/labels, 10% behind the letters) — the goal's exact minimum, the declared staging (child beside the bundle watching the tower) |
+| Snaps / loop seam | none, through the wrap |
+| Beats | tugs at 0.1-1 / 1.3-2.3 / 3.77-4.27 / 4.47-5 hand excursions; mail1-5 fall 1.3-1.7 / 2.6-3 / 3.8-4.2 / 5.3-5.7 / 6.23-6.67 (down 0.28-0.32u); pile rocks 5.83-6.17 (5°); glances: gal2 head tips 41° down 4.5-4.7, back 5.4-5.6; guy2 rolls up at her 0-1.77, at the tower 5.6-6.2; slabs gone 7.07/7.17/7.30/7.43/7.53 — every beat within 0.2 s of the plan |
+| Big / faces | bundle 13.81% of the kanji (needs ≥ 8) min at t+1; top turned 25° |
+| Hands on things | phone 0.006-0.014u all loop; bundle touching (298-323 skin pts); child's hand touching at tug 1 (121 pts) |
+| Sees | letters 84-86% shown; gal2 95-100%, eyes 71-74%; guy2 75% min |
+| Code check | 0 errors, 0 warnings |
+| Child's face | 29-51% rendered (bundle covers ~half his head); visually at t+1.15 his head and reaching hand read clearly, and probe 2 answered "pulling at the woman's arm" 2/2 |
+
+**Deviations, all measured and explained in the report:** catalog `models` without `letters`/`phone` (matches `q-blow`'s precedent — `models.js` rejects object-library names), the letters scale 1 → 1.45 (at 1 the plan's own `big` goal measured 7.1-7.5%, under 8; at 1.15 the probe read a blob), and the one-way slab shrink (the plan's `inOut(..., false)` popped each slab back). The only cost is the child's visibility margin, which still passes at 75%.
+
+Nothing fails, nothing snaps, the loop closes on itself, and the three probes pass twice each.
+
+{"decision": "approve", "summary": "Every measured check passes (32/32 goals, no snaps, code check clean) and the beat timeline matches the plan within 0.2 s: four tugs shake five letters into a growing tower, the rock and shrug land the payoff, the slabs shrink away and the loop closes. The three deviations (catalog models without the object pieces, letters scale 1.45, one-way shrink) are each forced by a measurement and documented; the only cost is the child at exactly 75% visible with the bundle over half his head, which still passes and reads in the seat picture and probe.", "fixes": []}
