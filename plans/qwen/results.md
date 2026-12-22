@@ -255,3 +255,4 @@ ERROR: the comparison gave no valid completed JSON (exit 0)
 | 2026-12-21 23:26 | 191-plan-busy | glimmer-basalt | NEEDS OPUS | - | 2 | 41.1 | 0 |
 | 2026-12-21 23:53 | 192-plan-soap | glimmer-basalt | PLANNED | - | 2 | 25.9 | 0 |
 | 2026-12-21 23:56 | 192b-soap-build-obj-soap-bar | glimmer-basalt-mix | OBJECT DONE | - | 2 | 1.6 | 0 |
+| 2026-12-22 00:04 | 193-plan-light-weight | glimmer-basalt | PLANNED, build 193b-light-weight-build queued | - | 2 | 7.7 | 0 |
