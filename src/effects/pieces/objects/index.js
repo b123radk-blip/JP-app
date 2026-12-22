@@ -91,3 +91,4 @@ import obj_face_mouth from './face-mouth.js'; OBJECTS['face-mouth'] = obj_face_m
 import obj_face_ball from './face-ball.js'; OBJECTS['face-ball'] = obj_face_ball;
 import obj_face_ear from './face-ear.js'; OBJECTS['face-ear'] = obj_face_ear;
 import obj_face_eye from './face-eye.js'; OBJECTS['face-eye'] = obj_face_eye;
+import obj_face_nose from './face-nose.js'; OBJECTS['face-nose'] = obj_face_nose;

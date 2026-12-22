@@ -136,3 +136,8 @@ layout passed plan-check 31 of 31 with no faults and no snaps; the built scene m
 ## Notes from the face-eye check
 
 - "has what a real one doesn't: tiny pale-blue ball on the upper-left edge of the black part" is not right on it yet: don't build the action on that part.
+## Notes from the face-nose check
+
+- alone, a fresh model did not recognise the face-nose (it said: looks like something else: first glance is a dark brown ball with a tan patch and two black ovals, not a plain brown bump): what happens in the scene must make clear what it is.
+- "has what a real one doesn't: tan patch" is not right on it yet: don't build the action on that part.
+- "has what a real one doesn't: two black ovals" is not right on it yet: don't build the action on that part.
