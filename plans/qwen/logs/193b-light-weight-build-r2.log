@@ -1,0 +1,15 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.0 min
+
+Done — round 2 committed (not pushed).
+
+**Root cause:** the two parcel `rests` FAILs weren't a position error. The library `light-parcel` returns 3 meshes; inspect measures each mesh on its own, and the red ribbon wraps the white box full-height (only 0.001u proud), so the box's support ray hit the ribbon's top and reported `SUNK INTO (gap -0.2u)`, and vice versa.
+
+**Fix** (`src/effects/vignettes/q-light-weight.js`): dropped the round-1 rename of every parcel mesh, and instead merge the object's three meshes into one at setup (`mergeGeometries`, first mesh's material — all are vertex-colour `solidProp` meshes, so box/ribbon/feather render unchanged). The merged mesh is named `light-parcel` in the existing holder group. Catalog cost in `src/effects/vcat-qw.js`: `pdc('gal2') + 7` → `+ 5` (parcel is now 1 draw call).
+
+**Results:**
+- `check_goals`: **26 of 26 PASS** — both parcel `rests` now `touches the ground line`, whole-loop faults: `no measured faults at any moment`, snaps `none`
+- `npm test`: 98 pass / 0 fail; cost check: 0 mismatches; `node --check` clean
+- Motion beats match the plan; full inspect 9 of 9 goals, and the overview render confirms the red ribbon cross is intact with the girl gripping the kettlebell and leaping at t+5.5
+
+Code committed as `Qwen: 193b-light-weight-build round 2`; report updated with a `## Round 2` section and committed.
