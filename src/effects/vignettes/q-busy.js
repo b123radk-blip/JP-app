@@ -29,9 +29,9 @@ function scene(ctx, spec, stage) {
   const kid = actor('guy2', KID * u); group.add(kid.group);
   kid.group.position.copy(L(0.82, 0, 0.05));                     // the child's feet, turned toward the woman
   kid.group.rotation.y = -60 * Math.PI / 180;
-  const letters = OBJECTS['letters'](u * 1.15); letters.name = 'letters';   // scale 1.15: the library bundle a shade smaller than the plan's box rendered under the 8% `big` goal
+  const letters = OBJECTS['letters'](u * 1.45); letters.name = 'letters';   // scale 1.45: the library bundle a shade smaller than the plan's box rendered under the 8% `big` goal, and the probe needs its red band and paper edges to read from the seat
   const bundle = new THREE.Group(); bundle.name = 'bundle'; bundle.add(letters);
-  bundle.position.copy(L(0.66, 0.44, 0.18)); bundle.rotation.x = 35 * Math.PI / 180;   // its top tilted toward the learner
+  bundle.position.copy(L(0.66, 0.44, 0.18)); bundle.rotation.x = 35 * Math.PI / 180;   // its top tilted toward the learner (45° turned the tilted stack into "an open book" for the probe)
   group.add(bundle);
   const phone = OBJECTS['phone'](u, { on: 1 }); phone.name = 'phone'; group.add(phone);
   const pile = solidProp([[G.box(0.26 * u, 0.018 * u, 0.18 * u, 0, 0.009 * u, 0), PAPER]]);

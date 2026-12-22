@@ -1,0 +1,164 @@
+# Inspection of card w1519290
+
+## Goals: 8 of 8 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the bundle of letters shows big: 17 moments, minimum at t+1: shows 13.81% as big as the kanji (needs ≥ 8) [33/239 pixels]
+  PASS the bundle's top face shows: 17 moments, e.g. t+0: its top is turned 25° toward you (needs ≥ 20)
+  PASS nothing passes through the woman: 17 moments, e.g. t+0: nothing passes into it
+  PASS nothing passes through the child: 17 moments, e.g. t+0: nothing passes into it
+  PASS the learner sees the woman: 17 moments, minimum at t+0: 95% visible (needs ≥ 75)
+  PASS the learner sees the child: 17 moments, minimum at t+6.5: 75% visible (needs ≥ 75)
+  PASS the learner sees the kanji: 17 moments, minimum at t+0: 100% visible (needs ≥ 95)
+  PASS the learner sees the letters: 17 moments, minimum at t+1: 80% visible (needs ≥ 60)
+
+## The whole loop, every 0.5 s from t+0 to t+7.5 (numbers only; the T ids differ from moment to moment)
+
+  - t+4, t+5.5 to t+7 (worst at t+6.5): model guy2: 75% visible (15% behind other things (props, labels), 10% behind the letters); shows 40% as big as the kanji
+
+## t+1.15 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.37 x 0.94 x 0.6, centre [0.54, 0.47, 0], bottom 0, top 0.94
+  T2 model guy2: size 0.32 x 0.58 x 0.3, centre [0.88, 0.29, 0.04], bottom 0, top 0.57
+  T3 mesh letters (grey/white #9c968a/#f3ead6): size 0.23 x 0.15 x 0.18, centre [0.66, 0.47, 0.2], bottom 0.4, top 0.55
+  T4 mesh beige/dark brown #b9c2cc/#555e6a: size 0.04 x 0.08 x 0.01, centre [0.38, 0.87, 0.11], bottom 0.83, top 0.91
+  T5 mesh white #ffffff: size 0.03 x 0.07 x 0, centre [0.38, 0.87, 0.11], bottom 0.83, top 0.9
+  T6 mesh pile (white #f2efe4): size 0.26 x 0.02 x 0.18, centre [0.74, 0.01, 0.3], bottom 0, top 0.02
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 model guy2: touches the ground line (bottom of the kanji)
+  T3 mesh letters (grey/white #9c968a/#f3ead6): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T4 mesh beige/dark brown #b9c2cc/#555e6a: is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T5 mesh white #ffffff: is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T6 mesh pile (white #f2efe4): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.43,0.8,0.06]: nearest own body part eyes 0.12u away; nearest other thing T4 mesh beige/dark brown #b9c2cc/#555e6a 0.06u away
+  T1 model gal2 left hand at [0.63,0.49,0.21]: nearest own body part left shoulder 0.28u away; nearest other thing T3 mesh letters (grey/white #9c968a/#f3ead6) 0u away (inside its box: touching or passing through)
+  T2 model guy2 right hand at [0.82,0.16,-0.04]: nearest own body part right knee 0.08u away; nearest other thing T1 model gal2 0.09u away
+  T2 model guy2 left hand at [0.77,0.41,0.15]: nearest own body part left shoulder 0.17u away; nearest other thing T3 mesh letters (grey/white #9c968a/#f3ead6) 0u away (inside its box: touching or passing through)
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 97% visible (3% behind the letters, 1% behind other things (props, labels)); shows 121% as big as the kanji
+  T2 model guy2: 93% visible (5% behind the letters, 3% behind other things (props, labels)); shows 46% as big as the kanji
+  the letters (1 piece): 80% visible (20% behind T1 model gal2); shows 14% as big as the kanji; its top turned 25° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+2 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.37 x 0.94 x 0.59, centre [0.55, 0.47, 0.01], bottom 0, top 0.94
+  T2 model guy2: size 0.2 x 0.58 x 0.28, centre [0.88, 0.29, 0.06], bottom 0, top 0.58
+  T3 mesh letters (grey/white #9c968a/#f3ead6): size 0.23 x 0.15 x 0.18, centre [0.66, 0.47, 0.2], bottom 0.4, top 0.55
+  T4 mesh beige/dark brown #b9c2cc/#555e6a: size 0.04 x 0.08 x 0.01, centre [0.38, 0.87, 0.11], bottom 0.83, top 0.91
+  T5 mesh white #ffffff: size 0.03 x 0.07 x 0, centre [0.38, 0.87, 0.11], bottom 0.84, top 0.91
+  T6 mesh pile (white #f2efe4): size 0.26 x 0.02 x 0.18, centre [0.74, 0.01, 0.3], bottom 0, top 0.02
+  T7 mesh mail1 (white #f2efe4): size 0.24 x 0.01 x 0.16, centre [0.72, 0.04, 0.3], bottom 0.04, top 0.05
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 model guy2: touches the ground line (bottom of the kanji)
+  T3 mesh letters (grey/white #9c968a/#f3ead6): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T4 mesh beige/dark brown #b9c2cc/#555e6a: is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T5 mesh white #ffffff: is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T6 mesh pile (white #f2efe4): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T7 mesh mail1 (white #f2efe4): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.43,0.8,0.06]: nearest own body part eyes 0.13u away; nearest other thing T4 mesh beige/dark brown #b9c2cc/#555e6a 0.06u away
+  T1 model gal2 left hand at [0.63,0.49,0.21]: nearest own body part left shoulder 0.27u away; nearest other thing T3 mesh letters (grey/white #9c968a/#f3ead6) 0u away (inside its box: touching or passing through)
+  T2 model guy2 right hand at [0.82,0.17,-0.05]: nearest own body part right knee 0.08u away; nearest other thing T1 model gal2 0.09u away
+  T2 model guy2 left hand at [0.89,0.18,0.15]: nearest own body part left knee 0.11u away; nearest other thing T1 model gal2 0.16u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 96% visible (3% behind the letters, 1% behind other things (props, labels)); shows 126% as big as the kanji
+  T2 model guy2: 87% visible (8% behind the letters, 6% behind other things (props, labels)); shows 44% as big as the kanji
+  the letters (1 piece): 83% visible (17% behind T1 model gal2); shows 14% as big as the kanji; its top turned 25° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+6 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model gal2: size 0.36 x 0.95 x 0.6, centre [0.55, 0.47, 0], bottom 0, top 0.94
+  T2 model guy2: size 0.2 x 0.58 x 0.22, centre [0.88, 0.29, 0.03], bottom 0, top 0.58
+  T3 mesh letters (grey/white #9c968a/#f3ead6): size 0.23 x 0.15 x 0.18, centre [0.66, 0.47, 0.2], bottom 0.4, top 0.55
+  T4 mesh beige/dark brown #b9c2cc/#555e6a: size 0.04 x 0.08 x 0.01, centre [0.38, 0.87, 0.11], bottom 0.83, top 0.91
+  T5 mesh white #ffffff: size 0.03 x 0.07 x 0, centre [0.38, 0.87, 0.11], bottom 0.84, top 0.91
+  T6 mesh pile (white #f2efe4): size 0.27 x 0.02 x 0.2, centre [0.74, 0.01, 0.3], bottom 0, top 0.02
+  T7 mesh mail1 (white #f2efe4): size 0.24 x 0.01 x 0.16, centre [0.72, 0.04, 0.3], bottom 0.04, top 0.05
+  T8 mesh mail2 (white #f2efe4): size 0.24 x 0.01 x 0.16, centre [0.75, 0.05, 0.29], bottom 0.05, top 0.06
+  T9 mesh mail3 (white #f2efe4): size 0.24 x 0.01 x 0.16, centre [0.72, 0.06, 0.3], bottom 0.06, top 0.07
+  T10 mesh mail4 (white #f2efe4): size 0.24 x 0.01 x 0.16, centre [0.75, 0.07, 0.29], bottom 0.07, top 0.08
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model gal2: touches the ground line (bottom of the kanji)
+  T2 model guy2: touches the ground line (bottom of the kanji)
+  T3 mesh letters (grey/white #9c968a/#f3ead6): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T4 mesh beige/dark brown #b9c2cc/#555e6a: is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T5 mesh white #ffffff: is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T6 mesh pile (white #f2efe4): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T7 mesh mail1 (white #f2efe4): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T8 mesh mail2 (white #f2efe4): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T9 mesh mail3 (white #f2efe4): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+  T10 mesh mail4 (white #f2efe4): is on T1 model gal2 (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model gal2 right hand at [0.43,0.8,0.06]: nearest own body part eyes 0.14u away; nearest other thing T4 mesh beige/dark brown #b9c2cc/#555e6a 0.06u away
+  T1 model gal2 left hand at [0.63,0.49,0.21]: nearest own body part left shoulder 0.28u away; nearest other thing T3 mesh letters (grey/white #9c968a/#f3ead6) 0u away (inside its box: touching or passing through)
+  T2 model guy2 right hand at [0.83,0.17,-0.05]: nearest own body part right knee 0.08u away; nearest other thing T1 model gal2 0.09u away
+  T2 model guy2 left hand at [0.91,0.17,0.11]: nearest own body part left knee 0.08u away; nearest other thing T10 mesh mail4 (white #f2efe4) 0.15u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model gal2: 96% visible (3% behind the letters, 1% behind other things (props, labels)); shows 126% as big as the kanji
+  T2 model guy2: 81% visible (11% behind other things (props, labels), 7% behind the letters); shows 42% as big as the kanji
+  the letters (1 piece): 83% visible (17% behind T1 model gal2); shows 14% as big as the kanji; its top turned 25° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T2 model guy2: 81% visible (11% behind other things (props, labels), 7% behind the letters); shows 42% as big as the kanji
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/200b-busy-build/overview.jpg
+    1. the whole scene from front, t+1.15 (t1.15-scene-front.jpg)
+    2. the whole scene from right, t+1.15 (t1.15-scene-right.jpg)
+    3. what the learner sees, t+1.15 (t1.15-learner.jpg)
+    4. the whole scene from front, t+2 (t2-scene-front.jpg)
+    5. the whole scene from right, t+2 (t2-scene-right.jpg)
+    6. what the learner sees, t+2 (t2-learner.jpg)
+    7. the whole scene from front, t+6 (t6-scene-front.jpg)
+    8. the whole scene from right, t+6 (t6-scene-right.jpg)
+    9. what the learner sees, t+6 (t6-learner.jpg)
+  plans/qwen/renders/200b-busy-build/faults.jpg
+    1. fault 1 (t+6): T2 model guy2: 81% visible (11% behind other things (props, labels), 7% behind the letters); shows 42% as big as the kanji (fault1-seat-t6.jpg)
+  plans/qwen/renders/200b-busy-build/held.jpg
+    1. mesh letters (grey/white #9c968a/#f3ead6): is on model gal2 (worn or held: check it sits right in the close-ups) (from front, t+1.15) (held-1-front-t1.15.jpg)
+    2. mesh letters (grey/white #9c968a/#f3ead6): is on model gal2 (worn or held: check it sits right in the close-ups) (from left, t+1.15) (held-2-left-t1.15.jpg)
+    3. mesh letters (grey/white #9c968a/#f3ead6): is on model gal2 (worn or held: check it sits right in the close-ups) (from right, t+1.15) (held-3-right-t1.15.jpg)
+    4. mesh beige/dark brown #b9c2cc/#555e6a: is on model gal2 (worn or held: check it sits right in the close-ups) (from front, t+1.15) (held-4-front-t1.15.jpg)
+    5. mesh beige/dark brown #b9c2cc/#555e6a: is on model gal2 (worn or held: check it sits right in the close-ups) (from left, t+1.15) (held-5-left-t1.15.jpg)
+    6. mesh beige/dark brown #b9c2cc/#555e6a: is on model gal2 (worn or held: check it sits right in the close-ups) (from right, t+1.15) (held-6-right-t1.15.jpg)
+    7. mesh white #ffffff: is on model gal2 (worn or held: check it sits right in the close-ups) (from front, t+1.15) (held-7-front-t1.15.jpg)
+    8. mesh white #ffffff: is on model gal2 (worn or held: check it sits right in the close-ups) (from left, t+1.15) (held-8-left-t1.15.jpg)
+    9. mesh white #ffffff: is on model gal2 (worn or held: check it sits right in the close-ups) (from right, t+1.15) (held-9-right-t1.15.jpg)
+    10. mesh pile (white #f2efe4): is on model gal2 (worn or held: check it sits right in the close-ups) (from front, t+1.15) (held-10-front-t1.15.jpg)
+    11. mesh pile (white #f2efe4): is on model gal2 (worn or held: check it sits right in the close-ups) (from left, t+1.15) (held-11-left-t1.15.jpg)
+    12. mesh pile (white #f2efe4): is on model gal2 (worn or held: check it sits right in the close-ups) (from right, t+1.15) (held-12-right-t1.15.jpg)
+  plans/qwen/renders/200b-busy-build/people.jpg
+    1. T2 guy2 close, from front (t+6) (guy2-front-t6.jpg)
+    2. T2 guy2 close, from right (t+6) (guy2-right-t6.jpg)
+
+For a closer look at anything: node scripts/inspect.mjs w1519290 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
