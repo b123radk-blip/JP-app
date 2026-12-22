@@ -1,0 +1,28 @@
+# Building scenes with Sonnet, cheaply
+
+Claude Sonnet 5.6 builds a finished scene from a tested idea in one go. What costs is not the scene (about 4,000 tokens of
+code) but what is loaded before and around it: every step re-reads all of it. So the builder gets one page and four tools.
+
+## The steps, for a batch of about ten words
+1. **Ideas as text.** `node scripts/scene-ideas.mjs words 公園 静か ...` prints the list; the agent `scene-ideas` writes four ideas
+   a word to `plans/ideas/<batch>.json`.
+2. **Blind guess.** `node scripts/scene-ideas.mjs blind plans/ideas/<batch>.json > list.txt`; the agent `scene-guesser` (Haiku) names
+   what each teaches; `... score plans/ideas/<batch>.json guesses.txt` picks the first idea guessed at once. No idea guessed: new
+   ideas for that word, nothing is built yet.
+3. **A folder per word.** Commit, then `node scripts/scene-new.mjs 公園 静か --into ../scenes`.
+4. **Build.** The agent `scene-builder` with: the folder, word, card id, scene name (all printed by step 3) and the idea. As many
+   at once as the machine has pairs of cores.
+5. **Look.** `node scripts/scene-check.mjs <scene>` in its folder: one sheet of the loop. `--blind x.jpg` gives the same without the word,
+   for `scene-guesser`.
+6. **Bring back.** `node scripts/scene-new.mjs --bring ../scenes/q-park ...`, `npm test`, look, commit.
+
+The agents are in `.claude/agents/`; a session started in this repo has them. (A chat that attached the repo later does not:
+give a general agent the page's text instead. It works the same but loads every tool of that chat first.)
+
+## What was learned (2026-12-22, seven scenes)
+- Faces decide what people name. The first 難しい and 早い were guessed "frustrated" and "surprised". Calm faces unless the word is a feeling.
+- A quality needs its opposite in the picture (an easy putt beside the absurd hole; one early girl, two on time).
+- People on time must be IN their seats when the bell rings, or the scene says "late".
+- Shared people: `src/effects/vignettes/toy-people.js` (line-up: vignette `toy-lineup`, page 1-7). About 20,000-34,000 triangles and
+  4-5 draw calls each; a frame costs about 0.3 ms of script on a cloud core while moving, under 0.1 ms standing still.
+  Not yet tried in the headset: check the frame rate with みんな (five people).

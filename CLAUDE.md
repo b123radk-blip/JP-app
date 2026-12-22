@@ -147,6 +147,7 @@ would a kid who has never seen the kanji guess its meaning from the scene alone?
   r, k)` brings the palm against a thing of radius r, twisting the forearm so the palm faces `toward` (hand -> thing: a
   glass from the side, a bowl from below, a head from above), then `a.hold(prop, 'R', group, r)` places it there. Hats: size them from `a.headR(depth)` (the measured head) and seat them every frame with `a.wear(hat, group, r)` (`q-try-hats.js`); glasses: `a.shape().eyes` (measured eyes: `apart`, `half` face width, `z`) and `a.onEyes(glasses, group, { out })`. Review: `{ "vignette": { "type": "q-gesture", "g": "wave" } }`; examples `q-eat`
   `q-drink` `q-meet` (vignettes/q-gestures.js). Let a recipe pick the person (`who`) and cost it with `pdc()`.
+- **New scenes: docs/SONNET.md** (ideas tested as text, then the agent `scene-builder`). People and dogs in new scenes are the smooth toy characters of `vignettes/toy-people.js`, never low-poly shapes; faces stay calm unless the word is a feeling. `node scripts/scene-check.mjs <scene>`: one sheet of the loop plus the faults.
 - Trial loop: recipes in a JSON (`"id~a": effect`), `node scripts/look.mjs ids --recipes try.json --times -0.4,1,2.2,3.2`
   (the crop fits each card's kanji and scene; `--clip x,y,w,h` or `--no-fit` for a fixed one), fix, then
   `scripts/set-recipes.mjs`. Usual fixes: `size` 1.2-1.5 on long words, tilt flat props
