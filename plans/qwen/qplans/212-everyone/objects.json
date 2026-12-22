@@ -1,0 +1,30 @@
+[
+ {
+  "name": "row-figure",
+  "library": false,
+  "role": "one of the three plain figures between the woman and the girl, each in its own colour, with its left arm hanging down; the raised right arm is a separate animated piece in the scene, not part of this object",
+  "what": "a plain stylised standing person seen from the front, length along x, front toward +z: a round head on a straight body, one arm hanging down at the left side, no right arm",
+  "real": [0.51, 1.53, 0.34],
+  "size": [0.27, 0.81, 0.18],
+  "budget": 1,
+  "yaw": 0,
+  "opts": { "colour": 0 },
+  "tell": "a round skin head on a straight coloured body, standing upright",
+  "mustHave": [
+   "a round skin-coloured sphere head, 0.176u across, centred at 0.72u up",
+   "a straight coloured cylinder body, 0.15u across at the top and 0.18u at the bottom, from 0.22u up to 0.64u up",
+   "a wider coloured cylinder skirt at the bottom, 0.18u across at the top and 0.20u at the bottom, from the ground to 0.24u up",
+   "one thin coloured arm hanging down at the left side, its middle at x -0.115u, y 0.40u, 0.052u across and 0.34u long, tilted so it hangs down and out to the left",
+   "no right arm: the space at x +0.11u, y 0.58u up is empty for the scene's animated arm"
+  ],
+  "details": [
+   "the head sits on top of the body cylinder with no neck gap",
+   "the hanging arm is in the same colour as the body"
+  ],
+  "probes": [
+   { "goal": "reads as a plain standing person", "probe": "What is this object?", "choices": ["a plain standing person", "a traffic cone", "a lamp post", "a chess pawn", "a bottle"], "answer": "a plain standing person" },
+   { "goal": "round head on a straight body shows", "probe": "Does this object have a round head on top of a straight body?", "choices": ["yes", "no"], "answer": "yes", "kind": "tell" },
+   { "goal": "one arm hangs down", "probe": "Does this object have one arm hanging down at one side?", "choices": ["yes", "no"], "answer": "yes", "kind": "detail" }
+  ]
+ }
+]

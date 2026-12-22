@@ -1,0 +1,23 @@
+[
+ { "goal": "the woman shows", "visible": "woman", "min": 85 },
+ { "goal": "the girl shows", "visible": "girl", "min": 85 },
+ { "goal": "the kanji stays clear", "visible": "kanji", "min": 95 },
+ { "goal": "the first figure shows big", "big": "fig1", "min": 8 },
+ { "goal": "the second figure shows big", "big": "fig2", "min": 8 },
+ { "goal": "the third figure shows big", "big": "fig3", "min": 8 },
+ { "goal": "the learner sees the first figure", "sees": "fig1", "min": 60 },
+ { "goal": "the learner sees the second figure", "sees": "fig2", "min": 60 },
+ { "goal": "the learner sees the third figure", "sees": "fig3", "min": 60 },
+ { "goal": "the first figure rests on the ground", "rests": "fig1", "on": "ground" },
+ { "goal": "the second figure rests on the ground", "rests": "fig2", "on": "ground" },
+ { "goal": "the third figure rests on the ground", "rests": "fig3", "on": "ground" },
+ { "goal": "nothing through the woman", "clear": "woman" },
+ { "goal": "nothing through the girl", "clear": "girl" },
+ { "goal": "the first arm rises", "turns": "fig1-arm", "min": 170, "t": [1.5, 1.9] },
+ { "goal": "the second arm rises", "turns": "fig2-arm", "min": 170, "t": [2.5, 2.9] },
+ { "goal": "the third arm rises", "turns": "fig3-arm", "min": 170, "t": [3.5, 3.9] },
+ { "goal": "the woman watches the wave travel", "looks": "woman", "at": "fig1", "t": [1.5, 2.0], "max": 30 },
+ { "goal": "the girl watches the woman", "looks": "girl", "at": "woman", "t": [5.0, 5.5], "max": 30 },
+ { "goal": "the whole line waves together at the end", "probe": "What is happening in these pictures?", "choices": ["a line of people all waving", "a line of people marching", "a line of people sitting down", "one person waving at a crowd"], "answer": "a line of people all waving", "t": [5.0, 5.8, 6.6] },
+ { "goal": "the wave travels from left to right", "probe": "What changes from the first picture to the last?", "choices": ["the waving spreads from the left figure to the right figure", "the figures walk from right to left", "the figures change colour", "the figures all sit down"], "answer": "the waving spreads from the left figure to the right figure", "t": [1.2, 3.2, 5.5] }
+]
