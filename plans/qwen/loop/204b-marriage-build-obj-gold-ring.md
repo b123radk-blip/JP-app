@@ -52,3 +52,30 @@ VERIFY COMPLETE: geometry passed
   PASS gold circle band shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/gold-ring-r2-view1/probe-2.png)
 ```
 picture question: ## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture) (view group 1)
+## Round 3: Qwen fixes the gold-ring
+pi (glimmer-basalt-mix): 0 after 0.8 min.
+```
+## Object gold-ring: length 0.01u (x), height 0.01u (y), depth 0.004u (z); 1 mesh (draw calls), 1536 triangles; about 65 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #999933 25.1%, #cc9933 25%, #cccc66 24.9%, #996633 12.6%, #ffcc66 12.3%
+Colours from the back: #999933 25%, #cc9933 25%, #cccc66 24.9%, #996633 12.6%, #ffcc66 12.3%
+
+  PASS has something to see: 1 meshes
+  PASS length about 0.01u: 0.01u
+  PASS height about 0.01u: 0.01u
+  PASS depth about 0.004u: 0.004u
+  PASS rests on y = 0: bottom at -0.005u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS its own place and turn are zero: a scene can set them safely
+  PASS draw calls at most 1: 1
+  PASS triangles at most 8000: 1536
+  PASS colours that show (3 or more, the second at least 4% of the object): 5 colours over 1.5%, the second 25%
+
+Pictures: .cache/object/gold-ring/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture)
+  FAIL reads as a ring: asked "What is this object?" with the word hidden, the model said "unclear: I cannot tell from the picture" (A plain gold torus with no hand, ear, wrist, clasp, or scale makes ring, bracelet, and hoop earring indistinguishable.); then "unclear: I cannot tell from the picture" (A featureless gold loop is shown without scale or context, so it could be an earring, bracelet, or ring.); wanted "a ring" (look at plans/qwen/objects/out/gold-ring-r3-view1/probe-1.png: make the ring unmistakable from the learner's seat: its outline, its size, what it does, then run probe again)
+  PASS gold circle band shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/gold-ring-r3-view1/probe-2.png)
+```
+picture question: ## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture) (view group 1)
