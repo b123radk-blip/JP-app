@@ -802,5 +802,19 @@
    0.004
   ],
   "k": 1
+ },
+ "face-mouth": {
+  "what": "a red smiling arc, lying in a vertical plane facing +z, open at the top",
+  "size": [
+   0.32,
+   0.16,
+   0.1
+  ],
+  "real": [
+   0.09,
+   0.04,
+   0.01
+  ],
+  "k": 1
  }
 }
