@@ -1,0 +1,9 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a red U-shaped curved hollow tube")
+  seen: thick smooth U-shaped tube, bright red on the right and dark maroon on the left, centred in the frame
+  seen: two flat circular cut-off open ends pointing upward, with a thin pale rim highlight inside the top curve
+  seen: faint seams dividing the glossy surface into about three panels along the curve
+  seen: side view: a straight vertical dark-red tapered cylinder with a pointed faceted base
+  seen: top view: a flattened red crescent with a dark circular end on the left and a lighter red circular opening on the right
+  odd: bare bent tube with no attachments, handles, or other features
+  odd: side view looks like a straight pointed pillar, hiding the U shape
+  odd: abrupt bright red to dark maroon colour change along the curve
