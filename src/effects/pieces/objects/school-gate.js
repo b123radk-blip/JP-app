@@ -9,7 +9,7 @@ export default function build(u, opts = {}) {
   const BLUE = 0x1d3a7d, CAP = 0x3560a8, LIGHT = 0xf2ead2, DARK = 0x22304f;
   const pw = 0.155 * u, px = W / 2 - pw / 2; // post width, centre x: opening between posts = 0.7u
   const railY = 0.87 * H, railH = 0.06 * u;
-  const signW = 0.3 * W, signH = 0.18 * H, signY = 0.81 * H; // centred on the top rail, front +z
+  const signW = 0.3 * W, signH = 0.18 * H, signY = railY; // centred on the top rail (astride it), front +z
   const parts = [
     [G.box(pw, H, D, -px, H / 2, 0), BLUE], [G.box(pw, H, D, px, H / 2, 0), BLUE],
     [G.box(pw + 0.015 * u, 0.06 * u, D + 0.01 * u, -px, H - 0.03 * u, 0), CAP],
