@@ -86,6 +86,6 @@ export const QW = {
   'q-marriage': VM(1, '(a stub until it is built from its plan 211; the builder writes the real line)', []),
   'q-everyone': VM(1, '(a stub until it is built from its plan 212; the builder writes the real line)', []),
   'q-face': VM(1, '(a stub until it is built from its plan 213; the builder writes the real line)', []),
-  'q-snow': VM(1, '(a stub until it is built from its plan 214; the builder writes the real line)', []),
+  'q-snow': VM(20, 'a shiba trots through falling snow, white snow builds on its back, head and tail, then it shakes hard and sends the snow flying in rings, and trots back dusted again', ['shiba']),
   'q-door-to': VM(10, '戸 (shiba): a shiba trots up to a closed panel door, lowers its head and nudges it, the door swings open, the shiba goes through, and the door shuts behind it while the shiba looks back at the learner', ['shiba']),
 };

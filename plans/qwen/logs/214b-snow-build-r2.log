@@ -1,0 +1,4 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.0 min
+
+Round 2 done. Changed only the three second-window starts in `src/effects/vignettes/q-snow.js` (snowBack/snowHead → 5.8, snowTail → 6.2; grow durations and 7.15 hide kept). Verified: `check_goals` 15 of 15 PASS, snaps `none`, motion shows patches reappearing at t+5.83, `npm test` and cost check clean, full inspect at 1/2.5/4.3/5.5/6.5 with no measured faults. Committed code as `Qwen: 214b-snow-build round 2` (08137a6a) and appended the `## Round 2` section to `plans/qwen/done/214b-snow-build.md` (c040f461). Not pushed.
