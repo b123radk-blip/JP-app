@@ -1,0 +1,19 @@
+[
+ {"name": "soap", "library": false, "role": "the pink bar of soap the girl lathers and holds up",
+  "what": "a rounded-rectangle bar of soap seen from the front, length along x, front toward +z: a flat pink slab with rounded corners and a paler oval band across the middle of its front",
+  "real": [0.09, 0.06, 0.03],
+  "size": [0.24, 0.16, 0.08],
+  "scaleWhy": "the soap is the whole story and a real bar is hand-size, a fifth of the girl's height: shown 5x, like a picture book drawing the important thing big",
+  "budget": 2, "yaw": 0, "opts": null,
+  "tell": "a flat pink rounded bar with a paler oval band across its front",
+  "mustHave": [
+    "a pink rounded-rectangle slab, about 1.5 times longer than tall, its four corners rounded",
+    "a pale pink oval patch flat on the middle of the front (+z), a third of the slab's width",
+    "a white highlight band along the top edge of the front, 0.1 of the slab's height"
+  ],
+  "details": ["the rounded corners of the slab's outline", "the oval band one shade paler than the slab"],
+  "probes": [
+    { "goal": "reads as a soap bar", "probe": "What is this object?", "choices": ["a pink bar of soap", "a pink sponge", "a pink eraser", "a bar of white chocolate", "a pink candy"], "answer": "a pink bar of soap" },
+    { "goal": "the band shows", "probe": "Does this object have a paler oval band on its front?", "choices": ["yes", "no"], "answer": "yes", "kind": "tell" }
+  ] }
+]
