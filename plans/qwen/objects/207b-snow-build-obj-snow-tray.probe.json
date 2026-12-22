@@ -1,0 +1,30 @@
+[
+ {
+  "goal": "reads as a tray",
+  "probe": "What is this object?",
+  "choices": [
+   "a shallow open tray",
+   "a flat lid",
+   "a plate of rice",
+   "a shoe",
+   "a book"
+  ],
+  "answer": "a shallow open tray",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "it is open and shallow",
+  "probe": "Is this a shallow, open tray with low walls and no lid?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.85
+ }
+]
