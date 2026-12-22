@@ -78,7 +78,7 @@ export const QW = {
   'q-put-on-head': VM(pdc('gal2') + 1, 'かぶる (gal2): a girl holds a straw hat in both hands, raises it over her head and sets it on, bounces happily wearing it, then lifts it off and brings it back down to her hands', ['gal2']),
   'q-ask-favor': VM(1, '(a stub until it is built from its plan 180; the builder writes the real line)', []),
   'q-troubled': VM(pdc('guy2') + 3 + 1, '困る (guy2): a man steps up to a house door and pulls its knob three times; the door never moves, a ? pops up above his head and he scratches his head and shrugs', ['guy2']),
-  'q-soap': VM(1, '(a stub until it is built from its plan 195; the builder writes the real line)', []),
+  'q-soap': VM(11, 'a woman rubs a pink bar between her palms until foam and bubbles pop up', ['gal2']),
   'q-light-weight': VM(1, '(a stub until it is built from its plan 196; the builder writes the real line)', []),
   'q-busy': VM(1, '(a stub until it is built from its plan 197; the builder writes the real line)', []),
 };
