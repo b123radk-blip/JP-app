@@ -1,0 +1,25 @@
+[
+  {
+    "name": "lightbox",
+    "library": false,
+    "role": "the light thing she lifts with no effort; what 軽い is about",
+    "what": "an open empty cardboard box (a carton) seen three-quarter from the front (+z): four upright light-brown walls with no lid, the inside floor a little darker, its open top facing up (+y)",
+    "real": [0.24, 0.2, 0.24],
+    "size": [0.127, 0.106, 0.127],
+    "scaleWhy": "the box is the whole story of how light it is; shown about 1.3x like a picture book so a child sees she lifts it with no effort",
+    "budget": 2,
+    "yaw": 0,
+    "opts": null,
+    "tell": "an open-topped empty box: four upright walls with nothing in it and no lid",
+    "mustHave": [
+      "four upright walls about 0.7 of the whole height tall, light brown cardboard",
+      "an open top with no lid, the darker inside floor showing about 0.1 of the whole height above it",
+      "a flat bottom about 0.9 of the width across closing the base"
+    ],
+    "details": ["a folded-over rim along the top edge of each wall"],
+    "probes": [
+      { "goal": "reads as a box", "probe": "What is this object?", "choices": ["an open empty box", "a book", "a shoe", "a loaf of bread", "a hat"], "answer": "an open empty box" },
+      { "goal": "it is open and empty", "probe": "Can you see into an open, empty box with no lid?", "choices": ["yes", "no"], "answer": "yes", "kind": "tell" }
+    ]
+  }
+]
