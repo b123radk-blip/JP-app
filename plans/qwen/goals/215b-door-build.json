@@ -1,0 +1,13 @@
+[
+  {"goal": "the shiba shows", "visible": "shiba", "min": 80},
+  {"goal": "the kanji stays clear", "visible": "kanji", "min": 95},
+  {"goal": "nothing passes into the shiba", "clear": "shiba"},
+  {"goal": "the door shows big when shut behind the shiba", "big": "door", "min": 15, "t": [6.8, 7.4]},
+  {"goal": "the learner sees the shut door", "sees": "door", "min": 60, "t": [6.8, 7.4]},
+  {"goal": "the door swings open for the shiba", "turns": "door", "min": 50, "t": [3.6, 4.6]},
+  {"goal": "the door shuts behind the shiba", "turns": "door", "min": 50, "t": [6.0, 6.8]},
+  {"goal": "the shiba goes through the doorway", "moves": "shiba", "min": 0.8, "dir": "away", "t": [4.6, 5.6]},
+  {"goal": "the shiba comes back out front", "moves": "shiba", "min": 0.5, "dir": "toward", "t": [7.2, 8.4]},
+  {"goal": "what the shiba walks up to", "probe": "What is the dog walking up to?", "choices": ["a door", "a gate", "a window", "a fence", "a shop"], "answer": "a door", "t": 2},
+  {"goal": "what happens from picture 1 to picture 3", "probe": "What happens from picture 1 to picture 3?", "choices": ["the dog pushes the door open and goes through it", "the dog sits down and waits", "the dog jumps over the fence", "the dog walks away and runs off"], "answer": "the dog pushes the door open and goes through it", "t": [2.5, 4.6, 6.0]}
+]

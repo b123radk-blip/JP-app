@@ -1,0 +1,14 @@
+model glimmer-basalt (Muse Glimmer 1.5 Unbound (Basalt), first round high thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 5.1 min
+
+Done — plan for 戸 (w1266970) committed, not pushed.
+
+**Files** (in `plans/qwen/qplans/215-door/`):
+- `plan.md` — kept the winning Ideas/Pick (idea 1: shiba nudges a panel door open and goes through), 10 s loop, exact DOG/DOOR key tables, code notes for the `q-door-to` stub
+- `layout.json` / `goals.json` — checked blockout + 11 goals (13 checkable with motion/realism)
+- `objects.json` — new `panel-door` object (hinge-origin leaf, 3 draw calls, probes)
+- `plans/qwen/done/215-plan-door.md` — report
+
+**Checks:** `plan_lint`: 0 errors, 0 warnings. `plan_check`: **13 of 13 PASS**, no faults, no snaps, loop closes on itself.
+
+Two staging fixes from the rough layout (same picture, measured clean): through-path moved to x 1.15 so the swung leaf's free end doesn't sweep through the dog, and the look-back spot moved diagonally to (1.55, −0.25) — behind the shut leaf at x 1.0 the dog was hidden from the seat in projection. The door is a new hinge-origin object rather than the library `door`, since the library bakes `opts.open` at build time and can't swing.
