@@ -760,5 +760,19 @@
    0.14
   ],
   "k": 1
+ },
+ "panel-door": {
+  "what": "a single flat panel door leaf seen from the front (+z), origin at the bottom of its left hinge edge, leaf extending +x, height +y",
+  "size": [
+   0.54,
+   1.02,
+   0.05
+  ],
+  "real": [
+   1.02,
+   1.92,
+   0.094
+  ],
+  "k": 1
  }
 }
