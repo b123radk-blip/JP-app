@@ -314,3 +314,4 @@ ERROR: the comparison gave no valid completed JSON (exit 0)
 | 2026-12-22 08:25 | 218-plan-face | glimmer-basalt | PLANNED, build 218b-face-build queued | - | 1 | 18.3 | 0 |
 | 2026-12-22 08:29 | 218b-face-build-obj-face-mouth | glimmer-basalt-mix | OBJECT DONE | - | 1 | 3.4 | 0 |
 | 2026-12-22 08:29 | 218b-face-build-obj-face-ball | glimmer-basalt-mix | OBJECT DONE | - | 2 | 3.7 | 0 |
+| 2026-12-22 08:29 | 217-plan-early | glimmer-basalt | NEEDS OPUS | - | 1 | 22.2 | 0 |
