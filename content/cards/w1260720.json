@@ -8,7 +8,7 @@
   "pos": ["adj-na", "n"],
   "kanji": ["6c17"],
   "builtFrom": [{ "k": "気", "m": "spirit" }],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "sun", "motion": "bounce", "backdrop": "sky:noon" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:noon","vignette":{"type":"q-lively"}},
   "sentences": [
     {
       "segments": [ { "text": "元気", "reading": "げんき" }, { "text": "ですよ。あなたは？" } ],

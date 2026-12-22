@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["884c"],
   "builtFrom": [{ "k": "行", "m": "going" }],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "yen", "particles": ["coins"], "backdrop": "sky:day" },
+  "effect": {"material":"ivory","reveal":"draw","particles":["coins"],"backdrop":"sky:day","vignette":{"type":"q-bank"}},
   "sentences": [
     {
       "segments": [ { "text": "銀行", "reading": "ぎんこう" }, { "text": "は" }, { "text": "開", "reading": "ひら" }, { "text": "いていますか。" } ],

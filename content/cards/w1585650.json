@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "box", "backdrop": "sky:day", "motion": "float" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:day","vignette":{"type":"q-box"}},
   "sentences": [
     {
       "segments": [ { "text": "この" }, { "text": "箱", "reading": "はこ", "base": "はこ", "dict": true }, { "text": "は" }, { "text": "少", "reading": "すこ" }, { "text": "し" }, { "text": "重", "reading": "おも" }, { "text": "すぎる。" } ],
