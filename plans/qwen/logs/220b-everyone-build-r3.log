@@ -1,0 +1,9 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.6 min
+
+Round 3 done, committed (not pushed):
+
+- **Fix** (`src/effects/vignettes/q-everyone.js`, wave-hand targets only): the probe model said the arms read as raised/salutes, not waving, in a single still. Shifted all six x ranges outward ~0.06–0.07u so hands sit diagonal out to the side of the heads at varied heights — measured shoulder offsets now −0.09 to −0.17 in x. Attempts to push hands further toward the learner or raise gal2 higher broke the eyes goals (33–58%), so those were reverted via `try_value`.
+- **Checks**: `npm test` ok, cost check 0 mismatches, motion snaps none (7/7), inspect 25/25 goals PASS, final `check_goals` **38 of 38 PASS** (motion/seat/code included). The only whole-loop entries are the planned arc overlaps (guy 84%, gal2 82% visible, both above their 75 goals).
+- **Probe**: the model server still doesn't answer in this environment, so I regenerated probe-2 with `--dry` and verified by eye: six distinct raised arms at varied angles, including the far-right child. The watcher needs to re-ask the two probe goals.
+- Commits: `4e690caa Qwen: 220b-everyone-build round 3`, `87931165 Qwen report: 220b-everyone-build.md` (Round 3 section appended with the real Goals lines).
