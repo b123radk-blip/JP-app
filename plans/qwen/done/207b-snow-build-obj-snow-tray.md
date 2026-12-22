@@ -1,34 +1,49 @@
 # Report: 207b-snow-build-obj-snow-tray.md
 
 ## What I changed
-- `src/effects/pieces/objects/snow-tray.js` (only file): one `solidProp` (1 draw call, 120 triangles) at 0.201 x 0.027 x 0.148u, origin at bottom centre.
-  - Flat bottom board (0.007u thick, mid-wood 0x9c7448) with a pale worn interior floor (0xe6cda0) inset inside the walls.
-  - Four low upright light-wood walls (0xb98a5a, 0.012u thick) rising from the board to the full 0.027u height, no lid; open top showing the inside floor ~0.5 height below the rim.
-  - Darker rim band (0x7a4e2c, top 30% of height) along all four top edges, slightly proud of the walls.
-- Fix recorded: first build FAILED the 3-colour check (only wood + rim showed from the front; interior floor hidden). Gave the bottom board its own shade (BASE) — 2 colours -> 3 colours over 1.5%, second 33.4%.
+- `src/effects/pieces/objects/snow-tray.js` (only file), after the picture question FAIL ("a flat lid"):
+  the old build was a 0.027u-high slab of near-identical wood shades, so from the seat camera (level with
+  the object, so the interior can never show) it read as one flat board. Rebuilt so the tray reads from its
+  front profile alone:
+  - Height raised to 0.033u (+22%, inside the 25% tolerance); length/depth unchanged (0.201 x 0.148u).
+  - Bottom board thickened to 0.010u in a darker wood (0x6e4a28) and the four walls set in 0.011u from the
+    board edges, so the base plank protrudes as a visible lip and the light walls (0xe0b57e) sit recessed
+    between base and rim — three bands, not one slab.
+  - Walls are flared trapezoid extrusions (base narrower than top), 0.014u thick, no lid; dark rim ledges
+    (0x5a3718, top 30% of height) run along all four top edges, proud of the walls.
+  - Pale interior floor (0xecd9ae) inset inside the walls, empty, no lid. One `solidProp` (1 draw call,
+    248 triangles).
 
 ## Where I left the plan, and why
-Nowhere. No option state was supplied in the task, so only the plain state was verified (the task prompt's "plain AND option state" had no option to check).
+The interior floor sits 0.023u below the rim (70% of H) rather than "about 0.5 of the height": the seat
+camera looks level, so a shallower floor would only make the walls shorter and the front profile flatter.
+The floor is plainly visible from above / three-quarter; the front read is carried by the recessed wall
+band and rim. No option state was supplied, so only the plain state was verified.
 
 ## Checks (paste the real last lines)
 ```
-Object snow-tray: length 0.203u (x), height 0.027u (y), depth 0.15u (z); 1 mesh (draw calls), 120 triangles
-PASS length about 0.201u: 0.203u
-PASS height about 0.027u: 0.027u
-PASS depth about 0.148u: 0.15u
+Object snow-tray: length 0.205u (x), height 0.033u (y), depth 0.152u (z); 1 mesh (draw calls), 248 triangles; about 68 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #666633 46.2%, #cc9966 27.1%, #663333 26.7%
+PASS length about 0.201u: 0.205u
+PASS height about 0.027u: 0.033u
+PASS depth about 0.148u: 0.152u
 PASS rests on y = 0: bottom at 0u
 PASS draw calls at most 2: 1
-PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 33.4%
+PASS triangles at most 8000: 248
+PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 30%
 VERIFY COMPLETE: geometry passed
 ```
-`node --check` printed nothing.
+Probe pictures regenerated with `--dry` (pictures only, not asked): `.cache/probe/w1386500/probe-1.png`
+shows the recessed light wall band with end notches between the dark base and dark rim in all three frames.
 
 ## What I see in the render
-- as the card shows it: thin light-wood slab with dark rim line on top (real height is only 0.027u, so this is expected).
-- three-quarter: shallow tray profile, rim visible.
-- side: same slab with rim; wall thickness not obvious at this height.
+- as the card shows it: dark base plank, recessed light wall band, dark rim on top — a shallow container
+  profile, not a flat lid.
+- three-quarter / side: same three bands, wall recess and flare visible.
 - back: same as front.
 - from above: clearly an open rectangular tray — four walls, dark rim all round, pale empty floor inside.
 
 ## What still looks wrong
-From front/side/back the object is necessarily just a thin slab because of its real proportions; the tray-ness only reads from above/three-quarter. No geometry defect found at the named views.
+From a level camera the interior floor is necessarily hidden behind the front wall (true of any real tray
+at this height); the tray-ness is carried by the front profile and shows fully from above. The watcher
+still needs to ask the picture questions with a model.
