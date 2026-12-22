@@ -64,24 +64,48 @@
     {
      "side": "L",
      "to": [
-      0.2,
-      0.5,
-      0.28
+      0.3,
+      0.47,
+      0.27
      ],
      "t": [
       0,
+      5.9
+     ]
+    },
+    {
+     "side": "R",
+     "to": [
+      0.62,
+      0.47,
+      0.11
+     ],
+     "t": [
+      0,
+      5.9
+     ]
+    },
+    {
+     "side": "L",
+     "to": [
+      0.3,
+      0.47,
+      0.11
+     ],
+     "t": [
+      5.9,
       8
      ]
     },
     {
      "side": "R",
      "to": [
-      0.7,
-      0.5,
-      0.28
+      0.62,
+      0.47,
+      0.27
      ],
      "t": [
-      0,
+      5.9,
       8
      ]
     }
@@ -90,231 +114,168 @@
   {
    "name": "cubeBottom",
    "pivot": "middle",
-   "make": "const g = new THREE.Group(); const pal = [0xd93a2e, 0x2e6fd9, 0xf2c531, 0x3aa85c, 0xf5f5f0]; const mkFace = function (ry, rx) { const fg = new THREE.Group(); fg.rotation.y = ry; fg.rotation.x = rx; g.add(fg); return fg; }; const st = function (fg, x, y, z, r, c, f) { fg.add(solidProp([[G.box(0.10*u, 0.10*u, 0.014*u, x*u, y*u, z*u), pal[(0*3 + f*2 + r*3 + c*2) % 5]]])); }; g.add(solidProp([[G.box(0.34*u, 0.115*u, 0.34*u, 0, 0, 0), 0x2f3438]])); for (let f = 0; f < 4; f++) { const fg = mkFace(f * Math.PI / 2, 0); for (let c = 0; c < 3; c++) st(fg, (c-1)*0.115, 0, 0.173, 0, c, f); } const fgB = mkFace(0, Math.PI / 2); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) st(fgB, (c-1)*0.115, (r-1)*0.115, 0.065, r, c, 5); return g;",
+   "make": "const g = new THREE.Group(); const pal = [0xd93a2e, 0x2e6fd9, 0xf2c531, 0x3aa85c, 0xf5f5f0]; const mkFace = function (ry, rx) { const fg = new THREE.Group(); fg.rotation.y = ry; fg.rotation.x = rx; g.add(fg); return fg; }; const st = function (fg, x, y, z, r, c, f) { fg.add(solidProp([[G.box(0.10*u, 0.10*u, 0.014*u, x*u, y*u, z*u), pal[(0*3 + f*2 + r*3 + c*2) % 5]]])); }; g.add(solidProp([[G.box(0.34*u, 0.115*u, 0.34*u, 0, 0, 0), 0x2f3438]])); for (let f = 0; f < 4; f++) { const fg = mkFace(f * Math.PI / 2, 0); for (let c = 0; c < 3; c++) st(fg, (c-1)*0.115, 0, 0.178, 0, c, f); } const fgB = mkFace(0, Math.PI / 2); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) st(fgB, (c-1)*0.115, (r-1)*0.115, 0.065, r, c, 5); return g;",
    "keys": [
     [
      0,
-     0.45,
-     0.3675,
-     0.28,
-     35
-    ],
-    [
-     5.1,
-     0.45,
-     0.3675,
-     0.28,
-     35
+     0.46,
+     0.355,
+     0.24,
+     20
     ],
     [
      5.9,
-     0.45,
-     0.3675,
-     0.28,
-     -35
+     0.46,
+     0.355,
+     0.24,
+     -20
     ],
     [
      7.6,
-     0.45,
-     0.3675,
-     0.28,
-     -35
+     0.46,
+     0.355,
+     0.24,
+     -20
     ],
     [
      8,
-     0.45,
-     0.3675,
-     0.28,
-     35
+     0.46,
+     0.355,
+     0.24,
+     20
     ]
-   ]
+   ],
+   "flies": true
   },
   {
    "name": "cube",
    "pivot": "middle",
-   "make": "const g = new THREE.Group(); const pal = [0xd93a2e, 0x2e6fd9, 0xf2c531, 0x3aa85c, 0xf5f5f0]; const mkFace = function (ry, rx) { const fg = new THREE.Group(); fg.rotation.y = ry; fg.rotation.x = rx; g.add(fg); return fg; }; const st = function (fg, x, y, z, r, c, f) { fg.add(solidProp([[G.box(0.10*u, 0.10*u, 0.014*u, x*u, y*u, z*u), pal[(1*3 + f*2 + r*3 + c*2) % 5]]])); }; g.add(solidProp([[G.box(0.34*u, 0.115*u, 0.34*u, 0, 0, 0), 0x2f3438]])); for (let f = 0; f < 4; f++) { const fg = mkFace(f * Math.PI / 2, 0); for (let c = 0; c < 3; c++) st(fg, (c-1)*0.115, 0, 0.173, 0, c, f); } return g;",
+   "make": "const g = new THREE.Group(); const pal = [0xd93a2e, 0x2e6fd9, 0xf2c531, 0x3aa85c, 0xf5f5f0]; const mkFace = function (ry, rx) { const fg = new THREE.Group(); fg.rotation.y = ry; fg.rotation.x = rx; g.add(fg); return fg; }; const st = function (fg, x, y, z, r, c, f) { fg.add(solidProp([[G.box(0.10*u, 0.10*u, 0.014*u, x*u, y*u, z*u), pal[(1*3 + f*2 + r*3 + c*2) % 5]]])); }; g.add(solidProp([[G.box(0.34*u, 0.115*u, 0.34*u, 0, 0, 0), 0x2f3438]])); for (let f = 0; f < 4; f++) { const fg = mkFace(f * Math.PI / 2, 0); for (let c = 0; c < 3; c++) st(fg, (c-1)*0.115, 0, 0.178, 0, c, f); } return g;",
    "keys": [
     [
      0,
-     0.45,
-     0.48,
-     0.28,
-     35
+     0.46,
+     0.47,
+     0.24,
+     20
     ],
     [
      2.2,
-     0.45,
-     0.48,
-     0.28,
-     35
+     0.46,
+     0.47,
+     0.24,
+     20
     ],
     [
      2.5,
-     0.45,
-     0.48,
-     0.28,
-     2
-    ],
-    [
-     2.8,
-     0.45,
-     0.48,
-     0.28,
-     68
-    ],
-    [
-     3.1,
-     0.45,
-     0.48,
-     0.28,
-     35
+     0.46,
+     0.47,
+     0.24,
+     -14
     ],
     [
      4.5,
-     0.45,
-     0.48,
-     0.28,
-     35
-    ],
-    [
-     4.7,
-     0.45,
-     0.48,
-     0.28,
-     68
+     0.46,
+     0.47,
+     0.24,
+     -14
     ],
     [
      4.9,
-     0.45,
-     0.48,
-     0.28,
-     2
-    ],
-    [
-     5.1,
-     0.45,
-     0.48,
-     0.28,
-     35
+     0.46,
+     0.47,
+     0.24,
+     26
     ],
     [
      5.9,
-     0.45,
-     0.48,
-     0.28,
-     -35
+     0.46,
+     0.47,
+     0.24,
+     -20
     ],
     [
      7.6,
-     0.45,
-     0.48,
-     0.28,
-     -35
+     0.46,
+     0.47,
+     0.24,
+     -20
     ],
     [
      8,
-     0.45,
-     0.48,
-     0.28,
-     35
+     0.46,
+     0.47,
+     0.24,
+     20
     ]
+   ],
+   "object": "mixed-cube",
+   "box": [
+    0.34,
+    0.34,
+    0.34
    ]
   },
   {
    "name": "cubeTop",
    "pivot": "middle",
-   "make": "const g = new THREE.Group(); const pal = [0xd93a2e, 0x2e6fd9, 0xf2c531, 0x3aa85c, 0xf5f5f0]; const mkFace = function (ry, rx) { const fg = new THREE.Group(); fg.rotation.y = ry; fg.rotation.x = rx; g.add(fg); return fg; }; const st = function (fg, x, y, z, r, c, f) { fg.add(solidProp([[G.box(0.10*u, 0.10*u, 0.014*u, x*u, y*u, z*u), pal[(2*3 + f*2 + r*3 + c*2) % 5]]])); }; g.add(solidProp([[G.box(0.34*u, 0.115*u, 0.34*u, 0, 0, 0), 0x2f3438]])); for (let f = 0; f < 4; f++) { const fg = mkFace(f * Math.PI / 2, 0); for (let c = 0; c < 3; c++) st(fg, (c-1)*0.115, 0, 0.173, 0, c, f); } const fgT = mkFace(0, -Math.PI / 2); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) st(fgT, (c-1)*0.115, (r-1)*0.115, 0.065, r, c, 4); return g;",
+   "make": "const g = new THREE.Group(); const pal = [0xd93a2e, 0x2e6fd9, 0xf2c531, 0x3aa85c, 0xf5f5f0]; const mkFace = function (ry, rx) { const fg = new THREE.Group(); fg.rotation.y = ry; fg.rotation.x = rx; g.add(fg); return fg; }; const st = function (fg, x, y, z, r, c, f) { fg.add(solidProp([[G.box(0.10*u, 0.10*u, 0.014*u, x*u, y*u, z*u), pal[(2*3 + f*2 + r*3 + c*2) % 5]]])); }; g.add(solidProp([[G.box(0.34*u, 0.115*u, 0.34*u, 0, 0, 0), 0x2f3438]])); for (let f = 0; f < 4; f++) { const fg = mkFace(f * Math.PI / 2, 0); for (let c = 0; c < 3; c++) st(fg, (c-1)*0.115, 0, 0.178, 0, c, f); } const fgT = mkFace(0, -Math.PI / 2); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) st(fgT, (c-1)*0.115, (r-1)*0.115, 0.065, r, c, 4); return g;",
    "keys": [
     [
      0,
-     0.45,
-     0.5925,
-     0.28,
-     35
+     0.46,
+     0.585,
+     0.24,
+     20
     ],
     [
      1,
-     0.45,
-     0.5925,
-     0.28,
-     35
+     0.46,
+     0.585,
+     0.24,
+     20
     ],
     [
      1.3,
-     0.45,
-     0.5925,
-     0.28,
+     0.46,
+     0.585,
+     0.24,
      68
-    ],
-    [
-     1.6,
-     0.45,
-     0.5925,
-     0.28,
-     2
-    ],
-    [
-     1.9,
-     0.45,
-     0.5925,
-     0.28,
-     35
     ],
     [
      3.6,
-     0.45,
-     0.5925,
-     0.28,
-     35
-    ],
-    [
-     3.8,
-     0.45,
-     0.5925,
-     0.28,
+     0.46,
+     0.585,
+     0.24,
      68
     ],
     [
-     4,
-     0.45,
-     0.5925,
-     0.28,
-     2
-    ],
-    [
-     4.2,
-     0.45,
-     0.5925,
-     0.28,
-     35
-    ],
-    [
-     5.1,
-     0.45,
-     0.5925,
-     0.28,
-     35
+     3.9,
+     0.46,
+     0.585,
+     0.24,
+     20
     ],
     [
      5.9,
-     0.45,
-     0.5925,
-     0.28,
-     -35
+     0.46,
+     0.585,
+     0.24,
+     -20
     ],
     [
      7.6,
-     0.45,
-     0.5925,
-     0.28,
-     -35
+     0.46,
+     0.585,
+     0.24,
+     -20
     ],
     [
      8,
-     0.45,
-     0.5925,
-     0.28,
-     35
+     0.46,
+     0.585,
+     0.24,
+     20
     ]
    ]
   },
@@ -325,21 +286,21 @@
    "keys": [
     [
      5.4,
-     0.18,
+     0.138,
      0.62,
      0.22,
      0
     ],
     [
      5.9,
-     0.18,
+     0.138,
      0.88,
      0.22,
      0
     ],
     [
      8,
-     0.18,
+     0.138,
      0.88,
      0.22,
      0
@@ -350,6 +311,13 @@
      0,
      5.4
     ]
+   ],
+   "flies": true,
+   "object": "qmark",
+   "box": [
+    0.22,
+    0.36,
+    0.07
    ]
   },
   {
@@ -384,6 +352,13 @@
      0,
      5.7
     ]
+   ],
+   "flies": true,
+   "object": "qmark",
+   "box": [
+    0.22,
+    0.36,
+    0.07
    ]
   },
   {

@@ -1,0 +1,140 @@
+[
+ {
+  "name": "mixed-cube",
+  "library": false,
+  "role": "the big 3x3x3 colour-mixed cube she twists, held at her chest all loop",
+  "what": "a cube 0.34u across, length along x, front face toward +z; three horizontal layers, each layer a dark grey box with nine small coloured squares (red, blue, yellow, green, white) on each of its four side faces, plus a grid on the top of the top layer and on the bottom of the bottom layer",
+  "real": [
+   0.64,
+   0.64,
+   0.64
+  ],
+  "size": [
+   0.34,
+   0.34,
+   0.34
+  ],
+  "budget": 4,
+  "yaw": 35,
+  "opts": null,
+  "mustHave": [
+   "a dark grey box 0.34u across, all three edges the same length",
+   "nine flat boxes 0.10u on each face, in three rows of three, with a thin dark gap between boxes",
+   "the nine boxes on one face use five colours: red, blue, yellow, green and white, mixed so no row or column is one colour",
+   "a 3 by 3 grid of nine coloured squares on the top face as well",
+   "a thin dark grey frame 0.02u wide round each grid"
+  ],
+  "details": [
+   "each coloured square is flat on the face and does not stick out past it"
+  ],
+  "tell": "a 3 by 3 grid of small coloured squares on a dark cube, seen on the front and side at once",
+  "probes": [
+   {
+    "goal": "reads as a mixed cube",
+    "probe": "What is this object?",
+    "choices": [
+     "a cube covered in small coloured squares",
+     "a plain grey box",
+     "a loaf of bread",
+     "a television"
+    ],
+    "answer": "a cube covered in small coloured squares"
+   },
+   {
+    "goal": "squares are mixed",
+    "probe": "Are the squares on the front face all the same colour?",
+    "kind": "tell",
+    "choices": [
+     "no, they are mixed colours",
+     "yes, all red"
+    ],
+    "answer": "no, they are mixed colours"
+   },
+   {
+    "goal": "nine squares per face",
+    "probe": "How many small squares are on one face?",
+    "kind": "detail",
+    "choices": [
+     "nine, in three rows of three",
+     "four",
+     "one big square"
+    ],
+    "answer": "nine, in three rows of three"
+   },
+   {
+    "goal": "grid of coloured squares shows",
+    "probe": "Can you see a 3 by 3 grid of small coloured squares on the front face?",
+    "kind": "tell",
+    "choices": [
+     "yes",
+     "no"
+    ],
+    "answer": "yes"
+   }
+  ]
+ },
+ {
+  "name": "qmark",
+  "library": false,
+  "role": "the big orange question marks that pop up over her head at the payoff (two copies, qmarkL and qmarkR)",
+  "what": "a question mark 0.36u tall, front toward +z: a curved hook on top made of five chunky orange boxes, a slanted orange box going down below it, and a round orange sphere below the box",
+  "real": [
+   0.68,
+   0.68,
+   0.12
+  ],
+  "size": [
+   0.22,
+   0.36,
+   0.07
+  ],
+  "scaleWhy": "a big sign beside a person's head, not a real-world object; 0.36u tall reads at the learner's seat next to a 0.93u person",
+  "budget": 4,
+  "yaw": 0,
+  "opts": null,
+  "mustHave": [
+   "a hook of five chunky orange boxes 0.06u across arranged in a quarter circle, opening downward on the right",
+   "a slanted orange box 0.16u long below the hook, leaning down and to the left",
+   "a round orange sphere 0.08u across below the box, separated from it by a 0.04u gap",
+   "four boxes and one sphere, all one bright orange, flat and facing +z"
+  ],
+  "details": [
+   "the dot is round and clearly separated from the stem by a gap",
+   "the hook does not close into a full ring"
+  ],
+  "tell": "an orange question-mark hook with a dot below it, seen from the front",
+  "probes": [
+   {
+    "goal": "reads as a question mark",
+    "probe": "What is this object?",
+    "choices": [
+     "a question mark",
+     "an exclamation mark",
+     "a letter O",
+     "a key"
+    ],
+    "answer": "a question mark"
+   },
+   {
+    "goal": "dot below the mark",
+    "probe": "Is there a dot below the mark?",
+    "kind": "tell",
+    "choices": [
+     "yes, a round dot below the stem",
+     "no, it ends in a point"
+    ],
+    "answer": "yes, a round dot below the stem"
+   },
+   {
+    "goal": "hook with dot shows",
+    "probe": "Can you see an orange hook with a dot below it?",
+    "kind": "tell",
+    "choices": [
+     "yes",
+     "no"
+    ],
+    "answer": "yes"
+   }
+  ]
+ }
+]
