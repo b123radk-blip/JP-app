@@ -1,0 +1,5 @@
+## Picture questions: 3 of 3 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as a gate: answered "a gate" all 2 times, choices shuffled (plans/qwen/objects/out/school-gate-r1-view1/probe-1.png)
+  PASS opening shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/school-gate-r1-view1/probe-2.png)
+  PASS sign shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/school-gate-r1-view1/probe-3.png)
