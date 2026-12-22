@@ -1,0 +1,16 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.3 min
+
+Fixed and committed (`2904b1d0`, not pushed).
+
+**Problem:** the brown inset was only 0.005u proud of the gold rim, so from the low seat camera it hid behind the rim and the probe saw only a thin yellow oval.
+
+**Change (only `src/effects/pieces/objects/place-ring.js`):**
+- Gold disc lowered: top at 0.017u (bright gold #ffd75e band over a darker bronze base)
+- Brown disc kept at its spec-max top of 0.035u → now 0.018u proud, widened 0.26 → 0.29u and darkened (#8a5a33 → #6e4018)
+
+Now the seat view shows a dark-brown band across most of the width above the gold disc, and from above it's a gold ring round a brown disc.
+
+**Verification:** `node scripts/object-verify.mjs "plans/qwen/queue/205b-everyone-build-obj-place-ring.md"` — all PASS (0.34 × 0.035 × 0.34u, 1 draw call, 3 colours: 54.9% / 26.7% / 18.4%). Views checked in `.cache/object/place-ring/views.png`. Report updated in `plans/qwen/done/205b-everyone-build-obj-place-ring.md`.
+
+Trade-off noted in the report: the gold ring is a thin 0.025u border from above, since the inset had to be wide to show from the seat.
