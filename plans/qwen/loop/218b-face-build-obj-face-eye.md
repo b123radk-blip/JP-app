@@ -85,3 +85,42 @@ picture question: ## Picture questions: 2 of 2 PASS (the word hidden; a model th
   FAIL has what a real one doesn't: blue middle ring between the white and the pupil
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "a flat round blue eye")
+## Round 3: Qwen fixes the face-eye
+pi (glimmer-basalt-mix): 0 after 2.1 min.
+```
+## Object face-eye: length 0.17u (x), height 0.17u (y), depth 0.085u (z); 2 meshes (draw calls), 1188 triangles; about 70 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #ffffff 84.4%, #333333 13.2%, #cccccc 2.4%
+Colours from the back: #ffffff 100%
+
+  PASS has something to see: 2 meshes
+  PASS length about 0.17u: 0.17u
+  PASS height about 0.17u: 0.17u
+  PASS depth about 0.09u: 0.085u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0.008u
+  PASS its own place and turn are zero: a scene can set them safely
+  PASS draw calls at most 2: 2
+  PASS triangles at most 8000: 1188
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 13.2%
+
+Pictures: .cache/object/face-eye/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+  PASS reads as an eye: answered "an eye" all 2 times, choices shuffled (plans/qwen/objects/out/face-eye-r3-view1/probe-1.png)
+  PASS pupil shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/face-eye-r3-view1/probe-2.png)
+```
+picture question: ## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Describe it: FAIL (a fresh model described the five views without the brief: "flat white oval with black pupil")
+  seen: main body: smooth glossy off-white oval disc, centred, thin from the side
+  seen: black patch: small near-circular black pupil, centre-right of front face, protruding slightly
+  seen: highlight: small glossy white oval spot on upper-left edge of black patch
+  seen: back: plain smooth white oval, unmarked
+  odd: object is very flat, like a disc rather than a sphere
+  odd: black pupil is off-centre and protrudes slightly
+  odd: back has no features at all
+  FAIL looks like something else: pupil is off-centre (centre-right) instead of centred in the middle of the white front
+```
+Describe it: FAIL (a fresh model described the five views without the brief: "flat white oval with black pupil")
