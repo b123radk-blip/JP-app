@@ -1,0 +1,10 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "plain tan open box, like a cardboard carton or wooden crate")
+  seen: body: cube, flat medium-brown/tan faces, no texture
+  seen: top and bottom bands: lighter cream strips around the upper and lower edges
+  seen: interior: dark empty hollow visible from above, open top
+  seen: base: thin darker strip/shadow under the bottom band
+  seen: corner seams: thin darker vertical strips near edges in side and back views
+  odd: top view is tilted rather than straight down
+  odd: no lid, tape or markings despite carton-like look
+  odd: box appears slightly trapezoidal in the top view
+  FAIL has what a real one doesn't: lighter cream strips (bands) around the upper and lower edges of the body, which a plain cardboard carton does not have
