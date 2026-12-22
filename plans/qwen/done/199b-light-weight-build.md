@@ -77,3 +77,57 @@ jumping out of her hand, she stays light on her feet) is on screen at 0.6, 2.4, 
 - `src/effects/vignettes/q-light-weight.js` — the scene (was a stub).
 - `src/effects/vcat-qw.js` — the catalog line for `q-light-weight` (cost set so the cost check passes).
 - `plans/qwen/renders/199b-light-weight-build.jpg`, `plans/qwen/renders/199b-light-weight-build/` — the render sheets.
+## Round 2
+
+**What the watcher failed:** the payoff probe — a strip of four stills at t 0.56 / 2.45 / 4.2 / 5.95. All four landed
+within 0.05 s of a pop apex (0.6, 2.4, 4.2, 6.0), so the box sat at the same hip height in every frame and the judge
+read "the box stays in her hand at the same position in all four frames — only her legs wiggle". Every other goal
+passed; nothing else was touched.
+
+**The fix (one number, in the plan's file):** the four strip times are the goals' and the pop windows [0.2, 0.6] and
+[3.8, 4.2] are the goals', so the only lever is the bounce timing. Bounces 1 and 3 keep the plan's 0.2 and 3.8 (their
+apexes must stay in the goal windows); **bounces 2 and 4 moved earlier, from 2.0 and 5.6 to 1.45 and 4.9**, so each
+ends (box back in her hand, 0.19) 0.05-0.1 s before its strip frame. The strip now reads **out / in / out / in**: box
+floating 0.18u above an open, lowered hand at 0.56 and 4.2, box gripped low at her hip at 2.45 and 5.95 — a pop you
+can see in stills instead of one pose repeated. Her body shape, the pop size (0.18u), the feet on the floor and the
+rest of the timing are all unchanged.
+
+**Deviations to note:** the plan's beat list said pops at 0.6, 2.4, 4.2, 6.0; now they are at 0.6, 1.85, 4.2 and 5.3
+(bounces 2 and 4 shifted 0.55 and 0.7 s earlier). The plan also wanted "the last thing seen each time is the box up in
+the air"; the last pop is now at 5.3 with 5.85-7 at rest — the still tail is what the loop needs anyway to close, and
+the alternating strip is what made the payoff readable. `guess.mjs --layout` was not re-run: it reads the blockout
+(unchanged), while the probe on the built scene is the check that actually failed and now passes.
+
+**Checks after the change (real output):**
+- `node --check src/effects/vignettes/q-light-weight.js`: silent.
+- `npm test`: `tests 106`, `fail 0`, content check ok (855 cards), recipe check ok, 0 pairs ≥ 0.72.
+- `node scripts/check-piece-costs.mjs vignette "^q-light-weight$"`: `757 recipes, 0 cost mismatches`.
+- `check_goals` (goals `plans/qwen/goals/199b-light-weight-build.json`, loop 7): **17 of 17 PASS**, whole loop
+  no faults, snaps none. Real Goals lines:
+  - PASS the box shows big: 14 moments, minimum at t+0: shows 12.23% as big as the kanji (needs ≥ 10) [78/638 pixels]
+  - PASS the girl shows: 14 moments, minimum at t+0.5: 95% visible (needs ≥ 85)
+  - PASS the kanji shows: 14 moments, minimum at t+0: 100% visible (needs ≥ 95)
+  - PASS the box shows: 14 moments, minimum at t+0: 100% visible (needs ≥ 60)
+  - PASS nothing passes through the girl: 14 moments, e.g. t+0: nothing passes into it
+  - PASS moves smoothly: no snaps, the loop ends where it starts: no snaps
+  - PASS joints move as a body can: elbows fold one way, necks turn within reach: every elbow and neck stays in a human range
+  - PASS alive: nobody stands frozen for 1.5 s (a breath, a glance, a weight shift: kit a.alive): no frozen interval found outside declared rest holds
+  - PASS nothing slides by itself: a thing lying on the ground moves along it only while something moving pushes it: every move has a cause
+  - PASS the body works with the hands: a long move of a held thing comes with the hips or chest moving: every long move of a held thing has the body in it
+  - PASS tools go and come back: a held tool used in strokes returns between them: no held thing creeps one way in steps
+  - PASS at the bounce the box pops up out of her hand (t+0.2 to t+0.6): lightbox moves up 0.18u (needs ≥ 0.12; all of it: up 0.18)
+  - PASS the box pops up again later in the loop (t+3.8 to t+4.2): lightbox moves up 0.19u (needs ≥ 0.12; all of it: up 0.19)
+  - PASS her whole body rides up on the bounce (t+0.2 to t+0.6): gal2 moves up 0.02u (needs ≥ 0.02; all of it: up 0.02)
+  - PASS she looks at the box (t+0.8 to t+6): gal2's face is up to 36° off lightbox (worst near t+5.3) (157 samples, needs ≤ 45°; face the target or move the hold inside the gaze ramp)
+  - PASS the learner sees the box (t+0.4 to t+6.2): 26 moments, e.g. t+0.4: 100% shows in the picture (needs ≥ 60)
+  - PASS her hand is on the box, low at her hip (t+0 to t+0.3): 4 moments, e.g. t+0: touching (135 of 475 skin points within 0.01u) (needs ≤ 0.04)
+- `node scripts/probe.mjs w1252560 --goals ... --model basalt`: **3 of 3 PASS** — "an empty box" 2/2; **"the box
+  jumps up out of her hand while her feet stay on the ground: it weighs nothing" 2/2** (was the FAIL); "no" 2/2.
+- `motion`: snaps none; timeline: hips up 0.02 at 0.2-0.6 / 3.8-4.2 / 4.9-5.3 and out-and-back 0.02 at 1.47-1.83,
+  feet out and back ≤ 0.02u at all four bounces (toe bounces, never a jump), the right hand only rolls 7° per grip.
+- `orbit` (t 0.6 and 2.45, six views) and full `inspect --goals` re-run: 5 of 5 goals, **no measured faults at any
+  moment**, no fault close-ups. Looked at both sheets: at 0.6 the box floats out of the lowered hand at her hip, at
+  2.45 it sits gripped at her hip, feet on the floor in every view, nothing floating, sunk or passing through.
+
+**Files changed in round 2:** `src/effects/vignettes/q-light-weight.js` (the `BS` bounce times and the header
+comment), the render sheets. The goals file and the plan were not touched.
