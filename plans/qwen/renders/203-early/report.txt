@@ -1,27 +1,26 @@
 # Inspection of card w1404975
 
-## Goals: 6 of 7 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+## Goals: 7 of 7 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
 
-  PASS the school gate shows big: 20 moments, minimum at t+3: shows 151.43% as big as the kanji (needs ≥ 15) [686/453 pixels]
+  PASS the school gate shows big: 20 moments, minimum at t+3: shows 151.21% as big as the kanji (needs ≥ 15) [685/453 pixels]
   PASS the school bag shows: 20 moments, minimum at t+7: shows 9.71% as big as the kanji (needs ≥ 8) [44/453 pixels]
-  PASS the learner sees the boy: 20 moments, minimum at t+5: 92% visible (needs ≥ 85)
+  PASS the learner sees the boy: 20 moments, minimum at t+3.5: 91% visible (needs ≥ 85)
   PASS the learner sees the gate: 20 moments, minimum at t+3: 83% visible (needs ≥ 70)
   PASS the learner sees the kanji: 20 moments, minimum at t+7: 99% visible (needs ≥ 95)
-  FAIL nothing passes through the boy: fails at t+0 to t+3.5, t+7.5 to t+9 of 20 moments; t+0: model guy2 PASSES INTO mesh schoolBag (black/black #0f2c5e/#163a7a): 35 skin points inside it, near the bones FistL; t+1.5: model guy2 PASSES INTO mesh schoolBag (black/black #0f2c5e/#163a7a): 10 skin points inside it, near the bones FistL; t+2: model guy2 PASSES INTO mesh schoolBag (black/black #0f2c5e/#163a7a): 22 skin points inside it, near the bones FistL
+  PASS nothing passes through the boy: 20 moments, e.g. t+0: nothing passes into it
   PASS the gate rests on the ground (t+0 to t+9.2): 20 moments, e.g. t+0: school-gate (black/black #1d3a7d/#22304f): touches T5 mesh path (beige #d8cdb4)
 
 ## The whole loop, every 0.5 s from t+0 to t+9 (numbers only; the T ids differ from moment to moment)
 
-  - t+0 to t+3.5, t+7.5 to t+8.5 (worst at t+0): model guy2 PASSES INTO mesh schoolBag (black/black #0f2c5e/#163a7a): 35 skin points inside it, near the bones FistL
-  - t+9 (worst at t+9): model guy2 PASSES INTO mesh schoolBag (black/black #0f2c5e/#163a7a): 56 skin points inside it, near the bones FistL, LowerArmL
+  - t+3.5 to t+4 (worst at t+4): mesh schoolBag (black/black #0f2c5e/#163a7a): FLOATS ABOVE mesh path (beige #d8cdb4) (gap 0.24u)
 
 ## t+0.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
-  T1 model guy2: size 0.23 x 0.58 x 0.22, centre [1.54, 0.29, 0.26], bottom 0, top 0.58
+  T1 model guy2: size 0.23 x 0.58 x 0.24, centre [1.55, 0.29, 0.27], bottom 0, top 0.58
   T2 mesh school-gate (black/black #1d3a7d/#22304f): size 1.03 x 0.9 x 0.09, centre [0.8, 0.45, 0], bottom 0, top 0.9
   T3 mesh clapper (brown #8a6208): size 0.04 x 0.04 x 0.04, centre [1.32, 0.8, 0], bottom 0.78, top 0.83
-  T4 mesh schoolBag (black/black #0f2c5e/#163a7a): size 0.09 x 0.22 x 0.19, centre [1.62, 0.3, 0.4], bottom 0.19, top 0.41
+  T4 mesh schoolBag (black/black #0f2c5e/#163a7a): size 0.09 x 0.22 x 0.19, centre [1.62, 0.3, 0.46], bottom 0.19, top 0.41
   T5 mesh path (beige #d8cdb4): size 1.8 x 0.01 x 0.8, centre [0.85, -0.01, 0.05], bottom -0.01, top 0
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
@@ -32,11 +31,11 @@ What each solid thing rests on (it should touch it, unless it is meant to fly):
   T5 mesh path (beige #d8cdb4): is ground: its top is on the ground line (bottom of the kanji)
 
 Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
-  T1 model guy2 PASSES INTO T4 mesh schoolBag (black/black #0f2c5e/#163a7a): 35 skin points inside it, near the bones FistL
+  none
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
-  T1 model guy2 right hand at [1.5,0.16,0.17]: nearest own body part right knee 0.08u away; nearest other thing T4 mesh schoolBag (black/black #0f2c5e/#163a7a) 0.16u away
-  T1 model guy2 left hand at [1.61,0.28,0.3]: nearest own body part chest 0.11u away; nearest other thing T4 mesh schoolBag (black/black #0f2c5e/#163a7a) 0u away
+  T1 model guy2 right hand at [1.5,0.16,0.17]: nearest own body part right knee 0.08u away; nearest other thing T5 mesh path (beige #d8cdb4) 0.16u away
+  T1 model guy2 left hand at [1.6,0.28,0.34]: nearest own body part left shoulder 0.12u away; nearest other thing T4 mesh schoolBag (black/black #0f2c5e/#163a7a) 0.03u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
   T1 model guy2: 97% visible (3% behind the schoolBag); shows 38% as big as the kanji
@@ -44,13 +43,12 @@ Seen from the learner's seat (the app's own camera): how much of each person or 
   the schoolBag (1 piece): 100% visible; shows 17% as big as the kanji; its top turned -6° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
-POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
-  - T1 model guy2 PASSES INTO T4 mesh schoolBag (black/black #0f2c5e/#163a7a): 35 skin points inside it, near the bones FistL
+No measured faults. Still look at the pictures: the numbers cannot see everything.
 
 ## t+2 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
-  T1 model guy2: size 0.3 x 0.57 x 0.22, centre [1.04, 0.29, 0.25], bottom 0, top 0.57
+  T1 model guy2: size 0.29 x 0.57 x 0.22, centre [1.04, 0.29, 0.25], bottom 0, top 0.57
   T2 mesh school-gate (black/black #1d3a7d/#22304f): size 1.03 x 0.9 x 0.09, centre [0.8, 0.45, 0], bottom 0, top 0.9
   T3 mesh clapper (brown #8a6208): size 0.04 x 0.04 x 0.04, centre [1.32, 0.8, 0], bottom 0.78, top 0.83
   T4 mesh schoolBag (black/black #0f2c5e/#163a7a): size 0.09 x 0.22 x 0.19, centre [1.17, 0.36, 0.34], bottom 0.26, top 0.47
@@ -64,20 +62,51 @@ What each solid thing rests on (it should touch it, unless it is meant to fly):
   T5 mesh path (beige #d8cdb4): is ground: its top is on the ground line (bottom of the kanji)
 
 Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
-  T1 model guy2 PASSES INTO T4 mesh schoolBag (black/black #0f2c5e/#163a7a): 22 skin points inside it, near the bones FistL
+  none
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
   T1 model guy2 right hand at [0.97,0.17,0.17]: nearest own body part right knee 0.09u away; nearest other thing T2 mesh school-gate (black/black #1d3a7d/#22304f) 0.12u away
-  T1 model guy2 left hand at [1.14,0.35,0.24]: nearest own body part neck 0.15u away; nearest other thing T4 mesh schoolBag (black/black #0f2c5e/#163a7a) 0u away
+  T1 model guy2 left hand at [1.13,0.35,0.23]: nearest own body part right shoulder 0.15u away; nearest other thing T4 mesh schoolBag (black/black #0f2c5e/#163a7a) 0.01u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
-  T1 model guy2: 98% visible (2% behind the schoolBag); shows 35% as big as the kanji
-  the school-gate (1 piece): 89% visible (6% behind T1 model guy2, 4% behind the schoolBag, 2% behind other things (props, labels)); shows 162% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  T1 model guy2: 99% visible (1% behind the schoolBag); shows 35% as big as the kanji
+  the school-gate (1 piece): 89% visible (6% behind T1 model guy2, 4% behind the schoolBag, 2% behind other things (props, labels)); shows 163% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
   the schoolBag (1 piece): 100% visible; shows 14% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+4 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model guy2: size 0.33 x 0.58 x 0.24, centre [0.24, 0.29, 0.11], bottom 0, top 0.57
+  T2 mesh school-gate (black/black #1d3a7d/#22304f): size 1.03 x 0.9 x 0.09, centre [0.8, 0.45, 0], bottom 0, top 0.9
+  T3 mesh clapper (brown #8a6208): size 0.04 x 0.04 x 0.04, centre [1.32, 0.81, 0.03], bottom 0.79, top 0.83
+  T4 mesh schoolBag (black/black #0f2c5e/#163a7a): size 0.19 x 0.22 x 0.11, centre [0.37, 0.34, 0.29], bottom 0.24, top 0.45
+  T5 mesh path (beige #d8cdb4): size 1.8 x 0.01 x 0.8, centre [0.85, -0.01, 0.05], bottom -0.01, top 0
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model guy2: touches T5 mesh path (beige #d8cdb4)
+  T2 mesh school-gate (black/black #1d3a7d/#22304f): touches T5 mesh path (beige #d8cdb4)
+  T3 mesh clapper (brown #8a6208): is high in the air above T5 mesh path (beige #d8cdb4) (gap 0.79u)
+  T4 mesh schoolBag (black/black #0f2c5e/#163a7a): FLOATS ABOVE T5 mesh path (beige #d8cdb4) (gap 0.24u)
+  T5 mesh path (beige #d8cdb4): is ground: its top is on the ground line (bottom of the kanji)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model guy2 right hand at [0.1,0.17,0.09]: nearest own body part right knee 0.08u away; nearest other thing T5 mesh path (beige #d8cdb4) 0.17u away
+  T1 model guy2 left hand at [0.36,0.32,0.18]: nearest own body part left shoulder 0.15u away; nearest other thing T4 mesh schoolBag (black/black #0f2c5e/#163a7a) 0.05u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model guy2: 92% visible (8% behind the schoolBag); shows 35% as big as the kanji
+  the school-gate (1 piece): 91% visible (7% behind the schoolBag, 2% behind other things (props, labels), 0% behind T1 model guy2); shows 166% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the schoolBag (1 piece): 100% visible; shows 20% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
 POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
-  - T1 model guy2 PASSES INTO T4 mesh schoolBag (black/black #0f2c5e/#163a7a): 22 skin points inside it, near the bones FistL
+  - T4 mesh schoolBag (black/black #0f2c5e/#163a7a): FLOATS ABOVE T5 mesh path (beige #d8cdb4) (gap 0.24u)
 
 ## t+4.3 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
 
@@ -100,7 +129,7 @@ Bodies passing into things (a hand resting ON a thing may show a few points; a h
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
   T1 model guy2 right hand at [0.07,0.18,0.13]: nearest own body part right knee 0.11u away; nearest other thing T5 mesh path (beige #d8cdb4) 0.18u away
-  T1 model guy2 left hand at [0.38,0.4,0.13]: nearest own body part left shoulder 0.16u away; nearest other thing T4 mesh schoolBag (black/black #0f2c5e/#163a7a) 0.03u away
+  T1 model guy2 left hand at [0.38,0.4,0.12]: nearest own body part left shoulder 0.16u away; nearest other thing T4 mesh schoolBag (black/black #0f2c5e/#163a7a) 0.03u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
   T1 model guy2: 92% visible (8% behind the schoolBag); shows 36% as big as the kanji
@@ -131,7 +160,7 @@ Bodies passing into things (a hand resting ON a thing may show a few points; a h
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
   T1 model guy2 right hand at [0.04,0.47,0.18]: nearest own body part eyes 0.16u away; nearest other thing T4 mesh schoolBag (black/black #0f2c5e/#163a7a) 0.27u away
-  T1 model guy2 left hand at [0.39,0.4,0.12]: nearest own body part left shoulder 0.15u away; nearest other thing T4 mesh schoolBag (black/black #0f2c5e/#163a7a) 0.03u away
+  T1 model guy2 left hand at [0.39,0.4,0.12]: nearest own body part left shoulder 0.14u away; nearest other thing T4 mesh schoolBag (black/black #0f2c5e/#163a7a) 0.04u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
   T1 model guy2: 92% visible (8% behind the schoolBag); shows 36% as big as the kanji
@@ -140,38 +169,6 @@ Seen from the learner's seat (the app's own camera): how much of each person or 
   the kanji: 100% visible
 
 No measured faults. Still look at the pictures: the numbers cannot see everything.
-
-## t+9 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
-
-Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
-  T1 model guy2: size 0.22 x 0.58 x 0.23, centre [1.52, 0.29, 0.26], bottom 0, top 0.58
-  T2 mesh school-gate (black/black #1d3a7d/#22304f): size 1.03 x 0.9 x 0.09, centre [0.8, 0.45, 0], bottom 0, top 0.9
-  T3 mesh clapper (brown #8a6208): size 0.04 x 0.04 x 0.04, centre [1.32, 0.8, 0], bottom 0.78, top 0.83
-  T4 mesh schoolBag (black/black #0f2c5e/#163a7a): size 0.09 x 0.22 x 0.19, centre [1.59, 0.31, 0.39], bottom 0.2, top 0.42
-  T5 mesh path (beige #d8cdb4): size 1.8 x 0.01 x 0.8, centre [0.85, -0.01, 0.05], bottom -0.01, top 0
-
-What each solid thing rests on (it should touch it, unless it is meant to fly):
-  T1 model guy2: touches T5 mesh path (beige #d8cdb4)
-  T2 mesh school-gate (black/black #1d3a7d/#22304f): touches T5 mesh path (beige #d8cdb4)
-  T3 mesh clapper (brown #8a6208): is high in the air above T5 mesh path (beige #d8cdb4) (gap 0.79u)
-  T4 mesh schoolBag (black/black #0f2c5e/#163a7a): is on T1 model guy2 (worn or held: check it sits right in the close-ups)
-  T5 mesh path (beige #d8cdb4): is ground: its top is on the ground line (bottom of the kanji)
-
-Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
-  T1 model guy2 PASSES INTO T4 mesh schoolBag (black/black #0f2c5e/#163a7a): 56 skin points inside it, near the bones FistL, LowerArmL
-
-Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
-  T1 model guy2 right hand at [1.5,0.16,0.17]: nearest own body part right knee 0.08u away; nearest other thing T4 mesh schoolBag (black/black #0f2c5e/#163a7a) 0.14u away
-  T1 model guy2 left hand at [1.59,0.29,0.3]: nearest own body part chest 0.09u away; nearest other thing T4 mesh schoolBag (black/black #0f2c5e/#163a7a) 0u away
-
-Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
-  T1 model guy2: 98% visible (2% behind the schoolBag); shows 38% as big as the kanji
-  the school-gate (1 piece): 98% visible (2% behind other things (props, labels)); shows 180% as big as the kanji; its top turned -7° toward you (0 = edge-on, 90 = facing you)
-  the schoolBag (1 piece): 96% visible (4% behind T1 model guy2); shows 16% as big as the kanji; its top turned -6° toward you (0 = edge-on, 90 = facing you)
-  the kanji: 100% visible
-
-POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
-  - T1 model guy2 PASSES INTO T4 mesh schoolBag (black/black #0f2c5e/#163a7a): 56 skin points inside it, near the bones FistL, LowerArmL
 
 Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
   plans/qwen/renders/203-early/overview.jpg
@@ -188,16 +185,12 @@ Pictures: open these sheets with your read tool (tiles are numbered; each tile's
     11. the whole scene from right, t+5 (t5-scene-right.jpg)
     12. what the learner sees, t+5 (t5-learner.jpg)
   plans/qwen/renders/203-early/faults.jpg
-    1. fault 1 from front (t+0.5): T1 model guy2 PASSES INTO T4 mesh schoolBag (black/black #0f2c5e/#163a7a): 35 skin points inside it, near the bones FistL (fault1-front-t0.5.jpg)
-    2. fault 1 from right (t+0.5): T1 model guy2 PASSES INTO T4 mesh schoolBag (black/black #0f2c5e/#163a7a): 35 skin points inside it, near the bones FistL (fault1-right-t0.5.jpg)
-    3. fault 2 from front (t+9): T1 model guy2 PASSES INTO T4 mesh schoolBag (black/black #0f2c5e/#163a7a): 56 skin points inside it, near the bones FistL, LowerArmL (fault2-front-t9.jpg)
-    4. fault 2 from right (t+9): T1 model guy2 PASSES INTO T4 mesh schoolBag (black/black #0f2c5e/#163a7a): 56 skin points inside it, near the bones FistL, LowerArmL (fault2-right-t9.jpg)
+    1. fault 1 from front (t+4): T4 mesh schoolBag (black/black #0f2c5e/#163a7a): FLOATS ABOVE T5 mesh path (beige #d8cdb4) (gap 0.24u) (fault1-front-t4.jpg)
+    2. fault 1 from right (t+4): T4 mesh schoolBag (black/black #0f2c5e/#163a7a): FLOATS ABOVE T5 mesh path (beige #d8cdb4) (gap 0.24u) (fault1-right-t4.jpg)
   plans/qwen/renders/203-early/held.jpg
     1. mesh schoolBag (black/black #0f2c5e/#163a7a): is on model guy2 (worn or held: check it sits right in the close-ups) (from front, t+0.5) (held-1-front-t0.5.jpg)
     2. mesh schoolBag (black/black #0f2c5e/#163a7a): is on model guy2 (worn or held: check it sits right in the close-ups) (from left, t+0.5) (held-2-left-t0.5.jpg)
     3. mesh schoolBag (black/black #0f2c5e/#163a7a): is on model guy2 (worn or held: check it sits right in the close-ups) (from right, t+0.5) (held-3-right-t0.5.jpg)
-  plans/qwen/renders/203-early/people.jpg
-    1. T1 guy2 close, from front (t+0.5) (guy2-front-t0.5.jpg)
-    2. T1 guy2 close, from right (t+0.5) (guy2-right-t0.5.jpg)
+  (no people close-ups: no fault names a person or animal; --people adds them)
 
 For a closer look at anything: node scripts/inspect.mjs w1404975 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]

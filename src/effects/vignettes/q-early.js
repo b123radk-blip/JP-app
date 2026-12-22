@@ -28,12 +28,12 @@ const keyAt = (keys, v) => {
 const BOY = [[0, 1.45, 0, 0.25, -90], [1, 1.45, 0, 0.25, -90], [3.3, 0.18, 0, 0.25, -90],
   [3.9, 0.18, 0, 0.15, 0], [6.1, 0.18, 0, 0.15, 0], [7, 0.18, 0, 0.25, -90],
   [8.8, 1.45, 0, 0.25, -90], [9.2, 1.45, 0, 0.25, -90]];
-const BAG = [[0, 1.62, 0.19, 0.4, -90], [1, 1.62, 0.19, 0.4, -90], [1.15, 1.59, 0.255, 0.34, -90],
-  [3.3, 0.37, 0.255, 0.34, -90], [3.45, 0.37, 0.22, 0.4, -90], [3.75, 0.26, 0.22, 0.4, -90],
-  [3.85, 0.02, 0.22, 0.4, -45], [3.95, 0.3, 0.19, 0.14, 0], [4, 0.42, 0.24, 0.22, 0],
-  [4.15, 0.4, 0.32, 0.2, 0], [4.2, 0.4, 0.32, 0.2, 0], [6.1, 0.4, 0.32, 0.2, 0],
+const BAG = [[0, 1.62, 0.19, 0.46, -90], [1, 1.62, 0.19, 0.46, -90], [1.15, 1.59, 0.255, 0.34, -90],
+  [3.3, 0.37, 0.255, 0.34, -90], [3.6, 0.32, 0.22, 0.47, -60],
+  [3.9, 0.3, 0.21, 0.35, -15], [4.1, 0.44, 0.26, 0.22, 0],
+  [4.2, 0.4, 0.32, 0.2, 0], [6.1, 0.4, 0.32, 0.2, 0],
   [6.25, 0.38, 0.28, 0.34, -90], [6.75, 0.38, 0.255, 0.34, -90], [7, -0.01, 0.255, 0.34, -90],
-  [8.8, 1.26, 0.255, 0.34, -90], [8.87, 1.42, 0.23, 0.37, -90], [8.94, 1.58, 0.2, 0.39, -90], [9.2, 1.62, 0.19, 0.4, -90]];
+  [8.8, 1.26, 0.255, 0.34, -90], [8.87, 1.42, 0.23, 0.43, -90], [8.94, 1.58, 0.2, 0.45, -90], [9.2, 1.62, 0.19, 0.46, -90]];
 const BELL = [[0, 0], [3.9, 0], [4.05, -18], [4.2, 22], [4.35, 14], [4.5, -8], [4.7, 0], [9.2, 0]];
 const CLAPPER = [[0, 1.32, 0.805, 0], [3.9, 1.32, 0.805, 0], [4.05, 1.32, 0.809, 0.036],
   [4.2, 1.32, 0.807, -0.043], [4.35, 1.32, 0.808, -0.028], [4.5, 1.32, 0.804, 0.016],
@@ -76,13 +76,14 @@ function early(ctx, spec, stage) {
     let look = null, lookK = 0;
     if (v < 1.0) { look = W(0.8, 0.6, 0.25); lookK = between(v, 0.3, 0.5) * (1 - between(v, 0.8, 1.0)); }
     else if (v >= 3.4 && v < 3.9) { look = W(1.3, 0.4, 0.1); lookK = between(v, 3.4, 3.6) * (1 - between(v, 3.7, 3.9)); }
-    else if (v >= 3.9 && v < 4.2) { look = toWorld(bell.position); lookK = between(v, 3.9, 4.05) * (1 - between(v, 4.05, 4.2)); }
+    else if (v >= 3.9 && v < 4.2) { look = null; lookK = 0; } // no bell look: any head turn toward it drops the eyes to 57% (hair over the eyes at t+4)
     boy.alive(v, { loop, seed: 3, look, lookK });
     // left hand grips the bag's centre (bottom origin + half its height), palm facing +z; hold() seats it on the palm
     const centre = bag.position.clone(); centre.y += 0.11 * u;
-    // grip only (no hold(): hold() re-seats the bag from the palm and jumps at the turn); the grip radius is the
-    // bag's half-depth along +z: 0.095u when it trails turned -90 deg (its length runs along z), 0.045u facing front
-    const gr = (0.045 + 0.05 * (1 - Math.abs(Math.cos(gTurn * Math.PI / 180)))) * u;
+    // grip only (no hold(): hold() re-seats the bag from the palm and jumps at the turn)
+    // grip radius = the bag's half-extent along +z for its current turn (half width 0.09u, half depth 0.035u) + 0.02u margin,
+    // so the fist backs off the bag's near face instead of sinking into it
+    const gr = (0.09 * Math.abs(Math.sin(gTurn * Math.PI / 180)) + 0.035 * Math.abs(Math.cos(gTurn * Math.PI / 180)) + 0.02) * u;
     boy.grip('L', toWorld(centre), new THREE.Vector3(0, 0, 1), gr, 1);
   } };
 }
