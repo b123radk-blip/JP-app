@@ -1,0 +1,10 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.6 min
+
+Built `q-busy` (忙しい, card w1519290) and committed, with report in `plans/qwen/done/197b-busy-build.md`. Not pushed.
+
+- Scene: woman writes at the desk, 4× phone rings with ring marks, she walks to the door, grips the live knob point, door swings to −70°, friend steps out and she waves, then she returns and writes again while the phone rings once more.
+- Checks: `npm test` ok, cost check 0 mismatches (catalog 32), motion Snaps: none, 12/12 motion goals, inspect **7 of 7 goals PASS**, `check_goals` 25 of 25.
+- Deviations (documented in report): friend moved to x 0.70 / z −0.28→−0.08 and woman's door z to 0.16 (plan positions put bodies inside the leaf/wall), knob hand point 0.03u prouder, look points blended to remove head snaps.
+
+Remaining inspection faults are only the plan-expected ones (teacup steam floating, frame/lintel mounted into the wall).
