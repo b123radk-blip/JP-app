@@ -124,3 +124,8 @@ Skills: hold-a-prop, pose-a-person, animate-beats, read-from-the-seat
 ## Commit
 
 `軽い: girl strains under an iron weight, leaps with a light parcel (plan 193)`, then the report as the README says.
+
+## Notes from the light-parcel check
+
+- "feather sticks out" is not right on it yet: don't build the action on that part.
+- "missing: a white feather sticking up out of the top of the box" is not right on it yet: don't build the action on that part.
