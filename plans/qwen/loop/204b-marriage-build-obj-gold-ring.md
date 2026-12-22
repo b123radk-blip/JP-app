@@ -25,3 +25,30 @@ Colours from the back: #cc9933 100%
 Pictures: .cache/object/gold-ring/views.png (open it and look: does each view show the thing, not a box?)
 FIX plain: FAIL colours that show (3 or more, the second at least 4% of the object): 1 colours over 1.5%, the second 0% (parts read by their colour: a dark sole and white laces, pale windows and dark wheels; make the contrast parts bigger or stand them out of the body so they show from the front)
 ```
+## Round 2: Qwen fixes the gold-ring
+pi (glimmer-basalt-mix): 0 after 0.8 min.
+```
+## Object gold-ring: length 0.01u (x), height 0.01u (y), depth 0.004u (z); 1 mesh (draw calls), 1280 triangles; about 65 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #ffcc66 37.2%, #996633 25.4%, #cc9933 24.6%, #cccc33 12.8%
+Colours from the back: #ffcc66 37.2%, #996633 25.4%, #cc9933 24.6%, #cccc33 12.8%
+
+  PASS has something to see: 1 meshes
+  PASS length about 0.01u: 0.01u
+  PASS height about 0.01u: 0.01u
+  PASS depth about 0.004u: 0.004u
+  PASS rests on y = 0: bottom at -0.005u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS its own place and turn are zero: a scene can set them safely
+  PASS draw calls at most 1: 1
+  PASS triangles at most 8000: 1280
+  PASS colours that show (3 or more, the second at least 4% of the object): 4 colours over 1.5%, the second 25.4%
+
+Pictures: .cache/object/gold-ring/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture)
+  FAIL reads as a ring: asked "What is this object?" with the word hidden, the model said "unclear: I cannot tell from the picture" (The picture shows only a rotating golden torus with no scale, wearer, clasp, gem, or other context to distinguish a ring, bracelet, hoop earring, or necklace.); then "unclear: I cannot tell from the picture" (A featureless gold torus is shown alone, with nothing indicating whether it is a ring, hoop earring, or bracelet.); wanted "a ring" (look at plans/qwen/objects/out/gold-ring-r2-view1/probe-1.png: make the ring unmistakable from the learner's seat: its outline, its size, what it does, then run probe again)
+  PASS gold circle band shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/gold-ring-r2-view1/probe-2.png)
+```
+picture question: ## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture) (view group 1)
