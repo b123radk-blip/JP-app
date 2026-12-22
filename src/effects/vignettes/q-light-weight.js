@@ -25,9 +25,9 @@ export function scene(ctx, spec, stage) {
   const parcel = new THREE.Group(); parcel.name = 'light-parcel';
   parcel.add(OBJECTS['light-parcel'](u * 1.25)); parcel.traverse((m) => { if (m.isMesh) m.name = 'light-parcel'; }); group.add(parcel);
   const step = solidProp([[G.box(0.3 * u, 0.15 * u, 0.3 * u, 0, 0.075 * u, 0), 0x8a6a44]], 0.3);
-  step.name = 'step'; step.position.copy(L(0.15, 0, 0.2)); group.add(step);
-  const wKeys = [[0, 0.15, 0.15, 0.2], [1.6, 0.15, 0.15, 0.2], [2.4, 0.15, 0.25, 0.2], [2.8, 0.15, 0.25, 0.2], [3.2, 0.15, 0.15, 0.2], [8, 0.15, 0.15, 0.2]];
-  const pKeys = [[0, 0.903, 0, 0.198], [4.2, 0.903, 0, 0.198], [4.6, 0.803, 0.35, 0.28], [5.2, 0.723, 0.65, 0.28], [6.2, 0.723, 0.42, 0.28], [6.6, 0.803, 0.35, 0.28], [7.4, 0.883, 0, 0.198], [8, 0.903, 0, 0.198]];
+  step.name = 'step'; step.position.copy(L(0.11, 0, 0.2)); group.add(step);
+  const wKeys = [[0, 0.11, 0.15, 0.2], [1.6, 0.11, 0.15, 0.2], [2.4, 0.11, 0.25, 0.2], [2.8, 0.11, 0.25, 0.2], [3.2, 0.11, 0.15, 0.2], [8, 0.11, 0.15, 0.2]];
+  const pKeys = [[0, 0.903, 0, 0.198], [4.2, 0.903, 0, 0.198], [4.6, 0.803, 0.35, 0.34], [5.2, 0.723, 0.65, 0.34], [6.2, 0.723, 0.42, 0.34], [6.6, 0.803, 0.35, 0.34], [7.4, 0.883, 0, 0.198], [8, 0.903, 0, 0.198]];
   return { group, step(t) {
     const { v } = acts(ctx, t, 8);
     const wp = keys(wKeys, v), pp = keys(pKeys, v);
@@ -39,7 +39,7 @@ export function scene(ctx, spec, stage) {
     who.alive(v, { loop: 8, look, lookK: Math.max(lkW, lpW) });
     who.bow(inOut(v, 1.0, 0.4, 2.8, 0.4));
     const rk = win(v, 1.2, 2.9);
-    if (rk > 0) who.grip('R', W(0.15, 0.48 + (wp[1] - 0.15), 0.2), new THREE.Vector3(0, 1, 0), 0.015 * u, rk);
+    if (rk > 0) who.grip('R', W(wp[0], 0.48 + (wp[1] - 0.15), 0.2), new THREE.Vector3(0, 1, 0), 0.015 * u, rk);
     const lk = win(v, 3.8, 7.4);
     if (lk > 0) who.grip('L', W(pp[0] - 0.11, pp[1] + 0.1, pp[2]), new THREE.Vector3(1, 0, 0), 0.035 * u, lk);
   } };
