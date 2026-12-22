@@ -44,3 +44,31 @@ picture question: ## Picture questions: 3 of 3 PASS (the word hidden; a model th
   FAIL has what a real one doesn't: thin darker-pink flat plate underneath, slightly wider than the body
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "low wide flat pink box")
+## Round 2: Qwen fixes the soap-bar
+pi (glimmer-basalt-mix): 0 after 0.5 min.
+```
+## Object soap-bar: length 0.058u (x), height 0.021u (y), depth 0.037u (z); 1 mesh (draw calls), 700 triangles; about 67 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #ff9999 90.9%, #ffcccc 5.4%, #ff99cc 3.7%
+Colours from the back: #ff9999 90.9%, #ffcccc 5.4%, #ff99cc 3.7%
+
+  PASS has something to see: 1 meshes
+  PASS length about 0.058u: 0.058u
+  PASS height about 0.019u: 0.021u
+  PASS depth about 0.037u: 0.037u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS its own place and turn are zero: a scene can set them safely
+  PASS draw calls at most 2: 1
+  PASS triangles at most 8000: 700
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 5.4%
+
+Pictures: .cache/object/soap-bar/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture)
+  FAIL reads as a bar of soap: asked "What is this object?" with the word hidden, the model said "a pink eraser" (A solid pink rectangular block with segmented raised sections on top looks like a pink eraser.); then "a pink eraser" (It is a smooth pink rounded rectangular bar with small raised tabs on top, like a pink eraser, with no sponge holes, chocolate segments, or dish tray.); wanted "a bar of soap" (look at plans/qwen/objects/out/soap-bar-r2-view1/probe-1.png: make the bar of soap unmistakable from the learner's seat: its outline, its size, what it does, then run probe again)
+  PASS ridges show on top: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/soap-bar-r2-view1/probe-2.png)
+  PASS front face is plain: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/soap-bar-r2-view1/probe-3.png)
+```
+picture question: ## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture) (view group 1)
