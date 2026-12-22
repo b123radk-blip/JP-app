@@ -1,23 +1,263 @@
 [
- { "goal": "the woman shows", "visible": "suitWoman", "min": 85 },
- { "goal": "the girl shows", "visible": "gal2", "min": 85 },
- { "goal": "the kanji stays clear", "visible": "kanji", "min": 95 },
- { "goal": "the first figure shows big", "big": "fig1", "min": 8 },
- { "goal": "the second figure shows big", "big": "fig2", "min": 8 },
- { "goal": "the third figure shows big", "big": "fig3", "min": 8 },
- { "goal": "the learner sees the first figure", "sees": "fig1", "min": 60 },
- { "goal": "the learner sees the second figure", "sees": "fig2", "min": 60 },
- { "goal": "the learner sees the third figure", "sees": "fig3", "min": 60 },
- { "goal": "the first figure rests on the ground", "rests": "fig1", "on": "ground" },
- { "goal": "the second figure rests on the ground", "rests": "fig2", "on": "ground" },
- { "goal": "the third figure rests on the ground", "rests": "fig3", "on": "ground" },
- { "goal": "nothing through the woman", "clear": "suitWoman" },
- { "goal": "nothing through the girl", "clear": "gal2" },
- { "goal": "the first arm rises", "turns": "fig1-arm", "min": 170, "t": [1.5, 1.9] },
- { "goal": "the second arm rises", "turns": "fig2-arm", "min": 170, "t": [2.5, 2.9] },
- { "goal": "the third arm rises", "turns": "fig3-arm", "min": 170, "t": [3.5, 3.9] },
- { "goal": "the woman watches the wave travel", "looks": "woman", "at": "fig1", "t": [1.5, 2.0], "max": 30 },
- { "goal": "the girl watches the woman", "looks": "girl", "at": "woman", "t": [5.3, 5.8], "max": 30 },
- { "goal": "the whole line waves together at the end", "probe": "What is happening in these pictures?", "choices": ["a line of people all waving", "a line of people marching", "a line of people sitting down", "one person waving at a crowd"], "answer": "a line of people all waving", "t": [5.0, 5.8, 6.6] },
- { "goal": "the wave travels from left to right", "probe": "What changes from the first picture to the last?", "choices": ["the waving spreads from the left figure to the right figure", "the figures walk from right to left", "the figures change colour", "the figures all sit down"], "answer": "the waving spreads from the left figure to the right figure", "t": [1.2, 3.2, 5.5] }
+ {
+  "goal": "the woman shows",
+  "visible": "suitWoman",
+  "min": 85
+ },
+ {
+  "goal": "the first man shows",
+  "visible": "guy2",
+  "min": 85
+ },
+ {
+  "goal": "the second woman shows",
+  "visible": "gal2",
+  "min": 85
+ },
+ {
+  "goal": "the second man shows",
+  "visible": "guy3",
+  "min": 85
+ },
+ {
+  "goal": "the girl shows",
+  "visible": "gal3",
+  "min": 85
+ },
+ {
+  "goal": "the kanji stays clear",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "the woman shows big",
+  "big": "suitWoman",
+  "min": 15,
+  "t": [
+   5.3,
+   6.8
+  ]
+ },
+ {
+  "goal": "the first man shows big",
+  "big": "guy2",
+  "min": 15,
+  "t": [
+   5.3,
+   6.8
+  ]
+ },
+ {
+  "goal": "the second woman shows big",
+  "big": "gal2",
+  "min": 15,
+  "t": [
+   5.3,
+   6.8
+  ]
+ },
+ {
+  "goal": "the second man shows big",
+  "big": "guy3",
+  "min": 15,
+  "t": [
+   5.3,
+   6.8
+  ]
+ },
+ {
+  "goal": "the girl shows big",
+  "big": "gal3",
+  "min": 15,
+  "t": [
+   5.3,
+   6.8
+  ]
+ },
+ {
+  "goal": "nothing through the woman",
+  "clear": "suitWoman"
+ },
+ {
+  "goal": "nothing through the first man",
+  "clear": "guy2"
+ },
+ {
+  "goal": "nothing through the second woman",
+  "clear": "gal2"
+ },
+ {
+  "goal": "nothing through the second man",
+  "clear": "guy3"
+ },
+ {
+  "goal": "nothing through the girl",
+  "clear": "gal3"
+ },
+ {
+  "goal": "the woman's right hand is up",
+  "offset": "suitWoman right hand",
+  "from": "suitWoman right shoulder",
+  "x": [
+   -0.05,
+   0.25
+  ],
+  "y": [
+   0.08,
+   0.35
+  ],
+  "z": [
+   -0.05,
+   0.35
+  ],
+  "t": [
+   1,
+   6.9
+  ]
+ },
+ {
+  "goal": "the first man's right hand is up",
+  "offset": "guy2 right hand",
+  "from": "guy2 right shoulder",
+  "x": [
+   -0.05,
+   0.25
+  ],
+  "y": [
+   0.08,
+   0.35
+  ],
+  "z": [
+   -0.05,
+   0.35
+  ],
+  "t": [
+   2,
+   6.9
+  ]
+ },
+ {
+  "goal": "the second woman's right hand is up",
+  "offset": "gal2 right hand",
+  "from": "gal2 right shoulder",
+  "x": [
+   -0.05,
+   0.25
+  ],
+  "y": [
+   0.08,
+   0.35
+  ],
+  "z": [
+   -0.05,
+   0.35
+  ],
+  "t": [
+   3,
+   6.9
+  ]
+ },
+ {
+  "goal": "the second man's right hand is up",
+  "offset": "guy3 right hand",
+  "from": "guy3 right shoulder",
+  "x": [
+   -0.05,
+   0.25
+  ],
+  "y": [
+   0.08,
+   0.35
+  ],
+  "z": [
+   -0.05,
+   0.35
+  ],
+  "t": [
+   4,
+   6.9
+  ]
+ },
+ {
+  "goal": "the girl's right hand is up",
+  "offset": "gal3 right hand",
+  "from": "gal3 right shoulder",
+  "x": [
+   -0.05,
+   0.25
+  ],
+  "y": [
+   0.08,
+   0.35
+  ],
+  "z": [
+   -0.05,
+   0.35
+  ],
+  "t": [
+   5,
+   6.9
+  ]
+ },
+ {
+  "goal": "the second woman watches the next person",
+  "looks": "woman2",
+  "at": "man2",
+  "t": [
+   3.5,
+   4
+  ],
+  "max": 30
+ },
+ {
+  "goal": "the girl watches the first woman",
+  "looks": "girl",
+  "at": "woman",
+  "t": [
+   5.8,
+   6.5
+  ],
+  "max": 30
+ },
+ {
+  "goal": "the learner sees the first woman's eyes",
+  "sees": "suitWoman eyes",
+  "min": 60,
+  "t": [
+   5.3,
+   6.5
+  ]
+ },
+ {
+  "goal": "the whole line waves together at the end",
+  "probe": "What is happening in these pictures?",
+  "choices": [
+   "a line of people all waving",
+   "a line of people marching",
+   "a line of people sitting down",
+   "one person waving at a crowd"
+  ],
+  "answer": "a line of people all waving",
+  "t": [
+   5,
+   5.8,
+   6.6
+  ]
+ },
+ {
+  "goal": "the wave travels from left to right",
+  "probe": "What changes from the first picture to the last?",
+  "choices": [
+   "the waving spreads from the left person to the right person",
+   "the people walk from right to left",
+   "the people change clothes",
+   "the people all sit down"
+  ],
+  "answer": "the waving spreads from the left person to the right person",
+  "t": [
+   1.2,
+   3.2,
+   5.5
+  ]
+ }
 ]

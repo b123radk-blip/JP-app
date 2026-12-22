@@ -1,17 +1,19 @@
-# NOT DONE (written by qwen-watch)
+# 212 plan みんな (w1202150) — round 2
 
-pi ended (0) after 11.2 min without a report. Last lines of its output:
+**Idea in one sentence:** five real people stand in one line facing the learner, and a wave travels down the
+line — each next person raises an arm in turn until all five are waving together.
 
-```
-Done. Card 212 (みんな, `w1202150`) is planned and committed as `0b0af760` (not pushed), in `plans/qwen/qplans/212-everyone/`: `plan.md`, `goals.json`, `layout.json`, `objects.json`.
+**Why a child gets it:** the previous version (three abstract figures with separate arm cylinders) read in the
+rough scene as rods popping up out of a box — a magic trick. The figures, rods and box are gone. What is left
+is only real people with real arms, in one row, copying each other left to right; the last seconds, held to
+7.0 s, show the whole line waving at once, which is "everyone" and nothing else. A fresh model given only the
+rough scene now reads it (first guess: "people").
 
-**The scene (winner idea 1, preserved):** a line left to right — woman, three coloured figures (red, blue, green), girl — arms rising one by one (1.5, 2.5, 3.5 s) until the whole line waves together at the payoff (5.2 s). The three figures are now a reusable `row-figure` object (`objects.json`: 0.27 × 0.81 u, origin at bottom middle, shoulder point at x +0.11 / y 0.58, `opts.colour` 0/1/2), each with a separate animated arm cylinder.
+**What could still look unnatural:** the raised hands are `handTo` reaches at shoulder height, so the wave is
+read from the arms going up in sequence more than from a side-to-side sway (the plan adds a small ±0.035u sway
+while a hand is up); the first four people also glance sideways at the next person, which a head turn only
+partly achieves — only the two looks that measured within 30° (woman2, girl) carry `looks` goals.
 
-**What the checks forced:**
-- People and figures share one depth plane → idle arms clip the figures. Staggered in depth instead: people at z 0.3, figures at z 0.5 (figures in front, so the girl isn't hidden behind fig3 from the seat, and the woman can actually turn her head to fig1).
-- The `looks` goal measures toward the figure's box centre (y 0.40), not its head — aiming at the head left her face 47° off; aiming at (0.46, 0.45, 0.5) leaves her 6° off.
-- Her raised elbow swings into fig1's box when she looks; the final fix was nudge moving the woman to x 0.078.
-
-**Final state:** `plan_check` 27/27 PASS (2 are BUILD-only picture questions for once built), no faults, no TOO FAR reaches, no snaps. `plan_lint`: 0 errors, 5 warnings — all the documented `flies` box-overlap notes (0.27 u placeholder box vs 0.18 u real body).
-
-```
+**Last plan-check:** Goals the layout can check: 32 of 32 PASS (2 more only once built: the two probe picture
+questions), no TOO FAR reaches, no snaps, no measured faults over the whole loop. plan-lint: 0 errors,
+0 warnings. `objects.json` is `[]` — the meaning rests on people, not props.
