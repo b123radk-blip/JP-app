@@ -1,10 +1,10 @@
 // How far a healthy adult hand can bend, in degrees. Nothing the realistic hand does goes past these.
-// Fingers: means of seven studies (PMC4372184, table 3); knuckle backward: PMC6436119; wrist and thumb: eatonhand.com
+// Fingers: means of seven studies (PMC4372184, table 3); knuckle: 90 (PMC9218764), backward PMC6436119; wrist and thumb: eatonhand.com
 // (clf218). Tip joint: it follows the middle one (about 2/3 of it, the usual rule in hand animation) with some play.
 // The thumb's base (opposition, adduction) turns about two axes at once: no published number fits it, see BASE.
 const D = Math.PI / 180;
 export const HAND_LIMITS = {
-  knuckle: [-25, 87], middle: [0, 107], tip: [0, 70], tipPlay: 20, thumbKnuckle: [-10, 55], thumbTip: [-15, 80],
+  knuckle: [-25, 90], middle: [0, 107], tip: [0, 70], tipPlay: 20, thumbKnuckle: [-10, 55], thumbTip: [-15, 80],
   wrist: { palmward: 75, back: 70, thumbward: 20, littleward: 35 },
 };
 const BASE = [[-0.4, 1.7], [-0.9, 0.9]];                        // radians, judged by eye on hand-lineup
