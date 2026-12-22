@@ -1,0 +1,4 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.6 min
+
+Done. `face-ball` is a single `G.sphere` (0.35u radius, centred at y = 0.35u) in flat `#ffcf3d` — 1 draw call, 0.7 × 0.7 × 0.689u, resting on y = 0. All geometry checks PASS; the only FAIL is the generic "3+ colours" rule, which the brief explicitly overrides (one flat colour, 0 marks). Views confirmed a clean, unbroken round yellow outline from all five angles. No option state was defined in the task, so only the plain state was verified. Report written to `plans/qwen/done/218b-face-build-obj-face-ball.md` and committed (not pushed).
