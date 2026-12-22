@@ -1,14 +1,18 @@
-// gold-ring: one plain polished gold torus band, outer diameter 0.01u, band thickness / depth 0.004u,
+// gold-ring: one plain polished gold band, outer diameter 0.01u, depth 0.004u,
 // in the x-y plane (round face toward +z), centred on the origin. No gems, no decorations.
-// The single band is built as eight 45-degree arcs in tints of the same gold, stepping light -> base ->
-// dark -> mid around the circle, so the polished metal reads with light and shade in the flat colour
-// check instead of one flat bucket; still one plain gold colour family all round.
+// The cross-section is elliptical: thin across the band (0.0024u) but full 0.004u deep,
+// so the hole is over half the diameter -- a finger ring, not a fat donut or bangle.
+// Eight 45-degree arcs in a smooth light -> dark -> light gold gradient, so the polished
+// metal reads with light and shade in the flat colour check instead of one flat bucket;
+// still one plain gold colour family all round, even thickness all round the circle.
 import * as THREE from 'three';
 import { solidProp } from '../kit-rig.js';
 
 export default function build(u, opts = {}) {
-  const arc = new THREE.TorusGeometry(0.003 * u, 0.002 * u, 10, 8, Math.PI / 4);
-  const tints = [0xf3d878, 0xe6c95e, 0xd4af37, 0xc19f2f, 0x8f6f1c, 0x9c7d22, 0xdcc23a, 0xecd27a];
-  const parts = tints.map((c, k) => [arc.clone().rotateZ(k * Math.PI / 4), c]);
+  // Base torus R 0.0063333u, tube 0.002u, squashed 0.6 in x/y: outer radius 0.005u,
+  // inner radius 0.0026u, z half-depth 0.002u.
+  const arc = new THREE.TorusGeometry(0.0063333 * u, 0.002 * u, 12, 8, Math.PI / 4);
+  const tints = [0xeed26a, 0xe2c45f, 0xc4a344, 0xa68229, 0x9a741d, 0xa68229, 0xc4a344, 0xe2c45f];
+  const parts = tints.map((c, k) => [arc.clone().rotateZ(k * Math.PI / 4).scale(0.6, 0.6, 1), c]);
   return solidProp(parts, 0.25, { roughness: 0.2, metalness: 0.85 });
 }
