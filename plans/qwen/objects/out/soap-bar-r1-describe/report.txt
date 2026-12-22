@@ -1,0 +1,9 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "low wide flat pink box")
+  seen: main body: wide shallow rounded-corner rectangular pink form, centre
+  seen: top surface: flat pale-pink top with three raised short rectangular pale-pink bars / tabs running across it
+  seen: base: thin darker-pink flat rectangular plate underneath, slightly wider than the body
+  seen: side face: tall plain unadorned pale-pink chamfered rectangle, no fittings
+  odd: three raised top bars look like loose tabs or unfinished blocks, not a lid or handle
+  odd: completely blank side with no opening, latch or handle
+  odd: looks like a sealed cushion-shaped box with nothing to open or grip
+  FAIL has what a real one doesn't: thin darker-pink flat plate underneath, slightly wider than the body
