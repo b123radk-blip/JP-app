@@ -1,0 +1,10 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "thin white disc with a black pupil-like sphere")
+  seen: large thin white oval disc: flat, off-white, centred; side view shows it as a very thin vertical ellipse
+  seen: black circular disc / hemisphere: glossy black, centred on front of the white disc, protruding behind it in side view
+  seen: tiny pale-blue ball: small sphere on the upper-left edge of the black part
+  seen: brown/orange-brown background: uniform field behind all views
+  odd: white part is a thin flat disc, not a round eyeball
+  odd: black part sticks out behind the white disc instead of lying flat on it
+  odd: back is plain white with no pupil or marking
+  odd: blue highlight looks like a separate bead stuck on the black part
+  FAIL has what a real one doesn't: tiny pale-blue ball on the upper-left edge of the black part
