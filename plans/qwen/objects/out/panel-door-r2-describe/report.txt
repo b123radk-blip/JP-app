@@ -1,0 +1,9 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a flat brown four-panel door slab floating in darkness")
+  seen: main slab: tall thin rectangle, medium tan-brown, fills most of each view
+  seen: four front insets: two-by-two rectangular recessed panels, upper pair lighter tan and lower pair darker brown, with thin light borders
+  seen: three hinges: small dark grey-black rectangular blocks along the left front edge, spaced vertically
+  seen: tiny knob dot: one small pale yellow-gold dot on the front face near the right edge, about midway down
+  seen: plain back: smooth unadorned tan-brown rectangle, no panels or knob
+  odd: no door frame, wall, floor, or surroundings — the slab floats alone in dark empty space
+  odd: the front has a tiny dot instead of a proper knob or handle
+  odd: the back is completely plain, with no panels, knob, or visible hinges
