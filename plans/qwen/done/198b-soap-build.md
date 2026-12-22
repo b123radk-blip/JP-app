@@ -1,0 +1,63 @@
+# Report: 198b-soap-build (石鹸 w1382590, scene q-soap)
+
+Built the scene exactly as planned: a TEEN gal2 holds the library pink soap bar in her left palm at hip height
+(`OBJECTS['soap'](u * 1.054)`, never redrawn, 1 dc) and scrubs its top with her right hand, four strokes 1.0-3.4;
+the white lather mound (one `many()` pool, 1 dc) swells over the bar 3.8-4.4; a 0.05u bubble (`flies`) breaks off the
+crown 4.4, drifts up-left to (0.318, 0.66, 0.34) by 5.5 and shrinks to nothing by 5.6; she flinches at the pop
+(5.5-5.9, head lifts 0.19 rad with it, back to 0 by 6.3), settles 6.1-7.5, and the loop closes at 8.0.
+
+## Checks (all after the last code change)
+
+| Check | Result |
+|---|---|
+| `node --check src/effects/vignettes/q-soap.js` | OK |
+| `npm test` | 105 pass / 0 fail; content check 855 cards ok; recipe check ok, 0 pairs >= 0.72 |
+| `check-piece-costs.mjs vignette "^q-soap$"` | 0 mismatches after the catalog fix below (built 13 dc) |
+| `check_goals` (loop 8, `plans/qwen/qplans/198-soap/goals.json`) | **21 of 21 PASS**; snaps none |
+| `motion` (loop 8) | snaps **none**; timeline held against the plan's beats (below) |
+| `plan_check` (layout `plans/qwen/goals/198b-soap-build.layout.json`) | **22 of 22 PASS** (2 probes BUILD until the watcher asks), no snaps, no reach TOO FAR; only fault is the girl's visible share (documented) |
+| `orbit` / `inspect` renders | `plans/qwen/renders/198b-soap-build/`: one fault tile = the girl's 79% visible share (goal 78); held close-ups show the bar against the palm, not inside the fist |
+| `seat` (t 0.5, 1.5, 4.4, 5.2, 6.5) | soap 100% in picture; left hand 0.005-0.014u from the bar (touching) all loop; right hand touching 1.6-3.3; mound on top of the bar; bubble 98-100% visible 4.4-5.4 |
+
+Motion beats vs the plan (±0.2 s): reach starts t+1 and the hand is on the top at 1.6; strokes 1.6-2.2 / 2.2-2.8 /
+2.8-3.4 measure 0.14-0.15u each; the drop ends t+3.87 (plan 3.8); the flinch is exactly 5.5-5.9, 0.23u up; the settle
+runs 6.2-8 including the release to the clip pose; the look at the lather 4.3-6.8; the bar itself is still all loop.
+
+## Numbers changed from the plan, and why (README step 5)
+
+1. **Girl at z 0.107, not the plan table's 0.147.** At 0.147 the release blend (7.5-8.0) pulled 64 skin points of her
+   forearm and fist through the bar at t+7.5. 0.04u deeper clears it; she still shows 79% worst (goal 78) and the kanji
+   stays 100%.
+2. **Left grip on the bar's +x side face** (`HOLD = [0.6, 0.38, 0.17]`, palm toward (-1,0,0)), not the bar's middle:
+   the bar is 0.25u long, so its middle is no place for a fist; hold-a-prop wants the thing against the palm, never
+   inside it. The seat confirms 0.005-0.014u skin-to-surface all loop.
+3. **Two waypoints on the right hand.** The plan's straight lines REST->A and B->REST cut the bar's corners: the fist
+   sat inside the mesh at t+1.5 and the forearm at t+2-3.5. `UP = [0.4, 0.56, 0.1]` (lift 1.0-1.35, then onto A by
+   1.6) routes over the top-left edge, `WP = [0.48, 0.54, 0.07]` (3.4-3.56, then down to REST by 3.86) over the back
+   edge. Beats still land at the plan's times.
+4. **Elbow pole `{ out: 0.6, down: -0.4 }`** on `handTo`: the default elbow-down swung the forearm across the bar's
+   top during the strokes (LowerArmR inside the mesh t+2-3.5); folded up and out it stays above the top face.
+5. **`many()` offsets are world units.** Every other vignette multiplies by `u`; the first mound was 3.4x too big.
+   Rebuilt as centre bubble + two even rings + top knob with offsets chosen so the pool's box stays centred on the
+   mesh point (the `offset` goal), and `pop()` scales the whole mesh.
+6. **Catalog cost `pdc('gal2') + 3`**, not the plan's ~12 estimate: built is gal2 6 + soap object 1 + mound 1 +
+   bubble 1 = 9 vignette dc (13 with the glyph and backdrop); the cost check is the arbiter and now reports 0.
+
+## Faults and relaxations (as the plan documents)
+
+- The whole-loop scan prints the girl at 79-84% visible as a fault because it flags anyone under 85; the goal is 78
+  and the plan explains why 85 is out of reach for a picture-book bar held across her front. Her head and both hands
+  always show.
+- The lather covers ~8% of the soap from the seat during the payoff (7 of 77 rays) — that is the lather on the bar.
+- Her face turns to the lather 4.4-6.8 (the `looks` window): 37-48% of face rays hit by her own arm/hair at the
+  flinch; no goal asks for the face, and the look is the story.
+- The two picture probes and the object probes stay BUILD on `plan_check` until the watcher runs them;
+  `plans/qwen/objects/198b-soap-build-obj-soap.probe.json` defines the object's probes. The object-task report
+  `.md` never appeared in `plans/qwen/objects/`, but `OBJECTS['soap']` is in the library, renders (band visible in
+  the held close-ups), costs 1 dc and passes the seat and fault checks.
+
+## What the user must check in the headset
+
+- The left fist against the bar's side face: palm on the bar, nothing inside the fist.
+- The flinch reads as a startle at the pop, not a wave, and the bubble is big enough to notice at seat distance.
+- Nothing here has been tested in a headset from this session.
