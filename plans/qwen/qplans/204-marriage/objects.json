@@ -1,0 +1,13 @@
+[
+  {"name": "gold-ring", "library": false, "role": "the ring he offers and she wears on her raised hand",
+   "what": "a plain gold ring: one thin gold circle band standing upright, its round face toward +z, the circle centred on the origin",
+   "real": [0.019, 0.019, 0.008], "size": [0.01, 0.01, 0.004], "budget": 1, "yaw": 0, "opts": null,
+   "scaleWhy": "the ring is the whole story: shown 22x like a picture-book ring so a child can see it on her finger",
+   "tell": "a plain gold circle band standing upright, seen as a round gold circle from the front",
+   "mustHave": ["one gold torus band forming a round circle, outer diameter 0.01u at scale 1, band thickness 0.004u at scale 1", "the band flat in the x-y plane, its round face toward +z, depth 0.004u at scale 1", "a plain polished gold colour 0xd4af37 all round the band, with 0 gems and 0 decorations"],
+   "details": ["the band has even thickness all round the circle"],
+   "probes": [
+     {"goal": "reads as a ring", "probe": "What is this object?", "choices": ["a ring", "a bracelet", "a coin", "a necklace", "a hoop earring"], "answer": "a ring"},
+     {"goal": "gold circle band shows", "probe": "Is it a plain gold circle band standing upright?", "choices": ["yes", "no"], "answer": "yes", "kind": "tell"}
+   ]}
+]

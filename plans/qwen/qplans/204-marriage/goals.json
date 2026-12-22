@@ -1,0 +1,186 @@
+[
+ {
+  "goal": "the learner sees the man",
+  "visible": "suitMan",
+  "min": 85
+ },
+ {
+  "goal": "the learner sees the woman",
+  "visible": "suitWoman",
+  "min": 85
+ },
+ {
+  "goal": "the learner sees the kanji",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "the ring shows big at the offer",
+  "big": "ring",
+  "min": 8,
+  "t": [
+   2.2,
+   3.4
+  ]
+ },
+ {
+  "goal": "the ring shows big raised",
+  "big": "ring",
+  "min": 8,
+  "t": [
+   5,
+   7.1
+  ]
+ },
+ {
+  "goal": "the learner sees the ring",
+  "sees": "ring",
+  "min": 60,
+  "t": [
+   2.2,
+   3.4
+  ]
+ },
+ {
+  "goal": "the learner sees the raised ring",
+  "sees": "ring",
+  "min": 60,
+  "t": [
+   5,
+   7.1
+  ]
+ },
+ {
+  "goal": "the man's right hand holds the ring at the offer",
+  "touches": "ring",
+  "by": "suitMan right hand",
+  "within": 0.015,
+  "t": [
+   2,
+   3.4
+  ]
+ },
+ {
+  "goal": "the woman's left hand takes the ring",
+  "touches": "ring",
+  "by": "suitWoman left hand",
+  "within": 0.015,
+  "t": [
+   3.4,
+   4.4
+  ]
+ },
+ {
+  "goal": "the woman's left hand raises the ring",
+  "touches": "ring",
+  "by": "suitWoman left hand",
+  "within": 0.015,
+  "t": [
+   5,
+   5.6
+  ]
+ },
+ {
+  "goal": "the ring goes from the man to the woman",
+  "moves": "ring",
+  "dir": "right",
+  "min": 0.15,
+  "t": [
+   1.2,
+   4.4
+  ]
+ },
+ {
+  "goal": "the ring waits still while it changes hands",
+  "still": "ring",
+  "max": 0.02,
+  "t": [
+   2.8,
+   3.4
+  ]
+ },
+ {
+  "goal": "their near hands meet",
+  "point": "suitWoman right hand",
+  "near": "suitMan left hand",
+  "within": 0.18,
+  "t": [
+   6.6,
+   7.1
+  ]
+ },
+ {
+  "goal": "the man looks at the woman",
+  "looks": "suitMan",
+  "at": "suitWoman",
+  "t": [
+   2,
+   2.6
+  ],
+  "max": 30
+ },
+ {
+  "goal": "the woman looks at the ring",
+  "looks": "suitWoman",
+  "at": "ring",
+  "t": [
+   2,
+   3.4
+  ],
+  "max": 30
+ },
+ {
+  "goal": "nothing passes through the man",
+  "clear": "suitMan"
+ },
+ {
+  "goal": "nothing passes through the woman",
+  "clear": "suitWoman"
+ },
+ {
+  "goal": "the man's eyes show",
+  "sees": "suitMan eyes",
+  "min": 35,
+  "t": [
+   0,
+   1.6
+  ]
+ },
+ {
+  "goal": "the woman's eyes show",
+  "sees": "suitWoman eyes",
+  "min": 35,
+  "t": [
+   0,
+   1.6
+  ]
+ },
+ {
+  "goal": "what the man holds out",
+  "probe": "What is the man holding out toward the woman?",
+  "choices": [
+   "a gold ring",
+   "a flower",
+   "a key",
+   "a coin"
+  ],
+  "answer": "a gold ring",
+  "t": 2.6
+ },
+ {
+  "goal": "the payoff strip",
+  "probe": "What changes from picture 1 to picture 3?",
+  "choices": [
+   "the woman raises a ring on her hand and they hold hands",
+   "the woman takes a flower and they walk away",
+   "the man sits down and the woman leaves",
+   "they shake hands and turn away"
+  ],
+  "answer": "the woman raises a ring on her hand and they hold hands",
+  "t": [
+   1.5,
+   4.4,
+   6.8
+  ]
+ }
+]
