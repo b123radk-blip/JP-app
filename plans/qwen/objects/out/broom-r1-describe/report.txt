@@ -1,0 +1,9 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a brown-handled yellow fan-shaped broom")
+  seen: long thick straight smooth brown cylindrical handle, angled diagonally upward in most views and vertical in the side view, with a flat top end
+  seen: small short bright-red block or collar joining the handle to the head
+  seen: flat yellow fan-shaped head below the red block, triangular from the front and rectangular from the side
+  seen: several thin darker-yellow raised pleats radiating from the red block across the yellow head
+  seen: mostly straight lower edge of the yellow head, ending in several small pointed tips when viewed from above
+  odd: the head looks flat and fan-like from the front but like a solid block from the side
+  odd: the lower edge changes from straight to several pointed spikes from above
+  odd: the red joining block looks like a separate knot or hinge instead of a smooth continuation of the handle
