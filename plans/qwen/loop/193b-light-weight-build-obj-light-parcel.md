@@ -1,0 +1,46 @@
+# Loop: 193b-light-weight-build-obj-light-parcel.md
+
+Model: glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low; repair rounds --thinking high.
+
+Started 2026-12-22T00:07:26.647Z at 38b1914.
+
+## Round 1: Qwen makes the light-parcel
+pi (glimmer-basalt-mix): 0 after 1.1 min.
+```
+## Object light-parcel: length 0.172u (x), height 0.158u (y), depth 0.142u (z); 2 meshes (draw calls), 692 triangles; about 71 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #ffffff 66.8%, #cc3333 31.1%, #ffcc99 1.8%, #996633 0.3%
+Colours from the back: #ffffff 67.3%, #cc3333 31.3%, #ffcc99 1.1%, #996633 0.2%
+
+  PASS has something to see: 2 meshes
+  PASS length about 0.16u: 0.172u
+  PASS height about 0.13u: 0.158u
+  PASS depth about 0.13u: 0.142u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS its own place and turn are zero: a scene can set them safely
+  PASS draw calls at most 3: 2
+  PASS triangles at most 8000: 692
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 31.1%
+
+Pictures: .cache/object/light-parcel/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 3 of 3 PASS (the word hidden; a model that sees only the picture)
+  PASS reads as a parcel: answered "a gift parcel" all 2 times, choices shuffled (plans/qwen/objects/out/light-parcel-r1-view1/probe-1.png)
+  PASS ribbon shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/light-parcel-r1-view1/probe-2.png)
+  PASS feather sticks out: answered "yes" 2 of 3 times (split, settled by a third), choices shuffled (plans/qwen/objects/out/light-parcel-r1-view1/probe-3.png)
+```
+picture question: ## Picture questions: 3 of 3 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Describe it: FAIL (a fresh model described the five views without the brief: "white gift box with a red cross ribbon")
+  seen: main body: large white cube/box with flat faces and sharp edges, filling most of each view
+  seen: ribbon: wide bright red flat bands wrapping horizontally around the middle and vertically over the front/top, forming a cross
+  seen: small gold shape: tiny pointed cone-like gold object peeking out from behind the top edge, thin gold line visible from the side
+  odd: no bow or knot on the ribbon
+  odd: small gold pointed shape poking out from behind the top of the box looks out of place
+  odd: ribbon has no visible loose ends or tails
+  FAIL has what a real one doesn't: small gold pointed shape peeking out from behind the top edge
+  FAIL missing: white feather sticking up out of the top of the box
+```
+Describe it: FAIL (a fresh model described the five views without the brief: "white gift box with a red cross ribbon")
