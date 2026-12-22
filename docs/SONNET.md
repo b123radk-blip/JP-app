@@ -38,3 +38,22 @@ give a general agent the page's text instead. It works the same but loads every 
 The four-tool agent of `.claude/agents` should drop most of the 80,000; that has not been measured yet.
 Blind guess of the finished scenes by Haiku: 静か "quiet" at once; 公園 "swing, slide, playground" (a place needs more than its two
 biggest things: bench, path or fountain in view).
+
+## Batch 1, the other eight (2026-12-22): 窓 箱 銀行 薬 元気 海 声 欲しい
+Haiku's guess of the finished scenes, one guesser each (a small sample: the same scene can get another answer next time):
+
+| word | guess | |
+|---|---|---|
+| 窓 箱 | window; box | first guess |
+| 薬 銀行 | pill, medicine; money, bank | second |
+| 声 | breath, air, voice, speak | third, after five versions |
+| 海 | wave, dolphin, boat, ocean | fourth; the breaker was lowered once, no change |
+| 元気 | happy, jumping | near, not named |
+| 欲しい | happy, excited | **not named**, three versions: "yellow, happy", "sad", "happy". Needs a new idea |
+
+- An idea guessed as text can still fail as a picture (欲しい scored 3 of 3 as text). Guess the picture before restyling it: the
+  first 声 was thrown out for its looks, then turned out to be the only version named.
+- What comes out of a mouth: gold tube = trumpet, thin lines = wind, orange = fire. Mint with the open throat in view works best.
+- A wistful face reads "sad", a hopeful one "happy": wanting has to show in something other than the face.
+- `scene-new.mjs 海` takes the kanji card when a kanji and a word are written alike, and would replace its scene: give the card id (`w1201190:q-sea-open`).
+- `scene-ideas.mjs score` only knows the card's own wording: "energetic" for 元気 (lively) counts as a miss. Read the guesses too.
