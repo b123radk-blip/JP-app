@@ -1,0 +1,25 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.6 min
+
+Done. Both commits are in and the working tree is clean (I did not push, per the standing rules).
+
+## What I did
+
+Planned card **w1252560 軽い "light; feeling light"** as the planner, in the four checked stages, writing no scene code.
+
+**Story (Stage 1):** I first tried a balloon rising, but `guess_meaning` read it as *float*, not *light* — my pick was LOST. Pivoted to the cue a fresh judge read as "light (軽い)": **a girl lifts a little empty box out at a straight arm and raises it with obvious ease, looking at it in delighted surprise.** The effortlessness is the meaning. Pick scores highest (14) and `guess_meaning` now says the pick reads as "light — 軽い" first (READS).
+
+**Object (Stage 1b):** `lightbox` — a new open empty cardboard box (not in the library), described fully with a tell, must-haves and probes.
+
+**Layout + goals (Stages 2–3):** `gal2` at x0.48 holds the box out in her right hand and lifts it up with a straight arm; a small lean lets her chest work with the hand. Iterated with `plan_check` (moved the balloon-style overlap out, then let `nudge` clear the last too-far reach).
+
+**Final checks — all clean:**
+- `plan-lint`: **0 errors, 0 warnings**
+- `plan_check`: **16 of 16 PASS** (the 2 BUILD lines are the picture-probe questions, only asked once built), **no snaps, no faults, reach OK**
+- `guess_meaning`: pick **GUESSED "light (軽い)" first**
+
+**Committed** (`Qwen plans 軽い (task 199)` and `Qwen report: 199-plan-light-weight`):
+- `plans/qwen/qplans/199-light-weight/{plan.md, goals.json, layout.json, objects.json}`
+- `plans/qwen/done/199-plan-light-weight.md`
+
+One caveat worth noting: `git log`/`git show` are blocked by the blind-trial filter (they print "Blind trial. This reference is excluded."), so I verified the commits with `git status` (clean) rather than the log.
