@@ -1,0 +1,13 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.7 min
+
+Done. Committed the object and the report (no push).
+
+**What I built** — `src/effects/pieces/objects/lightbox.js` (the only file I changed): one `solidProp`, 1 draw call, 312 triangles.
+- 0.127 × 0.106 × 0.127 u, origin at bottom middle, resting on y = 0.
+- Four upright light-brown walls (`#c89a63`, 0.009 thick) with no lid; a 0.011 base slab with the darker inside floor (`#8f6c3e`) on top, so the dark floor shows above the base; inside faces a shade darker (`#a8814e`).
+- Detail: lighter folded rim band (`#dcb980`) round the top edge of every wall, plus dark fold seams (`#7f5f33`, 0.007 wide) standing out at each vertical corner.
+
+**Checks** — `node --check` silent; `object-verify` (plain, the only state — the task has no `Opts`): all PASS, `VERIFY COMPLETE: geometry passed`, colours at the card view `#cc9966 79.4% / #cccc99 11% / #666633 9.6%`. One repair round: the first build showed only 2 colours (the darker inside never appears at a level camera), so I added the corner seams; at 0.012 wide they took 16.5% and read as posts, thinned to 0.007 → 9.6% with the outline unchanged. Opened all five views after the last edit.
+
+**Left open (in the report):** the brief's "walls 0.7 of the whole height" conflicts with the ±25% height check, so the walls run the full 0.106 u; and from the four level views the open mouth cannot be seen — only view 5 (from above) shows it — so the blind tell question at the card view alone may read "a box" rather than "an open, empty box". That would need a design change (lower front panel or a tip toward the viewer), which I did not make.
