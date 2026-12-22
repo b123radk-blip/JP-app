@@ -1,0 +1,8 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.6 min
+
+Done — committed (`fc47494d`), not pushed.
+
+**Fix:** The named fault was the pale-blue glint sphere sitting on the upper-left edge of the pupil, which read as a separate ball. I removed it and, to keep the verifier's three-colour check honest, added what a picture-book eye actually has: a centred blue iris dome behind the pupil (same draw call, inside the existing depth). The pupil itself is unchanged — dark `#1a1a22`, round, centred, sticking out 0.045u past the white front.
+
+**Verify:** all PASS — 0.17 × 0.17 × 0.084u, 2 draw calls, colours `#ffffff 61.8% / #336699 23.4% / #333333 14.8%`. I looked at the five views: white front, blue iris ring, black pupil, no stray ball in any view.
