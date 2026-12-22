@@ -1,0 +1,41 @@
+[
+ {
+  "goal": "reads as a parcel",
+  "probe": "What is this object?",
+  "choices": [
+   "a gift parcel",
+   "a lunch box",
+   "a brick",
+   "a book",
+   "a radio"
+  ],
+  "answer": "a gift parcel",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "ribbon shows",
+  "probe": "Can you see a red ribbon on a white box?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.85
+ },
+ {
+  "goal": "feather sticks out",
+  "probe": "Is there a feather sticking out of the top?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "detail",
+  "t": 0.85
+ }
+]
