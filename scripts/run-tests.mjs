@@ -16,7 +16,9 @@ const before = key();
 let last = null; try { last = JSON.parse(readFileSync(STAMP, 'utf8')).key; } catch {}
 const skip = !full && last === before;
 const files = [...walk('test'), ...(skip ? [] : walk('scripts/test'))].filter((f) => f.endsWith('.test.mjs'));
-const r = spawnSync(process.execPath, ['--test', ...files], { stdio: 'inherit', env: { ...process.env, ...(full ? { TEST_FULL: '1' } : {}) } });
+// (the tests check the plain time limits, not the ones an agent runs under when several share the PC)
+const { QWEN_SLOW, JP_CPUS, ...env } = process.env;
+const r = spawnSync(process.execPath, ['--test', ...files], { stdio: 'inherit', env: { ...env, ...(full ? { TEST_FULL: '1' } : {}) } });
 if (r.status !== 0) process.exit(r.status ?? 1);
 if (skip) console.log('watcher and checker tests: unchanged since they last passed, not run again (npm run test:full runs them)');
 else { mkdirSync('.cache', { recursive: true }); writeFileSync(STAMP, JSON.stringify({ key: before })); }
