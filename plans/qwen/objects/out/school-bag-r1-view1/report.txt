@@ -1,0 +1,4 @@
+## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture)
+
+  FAIL reads as a school bag: asked "What is this?" with the word hidden, the model said "a lunch box" (It is a solid blue rectangular container with a darker top lid and front panel, with no wheels or book-like pages visible.); then "a lunch box" (A blue rectangular box with a dark lid and a lighter panel on its front rotates through three views, with no wheels, straps, or pages visible.); wanted "a school bag" (look at plans/qwen/objects/out/school-bag-r1-view1/probe-1.png: make the school bag unmistakable from the learner's seat: its outline, its size, what it does, then run probe again)
+  PASS flap shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/school-bag-r1-view1/probe-2.png)
