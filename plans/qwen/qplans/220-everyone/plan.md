@@ -2,15 +2,15 @@
 
 ## Ideas
 
-1. **A crowd waves one after another.** Six people of different ages stand in a wide arc
-   across the front, facing the learner, arms down. One by one, from left to right, each
-   raises a right hand and starts waving. By the end all six are waving at once.
-2. A row of people all doing the same small thing (clapping, bowing) in turn.
-3. A single person pointing at the learner and calling "everyone!" — one figure, not a crowd.
+1. A crowd waves one after another: six people of different ages stand in a wide arc across the front, facing the learner, arms down; one by one, left to right, each raises a right hand and starts waving, until all six wave at once. Scores: instant 3, story 2, life 3, new 2, sense 3 = 13
+2. A row of people all doing the same small thing (clapping, bowing) in turn. Scores: instant 2, story 2, life 2, new 1, sense 2 = 9
+3. [no person] Six balloons of different sizes rise one after another, bobbing in a row — a crowd made of balloons. Scores: instant 2, story 1, life 1, new 2, sense 1 = 7
 
 **Pick: idea 1.** It is the only one that *shows* "everyone" as a crowd, and the
 left-to-right ripple makes the "all of them" read even before the end. A fresh model
 guessed the rough scene as "everyone" (after "family").
+
+Payoff: 5.4 s: the sixth person's hand comes up — all six are waving at the learner at once.
 
 ## Staging (what the layout measures)
 
@@ -30,7 +30,7 @@ each is nameable in goals:
 Wave hands sit beside each head, just above shoulder height, behind the face plane —
 arm lengths are short (kids 0.16u, teens 0.23u, adults 0.28–0.30u), so a hand above the
 head is unreachable; beside the head still reads as a wave from the seat. Elbow pole
-`a.local(-0.16 * u, -0.03 * u, 0.03 * u)` (out to the side, not across the face).
+`a.local(-0.16, -0.03, 0.03)` (person-height units; out to the side, not across the face).
 No props: the people *are* the meaning (`objects.json` is `[]`).
 
 ## Beats (loop 8 s, ramp 0.4)
@@ -66,7 +66,7 @@ the learner (never a moving hand), `lookK: inOut(v, 0.4, 0.4, 7.6, 0.4)`;
 `group.position.copy(L(...at))` and `group.rotation.y = 0`; then the right hand:
 `a.handTo('R', W(lerp between the two x values by sin(2 * Math.PI * (v - start) / 1.1), y, z),
 inOut(v, start, 0.4, 7.0, 0.4))` with elbow pole
-`a.local(-0.16 * u, -0.03 * u, 0.03 * u)`. No other hand, turn or prop anywhere.
+`a.local(-0.16, -0.03, 0.03)` (person-height units, as the layout measures). No other hand, turn or prop anywhere.
 The left hand never moves: leave it to the Idle clip. Do not use `wave()`: it swings
 about the head on its own phase and would not match the checked layout's heights.
 
