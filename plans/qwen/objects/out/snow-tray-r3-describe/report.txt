@@ -1,0 +1,12 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "long flat brown rectangular tray/frame")
+  seen: dark brown rectangular outer rim: long, flat, horizontal frame, centre of each panel
+  seen: light tan/cream recessed top panel: flat rectangle inside the rim, clearest from above
+  seen: thin dark vertical dividers: inside the front face, dividing light panel into about five rectangular sections
+  seen: darker brown lower base/lip: thin protruding strip along full bottom edge
+  seen: lighter tan inner top lining: thin edge around the rim, visible in three-quarter and above views
+  odd: empty hollow interior with no contents, handle, legs, lid or feet
+  odd: front divisions look like separate compartments but merge into one flat surface from above
+  odd: lower base protrudes like a thin shelf under the main rim
+  FAIL has what a real one doesn't: thin dark vertical dividers dividing the front into about five compartments
+  FAIL has what a real one doesn't: protruding lower base/lip like a thin shelf under the main rim
+  FAIL missing: four low upright walls around the bottom
