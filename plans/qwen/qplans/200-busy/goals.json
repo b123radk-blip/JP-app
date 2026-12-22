@@ -1,0 +1,150 @@
+[
+ {
+  "goal": "her right hand is on the phone all loop",
+  "touches": "phone",
+  "by": "gal2 right hand",
+  "within": 0.015,
+  "t": [
+   0.5,
+   6.5
+  ]
+ },
+ {
+  "goal": "her left hand is on the bundle of letters all loop",
+  "touches": "letters",
+  "by": "gal2 left hand",
+  "within": 0.015,
+  "t": [
+   0.5,
+   6.5
+  ]
+ },
+ {
+  "goal": "the bundle of letters shows big",
+  "big": "letters",
+  "min": 8
+ },
+ {
+  "goal": "the bundle of letters is seen",
+  "sees": "letters",
+  "min": 60
+ },
+ {
+  "goal": "the bundle's top face shows",
+  "faces": "letters",
+  "min": 20
+ },
+ {
+  "goal": "she glances down at the tower",
+  "looks": "gal2",
+  "at": "pile",
+  "t": [
+   4.1,
+   4.7
+  ],
+  "max": 60
+ },
+ {
+  "goal": "the first letter falls onto the pile",
+  "moves": "mail1",
+  "min": 0.5,
+  "dir": "down",
+  "t": [
+   1.0,
+   1.6
+  ]
+ },
+ {
+  "goal": "the second letter falls onto the pile",
+  "moves": "mail2",
+  "min": 0.5,
+  "dir": "down",
+  "t": [
+   1.65,
+   2.3
+  ]
+ },
+ {
+  "goal": "the last letter falls onto the pile",
+  "moves": "mail3",
+  "min": 0.5,
+  "dir": "down",
+  "t": [
+   2.3,
+   2.95
+  ]
+ },
+ {
+  "goal": "the pile stays put after the last letter",
+  "still": "pile",
+  "t": [
+   4.75,
+   5.0
+  ]
+ },
+ {
+  "goal": "the bundle never leaves her arm",
+  "still": "letters",
+  "t": [
+   0.5,
+   6.5
+  ]
+ },
+ {
+  "goal": "nothing passes through her",
+  "clear": "gal2"
+ },
+ {
+  "goal": "the learner sees the woman",
+  "visible": "gal2",
+  "min": 75
+ },
+ {
+  "goal": "the learner sees the kanji",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "the learner sees the letters",
+  "visible": "letters",
+  "min": 60
+ },
+ {
+  "goal": "what she holds reads as letters",
+  "probe": "What is she holding against her chest?",
+  "choices": [
+   "a bundle of letters",
+   "a bar of soap",
+   "a loaf of bread",
+   "a folded map"
+  ],
+  "answer": "a bundle of letters",
+  "t": 2
+ },
+ {
+  "goal": "the tower of letters grows",
+  "probe": "What changes from picture 1 to picture 3?",
+  "choices": [
+   "a pile of letters grows at her feet",
+   "she sits down",
+   "her letters vanish",
+   "she drops the bundle"
+  ],
+  "answer": "a pile of letters grows at her feet",
+  "t": [
+   0.5,
+   3.0,
+   4.3
+  ]
+ },
+ {
+  "goal": "the letters keep coming after the tower",
+  "moves": "mail6",
+  "min": 0.5,
+  "dir": "down",
+  "t": [
+   5.1,
+   5.5
+  ]
+ }
+]

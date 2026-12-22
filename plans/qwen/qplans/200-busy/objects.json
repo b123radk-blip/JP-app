@@ -1,0 +1,61 @@
+[
+ {
+  "name": "letters",
+  "library": false,
+  "role": "the bundle of paper her arm is full of",
+  "what": "a thick stack of flat paper sheets seen three-quarter from the front: the sheets lie horizontal, length along x, the stack's top face up (+y), its front edge toward +z",
+  "real": [
+   0.3,
+   0.09,
+   0.21
+  ],
+  "size": [
+   0.159,
+   0.048,
+   0.111
+  ],
+  "budget": 2,
+  "yaw": 0,
+  "tell": "the stack's front edge: five thin white paper lines with a red band round the middle of the stack",
+  "mustHave": [
+   "five cream blocks stacked flat one on another, each a slab 0.28 by 0.19 of the bundle's footprint, the stack 0.09 high",
+   "the stack's front edge showing five thin grey lines 0.002 apart where the paper edges are",
+   "a red band 0.02 wide wrapped round the stack, crossing its top face and its front edge",
+   "the top slab turned 8 degrees about the vertical axis against the slab under it"
+  ],
+  "details": [
+   "the red band's straight edge across the top slab",
+   "the small step where the top slab overhangs the slab under it"
+  ],
+  "probes": [
+   {
+    "goal": "reads as a bundle of paper",
+    "probe": "What is this object?",
+    "choices": [
+     "a bundle of paper",
+     "a bar of soap",
+     "a bar of chocolate",
+     "a folded map",
+     "a brick"
+    ],
+    "answer": "a bundle of paper"
+   },
+   {
+    "goal": "the band shows",
+    "probe": "Can you see a red band wrapped round the stack?",
+    "choices": [
+     "yes",
+     "no"
+    ],
+    "answer": "yes",
+    "kind": "tell"
+   }
+  ]
+ },
+ {
+  "name": "phone",
+  "library": true,
+  "role": "the call she cannot put down",
+  "setting": true
+ }
+]
