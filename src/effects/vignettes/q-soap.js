@@ -17,6 +17,7 @@ const N = 14;                                                  // lather bubbles
 const A = [0.316, 0.487, 0.212], B = [0.501, 0.487, 0.212];    // the two ends of a scrub stroke across the bar's top
 const REST = [0.438, 0.36, 0.04], FLINCH = [0.363, 0.6, 0.12]; // the right hand's rest and its startle point
 const WP = [0.48, 0.54, 0.07], UP = [0.4, 0.56, 0.1];           // the drop's waypoint over the bar's back edge, and the reach's lift over its top-left edge (straight lines cut the corner)
+const FC = [0.37, 0.5, 0.04];                                   // the flinch's waypoint in front of the bar (z under its front face 0.125), so the fist clears its corner on the way up
 const FLY0 = [0.358, 0.545, 0.22], FLY1 = [0.318, 0.66, 0.34]; // the bubble: the mound's crown, up-left and toward the learner
 const HOLD = [0.6, 0.38, 0.17];                              // the left palm against the bar's +x side face (the bar is 0.25u long: its middle is no place for a fist)
 
@@ -44,7 +45,7 @@ function soapScene(ctx, spec, stage) {
     group,
     step(t) {
       const A_ = acts(ctx, t, loop), pre = A_.u < 0, v = pre ? 0 : A_.v;   // nothing moves while the strokes draw
-      const T = timeline(v, { lift: [1.0, 0.35], s1: [1.35, 0.25], s2: [1.6, 0.6], s3: [2.2, 0.6], s4: [2.8, 0.6], away: [3.4, 0.16], down: [3.56, 0.3], up: [5.5, 0.4], back: [6.1, 1.4], reach: [1.0, 0.4], release: [7.5, 0.5] });
+      const T = timeline(v, { lift: [1.0, 0.35], s1: [1.35, 0.25], s2: [1.6, 0.6], s3: [2.2, 0.6], s4: [2.8, 0.6], away: [3.4, 0.16], down: [3.56, 0.3], up1: [5.5, 0.25], up2: [5.75, 0.15], back: [6.1, 1.4], reach: [1.0, 0.4], release: [7.5, 0.5] });
       who.pose('Idle', t);
       who.group.position.copy(L(0.6, 0, 0.107)); who.group.rotation.y = 0;   // facing the learner
       const look = W(0.458, 0.385, 0.17);                      // world point: the group is placed by the app, not here
@@ -55,7 +56,7 @@ function soapScene(ctx, spec, stage) {
       soap.position.copy(L(0.458, 0.3, 0.17));                 // the bar does not move this loop: one place, hip height
       // the right hand: onto the bar's top, four strokes across it, down to rest, up at the pop, down again
       hand.set(REST[0], REST[1], REST[2]);
-      to(UP, T.lift); to(A, T.s1); to(B, T.s2); to(A, T.s3); to(B, T.s4); to(WP, T.away); to(REST, T.down); to(FLINCH, T.up); to(REST, T.back);
+      to(UP, T.lift); to(A, T.s1); to(B, T.s2); to(A, T.s3); to(B, T.s4); to(WP, T.away); to(REST, T.down); to(FC, T.up1); to(FLINCH, T.up2); to(REST, T.back);
       who.handTo('R', W(hand.x, hand.y, hand.z), T.reach * (1 - T.release), { out: 0.6, down: -0.4 });   // the elbow folds up and out: the forearm stays above the bar's top
       // the lather: swells over the bar (3.8-4.4), shrinks away (6.6-7.0); hidden outside [3.8, 7.0]
       pop(foam, between(v, 3.8, 4.4) * (1 - between(v, 6.6, 7.0)), ...L(0.411, 0.44, 0.212).toArray());
