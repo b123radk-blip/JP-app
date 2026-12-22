@@ -1,0 +1,18 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 19.7 min
+
+Done. Both commits are in on `claude/project-thread-qtx77d`, working tree clean, nothing pushed.
+
+**What was built** — `src/effects/vignettes/q-light-weight.js`: a girl at x 0.52 bounces on her toes (whole body −0.02/+0.02u, feet never off the floor) while the 1.5× empty carton rests at her side in her right hand; at each of the four bounces (0.2/2.0/3.8/5.6 s) the box pops 0.18u straight up at her hip and falls back into it, the hand easing off (k = 1 − pop) so the arm never chases it.
+
+**Final state of every check**
+- `node --check`, `npm test` (105/0, content + recipe ok), `check-piece-costs` (0 mismatches)
+- `check_goals`: 17/17 — 5 measurable, 10 motion, 2 seat; whole-loop scan: no faults; snaps: none
+- `motion` timeline vs the plan's beats: bounces, head turn inside the 2.95–3.8 still window, look ramping back by 6.7, loop closes; box beats measured via goals/seat (apex y 0.46 vs rest 0.27 at all four pops)
+- `seat`: girl in frame right of the word, box 19.8% of kanji height / ~100% visible, touching at rest, 0.07–0.08u gap at each apex
+- `probe`: 3/3 — empty box; "jumps up out of her hand, feet stay on the ground"; never raised near her face
+- orbit + full inspect in `plans/qwen/renders/199b-light-weight-build*`: clean from six angles
+
+**Deviations explained in the report** (`plans/qwen/done/199b-light-weight-build.md`): catalog models `['gal2']` only (the procedural `lightbox` isn't a glTF — naming it made the card never ready); grip target is the rest middle per the plan's own "only while it rests" arm line; no `a.hold()` (it would fight the layout keys and pin the box to the hand); `userData.heldBy` while the hand is on/catching the box (the q-forget pattern) so grip points read as the grip, not faults; a down-and-out hand relax during the pop (never up) because in the payoff strip the idle hand sat behind the box and the judge read "held at the same height" — that was the one probe fail, now 3/3; `r` = half the box's width + a hair, since "half the wall's thickness" literally would put the palm inside the carton.
+
+For a person to confirm in the headset: the pop's readability in real motion, the palm against the thin wall up close, and the bounce's feel.
