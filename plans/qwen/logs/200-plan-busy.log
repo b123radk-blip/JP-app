@@ -1,0 +1,21 @@
+model basalt (Qwen 4 35B A3B NVFP4 (Basalt)): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.2 min
+
+Done — planning only, no scene code written, committed on the current branch (not pushed).
+
+**Files (all under `plans/qwen/qplans/200-busy/`)**
+- `plan.md` — the idea, three scored ideas (idea 2 marked `[no person]`), the pick, the 6.5 s beat table, every person/prop with sizes, colours, `mesh.name`s and positions in u, the kit calls with the same seconds, `Skills:` / `Verb:` / `Payoff:` / commit lines, and `## Lint notes`.
+- `goals.json` — 18 goals: two `touches` (phone, bundle), `big` + `sees` + `faces` on the bundle, three `visible`, a `looks` at the tower, five `moves` (the falling paper), a `still`, a `clear`, and two probes.
+- `layout.json` — blockout: `gal2` (ADULT, two whole-loop reaches), the `letters` object (tilt 35°), the `phone` at her ear, the `pile`, six `make` slabs falling with `flies` and `hidden` windows, one rock of the tower.
+- `objects.json` — new object `letters` (five cream slabs, red band; real 0.30 × 0.09 × 0.21 m, probes incl. a tell) and `phone` (`library: true`, `setting: true`).
+- `plans/qwen/done/200-plan-busy.md` — the report.
+
+**The idea:** a woman cannot stop — phone at her ear, arm full of paper, no free hand, paper landing into a growing tower at her feet; she glances down, shrugs, and another piece lands on top. Payoff 4.1 s (the tower rocks while she looks at it and shrugs), then a sixth piece lands at 5.5 s so the work never stops.
+
+**Checks (real last lines)**
+- `plan-lint`: `0 errors, 10 warnings` — every warning answered in `## Lint notes` (the six `flies` ones are slabs landing over the tower; `idle` is the final shrink stretch).
+- `plan-check`: `## Goals the layout can check: 23 of 23 PASS (2 more only once built)`, `no measured faults at any moment`, `no snaps, the loop ends where it starts`, both reaches within the arm (0.29u / 0.26u vs a 0.28u arm). No FAIL, no TOO FAR, no snap.
+- `guess_meaning`: `READS` — all three ideas GUESSED, the pick among them.
+- `kit_try` on the phone grip: the palm lands 0.03u from the phone (against it, not inside); I moved the grip from x 0.36 to 0.40 so the phone reaches her ear.
+
+**Known soft spots, said in the plan and the report:** the six slabs shrink away to close the loop (sanctioned, but not something real paper does); the tower is A4-sized so it reads as a stack, not a tower; `big` on the bundle passes at 7.95% against min 8 (the fix if a build lands under it is to bring the bundle forward, not to lower the goal); her glance is allowed 60° because a face looking at the floor cannot turn further. Nothing was built or rendered in this run.
