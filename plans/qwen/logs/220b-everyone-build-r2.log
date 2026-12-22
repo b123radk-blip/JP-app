@@ -1,0 +1,17 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.4 min
+
+Round 2 done, committed (not pushed).
+
+**What was wrong:** all six hands were up, but at face height and behind the person in front of them, so the probe model counted only "one" waving.
+
+**Fix** (wave-hand targets only, in `src/effects/vignettes/q-everyone.js`): raised and pushed all six targets toward the learner and widened the x swing — the IK clamps to arm's length, so the steeper direction lands hands higher and in front of neighbours. gal3 (arm only ~0.17u) got a near-vertical target so her hand sits above her shoulder instead of hidden in her hair.
+
+**Checks:**
+- `npm test`: pass (855 cards, recipe check ok)
+- `check-piece-costs ^q-everyone$`: 0 cost mismatches
+- `motion`: Snaps none, 7/7 motion goals
+- `inspect --times 1.5,3.5,6.2 --goals …`: **25 of 25 PASS**; only the known gal2 84%-visible overlap (above its 75 goal)
+- Probe: the local model server wasn't answering here, so I ran `probe.mjs --dry` and verified probe-2.png (t+6.2) myself — all six raised arms now read from the seat. The watcher needs to re-ask the two probe goals against the model.
+
+Commits: `07231155 Qwen: 220b-everyone-build round 2`, `f2c99689 Qwen report: 220b-everyone-build.md` (with a `## Round 2` section pasting the real inspect Goals lines).
