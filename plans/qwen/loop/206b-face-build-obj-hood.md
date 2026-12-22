@@ -98,3 +98,5 @@ VERIFY COMPLETE: geometry passed
   PASS no front hole: answered "no" all 2 times, choices shuffled (plans/qwen/objects/out/hood-r3-view1/probe-2.png)
 ```
 picture question: ## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture) (view group 1)
+Watcher: kept round 2's version (the best of 3)
+## Outcome: NOT DONE: 1 problems after 3 rounds (4.5 min, 0 Opus calls)
