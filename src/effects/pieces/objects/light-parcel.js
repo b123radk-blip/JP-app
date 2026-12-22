@@ -1,12 +1,14 @@
 // light-parcel: a small white gift parcel 0.16 long (x) x 0.13 tall (y) x 0.13 deep (z), resting on y = 0,
 // front toward +z. A red ribbon wraps the box in both directions so it crosses on the front face, and a
-// pale-gold feather sticks up out of the top. Two draw calls: box + ribbons, feather + shaft.
+// a white feather sticks up out of the top. Two draw calls: box + ribbons, feather + shaft.
 import * as THREE from 'three';
 import { solidProp } from '../kit-rig.js';
 import { G } from '../shape-kit.js';
 import { S } from '../object-parts.js';
 
-const WHITE = 0xf7f5ef, RED = 0xd81e30, FEATHER = 0xe9d38a, SHAFT = 0x8a6a3a;
+// feather is a pale grey-white, not pure white: it still reads as a white feather, but the
+// shading separates it from the white box in flat colour and in light
+const WHITE = 0xf7f5ef, RED = 0xd81e30, FEATHER = 0xd8dce0, SHAFT = 0x9a8a6d;
 
 export default function build(u, opts = {}) {
   const L = (x) => x * u, W = 0.16, H = 0.13, D = 0.13, RB = 0.024, OFF = 0.006, BY = 0.065;
@@ -22,11 +24,12 @@ export default function build(u, opts = {}) {
     [G.box(L(OFF), L(RB), L(D), L(W / 2 + OFF / 2), L(BY), 0), RED],
     [G.box(L(OFF), L(RB), L(D), -L(W / 2 + OFF / 2), L(BY), 0), RED],
   ], 0.1, { roughness: 0.85 });
-  // feather: a leaf outline (wide at mid-height, pointed tip) standing in the +z-facing plane, leaning
-  // slightly toward +x, its base sunk into the top of the box; a thin brown shaft down its centre
-  const f = S.poly([[-0.026, 0], [-0.024, 0.016], [-0.008, 0.032], [0, 0.045], [0.008, 0.032], [0.024, 0.016], [0.026, 0]].map(([x, y]) => [L(x), L(y)]), L(0.004));
-  const vane = G.slab(f, 0.003 * u, 0.3).rotateZ(-0.12).translate(L(0.045), L(H - 0.015), L(0.02));
-  const shaft = G.box(L(0.003), L(0.05), L(0.004), L(0.045), L(H + 0.007), L(0.02)).rotateZ(-0.12);
+  // feather: a white leaf outline, widest just above the top edge and tapering to a pointed tip,
+  // standing in the +z-facing plane and leaning toward +x, its base sunk only 0.01 into the top
+  // so the whole wide vane (not just the tip) shows above the box; a thin shaft down its centre
+  const f = S.poly([[-0.009, 0], [-0.029, 0.009], [-0.030, 0.020], [-0.018, 0.032], [0, 0.042], [0.018, 0.032], [0.030, 0.020], [0.029, 0.009]].map(([x, y]) => [L(x), L(y)]), L(0.003));
+  const vane = G.slab(f, 0.004 * u, 0.2).rotateZ(-0.15).translate(L(0.045), L(H - 0.01), L(0.03));
+  const shaft = G.box(L(0.003), L(0.04), L(0.005), 0, 0, 0).rotateZ(-0.15).translate(L(0.045), L(H - 0.01 + 0.02), L(0.032));
   const feather = solidProp([[vane, FEATHER], [shaft, SHAFT]], 0.2, { roughness: 0.9 });
   feather.name = 'feather';
   return new THREE.Group().add(body, feather);
