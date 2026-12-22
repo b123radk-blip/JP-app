@@ -1,0 +1,138 @@
+[
+  {
+    "goal": "the learner sees the cat",
+    "visible": "cat",
+    "min": 80
+  },
+  {
+    "goal": "the learner sees the kanji",
+    "visible": "kanji",
+    "min": 95
+  },
+  {
+    "goal": "the boulder shows big",
+    "big": "boulder",
+    "min": 15,
+    "t": [
+      0.5,
+      7.5
+    ]
+  },
+  {
+    "goal": "the learner sees the boulder",
+    "sees": "boulder",
+    "min": 60,
+    "t": [
+      0.5,
+      7.5
+    ]
+  },
+  {
+    "goal": "the boulder is near the cat's front",
+    "offset": "boulder",
+    "from": "cat",
+    "x": [
+      0.5,
+      0.85
+    ],
+    "y": [
+      -0.05,
+      0.05
+    ],
+    "z": [
+      -0.05,
+      0.1
+    ],
+    "t": [
+      0.8,
+      1.4
+    ]
+  },
+  {
+    "goal": "the cat leans right at the boulder",
+    "moves": "cat",
+    "dir": "right",
+    "min": 0.04,
+    "t": [
+      0.6,
+      1.2
+    ]
+  },
+  {
+    "goal": "the cat tips forward onto the boulder",
+    "turns": "cat",
+    "min": 8,
+    "t": [
+      0.6,
+      1.2
+    ]
+  },
+  {
+    "goal": "the cat stands up on its hind legs",
+    "turns": "cat",
+    "min": 15,
+    "t": [
+      1.8,
+      2.2
+    ]
+  },
+  {
+    "goal": "the hardest lean goes further right",
+    "moves": "cat",
+    "dir": "right",
+    "min": 0.08,
+    "t": [
+      3.4,
+      4
+    ]
+  },
+  {
+    "goal": "the hardest lean tips further forward",
+    "turns": "cat",
+    "min": 8,
+    "t": [
+      3.4,
+      4
+    ]
+  },
+  {
+    "goal": "the boulder never moves while the cat tries",
+    "still": "boulder",
+    "max": 0.01,
+    "maxTurn": 2,
+    "t": [
+      0.5,
+      7.5
+    ]
+  },
+  {
+    "goal": "what is in front of the cat",
+    "probe": "What is in front of the cat?",
+    "choices": [
+      "a big grey boulder",
+      "a padlock",
+      "a wooden door",
+      "a basket"
+    ],
+    "answer": "a big grey boulder",
+    "t": 0.5,
+    "blockout": false
+  },
+  {
+    "goal": "what changes from picture 1 to picture 3",
+    "probe": "What changes from picture 1 to picture 3?",
+    "choices": [
+      "the cat leans into the boulder and it stays put",
+      "the boulder rolls away",
+      "the cat walks away",
+      "the boulder grows"
+    ],
+    "answer": "the cat leans into the boulder and it stays put",
+    "t": [
+      0.3,
+      2.5,
+      6.5
+    ],
+    "blockout": false
+  }
+]

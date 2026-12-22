@@ -1,0 +1,26 @@
+[
+  {
+    "name": "boulder",
+    "library": false,
+    "role": "the huge rock the cat cannot move; the thing the meaning rests on",
+    "what": "a big grey rounded boulder seen from the front (+z), sitting on the ground (y = 0), wider than tall, its front face toward the learner",
+    "real": [0.9, 0.85, 0.8],
+    "size": [0.477, 0.45, 0.424],
+    "budget": 2,
+    "yaw": 0,
+    "opts": null,
+    "tell": "one big grey rounded rock, wider than tall, with a flat bottom sitting on the ground",
+    "mustHave": [
+      "one big grey rounded rock: a sphere scaled 1 wide, 0.9 tall and 0.85 deep, its bottom flat on y = 0",
+      "one smaller dark grey rounded bump, 0.3 of the height, on the top left of the rock",
+      "one thin dark grey crack box, 0.4 of the width wide and 0.02 of the height tall, across the front (+z) face, near the middle",
+      "a light grey flat disc under the rock as its flat bottom, at y = 0"
+    ],
+    "details": ["the crack is on the front face only, not on top", "the top-left bump is darker grey than the main rock"],
+    "probes": [
+      { "goal": "reads as a boulder", "probe": "What is this object?", "choices": ["a big rock", "a ball", "a cushion", "a cooking pot", "a barrel"], "answer": "a big rock" },
+      { "goal": "big rounded rock on the ground shows", "probe": "Is this a rounded grey rock sitting on the ground?", "choices": ["yes", "no"], "answer": "yes", "kind": "tell" },
+      { "goal": "sits flat with no legs", "probe": "Does the rock sit flat on the ground with no legs?", "choices": ["yes", "no"], "answer": "yes", "kind": "detail" }
+    ]
+  }
+]
