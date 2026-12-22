@@ -1,0 +1,142 @@
+[
+ {
+  "goal": "the old man shows",
+  "visible": "grandpa",
+  "min": 85
+ },
+ {
+  "goal": "the kanji stays clear",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "the broom shows",
+  "big": "broom",
+  "min": 8,
+  "t": [
+   0.5,
+   5
+  ]
+ },
+ {
+  "goal": "the tall pile shows big",
+  "big": "pileTall",
+  "min": 15,
+  "t": [
+   5.2,
+   7.5
+  ]
+ },
+ {
+  "goal": "the learner sees the broom",
+  "sees": "broom",
+  "min": 60,
+  "t": [
+   0.5,
+   5
+  ]
+ },
+ {
+  "goal": "the learner sees the tall pile",
+  "sees": "pileTall",
+  "min": 60,
+  "t": [
+   5.2,
+   7.5
+  ]
+ },
+ {
+  "goal": "nothing through him",
+  "clear": "grandpa"
+ },
+ {
+  "goal": "his hand stays on the broom",
+  "touches": "broom",
+  "by": "grandpa right hand",
+  "t": [
+   0.4,
+   5
+  ]
+ },
+ {
+  "goal": "sweep: the broom handle leans at a sweeping slant (35-60 deg off the floor)",
+  "tilt": "handle",
+  "min": 35,
+  "max": 60,
+  "t": [
+   0.5,
+   5
+  ]
+ },
+ {
+  "goal": "sweep: the broom head makes at least 3 strokes out and back along the floor",
+  "strokes": "bristles",
+  "min": 3,
+  "len": [
+   0.12,
+   0.35
+  ],
+  "t": [
+   0.4,
+   5
+  ]
+ },
+ {
+  "goal": "sweep: the snow layer ends over the pile",
+  "in": "snowLayer",
+  "of": "pileSmall",
+  "min": 80,
+  "t": [
+   4.8,
+   4.95
+  ]
+ },
+ {
+  "goal": "the layer is pushed right into the pile",
+  "moves": "snowLayer",
+  "dir": "right",
+  "min": 0.4,
+  "t": [
+   0.4,
+   5
+  ]
+ },
+ {
+  "goal": "he looks at the tall pile",
+  "looks": "grandpa",
+  "at": "pileTall",
+  "t": [
+   5.6,
+   6.8
+  ],
+  "max": 30
+ },
+ {
+  "goal": "a child reads sweeping snow",
+  "probe": "What is the old man doing in these pictures?",
+  "choices": [
+   "sweeping a white layer into a tall pile",
+   "shovelling leaves into a heap",
+   "raking autumn leaves",
+   "mopping a floor"
+  ],
+  "answer": "sweeping a white layer into a tall pile",
+  "t": [
+   1.5,
+   2.8,
+   5.6
+  ]
+ },
+ {
+  "goal": "the white heap reads as snow",
+  "probe": "What is the white heap he makes?",
+  "choices": [
+   "a pile of snow",
+   "a stack of pillows",
+   "a sandcastle",
+   "a haystack"
+  ],
+  "answer": "a pile of snow",
+  "t": 6
+ }
+]
