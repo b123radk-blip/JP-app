@@ -1,0 +1,212 @@
+# Inspection of card w1202150
+
+## Goals: 21 of 21 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the woman shows: 19 moments, minimum at t+0: 100% visible (needs ≥ 85)
+  PASS the first man shows: 19 moments, minimum at t+3: 96% visible (needs ≥ 85)
+  PASS the second woman shows: 19 moments, minimum at t+4.5: 94% visible (needs ≥ 85)
+  PASS the second man shows: 19 moments, minimum at t+5: 99% visible (needs ≥ 85)
+  PASS the girl shows: 19 moments, minimum at t+6.8: 96% visible (needs ≥ 85)
+  PASS the kanji stays clear: 19 moments, minimum at t+0: 96% visible (needs ≥ 95)
+  PASS the woman shows big (t+5.3 to t+6.8): 6 moments, minimum at t+6: shows 105.52% as big as the kanji (needs ≥ 15) [325/308 pixels]
+  PASS the first man shows big (t+5.3 to t+6.8): 6 moments, minimum at t+5.5: shows 106.49% as big as the kanji (needs ≥ 15) [328/308 pixels]
+  PASS the second woman shows big (t+5.3 to t+6.8): 6 moments, minimum at t+6.8: shows 112.99% as big as the kanji (needs ≥ 15) [348/308 pixels]
+  PASS the second man shows big (t+5.3 to t+6.8): 6 moments, minimum at t+6.05: shows 139.29% as big as the kanji (needs ≥ 15) [429/308 pixels]
+  PASS the girl shows big (t+5.3 to t+6.8): 6 moments, minimum at t+5.5: shows 122.73% as big as the kanji (needs ≥ 15) [378/308 pixels]
+  PASS nothing through the woman: 19 moments, e.g. t+0: nothing passes into it
+  PASS nothing through the first man: 19 moments, e.g. t+0: nothing passes into it
+  PASS nothing through the second woman: 19 moments, e.g. t+0: nothing passes into it
+  PASS nothing through the second man: 19 moments, e.g. t+0: nothing passes into it
+  PASS nothing through the girl: 19 moments, e.g. t+0: nothing passes into it
+  PASS the woman's right hand is up (t+1 to t+6.9): 15 moments, e.g. t+1: at [0.19, 0.18, 0.1] from suitWoman right shoulder
+  PASS the first man's right hand is up (t+2 to t+6.9): 13 moments, e.g. t+2: at [0.19, 0.17, 0.12] from guy2 right shoulder
+  PASS the second woman's right hand is up (t+3 to t+6.9): 11 moments, e.g. t+3: at [0.13, 0.2, 0.09] from gal2 right shoulder
+  PASS the second man's right hand is up (t+4 to t+6.9): 9 moments, e.g. t+4: at [0.22, 0.17, 0.11] from guy3 right shoulder
+  PASS the girl's right hand is up (t+5 to t+6.9): 7 moments, e.g. t+5: at [0.19, 0.18, 0.11] from gal3 right shoulder
+
+## The whole loop, every 0.5 s from t+0 to t+7.5 (numbers only; the T ids differ from moment to moment)
+
+  no measured faults at any moment
+
+## t+1 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model suitWoman: size 0.39 x 0.94 x 0.42, centre [0.08, 0.47, 0.12], bottom 0, top 0.94
+  T2 model guy2: size 0.38 x 0.94 x 0.32, centre [0.48, 0.47, 0.09], bottom 0, top 0.94
+  T3 model gal2: size 0.38 x 0.94 x 0.44, centre [0.93, 0.47, 0.13], bottom 0, top 0.94
+  T4 model guy3: size 0.41 x 1.02 x 0.35, centre [1.28, 0.51, 0.31], bottom 0, top 1.02
+  T5 model gal3: size 0.38 x 0.94 x 0.42, centre [1.75, 0.47, 0.13], bottom 0, top 0.94
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model suitWoman: touches the ground line (bottom of the kanji)
+  T2 model guy2: touches the ground line (bottom of the kanji)
+  T3 model gal2: touches the ground line (bottom of the kanji)
+  T4 model guy3: touches the ground line (bottom of the kanji)
+  T5 model gal3: touches the ground line (bottom of the kanji)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model suitWoman right hand at [0.17,0.72,0.24]: nearest own body part eyes 0.11u away; nearest other thing T2 model guy2 0.12u away
+  T1 model suitWoman left hand at [0.23,0.28,0.13]: nearest own body part left knee 0.14u away; nearest other thing T2 model guy2 0.06u away
+  T2 model guy2 right hand at [0.33,0.28,0.11]: nearest own body part right knee 0.14u away; nearest other thing T1 model suitWoman 0.05u away
+  T2 model guy2 left hand at [0.63,0.27,0.12]: nearest own body part left knee 0.13u away; nearest other thing T3 model gal2 0.11u away
+  T3 model gal2 right hand at [0.78,0.27,0.14]: nearest own body part right knee 0.13u away; nearest other thing T2 model guy2 0.1u away
+  T3 model gal2 left hand at [1.07,0.28,0.13]: nearest own body part left knee 0.14u away; nearest other thing T4 model guy3 0u away
+  T4 model guy3 right hand at [1.11,0.3,0.33]: nearest own body part right knee 0.15u away; nearest other thing T3 model gal2 0u away (inside its box: touching or passing through)
+  T4 model guy3 left hand at [1.43,0.3,0.33]: nearest own body part left knee 0.15u away; nearest other thing T5 model gal3 0.13u away
+  T5 model gal3 right hand at [1.61,0.28,0.13]: nearest own body part right knee 0.14u away; nearest other thing T4 model guy3 0.12u away
+  T5 model gal3 left hand at [1.9,0.27,0.13]: nearest own body part left knee 0.13u away; nearest other thing T4 model guy3 0.42u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model suitWoman: 100% visible; shows 107% as big as the kanji
+  T2 model guy2: 100% visible; shows 117% as big as the kanji
+  T3 model gal2: 100% visible; shows 130% as big as the kanji
+  T4 model guy3: 100% visible; shows 153% as big as the kanji
+  T5 model gal3: 100% visible (0% behind T4 model guy3); shows 137% as big as the kanji
+  the kanji: 100% visible (0% behind T1 model suitWoman)
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+3 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model suitWoman: size 0.37 x 0.94 x 0.42, centre [0.1, 0.46, 0.14], bottom 0, top 0.93
+  T2 model guy2: size 0.44 x 0.94 x 0.39, centre [0.47, 0.47, 0.08], bottom 0, top 0.94
+  T3 model gal2: size 0.38 x 0.94 x 0.43, centre [0.93, 0.46, 0.13], bottom 0, top 0.93
+  T4 model guy3: size 0.41 x 1.01 x 0.35, centre [1.27, 0.5, 0.34], bottom 0, top 1.01
+  T5 model gal3: size 0.38 x 0.94 x 0.41, centre [1.76, 0.47, 0.13], bottom 0, top 0.94
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model suitWoman: touches the ground line (bottom of the kanji)
+  T2 model guy2: touches the ground line (bottom of the kanji)
+  T3 model gal2: touches the ground line (bottom of the kanji)
+  T4 model guy3: touches the ground line (bottom of the kanji)
+  T5 model gal3: touches the ground line (bottom of the kanji)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model suitWoman right hand at [0.17,0.74,0.25]: nearest own body part eyes 0.08u away; nearest other thing T2 model guy2 0.08u away
+  T1 model suitWoman left hand at [0.23,0.26,0.15]: nearest own body part left knee 0.13u away; nearest other thing T2 model guy2 0.01u away
+  T2 model guy2 right hand at [0.58,0.71,0.22]: nearest own body part eyes 0.15u away; nearest other thing T3 model gal2 0.16u away
+  T2 model guy2 left hand at [0.63,0.28,0.11]: nearest own body part left knee 0.15u away; nearest other thing T3 model gal2 0.11u away
+  T3 model gal2 right hand at [0.96,0.74,0.24]: nearest own body part eyes 0.05u away; nearest other thing T4 model guy3 0.11u away
+  T3 model gal2 left hand at [1.07,0.27,0.15]: nearest own body part left knee 0.13u away; nearest other thing T4 model guy3 0.01u away
+  T4 model guy3 right hand at [1.11,0.29,0.33]: nearest own body part right knee 0.15u away; nearest other thing T3 model gal2 0u away (inside its box: touching or passing through)
+  T4 model guy3 left hand at [1.44,0.29,0.34]: nearest own body part left knee 0.15u away; nearest other thing T5 model gal3 0.13u away
+  T5 model gal3 right hand at [1.6,0.26,0.14]: nearest own body part right knee 0.13u away; nearest other thing T4 model guy3 0.13u away
+  T5 model gal3 left hand at [1.9,0.27,0.14]: nearest own body part left knee 0.14u away; nearest other thing T4 model guy3 0.43u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model suitWoman: 100% visible; shows 106% as big as the kanji
+  T2 model guy2: 96% visible (4% behind T1 model suitWoman); shows 104% as big as the kanji
+  T3 model gal2: 100% visible; shows 113% as big as the kanji
+  T4 model guy3: 100% visible; shows 155% as big as the kanji
+  T5 model gal3: 100% visible (0% behind T4 model guy3); shows 141% as big as the kanji
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+5.5 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model suitWoman: size 0.39 x 0.94 x 0.44, centre [0.08, 0.47, 0.13], bottom 0, top 0.94
+  T2 model guy2: size 0.32 x 0.94 x 0.35, centre [0.51, 0.47, 0.12], bottom 0, top 0.94
+  T3 model gal2: size 0.39 x 0.95 x 0.42, centre [0.92, 0.47, 0.11], bottom 0, top 0.94
+  T4 model guy3: size 0.38 x 1.02 x 0.37, centre [1.29, 0.51, 0.32], bottom 0, top 1.02
+  T5 model gal3: size 0.38 x 0.95 x 0.43, centre [1.75, 0.47, 0.13], bottom 0, top 0.94
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model suitWoman: touches the ground line (bottom of the kanji)
+  T2 model guy2: touches the ground line (bottom of the kanji)
+  T3 model gal2: touches the ground line (bottom of the kanji)
+  T4 model guy3: touches the ground line (bottom of the kanji)
+  T5 model gal3: touches the ground line (bottom of the kanji)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model suitWoman right hand at [0.17,0.74,0.25]: nearest own body part eyes 0.1u away; nearest other thing T2 model guy2 0.19u away
+  T1 model suitWoman left hand at [0.23,0.28,0.14]: nearest own body part left knee 0.14u away; nearest other thing T2 model guy2 0.12u away
+  T2 model guy2 right hand at [0.55,0.74,0.24]: nearest own body part eyes 0.04u away; nearest other thing T3 model gal2 0.18u away
+  T2 model guy2 left hand at [0.63,0.27,0.1]: nearest own body part left knee 0.13u away; nearest other thing T3 model gal2 0.1u away
+  T3 model gal2 right hand at [0.92,0.74,0.24]: nearest own body part eyes 0.03u away; nearest other thing T4 model guy3 0.18u away
+  T3 model gal2 left hand at [1.07,0.28,0.15]: nearest own body part left knee 0.14u away; nearest other thing T4 model guy3 0.03u away
+  T4 model guy3 right hand at [1.39,0.76,0.45]: nearest own body part eyes 0.12u away; nearest other thing T5 model gal3 0.2u away
+  T4 model guy3 left hand at [1.43,0.3,0.32]: nearest own body part left knee 0.15u away; nearest other thing T5 model gal3 0.13u away
+  T5 model gal3 right hand at [1.85,0.71,0.23]: nearest own body part head (middle) 0.17u away; nearest other thing T4 model guy3 0.37u away
+  T5 model gal3 left hand at [1.9,0.28,0.15]: nearest own body part left knee 0.13u away; nearest other thing T4 model guy3 0.42u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model suitWoman: 100% visible; shows 106% as big as the kanji
+  T2 model guy2: 100% visible; shows 106% as big as the kanji
+  T3 model gal2: 100% visible; shows 119% as big as the kanji
+  T4 model guy3: 100% visible; shows 144% as big as the kanji
+  T5 model gal3: 99% visible (1% behind T4 model guy3); shows 123% as big as the kanji
+  the kanji: 100% visible (0% behind T1 model suitWoman)
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+6.5 (u = 0.260 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model suitWoman: size 0.37 x 0.94 x 0.43, centre [0.1, 0.47, 0.13], bottom 0, top 0.94
+  T2 model guy2: size 0.36 x 0.95 x 0.37, centre [0.5, 0.47, 0.1], bottom 0, top 0.94
+  T3 model gal2: size 0.4 x 0.94 x 0.44, centre [0.92, 0.47, 0.14], bottom 0, top 0.94
+  T4 model guy3: size 0.36 x 1.01 x 0.35, centre [1.3, 0.51, 0.31], bottom 0, top 1.01
+  T5 model gal3: size 0.41 x 0.95 x 0.4, centre [1.73, 0.47, 0.11], bottom 0, top 0.94
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model suitWoman: touches the ground line (bottom of the kanji)
+  T2 model guy2: touches the ground line (bottom of the kanji)
+  T3 model gal2: touches the ground line (bottom of the kanji)
+  T4 model guy3: touches the ground line (bottom of the kanji)
+  T5 model gal3: touches the ground line (bottom of the kanji)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model suitWoman right hand at [0.19,0.73,0.24]: nearest own body part eyes 0.1u away; nearest other thing T2 model guy2 0.13u away
+  T1 model suitWoman left hand at [0.23,0.27,0.14]: nearest own body part left knee 0.13u away; nearest other thing T2 model guy2 0.09u away
+  T2 model guy2 right hand at [0.56,0.72,0.23]: nearest own body part eyes 0.08u away; nearest other thing T3 model gal2 0.16u away
+  T2 model guy2 left hand at [0.63,0.28,0.12]: nearest own body part left knee 0.14u away; nearest other thing T3 model gal2 0.09u away
+  T3 model gal2 right hand at [0.91,0.74,0.24]: nearest own body part eyes 0.03u away; nearest other thing T4 model guy3 0.21u away
+  T3 model gal2 left hand at [1.07,0.27,0.14]: nearest own body part left knee 0.14u away; nearest other thing T4 model guy3 0.04u away
+  T4 model guy3 right hand at [1.35,0.76,0.45]: nearest own body part eyes 0.07u away; nearest other thing T5 model gal3 0.23u away
+  T4 model guy3 left hand at [1.43,0.29,0.33]: nearest own body part left knee 0.14u away; nearest other thing T5 model gal3 0.09u away
+  T5 model gal3 right hand at [1.83,0.71,0.22]: nearest own body part head (middle) 0.16u away; nearest other thing T4 model guy3 0.35u away
+  T5 model gal3 left hand at [1.89,0.28,0.19]: nearest own body part left knee 0.14u away; nearest other thing T4 model guy3 0.41u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model suitWoman: 100% visible; shows 106% as big as the kanji
+  T2 model guy2: 100% visible; shows 108% as big as the kanji
+  T3 model gal2: 100% visible; shows 115% as big as the kanji
+  T4 model guy3: 100% visible; shows 140% as big as the kanji
+  T5 model gal3: 98% visible (2% behind T4 model guy3); shows 129% as big as the kanji
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/212b-everyone-build/overview.jpg
+    1. the whole scene from front, t+1 (t1-scene-front.jpg)
+    2. the whole scene from right, t+1 (t1-scene-right.jpg)
+    3. what the learner sees, t+1 (t1-learner.jpg)
+    4. the whole scene from front, t+3 (t3-scene-front.jpg)
+    5. the whole scene from right, t+3 (t3-scene-right.jpg)
+    6. what the learner sees, t+3 (t3-learner.jpg)
+    7. the whole scene from front, t+5.5 (t5.5-scene-front.jpg)
+    8. the whole scene from right, t+5.5 (t5.5-scene-right.jpg)
+    9. what the learner sees, t+5.5 (t5.5-learner.jpg)
+    10. the whole scene from front, t+6.5 (t6.5-scene-front.jpg)
+    11. the whole scene from right, t+6.5 (t6.5-scene-right.jpg)
+    12. what the learner sees, t+6.5 (t6.5-learner.jpg)
+  (no fault close-ups: no measured faults)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1202150 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
