@@ -6,7 +6,7 @@
   "within": 0.015,
   "t": [
    0.5,
-   6.5
+   8
   ]
  },
  {
@@ -16,7 +16,26 @@
   "within": 0.015,
   "t": [
    0.5,
-   6.5
+   8
+  ]
+ },
+ {
+  "goal": "the child's hand is on the bundle when it tugs",
+  "touches": "letters",
+  "by": "guy2 left hand",
+  "within": 0.035,
+  "t": [
+   1,
+   1.3
+  ]
+ },
+ {
+  "goal": "the child tugs at the bundle",
+  "moves": "guy2 left hand",
+  "min": 0.12,
+  "t": [
+   0.6,
+   1.6
   ]
  },
  {
@@ -35,51 +54,91 @@
   "min": 20
  },
  {
+  "goal": "the child looks up at the woman",
+  "looks": "guy2",
+  "at": "gal2",
+  "t": [
+   0.65,
+   1
+  ],
+  "max": 45
+ },
+ {
   "goal": "she glances down at the tower",
   "looks": "gal2",
   "at": "pile",
   "t": [
-   4.1,
-   4.7
+   4.6,
+   5.5
+  ],
+  "max": 60
+ },
+ {
+  "goal": "the child looks at the tower",
+  "looks": "guy2",
+  "at": "pile",
+  "t": [
+   6.1,
+   6.8
   ],
   "max": 60
  },
  {
   "goal": "the first letter falls onto the pile",
   "moves": "mail1",
-  "min": 0.5,
+  "min": 0.28,
   "dir": "down",
   "t": [
-   1.0,
-   1.6
+   1.3,
+   1.7
   ]
  },
  {
   "goal": "the second letter falls onto the pile",
   "moves": "mail2",
-  "min": 0.5,
+  "min": 0.28,
   "dir": "down",
   "t": [
-   1.65,
-   2.3
+   2.6,
+   3
   ]
  },
  {
-  "goal": "the last letter falls onto the pile",
+  "goal": "the third letter falls onto the pile",
   "moves": "mail3",
-  "min": 0.5,
+  "min": 0.28,
   "dir": "down",
   "t": [
-   2.3,
-   2.95
+   3.8,
+   4.2
+  ]
+ },
+ {
+  "goal": "the fourth letter falls onto the pile",
+  "moves": "mail4",
+  "min": 0.28,
+  "dir": "down",
+  "t": [
+   5.3,
+   5.7
+  ]
+ },
+ {
+  "goal": "the letters keep coming after the tower",
+  "moves": "mail5",
+  "min": 0.28,
+  "dir": "down",
+  "t": [
+   6.25,
+   6.65
   ]
  },
  {
   "goal": "the pile stays put after the last letter",
   "still": "pile",
   "t": [
-   4.75,
-   5.0
+   6.7,
+   7.45
   ]
  },
  {
@@ -87,16 +146,25 @@
   "still": "letters",
   "t": [
    0.5,
-   6.5
+   8
   ]
  },
  {
-  "goal": "nothing passes through her",
+  "goal": "nothing passes through the woman",
   "clear": "gal2"
+ },
+ {
+  "goal": "nothing passes through the child",
+  "clear": "guy2"
  },
  {
   "goal": "the learner sees the woman",
   "visible": "gal2",
+  "min": 75
+ },
+ {
+  "goal": "the learner sees the child",
+  "visible": "guy2",
   "min": 75
  },
  {
@@ -122,6 +190,19 @@
   "t": 2
  },
  {
+  "goal": "what the child does",
+  "probe": "What is the little boy doing?",
+  "choices": [
+   "pulling at the woman's arm",
+   "hugging the woman",
+   "giving the woman a flower",
+   "reading with the woman"
+  ],
+  "answer": "pulling at the woman's arm",
+  "t": 1.15,
+  "blockout": true
+ },
+ {
   "goal": "the tower of letters grows",
   "probe": "What changes from picture 1 to picture 3?",
   "choices": [
@@ -133,18 +214,8 @@
   "answer": "a pile of letters grows at her feet",
   "t": [
    0.5,
-   3.0,
-   4.3
-  ]
- },
- {
-  "goal": "the letters keep coming after the tower",
-  "moves": "mail6",
-  "min": 0.5,
-  "dir": "down",
-  "t": [
-   5.1,
-   5.5
+   3,
+   5.7
   ]
  }
 ]
