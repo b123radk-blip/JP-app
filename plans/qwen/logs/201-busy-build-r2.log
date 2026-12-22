@@ -1,0 +1,12 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 16.0 min
+
+Round 2 done — **24 of 24 checks PASS**, committed, not pushed.
+
+**Fixes** (only `src/effects/vignettes/q-busy.js`):
+- **Forearm through the phone** — capped her look at `lookK * 0.5`. The contact only occurred while a look was at full strength; halving the head turn kept the phone in the arm's geometry and cleared all three fault moments, while the phone `big` goal still passes.
+- **Gaze at the new file** — moved the stack look to the middle of file4's fall path (`W(0.84, 0.9, 0.05)`, window `[4.85, 5.6]`) plus a faster `kFile = inOut(v, 4.85, 0.3, 5.15, 0.3)` override, so she's turned by t+5.1 but eases off just before t+5.2 (a full turn there hid 2 phone pixels). Gaze: 68° → 42°.
+
+**Checks:** `node --check` clean; `npm test` passes with `QWEN_SLOW` unset (the reported `660 !== 240` failure is the shell's `QWEN_SLOW=2.75` multiplier, not code — no scripts edited); cost check 0 mismatches; motion snaps none, beats on plan; inspect 10/10 goals, no measured faults over the whole loop; orbit sheet re-rendered and reads clearly.
+
+Two things left at their limits, noted in the report: "she looks down at him" sits exactly at 60°, and the phone `big` goal passes on the checker's "close enough" at 19 pixels.
