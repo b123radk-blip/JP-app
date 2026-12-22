@@ -1,0 +1,9 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.7 min
+
+Fixed and committed (not pushed): `63be8550`
+
+- **Change (only `src/effects/pieces/objects/face-ball.js`):** replaced the flat single-colour sphere with one sphere carrying a smooth per-vertex yellow gradient — pale top `#ffdf6e` → brief's `#ffcf3d` → deeper gold `#f2b800`. Same 0.7u size, 1 draw call, 396 triangles, no seams/bumps/marks. A hard multi-colour part would have broken the "no marks" brief; the gradient reads as natural shading.
+- **Verify:** all PASS, including `colours that show: 3 colours, second 28.6%` (`#ffcc33 64.9%`, `#ffcc66 28.6%`, `#ffcc00 6.5%`). `VERIFY COMPLETE`.
+- **Picture checked:** `.cache/object/face-ball/views.png` — plain round yellow ball from all five views, brighter on top, deeper at the base, no features.
+- Report updated at `plans/qwen/done/218b-face-build-obj-face-ball.md`.
