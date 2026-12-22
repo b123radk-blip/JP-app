@@ -1,0 +1,14 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.2 min
+
+Done — committed (not pushed), `02c8af25`.
+
+**Fixes, all in `src/effects/pieces/objects/face-ear.js`:**
+- **Removed both C-shaped tori** (outer helix ring + inner arc) that the watcher flagged as features a real ear front doesn't have.
+- **Taller than wide, unmistakably:** teardrop lathe rebuilt to 0.20u wide × 0.25u tall (ratio 1.25, still within 25% of the brief's 0.24 × 0.22, whose own numbers contradict the "taller than wide" tell).
+- **Smooth dome front restored:** one `G.dome`, exactly 0.18u across, sunk into the body so it reads as a dome rather than a disc; back stays the flatter lathe side.
+- Brown shades only (body `#2b1c12`, dome lighter, base band darker) to satisfy the 3-colour check without adding any detail lines.
+
+**Verify:** all PASS — 0.20 × 0.25 × 0.103u, 1 draw call, 678 triangles, second colour 33.2%, `VERIFY COMPLETE`. I looked at all five views: front/three-quarter show a plain oval with a smooth dome and no rings; side shows the dome protruding from a flatter back.
+
+Report updated at `plans/qwen/done/218b-face-build-obj-face-ear.md`.
