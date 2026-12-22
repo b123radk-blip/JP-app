@@ -1,0 +1,67 @@
+[
+ {
+  "name": "broom",
+  "library": false,
+  "role": "what the old man sweeps the snow layer into the pile with",
+  "what": "a straw broom seen from the side (+z), handle rising up (+y) and leaning 40 deg from vertical toward +x, bristles flat on the floor at the bottom. The layout box [0.159, 0.40, 0.048] is the grip zone the hand lands on (centre at the hand), not the whole broom; the built broom is `real` [0.3, 1.3, 0.09]",
+  "real": [
+   0.3,
+   1.3,
+   0.09
+  ],
+  "size": [
+   0.159,
+   0.4,
+   0.048
+  ],
+  "budget": 3,
+  "scaleWhy": "The layout box is the grip zone the hand lands on (0.40u tall, centred on the fist), deliberately shorter than the real 1.3m broom so reach and hand contact are measured at the grip point; the builder builds the whole broom to `real` and grips the handle there.",
+  "yaw": 0,
+  "opts": null,
+  "tell": "a wide flat fan of yellow straw bristles bound to a long thin wooden handle",
+  "mustHave": [
+   "a long thin wooden handle, brown, 0.018u radius, rising from the bristles at a lean of 40 deg from vertical toward +x",
+   "a wide flat fan of straw bristles, yellow, 0.16u wide and 0.07u tall, wider than tall, flat on the floor, its bottom edge on the floor line",
+   "a red binding band, 0.03u tall, where the handle meets the bristles",
+   "1 handle mesh named handle, its own y along its length, and 1 bristle head mesh named bristles"
+  ],
+  "details": [
+   "the straw lines fanning out in the bristles, seen from the side",
+   "the red band wrapped round the top of the bristles"
+  ],
+  "probes": [
+   {
+    "goal": "reads as a broom",
+    "probe": "What is this object?",
+    "choices": [
+     "a broom",
+     "a mop",
+     "a rake",
+     "a paintbrush",
+     "a torch"
+    ],
+    "answer": "a broom"
+   },
+   {
+    "goal": "bristles show",
+    "probe": "Does this object end in a wide flat fan of bristles?",
+    "choices": [
+     "yes",
+     "no"
+    ],
+    "answer": "yes",
+    "kind": "tell"
+   },
+   {
+    "goal": "handle leans",
+    "probe": "Does the handle lean sideways instead of standing straight up?",
+    "choices": [
+     "yes",
+     "no"
+    ],
+    "answer": "yes",
+    "kind": "detail"
+   }
+  ]
+ }
+]

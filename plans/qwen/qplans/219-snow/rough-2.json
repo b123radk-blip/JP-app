@@ -1,0 +1,103 @@
+{
+ "type": "blockout",
+ "loop": 8,
+ "ramp": 0.4,
+ "payoff": 5.6,
+ "things": [
+  {
+   "model": "fox",
+   "name": "fox",
+   "h": 0.62,
+   "keys": [
+    [0, 0.25, 0, 0, 90],
+    [3.0, 1.05, 0, 0, 90],
+    [8, 1.05, 0, 0, 90]
+   ],
+   "clips": [
+    [0, "Gallop"],
+    [3.0, "Idle"]
+   ]
+  },
+  {
+   "weather": "snow",
+   "name": "snow",
+   "at": [0.75, 0, 0],
+   "size": [2.1, 1.4, 0.9],
+   "cover": [1.5, 5.2],
+   "on": [[0, 8]],
+   "amount": 1.4
+  },
+  {
+   "name": "print1",
+   "make": "return solidProp([[G.sphere(0.07*u, 0, 0, 0, 1.5, 0.22, 0.85), 0x2b2018]]);",
+   "at": [0.36, 0.012, -0.06],
+   "hidden": [[0, 0.35]]
+  },
+  {
+   "name": "print2",
+   "make": "return solidProp([[G.sphere(0.07*u, 0, 0, 0, 1.5, 0.22, 0.85), 0x2b2018]]);",
+   "at": [0.52, 0.012, 0.06],
+   "hidden": [[0, 0.85]]
+  },
+  {
+   "name": "print3",
+   "make": "return solidProp([[G.sphere(0.07*u, 0, 0, 0, 1.5, 0.22, 0.85), 0x2b2018]]);",
+   "at": [0.68, 0.012, -0.06],
+   "hidden": [[0, 1.35]]
+  },
+  {
+   "name": "print4",
+   "make": "return solidProp([[G.sphere(0.07*u, 0, 0, 0, 1.5, 0.22, 0.85), 0x2b2018]]);",
+   "at": [0.84, 0.012, 0.06],
+   "hidden": [[0, 1.85]]
+  },
+  {
+   "name": "print5",
+   "make": "return solidProp([[G.sphere(0.07*u, 0, 0, 0, 1.5, 0.22, 0.85), 0x2b2018]]);",
+   "at": [0.97, 0.012, -0.06],
+   "hidden": [[0, 2.3]]
+  },
+  {
+   "name": "print6",
+   "make": "return solidProp([[G.sphere(0.07*u, 0, 0, 0, 1.5, 0.22, 0.85), 0x2b2018]]);",
+   "at": [1.05, 0.012, 0.06],
+   "hidden": [[0, 2.7]]
+  },
+  {
+   "name": "print1-white",
+   "make": "return solidProp([[G.sphere(0.07*u, 0, 0, 0, 1.5, 0.22, 0.85), 0xffffff]]);",
+   "at": [0.36, 0.02, -0.06],
+   "hidden": [[0, 3.1]]
+  },
+  {
+   "name": "print2-white",
+   "make": "return solidProp([[G.sphere(0.07*u, 0, 0, 0, 1.5, 0.22, 0.85), 0xffffff]]);",
+   "at": [0.52, 0.02, 0.06],
+   "hidden": [[0, 3.5]]
+  },
+  {
+   "name": "print3-white",
+   "make": "return solidProp([[G.sphere(0.07*u, 0, 0, 0, 1.5, 0.22, 0.85), 0xffffff]]);",
+   "at": [0.68, 0.02, -0.06],
+   "hidden": [[0, 3.9]]
+  },
+  {
+   "name": "print4-white",
+   "make": "return solidProp([[G.sphere(0.07*u, 0, 0, 0, 1.5, 0.22, 0.85), 0xffffff]]);",
+   "at": [0.84, 0.02, 0.06],
+   "hidden": [[0, 4.3]]
+  },
+  {
+   "name": "print5-white",
+   "make": "return solidProp([[G.sphere(0.07*u, 0, 0, 0, 1.5, 0.22, 0.85), 0xffffff]]);",
+   "at": [0.97, 0.02, -0.06],
+   "hidden": [[0, 4.7]]
+  },
+  {
+   "name": "print6-white",
+   "make": "return solidProp([[G.sphere(0.07*u, 0, 0, 0, 1.5, 0.22, 0.85), 0xffffff]]);",
+   "at": [1.05, 0.02, 0.06],
+   "hidden": [[0, 5.1]]
+  }
+ ]
+}
