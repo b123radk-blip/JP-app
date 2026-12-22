@@ -89,3 +89,4 @@ import obj_panel_door from './panel-door.js'; OBJECTS['panel-door'] = obj_panel_
 import obj_ring from './ring.js'; OBJECTS['ring'] = obj_ring;
 import obj_face_mouth from './face-mouth.js'; OBJECTS['face-mouth'] = obj_face_mouth;
 import obj_face_ball from './face-ball.js'; OBJECTS['face-ball'] = obj_face_ball;
+import obj_face_ear from './face-ear.js'; OBJECTS['face-ear'] = obj_face_ear;
