@@ -82,7 +82,7 @@ export const QW = {
   'q-light-weight': VM(pdc('gal2') + 1, '軽い (gal2): a girl bounces lightly on her toes beside the word with a little empty box in her right hand — at every bounce the box pops out of her hand on its own, straight up at her hip, and falls back in: there is nothing to carry, it weighs nothing', ['gal2']),
   'q-busy': VM(pdc('gal2', 'guy2') + 10, '忙しい (gal2, guy2): a woman holds a red phone to her ear and a file stack on her other arm while files drop onto the stack and a small boy pulls at her shirt; at the end sweat flies off her shaking head', ['gal2', 'guy2']),
   'q-difficult': VM(1, '(a stub until it is built from its plan 202; the builder writes the real line)', []),
-  'q-early': VM(1, '(a stub until it is built from its plan 203; the builder writes the real line)', []),
+  'q-early': VM(11, 'a boy carries his school bag alone through a school gate; the bell rings only after he is inside, and he cheers', ['guy2']),
   'q-marriage': VM(1, '(a stub until it is built from its plan 204; the builder writes the real line)', []),
   'q-everyone': VM(1, '(a stub until it is built from its plan 205; the builder writes the real line)', []),
   'q-face': VM(1, '(a stub until it is built from its plan 206; the builder writes the real line)', []),
