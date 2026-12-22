@@ -12,7 +12,7 @@ import {lintObjects} from '../lib/object-lint.mjs';
 import {planRules} from '../lib/plan-rules.mjs';
 import {launchSpec} from '../lib/launch-local.mjs';
 import {probeEvidence} from '../lib/object-review-io.mjs';
-import {verdict,best,usable,easeBig} from '../lib/object-rounds.mjs';
+import {verdict,best,usable, passable,easeBig} from '../lib/object-rounds.mjs';
 import {viewsNamed} from '../lib/object-views.mjs';
 import {installEdgeMeasure} from '../lib/inspect-page.mjs';
 
@@ -167,17 +167,20 @@ function worker(t,mode='ok') {
   write('src/effects/pieces/objects/index.js','export const OBJECTS = {};\n');
   write('src/effects/pieces/objects/library.json','{}');
   write('content/cards/demo.json','{"effect":{}}');
-  write('plans/qwen/queue/a.md','Task: plan\r\nCard: demo\r\nModel: basalt\r\nBuild model: basalt-mix\r\nBuild: b.md\r\n'+(mode==='ideas'?'':'Idea: a crate\r\n')+'Out: p/plan.md, p/layout.json, p/goals.json, p/objects.json\r\n');
+  write('plans/qwen/queue/a.md','Task: plan\r\nCard: demo\r\nModel: basalt\r\nBuild model: basalt-mix\r\nBuild: b.md\r\n'+(/^(ideas|repair|hopeless)$/.test(mode)?'':'Idea: a crate\r\n')+'Out: p/plan.md, p/layout.json, p/goals.json, p/objects.json\r\n');
   const fake=file('fixture.mjs');
   write('fixture.mjs',`#!/usr/bin/env node
 import fs from 'node:fs';
 const log=x=>fs.appendFileSync('.cache/calls',x+'\\n');
 const p=fs.readFileSync(process.argv.find(x=>x.startsWith('@')).slice(1),'utf8');
-if(p.includes('Do ONLY this now')) {
+if(p.includes('stage one idea')) {
+ const f=/the file (\\S+?\\.json)/.exec(p)[1], idea=/The idea: (.*)/.exec(p)[1]; log('rough'); fs.mkdirSync('p',{recursive:true});
+ fs.writeFileSync(f,JSON.stringify({type:'blockout',payoff:5,idea,again:p.includes('An earlier staging'),things:[]}));
+} else if(p.includes('Do ONLY this now')) {
  log('ideas'); const again=p.includes('none says the word'); fs.mkdirSync('p',{recursive:true});
- fs.writeFileSync('p/plan.md','## Ideas\\n'+[1,2,3].map(n=>n+'. '+(again?'New idea ':'Idea ')+n+' happens. Scores: instant 3, story 3, life 3, new 3, sense 3 = 15').join('\\n')+'\\n\\n**Pick: idea 1**\\n');
+ fs.writeFileSync('p/plan.md','## Ideas\\n'+[1,2,3,4].map(n=>n+'. '+(again?'New idea ':'Idea ')+n+' happens. Scores: instant 0, story 0, life 0, new 0, sense 0 = 0').join('\\n')+'\\n\\n**Pick: idea 1**\\n');
 } else if(p.includes('You judge ideas')) {
- log('judge'); console.log(JSON.stringify({scores:[1,2,3].map(n=>({idea:n,instant:2,story:2,life:2,new:n===3?3:2,sense:2,why:'w'}))}));
+ log('judge'); console.log(JSON.stringify({scores:[1,2,3,4].map(n=>({idea:n,instant:2,story:2,life:2,new:n===3?3:2,sense:2,why:'w'}))}));
 } else if(p.includes('you are the planner')) {
  fs.writeFileSync('.cache/planner.md',p);
  log('plan');
@@ -214,9 +217,13 @@ if(p.includes('Do ONLY this now')) {
   emit('qtool','restored');
   write('scripts/guess.mjs',`const fs=await import('node:fs'), mode=process.env.MODE;
     if(process.argv.includes('--ideas')){ const again=fs.readFileSync('p/plan.md','utf8').includes('New idea');
-      console.log('## What does it teach? READS\\n\\n'+[1,2,3].map(n=>again&&n===2?'  GUESSED idea 2: said "a crate" first':'  LOST idea '+n+(n===1?' (your pick)':'')+': reads as "a bus"').join('\\n'));process.exit(1); }
+      console.log('## What does it teach? READS\\n\\n'+[1,2,3,4].map(n=>again&&n!==1?'  GUESSED idea '+n+': said "a crate" first':'  LOST idea '+n+(n===1?' (your pick)':'')+': reads as "a bus"').join('\\n'));process.exit(1); }
+    const lay=process.argv[process.argv.indexOf('--layout')+1]; if(process.argv.includes('--layout')&&/rough-/.test(lay)){
+      const ok=mode==='ideas'?/idea [34] /.test(JSON.parse(fs.readFileSync(lay)).idea):mode==='repair'?JSON.parse(fs.readFileSync(lay)).again:false;
+      console.log('## What does it teach? '+(ok?'READS':'LOST')+' (x)\\n\\n  '+(ok?'GUESSED the rough scene: said "a crate" first':'LOST the rough scene: reads as "a bus" (guesses: "a bus")'));process.exit(ok?0:1); }
     const lost=mode==='reads'&&!process.argv.includes('--layout')||mode==='roughlost'&&process.argv.includes('--layout');
     console.log('## What does it teach? '+(lost?'LOST':'READS')+' (x)\\n\\n  '+(lost?'LOST the scene: reads as "a bus" (guesses: "a bus")':'GUESSED the scene: said "a crate" first'));process.exit(lost?1:0);`);
+  write('scripts/compare-scenes.mjs',`(await import('node:fs')).appendFileSync('.cache/calls','compare\\n');console.log('SECOND: clearer');`);
   write('scripts/nudge.mjs',`(await import('node:fs')).writeFileSync('p/nudged','x');console.log('All pass: 1 of 1\\nMoved: crate x -0.042u');`);
   write('scripts/probe.mjs',`if(process.argv.includes('--goals') && process.env.MODE==='drop'){
     console.log('ERROR: the model server is not answering');process.exit(2);
@@ -270,11 +277,20 @@ for(const [mode,expected] of [['nudge','plan build object replay build review'],
     }
   });
 }
-test('ideas come first: none says the word, so three new ones; the one that is guessed is planned and not judged again',t=>{
+test('ideas come first: none says the word, so new ones; the best three are staged, the tie compared, the winner planned',t=>{
   const w=worker(t,'ideas'), r=w.run(), out=r.stdout+r.stderr;
-  assert.equal(w.read('.cache/calls').trim().split(/\r?\n/).slice(0,5).join(' '),'ideas judge ideas judge plan',out);
-  assert.match(w.read('.cache/planner.md'),/plan idea 2 and keep/);
-  assert.match(w.read('plans/qwen/loop/a.md'),/Ideas first \(try 2\): idea 2/);
+  assert.equal(w.read('.cache/calls').trim().split(/\r?\n/).slice(0,9).join(' '),'ideas judge ideas judge rough rough rough compare plan',out);
+  assert.match(w.read('.cache/planner.md'),/rough scenes were made[\s\S]*holds the winner \(idea/);
+  assert.match(w.read('plans/qwen/loop/a.md'),/3 of 4 ideas say the word; staging ideas 3, 2, 4/);
+  assert.match(w.read('plans/qwen/loop/a.md'),/Rough scenes: number 3 wins/);
+});
+test('no staged idea says the word: one repair of the best; read then, it is planned; still lost, it is held at once',t=>{
+  const w=worker(t,'repair'); w.run();
+  assert.equal(w.read('.cache/calls').trim().split(/\r?\n/).filter(x=>x==='rough').length,4);
+  assert.match(w.read('plans/qwen/loop/a.md'),/Rough scenes: number 4 wins/);
+  const h=worker(t,'hopeless'); h.run();
+  assert.match(h.read('plans/qwen/loop/a.md'),/## Outcome: NEEDS OPUS: no staged idea says the word/);
+  assert.ok(!h.read('.cache/calls').includes('plan')); assert.ok(!h.has('plans/qwen/queue/b.md'));
 });
 test('a finished scene that reads as another word goes back once, then waits for a person; it is never approved',t=>{
   const w=worker(t,'reads'), r=w.run(), out=r.stdout+r.stderr;
@@ -340,12 +356,12 @@ test('final inspection stays on the shipped scene and keeps its scan', async()=>
     assert.throws(()=>inspectArgs('Inspect: '+arg));
 });
 
-test('an object that is not recognised never goes ahead; an unclear part gets one repair round',()=>{
+test('an object that is not recognised is not good enough alone (the scene must say what it is); an unclear part gets one repair round',()=>{
   assert.equal(verdict({},1),'done');
   assert.equal(verdict({soft:['x']},1),'again'); assert.equal(verdict({soft:['x']},2),'accept');
   for(const bad of [{hard:['x']},{measured:['x']}]) assert.equal(verdict({...bad,soft:['x']},3),'again');
   const a={n:1,asked:true,soft:['x']}, b={n:2,asked:true,hard:['x']}, c={n:3,asked:false,measured:['x']};
-  assert.equal(best([a,b,c]).n,1); assert.ok(usable(a)); assert.ok(!usable(b)); assert.ok(!usable(c)); assert.ok(!usable(undefined));
+  assert.equal(best([a,b,c]).n,1); assert.ok(usable(a)); assert.ok(!usable(b)); assert.ok(!usable(c)); assert.ok(passable(b)); assert.ok(!passable(c)); assert.ok(!usable(undefined));
   assert.equal(best([a,{...a,n:2}]).n,2);
   assert.ok(!usable({...a,odd:['looks like a gift box']}));
   assert.deepEqual(viewsNamed('View 5 shows two bands; views 2, 3 and 6 hint at them'),[2,3,5,6]);

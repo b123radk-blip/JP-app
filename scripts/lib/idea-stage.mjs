@@ -9,6 +9,33 @@ export function ideaVerdicts(out) {
   return v;
 }
 // scores: [{ idea, instant, story, life, new, sense, why }] -> { n, ok, why } (ok: it can be planned as it stands)
+// who can act in a scene, in plain words, for the idea stage: only models that move and read at a glance from the seat. (The
+// static cat, birds and mice are left out on purpose: 難しい and 戸 were planned round a cat that looks like a grey donkey.)
+export const ACTORS = 'people: a boy, a girl, a man, a woman, an old man, an old woman, a worker, a chef, a doctor, a man or woman in a suit, a man or woman in a kimono. Animals: a dog (shiba, husky, pug), a fox, a wolf, a deer, a horse, a cow, a pig, a sheep, a llama, an elephant, a chick, fish, a whale, a dolphin, a shark';
+// the kind of word a card teaches, from the dictionary's part of speech (the learner always knows this much)
+export function kindOf(pos = '') {
+  const p = String(pos).split(',')[0];
+  if (/^(adj|adj-i|adj-ix|adj-na|adj-no|adj-pn|adj-f)$/.test(p)) return 'a QUALITY: how something or someone is (such as "tall" or "tired"), not what they do';
+  if (/^v/.test(p)) return 'an ACTION: what someone or something does';
+  if (/^(n|pn)$/.test(p)) return 'the NAME of a thing, a person, a place, a time or an event (a noun), not an action';
+  return null;
+}
+// the ideas worth staging, best first: guessed ones, then the judge's total; a senseless one only when nothing else is left
+export function finalists(ideas, verdicts, scores, n = 3) {
+  const order = [], left = [...ideas];
+  while (left.length && order.length < n) { const s = settle(left, verdicts, scores); order.push(left.splice(left.findIndex((i) => i.n === s.n), 1)[0]); }
+  return order;
+}
+// the plan's Ideas section for the finalists, numbered 1..n, with the judge's own scores (plan_lint wants exactly three)
+export function ideasSection(list, scores, pick) {
+  const K = ['instant', 'story', 'life', 'new', 'sense'], row = (i, k) => { const s = scores.find((x) => Number(x.idea) === i.n) ?? {}, v = K.map((q) => Number(s[q]) || 0); return `${k + 1}. ${i.body.replace(/\s+/g, ' ').trim()} Scores: ${K.map((q, j) => `${q} ${v[j]}`).join(', ')} = ${v.reduce((a, b) => a + b, 0)}`; };
+  return setPick(`## Ideas\n${list.map(row).join('\n')}\n`, pick);
+}
+// staged versions: [{ n, verdict, first }] -> the indexes that tie for best (a picture comparison settles those)
+export function leaders(list) {
+  const r = (x) => (x.verdict ? RANK[x.verdict] + (x.first ? 0.5 : 0) : -1), top = Math.max(...list.map(r));
+  return list.map((x, i) => (r(x) === top ? i : -1)).filter((i) => i >= 0);
+}
 export function settle(ideas, verdicts, scores) {
   const total = (s) => ['instant', 'story', 'life', 'new', 'sense'].reduce((a, k) => a + (Number(s?.[k]) || 0), 0);
   const rows = ideas.map(({ n }) => { const v = verdicts[n], s = scores.find((x) => Number(x.idea) === n); return { n, v, s, sense: Number(s?.sense ?? 0), rank: v ? RANK[v.verdict] + (v.first ? 0.5 : 0) : 0, total: total(s) }; })

@@ -266,6 +266,10 @@ export async function measure({ t, cam, watch = [] }) {
 
   // things wrong on any card, whatever its plan asks (scripts/lib/goals.mjs `always`): each { rule, id, text, point }
   const wrong = stacks;
+  // a place, turn or size that is not a number (an index past the end of a key's values): the thing is simply gone
+  // (2026-12-22, 早い's bell: rotation.x from keys with one value, read at [1]; the pictures crashed instead of saying so)
+  const nan = []; holder.traverse((o) => { if (!nan.some((p) => { for (let q = o.parent; q; q = q.parent) if (q === p) return true; return false; }) && [...o.position.toArray(), o.quaternion.x, o.quaternion.w, ...o.scale.toArray()].some((x) => !Number.isFinite(x))) nan.push(o); });
+  for (const o of nan) wrong.push({ rule: 'broken', id: o.uuid, text: `${o.name || o.type} has a position, turn or size that is not a number, so it is not drawn at all: look for a value read past the end of its keys or an undefined variable where the code sets it`, point: [0, 0, 0] });
   for (const b of bodies) {
     const eyes = b.marks.eyes, mid = b.marks['head (middle)'], model = models().find((x) => x.id === b.id); if (!eyes || !mid) continue;
     const { pts, boneAt } = skin(model), head = pts.filter((p) => /head|hair/i.test(boneAt(p))); if (head.length < 8) continue;

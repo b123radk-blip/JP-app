@@ -25,6 +25,10 @@ export function best(tries) {
 // good enough for the card although not perfect: measured, recognised, nothing odd; only parts missing
 export const usable = (t) => !!t && t.asked !== false && !t.measured?.length && !t.hard?.length && !t.odd?.length;
 
+// Not recognised on its own, but whole and measured: a gold ring on the ground or a hood is hard to name with nothing round
+// it (2026-12-22: みんな and 顔 stopped on those). The scene goes ahead and says what it is; the finished scene has its own test.
+export const passable = (t) => !!t && t.asked !== false && !t.measured?.length;
+
 // The real object stands where the plan had a plain box, and a rounded thing covers less of the picture than its box.
 // 192's object showed 9.6% where the plan, tuned on a box, asked 12; the card rule (plan-a-card "The key things show") is
 // 8. A size goal above the rule that the real object misses becomes the rule's own number. Returns the goals changed.

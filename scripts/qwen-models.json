@@ -1,6 +1,7 @@
 {
  "_about": "Models the Qwen watcher can run (docs/QWEN.md). Pick one with `node scripts/qwen-watch.mjs --model flash` or a plan line `Model: flash`. pi: pi's model flags; repairThinking: --thinking for repair rounds (\"\" keeps pi's); minutes / fixMinutes: time per first / later round (--minutes / --fix-minutes override).",
  "agents": 8,
+ "words": { "plan": "glimmer-basalt", "build": "glimmer-basalt-mix" },
  "default": "27b",
  "models": {
   "27b": {

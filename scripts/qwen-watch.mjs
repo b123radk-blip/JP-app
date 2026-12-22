@@ -26,7 +26,7 @@
 //   --calibrate plans/qwen/calibrate.json [--review-model qwen4]: test the local reviewer on old builds Opus judged, then exit.
 // A plan names its card on a line "Card: <id>" (or "(card <id>)" in its title) and may add inspect flags on a line
 // "Inspect: --loop 9". Without a card or goals file the watcher can't check goals and goes straight to the review.
-import { ideaVerdicts, settle, setPick } from './lib/idea-stage.mjs';
+import { ideaVerdicts, settle, finalists, ideasSection, leaders, ACTORS, kindOf } from './lib/idea-stage.mjs';
 import { roundNotes } from './lib/round-notes.mjs';
 import { peeked, blindLines } from './lib/blind.mjs';
 import { randomBytes } from 'node:crypto';
@@ -35,7 +35,7 @@ import { schedule, readyTasks, blindPatterns, validScores, taskFile, inspectArgs
 import { goalShapes } from './lib/plan-shapes.mjs';
 import { probeEvidence, describeEvidence } from './lib/object-review-io.mjs';
 import { objectProbes } from './lib/object-probes.mjs';
-import { verdict as objectVerdict, best, usable, easeBig } from './lib/object-rounds.mjs';
+import { verdict as objectVerdict, best, usable, passable, easeBig } from './lib/object-rounds.mjs';
 import { execSync, execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, unlinkSync, rmSync, symlinkSync, copyFileSync } from 'node:fs';
 import { cpus } from 'node:os';
@@ -384,6 +384,11 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
     }
     commitLeftovers(`Object task ${name}: keep round ${b.round}'s version`);
     if (usable(b) && !blindO.length) { outcome = goesAhead(b.round, b.soft, b.notes); library(); }
+    else if (passable(b) && !blindO.length) {
+      const odd = [...b.hard, ...b.odd].map((l) => l.match(/the model said "([^"]+)"/)?.[1] ?? l.match(/found it (.*?)\. Make the part/)?.[1]).filter(Boolean).slice(0, 2);
+      noteForBuild(name, obj, b.soft, [...b.notes, `alone, a fresh model did not recognise the ${obj}${odd.length ? ` (it said: ${odd.join('; ')})` : ''}: what happens in the scene must make clear what it is.`]);
+      outcome = `OBJECT DONE (round ${b.round}) (went ahead, not recognised on its own, see its notes)`;
+    }
   }
   return `${outcome ?? `NOT DONE: ${why?.split('\n').length ?? 0} problems after 3 rounds`}${blindO.length ? ` (blind broken: ${[...new Set(blindO)].join(', ')})` : ''}`;
 }
@@ -430,28 +435,93 @@ model that sees only the picture and asks what it is, and yes/no questions about
   if (files.length) say(`Watcher: queued ${files.length} object task${files.length > 1 ? 's' : ''} before the build: ${files.join(', ')}`);
   return files;
 }
-// The ideas come first, on their own: a short session writes only the three ideas, a fresh model guesses the word from
-// each and a fresh judge scores them, and the plan is made for the one that says the word. If none does, one more try.
-// -> { n, text } for the planning prompt, or null (a task with a line "Idea: ..." has its idea already)
+// The ideas come first, on their own: a short session writes nine, a fresh model guesses the word from each and a fresh
+// judge scores them. The best three are STAGED (stageThem below), because an idea that reads in words often stops reading
+// once it stands there (2026-12-22: 雪, 戸 and 難しい).  -> { ideas, scores, why } or null (a task line "Idea: ..." skips this)
+const IDEAS = 9, FINAL = 3;
+const wordFacts = (card) => { const c = JSON.parse(readFileSync(`content/cards/${card}.json`, 'utf8')); return { c, kind: kindOf(c.pos) }; };
 async function ideaStage(name, plan, md, card, M, say, rec) {
   if (/^Idea:/m.test(plan) || process.env.QWEN_NO_IDEA_STAGE || !card || !md) return null;
+  const { c, kind } = wordFacts(card);
   let told = '', got = null;
   for (let n = 1; n <= 2; n++) {
-    const r = await runPi(name, 1, `Read the skill plan-a-card, only its Stage 1 down to "Does it say the word?", then the task plans/qwen/queue/${name}. Do ONLY this now: write ${md} with nothing but the section \`## Ideas\` in the exact form the skill shows (three really different ideas, one of them [no person], scores, the pick). Each idea is two or three sentences: who or what acts, what goes wrong or changes, and the LAST thing seen, which must be the meaning. Do not name the word or its meaning in an idea. No layout, no goals, no objects, no code, no report, no commit: write the file and stop.${told}`, Math.min(M.first, 10 * 60000), M);
+    const r = await runPi(name, 1, `Do ONLY this now. A flash card teaches a child the Japanese word ${c.word ?? c.kanji} (${c.primaryReading ?? ''}), meaning "${c.meaning}"${kind ? `; the word is ${kind}` : ''}. A short looping 3D animation (7-9 seconds, no text, no sound) must make a child who has never seen the word think of its meaning at a glance.
+
+Write ${IDEAS} really different ideas to the file ${md}, with nothing else in the file, in exactly this form:
+## Ideas
+1. <two or three sentences>. Scores: instant 0, story 0, life 0, new 0, sense 0 = 0
+2. ...
+**Pick: idea 1**
+(the scores and the pick stay as they are: others will score them)
+
+Each idea says who or what acts, what changes, and the LAST thing seen, which must be the meaning itself.
+- Only these can act: ${ACTORS}. No cat, bird, mouse or insect: there is no good model. At most two people or animals.
+- At least three ideas have no person in them.
+- Things are simple shapes (boxes, discs, cylinders): no soft cloth, no drawings, no tiny details, no writing.
+- A naming word: that thing itself is big, in the middle, and does something only it does. A quality: the same thing twice, or before and after, so the difference is the point. Weather fills the whole scene, not a small spot.
+- Think first of what everyone pictures at once for this word (busy: a phone at the ear, work piling up, a child pulling at a sleeve). The obvious picture beats a clever story.
+- Do not write the word or its meaning in an idea.
+No layout, no code, no report, no commit: write the file and stop. Read no other file.${told}`, Math.min(M.first, 8 * 60000), M);
     rec.push(`pi, ideas only (${M.name}): ${r.timedOut ? 'timed out' : r.code ?? r.signal ?? r.error} after ${mins(r.ms)} min.`);
     const { ideas } = existsSync(md) ? ideasOf(readFileSync(md, 'utf8')) : { ideas: [] };
-    if (ideas.length < 3) { say('Ideas first: no list of three ideas; planning goes on without it'); return got; }
-    const g = await run(process.execPath, ['scripts/guess.mjs', card, '--ideas', md, '--model', M.name], { ms: 12 * 60000 });
+    if (ideas.length < 3 || new Set(ideas.map((i) => i.n)).size !== ideas.length) { say('Ideas first: no usable list of ideas; planning goes on without it'); return got; }
+    const g = await run(process.execPath, ['scripts/guess.mjs', card, '--ideas', md, '--model', M.name, '--quick', '--jobs', '3'], { ms: 15 * 60000 });
     if (/not answering/.test(g.out)) throw Error(SERVER_DOWN);
-    const s = settle(ideas, ideaVerdicts(g.out), await judgeIdeas(md, card, M, say, rec, true));
-    writeFileSync(md, setPick(readFileSync(md, 'utf8'), s.n));
-    say(`Ideas first (try ${n}): idea ${s.n}${s.ok ? '' : ', but it does not say the word yet'}`); rec.push(...s.why.map((w) => `- ${w}`));
-    got = { n: s.n, body: ideas.find((i) => i.n === s.n).body, text: `The ideas are already settled in ${md} (a fresh model guessed the word from each, a fresh judge scored them): plan idea ${s.n} and keep the Ideas section as it is.\n${s.why.join('\n')}${s.ok ? '' : `\nIdea ${s.n} still reads as something else: sharpen what happens and how it ends so the meaning is the last thing seen.`}` };
-    if (s.ok) break;
-    told = `\n\nThe three ideas now in ${md} were tested on a fresh model and none says the word:\n${s.why.join('\n')}\nWrite three NEW ones that avoid those readings.`;
+    const v = ideaVerdicts(g.out), scores = await judgeIdeas(md, card, M, say, rec, true), top = finalists(ideas, v, scores, FINAL), hits = ideas.filter((i) => v[i.n]?.verdict === 'GUESSED').length;
+    say(`Ideas first (try ${n}): ${hits} of ${ideas.length} ideas say the word; staging ideas ${top.map((i) => i.n).join(', ')}`); rec.push(...settle(ideas, v, scores).why.map((w) => `- ${w}`));
+    // (a second try that is no better doesn't replace the first)
+    if (!got || hits > got.hits) got = { ideas: top, scores, verdicts: v, hits };
+    if (hits) break;
+    told = `\n\nThese ideas were tested on a fresh model and none says the word:\n${settle(ideas, v, scores).why.join('\n')}\nWrite ${IDEAS} NEW ones that avoid those readings.`;
   }
-  commitLeftovers(`Ideas first: ${name}`);
   return got;
+}
+// The best ideas, each built once as a rough layout (real people, boxes for new things), and the word guessed from its
+// picture. Ties are settled by a fresh model comparing the two pictures. The winner's layout is where the plan starts.
+// -> { n, body, text } for the planning prompt; { lost } when none says the word, even after one repair of the best
+async function stageThem(name, plan, md, lay, card, M, got, say, rec) {
+  const { c, kind } = wordFacts(card), dir = dirname(lay), versions = [];
+  mkdirSync(dir, { recursive: true });
+  const rough = async (k, idea, more = '') => {
+    const f = `${dir}/rough-${k}.json`;
+    const r = await runPi(name, 1, `Do ONLY this now: stage one idea as a rough layout, the file ${f}. It is for a flash card with the word ${c.word ?? c.kanji}, "${c.meaning}"${kind ? ` (${kind})` : ''}; a fresh model will look at its picture, without the word, and say what it teaches.
+
+The idea: ${idea.body.replace(/\s+/g, ' ')}
+
+Read the comment at the top of src/effects/vignettes/blockout.js (the layout format) and the finished example plans/qwen/qplans/201-busy/layout.json, and nothing else unless you need a model's name (docs/MODELS.md) or an object's (src/effects/pieces/objects/library.json).
+Write the file as {"type": "blockout", "loop": 8, "ramp": 0.4, "payoff": <second when the meaning lands>, "things": [...]}. The word stands to the left: use x 0.2 to 1.4, y from 0, z -0.3 to 0.4.
+How it must look, from the learner's seat straight in front:
+- The thing the meaning rests on is the BIGGEST or brightest thing, in the middle, with nothing in front of it. A person is 0.9 tall; a thing that matters is at least 0.25 wide.
+- People face the learner (turn within 40 degrees of 0) unless their back is the point; nobody stands in front of anybody; faces are free of hands, hair and props.
+- Only what the idea needs: no markers on the ground, no walls or floors that add nothing.
+- The action is large (moves of 0.3 or more) and the payoff stays on screen for at least 1.5 seconds.
+- A new thing that is not in the library: "make" it from simple coloured shapes (kit code), so the picture shows it, not a grey box.
+Then run: node scripts/plan-check.mjs ${card} ${f} --times 1,${'<payoff>'},7 and open .cache/plan-check/${card}/seat.jpg with your read tool. Look at it as a child would: is it plain what this is about? Fix what is hidden, small, sunk or turned away, and look again, at most three times. No goals, no plan, no code, no commit.${more}`, Math.min(M.first, 10 * 60000), M);
+    rec.push(`pi, rough scene ${k} (idea ${idea.n}): ${r.timedOut ? 'timed out' : r.code ?? r.signal ?? r.error} after ${mins(r.ms)} min.`);
+    try { JSON.parse(readFileSync(f, 'utf8')); } catch { say(`Rough scene ${k}: no usable layout`); return null; }
+    const out = `.cache/guess/${card}/rough-${k}`, g = await run(process.execPath, ['scripts/guess.mjs', card, '--model', M.name, '--layout', f, '--out', out], { ms: 12 * 60000 });
+    if (/not answering/.test(g.out)) throw Error(SERVER_DOWN);
+    const l = g.out.split(/\r?\n/).find((x) => /^\s+(GUESSED|PICKED|LOST) /.test(x))?.trim(); if (!l) { say(`Rough scene ${k}: could not be judged (${tail(g.out, 1)})`); return null; }
+    say(`Rough scene ${k} (idea ${idea.n}): ${l.slice(0, 260)}`);
+    const v = { k, f, idea, img: `${out}/probe-1.png`, verdict: l.split(' ')[0], first: / first$/.test(l), text: l }; versions.push(v); return v;
+  };
+  const compare = async (a, b) => {
+    const r = await run(process.execPath, ['scripts/compare-scenes.mjs', card, a.img, b.img, '--model', M.name], { ms: 10 * 60000 });
+    if (/not answering/.test(r.out)) throw Error(SERVER_DOWN);
+    const l = r.out.split(/\r?\n/).find((x) => /^(FIRST|SECOND|SAME)/.test(x)) ?? 'SAME'; say(`Compared rough scenes ${a.k} and ${b.k}: ${l.slice(0, 260)}`);
+    return /^SECOND/.test(l) ? b : a;
+  };
+  const choose = async () => { const at = leaders(versions).map((i) => versions[i]); let w = at[0]; for (const x of at.slice(1)) w = await compare(w, x); return w; };
+  for (const [i, idea] of got.ideas.entries()) await rough(i + 1, idea);
+  if (!versions.length) return null;
+  let win = await choose();
+  if (win.verdict === 'LOST') { await rough(versions.length + 1, win.idea, `\n\nAn earlier staging of this idea is in ${win.f}. ${win.text}\nStart from it and change what you must so the picture says the right thing.`); win = await choose(); }
+  writeFileSync(md, ideasSection(got.ideas, got.scores, got.ideas.indexOf(win.idea) + 1));
+  writeFileSync(lay, readFileSync(win.f)); commitLeftovers(`Ideas and rough scenes: ${name}`);
+  if (win.verdict === 'LOST') return { lost: win.text };
+  say(`Rough scenes: number ${win.k} wins`);
+  const n = got.ideas.indexOf(win.idea) + 1;
+  return { n, body: ideasOf(readFileSync(md, 'utf8')).ideas.find((i) => i.n === n).body, text: `The idea and its staging are settled. ${versions.length} rough scenes were made and a fresh model guessed the word from their pictures: ${lay} holds the winner (idea ${n} in ${md}: ${win.text}). Keep its Ideas section, who stands where, what is biggest and how it ends. Your job is the rest: make that layout exact (reaches, resting, no faults), write the goals from its numbers, the objects and the plan. If you must move something, keep the picture saying the same thing.` };
 }
 // What does it teach? (scripts/guess.mjs) A fresh model guesses the word from the picture alone. -> the LOST line, or null
 // (one LOST can be bad luck, 石鹸 was lost once and then guessed twice: it counts when a second fresh model agrees)
@@ -466,7 +536,12 @@ async function guessMeaning(card, M, args, rec, say, again = false) {
 }
 async function planTask(name, plan, M, t0, base, rec, say) {
   const outs = (plan.match(/^Out:\s*(.+)$/m)?.[1] ?? '').split(/\s*,\s*/).filter(Boolean), card = plan.match(/^Card:\s*(\S+)/m)?.[1], md = outs.find((f) => f.endsWith('.md'));
-  say('## The ideas'); const settled = await ideaStage(name, plan, md, card, M, say, rec);
+  const lay0 = outs.find((f) => /layout/.test(f) && f.endsWith('.json'));
+  say('## The ideas'); const got = await ideaStage(name, plan, md, card, M, say, rec), settled = got && lay0 ? await stageThem(name, plan, md, lay0, card, M, got, say, rec) : null;
+  if (settled?.lost) {
+    mkdirSync(D, { recursive: true }); writeFileSync(`${D}/${name}`, `# NOT PLANNED (written by qwen-watch)\n\nNone of the staged ideas says the word. The rough scenes are beside ${lay0}.\n\n${settled.lost}\n`); commitLeftovers(`No staged idea says the word: ${name}`);
+    return `NEEDS OPUS: no staged idea says the word: ${settled.lost.replace(/\s+/g, ' ').slice(0, 220)}`;
+  }
   say('## Qwen plans');
   let r = await runPi(name, 1, planTaskPrompt(name, Math.round(M.first / 60000)) + (settled ? `\n\n${settled.text}\n` : ''), M.first, M);
   if (r.stuck) say(`Watcher: stopped Qwen's round early: ${r.stuck}`);
@@ -687,7 +762,7 @@ const checkText = (c) => [c.testOk ? 'npm test: passed' : `npm test FAILED:\n\`\
   c.goalsOk == null ? '' : `${c.goalsLine}\n${c.goalLines.join('\n')}${c.inspectTail ? `\n\`\`\`\n${c.inspectTail}\n\`\`\`` : ''}`].filter(Boolean).join('\n\n');
 
 // files neither agent may change: the plan, its goals, and the measuring code
-const PROTECTED = (name) => ['scripts/lib/input-json.mjs','scripts/lib/queue-policy.mjs','scripts/lib/launch-local.mjs','scripts/lib/plan-shapes.mjs','scripts/lib/plan-rules.mjs','scripts/lib/brief-words.mjs','scripts/lib/browser.mjs','scripts/nudge.mjs','scripts/guess.mjs','scripts/lib/nudge.mjs','scripts/lib/guess.mjs','scripts/lib/idea-stage.mjs','scripts/lib/object-rounds.mjs','scripts/merge-keys.mjs','.gitattributes','scripts/lib/ask-model.mjs','scripts/lib/check-engine.mjs','scripts/lib/blockout-page.mjs','src/app/screens/preview.js','src/effects/vignettes/blockout.js',`plans/qwen/goals/${bare(name)}.layout.json`,`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/lib/realism.mjs', 'scripts/lib/body.mjs', 'plans/qwen/verbs/sweep.json', 'plans/qwen/verbs/index.json', ...['hand-over', 'wear-face', 'wear-head', 'unlock-open', 'leap', 'eat-drink'].map((v) => `plans/qwen/verbs/${v}.json`), 'scripts/plan-lint.mjs', 'scripts/lib/plan-lint.mjs', 'scripts/plan-check.mjs', 'scripts/kit-try.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts', 'scripts/probe.mjs', 'scripts/object-check.mjs', 'scripts/object-verify.mjs', 'scripts/lib/object-probes.mjs', 'scripts/lib/object-views.mjs', 'scripts/lib/object-rounds.mjs', 'scripts/lib/object-review-io.mjs', 'scripts/pi/skills/make-an-object/SKILL.md', 'scripts/describe-object.mjs', 'scripts/read-back.mjs', 'src/effects/pieces/objects/library.json', 'scripts/lib/object-lint.mjs', 'src/effects/pieces/object-parts.js', 'src/effects/pieces/shape-kit.js', 'src/effects/vignettes/object-view.js', ...(existsSync(`${Q}/${name}`) ? [readFileSync(`${Q}/${name}`, 'utf8').match(/^Probe:\s*(\S+\.json)\s*$/m)?.[1]].filter(Boolean) : [])];
+const PROTECTED = (name) => ['scripts/lib/input-json.mjs','scripts/lib/queue-policy.mjs','scripts/lib/launch-local.mjs','scripts/lib/plan-shapes.mjs','scripts/lib/plan-rules.mjs','scripts/lib/brief-words.mjs','scripts/lib/browser.mjs','scripts/nudge.mjs','scripts/guess.mjs','scripts/lib/nudge.mjs','scripts/lib/guess.mjs','scripts/lib/idea-stage.mjs','scripts/lib/object-rounds.mjs','scripts/merge-keys.mjs','scripts/compare-scenes.mjs','.gitattributes','scripts/lib/ask-model.mjs','scripts/lib/check-engine.mjs','scripts/lib/blockout-page.mjs','src/app/screens/preview.js','src/effects/vignettes/blockout.js',`plans/qwen/goals/${bare(name)}.layout.json`,`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/lib/realism.mjs', 'scripts/lib/body.mjs', 'plans/qwen/verbs/sweep.json', 'plans/qwen/verbs/index.json', ...['hand-over', 'wear-face', 'wear-head', 'unlock-open', 'leap', 'eat-drink'].map((v) => `plans/qwen/verbs/${v}.json`), 'scripts/plan-lint.mjs', 'scripts/lib/plan-lint.mjs', 'scripts/plan-check.mjs', 'scripts/kit-try.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts', 'scripts/probe.mjs', 'scripts/object-check.mjs', 'scripts/object-verify.mjs', 'scripts/lib/object-probes.mjs', 'scripts/lib/object-views.mjs', 'scripts/lib/object-rounds.mjs', 'scripts/lib/object-review-io.mjs', 'scripts/pi/skills/make-an-object/SKILL.md', 'scripts/describe-object.mjs', 'scripts/read-back.mjs', 'src/effects/pieces/objects/library.json', 'scripts/lib/object-lint.mjs', 'src/effects/pieces/object-parts.js', 'src/effects/pieces/shape-kit.js', 'src/effects/vignettes/object-view.js', ...(existsSync(`${Q}/${name}`) ? [readFileSync(`${Q}/${name}`, 'utf8').match(/^Probe:\s*(\S+\.json)\s*$/m)?.[1]].filter(Boolean) : [])];
 function guard(name, base) {
   const files = PROTECTED(name);
   const diff = gitArgs('diff','--no-renames','--name-only','-z',base,'--',...files).split('\0').filter(Boolean);

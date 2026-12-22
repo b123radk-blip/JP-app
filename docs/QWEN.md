@@ -176,9 +176,13 @@ Measured on 99 minutes of planning: 56% was waiting for plan-check, and half its
 
 Brad's blind picks on three words agreed with `guess.mjs` every time, while both 忙しい scenes passed every measured goal,
 were approved, and taught another word. So:
-- **Ideas first** (`ideaStage`, `scripts/lib/idea-stage.mjs`): before any layout a short session writes only the three ideas, a fresh
-  model guesses the word from each and the judge scores them; the best one that says the word is planned (none does: three new
-  ones, once). A task line `Idea: <text>` skips this.
+- **Nine ideas, three rough scenes** (`ideaStage`, `stageThem`): before any plan a short session writes nine ideas, a fresh model
+  guesses the word from each and a judge scores them. The best three are each staged once as a rough layout
+  (`qplans/<n>-<word>/rough-1..3.json`), the word is guessed from their pictures, and `compare-scenes.mjs` settles ties. The plan
+  starts from the winner's layout. If none says the word, the best gets one repair; still lost, the word is held at once.
+  A task line `Idea: <text>` skips all this.
+- The guesser is told the kind of word (thing, action, quality), as the learner is: 戸 "door" was LOST for "enter".
+- An object nobody recognises on its own no longer stops its card: the scene goes ahead with a note and has its own test.
 - **LOST means another round.** Asked again by a second fresh model first (one LOST can be bad luck). A rough scene that is
   still LOST after its repair round is held (NEEDS OPUS), not built. A finished one goes back to the builder once, then ends as
   `NEEDS A LOOK`, never APPROVED.
@@ -186,6 +190,15 @@ were approved, and taught another word. So:
   nothing someone holds is in another person's face, stacked things touch, and no head swings along with a thing going
   quickly back and forth (石鹸). Checked on 190 existing cards: no false alarm.
 - Kit: `a.phoneAtEar`, layout `"worn": { "on": "ear" }`, library objects `handset` and `folder`.
+
+## Queue words yourself (2026-12-22)
+
+    node scripts/queue-words.mjs --next 8 --go        the next 8 words that have no scene
+    node scripts/queue-words.mjs 難しい 早い --go        these words
+    node scripts/queue-words.mjs 難しい --again --go    start one over
+
+Without `--go` it only lists them. It writes the scene stubs and the planning tasks (template `plans/qwen/templates/plan-word.md`) and
+commits them; the running watcher starts them within a minute. Models: `"words"` in `scripts/qwen-models.json`.
 
 ## Several agents at once (2026-12-22)
 

@@ -69,7 +69,7 @@ export function lint(plan, goals, layout, { loop: loopIn, meaning = '', verbs = 
   const ideas = text.split(/^##[ \t]+Ideas[ \t]*\r?$/m)[1]?.split(/^#{1,2}[ \t]+/m)[0] ?? '';
   if (!ideas) say('error', 'ideas', 'no "## Ideas" section: the plan picks the first idea it thought of', 'write three different ideas (at least one with no person: an animal, an object, nature), score each 0-3 on instant / story / life / new, and pick the best');
   else if ((ideas.match(/^\s*(\d+[.)]|[-*])\s+\S/gm) ?? []).length < 3) say('error', 'ideas', 'the Ideas section lists fewer than three ideas', 'three really different ideas, at least one with no person');
-  if (ideas && !/^\s*(?:\d+[.)]|[-*])\s+\[no person\]/im.test(ideas))
+  if (ideas && !/^Settled: idea /m.test(plan) && !/^\s*(?:\d+[.)]|[-*])\s+\[no person\]/im.test(ideas))
     say('error', 'ideas', 'no idea marked [no person]', 'start one idea with "- [no person]" and name the animal, object or plant doing the action');
   const payoff = text.match(/^Payoff:[ \t]*(\d+(?:\.\d+)?)[ \t]*s?[ \t]*[:\u2014-][ \t]*(\S.*)$/m);
   if (!payoff) say('error', 'payoff', 'no `Payoff: <second>: <what happens>` line: nothing marks the moment the meaning lands', 'name the payoff moment and what reacts to it');

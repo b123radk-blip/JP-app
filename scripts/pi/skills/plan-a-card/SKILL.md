@@ -13,7 +13,7 @@ stop tuning it: say in plan.md what fails and why, and go on (a builder or Opus 
 
 ## Stage 1: ideas, then story and beats (plan.md)
 - **Three ideas first** (a section `## Ideas` in plan.md): three really different ways to show the meaning, and **at
-  least one with no person** (an animal, an object or nature doing it: a cat waiting by its empty bowl, a kettle that
+  least one with no person** (an animal, an object or nature doing it: a dog waiting by its empty bowl, a kettle that
   boils, a flower opening); mark that one `[no person]` (plan_lint looks for it). Each idea names who or what
   acts, the cue, and the visible result. Score each 0-3 on: *instant* (a child gets it at a glance), *story* (something changes: a
   start, a turn, a payoff), *life* (someone or something reacts: a jump, a wag, a glance, a smile), *new* (not a person
@@ -96,6 +96,15 @@ by object tasks BEFORE the build, each checked alone and asked about by a model 
   `"box": <its size>` so plan_check can measure it until it is made; size and box agree.
 
 ## Stage 2: layout (layout.json), then plan_check
+**A settled layout:** when the prompt says a rough scene won, layout.json is that scene and a fresh model already read the word
+from it. Keep who stands where, what is biggest and the ending; make it exact, don't restage it.
+**What the learner must see** (each of these sank a plan on 2026-12-22):
+- The thing the word is about is the biggest or brightest thing, in the middle, unhidden. A small prop with the meaning on it fails:
+  雪 fell on one tray by her face and read as "blowing". Weather fills the whole scene.
+- Only animals that read at a glance: shiba, husky, pug, fox, wolf, deer, horse, cow, pig, sheep, llama, elephant, chick, fish,
+  whale, dolphin, shark. The `cat` and the birds are static grey shapes: 難しい's cat was taken for a donkey.
+- No markers on the ground (rings, pads, arrows), and no object the story works without: みんな stopped on a gold ring nobody needed.
+- Each thing has its own side: a phone left, papers right, a child on the free side; nothing in front of a face.
 Batch related changes. Run `plan_check` (card, layout, goals) once per batch.
 **Do not tune numbers by hand.** As soon as 4 goals or fewer fail, call `nudge` (card, layout, goals): it tries hundreds of
 small moves and writes the ones that work into the layout. If it says no small move clears a goal, two goals pull against

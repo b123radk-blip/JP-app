@@ -136,7 +136,7 @@ export function shortfall(why) {
 }
 // what no card may do, whatever its plan asks (inspect-page.mjs `wrong`); one line each, only on cards it comes up on. A
 // single measured moment is let go (a phone on its way to the ear passes the cheek).
-const ALWAYS = { phone: 'a phone is held at the ear, in a hand', face: 'nothing someone holds is in another person\'s face', stack: 'stacked things lie on each other' };
+const ALWAYS = { broken: 'every thing has a real place, turn and size', phone: 'a phone is held at the ear, in a hand', face: 'nothing someone holds is in another person\'s face', stack: 'stacked things lie on each other' };
 export function goalChecker(all) {
   const always = new Map();   // rule|who -> { rule, at: Set, text }
   const goals = all.filter((g) => !motionGoal(g));

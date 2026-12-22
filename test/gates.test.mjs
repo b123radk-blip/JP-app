@@ -3,7 +3,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { headSwings } from '../scripts/lib/body.mjs';
 import { goalChecker } from '../scripts/lib/goals.mjs';
-import { ideaVerdicts, settle, setPick } from '../scripts/lib/idea-stage.mjs';
+import { ideaVerdicts, settle, setPick, finalists, ideasSection, leaders, kindOf } from '../scripts/lib/idea-stage.mjs';
+import { ideasOf, planRules } from '../scripts/lib/plan-rules.mjs';
+import { guessPrompt } from '../scripts/lib/guess.mjs';
 import { mergeText } from '../scripts/merge-keys.mjs';
 import { readyTasks } from '../scripts/lib/queue-policy.mjs';
 
@@ -42,4 +44,14 @@ test('tasks that can run side by side: not two on one card, a barrier only alone
   const rows = [row('a.md', 'Card: w1'), row('b.md', 'Card: w1'), row('c.md', 'Card: w2'), row('d.md', 'Wait: a.md'), row('e.md', 'Wait: all')];
   assert.deepEqual(readyTasks(rows).ready, ['a.md', 'c.md']); assert.deepEqual(readyTasks(rows, ['c.md']).ready, ['a.md']);
   assert.deepEqual(readyTasks([row('e.md', 'Wait: all')]).ready, ['e.md']); assert.deepEqual(readyTasks([row('e.md', 'Wait: all'), row('f.md', 'Card: w3')], ['f.md']).ready, []);
+});
+test('nine ideas become three finalists in the form plan_lint reads; ties among staged scenes are found; the guesser knows the kind of word', () => {
+  const ideas = [1, 2, 3, 4, 5].map((n) => ({ n, body: `Idea ${n} happens.` })), sc = ideas.map(({ n }) => ({ idea: n, instant: n % 3 + 1, story: 2, life: 2, new: 2, sense: 3 }));
+  const v = ideaVerdicts('  GUESSED idea 4: said "x" first\n  GUESSED idea 1: said "x" as guess 3, after "y"\n  LOST idea 5: reads as "z"');
+  const top = finalists(ideas, v, sc); assert.equal(top.length, 3); assert.deepEqual(top.slice(0, 2).map((i) => i.n).sort(), [1, 4]);
+  const md = ideasSection(top, sc, 2), back = ideasOf(md); assert.equal(back.pick, 2); assert.deepEqual(back.ideas.map((i) => i.n), [1, 2, 3]);
+  assert.deepEqual(planRules(md, [], []).filter((x) => x.rule === 'ideas' && /score|exactly|below|lacks/.test(x.msg)), []);
+  assert.deepEqual(leaders([{ verdict: 'GUESSED', first: true }, { verdict: 'LOST' }, { verdict: 'GUESSED', first: true }]), [0, 2]);
+  assert.match(kindOf('n'), /noun/); assert.match(kindOf('adj-i'), /QUALITY/); assert.match(kindOf('v5u,vt'), /ACTION/); assert.equal(kindOf('adv'), null);
+  assert.match(guessPrompt({ text: 'x', kind: kindOf('n') }), /The word is the NAME/); assert.match(guessPrompt({ text: 'x' }), /a thing, an action/);
 });

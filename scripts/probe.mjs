@@ -88,7 +88,7 @@ try {
         if (!(o.isMesh || o.isSkinnedMesh || o.isInstancedMesh) || !shown(o)) return;
         box.setFromObject(o); if (box.isEmpty()) return;
         for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
-          v.set(x, y, z).project(kit.camera); if (v.z > 1 || Math.abs(v.x) > 1.6 || Math.abs(v.y) > 1.6) continue;
+          v.set(x, y, z).project(kit.camera); if (!Number.isFinite(v.x + v.y + v.z) || v.z > 1 || Math.abs(v.x) > 1.6 || Math.abs(v.y) > 1.6) continue;
           xs.push((v.x + 1) / 2 * W); ys.push((1 - v.y) / 2 * H);
         }
       });

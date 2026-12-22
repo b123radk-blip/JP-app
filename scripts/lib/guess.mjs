@@ -21,7 +21,7 @@ const END = 'End your answer with one line of JSON:';
 
 export const guessPrompt = (c) => `${scene(c)}
 
-The animation is on a flash card. It teaches a child ONE everyday word (a thing, an action, a feeling or a quality), with no text to help.
+The animation is on a flash card. It teaches a child ONE everyday word${c.kind ? `. The word is ${c.kind}.` : ' (a thing, an action, a feeling or a quality), with no text to help.'}
 Which word does it teach? Think of what a child would shout out, not of what the maker might have meant. Name four different words or short phrases, the likeliest first.
 ${END} {"guesses": ["...", "...", "...", "..."], "why": "<what you see that says your first guess, one sentence>"}
 `;
