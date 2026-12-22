@@ -1,0 +1,176 @@
+[
+ {
+  "goal": "the woman shows",
+  "visible": "gal2",
+  "min": 50
+ },
+ {
+  "goal": "the kanji stays clear",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "the mixed cube shows big",
+  "big": "cube",
+  "min": 15
+ },
+ {
+  "goal": "the cube shows at the payoff",
+  "big": "cube",
+  "min": 15,
+  "t": [
+   6,
+   7.6
+  ]
+ },
+ {
+  "goal": "the learner sees the cube",
+  "sees": "cube",
+  "min": 60,
+  "t": [
+   0,
+   8
+  ]
+ },
+ {
+  "goal": "left question mark shows at the payoff",
+  "big": "qmarkL",
+  "min": 8,
+  "t": [
+   6,
+   7.6
+  ]
+ },
+ {
+  "goal": "right question mark shows at the payoff",
+  "big": "qmarkR",
+  "min": 8,
+  "t": [
+   6,
+   7.6
+  ]
+ },
+ {
+  "goal": "the learner sees the left question mark",
+  "sees": "qmarkL",
+  "min": 60,
+  "t": [
+   6,
+   7.6
+  ]
+ },
+ {
+  "goal": "the learner sees the right question mark",
+  "sees": "qmarkR",
+  "min": 60,
+  "t": [
+   6,
+   7.6
+  ]
+ },
+ {
+  "goal": "sweat flies off her head at the end",
+  "big": "sweat",
+  "min": 3,
+  "t": [
+   6,
+   7
+  ]
+ },
+ {
+  "goal": "nothing through her",
+  "clear": "gal2"
+ },
+ {
+  "goal": "her left hand holds the cube",
+  "touches": "cube",
+  "by": "gal2 left hand",
+  "t": [
+   0,
+   8
+  ]
+ },
+ {
+  "goal": "her right hand holds the cube",
+  "touches": "cube",
+  "by": "gal2 right hand",
+  "t": [
+   0,
+   8
+  ]
+ },
+ {
+  "goal": "top layer twists",
+  "turns": "cubeTop",
+  "min": 30,
+  "t": [
+   1,
+   1.9
+  ]
+ },
+ {
+  "goal": "middle layer twists",
+  "turns": "cube",
+  "min": 30,
+  "t": [
+   2.2,
+   3.1
+  ]
+ },
+ {
+  "goal": "top layer twists again",
+  "turns": "cubeTop",
+  "min": 30,
+  "t": [
+   3.6,
+   4.2
+  ]
+ },
+ {
+  "goal": "middle layer twists again",
+  "turns": "cube",
+  "min": 30,
+  "t": [
+   4.5,
+   5.1
+  ]
+ },
+ {
+  "goal": "she tilts toward the learner at the payoff",
+  "looks": "gal2",
+  "at": "cube",
+  "t": [
+   6,
+   7.2
+  ],
+  "max": 45
+ },
+ {
+  "goal": "the cube is a mixed colour cube",
+  "probe": "What is she holding?",
+  "choices": [
+   "a cube covered in small red, blue, yellow, green and white squares",
+   "a plain grey box",
+   "a loaf of bread",
+   "a book"
+  ],
+  "answer": "a cube covered in small red, blue, yellow, green and white squares",
+  "t": 2
+ },
+ {
+  "goal": "she is stuck on the puzzle",
+  "probe": "How does she look at the end?",
+  "choices": [
+   "puzzled and stuck, with question marks over her head",
+   "happy and dancing",
+   "asleep",
+   "bored and ignoring it"
+  ],
+  "answer": "puzzled and stuck, with question marks over her head",
+  "t": [
+   5.9,
+   6.5,
+   7.1
+  ]
+ }
+]

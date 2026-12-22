@@ -1,0 +1,400 @@
+{
+ "type": "blockout",
+ "loop": 8,
+ "ramp": 0.4,
+ "payoff": 6.2,
+ "things": [
+  {
+   "model": "gal2",
+   "h": "ADULT",
+   "keys": [
+    [
+     0,
+     0.45,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5.2,
+     0.45,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     5.8,
+     0.45,
+     0,
+     0,
+     0,
+     0,
+     9
+    ],
+    [
+     7.6,
+     0.45,
+     0,
+     0,
+     0,
+     0,
+     9
+    ],
+    [
+     8,
+     0.45,
+     0,
+     0,
+     0,
+     0,
+     0
+    ]
+   ],
+   "clips": [
+    [
+     0,
+     "Idle"
+    ]
+   ],
+   "hands": [
+    {
+     "side": "L",
+     "to": [
+      0.62,
+      0.46,
+      0.19
+     ],
+     "t": [
+      0,
+      8
+     ]
+    },
+    {
+     "side": "R",
+     "to": [
+      0.3,
+      0.46,
+      0.19
+     ],
+     "t": [
+      0,
+      8
+     ]
+    }
+   ],
+   "looks": [
+    {
+     "at": "cube",
+     "t": [
+      5.8,
+      7.6
+     ]
+    }
+   ]
+  },
+  {
+   "name": "cube",
+   "pivot": "middle",
+   "make": "const g = new THREE.Group(); const pal = [0xd93a2e, 0x2e6fd9, 0xf2c531, 0x3aa85c, 0xf5f5f0]; const mkFace = function (ry, rx) { const fg = new THREE.Group(); fg.rotation.y = ry; fg.rotation.x = rx; g.add(fg); return fg; }; const st = function (fg, x, y, z, r, c, f) { fg.add(solidProp([[G.box(0.10*u, 0.10*u, 0.014*u, x*u, y*u, z*u), pal[(1*3 + f*2 + r*3 + c*2) % 5]]])); }; g.add(solidProp([[G.box(0.34*u, 0.115*u, 0.34*u, 0, 0, 0), 0x2f3438]])); for (let f = 0; f < 4; f++) { const fg = mkFace(f * Math.PI / 2, 0); for (let c = 0; c < 3; c++) st(fg, (c-1)*0.115, 0, 0.178, 0, c, f); } return g;",
+   "keys": [
+    [
+     0,
+     0.46,
+     0.47,
+     0.29,
+     15
+    ],
+    [
+     2.2,
+     0.46,
+     0.47,
+     0.29,
+     15
+    ],
+    [
+     2.5,
+     0.46,
+     0.47,
+     0.29,
+     -18
+    ],
+    [
+     4.5,
+     0.46,
+     0.47,
+     0.29,
+     -18
+    ],
+    [
+     4.9,
+     0.46,
+     0.47,
+     0.29,
+     26
+    ],
+    [
+     5.9,
+     0.46,
+     0.47,
+     0.29,
+     -18
+    ],
+    [
+     7.6,
+     0.46,
+     0.47,
+     0.29,
+     -18
+    ],
+    [
+     8,
+     0.46,
+     0.47,
+     0.29,
+     15
+    ]
+   ],
+   "object": "mixed-cube",
+   "box": [
+    0.34,
+    0.34,
+    0.34
+   ],
+   "flies": true
+  },
+  {
+   "name": "cubeTop",
+   "pivot": "middle",
+   "make": "const g = new THREE.Group(); const pal = [0xd93a2e, 0x2e6fd9, 0xf2c531, 0x3aa85c, 0xf5f5f0]; const mkFace = function (ry, rx) { const fg = new THREE.Group(); fg.rotation.y = ry; fg.rotation.x = rx; g.add(fg); return fg; }; const st = function (fg, x, y, z, r, c, f) { fg.add(solidProp([[G.box(0.10*u, 0.10*u, 0.014*u, x*u, y*u, z*u), pal[(2*3 + f*2 + r*3 + c*2) % 5]]])); }; g.add(solidProp([[G.box(0.34*u, 0.115*u, 0.34*u, 0, 0, 0), 0x2f3438]])); for (let f = 0; f < 4; f++) { const fg = mkFace(f * Math.PI / 2, 0); for (let c = 0; c < 3; c++) st(fg, (c-1)*0.115, 0, 0.178, 0, c, f); } const fgT = mkFace(0, -Math.PI / 2); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) st(fgT, (c-1)*0.115, (r-1)*0.115, 0.065, r, c, 4); return g;",
+   "keys": [
+    [
+     0,
+     0.46,
+     0.29,
+     0.28,
+     15
+    ],
+    [
+     1,
+     0.46,
+     0.29,
+     0.28,
+     15
+    ],
+    [
+     1.3,
+     0.46,
+     0.29,
+     0.28,
+     48
+    ],
+    [
+     3.6,
+     0.46,
+     0.29,
+     0.28,
+     48
+    ],
+    [
+     3.9,
+     0.46,
+     0.29,
+     0.28,
+     15
+    ],
+    [
+     5.9,
+     0.46,
+     0.29,
+     0.28,
+     -18
+    ],
+    [
+     7.6,
+     0.46,
+     0.29,
+     0.28,
+     -18
+    ],
+    [
+     8,
+     0.46,
+     0.29,
+     0.28,
+     15
+    ]
+   ],
+   "flies": true
+  },
+  {
+   "name": "cubeBottom",
+   "pivot": "middle",
+   "make": "const g = new THREE.Group(); const pal = [0xd93a2e, 0x2e6fd9, 0xf2c531, 0x3aa85c, 0xf5f5f0]; const mkFace = function (ry, rx) { const fg = new THREE.Group(); fg.rotation.y = ry; fg.rotation.x = rx; g.add(fg); return fg; }; const st = function (fg, x, y, z, r, c, f) { fg.add(solidProp([[G.box(0.10*u, 0.10*u, 0.014*u, x*u, y*u, z*u), pal[(0*3 + f*2 + r*3 + c*2) % 5]]])); }; g.add(solidProp([[G.box(0.34*u, 0.115*u, 0.34*u, 0, 0, 0), 0x2f3438]])); for (let f = 0; f < 4; f++) { const fg = mkFace(f * Math.PI / 2, 0); for (let c = 0; c < 3; c++) st(fg, (c-1)*0.115, 0, 0.178, 0, c, f); } const fgB = mkFace(0, Math.PI / 2); for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) st(fgB, (c-1)*0.115, (r-1)*0.115, 0.065, r, c, 5); return g;",
+   "keys": [
+    [
+     0,
+     0.46,
+     0.29,
+     0.28,
+     15
+    ],
+    [
+     5.9,
+     0.46,
+     0.29,
+     0.28,
+     -18
+    ],
+    [
+     7.6,
+     0.46,
+     0.29,
+     0.28,
+     -18
+    ],
+    [
+     8,
+     0.46,
+     0.29,
+     0.28,
+     15
+    ]
+   ],
+   "flies": true
+  },
+  {
+   "name": "qmarkL",
+   "pivot": "middle",
+   "make": "const g = new THREE.Group(); const col = 0xff4d00; for (const a of [180, 135, 90, 45, 0]) { const rad = a * D; const m = solidProp([[G.box(0.06*u, 0.06*u, 0.035*u, 0, 0, 0), col]]); m.position.set(Math.cos(rad) * 0.085 * u, Math.sin(rad) * 0.085 * u, 0); m.rotation.z = rad; g.add(m); } const stem = solidProp([[G.box(0.05*u, 0.16*u, 0.035*u, 0, 0, 0), col]]); stem.position.set(0.04*u, -0.07*u, 0); stem.rotation.z = 0.45; g.add(stem); const dot = solidProp([[G.sphere(0.04*u, 0, 0, 0), col]]); dot.position.set(0, -0.18*u, 0); g.add(dot); return g;",
+   "keys": [
+    [
+     5.4,
+     0.138,
+     0.62,
+     0.22,
+     0
+    ],
+    [
+     5.9,
+     0.138,
+     0.88,
+     0.22,
+     0
+    ],
+    [
+     8,
+     0.138,
+     0.88,
+     0.22,
+     0
+    ]
+   ],
+   "hidden": [
+    [
+     0,
+     5.4
+    ]
+   ],
+   "flies": true,
+   "object": "qmark",
+   "box": [
+    0.22,
+    0.36,
+    0.07
+   ]
+  },
+  {
+   "name": "qmarkR",
+   "pivot": "middle",
+   "make": "const g = new THREE.Group(); const col = 0xff4d00; for (const a of [180, 135, 90, 45, 0]) { const rad = a * D; const m = solidProp([[G.box(0.06*u, 0.06*u, 0.035*u, 0, 0, 0), col]]); m.position.set(Math.cos(rad) * 0.085 * u, Math.sin(rad) * 0.085 * u, 0); m.rotation.z = rad; g.add(m); } const stem = solidProp([[G.box(0.05*u, 0.16*u, 0.035*u, 0, 0, 0), col]]); stem.position.set(0.04*u, -0.07*u, 0); stem.rotation.z = 0.45; g.add(stem); const dot = solidProp([[G.sphere(0.04*u, 0, 0, 0), col]]); dot.position.set(0, -0.18*u, 0); g.add(dot); return g;",
+   "keys": [
+    [
+     5.7,
+     0.72,
+     0.62,
+     0.22,
+     0
+    ],
+    [
+     6.2,
+     0.72,
+     0.88,
+     0.22,
+     0
+    ],
+    [
+     8,
+     0.72,
+     0.88,
+     0.22,
+     0
+    ]
+   ],
+   "hidden": [
+    [
+     0,
+     5.7
+    ]
+   ],
+   "flies": true,
+   "object": "qmark",
+   "box": [
+    0.22,
+    0.36,
+    0.07
+   ]
+  },
+  {
+   "name": "sweat",
+   "flies": true,
+   "make": "const g = new THREE.Group(); for (const d of [[-0.15, 0.02, -0.7], [-0.06, 0.07, -0.25], [0.07, 0.07, 0.25], [0.16, 0.02, 0.7]]) { const m = solidProp([[G.sphere(0.028*u, 0, 0, 0, 0.8, 1.5, 0.8), 0x8fe0ff]]); m.position.set(d[0]*u, d[1]*u, 0); m.rotation.z = d[2]; g.add(m); } return g;",
+   "keys": [
+    [
+     5,
+     0.45,
+     0.9,
+     0.18,
+     0
+    ],
+    [
+     6.5,
+     0.45,
+     0.9,
+     0.18,
+     0
+    ],
+    [
+     7,
+     0.45,
+     0.95,
+     0.18,
+     0
+    ],
+    [
+     7.5,
+     0.45,
+     0.9,
+     0.18,
+     0
+    ],
+    [
+     8,
+     0.45,
+     0.9,
+     0.18,
+     0
+    ]
+   ],
+   "hidden": [
+    [
+     0,
+     5
+    ]
+   ]
+  }
+ ]
+}
