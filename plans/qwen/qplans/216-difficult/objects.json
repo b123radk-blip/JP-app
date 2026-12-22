@@ -3,7 +3,7 @@
   "name": "mixed-cube",
   "library": false,
   "role": "the big 3x3x3 colour-mixed cube she twists, held at her chest all loop",
-  "what": "a cube 0.34u across, length along x, front face toward +z; three horizontal layers, each layer a dark grey box with nine small coloured squares (red, blue, yellow, green, white) on each of its four side faces, plus a grid on the top of the top layer and on the bottom of the bottom layer",
+  "what": "a cube 0.34u across, length along x, front face toward +z; three horizontal layers, each layer a dark grey slab 0.115u tall with one row of three small coloured squares (red, blue, yellow, green, white) on each of its four side faces, so the three layers together make a 3 by 3 grid of nine squares on each cube face, plus a grid on the top of the top layer and on the bottom of the bottom layer",
   "real": [
    0.64,
    0.64,
@@ -19,7 +19,7 @@
   "opts": null,
   "mustHave": [
    "a dark grey box 0.34u across, all three edges the same length",
-   "nine flat boxes 0.10u on each face, in three rows of three, with a thin dark gap between boxes",
+   "nine flat boxes 0.10u on each cube face, in three rows of three (one row per layer), with a thin dark gap between boxes",
    "the nine boxes on one face use five colours: red, blue, yellow, green and white, mixed so no row or column is one colour",
    "a 3 by 3 grid of nine coloured squares on the top face as well",
    "a thin dark grey frame 0.02u wide round each grid"
