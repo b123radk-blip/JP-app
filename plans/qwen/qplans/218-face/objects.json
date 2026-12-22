@@ -1,0 +1,257 @@
+[
+ {
+  "name": "face-ball",
+  "library": false,
+  "role": "the plain yellow round head the features stick onto",
+  "what": "a plain round yellow ball, front toward +z, no marks on it",
+  "real": [
+   0.22,
+   0.22,
+   0.22
+  ],
+  "size": [
+   0.7,
+   0.7,
+   0.7
+  ],
+  "budget": 1,
+  "yaw": 0,
+  "scaleWhy": "the head is the whole story: shown about 3x, like a picture book, so its features read at a glance",
+  "tell": "one unbroken round yellow outline",
+  "mustHave": [
+   "a sphere 0.7u wide, tall and deep",
+   "the whole outside surface one flat yellow #ffcf3d",
+   "0 marks on it: no eyes, nose, mouth or ears"
+  ],
+  "details": [
+   "the surface is smooth, with no bumps"
+  ],
+  "probes": [
+   {
+    "goal": "reads as a plain ball",
+    "probe": "What is this object?",
+    "choices": [
+     "a plain yellow ball",
+     "a lemon",
+     "a beach ball",
+     "a sun"
+    ],
+    "answer": "a plain yellow ball"
+   },
+   {
+    "goal": "plain yellow surface",
+    "probe": "Can you see a plain yellow round outline with no marks?",
+    "choices": [
+     "yes",
+     "no"
+    ],
+    "answer": "yes",
+    "kind": "tell"
+   }
+  ]
+ },
+ {
+  "name": "face-eye",
+  "library": false,
+  "role": "one eye that flies in and sticks on the front of the ball",
+  "what": "a round white eye seen from the front, flat side toward +z, a dark pupil in the middle of its front",
+  "real": [
+   0.03,
+   0.025,
+   0.01
+  ],
+  "size": [
+   0.17,
+   0.17,
+   0.09
+  ],
+  "budget": 2,
+  "yaw": 0,
+  "scaleWhy": "shown at the head's picture-book scale, about 5x, so the pupil reads at a glance",
+  "tell": "a dark round pupil in the middle of a white round front",
+  "mustHave": [
+   "a white flattened sphere, 0.17u wide and tall, 0.09u deep",
+   "a dark round pupil sphere on the front, centred, sticking out 0.045u past the white front",
+   "the white front is a round dome facing +z, 0.17u across"
+  ],
+  "details": [
+   "the pupil is dark #1a1a22 and round from the front"
+  ],
+  "probes": [
+   {
+    "goal": "reads as an eye",
+    "probe": "What is this object?",
+    "choices": [
+     "an eye",
+     "a button",
+     "a coin",
+     "a ball"
+    ],
+    "answer": "an eye"
+   },
+   {
+    "goal": "pupil shows",
+    "probe": "Can you see a dark round pupil in the middle of a white front?",
+    "choices": [
+     "yes",
+     "no"
+    ],
+    "answer": "yes",
+    "kind": "tell"
+   }
+  ]
+ },
+ {
+  "name": "face-nose",
+  "library": false,
+  "role": "the brown nose bump that sticks on the middle of the ball",
+  "what": "a small brown bump, front toward +z, round from the front and shorter front to back",
+  "real": [
+   0.04,
+   0.035,
+   0.03
+  ],
+  "size": [
+   0.16,
+   0.14,
+   0.11
+  ],
+  "budget": 1,
+  "yaw": 0,
+  "scaleWhy": "shown at the head's picture-book scale, about 4x, so the bump reads at a glance",
+  "tell": "one brown round bump with no parts",
+  "mustHave": [
+   "one brown sphere 0.16u wide, 0.14u tall, 0.11u deep",
+   "the front is a round smooth dome facing +z, 0.16u across",
+   "the sphere is brown #3a2418 all over"
+  ],
+  "details": [
+   "the colour is brown #3a2418 all over"
+  ],
+  "probes": [
+   {
+    "goal": "reads as a nose bump",
+    "probe": "What is this object?",
+    "choices": [
+     "a nose bump",
+     "a berry",
+     "a button",
+     "a stone"
+    ],
+    "answer": "a nose bump"
+   },
+   {
+    "goal": "one brown bump",
+    "probe": "Can you see one brown round bump?",
+    "choices": [
+     "yes",
+     "no"
+    ],
+    "answer": "yes",
+    "kind": "tell"
+   }
+  ]
+ },
+ {
+  "name": "face-mouth",
+  "library": false,
+  "role": "the red smiling arc that sticks under the nose",
+  "what": "a red smiling arc, lying in a vertical plane facing +z, open at the top",
+  "real": [
+   0.09,
+   0.04,
+   0.01
+  ],
+  "size": [
+   0.32,
+   0.16,
+   0.1
+  ],
+  "budget": 1,
+  "yaw": 0,
+  "scaleWhy": "shown at the head's picture-book scale, about 3x, so the smile reads at a glance",
+  "tell": "a red arc curving down at both ends like a smile",
+  "mustHave": [
+   "a red torus arc, 0.32u wide and 0.16u tall, tube 0.05u",
+   "the arc curves down at both ends, its ends rising 0.16u above the arc lowest point, and is open at the top",
+   "the arc is a torus ring lying in one vertical plane facing +z"
+  ],
+  "details": [
+   "the tube is red #b02020 all the way round"
+  ],
+  "probes": [
+   {
+    "goal": "reads as a smile",
+    "probe": "What is this object?",
+    "choices": [
+     "a smile",
+     "a crescent moon",
+     "a hook",
+     "a ring"
+    ],
+    "answer": "a smile"
+   },
+   {
+    "goal": "smile arc",
+    "probe": "Can you see a red arc curving down at both ends?",
+    "choices": [
+     "yes",
+     "no"
+    ],
+    "answer": "yes",
+    "kind": "tell"
+   }
+  ]
+ },
+ {
+  "name": "face-ear",
+  "library": false,
+  "role": "one brown ear that sticks on the side of the ball",
+  "what": "a brown ear shape seen from the front, front toward +z, taller than wide",
+  "real": [
+   0.06,
+   0.07,
+   0.025
+  ],
+  "size": [
+   0.24,
+   0.22,
+   0.11
+  ],
+  "budget": 1,
+  "yaw": 0,
+  "scaleWhy": "shown at the head's picture-book scale, about 3x, so the ear reads at a glance",
+  "tell": "a brown rounded shape taller than wide, flat at the back",
+  "mustHave": [
+   "a brown flattened sphere 0.24u wide, 0.22u tall, 0.11u deep",
+   "the front is a smooth dome facing +z, 0.18u across",
+   "the back is a flattened sphere side, 0.11u deep, flatter than the front dome"
+  ],
+  "details": [
+   "the colour is brown #2b1c12 all over"
+  ],
+  "probes": [
+   {
+    "goal": "reads as an ear",
+    "probe": "What is this object?",
+    "choices": [
+     "an ear",
+     "a leaf",
+     "a bell",
+     "a stone"
+    ],
+    "answer": "an ear"
+   },
+   {
+    "goal": "taller than wide",
+    "probe": "Can you see a brown shape taller than wide?",
+    "choices": [
+     "yes",
+     "no"
+    ],
+    "answer": "yes",
+    "kind": "tell"
+   }
+  ]
+ }
+]
