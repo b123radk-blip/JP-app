@@ -1,0 +1,11 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.0 min
+
+Done — both commits are in (not pushed).
+
+**`src/effects/pieces/objects/soap.js`** (one draw call, 1044 triangles):
+- pink rounded-rect slab 0.24 × 0.16 × 0.08 u on y = 0, corners rounded (r 0.035), front/back edges rounded by the bevel;
+- pale pink oval (0.15 × 0.076 u, smooth 16-segment ellipse) flat on the middle of the front, 0.002 u proud;
+- white band 0.185 × 0.016 u along the top edge of the front (0.1 of the height), also proud; plain pink back.
+
+Final `object-verify` run: all lines PASS — size 0.24/0.16/0.086 u, bottom 0, centred, 1 mesh ≤ 2, 1044 tris, 3 colours with the second at 24%; `VERIFY COMPLETE: geometry passed`. Views checked at all five angles; one geometry fix after the first clean pass (oval curveSegments 6 → 16, measured 804 → 1044 tris, pale share 23% → 24%). Report at `plans/qwen/done/198b-soap-build-obj-soap.md`.
