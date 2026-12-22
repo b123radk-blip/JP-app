@@ -645,5 +645,19 @@
    0.36
   ],
   "k": 1
+ },
+ "soap": {
+  "what": "a rounded-rectangle bar of soap seen from the front, length along x, front toward +z: a flat pink slab with rounded corners and a paler oval band across the middle of its front",
+  "size": [
+   0.24,
+   0.16,
+   0.08
+  ],
+  "real": [
+   0.09,
+   0.06,
+   0.03
+  ],
+  "k": 1
  }
 }
