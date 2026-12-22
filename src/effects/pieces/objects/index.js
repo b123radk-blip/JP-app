@@ -78,4 +78,3 @@ import obj_post_box_gl from './post-box-gl.js'; OBJECTS['post-box-gl'] = obj_pos
 import obj_desk_fan_gl from './desk-fan-gl.js'; OBJECTS['desk-fan-gl'] = obj_desk_fan_gl;
 import obj_soap_bar from './soap-bar.js'; OBJECTS['soap-bar'] = obj_soap_bar;
 import obj_iron_weight from './iron-weight.js'; OBJECTS['iron-weight'] = obj_iron_weight;
-import obj_light_parcel from './light-parcel.js'; OBJECTS['light-parcel'] = obj_light_parcel;
