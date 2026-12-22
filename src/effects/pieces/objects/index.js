@@ -82,4 +82,3 @@ import obj_letters from './letters.js'; OBJECTS['letters'] = obj_letters;
 import obj_handset from './handset.js'; OBJECTS['handset'] = obj_handset;
 import obj_folder from './folder.js'; OBJECTS['folder'] = obj_folder;
 import obj_snow_tray from './snow-tray.js'; OBJECTS['snow-tray'] = obj_snow_tray;
-import obj_place_ring from './place-ring.js'; OBJECTS['place-ring'] = obj_place_ring;
