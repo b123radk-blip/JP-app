@@ -1,0 +1,27 @@
+# Loop: 204b-marriage-build-obj-gold-ring.md
+
+Model: glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low; repair rounds --thinking high.
+
+Started 2026-12-22T06:41:17.864Z at f5739ce.
+
+## Round 1: Qwen makes the gold-ring
+pi (glimmer-basalt-mix): 0 after 0.3 min.
+```
+## Object gold-ring: length 0.01u (x), height 0.01u (y), depth 0.004u (z); 1 mesh (draw calls), 800 triangles; about 65 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #cc9933 100%
+Colours from the back: #cc9933 100%
+
+  PASS has something to see: 1 meshes
+  PASS length about 0.01u: 0.01u
+  PASS height about 0.01u: 0.01u
+  PASS depth about 0.004u: 0.004u
+  PASS rests on y = 0: bottom at -0.005u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS its own place and turn are zero: a scene can set them safely
+  PASS draw calls at most 1: 1
+  PASS triangles at most 8000: 800
+  FAIL colours that show (3 or more, the second at least 4% of the object): 1 colours over 1.5%, the second 0% (parts read by their colour: a dark sole and white laces, pale windows and dark wheels; make the contrast parts bigger or stand them out of the body so they show from the front)
+
+Pictures: .cache/object/gold-ring/views.png (open it and look: does each view show the thing, not a box?)
+FIX plain: FAIL colours that show (3 or more, the second at least 4% of the object): 1 colours over 1.5%, the second 0% (parts read by their colour: a dark sole and white laces, pale windows and dark wheels; make the contrast parts bigger or stand them out of the body so they show from the front)
+```
