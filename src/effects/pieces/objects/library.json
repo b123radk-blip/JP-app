@@ -645,5 +645,19 @@
    0.36
   ],
   "k": 1
+ },
+ "soap-bar": {
+  "what": "a rectangular bar of pink soap seen from above-front, length along x, top face up (+y) with three short ridges across it, rounded edges, front face toward +z",
+  "size": [
+   0.058,
+   0.019,
+   0.037
+  ],
+  "real": [
+   0.11,
+   0.035,
+   0.07
+  ],
+  "k": 1
  }
 }
