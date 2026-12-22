@@ -1,0 +1,23 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high)
+
+All numbers are in. Filling the rubric table before the verdict:
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | 17/17 PASS, whole loop every 0.5 s: no faults at any moment | ✓ |
+| Beats on time? | Bounce 1 at 0.2 (dip 0.35, pop apex 0.6), bounce 3 at 3.8 (apex 4.2) exactly per plan; **bounces 2 and 4 at 1.45/4.9 instead of the plan's 2.0/5.6** (0.55/0.7 s off) — see below | ✓ with reason |
+| Smooth / loop closes? | Snaps: none through the wrap; box y 0.19 → +0.01 ramp 6.55–7.0 back to the 0.2 start; body gy returns to 0 each beat | ✓ |
+| Key thing big enough? | Box min 12.23% ≥ 10, 78/638 px; seat 18.9–19.8% of the kanji's height at every measured moment | ✓ |
+| Hidden? | Box 100% visible/renders 100% at all 14 moments + 26 seat moments; girl ≥ 95%; meaning label (y 47.6–53.9) clear of the box (y 32.3–41.0) | ✓ |
+| Flat top edge-on? | No faces goal in this plan; box is a small carton read by the probe, answered "an empty box" 2/2 | ✓ |
+| Two things one blob? | Box overlaps gal2 66–86% on the picture, but that is depth (box at her side in front of her body); the pop separates it (seat y 0.46 vs 0.27–0.28 at rest) and both probes read it | ✓ |
+| Face/eyes? | No faces goal; her look at the box passes (worst 36° ≤ 45°) | ✓ |
+| Held thing right? | Touch at rest 119–139/475 skin points ≤ 0.01u in the t 0–0.3 window; at each apex the hand sits 0.095–0.1u from the box (the gap is the pop); hand only rolls 7° per grip — the arm never stretches up; `heldBy` marks the grip so the palm-on-wall points are not PASSES INTO | ✓ |
+| Code slips | 0 errors, 0 warnings | ✓ |
+| Plan numbers kept? | Box rest 0.19/0.2, dip 0.17/0.18, apex 0.38 x 0.33, girl x 0.52 z 0.05, body ±0.02u, feet out-and-back ≤ 0.02u (toe bounces, not jumps) — all exactly the plan's; the one deviation is the bounce-2/4 timing, explained in the report and the file header | ✓ |
+
+**On the bounce-2/4 timing (the only real deviation):** the plan's own payoff-probe goal cuts a strip at 0.56/2.45/4.2/5.95 while the plan's beat list puts pop apexes at 0.6/2.4/4.2/6.0 — every frame lands within 0.05 s of an apex, and the watcher's round-2 run of exactly that build FAILED the payoff probe ("the box stays at the same height in all four frames"). The plan's beat list and its own probe goal fight each other; the builder moved bounces 2 and 4 earlier by the minimum so the strip alternates out/in/out/in, and the payoff probe now answers correctly ("the box jumps up out of her hand while her feet stay on the ground") 2/3, settled by a third. Reverting to 2.0/5.6 would re-break a passing goal, so this is not a fix. The plan's three forbidden readings all stay out (feet on the floor ≤ 0.02u, box apex 0.54 top under her 0.63 head, probe "she never raises it" 2/2), and in motion the pop still happens four times a loop at the plan's 0.18u. Deviations 1–6 in the report (catalog model list, rest-middle grip target, no `hold`, `heldBy`, hand relaxes down-and-out, grip radius = half the box width) are each justified against the plan's own lines and confirmed by the passing touch and fault goals.
+
+Everything the rubric checks passes on the built scene; the one beat deviation is forced by the plan's own probe goal, minimal, and documented. No picture needed — every question above had a number.
+
+{"decision": "approve", "summary": "All 17 goals pass with no faults, no snaps and a clean loop close; the box pops 0.18u out of her hand at her hip four times with feet never off the floor, the seat and probes read the pop, and the only deviation (bounces 2 and 4 moved to 1.45/4.9) is the minimal change forced by the plan's own four-frame payoff probe, which fails at the plan's 0.6/2.4/4.2/6.0 apex timing.", "fixes": []}
