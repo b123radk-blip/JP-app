@@ -28,8 +28,8 @@ since):
 
 ```
 ## Object lightbox: length 0.13u (x), height 0.106u (y), depth 0.133u (z); 1 mesh (draw calls), 312 triangles; about 65 px wide at the learner's seat
-Colours as the card shows it (share of the object's pixels, drawn flat): #cc9966 79.4%, #cccc99 11%, #666633 9.6%
-Colours from the back: #cc9966 79.4%, #cccc99 11%, #666633 9.6%
+Colours as the card shows it (share of the object's pixels, drawn flat): #cc9966 65.2%, #cccc66 14.2%, #cccc99 11%, #666633 9.6%
+Colours from the back: #cc9966 65.1%, #cccc66 14.3%, #cccc99 11%, #666633 9.6%
 
   PASS has something to see: 1 meshes
   PASS length about 0.127u: 0.13u
@@ -40,7 +40,7 @@ Colours from the back: #cc9966 79.4%, #cccc99 11%, #666633 9.6%
   PASS its own place and turn are zero: a scene can set them safely
   PASS draw calls at most 2: 1
   PASS triangles at most 8000: 312
-  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 11%
+  PASS colours that show (3 or more, the second at least 4% of the object): 4 colours over 1.5%, the second 14.2%
 
 Pictures: .cache/object/lightbox/views.png
 VERIFY COMPLETE: geometry passed
@@ -68,3 +68,30 @@ down 16.5% -> 9.6% with the outline unchanged (all other lines the same before a
   (e.g. a lower front panel, or the whole box tipped toward the viewer), which I did not do here.
 - The dark corner seams are geometric stripes, not creases; at the seat (about 65 px wide) they read as thin dark
   vertical lines, which is what I wanted, but they are painted-on rather than folded cardboard.
+
+## Repair round 2 (watcher feedback: a dark band under the box, and no visible flat bottom)
+The watcher turned the five views and a fresh model, with no brief, read it as "a plain brown cardboard box, open at the
+ top", then compared it with the brief and found two things. Both are about the base, and both are fixed by colour alone
+ in `src/effects/pieces/objects/lightbox.js`; no geometry moved (height stays the brief's 0.106, wall thickness, inner
+ walls `#a8814e`, corner seams `#7f5f33`, rim `#dcb980` and base height 0.011 are all as before).
+
+1. **"a dark band under the box that makes it look like it floats or rests on a black base."** Measured it: the band is
+   the base slab's downward-facing underside. It gets almost no light (nothing shines up from below), so at the level
+   three-quarter / side / back views it drew as a thick near-black wedge `rgb(41,34,14)` under the lit walls — a real
+   carton on the ground hides that face, but here there is no ground, so it read as a black plinth. Confirmed by
+   recolouring the base red: the bright red was the base's lit front face and the dark below it was that underside.
+   The underside cannot be lit from the object side, so the fix is to put lit cardboard at the very bottom edge: the
+   base slab is now `#dcb877`, a shade lighter than the walls (and matching the lighter folded rim on top). The bottom
+   edge now reads as lit cardboard and the dark underside is reduced to a thin contact shadow, so the box reads as
+   *resting flat*, not floating on a black base.
+2. **"missing a flat bottom closing the base (the interior shows no visible bottom, only a dark band at the base edge)."**
+   The inside floor was `#8f6c3e` — nearly black, and set at the bottom of a 0.095u-deep box, so from above the mouth
+   showed a dark pit with no readable bottom. The floor now faces up into the `sky:day` light and is `#ba9155`: still a
+   little darker than the outside walls `#c89a63` (the brief) but light enough to read. From above you now see a flat
+   bottom inside the open box. I also tried shortening the box (height 0.10) to lift the floor out of shadow, but the
+   floor's readability came from the lighter colour, not the depth, so the height is left at the brief's 0.106.
+
+Render after the change (`.cache/object/lightbox/views.png`, opened after the last edit): the card / three-quarter /
+side / back views show a light-brown carton with a lit bottom edge and only a thin shadow line beneath it; the from-above
+view shows the open mouth with a flat, slightly darker bottom inside. `object-verify` still passes every line (4 colours
+now show, the second 14.2%).
