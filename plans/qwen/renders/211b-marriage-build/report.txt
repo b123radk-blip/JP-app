@@ -1,0 +1,105 @@
+# Inspection of card w1254790
+
+## Goals: 10 of 10 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the man shows: 17 moments, minimum at t+4: 97% visible (needs ≥ 80)
+  PASS the woman shows: 17 moments, minimum at t+3: 90% visible (needs ≥ 80)
+  PASS the kanji stays clear: 17 moments, minimum at t+0: 100% visible (needs ≥ 95)
+  PASS his ring shows big: 17 moments, minimum at t+3.5: shows 9.62% as big as the kanji (needs ≥ 8) [96/998 pixels]
+  PASS her ring shows big: 17 moments, minimum at t+4: shows 8.12% as big as the kanji (needs ≥ 8) [81/998 pixels]
+  PASS nothing through the man: 17 moments, e.g. t+0: nothing passes into it
+  PASS nothing through the woman: 17 moments, e.g. t+0: nothing passes into it
+  PASS his hand holds his ring (t+0.4 to t+7.6): 15 moments, e.g. t+0.5: 0.06u apart (needs ≤ 0.2)
+  PASS her hand holds her ring (t+0.4 to t+7.6): 15 moments, e.g. t+0.5: 0.06u apart (needs ≤ 0.2)
+  PASS the rings hang linked, side by side (t+4.4 to t+6.4): 4 moments, e.g. t+4.5: at [0.25, 0, 0] from ringA
+
+## The whole loop, every 0.5 s from t+0 to t+8 (numbers only; the T ids differ from moment to moment)
+
+  - t+1, t+2, t+7 (worst at t+1): mesh brown/yellow #a68229/#e2c45f: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.33u)
+
+## t+1 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model suitMan: size 0.45 x 0.95 x 0.46, centre [0.24, 0.47, -0.08], bottom 0, top 0.94
+  T2 model suitWoman: size 0.55 x 0.95 x 0.41, centre [1.28, 0.47, -0.07], bottom 0, top 0.94
+  T3 mesh ringA (brown/yellow #a68229/#e2c45f): size 0.33 x 0.33 x 0.06, centre [0.46, 0.5, 0.18], bottom 0.33, top 0.67
+  T4 mesh brown/yellow #a68229/#e2c45f: size 0.33 x 0.33 x 0.06, centre [0.98, 0.5, 0.18], bottom 0.33, top 0.67
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model suitMan: touches the ground line (bottom of the kanji)
+  T2 model suitWoman: touches the ground line (bottom of the kanji)
+  T3 mesh ringA (brown/yellow #a68229/#e2c45f): is on T1 model suitMan (worn or held: check it sits right in the close-ups)
+  T4 mesh brown/yellow #a68229/#e2c45f: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.33u)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model suitMan right hand at [0.07,0.27,-0.03]: nearest own body part right knee 0.13u away; nearest other thing T3 mesh ringA (brown/yellow #a68229/#e2c45f) 0.3u away
+  T1 model suitMan left hand at [0.39,0.35,0.07]: nearest own body part hips 0.26u away; nearest other thing T3 mesh ringA (brown/yellow #a68229/#e2c45f) 0.08u away
+  T2 model suitWoman right hand at [1.09,0.37,0.07]: nearest own body part right shoulder 0.28u away; nearest other thing T4 mesh brown/yellow #a68229/#e2c45f 0.08u away
+  T2 model suitWoman left hand at [1.47,0.28,-0.01]: nearest own body part left knee 0.14u away; nearest other thing T4 mesh brown/yellow #a68229/#e2c45f 0.37u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model suitMan: 99% visible (1% behind the ringA); shows 41% as big as the kanji
+  T2 model suitWoman: 92% visible (8% behind the ringB); shows 48% as big as the kanji
+  the ringA (1 piece): 100% visible; shows 10% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the ringB (1 piece): 100% visible; shows 11% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+POSSIBLE FAULTS (each has close-ups on the faults sheet, at its worst moment):
+  - T4 mesh brown/yellow #a68229/#e2c45f: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.33u)
+
+## t+5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 model suitMan: size 0.42 x 0.95 x 0.46, centre [0.39, 0.47, -0.07], bottom 0, top 0.94
+  T2 model suitWoman: size 0.53 x 0.95 x 0.38, centre [1.05, 0.47, -0.11], bottom 0, top 0.94
+  T3 mesh ringA (brown/yellow #a68229/#e2c45f): size 0.33 x 0.33 x 0.06, centre [0.58, 0.5, 0.18], bottom 0.33, top 0.67
+  T4 mesh brown/yellow #a68229/#e2c45f: size 0.33 x 0.2 x 0.29, centre [0.83, 0.5, 0.18], bottom 0.4, top 0.6
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 model suitMan: touches the ground line (bottom of the kanji)
+  T2 model suitWoman: touches the ground line (bottom of the kanji)
+  T3 mesh ringA (brown/yellow #a68229/#e2c45f): is on T1 model suitMan (worn or held: check it sits right in the close-ups)
+  T4 mesh brown/yellow #a68229/#e2c45f: is on T2 model suitWoman (worn or held: check it sits right in the close-ups)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
+  T1 model suitMan right hand at [0.24,0.27,-0.03]: nearest own body part right knee 0.13u away; nearest other thing T3 mesh ringA (brown/yellow #a68229/#e2c45f) 0.26u away
+  T1 model suitMan left hand at [0.53,0.34,0.08]: nearest own body part hips 0.24u away; nearest other thing T3 mesh ringA (brown/yellow #a68229/#e2c45f) 0.07u away
+  T2 model suitWoman right hand at [0.87,0.35,-0.01]: nearest own body part right knee 0.25u away; nearest other thing T4 mesh brown/yellow #a68229/#e2c45f 0.06u away
+  T2 model suitWoman left hand at [1.23,0.28,0]: nearest own body part left knee 0.14u away; nearest other thing T4 mesh brown/yellow #a68229/#e2c45f 0.27u away
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  T1 model suitMan: 97% visible (3% behind the ringA); shows 40% as big as the kanji
+  T2 model suitWoman: 91% visible (9% behind the ringB); shows 46% as big as the kanji
+  the ringA (1 piece): 92% visible (8% behind the ringB); shows 10% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the ringB (1 piece): 91% visible (9% behind the ringA); shows 8% as big as the kanji; its top turned 47° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/211b-marriage-build/overview.jpg
+    1. the whole scene from front, t+1 (t1-scene-front.jpg)
+    2. the whole scene from right, t+1 (t1-scene-right.jpg)
+    3. what the learner sees, t+1 (t1-learner.jpg)
+    4. the whole scene from front, t+5 (t5-scene-front.jpg)
+    5. the whole scene from right, t+5 (t5-scene-right.jpg)
+    6. what the learner sees, t+5 (t5-learner.jpg)
+  plans/qwen/renders/211b-marriage-build/faults.jpg
+    1. fault 1 from front (t+1): T4 mesh brown/yellow #a68229/#e2c45f: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.33u) (fault1-front-t1.jpg)
+    2. fault 1 from right (t+1): T4 mesh brown/yellow #a68229/#e2c45f: FLOATS ABOVE the ground line (bottom of the kanji) (gap 0.33u) (fault1-right-t1.jpg)
+  plans/qwen/renders/211b-marriage-build/held.jpg
+    1. mesh ringA (brown/yellow #a68229/#e2c45f): is on model suitMan (worn or held: check it sits right in the close-ups) (from front, t+1) (held-1-front-t1.jpg)
+    2. mesh ringA (brown/yellow #a68229/#e2c45f): is on model suitMan (worn or held: check it sits right in the close-ups) (from left, t+1) (held-2-left-t1.jpg)
+    3. mesh ringA (brown/yellow #a68229/#e2c45f): is on model suitMan (worn or held: check it sits right in the close-ups) (from right, t+1) (held-3-right-t1.jpg)
+    4. mesh brown/yellow #a68229/#e2c45f: is on model suitWoman (worn or held: check it sits right in the close-ups) (from front, t+5) (held-4-front-t5.jpg)
+    5. mesh brown/yellow #a68229/#e2c45f: is on model suitWoman (worn or held: check it sits right in the close-ups) (from left, t+5) (held-5-left-t5.jpg)
+    6. mesh brown/yellow #a68229/#e2c45f: is on model suitWoman (worn or held: check it sits right in the close-ups) (from right, t+5) (held-6-right-t5.jpg)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1254790 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
