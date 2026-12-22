@@ -1,0 +1,20 @@
+model glimmer-basalt (Muse Glimmer 1.5 Unbound (Basalt), first round high thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 7.2 min
+
+Done — planned, checked, and committed (not pushed).
+
+**Files**
+- `plans/qwen/qplans/218-face/plan.md` — settled idea 1 kept (blank yellow ball grows eyes, nose, mouth, ears, then blinks/winks), full beat table and code notes for scene `q-face`
+- `plans/qwen/qplans/218-face/goals.json` — 31 goals: big/sees per feature, flight moves, 3 picture probes
+- `plans/qwen/qplans/218-face/layout.json` — the rough layout made exact
+- `plans/qwen/qplans/218-face/objects.json` — 5 new objects (`face-ball`, `face-eye`, `face-nose`, `face-mouth`, `face-ear`)
+- `plans/qwen/done/218-plan-face.md` — report
+
+**Fixes along the way:** head shifted left (0.8→0.7) and features pulled forward so the box placeholders stopped hiding behind the ball; nose nudged to z 0.512 by `nudge`; ears widened (0.24u) and the right ear pushed out to 1.14 so it reads from the seat.
+
+**Checks**
+- `plan_lint`: **0 errors**, 1 warning (idle — answered: last seconds are the finished face, blink and wink)
+- `plan_check`: **31 of 31 PASS**, no faults, no snaps, no TOO FAR reaches (no people)
+- Commits: `ed9091b5 Qwen plans 顔 (task 218)`, `98668b2a Qwen report: 218-plan-face.md`
+
+Still open for the build: ears touch the ball at only one inner point (may read as floating from some angles), and blink/wink are plain disappearances copied exactly from the layout.
