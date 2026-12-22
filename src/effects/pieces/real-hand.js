@@ -8,11 +8,13 @@
 //     at       where the hand's point `by` goes: 'palm' 'pinch' (between the pads) 'index' (its pad) 'grip' (the bar's
 //              middle) 'wrist'
 //     fingers  the way the fingers point;  palm: the way the palm faces (on a table: [0, -1, 0])
-//     elbow    where the sleeve leads to (default: straight back)
+//     elbow    where the sleeve leads to (default: straight back). A wrist never bends further than a real one: past that
+//              the hand stays on its thing and the sleeve swings (real-hand-limits.js; scene-check says when)
 //   h.point(name) -> where such a point is now, to put the held thing there. h.along() -> the bar's direction in a grip.
 import * as THREE from 'three';
 import { modelScene } from '../models.js';
 import { skeleton, HAND_POSES, mixPose } from './real-hand-pose.js';
+import { limitPose, limitWrist } from './real-hand-limits.js';
 
 const SKIN = { light: 0xe8b796, warm: 0xd99c74, tan: 0xc08457, brown: 0x8d5a3b, deep: 0x5d3a28 };
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), vec = (a) => (Array.isArray(a) ? V(...a) : a);
@@ -88,7 +90,7 @@ export function realHand(u, { side = 'R', size = 0.42, skin = 'light', sleeve = 
   const now = [], tmp = new THREE.Matrix4(), flip = new THREE.Matrix4().makeScale(s, 1, 1), B = new THREE.Matrix4(), q = new THREE.Quaternion(), named = (a) => (typeof a === 'string' ? sk.named(a) : a);
   let bar = 0.1;
   function pose(a, b = a, k = 0) {
-    mixPose(named(a), named(b), Math.min(1, Math.max(0, k)), now); const M = sk.set(now);
+    mixPose(named(a), named(b), Math.min(1, Math.max(0, k)), now); limitPose(now); const M = sk.set(now);
     p.joints.forEach(([n], i) => { tmp.copy(M[n]); if (s < 0) tmp.premultiply(flip).multiply(flip); bones[i].matrix.multiplyMatrices(tmp, rest[i]); bones[i].matrixWorldNeedsUpdate = true; });
     return api;
   }
@@ -103,7 +105,7 @@ export function realHand(u, { side = 'R', size = 0.42, skin = 'light', sleeve = 
     place({ at = [0, 0, 0], by = 'palm', fingers = [0, 1, 0], palm = [0, 0, 1], elbow = null }) {
       const y = vec(fingers).clone().normalize(), z = vec(palm).clone(); z.addScaledVector(y, -z.dot(y)).normalize(); const x = V().crossVectors(y, z);
       group.quaternion.setFromRotationMatrix(B.makeBasis(x, y, z)); group.position.copy(vec(at)).sub(local(by).applyQuaternion(group.quaternion));
-      if (elbow) { const d = vec(elbow).clone().sub(group.position).normalize().applyQuaternion(q.copy(group.quaternion).invert()); fore.quaternion.setFromUnitVectors(V(0, -1, 0), d); } else fore.quaternion.identity();
+      if (elbow) { const d = vec(elbow).clone().sub(group.position).normalize().applyQuaternion(q.copy(group.quaternion).invert()); mesh.userData.wrist = limitWrist(d, s); fore.quaternion.setFromUnitVectors(V(0, -1, 0), d); } else { fore.quaternion.identity(); mesh.userData.wrist = null; }
       return api;
     },
     point: (n) => local(n).applyQuaternion(group.quaternion).add(group.position),

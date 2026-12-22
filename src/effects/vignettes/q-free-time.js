@@ -107,7 +107,7 @@ function make(ctx, spec, stage) {
     const at = V(target.x * u, target.y * u, target.z * u).sub(anchor), free = Math.max(0, 1 - pinch - index);
     let low = 1e9; for (const k of PADS) low = Math.min(low, at.y + h.point(k).y);
     at.y += (Math.max(0, floor * u - low) * (1 - down) + (-0.018 * u - low) * down) * free;   // on its edge: right down on the wood
-    elbow.set(at.x + out[0] * u, at.y - 0.07 * u, at.z + out[1] * u);              // dipping off the near edge
+    elbow.set(at.x + out[0] * u, at.y + (out[2] ?? -0.07) * u, at.z + out[1] * u);              // dipping off the near edge
     h.place({ at, by: 'wrist', fingers, palm, elbow });
   }
   // coin i at v: heap -> carried -> tower -> tipped -> flung / rolled -> lying -> swept back into the heap
@@ -157,13 +157,13 @@ function make(ctx, spec, stage) {
     aim(0.85, 0.06 - 0.02 * edge, -0.7 * edge, f, n);                                   // at rest (palm down) or on its edge
     aim(GY, GD, 0, f2, n2); n2.applyAxisAngle(f2, ROLL); f.lerp(f2, pin); n.lerp(n2, pin);
     aim(1.2, 0.34, 0, f2, n2); f.lerp(f2, point).normalize(); n.lerp(n2, point).normalize();
-    place(R, p, pin, point, f, n, [0.4, 0.3], 0.008, edge);
+    place(R, p, pin, point, f, n, [0.4, lerp(0.3, 0.24, Math.max(pin, point)), lerp(-0.07, 0.1, Math.max(pin, point))], 0.008, edge);
     // left hand
     follow(LEFT, v, p);
     const sweep = inOut(v, 8.35, 0.45, 9.55, 0.4), drum = bump(v, 7.45, 0.34) + bump(v, 7.9, 0.34);
     Lh.pose(sweep > 0 ? mixPose(HAND_POSES.rest, EDGE, sweep) : HAND_POSES.rest, TAP, drum);
-    aim(lerp(-0.75, -0.2, sweep), 0.06 - 0.02 * sweep, 0.9 * sweep, f, n);
-    place(Lh, p, 0, 0, f, n, [lerp(-0.2, -0.38, sweep), lerp(0.4, 0.3, sweep)], 0.008, sweep);
+    aim(lerp(-0.75, -0.6, sweep), 0.06 - 0.02 * sweep, 0.6 * sweep, f, n);
+    place(Lh, p, 0, 0, f, n, [lerp(-0.2, -0.34, sweep), lerp(0.4, 0.36, sweep)], 0.008, sweep);
     // the coins
     const front = v > 8.85 ? p.x + 0.09 : 0;
     for (let c = 0; c < N; c++) {

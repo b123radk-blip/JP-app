@@ -80,3 +80,5 @@ vignette), cars driving off the land, flames cut off at the top of their sheet, 
 - Close-up hands were the weakest part (`createHand` has capsule fingers). Since then: `src/effects/pieces/real-hand.js`, a realistic hand (generic-hand of the WebXR input
   profiles, MIT, refined by `scripts/build-hand.mjs`) with poses, a pinch and a grip that fit the thing held. 暇 and 明るい use it; about 38 older scene files still have the old one.
 - Realistic hands need realistic arms: the elbow in line behind the fingers, coming in from the side.
+- `real-hand-limits.js`: published joint ranges, applied to every pose and wrist; `scene-check` names a wrist that was asked for more. (The thumb's base has no fitting published
+  number: judged by eye. Fingers through a prop are not checked.)

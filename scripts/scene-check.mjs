@@ -58,6 +58,16 @@ const end = await page.evaluate(async () => {
   return stop;
 });
 
+// realistic hands: the wrist bends the scene asked for over the loop, against a real wrist's range (real-hand-limits.js)
+async function wrists() {
+  const worst = await page.evaluate(([end, loop]) => { const top = {}; for (let t = 0; t < loop; t += 0.1) { window.__app.seek(end + t); window.__app.app.kit.scene.traverse((o) => {
+    const w = o.userData.wrist; if (!w) return; for (let p = o; p; p = p.parent) if (!p.visible) return; const a = (top[o.name] ??= { over: 0, from: null }); if (w.over > 1.02) { a.from ??= t; a.to = t; } if (w.over > a.over) Object.assign(a, w, { t }); }); } return top; }, [end, loop]);
+  const say = (w) => [[w.palm, 'toward the palm', 'backward'], [w.thumb, 'toward the thumb', 'toward the little finger']].filter(([d]) => Math.abs(d) >= 5).map(([d, a, b]) => `${Math.round(Math.abs(d))} degrees ${d > 0 ? a : b}`).join(' and '), bad = [];
+  for (const [n, w] of Object.entries(worst)) { const who = n === 'skin-L' ? 'left' : 'right', line = `${who} wrist at ${w.t?.toFixed(1)} s: ${say(w)}`;
+    if (w.over > 1.02) bad.push(`${line}, more than a wrist can (75 palm, 70 back, 20 thumb, 35 little finger); ${w.from.toFixed(1)}-${w.to.toFixed(1)} s the sleeve swings away from your elbow: turn the fingers toward the line from the elbow, or move the elbow`);
+    else if (w.over > 0.75) console.log(`${line}: possible but strained`); }
+  return bad;
+}
 const zoom = arg('--zoom') ? nums(arg('--zoom')) : null, blind = arg('--blind'), box = zoom ?? (blind ? [0.76, 0.54, 1.36] : [0.66, 0.52, 1.95]);
 if (blind) await page.evaluate(() => { window.__app.app.kit.scene.traverse((o) => { if (/label|glyph|furigana|meaning/i.test(o.name)) o.visible = false; }); });
 const at = arg('--at') ? nums(arg('--at')) : has('--side') ? [loop * 0.35, loop * 0.7] : Array.from({ length: Number(arg('--n', zoom ? '4' : '8')) }, (_, i) => Math.round((i + 0.6) * loop / Number(arg('--n', zoom ? '4' : '8')) * 100) / 100);
@@ -84,6 +94,7 @@ if (!zoom && !has('--side') && !arg('--at')) {
     const snaps = part.split('\n').map((l) => l.trim()).filter((l) => l.startsWith('- ') && !/toy-(limbs|face|torso)/.test(l)).map((l) => l.slice(2).split(' (frames')[0]);
     if (snaps.length) problems.push(...snaps.slice(0, 4).map((s) => `jump: ${s}`));
   }
+  problems.push(...await wrists());
   await seen;
   // a person's own parts always overlap, stand off the ground and leave it in a hop: what counts is a body or a hand
   // deep inside something else, and a thing that hangs in the air

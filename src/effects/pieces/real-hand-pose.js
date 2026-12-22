@@ -3,6 +3,7 @@
 // index, middle, ring, little finger: three bends each (knuckle, middle, tip, radians); then spread, and the thumb's
 // opposition (swings in front of the palm), adduction (toward the index finger), and its two bends.
 import * as THREE from 'three';
+import { limitPose } from './real-hand-limits.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), F4 = ['index', 'middle', 'ring', 'pinky'], SEG = ['phalanx-proximal', 'phalanx-intermediate', 'phalanx-distal', 'tip'];
 const T4 = ['thumb-metacarpal', 'thumb-phalanx-proximal', 'thumb-phalanx-distal', 'thumb-tip'];
@@ -56,7 +57,7 @@ export function skeleton(rest) {
   }
   const a = V(), b = V(), c = V();
   // the thumb laid across the outside of the bent fingers, its pad on the middle finger's (or index finger's) middle bone
-  const cross = (p, f = 'middle') => solve(p.slice(), [[13, 0.2, 1.7], [14, -0.9, 0.9], [15, -0.1, 1.1], [16, -0.1, 1.3]], (x) => {
+  const cross = (p, f = 'middle') => solve(p.slice(), [[13, 0.2, 1.7], [14, -0.9, 0.9], [15, -0.1, 0.95], [16, -0.1, 1.3]], (x) => {
     set(x); const j = fingers[F4.indexOf(f)].j; jointAt(j[1], a); jointAt(j[2], b); a.lerp(b, 0.6); a.z += 0.045; at('thumb', c); let bad = c.distanceToSquared(a) * 30;
     for (const [m, n, k] of [[T4[1], T4[2], 0], [T4[1], T4[2], 0.5], [T4[2], T4[3], 0], [T4[2], T4[3], 0.6]]) { jointAt(m, a).lerp(jointAt(n, b), k); for (const g of [0, 1]) for (const e of [1, 2, 3]) { jointAt(fingers[g].j[e], b); jointAt(fingers[g].j[e - 1], c); if (g || f === 'middle') for (const h of [0, 0.5]) bad += 12 * Math.max(0, 0.092 - V().lerpVectors(b, c, h).distanceTo(a)) ** 2; } }
     return bad + 0.004 * (x[15] ** 2 + x[16] ** 2); });
@@ -75,7 +76,7 @@ export function skeleton(rest) {
     // each finger closes evenly until a bone touches the bar, then its outer joints go on alone
     fingers.forEach(({ j }, i) => {
       const touch = (from) => { set(p); let near = 9; for (let k = from; k < 3; k++) { jointAt(j[k], b); jointAt(j[k + 1], c); for (let s = k ? 0.1 : 0.45; s <= 1; s += 0.15) near = Math.min(near, Math.hypot(b.y + (c.y - b.y) * s - m.y, b.z + (c.z - b.z) * s - m.z)); } return near < r + 0.042; };
-      [[0.8, 1, 0.6], [0, 1, 0.6], [0, 0, 1]].forEach((way, from) => { for (let x = 0; x < 60; x++) { const was = p.slice(3 * i, 3 * i + 3); way.forEach((w, k) => { p[3 * i + k] = Math.min([1.5, 1.8, 1.1][k], (x || from ? p[3 * i + k] : 0) + w * 0.03); }); if (touch(from)) { was.forEach((w, k) => { p[3 * i + k] = w; }); break; } } });
+      [[0.8, 1, 0.6], [0, 1, 0.6], [0, 0, 1]].forEach((way, from) => { for (let x = 0; x < 60; x++) { const was = p.slice(3 * i, 3 * i + 3); way.forEach((w, k) => { p[3 * i + k] = Math.min([1.5, 1.8, 1.1][k], (x || from ? p[3 * i + k] : 0) + w * 0.03); }); limitPose(p); if (touch(from)) { was.forEach((w, k) => { p[3 * i + k] = w; }); break; } } });
     });
     return solve(p, [[13, 0.1, 1.5], [14, -0.4, 0.7], [15, -0.1, 0.9], [16, -0.1, 1]], (x) => { set(x); const t = gap(T4[3]) - r - 0.05, d = gap(T4[2]) - r - 0.055; jointAt(T4[3], a); return t * t * 30 + d * d * 20 + 0.3 * (a.x - 0.05) ** 2 + 0.1 * Math.min(0, a.z - m.z - 0.3 * r) ** 2 + 0.02 * (x[15] ** 2 + x[16] ** 2); });
   });
