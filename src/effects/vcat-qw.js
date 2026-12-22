@@ -84,7 +84,7 @@ export const QW = {
   'q-difficult': VM(1, '(a stub until it is built from its plan 216; the builder writes the real line)', []),
   'q-early': VM(1, '(a stub until it is built from its plan 217; the builder writes the real line)', []),
   'q-marriage': VM(pdc('suitMan', 'suitWoman') + 2, '結婚 (suitMan, suitWoman): a suited man and woman face each other holding big gold rings out, step closer and tilt her ring through his so the two rings link between them', ['suitMan', 'suitWoman']),
-  'q-everyone': VM(1, '(a stub until it is built from its plan 220; the builder writes the real line)', []),
+  'q-everyone': VM(pdc('guy', 'guy2', 'gal', 'guy3', 'gal2', 'gal3'), 'みんな (models): six people of different ages stand in a shallow arc facing the learner; one by one, left to right, each raises a right hand and waves, until all six wave at the learner at once', ['guy', 'guy2', 'gal', 'guy3', 'gal2', 'gal3'] ),
   'q-face': VM(9, '顔 (no people): a blank yellow ball floats in the middle; an eye, a second eye, a nose, a wide red mouth and an ear at each side fly in one after another and stick on its front; it smiles wider, blinks and winks', []),
   'q-snow': VM(pdc('grandpa') + 10, '雪 (grandpa): an old man sweeps a white layer across a path with a broom, push after push, into a tall white pile, while snow falls thick over the whole scene', ['grandpa']),
   'q-door-to': VM(10, '戸 (shiba): a shiba trots up to a closed panel door, lowers its head and nudges it, the door swings open, the shiba goes through, and the door shuts behind it while the shiba looks back at the learner', ['shiba']),

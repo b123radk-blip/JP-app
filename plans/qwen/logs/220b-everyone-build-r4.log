@@ -1,0 +1,14 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.5 min
+
+Round 4 done — committed, not pushed.
+
+**Fix** (`src/effects/vignettes/q-everyone.js`, wave-hand targets + swing phase only): the hands were up at t+6.2 but only 0.05–0.15u out and 0.14–0.26u up — vertical salutes, with several at their inner swing extreme in that still. The swing is now `cos(2π(v − 6.2)/1.1)` so all six are at their outer extreme at exactly t+6.2, the x ranges were narrowed/moved outward and y targets lowered so arms go diagonal out to the side (hands now 0.11–0.22u out, 0.10–0.21u up, fists clear of the heads).
+
+**Checks**
+- `npm test` passed; cost check `0 cost mismatches`; `motion`: Snaps none, 7/7 PASS
+- `check_goals`: 38 of 38 PASS
+- `inspect --times 1.5,3.5,6.2`: **Goals: 25 of 25 PASS** (inspect samples t+6.2 exactly, which caught two outer-extreme misses — guy3 −0.22, gal2/gal3 dy 0.09 — fixed with a second pass)
+- Probe: model server doesn't answer from here, so I used `probe.mjs --dry` and checked probe-2 by eye: all six arms now read diagonal/waving instead of five vertical salutes. The watcher still needs to re-ask the two probe goals.
+
+Commits: `9cf2f863 Qwen: 220b-everyone-build round 4`, `0d2cae3a Qwen report: 220b-everyone-build.md` (with the real inspect Goals lines).
