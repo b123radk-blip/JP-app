@@ -1,0 +1,103 @@
+# Plan 193: 軽い "light; feeling light" (card w1252560), new scene `q-light-weight`
+
+Card: w1252560
+Model: glimmer-basalt
+Reviewer: local
+Inspect: --loop 8
+
+**The idea a child should get:** a girl strains under a big black iron weight, lifts it only a little and gives up,
+then picks up a small white parcel with one hand and leaps into the air, happy. Heavy is hard; light is easy and
+fun. The contrast is the meaning.
+
+Child test: a girl who can barely move a heavy iron weight picks up a little parcel and jumps — that *is* "light".
+
+## Ideas
+1. A girl strains to lift a big black iron weight, lifts it a little and gives up, then picks up a small white parcel with one hand and leaps. Scores: instant 3, story 3, life 3, new 2, sense 3 = 14
+2. [no person] A feather drifts down slowly beside a stone that plummets to the ground with dust. Scores: instant 2, story 1, life 1, new 3, sense 3 = 10
+3. A man tries to lift a heavy dumbbell overhead, drops it, then lifts a balloon and floats up smiling. Scores: instant 2, story 2, life 2, new 1, sense 2 = 9
+
+**Pick: idea 1**
+
+Payoff: 5.2: she leaps into the air holding the light parcel. She reacts in the same moment (both feet leave the
+ground, right hand up) and stays airborne with the parcel until 5.8.
+
+## Code
+
+- `src/effects/vignettes/q-light-weight.js` is a stub: replace it with the scene `q-light-weight`, exported as
+  `SCENES`. Start the file with a comment describing the scene beat by beat. It is already registered
+  (`qwen-batch.js`) and the card already uses it.
+- Its catalog line is in `src/effects/vcat-qw.js` (`'q-light-weight': VM(...)`). Rewrite it with the real
+  description, models `['gal2']` and the real draw-call cost (person 6 + iron-weight 3 + light-parcel 3 = 12).
+- Imports: `import * as THREE from 'three';`, `acts, timeline, bump, inOut` from `./timeline.js`,
+  `actor` from `./model-kit.js`, `between, places` from `./helpers.js`, `ADULT` from `./q-common.js`,
+  `OBJECTS` from `../pieces/objects/index.js`, `burst, stars` from `../pieces/kit-things.js`.
+  `const { L, W, toWorld } = places(stage, group);`
+- Objects are built once at setup from `objects.json`:
+  `const weight = OBJECTS['iron-weight'](1.5 * u); weight.name = 'iron-weight';`
+  `const parcel = OBJECTS['light-parcel'](1.5 * u); parcel.name = 'light-parcel';`
+  Move/turn only their holder groups with `L(...)` points; never rebuild them per frame.
+- The recipe's motion stays `none` (the card already has it); all movement below is the scene's own.
+
+## The people and the props (lengths in u: x from the kanji's right edge, y up, z toward the learner)
+
+| Thing | Name | Where |
+|---|---|---|
+| the girl | `gal2` at `ADULT` height: `actor('gal2', ADULT * u)` | feet at x 0.55, z 0.12, facing the learner (turn 0) |
+| the iron weight | `iron-weight` (object, scale 1.5: box 0.24 x 0.30 x 0.24) | bottom middle at x 0.18, z 0.12, flat base on the ground |
+| the light parcel | `light-parcel` (object, scale 1.5: box 0.24 x 0.195 x 0.195) | bottom middle at x 0.94, z 0.12, on the ground |
+
+- The weight is black iron: a flat round base disc, a round bell above it, and a handle rising above the bell
+  (see `objects.json`). The parcel is a white square box with a red ribbon cross on its front (+z) and one white
+  feather sticking out of the top.
+- **Hold the weight by its handle, never by its bell — one hand (right), like a kettlebell.** While she grips it, each
+  frame call `a.grip('R', handleCentre, toward, 0.02 * u, k)` with `handleCentre` = the weight's live handle point
+  (its top, `W(0.28, 0.35 + weightY, 0.22)`, updated as the weight rises), `toward` pointing from the hand into the
+  handle, then set the weight's position yourself each frame from the beat keys below and keep the grip on the
+  handle. The fist must never sink into the bell: aim at the thin handle bars at y 0.28-0.30, above the bell's top.
+- **Hold the parcel by its top edge** with her left hand: `a.grip('L', parcelTop, toward, 0.02 * u, k)` with
+  `parcelTop` = the parcel's live top point, then `a.hold(parcel, 'L', group, 0.02 * u)` — the parcel rests
+  against the palm, never inside the fist. It is carried beside her chest at x 0.94, z 0.12, clear of her head.
+- Every frame: `gal.pose('Idle', t)` first, then `gal.alive(v, { loop: 8, look: ..., lookK: 1 })` with `look`
+  the weight's world point from 0-2.6, the parcel's world point from 4.2-6.6, and `W(0.55, 0.5, 0.12)` otherwise.
+- During the weight strain (1.0-4.0) she bends: `gal.turn('Abdomen', 0.35 * inOut(v, 1.0, 0.4, 3.6, 0.4))`
+  (forward, +x axis). She is upright again from 4.4 on.
+
+## Timing (loop 8 s; nothing moves while the strokes draw)
+
+- 0 to 1.0: `Idle`, upright, looking at the iron weight. Both props on the ground.
+- 1.0 to 2.6: her right hand reaches to the weight's handle (reach eases in over 0.4 s, so the grip is on by 1.4);
+  she bends forward (bow to 0.35). She looks at the weight.
+- 2.6 to 3.4: she strains and lifts the weight slowly to y 0.14 (its bottom), still bent, right hand on the handle.
+- 3.4 to 4.0: she gives up: the weight comes back down to the ground, she straightens.
+- 4.0 to 4.2: her right hand lets go and drops back; from 4.2 her left hand reaches to the parcel's top (grip on by 4.6).
+- 4.6 to 5.2: she picks the parcel up with her left hand, lifting it to chest height (bottom at y 0.40, beside her
+  at x 0.94, z 0.12). She looks at the parcel.
+- 5.2 to 5.8: **the payoff — she leaps.** Her feet leave the ground by 0.12u (a smooth up and down, peaking at
+  5.5), the parcel goes up with her (bottom y 0.52 at the peak), her right hand rises to about (0.38, 0.80, 0.12).
+  Three gold star bursts (`burst(u, { s: 0.035 })`, `userData.flies = true`) pop at (0.30, 0.75, 0.35) at 5.3,
+  (0.85, 0.80, 0.35) at 5.45 and (0.55, 0.95, 0.35) at 5.6 — none over her eyes.
+- 5.8 to 6.2: she lands, still holding the parcel at chest height, upright.
+- 6.2 to 6.8: she sets the parcel back down on the ground and her left hand lets go.
+- 6.8 to 8.0: both `Idle`, upright, both props on the ground, so the loop ends where it started.
+
+## Goals and checks
+
+- Goals are in `goals.json` beside this plan; the layout in `layout.json`; the objects in `objects.json`.
+- After every change: `node scripts/plan-check.mjs w1252560 plans/qwen/qplans/193-light-weight/layout.json
+  --goals plans/qwen/qplans/193-light-weight/goals.json` (planner) and `check_goals` with card w1252560, that
+  goals file, loop 8 (builder).
+- The only whole-loop fault the layout shows is the intended jump: at 5.5 the girl FLOATS ABOVE the ground by
+  0.12u (her feet leave the ground, 5.2-5.8). That is the payoff, not a fault to fix.
+- The weight and parcel must both read from the learner's seat: if a `big` or `sees` goal FAILs, move the prop
+  closer to x 0.18 / 0.94 or raise its scale — do not shrink the girl. If a `touches` goal FAILs,
+  `measure` the hand and the prop at the failing moment and aim the grip at the thin handle / top edge, not the fat.
+- If `clear` FAILs on the girl, the fist is inside the bell or the parcel: move the grip point up by 0.02u.
+- When every goal passes, run the usual checks from the README: `node --check` on the files you changed,
+  `npm test`, `node scripts/check-piece-costs.mjs vignette "^q-light-weight$"`, then one full inspect run and the
+  orbit render. Ask yourself: would a child see heavy-is-hard, light-is-a-jump?
+
+Skills: hold-a-prop, pose-a-person, animate-beats, read-from-the-seat
+
+## Commit
+
+`軽い: girl strains under an iron weight, leaps with a light parcel (plan 193)`, then the report as the README says.
