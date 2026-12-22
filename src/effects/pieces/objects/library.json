@@ -659,5 +659,19 @@
    0.07
   ],
   "k": 1
+ },
+ "iron-weight": {
+  "what": "a heavy iron kettlebell seen from the front (+z): a dark grey round bell body with a thick curved handle arching over the top, front toward +z",
+  "size": [
+   0.159,
+   0.17,
+   0.159
+  ],
+  "real": [
+   0.3,
+   0.32,
+   0.3
+  ],
+  "k": 1
  }
 }
