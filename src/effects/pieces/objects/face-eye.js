@@ -11,11 +11,12 @@ export default function build(u, opts = {}) {
   // whole eye is 0.09u deep
   const white = solidProp([[G.sphere(0.085 * u, 0, cy, 0, 1, 1, 0.045 / 0.17), 0xf5f5f5]], 0.4, { roughness: 0.35 });
   white.name = 'face-eye';
-  // dark pupil: radius 0.035u, centre at z = 0.0325u, so its front (z = 0.0675u) sits 0.045u past the white front;
-  // a small pale glint upper-left on the pupil so the dark disc reads as a pupil, not a hole
+  // dark pupil: radius 0.035u, centre at z = 0.0325u, so its front (z = 0.0675u) sits 0.045u past the white front.
+  // A centred blue iris dome (radius 0.052u, front at z = 0.052u) behind it, as a picture-book eye draws it:
+  // white, blue iris ring, black pupil. No glint ball on the pupil's edge (that read as a separate ball).
   const pupil = solidProp([
+    [G.sphere(0.052 * u, 0, cy, 0.018 * u, 1, 1, 0.65), 0x3f74a8],
     [G.sphere(0.035 * u, 0, cy, 0.0325 * u, 1, 1, 0.85), 0x1a1a22],
-    [G.sphere(0.011 * u, -0.016 * u, cy + 0.016 * u, 0.058 * u, 1, 1, 0.7), 0x8fa8cc],
   ], 0.5, { roughness: 0.25 });
   pupil.name = 'pupil';
   group.add(white, pupil);
