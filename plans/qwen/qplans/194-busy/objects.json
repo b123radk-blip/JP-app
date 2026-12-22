@@ -1,0 +1,56 @@
+[
+  {
+    "name": "phone",
+    "library": true,
+    "role": "the phone gal2 holds to her ear the whole loop (she is talking)",
+    "scaleWhy": "the phone is the whole story: shown 3x so the call at her ear reads at the learner's seat"
+  },
+  {
+    "name": "bag3",
+    "library": true,
+    "role": "the handbag gal2 carries in her left hand the whole loop"
+  },
+  {
+    "name": "parcel",
+    "library": false,
+    "role": "the cardboard parcel guy2 holds out toward gal2, then sets on the ground",
+    "what": "a cardboard parcel box seen from the front (+z), length along x: a brown box with a red ribbon band down the front face, a pale shipping label low on the front, and a red ribbon bow on top",
+    "real": [0.55, 0.38, 0.45],
+    "size": [0.29, 0.2, 0.24],
+    "budget": 4,
+    "yaw": 0,
+    "tell": "a brown box with a red ribbon band down its front face and a pale label",
+    "mustHave": [
+      "a brown box, 0.29u long in x, 0.20u tall and 0.24u deep, faces flat",
+      "a red ribbon band 0.035u wide running down the front face at 0.125u to the right of the middle",
+      "a thin pale slab 0.10u wide and 0.07u tall, low on the front face toward -x",
+      "a red ribbon knot with 2 loops on top of the box"
+    ],
+    "details": [
+      "the ribbon band is red on both sides of the pale label",
+      "the knot sits on the top of the box, not on a face"
+    ],
+    "probes": [
+      {
+        "goal": "reads as a parcel box",
+        "probe": "What is this object?",
+        "choices": ["a cardboard box", "a suitcase", "a shoebox", "a toolbox", "a lunchbox"],
+        "answer": "a cardboard box"
+      },
+      {
+        "goal": "ribbon band shows on the front",
+        "probe": "Can you see a red ribbon band down the front face?",
+        "choices": ["yes", "no"],
+        "answer": "yes",
+        "kind": "tell"
+      },
+      {
+        "goal": "label shows on the front",
+        "probe": "Is there a pale label on the front face?",
+        "choices": ["yes", "no"],
+        "answer": "yes",
+        "kind": "detail"
+      }
+    ]
+  }
+]
