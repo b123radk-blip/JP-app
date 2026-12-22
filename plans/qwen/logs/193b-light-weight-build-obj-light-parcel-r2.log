@@ -1,0 +1,11 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.7 min
+
+Done. Fixed only `src/effects/pieces/objects/light-parcel.js`:
+
+- **Feather rebuilt**: widest (0.060u) just above the top edge, tapering to a pointed tip, base sunk only 0.01u into the top — so the whole vane shows above the box instead of a small gold tip peeking out. Shaft now rotated about its own centre (was displaced by rotating about the origin).
+- **Colour**: pale grey-white `0xd8dce0` — reads as a white feather, but separates from the white box (pure white merged with the box in the flat colour count; gold was the previous fault).
+
+Verification: `object-verify` passes all checks (0.172 × 0.161 × 0.142u, 2 draw calls, 776 tris, feather 4.3% of card-view pixels). Inspected `views.png` after each change: feather reads as a leaf sticking up in front, three-quarter, back, and above views; ribbon cross unchanged.
+
+Report updated at `plans/qwen/done/193b-light-weight-build-obj-light-parcel.md` and committed (`23e82f7e`), not pushed.
