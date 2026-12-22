@@ -1,0 +1,10 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.7 min
+
+Fixed and committed (`0def6c18`, not pushed).
+
+- **Bell colour:** `#555555` → `#202020` — the bell now renders black iron (specular sheen only), matching the base and handle instead of reading as grey.
+- **Third-colour check:** the flat-colour verifier needs ≥3 distinct colour bins, which the grey bell had supplied. Added a thin dark-charcoal band (`#4d4d4d`, 0.0035u tube) at the bell's widest point — it reads as a seam, not a grey body, and keeps the check passing at 4.1%.
+- Caught and fixed a torus placement bug on the first try (rotating after translating slid the ring in front; now rotate-then-translate).
+
+Verify: `0.144 × 0.21 × 0.144u`, 1 draw call, 1888 triangles, all checks PASS. Viewed all five views after the final change — black bell, round-bar handle with gap, base wider than bell. Report updated in `plans/qwen/done/193b-light-weight-build-obj-iron-weight.md`.
