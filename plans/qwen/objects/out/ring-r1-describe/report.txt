@@ -1,0 +1,6 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "shiny gold torus ring")
+  seen: single thick continuous ring with large circular hole in the middle: metallic gold/olive-gold, centred, upright in front and back views
+  seen: band surface: smooth and shiny with bright highlights on upper-left and right edges and darker olive-brown shaded segments around the circle
+  seen: background: solid muted reddish-pink gradient behind the ring in all five views
+  odd: no clasp, gem, lettering, handle or other detail on the band
+  odd: faint darker segment divisions in the shading around an otherwise smooth surface
