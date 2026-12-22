@@ -1,0 +1,11 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.5 min
+
+Done. Built `q-early` (w1404975, 早い) exactly from the plan — boy walks through the school gate, bell rings only after he's inside, Victory cheer — committed as `Qwen builds 早い (task 203b)` with render, plus the report in `plans/qwen/done/203b-early-build.md`. Not pushed.
+
+Honest status: **21 of 24 checks pass; 6 of 7 inspect goals.** Three small issues left, all documented in the report:
+- Left fist clips the bag's edge (35 skin points at t+0) — tried `hold`, thin-axis grip, and linear keys; all traded it for worse contact.
+- 2 snaps at t+3.77→3.8 from the plan's 0.1 s bag-key segment during the turn.
+- Eyes at 56% (need 60) at t+4.0 — his own raised arm crosses his face, not the bag.
+
+`npm test`, cost check (0 mismatches), motion beats (walks left/right, clapper swing) all pass.
