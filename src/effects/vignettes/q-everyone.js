@@ -11,12 +11,12 @@ import { ADULT, TEEN, KID } from './q-common.js';
 function everyone(ctx, spec, stage) {
   const u = stage.u, group = new THREE.Group(), { L, W } = places(stage, group);
   const people = [
-    { a: actor('guy', KID * u),     name: 'p1', at: [0.14, 0, -0.20], x: [-0.036, 0.024],  y: 0.435, z: -0.183, start: 1.0 },
-    { a: actor('guy2', ADULT * u),  name: 'p2', at: [0.438, 0, -0.05], x: [0.183, 0.283],  y: 0.780, z: -0.015, start: 1.8 },
-    { a: actor('gal', TEEN * u),    name: 'p3', at: [0.80, 0, 0.02],  x: [0.556, 0.636],  y: 0.614, z: 0.048,  start: 2.6 },
-    { a: actor('guy3', ADULT * u),  name: 'p4', at: [1.16, 0, 0.28],  x: [0.853, 0.953],  y: 0.795, z: 0.324, start: 3.4 },
-    { a: actor('gal2', TEEN * u),   name: 'p5', at: [1.50, 0, 0.18],  x: [1.256, 1.336], y: 0.614, z: 0.208, start: 4.2 },
-    { a: actor('gal3', KID * u),    name: 'p6', at: [1.88, 0, -0.10], x: [1.704, 1.764], y: 0.445, z: -0.083, start: 5.0 },
+    { a: actor('guy', KID * u),     name: 'p1', at: [0.14, 0, -0.20], x: [-0.07, 0.03],  y: 0.58, z: -0.08, start: 1.0 },
+    { a: actor('guy2', ADULT * u),  name: 'p2', at: [0.438, 0, -0.05], x: [0.16, 0.29],  y: 0.88, z: 0.06, start: 1.8 },
+    { a: actor('gal', TEEN * u),    name: 'p3', at: [0.80, 0, 0.02],  x: [0.55, 0.64],  y: 0.76, z: 0.16,  start: 2.6 },
+    { a: actor('guy3', ADULT * u),  name: 'p4', at: [1.16, 0, 0.28],  x: [0.84, 0.96],  y: 0.93, z: 0.44, start: 3.4 },
+    { a: actor('gal2', TEEN * u),   name: 'p5', at: [1.50, 0, 0.18],  x: [1.25, 1.38], y: 0.76, z: 0.32, start: 4.2 },
+    { a: actor('gal3', KID * u),    name: 'p6', at: [1.88, 0, -0.10], x: [1.78, 1.86], y: 0.75, z: -0.08, start: 5.0 },
   ];
   for (const p of people) group.add(p.a.group);
   const loop = 8;
