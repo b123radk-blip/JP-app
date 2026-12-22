@@ -303,3 +303,4 @@ ERROR: the comparison gave no valid completed JSON (exit 0)
 | 2026-12-22 07:15 | 210-plan-early | glimmer-basalt | NEEDS OPUS | - | 1 | 27.3 | 0 |
 | 2026-12-22 07:15 | 215-plan-door | glimmer-basalt | PLANNED, build 215b-door-build queued | - | 1 | 27.6 | 0 |
 | 2026-12-22 07:17 | 214b-snow-build-obj-snow-ring | glimmer-basalt-mix | OBJECT DONE | - | 2 | 3.3 | 0 |
+| 2026-12-22 07:27 | 214b-snow-build | glimmer-basalt-mix | APPROVED by local glimmer-basalt-mix | 17/17 | 2 | 10.1 | 0 |

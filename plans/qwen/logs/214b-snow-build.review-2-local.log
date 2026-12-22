@@ -1,0 +1,5 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high)
+
+All checks pass on my own numbers: 15/15 PASS, no whole-loop faults, snaps none. Beats match the plan — shiba trots right 0.7u (t+0–2), waits still, trots left 0.7u (t+5.8–7.2); snowBack/snowHead appear at t+1.13/t+1.73, vanish at the shake t+3.6, and reappear t+5.83 so the return trot is dusted again; all three shake rings show ≥68% at t+4.3. Seat map confirms patches sit on the dog at plan offsets (head +0.34 at t+2.5, tail +0.38 facing −x at t+6.5) and the dog stays clear of the kanji and label. The builder's deviations (head bottom 0.43u, 0.3s grow, staggered/rotated rings, earlier regrowth window) are explained and measured to pass the goals that the plan's exact numbers missed.
+
+{"decision": "approve", "summary": "All 15 checks pass with no faults or snaps; beats, patch placement and ring visibility match the plan, and the builder's small deviations are justified by measurements.", "fixes": []}
