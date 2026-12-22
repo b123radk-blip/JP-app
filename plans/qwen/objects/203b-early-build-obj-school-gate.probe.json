@@ -1,0 +1,40 @@
+[
+ {
+  "goal": "reads as a gate",
+  "probe": "What is this?",
+  "choices": [
+   "a gate",
+   "a fence",
+   "a bridge",
+   "a shelf"
+  ],
+  "answer": "a gate",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "opening shows",
+  "probe": "Is there a clear opening between the two posts?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.85
+ },
+ {
+  "goal": "sign shows",
+  "probe": "Is there a small board on the top rail?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "detail",
+  "t": 0.85
+ }
+]
