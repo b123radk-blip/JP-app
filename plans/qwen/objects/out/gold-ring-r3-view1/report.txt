@@ -1,0 +1,4 @@
+## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture)
+
+  FAIL reads as a ring: asked "What is this object?" with the word hidden, the model said "unclear: I cannot tell from the picture" (A plain gold torus with no hand, ear, wrist, clasp, or scale makes ring, bracelet, and hoop earring indistinguishable.); then "unclear: I cannot tell from the picture" (A featureless gold loop is shown without scale or context, so it could be an earring, bracelet, or ring.); wanted "a ring" (look at plans/qwen/objects/out/gold-ring-r3-view1/probe-1.png: make the ring unmistakable from the learner's seat: its outline, its size, what it does, then run probe again)
+  PASS gold circle band shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/gold-ring-r3-view1/probe-2.png)
