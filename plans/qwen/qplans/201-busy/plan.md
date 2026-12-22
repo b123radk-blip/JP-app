@@ -5,9 +5,9 @@ Model: glimmer-basalt-mix
 Reviewer: local
 Inspect: --loop 8
 
-The word card is there. Replace the whole body of `src/effects/vignettes/q-busy.js` (the old scene in it was turned down:
-the phone floated beside her head, the letters were in the child's face, the floor pile hung in the air; keep nothing of
-it). It is registered already. Its line in `src/effects/vcat-qw.js` (`'q-busy': VM(...)`): new description, models
+The word card is there. Write the body of the stub `src/effects/vignettes/q-busy.js` (an older scene was turned down:
+the phone floated beside her head, the letters were in the child's face, the floor pile hung in the air: do none of
+that). It is registered already. Its line in `src/effects/vcat-qw.js` (`'q-busy': VM(...)`): new description, models
 `['gal2', 'guy2']`, and the cost so `check-piece-costs` passes. Goals: `plans/qwen/qplans/201-busy/goals.json`; the checked
 layout: `plans/qwen/qplans/201-busy/layout.json` (the scene is this layout, alive). Read `plans/qwen/CHEATSHEET.md` first.
 

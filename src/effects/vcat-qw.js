@@ -80,5 +80,12 @@ export const QW = {
   'q-troubled': VM(pdc('guy2') + 3 + 1, '困る (guy2): a man steps up to a house door and pulls its knob three times; the door never moves, a ? pops up above his head and he scratches his head and shrugs', ['guy2']),
   'q-soap': VM(pdc('gal2') + 3, '石鹸 (gal2): a girl lathers a pink soap bar she holds in one hand at hip height: her other hand scrubs across its top, white lather swells over the bar into a mound, and a bubble breaks off it, floats up and pops — she flinches, then looks back down at the soapy bar', ['gal2']),
   'q-light-weight': VM(pdc('gal2') + 1, '軽い (gal2): a girl bounces lightly on her toes beside the word with a little empty box in her right hand — at every bounce the box pops out of her hand on its own, straight up at her hip, and falls back in: there is nothing to carry, it weighs nothing', ['gal2']),
-  'q-busy': VM(pdc('gal2', 'guy2') + 1 + 2 + 1 + 5, '忙しい (gal2, guy2): a woman talks on her phone with an arm full of letters while her little child tugs at her; every tug shakes a letter loose into a tower at her feet that grows too high for the child to reach, and her only answer is a shrug that keeps the conversation going (the letters bundle and the phone are object-library pieces, not glTF models)', ['gal2', 'guy2']),
+  'q-busy': VM(1, '(a stub until it is built from its plan 201; the builder writes the real line)', []),
+  'q-difficult': VM(1, '(a stub until it is built from its plan 202; the builder writes the real line)', []),
+  'q-early': VM(1, '(a stub until it is built from its plan 203; the builder writes the real line)', []),
+  'q-marriage': VM(1, '(a stub until it is built from its plan 204; the builder writes the real line)', []),
+  'q-everyone': VM(1, '(a stub until it is built from its plan 205; the builder writes the real line)', []),
+  'q-face': VM(1, '(a stub until it is built from its plan 206; the builder writes the real line)', []),
+  'q-snow': VM(1, '(a stub until it is built from its plan 207; the builder writes the real line)', []),
+  'q-door-to': VM(1, '(a stub until it is built from its plan 208; the builder writes the real line)', []),
 };

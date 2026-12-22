@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "mask", "backdrop": "sky:morning" },
+  "effect": {"material": "ivory", "reveal": "draw", "backdrop": "sky:morning", "vignette": {"type": "q-face"}},
   "sentences": [
     {
       "segments": [ { "text": "私", "reading": "わたし" }, { "text": "は" }, { "text": "毎朝", "reading": "まいあさ" }, { "text": "顔", "reading": "かお" }, { "text": "を" }, { "text": "洗", "reading": "あら" }, { "text": "います。" } ],

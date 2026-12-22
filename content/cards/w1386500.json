@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "particles": ["snow"], "backdrop": "sky:snow", "motion": "float" },
+  "effect": {"material": "ivory", "reveal": "draw", "backdrop": "sky:snow", "vignette": {"type": "q-snow"}},
   "sentences": [
     {
       "segments": [ { "text": "昨日", "reading": "きのう" }, { "text": "は" }, { "text": "雪", "reading": "ゆき" }, { "text": "がひどかった。" } ],

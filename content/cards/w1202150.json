@@ -8,7 +8,7 @@
   "pos": ["n", "pn", "adv"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "person", "motion": "count:4", "backdrop": "sky:noon" },
+  "effect": {"material": "ivory", "reveal": "draw", "backdrop": "sky:noon", "vignette": {"type": "q-everyone"}},
   "sentences": [
     {
       "segments": [ { "text": "でも、みんな" }, { "text": "人間", "reading": "にんげん" }, { "text": "です。" } ],
