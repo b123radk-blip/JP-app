@@ -24,6 +24,12 @@ Not a kids' app, and no single style: real objects close up, cinematic mood, lan
 characters are all welcome, as the word asks. Only explicit or vulgar things are out, and still nothing low-poly. The idea writer names a look
 for every idea and mixes them over a batch; the toy characters are one look among several.
 
+## What counts as clear (owner, 2026-12-22)
+The meaning is written on the card. So the question is not "can the word be guessed blind?" but "seeing the word and the scene together, does
+a person at once get why, with the meaning as the scene's focus?" The model for this is 欲しい `q-want-watch`: a man who can't leave a lit watch in a
+shop window. A blind guesser says "watch"; a person sees that he wants it. A blind guess is a hint: rebuild only when it shows the scene
+says something that contradicts the word (早い read as "late"), or when a person looking at word and scene together doesn't get it.
+
 ## What was learned (2026-12-22, seven scenes)
 - Faces decide what people name. The first 難しい and 早い were guessed "frustrated" and "surprised". Calm faces unless the word is a feeling.
 - A quality needs its opposite in the picture (an easy putt beside the absurd hole; one early girl, two on time).

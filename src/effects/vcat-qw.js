@@ -90,4 +90,5 @@ export const QW = {
   'q-door-to': VM(11, '戸 (toy child): a big wooden door in its frame; the child knocks twice, turns the knob, the door swings open onto warm light, the child looks in, then it bangs shut and the child gives a small hop (frame, step, leaf, light, spill, knock marks, dust 1 each; child 4)', []),
   'q-park': VM(19, '公園 park (w1273270): a lawn with a leafy tree. A child swings (three swings a loop) while another slides down (0.6-2.0 s), hops up (2.0-2.5), walks round behind the slide (2.5-4.6), climbs the ladder (4.6-6.2) and sits at the top again (6.2-8).', []),
   'q-quiet': VM(35, '静か quiet (w1381820): din, then a long hush. The loop (10 s) starts and ends in the hush.', []),
+  'q-want-watch': VM(75, '欲しい want (w1547330): night, a jeweller’s lit window with one gold watch on velvet. A dark figure in a long coat cannot leave it.', []),
 };

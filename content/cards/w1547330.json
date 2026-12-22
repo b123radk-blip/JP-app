@@ -8,14 +8,7 @@
   "pos": ["adj-i"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "emblem": "bag",
-    "particles": ["hearts"],
-    "motion": "pulse",
-    "backdrop": "sky:dawn"
-  },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":{"type":"sky","preset":"night","moon":false,"stars":0},"vignette":{"type":"q-want-watch"}},
   "sentences": [
     {
       "segments": [ { "text": "新", "reading": "あたら" }, { "text": "しいかばんが" }, { "text": "欲", "reading": "ほ" }, { "text": "しいです。" } ],
