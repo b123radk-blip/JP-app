@@ -1,61 +1,116 @@
-// 結婚 (plan 211, card w1254790): a suited man and woman face each other holding big gold rings out.
-// Loop 8.4 s: 0-1.5 Idle apart; 1.5-3.2 Walk toward each other, rings travel with their hands;
-// 3.2-4.0 her ring tilts 60 deg and links through his; 4.0-6.6 payoff, linked pair between them;
-// 6.6-7.6 reverse (pitch back, Walk back); 7.6-8.4 Idle at the start pose.
+// 結婚 marriage (w1254790): the wedding moment. A bride and groom under a flower arch turn to each other and kiss; a heart
+// pops up, the golden bells swing and petals shower; then they face us, she lifts her bouquet and he waves. Loop 9 s:
+// 0-0.7 facing us, celebrating, 0.7-1.9 turn to each other, hands joined, 2.3-3.0 lean in, 3.0-4.4 the kiss (heart, bells,
+// petals from 3.1), 4.4-5.0 lean back, 4.9-5.8 turn to us, 5.8-9 celebrate (two happy hops).
 import * as THREE from 'three';
-import { acts, inOut } from './timeline.js';
-import { actor } from './model-kit.js';
-import { ADULT } from './q-common.js';
-import { between, places } from './helpers.js';
-import { OBJECTS } from '../pieces/objects/index.js';
+import { acts, inOut, bump, rand, lerp } from './timeline.js';
+import { places, between } from './helpers.js';
+import { many } from '../pieces/kit-things.js';
+import { toy } from './toy-people.js';
+import { arch, dais, bell, bow, bouquet, heart, petal, ARCH, DAIS } from './q-marriage-parts.js';
 
-const D = Math.PI / 180;
-const smooth = (x) => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
-const keyAt = (keys, v, idx) => { // keys: [time, x, y, z, pitch?]; interpolate the values at idx (1..)
-  if (v <= keys[0][0]) return keys[0][idx];
-  for (let i = 1; i < keys.length; i++) if (v <= keys[i][0]) {
-    const f = smooth((v - keys[i - 1][0]) / Math.max(1e-3, keys[i][0] - keys[i - 1][0]));
-    return keys[i - 1][idx] + (keys[i][idx] - keys[i - 1][idx]) * f;
-  }
-  return keys[keys.length - 1][idx];
-};
-const MAN_KEYS = [[0, 0.18, 0, 0], [1.5, 0.18, 0, 0], [3.2, 0.35, 0, 0], [6.6, 0.35, 0, 0], [7.6, 0.18, 0, 0], [8.4, 0.18, 0, 0]];
-const WOMAN_KEYS = [[0, 1.3, 0, 0], [1.5, 1.3, 0, 0], [3.2, 1.06, 0, 0], [6.6, 1.06, 0, 0], [7.6, 1.3, 0, 0], [8.4, 1.3, 0, 0]];
-const RING_A_KEYS = [[0, 0.46, 0.5, 0.18], [1.5, 0.46, 0.5, 0.18], [3.2, 0.58, 0.5, 0.18], [6.6, 0.58, 0.5, 0.18], [7.6, 0.46, 0.5, 0.18], [8.4, 0.46, 0.5, 0.18]];
-const RING_B_KEYS = [[0, 0.98, 0.5, 0.18, 0], [1.5, 0.98, 0.5, 0.18, 0], [2.2, 0.82, 0.5, 0.18, 0], [3.2, 0.82, 0.5, 0.18, 0], [4, 0.83, 0.5, 0.18, 60], [6.6, 0.83, 0.5, 0.18, 60], [7, 0.82, 0.5, 0.18, 0], [7.6, 0.98, 0.5, 0.18, 0], [8.4, 0.98, 0.5, 0.18, 0]];
+const LOOP = 9, CX = 0.88, HALF = 0.2, Z = 0.04;
+const AT = 0.74, SIZE = 0.87;
+const frac = (x) => x - Math.floor(x);
+const smooth = (k) => k * k * (3 - 2 * k);
 
 function marriage(ctx, spec, stage) {
-  const u = stage.u, group = new THREE.Group(), { L, W, toWorld } = places(stage, group);
-  const man = actor('suitMan', ADULT * u), woman = actor('suitWoman', ADULT * u);
-  group.add(man.group, woman.group);
-  const ringA = OBJECTS['ring'](u); ringA.name = 'ringA'; ringA.scale.setScalar(30); group.add(ringA);
-  // ringB tilts about its own centre: wrap it, mesh dropped 0.165*u (its centre above its bottom origin)
-  const ringB = new THREE.Group(); ringB.name = 'ringB';
-  const ringBmesh = OBJECTS['ring'](u); ringBmesh.scale.setScalar(30); ringBmesh.position.y = -0.165 * u; ringB.add(ringBmesh); group.add(ringB);
-  const loop = 8.4;
-  const UP = new THREE.Vector3(0, 1, 0);
-  return { group, step(t) {
-    const A = acts(ctx, t, loop), pre = A.u < 0, v = pre ? 0 : A.v;
-    const walkK = Math.min(1, inOut(v, 1.3, 0.4, 3.0, 0.4) + inOut(v, 6.4, 0.4, 7.4, 0.3));
-    const lookK = between(v, 0.5, 0.9) * (1 - between(v, 7.1, 7.5));
-    man.poseBlend('Idle', t, 'Walk', t, walkK); woman.poseBlend('Idle', t, 'Walk', t, walkK);
-    man.group.position.copy(L(keyAt(MAN_KEYS, v, 1), 0, 0)); man.group.rotation.y = 0;
-    woman.group.position.copy(L(keyAt(WOMAN_KEYS, v, 1), 0, 0)); woman.group.rotation.y = 0;
-    man.alive(v, { loop, look: woman.at('eyes'), lookK, seed: 1 });
-    woman.alive(v, { loop, look: man.at('eyes'), lookK, seed: 2 });
-    group.updateWorldMatrix(true, true);
-    // ring centres from the key tables; ringA's origin is its bottom middle (centre 0.165*u above at scale 30), so
-    // drop ringA by that; ringB's wrapper already centres it.
-    const ax = keyAt(RING_A_KEYS, v, 1), ay = keyAt(RING_A_KEYS, v, 2), az = keyAt(RING_A_KEYS, v, 3);
-    const bx = keyAt(RING_B_KEYS, v, 1), by = keyAt(RING_B_KEYS, v, 2), bz = keyAt(RING_B_KEYS, v, 3), pitch = keyAt(RING_B_KEYS, v, 4) || 0;
-    ringA.position.copy(L(ax, ay - 0.165, az)); ringA.rotation.set(0, 0, 0);
-    ringB.position.copy(L(bx, by, bz)); ringB.rotation.set(pitch * D, 0, 0);
-    group.updateWorldMatrix(true, true);
-    // grip each ring at its live bottom rim: centre (world) + (0,-1,0) rotated by pitch about x, * 0.135u
-    const rim = (cx, cy, cz, p) => W(cx, cy, cz).add(new THREE.Vector3(0, -Math.cos(p * D), -Math.sin(p * D)).multiplyScalar(0.18 * u));
-    man.nod(between(v, 4.7, 5.0) * (1 - between(v, 5.2, 5.5)), v);
-    man.grip('L', rim(ax, ay, az, 0), UP, 0.03 * u, 1);
-    woman.grip('R', rim(bx, by, bz, pitch), UP, 0.03 * u, 1);
+  const u = stage.u, root = new THREE.Group(), group = new THREE.Group(), { L } = places(stage, root);
+  // everything is laid out round x = CX, then the whole picture is sized and stood beside the word
+  const stand = new THREE.Group(); stand.position.copy(L(AT, 0, 0)); stand.scale.setScalar(SIZE); root.add(stand);
+  stand.add(group); group.position.copy(L(CX, 0, 0)).negate();
+  const at = (obj, x, y, z) => { obj.position.copy(L(x, y, z)); group.add(obj); return obj; };
+  at(arch(u), CX, 0, 0);
+  at(dais(u), CX, 0, 0);
+  const top = ARCH.post + ARCH.r;
+  at(bow(u), CX, top, ARCH.z + 0.11);
+  const bells = [at(bell(u, 0.035, 'bellL'), CX - 0.085, top - 0.02, ARCH.z + 0.1), at(bell(u, 0.075, 'bellR'), CX + 0.085, top - 0.02, ARCH.z + 0.09)];
+
+  const groom = toy(u * 1.02, { age: 'adult', hair: 'sidepart', hairColor: 'black', outfit: 'weddingSuit', top: 0x39508c, bottom: 0x304478, tie: 0xf2648c });
+  const bride = toy(u * 0.97, { age: 'adult', hair: 'bun', hairColor: 'chestnut', outfit: 'weddingDress' });
+  groom.group.name = 'groom'; bride.group.name = 'bride';
+  at(groom.group, CX - HALF, DAIS, Z); at(bride.group, CX + HALF, DAIS, Z);
+  const flowers = bouquet(u); group.add(flowers);
+  const love = heart(u); love.userData.flies = true; group.add(love);
+
+  const N = 40, petals = [0xff9ab8, 0xfffaf2, 0xf2648c].map((c, i) => { const m = many(petal(u, c), N, 0.6); m.name = `petals${i}`; m.userData.flies = true; group.add(m); return m; });
+
+  // a plan point -> a person's own space (their arm targets)
+  const local = (p, x, y, z) => L(x, y, z).sub(p.group.position).applyAxisAngle(new THREE.Vector3(0, 1, 0), -p.group.rotation.y);
+  const inPerson = (p, x, y, z) => new THREE.Vector3(x, y, z).multiplyScalar(u).applyAxisAngle(new THREE.Vector3(0, 1, 0), p.group.rotation.y).add(p.group.position);
+
+  return { group: root, step(t) {
+    const A = acts(ctx, t, LOOP), v = A.u < 0 ? frac(A.u / LOOP) * LOOP : A.v;
+    const turn = inOut(v, 0.8, 1.0, 4.9, 0.9);                        // 0 facing us .. 1 facing each other
+    const lean = inOut(v, 2.3, 0.75, 4.35, 0.6);                      // in for the kiss
+    const shut = inOut(v, 2.65, 0.3, 4.25, 0.3);
+    const joy = 1 - inOut(v, 0.7, 0.8, 5.3, 0.7);                     // bouquet up, waving
+    const hop = bump(v, 6.25, 0.5) + bump(v, 7.35, 0.5);
+
+    for (const [p, s] of [[groom, 1], [bride, -1]]) {                 // s: toward the partner
+      p.reset(); p.idle(v, LOOP);
+      p.group.position.copy(L(CX - s * (HALF + 0.012 * joy + 0.026 * lean), DAIS + 0.035 * hop, Z));
+      p.group.rotation.y = s * lerp(0.12, 1.22, turn);
+      p.lean((s > 0 ? 0.27 : 0.2) * lean + 0.02 * turn, -s * 0.05 * (1 - turn));
+      const tilt = -s * (0.13 * (1 - turn) + 0.13 * lean) + 0.05 * joy * Math.sin((v - 5.8) * Math.PI * 1.6 + s);
+      p.look(s * 0.04 * turn, s > 0 ? -0.1 * lean : 0.12 * lean, tilt);
+      p.face(joy > 0.5 ? 'happy' : 'smile', 1);
+      p.blink(Math.max(shut, bump(v, 2.0, 0.25)));
+    }
+
+    // hands. Facing us: inner hands joined between them. Facing each other: joined low between the two
+    const inner = [CX, 0.4, Z + 0.15];
+    const wave = Math.sin((v - 5.8) * Math.PI * 3);
+    {                                                                  // groom: left is inner, right is outer
+      const g = groom;
+      g.arm('L', local(g, inner[0] - 0.015, inner[1] + DAIS + 0.035 * hop, inner[2]), 1);
+      const up = inPerson(g, -0.3 - 0.015 * wave, 0.69 + 0.03 * wave, 0.06), meet = L(CX - 0.02, 0.43 + DAIS, Z + 0.13);
+      const out = up.lerp(meet, smooth(between(turn, 0, 1)));
+      out.sub(g.group.position).applyAxisAngle(new THREE.Vector3(0, 1, 0), -g.group.rotation.y);
+      g.arm('R', out, Math.max(joy, turn));
+    }
+    {                                                                  // bride: right is inner, left holds the bouquet
+      const b = bride;
+      b.arm('R', local(b, inner[0] + 0.015, inner[1] + DAIS + 0.035 * hop, inner[2]), 1);
+      const up = inPerson(b, 0.27 + 0.008 * wave, 0.62 + 0.012 * wave, 0.08), meet = L(CX + 0.015, 0.39 + DAIS, Z + 0.15);
+      const low = inPerson(b, 0.11, 0.38, 0.17);
+      const hold = low.lerp(up, joy).lerp(meet, turn);
+      hold.sub(b.group.position).applyAxisAngle(new THREE.Vector3(0, 1, 0), -b.group.rotation.y);
+      b.arm('L', hold, 1);
+    }
+    groom.flush(); bride.flush();
+
+    // the bouquet sits on her left palm, a little toward us
+    const palm = bride.handPos('L').applyAxisAngle(new THREE.Vector3(0, 1, 0), bride.group.rotation.y).add(bride.group.position);
+    flowers.position.set(palm.x, palm.y + 0.055 * u, palm.z + 0.045 * u);
+    flowers.rotation.set(0, 0, -0.3 * joy + 0.05 * wave * joy);
+
+    // the heart: pops between their heads at the kiss, floats up, beats, and goes as they turn to each other again
+    const born = between(v, 3.05, 3.55), gone = v > 3 ? 0 : between(v, 0.9, 1.5);
+    const size = v >= 3.05 ? born * (1 + 0.45 * Math.sin(Math.PI * born)) : 1 - smooth(gone);
+    const rise = v >= 3.05 ? smooth(between(v, 3.05, 4.2)) : 1;
+    love.visible = size > 0.01;
+    love.scale.setScalar(Math.max(0.01, size * (1 + 0.09 * (bump(frac(v * 4 / 3), 0, 0.3) + bump(frac(v * 4 / 3), 0.32, 0.3)))));
+    love.position.copy(L(CX, 0.9 + 0.11 * rise + 0.008 * Math.sin((2 * Math.PI * v * 2) / LOOP), Z + 0.12));
+    love.rotation.z = 0.08 * Math.sin((2 * Math.PI * v * 3) / LOOP);
+
+    // the bells ring from the kiss to the end of the loop
+    const ring = inOut(v, 3.05, 0.3, 8.0, 1.0);
+    bells.forEach((b, i) => { b.rotation.z = ring * 0.34 * Math.sin((v - 3.05) * Math.PI * 2.4 + i * 2.2); });
+
+    // petals: a shower that starts at the kiss and runs on over the seam until they turn to each other
+    const since = frac((v - 3.1) / LOOP) * LOOP;                      // s since the shower began
+    petals.forEach((m, c) => {
+      for (let i = 0; i < N; i++) {
+        const k = c * N + i, start = (k / (3 * N)) * 5.2 + 0.25 * rand(k, 1), life = 2.0 + 0.9 * rand(k, 2), f = (since - start) / life;
+        if (f <= 0 || f >= 1) { m.set(i, 0, 0, 0, 0); continue; }
+        const side = rand(k, 3) - 0.5, x = CX + 1.05 * side + 0.06 * Math.sin(f * 9 + k), y = 1.36 - 1.33 * f - 0.08 * rand(k, 4) * (1 - f);
+        const z = Math.abs(side) < 0.32 && y < 0.95 ? Z - 0.14 - 0.08 * rand(k, 5) : -0.08 + 0.34 * rand(k, 5);   // never over a face
+        const p = L(x, y, z);
+        m.set(i, p.x, p.y, p.z, (0.75 + 0.5 * rand(k, 6)) * Math.min(1, 8 * f, 8 * (1 - f)), f * 7 + k, f * 5 + k * 2, 0.6 * Math.sin(f * 8 + k));
+      }
+      m.commit();
+    });
   } };
 }
 export const SCENES = { 'q-marriage': marriage };

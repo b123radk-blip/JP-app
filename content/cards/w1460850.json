@@ -8,7 +8,7 @@
   "pos": ["adj-i"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {"material": "ivory", "reveal": "draw", "backdrop": "sky:storm", "vignette": {"type": "q-difficult"}},
+  "effect": {"material": "ivory", "reveal": "draw", "backdrop": "sky:deep", "vignette": {"type": "q-difficult"}},
   "sentences": [
     {
       "segments": [ { "text": "初", "reading": "はじ" }, { "text": "めのうちは" }, { "text": "難", "reading": "むずか" }, { "text": "しいよ。" } ],

@@ -8,7 +8,7 @@
   "pos": ["adj-i"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {"material": "ivory", "reveal": "draw", "backdrop": "sunrise", "vignette": {"type": "q-early"}},
+  "effect": {"material": "ivory", "reveal": "draw", "backdrop": "sky:indoor", "vignette": {"type": "q-early"}},
   "sentences": [
     {
       "segments": [ { "text": "早", "reading": "はや" }, { "text": "ければ" }, { "text": "早", "reading": "はや" }, { "text": "いほどいい。" } ],
