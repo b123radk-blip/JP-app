@@ -1,0 +1,12 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.5 min
+
+Round 2 done — **27 of 27 PASS**, committed (not pushed).
+
+**Fixes** (only `src/effects/vignettes/q-light-weight.js`):
+- *Weight "on" gal2 at t+1:* measured a 0.015u graze between the weight's box (x ≤ 0.26) and her box (x ≥ 0.245). Moved the weight and step from x 0.15 → 0.11 and made the right-hand grip follow `wp[0]`.
+- *Forearm through parcel at t+6:* moving the grip 0.03u left only shaved the clip to 5 points and broke both hold goals, so instead moved the held parcel's z from 0.28 → 0.34 (held keys only). The clip is gone; both hold goals still pass (0.01u / 0.005u gaps). Both changes were first verified separately with `try_value` (26/27 each), then combined.
+
+**Checks:** `node --check` clean, `npm test` ok, `0 cost mismatches`, motion 12/12 with no snaps, inspect **10 of 10 goals PASS**. The only remaining whole-loop notes are the parcel's own ribbon/label sub-meshes and the weight mid set-down at t+3.
+
+Committed as `Qwen: 196b-light-weight-build round 2` plus a `## Round 2` section in `plans/qwen/done/196b-light-weight-build.md`.
