@@ -40,6 +40,7 @@ for every idea and mixes them over a batch; the toy characters are one look amon
 | the work itself | 90,000-107,000 | 30,000 and 45,000 |
 | tool calls, minutes | 21-31, 7-15 | 15 and 18, 5 |
 
-The four-tool agent of `.claude/agents` should drop most of the 80,000; that has not been measured yet.
+The four-tool agent (measured on three scenes in three looks: 声 graphic, 欲しい cinematic, 海 landscape): 73,000-95,000 tokens in all,
+7-9 minutes. A guess of three finished scenes: 25,000 (it was 70,000). Haiku: 声 "voice" at once; 海 "lighthouse, sea"; 欲しい "watch, look".
 Blind guess of the finished scenes by Haiku: 静か "quiet" at once; 公園 "swing, slide, playground" (a place needs more than its two
 biggest things: bench, path or fountain in view).
