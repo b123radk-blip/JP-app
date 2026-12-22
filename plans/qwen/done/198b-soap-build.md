@@ -61,3 +61,50 @@ runs 6.2-8 including the release to the clip pose; the look at the lather 4.3-6.
 - The left fist against the bar's side face: palm on the bar, nothing inside the fist.
 - The flinch reads as a startle at the pop, not a wave, and the bubble is big enough to notice at seat distance.
 - Nothing here has been tested in a headset from this session.
+## Round 2
+
+**What I changed** (reviewer F1, one line): in `src/effects/vignettes/q-soap.js`, `step()`'s flinch head beat, the sign of
+the head turn is flipped: `who.turn('Head', -0.19 * inOut(v, 5.5, 0.4, 5.9, 0.4))` (was `+0.19`). `turn`'s first axis is
+pitch with positive = down, so +0.19 dipped the chin as the bubble popped; -0.19 lifts it. Timings and the 0.19 rad are
+unchanged. Measured across the window: gal2 eyes y now 0.54 (t+5.45) -> 0.55 (t+5.7) -> 0.56 (t+5.95), i.e. the head
+lifts through the pop (before the flip it fell 0.54 -> 0.52 -> 0.51), back to 0.53 by t+6.3.
+
+**Checks after the change**
+
+- `node --check src/effects/vignettes/q-soap.js`: no output (OK).
+- `npm test`: `recipe check ok` (content check ok: 855 cards, 0 pairs at or above 0.72).
+- `node scripts/check-piece-costs.mjs vignette "^q-soap$"`: `757 recipes, 0 cost mismatches`.
+- `node scripts/motion.mjs w1382590 --goals plans/qwen/goals/198b-soap-build.json`: Snaps `none`, `Motion goals: 11 of 11 PASS`.
+- `node scripts/orbit.mjs w1382590 --out plans/qwen/renders/198b-soap-build.jpg`: rendered, committed.
+- `check_goals` (loop 8) and `inspect --goals` (the last full inspect run): Goals lines below.
+
+```
+## Goals: 6 of 7 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the learner sees the girl: 22 moments, minimum at t+4.4: 79% visible (needs >= 78)
+  PASS the learner sees the kanji: 22 moments, minimum at t+0: 100% visible (needs >= 95)
+  PASS the soap shows big (t+4 to t+6.2): 10 moments, minimum at t+4.4: shows 8.73% as big as the kanji (needs >= 8) [79/905 pixels]
+  PASS the foam sits on top of the soap (t+4.4 to t+6.2): 9 moments, e.g. t+4.4: at [-0.05, 0.13, 0.04] from soap
+  PASS the foam mound shows big (t+4.4 to t+6.2): 9 moments, minimum at t+4.4: shows 3.98% as big as the kanji (needs >= 3) [36/905 pixels]
+  PASS the bubble climbs above the bar (t+5 to t+5.5): 4 moments, e.g. t+5: at [-0.12, 0.23, 0.12] from soap
+  FAIL nothing passes through the girl: fails at t+5.7 of 22 moments; t+5.7: model gal2 PASSES INTO mesh white/pink #fbd9e5/#ef8fa8: 14 skin points inside it, near the bones FistR
+```
+
+The `check_goals` run (the loop's 0.5 s scan plus motion, seat and code checks — the check the reviewer named) is
+**21 of 21 PASS** with the same seven goals all PASS; its scan does not sample t+5.7, so the graze above only shows in
+an inspect that measures that exact moment (I passed t+5.7 in `--times`).
+
+**The one FAIL is pre-existing, not from this round.** The graze is the flinch hand's straight REST -> FLINCH line
+(0.438, 0.36, 0.04) -> (0.363, 0.60, 0.12) brushing the soap's top-back corner around t+5.7 (hand there at
+[0.40, 0.48, 0.08]; the soap's box is x 0.335-0.585, y 0.295-0.465, z 0.125-0.215, so the fist's front skin clips
+it). I verified it: with the sign flipped back to +0.19 the same 14-point fault appears at t+5.7, and the head pitch
+moves no hand point. The reviewer's instruction was to flip the sign only, keeping the plan's timings and 0.19 rad,
+and the restaging of the flinch path (a bend waypoint, or a slightly different REST) belongs to the plan, so I left
+it as is and report it: the plan's own REST point sits behind the bar at hip height, and the straight climb up to the
+flinch point grazes its corner for about 0.1 s.
+
+**Whole-loop fault (unchanged, documented in the plan):** gal2 79% visible at worst (t+4.4, behind the soap and foam);
+the `visible` goal is min 78 for exactly this reason (picture-book-sized bar across her front; the plan's "What was
+relaxed" section).
+
+**Where I left the plan:** the flinch-path graze above — everything else passes.
