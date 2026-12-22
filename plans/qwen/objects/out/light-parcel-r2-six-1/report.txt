@@ -1,0 +1,3 @@
+## Picture questions: 0 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  FAIL feather sticks out: asked "Is there a feather sticking out of the top?" with the word hidden, the model said "no" (Views 1, 2, 4 and 6 show only a small white flap/bow on top and view 3 shows a thin pin-like stick, with no feather-like shape in any view.); then "no" (Views 1, 2, 4 and 6 show only a small white lump on top and view 3 shows a thin stick, with no feather visible in any view.); wanted "yes" (look at plans/qwen/objects/out/light-parcel-r2-six-1/probe-1.png: at the learner's seat this does not show (feather sticks out): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)

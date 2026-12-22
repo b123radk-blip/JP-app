@@ -1,0 +1,10 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "white gift box with red cross ribbon")
+  seen: main box: flat rectangular cuboid, off-white/light grey, wider than tall, slightly darker grey bottom edge
+  seen: ribbon: bright red vertical and horizontal bands forming a cross on the front, wrapping over the top and around the sides and back, ends protruding slightly past the box sides
+  seen: top lump: small pale grey rounded dome/mound on the top edge of the box, with a thin dark line through it seen from above
+  seen: thin stick: very thin short light-grey vertical pin protruding just above the top edge, visible in the side view
+  odd: top lump looks like a separate grey mound/shell, not a ribbon bow, with a thin dark line through it
+  odd: thin vertical stick visible only from the side does not clearly match the dome seen from the front
+  odd: red ribbon ends stick out slightly beyond the box faces on the sides
+  FAIL has what a real one doesn't: pale grey rounded dome/mound on top of the box instead of a feather
+  FAIL missing: white feather sticking up out of the top of the box
