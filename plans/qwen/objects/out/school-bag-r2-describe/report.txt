@@ -1,0 +1,13 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "flat blue rectangular backpack or book bag")
+  seen: main body: tall flat rectangular box, medium blue with rounded corners
+  seen: top flap: wide dark navy rectangle across the top front, overhanging slightly
+  seen: front straps: two dark navy vertical bands inside the left and right edges
+  seen: back straps: two dark navy vertical bands running the full height of the back
+  seen: yellow clasps: small yellow squares at the bottom of the straps, plus a smaller central one on the front
+  seen: front pocket: pale blue-grey flat rectangle in the lower centre front
+  seen: side edges: thin dark navy vertical strips along the sides
+  seen: bottom trim: thin dark navy band along the bottom edge
+  odd: very flat and slab-like from the side, like a thick book
+  odd: top flap overhangs like a separate lid
+  odd: front pocket has no visible zip, opening, or handle
+  odd: no shoulder straps, handle, zipper, or logo visible from any angle

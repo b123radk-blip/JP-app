@@ -83,3 +83,4 @@ import obj_handset from './handset.js'; OBJECTS['handset'] = obj_handset;
 import obj_folder from './folder.js'; OBJECTS['folder'] = obj_folder;
 import obj_snow_tray from './snow-tray.js'; OBJECTS['snow-tray'] = obj_snow_tray;
 import obj_school_gate from './school-gate.js'; OBJECTS['school-gate'] = obj_school_gate;
+import obj_school_bag from './school-bag.js'; OBJECTS['school-bag'] = obj_school_bag;
