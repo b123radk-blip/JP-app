@@ -80,5 +80,6 @@ export const QW = {
   'q-troubled': VM(pdc('guy2') + 3 + 1, '困る (guy2): a man steps up to a house door and pulls its knob three times; the door never moves, a ? pops up above his head and he scratches his head and shrugs', ['guy2']),
   'q-soap': VM(11, 'a woman rubs a pink bar between her palms until foam and bubbles pop up', ['gal2']),
   'q-light-weight': VM(pdc('gal2') + 5, '軽い (karui, light): a woman strains to raise an iron kettlebell on a low step by a bare 0.10u and sets it back down, then picks up a big cardboard parcel with no effort, tosses it up, and it drifts slowly back down into her hands before she lowers it to the ground (heavy, then light)', ['gal2']),
-  'q-busy': VM(1, '(a stub until it is built from its plan 197; the builder writes the real line)', []),
+  // people 12; objects phone 2, desk 1, wall-clock2 1, teacup3 2; door 1; walls 2 + lintel 1; doorway 1; frame 2 + lintel 1; paper 1; pen 1; knob 1; rings 2 = 31
+  'q-busy': VM(32, '忙しい (gal2, guy2): a woman writes at a desk while a big phone rings and tea steams untouched; she leaves her writing, opens the door fully for a friend who steps out and waves at him, then walks back and writes again while the phone rings once more — too much at once', ['gal2', 'guy2']),
 };
