@@ -1,0 +1,29 @@
+[
+ {
+  "goal": "reads as an ear",
+  "probe": "What is this object?",
+  "choices": [
+   "an ear",
+   "a leaf",
+   "a bell",
+   "a stone"
+  ],
+  "answer": "an ear",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "taller than wide",
+  "probe": "Can you see a brown shape taller than wide?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.85
+ }
+]

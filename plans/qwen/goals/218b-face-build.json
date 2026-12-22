@@ -1,0 +1,287 @@
+[
+ {
+  "goal": "the kanji stays clear",
+  "visible": "kanji",
+  "min": 90
+ },
+ {
+  "goal": "the yellow ball shows big",
+  "big": "ball",
+  "min": 15,
+  "t": [
+   0,
+   8
+  ]
+ },
+ {
+  "goal": "the learner sees the yellow ball",
+  "sees": "ball",
+  "min": 60,
+  "t": [
+   0,
+   8
+  ]
+ },
+ {
+  "goal": "the left eye shows big",
+  "big": "eyeL",
+  "min": 8,
+  "t": [
+   1.4,
+   6.15
+  ]
+ },
+ {
+  "goal": "the learner sees the left eye",
+  "sees": "eyeL",
+  "min": 60,
+  "t": [
+   1.4,
+   6.15
+  ]
+ },
+ {
+  "goal": "the left eye shows big after the blink",
+  "big": "eyeL",
+  "min": 8,
+  "t": [
+   6.45,
+   7.65
+  ]
+ },
+ {
+  "goal": "the learner sees the left eye after the blink",
+  "sees": "eyeL",
+  "min": 60,
+  "t": [
+   6.45,
+   7.65
+  ]
+ },
+ {
+  "goal": "the right eye shows big",
+  "big": "eyeR",
+  "min": 8,
+  "t": [
+   2.2,
+   6.15
+  ]
+ },
+ {
+  "goal": "the learner sees the right eye",
+  "sees": "eyeR",
+  "min": 60,
+  "t": [
+   2.2,
+   6.15
+  ]
+ },
+ {
+  "goal": "the right eye shows big after the blink",
+  "big": "eyeR",
+  "min": 8,
+  "t": [
+   6.45,
+   6.85
+  ]
+ },
+ {
+  "goal": "the learner sees the right eye after the blink",
+  "sees": "eyeR",
+  "min": 60,
+  "t": [
+   6.45,
+   6.85
+  ]
+ },
+ {
+  "goal": "the right eye shows big after the wink",
+  "big": "eyeR",
+  "min": 8,
+  "t": [
+   7.15,
+   7.65
+  ]
+ },
+ {
+  "goal": "the learner sees the right eye after the wink",
+  "sees": "eyeR",
+  "min": 60,
+  "t": [
+   7.15,
+   7.65
+  ]
+ },
+ {
+  "goal": "the nose shows big",
+  "big": "nose",
+  "min": 8,
+  "t": [
+   3,
+   7.65
+  ]
+ },
+ {
+  "goal": "the learner sees the nose",
+  "sees": "nose",
+  "min": 60,
+  "t": [
+   3,
+   7.65
+  ]
+ },
+ {
+  "goal": "the mouth shows big",
+  "big": "mouth",
+  "min": 8,
+  "t": [
+   3.8,
+   7.65
+  ]
+ },
+ {
+  "goal": "the learner sees the mouth",
+  "sees": "mouth",
+  "min": 60,
+  "t": [
+   3.8,
+   7.65
+  ]
+ },
+ {
+  "goal": "the left ear shows big",
+  "big": "earL",
+  "min": 8,
+  "t": [
+   4.6,
+   7.65
+  ]
+ },
+ {
+  "goal": "the learner sees the left ear",
+  "sees": "earL",
+  "min": 60,
+  "t": [
+   4.6,
+   7.65
+  ]
+ },
+ {
+  "goal": "the right ear shows big",
+  "big": "earR",
+  "min": 8,
+  "t": [
+   5.2,
+   7.65
+  ]
+ },
+ {
+  "goal": "the learner sees the right ear",
+  "sees": "earR",
+  "min": 60,
+  "t": [
+   5.2,
+   7.65
+  ]
+ },
+ {
+  "goal": "the left eye flies in",
+  "moves": "eyeL",
+  "dir": "right",
+  "min": 0.3,
+  "t": [
+   1,
+   1.4
+  ]
+ },
+ {
+  "goal": "the right eye flies in",
+  "moves": "eyeR",
+  "dir": "left",
+  "min": 0.3,
+  "t": [
+   1.8,
+   2.2
+  ]
+ },
+ {
+  "goal": "the nose flies up",
+  "moves": "nose",
+  "dir": "up",
+  "min": 0.3,
+  "t": [
+   2.6,
+   3
+  ]
+ },
+ {
+  "goal": "the mouth flies down",
+  "moves": "mouth",
+  "dir": "down",
+  "min": 0.5,
+  "t": [
+   3.4,
+   3.8
+  ]
+ },
+ {
+  "goal": "the left ear flies in",
+  "moves": "earL",
+  "dir": "right",
+  "min": 0.2,
+  "t": [
+   4.2,
+   4.6
+  ]
+ },
+ {
+  "goal": "the right ear flies in",
+  "moves": "earR",
+  "dir": "left",
+  "min": 0.2,
+  "t": [
+   4.8,
+   5.2
+  ]
+ },
+ {
+  "goal": "the ball is a head",
+  "probe": "What is the big yellow thing?",
+  "choices": [
+   "a round yellow head",
+   "a lemon",
+   "a beach ball",
+   "a sun"
+  ],
+  "answer": "a round yellow head",
+  "t": 6
+ },
+ {
+  "goal": "features appear on the blank ball",
+  "probe": "What changes from picture 1 to picture 3?",
+  "choices": [
+   "features appear on a blank ball until it is a smiling face",
+   "the ball grows bigger",
+   "the ball turns blue",
+   "nothing changes"
+  ],
+  "answer": "features appear on a blank ball until it is a smiling face",
+  "t": [
+   0.5,
+   3,
+   6
+  ]
+ },
+ {
+  "goal": "the finished ball is a smiling face",
+  "probe": "What does the finished ball look like?",
+  "choices": [
+   "a smiling face with eyes, nose and mouth",
+   "an angry face",
+   "a blank ball",
+   "a clock"
+  ],
+  "answer": "a smiling face with eyes, nose and mouth",
+  "t": 6.5
+ }
+]

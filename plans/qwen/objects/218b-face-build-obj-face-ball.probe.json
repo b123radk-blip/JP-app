@@ -1,0 +1,29 @@
+[
+ {
+  "goal": "reads as a plain ball",
+  "probe": "What is this object?",
+  "choices": [
+   "a plain yellow ball",
+   "a lemon",
+   "a beach ball",
+   "a sun"
+  ],
+  "answer": "a plain yellow ball",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "plain yellow surface",
+  "probe": "Can you see a plain yellow round outline with no marks?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.85
+ }
+]

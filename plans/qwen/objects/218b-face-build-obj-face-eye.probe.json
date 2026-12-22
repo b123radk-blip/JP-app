@@ -1,0 +1,29 @@
+[
+ {
+  "goal": "reads as an eye",
+  "probe": "What is this object?",
+  "choices": [
+   "an eye",
+   "a button",
+   "a coin",
+   "a ball"
+  ],
+  "answer": "an eye",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "pupil shows",
+  "probe": "Can you see a dark round pupil in the middle of a white front?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.85
+ }
+]
