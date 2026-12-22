@@ -1,9 +1,18 @@
-// place-ring: made by the object task 205b-everyone-build-obj-place-ring.md (replace this stub)
+// place-ring: a flat gold ring lying on the ground marking one empty place: a gold disc
+// 0.34u across and 0.03u tall with a warm-brown mat disc 0.23u across and 0.035u tall set
+// in the middle, slightly proud of the gold, so the gold reads as a ring round it. Whole
+// object stays within 0.035u of the ground. One merged mesh (1 draw call).
 import * as THREE from 'three';
 import { solidProp } from '../kit-rig.js';
 import { G } from '../shape-kit.js';
-import { S, P, decal } from '../object-parts.js';
 
 export default function build(u, opts = {}) {
-  return solidProp([[G.box(0.3 * u, 0.1 * u, 0.1 * u, 0, 0.05 * u, 0), 0x888888]]);
+  const group = new THREE.Group();
+  const ring = solidProp([
+    [G.cyl(0.17 * u, 0.17 * u, 0.03 * u, 0, 0.015 * u, 0, 0, 0, 0, 36), 0xffd75e],
+    [G.cyl(0.115 * u, 0.115 * u, 0.034 * u, 0, 0.0175 * u, 0, 0, 0, 0, 36), 0x8a5a33],
+  ], 0.3, { roughness: 0.6 });
+  ring.name = 'place-ring';
+  group.add(ring);
+  return group;
 }
