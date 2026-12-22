@@ -48,11 +48,12 @@ and waving together, and nobody holds a thing, so there is no `touches` goal.)
   Points: `L(x, y, z)` for a `.position` and `W(x, y, z)` for a hand or a look, with `places(stage, group)`
   from `./helpers.js`: `const { L, W, toWorld } = places(stage, group)`; name every mesh in the table below.
   **Checked layout result:** `node scripts/plan-check.mjs w1202150 plans/qwen/qplans/205-everyone/layout.json
-  --goals plans/qwen/qplans/205-everyone/goals.json` gives **30 of 31 PASS** (2 BUILD probes), no TOO FAR reach,
-  no fault except transient occlusion of `grandpa`/`guy2` while `gal2` walks in front of them (their `visible`
-  goals are windowed around the walk). The one remaining FAIL is the blockout's Idle↔Walk clip cut (a foot
-  jumps 0.19u at 1.6/3.2/7.1/7.9): the blockout format cannot blend clips, so in the built scene `gal2` must
-  use `a.poseBlend('Idle', t, 'Walk', 0.3, wk)` exactly as 139-sanpo does — do not hard-switch clips.
+  --goals plans/qwen/qplans/205-everyone/goals.json` gives **31 of 31 PASS** (2 BUILD probes), no snaps, no TOO FAR
+  reach. The only faults left are transient occlusions of `grandpa`/`guy2` while `gal2` walks in front of them
+  (their `visible` goals are windowed around the walk). The blockout keeps `gal2` on `Idle` for the whole loop
+  and glides her along her keys (as 139-sanpo does in its layout): a hard Idle↔Walk clip cut in the blockout
+  jumps her foot 0.19u in one frame. In the built scene `gal2` must still walk properly with
+  `a.poseBlend('Idle', t, 'Walk', 0.3, wk)` — do not hard-switch clips.
 
 ## The people and the place (lengths in u: x from the kanji's right edge, +x the learner's right, y up, z toward the learner)
 
@@ -72,8 +73,8 @@ at t = 0 the group visibly has someone missing. Nobody holds or wears anything.
 
 Body turn: 0° faces the learner, **+° turns a person toward +x**. Every beat is back where it started by t = 8.
 Every person calls `a.pose('Idle', t)` first, then `a.alive(v, { loop: 8 })` right after it (breath, weight
-shift, glances — nobody stands frozen); `gal2` uses `Walk` while she moves. Everyone looks at what the beat
-table says.
+shift, glances — nobody stands frozen); in the built scene `gal2` blends to `Walk` while she moves (see the kit
+calls below; the layout glides her on `Idle` only). Everyone looks at what the beat table says.
 
 | s | what happens | where things end up |
 |---|---|---|
