@@ -1,13 +1,128 @@
 [
- {"goal": "the box shows big", "big": "lightbox", "min": 8},
- {"goal": "the learner sees the box", "sees": "lightbox", "min": 60, "t": [1.0, 3.6]},
- {"goal": "the girl shows", "visible": "gal2", "min": 85},
- {"goal": "the kanji shows", "visible": "kanji", "min": 95},
- {"goal": "the box shows", "visible": "lightbox", "min": 60},
- {"goal": "her hand holds the box", "touches": "lightbox", "by": "gal2 right hand", "within": 0.03, "t": [0.4, 3.4]},
- {"goal": "she lifts the light box up with no effort", "moves": "lightbox", "dir": "up", "min": 0.2, "t": [0.8, 2.4]},
- {"goal": "the girl looks at the box, surprised", "looks": "gal2", "at": "lightbox", "t": [1.4, 3.0], "max": 40},
- {"goal": "nothing passes through the girl", "clear": "gal2"},
- {"goal": "the box reads", "probe": "What is the girl holding up?", "choices": ["an open empty box", "a book", "a shoe", "a hat", "a loaf of bread"], "answer": "an open empty box", "t": 2.6},
- {"goal": "the payoff reads", "probe": "What does the girl do from picture 1 to picture 3?", "choices": ["she lifts it up higher", "she drops it", "she puts it down", "it stays still"], "answer": "she lifts it up higher", "t": [0.8, 1.8, 2.6]}
+ {
+  "goal": "the box shows big",
+  "big": "lightbox",
+  "min": 10
+ },
+ {
+  "goal": "the learner sees the box",
+  "sees": "lightbox",
+  "min": 60,
+  "t": [
+   0.4,
+   6.2
+  ]
+ },
+ {
+  "goal": "the girl shows",
+  "visible": "gal2",
+  "min": 85
+ },
+ {
+  "goal": "the kanji shows",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "the box shows",
+  "visible": "lightbox",
+  "min": 60
+ },
+ {
+  "goal": "her hand is on the box, low at her hip",
+  "touches": "lightbox",
+  "by": "gal2 right hand",
+  "within": 0.04,
+  "t": [
+   0,
+   0.3
+  ]
+ },
+ {
+  "goal": "at the bounce the box pops up out of her hand",
+  "moves": "lightbox",
+  "dir": "up",
+  "min": 0.12,
+  "t": [
+   0.2,
+   0.6
+  ]
+ },
+ {
+  "goal": "the box pops up again later in the loop",
+  "moves": "lightbox",
+  "dir": "up",
+  "min": 0.12,
+  "t": [
+   3.8,
+   4.2
+  ]
+ },
+ {
+  "goal": "her whole body rides up on the bounce",
+  "moves": "gal2",
+  "dir": "up",
+  "min": 0.02,
+  "t": [
+   0.2,
+   0.6
+  ]
+ },
+ {
+  "goal": "she looks at the box",
+  "looks": "gal2",
+  "at": "lightbox",
+  "t": [
+   0.8,
+   6
+  ],
+  "max": 45
+ },
+ {
+  "goal": "nothing passes through the girl",
+  "clear": "gal2"
+ },
+ {
+  "goal": "the box reads",
+  "probe": "What is in the girl's hand?",
+  "choices": [
+   "an empty box",
+   "a book",
+   "a shoe",
+   "a hat",
+   "a loaf of bread"
+  ],
+  "answer": "an empty box",
+  "t": 0.6
+ },
+ {
+  "goal": "the payoff reads",
+  "probe": "What happens from picture 1 to picture 4?",
+  "choices": [
+   "the box jumps up out of her hand while her feet stay on the ground: it weighs nothing",
+   "she lifts the box up to her face",
+   "she puts the box down on the ground",
+   "she throws the box away"
+  ],
+  "answer": "the box jumps up out of her hand while her feet stay on the ground: it weighs nothing",
+  "t": [
+   0.56,
+   2.45,
+   4.2,
+   5.95
+  ]
+ },
+ {
+  "goal": "she never raises it",
+  "probe": "Does she ever lift the box near her face or over her head?",
+  "choices": [
+   "no",
+   "yes"
+  ],
+  "answer": "no",
+  "t": [
+   0.2,
+   6.5
+  ]
+ }
 ]

@@ -2,11 +2,11 @@
   {
     "name": "lightbox",
     "library": false,
-    "role": "the light thing she lifts with no effort; what 軽い is about",
+    "role": "the little empty box she carries in one hand low at her hip; at every bounce it pops out of her hand and falls back into it — what 軽い is about (nothing to carry)",
     "what": "an open empty cardboard box (a carton) seen three-quarter from the front (+z): four upright light-brown walls with no lid, the inside floor a little darker, its open top facing up (+y)",
     "real": [0.24, 0.2, 0.24],
     "size": [0.127, 0.106, 0.127],
-    "scaleWhy": "the box is the whole story of how light it is; shown about 1.3x like a picture book so a child sees she lifts it with no effort",
+    "scaleWhy": "the box is the whole story of how light it is; shown about 1.5x like a picture book so a child sees the open empty box and how little she carries",
     "budget": 2,
     "yaw": 0,
     "opts": null,
