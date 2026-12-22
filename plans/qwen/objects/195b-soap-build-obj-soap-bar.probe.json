@@ -1,0 +1,41 @@
+[
+ {
+  "goal": "reads as a bar of soap",
+  "probe": "What is this object?",
+  "choices": [
+   "a bar of soap",
+   "a pink eraser",
+   "a bar of chocolate",
+   "a soap dish",
+   "a pink sponge"
+  ],
+  "answer": "a bar of soap",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "ridges show on top",
+  "probe": "Can you see three ridges across the top?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.85
+ },
+ {
+  "goal": "front face is plain",
+  "probe": "Is the front face plain, with no picture on it?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "detail",
+  "t": 0.85
+ }
+]
