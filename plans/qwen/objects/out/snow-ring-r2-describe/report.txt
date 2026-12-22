@@ -1,0 +1,7 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a flat ring of white balls")
+  seen: twelve identical small white spheres, evenly spaced around an invisible circle, with soft highlights and grey shading
+  seen: large empty hollow centre with no ring, wire, or connecting band
+  seen: flat upright disc arrangement: a thin vertical line from the side and a thin horizontal oval from above
+  seen: plain dark-to-pale blue-grey gradient background with a thin black bar at the bottom
+  odd: no ring or structure actually joins the balls — they appear to hover in place
+  odd: completely flat, collapsing to a single thin line from the side
