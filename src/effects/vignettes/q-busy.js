@@ -52,10 +52,10 @@ function busyScene(ctx, spec, stage) {
     if (bowK > 0) guy.bow(bowK);
     // guy2 grips the parcel, each grip easing in/out over 0.4 s: left 0-2.6, right 2.2-5.3, left 4.9-5.6 and 6.6-8
     const from = W(1.06, 0.45, 0.05);
-    const kL1 = 1 - betweenH(v, 2.2, 2.6), kR = betweenH(v, 2.2, 2.6) * (1 - betweenH(v, 4.9, 5.3)),
+    const kR = betweenH(v, 2.2, 2.6) * (1 - betweenH(v, 4.9, 5.3)),
       kL2 = betweenH(v, 4.9, 5.3) * (1 - betweenH(v, 5.3, 5.6)), kL3 = betweenH(v, 6.6, 7.0);
     const pHand = pMid.clone().sub(pMid.clone().sub(from).normalize().multiplyScalar(0.23 * u));
-    if (kL1 > 0.01) guy.handTo('L', pHand, kL1);
+    if (v < 3.0) guy.handTo('L', pHand.clone().lerp(W(1.20, 0.30, -0.12), betweenH(v, 2.2, 2.6)).lerp(W(1.22, 0.27, -0.03), betweenH(v, 2.6, 3.0)), 1);
     if (kR > 0.01) guy.handTo('R', pHand, kR);
     if (kL2 > 0.01) guy.handTo('L', pHand, kL2);
     if (kL3 > 0.01) guy.handTo('L', pHand, kL3);
