@@ -1,0 +1,17 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 11.1 min
+
+Both commits landed and the tree is clean. Done — summary:
+
+**Built:** `src/effects/vignettes/q-soap.js` (石鹸 w1382590, scene `q-soap`) per plan 198b — gal2 at TEEN height holds the library pink soap bar in her left palm at hip height, scrubs its top with four right-hand strokes (1.0–3.4), the lather mound swells over the bar (3.8–4.4), a bubble breaks off and floats up-left to pop (4.4–5.6), she flinches with a head lift (5.5–5.9), settles (6.1–7.5), loop closes at 8.0. Catalog line in `src/effects/vcat-qw.js` costs fixed to match the build.
+
+**Checks, all green:**
+- `node --check`, `npm test` (105 pass, content + recipe ok), `check-piece-costs` 0 mismatches
+- `check_goals` loop 8: **21/21 PASS**, snaps none
+- `motion`: snaps **none**; every beat matches the plan within ±0.2 s (reach on top at 1.6, strokes 0.14–0.15u each, flinch exactly 5.5–5.9, settle incl. release by 8, bar still all loop)
+- `plan_check` on the layout: **22/22 PASS**, no snaps, no TOO FAR reach; only fault is the documented girl-visibility share (79% vs goal 78)
+- `seat` + inspect renders (`plans/qwen/renders/198b-soap-build/`): soap 100% in picture, left palm touching the bar all loop, right hand touching while scrubbing, mound on top, bubble visible; held close-ups show the bar against the palm, not inside the fist
+
+**Fixes beyond the plan's literal numbers** (all documented in the report): girl 0.04u deeper (release blend was putting her forearm through the bar), left grip on the bar's side face not its middle, two hand waypoints routing over the bar's edges (straight lines cut its corners), elbow pole folded up-out (default swung the forearm through the top), mound offsets in world units (`many()` convention), catalog cost `pdc+3`.
+
+**Committed, not pushed:** `石鹸: a girl lathers a pink soap bar and a bubble floats off the lather to pop (plan 198)` (code + renders) and `Qwen report: 198b-soap-build` (`plans/qwen/done/198b-soap-build.md`), on the current branch `claude/project-thread-qtx77d`. The two picture probes and the object probes remain for the watcher; nothing has been headset-tested from here — the report lists what the user must check.
