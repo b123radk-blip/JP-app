@@ -1,0 +1,43 @@
+{
+ "type": "blockout",
+ "loop": 8,
+ "ramp": 0.4,
+ "payoff": 5.0,
+ "things": [
+  {
+   "model": "horse",
+   "name": "fastHorse",
+   "h": 0.65,
+   "keys": [
+    [0, 0.0, 0, 0.35, 0],
+    [4.5, 0.35, 0, 0.35, 0],
+    [8, 0.35, 0, 0.35, 0]
+   ],
+   "clips": [
+    [0, "Idle"],
+    [1.0, "Gallop"],
+    [4.5, "Idle"]
+   ]
+  },
+  {
+   "model": "horse",
+   "name": "slowHorse",
+   "h": 0.65,
+   "keys": [
+    [0, 0.2, 0, -0.3, 0],
+    [4.5, 0.25, 0, -0.3, 0],
+    [8, 0.25, 0, -0.3, 0]
+   ],
+   "clips": [
+    [0, "Idle"],
+    [1.0, "Walk"],
+    [4.5, "Idle"]
+   ]
+  },
+  {
+   "name": "finishFlag",
+   "at": [1.15, 0, 0.35],
+   "make": "const parts = [[G.cyl(0.025*u, 1.15*u, 0, 0.575*u, 0), 0x30343a], [G.sphere(0.045*u, 0, 1.17*u, 0), 0xffc93c]]; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) parts.push([G.box(0.11*u, 0.11*u, 0.02*u, (-0.06 - c * 0.11)*u, (0.78 + r * 0.115)*u, 0), (r + c) % 2 ? 0xffffff : 0xe63329]); return solidProp(parts, 0.5);"
+  }
+ ]
+}
