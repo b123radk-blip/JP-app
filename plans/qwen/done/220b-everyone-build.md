@@ -181,3 +181,74 @@ All checks: 38 of 38 PASS (with motion, seat and code checks)
   PASS the fifth girl's right hand is up (t+4.6 to t+6.6): 10 moments, e.g. t+4.6: at [-0.16, 0.14, 0.09] from gal2 right shoulder
   PASS the sixth child's right hand is up (t+5.4 to t+6.6): 6 moments, e.g. t+5.4: at [-0.09, 0.15, 0.03] from gal3 right shoulder
 ```
+
+## Round 4
+
+The watcher failed only the probe "all six are waving at the end" (t+6.2): first
+"one" (only the far-left figure had an open raised hand, the other raised arms
+were closed fists), then "unclear" (four people with a raised hand). Measured at
+t+6.2 every hand was in fact up, but only 0.05–0.15u out from the shoulder and
+0.14–0.26u up — arms read as vertical salutes with fists beside the heads, and
+the swing phases put several hands at their inner extreme in that one still.
+
+What I changed (only `src/effects/vignettes/q-everyone.js`, wave-hand targets
+and swing phase):
+- The swing is now `cos(2π(v − 6.2)/1.1)`, so all six hands are at their outer
+  extreme at exactly t+6.2 (same 1.1 s period, starts still ripple 1.0–5.0).
+- The x ranges were narrowed and moved outward and the y targets lowered, so
+  the arms go diagonal out to the side instead of straight up (e.g. guy2
+  x [−0.01, 0.22] y 1.00 → x [0.07, 0.19] y 0.87; gal3 x [1.48, 1.78] y 0.85 →
+  x [1.48, 1.60] y 0.62; guy3 outer x 0.80 → 0.83, gal2 y 0.64 → 0.68). At t+6.2
+  the hands now sit 0.11–0.22u out and 0.10–0.21u up, fists clear of the heads.
+  Two fixes took a second pass: guy2's y 0.95 → 0.87 (still 38/38, first child's
+  minimum visibility 84 → 86%), and inspect (which samples t+6.2 exactly, unlike
+  check_goals' scan) caught guy3 at −0.22 and gal2/gal3 at dy 0.09 at the outer
+  extreme — fixed by guy3's outer x only (shifting his whole range toward the
+  body made his own arm cover his eyes) and the gal2/gal3 y raises.
+
+Checks:
+- `node --check src/effects/vignettes/q-everyone.js`: no output.
+- `npm test`: exit 0; `content check ok: 855 cards`, `recipe check ok`, 0 pairs >= 0.72.
+- `node scripts/check-piece-costs.mjs vignette "^q-everyone$"`: `764 recipes, 0 cost mismatches`.
+- `motion` (loop 8): `Snaps: none`, `Motion goals: 7 of 7 PASS`; right hands rise
+  from t+1.0 in 0.8 s steps and come down by t+7.4.
+- `check_goals`: `All checks: 38 of 38 PASS` (Goals 25/25, Motion 7/7, Seat 6/6,
+  code check 0 errors).
+- `inspect --times 1.5,3.5,6.2 --goals plans/qwen/qplans/220-everyone/goals.json`:
+  `Goals: 25 of 25 PASS`; whole-loop list only `gal2: 82% visible` at t+4.5
+  (above its 75 goal, planned arc overlap behind guy3). Full Goals lines of that run:
+
+```
+## Goals: 25 of 25 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+  PASS the kanji stays clear: 27 moments, minimum at t+0: 100% visible (needs ≥ 95)
+  PASS the first child shows: 27 moments, minimum at t+2: 86% visible (needs ≥ 75)
+  PASS the second man shows: 27 moments, minimum at t+3: 99% visible (needs ≥ 75)
+  PASS the third girl shows: 27 moments, minimum at t+0: 100% visible (needs ≥ 75)
+  PASS the fourth man shows: 27 moments, minimum at t+0: 100% visible (needs ≥ 75)
+  PASS the fifth girl shows: 27 moments, minimum at t+4.5: 82% visible (needs ≥ 75)
+  PASS the sixth child shows: 27 moments, minimum at t+5.199999999999999: 86% visible (needs ≥ 75)
+  PASS the first child shows big (t+1.4 to t+6.6): 22 moments, minimum at t+2: shows 33.12% as big as the kanji (needs ≥ 8) [102/308 pixels]
+  PASS the second man shows big (t+2.2 to t+6.6): 19 moments, minimum at t+4.5: shows 100.65% as big as the kanji (needs ≥ 8) [310/308 pixels]
+  PASS the third girl shows big (t+3 to t+6.6): 17 moments, minimum at t+5.6: shows 76.95% as big as the kanji (needs ≥ 8) [237/308 pixels]
+  PASS the fourth man shows big (t+3.8 to t+6.6): 15 moments, minimum at t+5.6: shows 151.62% as big as the kanji (needs ≥ 8) [467/308 pixels]
+  PASS the fifth girl shows big (t+4.6 to t+6.6): 11 moments, minimum at t+4.6: shows 75.65% as big as the kanji (needs ≥ 8) [233/308 pixels]
+  PASS the sixth child shows big (t+5.4 to t+6.6): 7 moments, minimum at t+5.4: shows 39.29% as big as the kanji (needs ≥ 8) [121/308 pixels]
+  PASS nothing through the first child: 27 moments, e.g. t+0: nothing passes into it
+  PASS nothing through the second man: 27 moments, e.g. t+0: nothing passes into it
+  PASS nothing through the third girl: 27 moments, e.g. t+0: nothing passes into it
+  PASS nothing through the fourth man: 27 moments, e.g. t+0: nothing passes into it
+  PASS nothing through the fifth girl: 27 moments, e.g. t+0: nothing passes into it
+  PASS nothing through the sixth child: 27 moments, e.g. t+0: nothing passes into it
+  PASS the first child's right hand is up (t+1.4 to t+6.6): 22 moments, e.g. t+1.4: at [-0.1, 0.12, 0.07] from guy right shoulder
+  PASS the second man's right hand is up (t+2.2 to t+6.6): 19 moments, e.g. t+2.2: at [-0.12, 0.2, 0.15] from guy2 right shoulder
+  PASS the third girl's right hand is up (t+3 to t+6.6): 17 moments, e.g. t+3: at [-0.17, 0.12, 0.11] from gal right shoulder
+  PASS the fourth man's right hand is up (t+3.8 to t+6.6): 15 moments, e.g. t+3.8: at [-0.15, 0.2, 0.13] from guy3 right shoulder
+  PASS the fifth girl's right hand is up (t+4.6 to t+6.6): 11 moments, e.g. t+4.6: at [-0.14, 0.14, 0.12] from gal2 right shoulder
+  PASS the sixth child's right hand is up (t+5.4 to t+6.6): 7 moments, e.g. t+5.4: at [-0.11, 0.12, 0.04] from gal3 right shoulder
+```
+- Probe: the model server still does not answer here, so I could not re-ask the
+  two probe goals; `probe.mjs --dry` regenerated both pictures and I checked
+  probe-2 by eye: all six arms now sit diagonal out to the side of the heads
+  with the fists clear of the faces (previously five of six read vertical),
+  including the far-right child. The watcher should re-run the probes against
+  the model.
