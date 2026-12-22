@@ -1,0 +1,12 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.7 min
+
+Round 4 done — **18 of 18 PASS**.
+
+**Fix:** one line in `src/effects/vignettes/q-soap.js`: pitch on the away keys (1.6, 2.0, 3.6) from 38° → 44°.
+
+The 5 skin points at t+3.5 weren't fists (widening the grip radius kept the count at exactly 5 and broke all three touches goals) — they were her chest skin, nearest the Neck bone, with the tilted bar's back face intruding at chest height when the bar pulled away to z 0.385. At 44° the back face sits forward of her chest; 50° also cleared it but dropped `the learner sees the woman` to 83%, so 44° is the smallest pitch that clears.
+
+**Checks:** `node --check` clean, `npm test` 98 pass / 0 fail, cost check 0 mismatches, motion snaps `none`, full inspect: 4 of 4 goals, no measured faults at any moment, `check_goals`: 18 of 18.
+
+Committed code (`Qwen: 192b-soap-build round 4`) and report with a Round 4 section (`Qwen report: 192b-soap-build.md`). Not pushed.
