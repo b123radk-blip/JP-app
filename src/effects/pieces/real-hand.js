@@ -10,10 +10,14 @@
 //     fingers  the way the fingers point;  palm: the way the palm faces (on a table: [0, -1, 0])
 //     elbow    where the sleeve leads to (default: straight back). A wrist never bends further than a real one: past that
 //              the hand stays on its thing and the sleeve swings (real-hand-limits.js; scene-check says when)
+//   chopsticks: h.pose(h.sticks(gap)), tips `gap` apart (0 to 0.2 x size x u), then h.placeSticks({ at, along, up, elbow }):
+//     at the middle between the tips, along the way the sticks point, up the way the upper one opens; h.stick(0 | 1) ->
+//     { from, to }: the thick end and the tip of the lower / upper stick now (1.3 hands long, about 0.013 hands thick)
 //   h.point(name) -> where such a point is now, to put the held thing there. h.along() -> the bar's direction in a grip.
 import * as THREE from 'three';
 import { modelScene } from '../models.js';
 import { skeleton, HAND_POSES, mixPose } from './real-hand-pose.js';
+import { STICKS, stickPose, stickLine } from './real-hand-sticks.js';
 import { limitPose, limitWrist } from './real-hand-limits.js';
 
 const SKIN = { light: 0xe8b796, warm: 0xd99c74, tan: 0xc08457, brown: 0x8d5a3b, deep: 0x5d3a28 };
@@ -88,7 +92,7 @@ export function realHand(u, { side = 'R', size = 0.42, skin = 'light', sleeve = 
   if (sleeve != null) cloth(sleeve, sleeveGeometry(len, 0.185, 0.27).translate(0, cuff != null ? -0.05 : 0, 0));
   if (cuff != null) cloth(cuff, sleeveGeometry(0.28, 0.17, 0.175));
   const now = [], tmp = new THREE.Matrix4(), flip = new THREE.Matrix4().makeScale(s, 1, 1), B = new THREE.Matrix4(), q = new THREE.Quaternion(), named = (a) => (typeof a === 'string' ? sk.named(a) : a);
-  let bar = 0.1;
+  let bar = 0.1, gap = 0;
   function pose(a, b = a, k = 0) {
     mixPose(named(a), named(b), Math.min(1, Math.max(0, k)), now); limitPose(now); const M = sk.set(now);
     p.joints.forEach(([n], i) => { tmp.copy(M[n]); if (s < 0) tmp.premultiply(flip).multiply(flip); bones[i].matrix.multiplyMatrices(tmp, rest[i]); bones[i].matrixWorldNeedsUpdate = true; });
@@ -102,6 +106,15 @@ export function realHand(u, { side = 'R', size = 0.42, skin = 'light', sleeve = 
   const api = {
     group, mesh, K, pose,
     pinch: (gap = 0) => sk.pinch(gap / K), grip: (r = 0.1 * K) => { bar = r / K; return sk.grip(bar); },
+    sticks: (g = 0) => { gap = g / K; return stickPose(gap); },
+    stick(i) { const l = stickLine(i, gap, V(), V()); for (const p of [l.from, l.to]) { p.x *= s; p.multiplyScalar(K).applyQuaternion(group.quaternion).add(group.position); } return l; },
+    placeSticks({ at = [0, 0, 0], along = [-1, 0, 0], up = [0, 1, 0], elbow = null }) {
+      const frame = (d, w) => { const x = d.clone().normalize(), y = w.clone().addScaledVector(x, -w.dot(x)).normalize(); return new THREE.Matrix4().makeBasis(x, y, V().crossVectors(x, y)); };
+      const l = stickLine(0, 0, V(), V()), d = l.to.clone().sub(l.from), w = V(...STICKS.up); d.x *= s; w.x *= s;
+      const turn = frame(vec(along), vec(up)).multiply(frame(d, w).transpose()), Y = V(0, 1, 0).transformDirection(turn), Z = V(0, 0, 1).transformDirection(turn);
+      api.place({ by: 'wrist', fingers: Y, palm: Z }); const a = api.stick(0).to.add(api.stick(1).to).multiplyScalar(0.5);
+      return api.place({ by: 'wrist', at: vec(at).clone().sub(a), fingers: Y, palm: Z, elbow });
+    },
     place({ at = [0, 0, 0], by = 'palm', fingers = [0, 1, 0], palm = [0, 0, 1], elbow = null }) {
       const y = vec(fingers).clone().normalize(), z = vec(palm).clone(); z.addScaledVector(y, -z.dot(y)).normalize(); const x = V().crossVectors(y, z);
       group.quaternion.setFromRotationMatrix(B.makeBasis(x, y, z)); group.position.copy(vec(at)).sub(local(by).applyQuaternion(group.quaternion));

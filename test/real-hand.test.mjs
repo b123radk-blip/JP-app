@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Vector3 } from 'three';
 import { skeleton, HAND_POSES } from '../src/effects/pieces/real-hand-pose.js';
+import { stickPose, stickLine } from '../src/effects/pieces/real-hand-sticks.js';
 import { limitPose, limitWrist } from '../src/effects/pieces/real-hand-limits.js';
 
 const b = readFileSync('assets/models/hands/hand.glb'), n = b.readUInt32LE(12), sk = skeleton(Object.fromEntries(JSON.parse(b.subarray(20, 20 + n)).meshes[0].extras.joints));
@@ -23,5 +24,13 @@ test('realistic hand: no joint bends further than a real one', () => {
     assert.ok(ask(0, -1, 0).over < 1e-6); assert.ok(ask(0, -1, 1).over < 1, '45 degrees toward the palm is fine');
     const side = ask(1, -1, 0); assert.ok(Math.abs(side.thumb - 45) < 0.1 && side.over > 2); assert.ok(Math.abs(limitWrist(side.d, s).over - 1) < 1e-6, 'held at the limit');
     assert.ok(ask(-1, -1, 0).over < side.over, 'more room toward the little finger');
+  }
+});
+test('realistic hand: chopsticks held the correct way', () => {
+  for (const gap of [0, 0.06, 0.12, 0.2]) {
+    const p = stickPose(gap); limitPose(p.slice()).forEach((x, i) => assert.ok(Math.abs(x - p[i]) < 1e-3, `joint ${i} at gap ${gap}`)); sk.set(p);
+    const far = (n, i) => { const { from, to } = stickLine(i, gap, new Vector3(), new Vector3()), d = to.clone().sub(from).normalize(), w = sk.at(n).sub(from); return w.addScaledVector(d, -w.dot(d)).length(); };
+    assert.ok(far('thumb', 1) < 0.045 && far('index', 1) < 0.045, `thumb and index on the upper stick at ${gap}: ${far('thumb', 1).toFixed(3)} ${far('index', 1).toFixed(3)}`);
+    assert.ok(Math.abs(stickLine(0, gap, new Vector3(), new Vector3()).to.distanceTo(stickLine(1, gap, new Vector3(), new Vector3()).to) - gap) < 1e-3);
   }
 });
