@@ -1,0 +1,14 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.3 min
+
+Round 3 done.
+
+**Change (reviewer F1, exactly as instructed)** — `src/effects/vignettes/q-soap.js`:
+- new waypoint `const FC = [0.37, 0.5, 0.04];` (z well under the soap's front face 0.125),
+- flinch beat split: `up1: [5.5, 0.25]`, `up2: [5.75, 0.15]`, chain `to(FC, T.up1); to(FLINCH, T.up2);` — arrival still 5.9, head lift still `-0.19 * inOut(v, 5.5, 0.4, 5.9, 0.4)`.
+
+**Measured:** hand goes [0.41, 0.41, 0.04] (t+5.6) → [0.37, 0.5, 0.04] (t+5.75) → [0.37, 0.53, 0.06] (t+5.8), 0.09u from the soap mesh; **no PASSES INTO at t+5.6/5.65/5.7/5.75/5.8** (the round-2 14-point FistR graze is gone). Flinch still reads: 0.2u hand travel in t+5.6–6, 0.18u up (goal ≥ 0.1).
+
+**Checks:** `node --check` silent; `npm test` 105 pass / 0 fail, recipe check ok; `check-piece-costs` `0 cost mismatches`; `motion` Snaps `none`, 11/11 motion goals; `check_goals` 21 of 21 PASS, code check 0 errors / 0 warnings; orbit + full `inspect` (goals, 10 moments) re-rendered. Last inspect Goals: **7 of 7 PASS**, `nothing passes through the girl` now PASS; the only whole-loop fault left is the documented 79% visible share of the girl (goal ≥ 78).
+
+**Commits:** `Qwen: 198b-soap-build round 3` (code + renders) and `Qwen report: 198b-soap-build` (`plans/qwen/done/198b-soap-build.md`, "## Round 3"). Nothing pushed; goals file and plan untouched. Headset behaviour is untested from here — the user should still confirm the flinch reads as a startle and the left palm holds the bar.
