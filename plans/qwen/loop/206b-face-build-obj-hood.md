@@ -71,3 +71,30 @@ picture question: ## Picture questions: 2 of 2 PASS (the word hidden; a model th
   FAIL has what a real one doesn't: vertical pleats/ridges on the skirt body
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "teal pleated bell-shaped dome / cap")
+## Round 3: Qwen fixes the hood
+pi (glimmer-basalt-mix): 0 after 0.9 min.
+```
+## Object hood: length 0.516u (x), height 0.52u (y), depth 0.557u (z); 1 mesh (draw calls), 1024 triangles; about 87 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #009999 87.8%, #003333 8.8%, #33cccc 3.4%
+Colours from the back: #009999 87.8%, #003333 8.8%, #33cccc 3.4%
+
+  PASS has something to see: 1 meshes
+  PASS length about 0.5u: 0.516u
+  PASS height about 0.45u: 0.52u
+  PASS depth about 0.54u: 0.557u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS its own place and turn are zero: a scene can set them safely
+  PASS draw calls at most 3: 1
+  PASS triangles at most 8000: 1024
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 8.8%
+
+Pictures: .cache/object/hood/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture)
+  FAIL reads as a hood: asked "What is this object?" with the word hidden, the model said "a metal helmet" (The object is a smooth teal domed cylinder with a curved top and a dark base, matching a helmet rather than a bag, towel, hat with a brim, or hood.); then "a metal helmet" (The solid rounded-top, straight-sided dome with a band near the top looks like a metal helmet, not a wide-brimmed hat, hood, towel, or bag.); wanted "a hood" (look at plans/qwen/objects/out/hood-r3-view1/probe-1.png: make the hood unmistakable from the learner's seat: its outline, its size, what it does, then run probe again)
+  PASS no front hole: answered "no" all 2 times, choices shuffled (plans/qwen/objects/out/hood-r3-view1/probe-2.png)
+```
+picture question: ## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture) (view group 1)
