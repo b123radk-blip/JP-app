@@ -36,10 +36,11 @@ function busy(ctx, spec, stage) {
     who.group.position.copy(L(0.62, 0, 0)); who.group.rotation.y = 0;
     kid.group.position.copy(L(0.372, 0, 0.155)); kid.group.rotation.y = 65 * D;
     // her looks: fixed points, eased in/out over 0.4 s inside each window
-    const lookWins = [[[0.8, 1.9], [0.45, 0.3, 0.55]], [[2.5, 3.4], [0.84, 0.6, 0.17]], [[3.4, 4.3], [0.45, 0.3, 0.55]], [[4.7, 5.6], [0.84, 0.6, 0.17]], [[5.6, 6.4], [0.45, 0.3, 0.55]]];
+    const lookWins = [[[0.8, 1.9], [0.45, 0.3, 0.55]], [[2.5, 3.4], [0.84, 0.6, 0.17]], [[3.4, 4.3], [0.45, 0.3, 0.55]], [[4.85, 5.6], [0.84, 0.9, 0.05]], [[5.6, 6.4], [0.45, 0.3, 0.55]]];
     let look = null, lookK = 0;
     for (const [win, pt] of lookWins) { const k = inOut(v, win[0], 0.4, win[1] - 0.4, 0.4); if (k > lookK) { lookK = k; look = W(...pt); } }
-    who.alive(v, { loop, look, lookK, seed: 0 });
+    const kFile = inOut(v, 4.85, 0.3, 5.15, 0.3); if (kFile > lookK) { lookK = kFile; look = W(0.84, 0.9, 0.05); }
+    who.alive(v, { loop, look, lookK: lookK * 0.5, seed: 0 });
     kid.alive(v, { loop, look: who.at('eyes'), lookK: between(v, 0.3, 0.7) * (1 - between(v, 6.6, 7.0)), seed: 1 });
     // the boy's pulls: three tugs per window, eased in/out over 0.4 s; she sways a hair toward him
     let pullK = 0, pullAmt = 0;
