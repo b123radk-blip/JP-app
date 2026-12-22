@@ -1,0 +1,14 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.8 min
+
+Round 3 done, not pushed.
+
+**Fix (F1 only):** `src/effects/vignettes/q-light-weight.js` — eased the parcel look-ramp with `smooth(between(v, 3.9, 4.3))` (plus the `smooth` import), removing the 33.4° single-frame head turn at the second wrap.
+
+**Checks:**
+- `node --check` clean; `npm test` 98 pass / 0 fail; costs `757 recipes, 0 cost mismatches`
+- `motion` (loop 8): Snaps `none` through the wrap
+- Full inspect + `check_goals`: **26 of 26 PASS** (Goals 9/9, Motion 12/12, Seat 5/5), whole loop: no measured faults
+- Orbit re-rendered, unchanged visually
+
+**Commits:** `979498a7` Qwen: 193b-light-weight-build round 3; `92136242` Qwen report: 193b-light-weight-build.md (Round 3 section appended with the real Goals lines).
