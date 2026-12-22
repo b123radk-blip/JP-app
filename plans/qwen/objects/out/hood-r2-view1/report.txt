@@ -1,0 +1,4 @@
+## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as a hood: answered "a hood" 2 of 3 times (split, settled by a third), choices shuffled (plans/qwen/objects/out/hood-r2-view1/probe-1.png)
+  PASS no front hole: answered "no" all 2 times, choices shuffled (plans/qwen/objects/out/hood-r2-view1/probe-2.png)

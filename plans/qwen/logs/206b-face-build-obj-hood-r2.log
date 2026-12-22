@@ -1,0 +1,14 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.3 min
+
+Done — committed as `a0bd3704` (not pushed).
+
+**Fix** (`src/effects/pieces/objects/hood.js` only): the round-1 build was a smooth straight cylinder with a same-radius dome — a helmet/beanie silhouette. Rebuilt the outline so a hood's tells dominate:
+
+- **Flared pleated skirt**: custom ring geometry with 12 cloth folds deepening toward the hem, widening from 0.185u at the dome base to 0.25u at the hem (helmets are widest at the top; a hood hangs widest at the neck).
+- **Taller, narrower, gathered dome**: skirt lengthened to the brief's 0.38u (total 0.52u), dome narrowed with a cos^1.4 profile.
+- **Seam ring** now clears the fold peaks (was dashed through them); added a **dark throat disc** inside the hem so the opening reads from above. Blank front, no peak/strings, dark rim band kept.
+
+**Check**: `object-verify` passes all geometry (0.544 × 0.52 × 0.588u, within 25% of spec; 1 draw call; 3 colours show) and I inspected all five views in `.cache/object/hood/views.png` — pleated flared skirt, narrower dome, dark hem opening. Report updated in `plans/qwen/done/206b-face-build-obj-hood.md`.
+
+Residual risk noted in the report: the dome still reads fairly round from the front, so the hood read rests mainly on the flared pleated skirt.

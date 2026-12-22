@@ -1,0 +1,4 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.4 min
+
+Done. Hood built as a single merged lathe mesh (1 draw call, 952 triangles): straight deep-teal skirt, round dome, dark rim band 6% wider, z-scaled 1.08, plus a pale seam ring added to pass the 3-colour check. `object-verify` passes all checks; views inspected. Report written and committed (b4d74dd3), not pushed.

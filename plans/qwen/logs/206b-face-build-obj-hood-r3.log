@@ -1,0 +1,9 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.9 min
+
+Fixed both named faults in `src/effects/pieces/objects/hood.js`:
+
+- **Bell flare gone:** skirt is now a straight cylinder at constant 0.25u radius (0.38u tall, 0.5u across), widest nowhere.
+- **Pleats gone:** replaced the pleated ring geometry with one smooth lathe joining the skirt to a round 0.12u dome; dark rim band and z-scale 1.08 kept. The smooth pale seam ring at the junction was retained as the third colour the check requires.
+
+`object-verify` passes (0.516 × 0.52 × 0.557u, 1 draw call, 1024 tris, 3 colours), views checked in `.cache/object/hood/views.png` — straight smooth skirt, round dome, dark rim, blank front. Report updated in `plans/qwen/done/206b-face-build-obj-hood.md` and committed (`6e422f79`), not pushed.
