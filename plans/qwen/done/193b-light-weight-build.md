@@ -150,3 +150,55 @@ All checks: 26 of 26 PASS (with motion, seat and code checks)
 ```
 - Motion goals 12 of 12 PASS, seat goals 5 of 5 PASS, code check 0 errors / 0 warnings, snaps `none`.
   Whole loop: `no measured faults at any moment`.
+
+## Round 4
+
+### What I changed
+- `src/effects/vignettes/q-light-weight.js` only (the one FAIL was the probe "reads as a heavy iron weight",
+  t+2: the model answered "a small parcel" on the shuffled re-ask). Diagnosis from `seat` at t+0.5-3: the
+  weight was a narrow 4.8x7.6 screen box overlapping the girl 19-58% and the kanji box 12%, while the bright
+  white parcel was a clean isolated 6x6 box in front of her (z 0.26 vs 0.12) — the parcel, not the weight,
+  read as "the thing on the ground in front of her". Two levers tried with `try_value`: (a) weight scale
+  1.5 -> 2.0 / 1.8 and z 0.12 -> 0.20-0.22 with grip/look following — grips improved but the fist sank into
+  the handle (clear FAIL at t+1.5-3.5) and the weight "rested on gal2" at rest; rejected. (b) Kept: parcel
+  scale 1.5 -> 1.1 (width 0.24u -> 0.176u, height 0.195u -> 0.143u) and its left-hand grip point from
+  `py + 0.225` to `py + 0.173` (0.03u above its new top, same rule as before). The weight now stands
+  clearly taller than the parcel and dominates the t+2 frame; positions, beats, loop and catalog untouched.
+- No goals file, plan or library object touched.
+
+### Checks
+- `node --check src/effects/vignettes/q-light-weight.js`: no output.
+- `npm test`: content check ok: 855 cards; recipe check ok; 0 pairs >= 0.72; no FAILED.
+- `node scripts/check-piece-costs.mjs vignette "^q-light-weight$"`: `757 recipes, 0 cost mismatches`.
+- `node scripts/motion.mjs w1252560 --loop 8 --goals ...`: Snaps `none`; beats match (iron-weight up
+  t+2.7-3.3, down t+3.47-3.93; light-parcel up t+4.63-5.8, down t+6.23-6.77; gal2 up 0.18u t+5.2-5.8);
+  Motion goals 12 of 12 PASS.
+- Live probe could NOT be re-asked here: `node scripts/probe.mjs ...` -> `ERROR: the model server is not
+  answering (start the model server)` (it spawns a local `pi` model server that is not up in this session).
+  Instead `node scripts/probe.mjs ... --dry` regenerated `.cache/probe/w1252560/probe-1.png` and
+  `probe-2.png`, and I looked at both: probe-1 (t+2) now shows the black kettlebell with her hand on its
+  handle clearly larger/taller than the small white parcel at her side; probe-2 strip still reads
+  strain -> lift parcel -> leap holding it. The watcher must re-ask the probe to confirm the second pass.
+- Full inspect (`--times 0,1.5,3,5.5 --loop 8 --goals ...`): `## Goals: 9 of 9 PASS`, whole loop
+  `no measured faults at any moment`, no POSSIBLE FAULTS; orbit re-rendered.
+- Final `check_goals` (loop 8): `All checks: 26 of 26 PASS` (motion 12/12, seat 5/5, code check 0 errors).
+
+### Goals (real lines, last check_goals run)
+```
+All checks: 26 of 26 PASS (with motion, seat and code checks)
+
+## Goals: 9 of 9 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the iron weight shows big: 17 moments, minimum at t+3: shows 13.32% as big as the kanji (needs ≥ 8) [85/638 pixels]
+  PASS the light parcel shows big: 17 moments, minimum at t+6: shows 11.29% as big as the kanji (needs ≥ 8) [72/638 pixels]
+  PASS the learner sees the girl: 17 moments, e.g. t+0: 100% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 17 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS nothing passes through the girl: 17 moments, e.g. t+0: nothing passes into it
+  PASS the weight rests on the ground at rest (t+0 to t+1): 3 moments, e.g. t+0: iron-weight (dark brown/black #4d4d4d/#0d0d0d): touches the ground line (bottom of the kanji)
+  PASS the weight rests on the ground again (t+4.5 to t+5.2): 2 moments, e.g. t+0: iron-weight (dark brown/black #4d4d4d/#0d0d4d): touches the ground line (bottom of the kanji)
+  PASS the parcel rests on the ground at rest (t+0 to t+4.2): 9 moments, e.g. t+0: light-parcel (white/skin #fdf3c9/#e8d28a): touches the ground line (bottom of the kanji)
+  PASS the parcel rests on the ground again (t+7.6 to t+8): 1 moments, e.g. t+7.8: light-parcel (white/skin #fdf3c9/#e8d28a): touches the ground line (bottom of the kanji)
+```
+- Seat goals 5 of 5 PASS, including `her left hand holds the parcel (t+5.3 to t+6.2)` at 0.013u
+  (needs ≤ 0.025) and both weight-handle grips touching; snaps `none`. The two probe goals are not in
+  this run (no model server); probe-1 was regenerated and visually confirmed as above.
