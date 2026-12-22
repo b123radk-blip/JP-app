@@ -1,0 +1,88 @@
+{
+  "type": "blockout",
+  "loop": 8,
+  "ramp": 0.4,
+  "payoff": 6.4,
+  "things": [
+    {
+      "name": "table",
+      "make": "const g = new THREE.Group(); const top = solidProp([[G.box(1.15*u, 0.04*u, 0.42*u, 0, 0.34*u, 0), 0x8a5a2b]]); g.add(top); for (const [lx, lz] of [[-0.45, -0.16], [0.45, -0.16], [-0.45, 0.16], [0.45, 0.16]]) { const leg = solidProp([[G.box(0.05*u, 0.34*u, 0.05*u, lx*u, 0.17*u, lz*u), 0x6e4520]]); g.add(leg); } return g;",
+      "at": [0.8, 0, 0.02]
+    },
+    {
+      "name": "plateFar1", "cyl": [0.07, 0.018], "color": "#ffffff", "at": [0.30, 0.36, 0.02]
+    },
+    {
+      "name": "plateFar2", "cyl": [0.07, 0.018], "color": "#ffffff", "at": [0.54, 0.36, 0.02]
+    },
+    {
+      "name": "plateWoman", "cyl": [0.07, 0.018], "color": "#ffffff", "at": [0.75, 0.36, 0.02]
+    },
+    {
+      "name": "plateFar3", "cyl": [0.07, 0.018], "color": "#ffffff", "at": [0.98, 0.36, 0.02]
+    },
+    {
+      "name": "plateFar4", "cyl": [0.07, 0.018], "color": "#ffffff", "at": [1.22, 0.36, 0.02]
+    },
+    {
+      "name": "plateLeft", "cyl": [0.07, 0.018], "color": "#ffffff", "at": [0.28, 0.36, 0.02]
+    },
+    {
+      "name": "plateRight", "cyl": [0.07, 0.018], "color": "#ffffff", "at": [1.32, 0.36, 0.02]
+    },
+    {
+      "object": "chair", "name": "chairFar1", "at": [0.30, 0, -0.38], "turn": 0
+    },
+    {
+      "object": "chair", "name": "chairFar2", "at": [0.54, 0, -0.38], "turn": 0
+    },
+    {
+      "object": "chair", "name": "chairWoman", "at": [0.75, 0, -0.38], "turn": 0
+    },
+    {
+      "object": "chair", "name": "chairFar3", "at": [0.98, 0, -0.38], "turn": 0
+    },
+    {
+      "object": "chair", "name": "chairFar4", "at": [1.22, 0, -0.38], "turn": 0
+    },
+    {
+      "object": "chair", "name": "chairLeft", "at": [0.24, 0, 0.02], "turn": 90
+    },
+    {
+      "object": "chair", "name": "chairRight", "at": [1.36, 0, 0.02], "turn": -90
+    },
+    {
+      "object": "wall-clock2", "name": "clock", "scale": 2.5, "opts": { "h": 6, "m": 0 },
+      "at": [1.12, 1.0, -0.25]
+    },
+    {
+      "model": "gal2", "name": "woman", "h": "ADULT",
+      "keys": [[0, 0.75, 0, 0.02, 0], [8, 0.75, 0, 0.02, 0]],
+      "clips": [[0, "SitDown", "hold"]],
+      "hands": [
+        { "side": "L", "to": [0.70, 0.38, 0.10], "t": [0, 8] },
+        { "side": "R", "to": [0.82, 0.38, 0.10], "t": [0, 5.9] },
+        { "side": "R", "to": [0.98, 0.78, 0.12], "t": [6.2, 8] }
+      ],
+      "looks": [
+        { "at": "clock", "t": [0.6, 1.8] },
+        { "at": "chairFar1", "t": [2.2, 3.4] },
+        { "at": "clock", "t": [3.8, 5.0] },
+        { "at": "chairFar4", "t": [5.2, 6.0] },
+        { "at": "guest", "t": [6.6, 8] }
+      ]
+    },
+    {
+      "model": "guy2", "name": "guest", "h": "ADULT",
+      "keys": [
+        [0, 1.38, 0, 0.42, -90],
+        [5.9, 1.38, 0, 0.42, -90],
+        [6.6, 1.0, 0, 0.42, -90],
+        [7.2, 1.0, 0, 0.42, 0],
+        [8, 1.0, 0, 0.42, 0]
+      ],
+      "clips": [[0, "Walk"], [6.6, "Idle"]],
+      "hidden": [[0, 5.9]]
+    }
+  ]
+}

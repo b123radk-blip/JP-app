@@ -1,0 +1,60 @@
+{
+  "type": "blockout",
+  "loop": 8,
+  "ramp": 0.4,
+  "payoff": 6.2,
+  "things": [
+    {
+      "model": "guy2",
+      "name": "boy",
+      "h": 0.75,
+      "keys": [
+        [0, 0.52, 0, 0.32, 0],
+        [1.8, 0.52, 0, 0.32, 0],
+        [2.3, 0.52, 0, 0.32, -35],
+        [3.2, 0.52, 0, 0.32, -35],
+        [3.7, 0.52, 0, 0.32, 35],
+        [4.7, 0.52, 0, 0.32, 35],
+        [5.3, 0.52, 0, 0.32, 0],
+        [8, 0.52, 0, 0.32, 0]
+      ],
+      "clips": [
+        [0, "Idle"]
+      ],
+      "looks": [
+        { "at": "clock", "t": [0.4, 2.0] },
+        { "at": [0.25, 0.5, 0.05], "t": [2.2, 3.2] },
+        { "at": [1.35, 0.5, 0.05], "t": [3.7, 4.7] },
+        { "at": "clock", "t": [5.0, 7.6] }
+      ]
+    },
+    {
+      "name": "bag",
+      "make": "const g = new THREE.Group(); const main = solidProp([[G.box(0.26*u, 0.26*u, 0.12*u, 0, 0.13*u, 0), 0xc0392b]]); g.add(main); const pocket = solidProp([[G.box(0.16*u, 0.14*u, 0.04*u, 0, 0.09*u, 0.08*u), 0xe74c3c]]); g.add(pocket); const flap = solidProp([[G.box(0.27*u, 0.07*u, 0.13*u, 0, 0.245*u, 0), 0x922b21]]); g.add(flap); return g;",
+      "at": [0.95, 0, 0.28]
+    },
+    {
+      "name": "gate",
+      "make": "const g = new THREE.Group(); for (const px of [-0.19, 0.19]) { const post = solidProp([[G.box(0.06*u, 0.85*u, 0.06*u, px*u, 0.425*u, 0), 0x1f5c3a]]); g.add(post); } const beam = solidProp([[G.box(0.46*u, 0.06*u, 0.06*u, 0, 0.84*u, 0), 0x1f5c3a]]); g.add(beam); for (const bx of [-0.14, -0.07, 0, 0.07, 0.14]) { const bar = solidProp([[G.box(0.03*u, 0.76*u, 0.03*u, bx*u, 0.42*u, 0), 0x2a6b46]]); g.add(bar); } for (const ry of [0.22, 0.6]) { const rail = solidProp([[G.box(0.44*u, 0.05*u, 0.04*u, 0, ry*u, 0), 0x1f5c3a]]); g.add(rail); } const lock = solidProp([[G.box(0.08*u, 0.08*u, 0.04*u, 0, 0.42*u, 0.045*u), 0xd9a521]]); g.add(lock); return g;",
+      "at": [0.8, 0, -0.3]
+    },
+    {
+      "name": "clock",
+      "make": "const g = new THREE.Group(); const post = solidProp([[G.box(0.06*u, 0.95*u, 0.06*u, 0, 0.475*u, 0), 0x37424d]]); g.add(post); const base = solidProp([[G.box(0.22*u, 0.05*u, 0.18*u, 0, 0.025*u, 0), 0x37424d]]); g.add(base); const face = solidProp([[G.cyl(0.23*u, 0.23*u, 0.04*u, 0, 0, 0), 0xfffbe8]]); face.position.set(0, 1.18*u, 0); face.rotation.x = Math.PI/2; g.add(face); const rim = solidProp([[G.torus(0.23*u, 0.022*u, 0, 0, 0), 0x222222]]); rim.position.set(0, 1.18*u, 0.02*u); g.add(rim); const longH = solidProp([[G.box(0.03*u, 0.18*u, 0.014*u, 0, 0.09*u, 0.03*u), 0x222222]]); longH.position.set(0, 1.18*u, 0); g.add(longH); const shortH = solidProp([[G.box(0.045*u, 0.14*u, 0.014*u, 0, -0.07*u, 0.03*u), 0xd93a2b]]); shortH.position.set(0, 1.18*u, 0); shortH.rotation.z = -0.3; g.add(shortH); const dot = solidProp([[G.sphere(0.02*u, 0, 0, 0), 0xd93a2b]]); dot.position.set(0, 1.18*u, 0.035*u); g.add(dot); for (const pair of [[0, 0.2], [0.2, 0], [0, -0.2], [-0.2, 0]]) { const tick = solidProp([[G.box(0.025*u, 0.05*u, 0.012*u, 0, 0, 0), 0x222222]]); tick.position.set(pair[0]*u, (1.18 + pair[1])*u, 0.028*u); g.add(tick); } return g;",
+      "at": [1.17, 0, -0.28]
+    },
+    {
+      "name": "sun",
+      "make": "const g = new THREE.Group(); const glow = solidProp([[G.box(0.32*u, 0.05*u, 0.02*u, 0, 0.025*u, -0.01*u), 0xf9c86b]]); g.add(glow); const slice = solidProp([[G.box(0.24*u, 0.09*u, 0.02*u, 0, 0.045*u, 0), 0xff8c2e]]); g.add(slice); return g;",
+      "keys": [
+        [0, 0.3, 0.08, -0.32],
+        [8, 0.3, 0.16, -0.32]
+      ]
+    },
+    {
+      "name": "moon",
+      "make": "const g = new THREE.Group(); for (let i = 0; i <= 12; i++) { const a = 0.7 + (i/12) * (Math.PI*2 - 1.4); const m = solidProp([[G.sphere(0.04*u, 0, 0, 0), 0xfff3b0]]); m.position.set(Math.cos(a)*0.11*u, Math.sin(a)*0.11*u, 0); g.add(m); } return g;",
+      "at": [0.88, 1.38, -0.32]
+    }
+  ]
+}

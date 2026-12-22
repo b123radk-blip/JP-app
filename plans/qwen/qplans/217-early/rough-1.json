@@ -1,0 +1,71 @@
+{
+  "type": "blockout",
+  "loop": 8,
+  "ramp": 0.4,
+  "payoff": 6.4,
+  "things": [
+    {
+      "model": "guy2",
+      "name": "boy",
+      "h": "KID",
+      "keys": [
+        [0, 0.6, 0, 0.28, 0],
+        [2.0, 0.6, 0, 0.28, -35],
+        [3.1, 0.6, 0, 0.28, -35],
+        [3.7, 0.6, 0, 0.28, 35],
+        [4.7, 0.6, 0, 0.28, 35],
+        [5.3, 0.6, 0, 0.28, 0],
+        [8, 0.6, 0, 0.28, 0]
+      ],
+      "clips": [
+        [0, "Idle"],
+        [5.4, "SitDown", "hold"],
+        [7.0, "StandUp"]
+      ],
+      "hands": [
+        { "side": "R", "to": [0.6, 0.48, 0.34], "t": [4.6, 5.2] }
+      ],
+      "looks": [
+        { "at": "clock", "t": [0.8, 2.0] },
+        { "at": [0.25, 0.5, 0.05], "t": [2.2, 3.1] },
+        { "at": [1.35, 0.5, 0.05], "t": [3.8, 4.6] }
+      ]
+    },
+    {
+      "name": "bag",
+      "make": "const g = new THREE.Group(); const main = solidProp([[G.box(0.26*u, 0.26*u, 0.12*u, 0, 0.13*u, 0), 0xc0392b]]); g.add(main); const pocket = solidProp([[G.box(0.16*u, 0.14*u, 0.04*u, 0, 0.09*u, 0.08*u), 0xe74c3c]]); g.add(pocket); const flap = solidProp([[G.box(0.27*u, 0.07*u, 0.13*u, 0, 0.245*u, 0), 0x922b21]]); g.add(flap); return g;",
+      "keys": [
+        [0, 0.6, 0.12, 0.11, 0],
+        [2.0, 0.6, 0.12, 0.11, -35],
+        [3.1, 0.6, 0.12, 0.11, -35],
+        [3.7, 0.6, 0.12, 0.11, 35],
+        [4.7, 0.6, 0.12, 0.11, 35],
+        [5.3, 0.6, 0.12, 0.11, 0],
+        [8, 0.6, 0.12, 0.11, 0]
+      ]
+    },
+    {
+      "name": "gate",
+      "make": "const g = new THREE.Group(); for (const px of [-0.28, 0.28]) { const post = solidProp([[G.box(0.07*u, 0.85*u, 0.07*u, px*u, 0.425*u, 0), 0x1f5c3a]]); g.add(post); } const beam = solidProp([[G.box(0.63*u, 0.06*u, 0.07*u, 0, 0.88*u, 0), 0x1f5c3a]]); g.add(beam); for (const bx of [-0.21, -0.105, 0, 0.105, 0.21]) { const bar = solidProp([[G.box(0.03*u, 0.78*u, 0.03*u, bx*u, 0.45*u, 0), 0x2a6b46]]); g.add(bar); } for (const ry of [0.25, 0.65]) { const rail = solidProp([[G.box(0.56*u, 0.05*u, 0.04*u, 0, ry*u, 0), 0x1f5c3a]]); g.add(rail); } const lock = solidProp([[G.box(0.06*u, 0.06*u, 0.03*u, 0, 0.45*u, 0.04*u), 0xd9a521]]); g.add(lock); return g;",
+      "at": [0.75, 0, -0.28]
+    },
+    {
+      "name": "clock",
+      "make": "const g = new THREE.Group(); const post = solidProp([[G.box(0.06*u, 0.85*u, 0.06*u, 0, 0.425*u, 0), 0x37424d]]); g.add(post); const base = solidProp([[G.box(0.2*u, 0.05*u, 0.16*u, 0, 0.025*u, 0), 0x37424d]]); g.add(base); const face = solidProp([[G.cyl(0.2*u, 0.2*u, 0.04*u, 0, 0, 0), 0xf7f3e6]]); face.position.set(0, 1.05*u, 0); face.rotation.x = Math.PI/2; g.add(face); const rim = solidProp([[G.torus(0.2*u, 0.018*u, 0, 0, 0), 0x37424d]]); rim.position.set(0, 1.05*u, 0.02*u); g.add(rim); const longH = solidProp([[G.box(0.028*u, 0.16*u, 0.014*u, 0, 0.08*u, 0.03*u), 0x222222]]); longH.position.set(0, 1.05*u, 0); g.add(longH); const shortH = solidProp([[G.box(0.04*u, 0.13*u, 0.014*u, 0, -0.065*u, 0.03*u), 0x222222]]); shortH.position.set(0, 1.05*u, 0); shortH.rotation.z = -0.26; g.add(shortH); const dot = solidProp([[G.sphere(0.018*u, 0, 0, 0), 0x222222]]); dot.position.set(0, 1.05*u, 0.035*u); g.add(dot); for (const pair of [[0, 0.17], [0.17, 0], [0, -0.17], [-0.17, 0]]) { const tick = solidProp([[G.box(0.02*u, 0.04*u, 0.012*u, 0, 0, 0), 0x222222]]); tick.position.set(pair[0]*u, (1.05 + pair[1])*u, 0.028*u); g.add(tick); } return g;",
+      "at": [1.18, 0, -0.28]
+    },
+    {
+      "name": "sun",
+      "make": "const g = new THREE.Group(); const glow = solidProp([[G.box(0.3*u, 0.05*u, 0.02*u, 0, 0.025*u, -0.01*u), 0xf9c86b]]); g.add(glow); const slice = solidProp([[G.box(0.22*u, 0.09*u, 0.02*u, 0, 0.045*u, 0), 0xff8c2e]]); g.add(slice); return g;",
+      "keys": [
+        [0, 0.28, 0, -0.3],
+        [8, 0.28, 0.06, -0.3]
+      ]
+    },
+    {
+      "name": "moon",
+      "make": "const g = new THREE.Group(); for (let i = 0; i <= 12; i++) { const a = 0.7 + (i/12) * (Math.PI*2 - 1.4); const m = solidProp([[G.sphere(0.027*u, 0, 0, 0), 0xf5e6a8]]); m.position.set(Math.cos(a)*0.065*u, Math.sin(a)*0.065*u, 0); g.add(m); } return g;",
+      "at": [0.3, 1.22, -0.3]
+    }
+  ]
+}
