@@ -1,19 +1,11 @@
-# NOT DONE (written by qwen-watch)
+# Qwen report: 203-plan-early.md (round 2)
 
-pi ended (0) after 34.8 min without a report. Last lines of its output:
+Card: w1404975 早い "early; soon". Idea 3: a boy stands alone at a school gate with his bag while the street stays empty; he walks through the gate and heads inside, and only then does the bell ring — he cheers, already through.
 
-```
-Done. Plan 203 (早い, `w1404975`, vignette `q-early`) is committed (`a60e4980`, not pushed).
+**Why a child gets it:** the emptiness is the point — one boy, no one else anywhere, and the bell rings *after* he is already inside the gate. He is first; he got there before the start.
 
-**Files** — all in `plans/qwen/qplans/203-early/`: `plan.md`, `goals.json`, `layout.json`, `objects.json`.
+**Round 2 fix:** the watcher reported one snap (`Victory`→`Idle` at 4.6, arms still up). Re-timed the loop from 7 s to 9.2 s: `Idle` 0–4.2, full-length `Victory` 4.2–6.1 (arms return to the `Idle` pose by its own end), `Idle` 6.1–9.2; the walk is blended in the built scene over `Idle` (no `Walk_Carry` in the layout — its foot is always lifted, so hard switches snap). The walk-back now turns stationary (6.1–7.0) before walking (7.0–8.8), and the bag was re-staged beside the boy (x offset ±0.19, z 0.34) so it never passes through his body or covers him from the seat. `plan.md` was rewritten to agree with the layout and goals.
 
-**The scene:** idea 3, strengthened — a `guy2` boy at KID height waits alone outside a school gate (empty street), walks through it with his bag in his left hand, turns to face the learner, and only then (3.9) does the bell swing; he cheers with `Victory` at 4.2, already inside, then walks back out to close the 7 s loop.
+**What could still look unnatural:** the blockout's `Idle`-based walk is a blend in the built scene, so the stride may look soft; the bag's hip-height sweep (3.45–4.0) and the raised cheer pose rely on `grip`/`hold` in the built scene to keep the hand on the bag; the gate `rests` goal keeps one harmless plan-lint warning (the boy passing through the opening, not the gate moving).
 
-**Checks:**
-- `plan_lint`: **0 errors** (1 documented `rests` warning — gate keys are static at y = 0).
-- `plan_check`: **24 of 25 PASS**, no TOO FAR reach. The only FAIL is the clip-switch foot snap (0.12u at Idle/Walk_Carry/Victory changes) — the blockout has no clip blending; the build switches with `poseBlend` 0.15 s, as documented in `plan.md` (same convention as `139-sanpo`). The two picture-question probes are BUILD-only (checked once built).
-- The last visibility FAIL (boy 75% at t+3.75) was fixed by staging, not nudging: the turn sweep drops to hip height (y 0.22) and shifts right, so the bag crosses in front of his legs, not his torso; `nudge` confirmed no small move could clear it.
-
-**For the builder:** replace the `q-early.js` stub and the stub catalog line in `src/effects/vcat-qw.js` with a real `VM(dc, desc, ['guy2'])`. Two new objects (`school-gate`, `school-bag`, `library: false`) are briefed in `objects.json` and must be made first, placed at scale 1.
-
-```
+**Last plan-check:** Goals the layout can check: **25 of 25 PASS** (2 more only once built — the two probes). No measured faults, no snaps. plan-lint: 0 errors, 1 warning.
