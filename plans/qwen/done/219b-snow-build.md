@@ -31,3 +31,20 @@ Nowhere else. The `band`/`bristles` and `bristles`/`pileTall` whole-loop faults 
 ## Inspection (paste the POSSIBLE FAULTS lines of the last run, and say for each why it is fine or what is left)
 - `t+1, t+2, t+4.88 to t+7.5 (worst at t+1): mesh band (red #d0362c): SUNK INTO mesh bristles (orange/yellow #c9a227/#e8c832) (gap -0.03u)` — built into the broom object itself (the band is drawn wrapped round the bristle top); the object file is not mine to change. Harmless visually (the band sits on the bristles as designed).
 - `t+5.2 (worst at t+5.2): mesh bristles (orange/yellow #c9a227/#e8c832): SUNK INTO mesh pileTall (white #ffffff) (gap -0.12u)` — one frame as the broom swings behind him at 5.25 toward (0.92, -0.08), just past the pile base at (1.14, -0.05); the broom passes behind the pile's base, not through the man. Left as planned (the plan's 5.25 key); the pile goal still passes at 59%.
+
+## Round 2
+- F1 fix only: in `src/effects/vignettes/q-snow.js`, `BROOM_KEYS` key at 5.25 changed from `[5.25, 0.92, -0.08]` to `[5.25, 0.72, -0.08]`, so the bristles swing behind him (0.84 -> 0.72 -> 0.55) instead of past the pile base at (1.14, -0.05). No other code changed. Re-rendered the orbit sheet and re-ran inspect; the `fault2-*` pile close-ups are gone.
+- Checks: `node --check` → CHECK_OK; `npm test` → 112 pass, 0 fail, content check ok: 855 cards, recipe check ok; `check-piece-costs` → `764 recipes, 0 cost mismatches`; `motion` → Snaps `none`, `Motion goals: 12 of 12 PASS`; `check_goals` (loop 8) → `All checks: 20 of 20 PASS`.
+- Last inspect run (`node scripts/inspect.mjs w1386500 --loop 8 --times 0.5,1.5,2.8,5.6,6.5 --goals plans/qwen/qplans/219-snow/goals.json`), real Goals lines:
+
+```
+## Goals: 5 of 5 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the old man shows: 22 moments, minimum at t+2.75: 89% visible (needs ≥ 85)
+  PASS the kanji stays clear: 22 moments, minimum at t+5.6: 96% visible (needs ≥ 95)
+  PASS the broom shows (t+0.5 to t+5): 13 moments, minimum at t+4.88: shows 9.65% as big as the kanji (needs ≥ 8) [44/456 pixels]
+  PASS the tall pile shows big (t+5.2 to t+7.5): 8 moments, minimum at t+5.5: shows 59.65% as big as the kanji (needs ≥ 15) [272/456 pixels]
+  PASS nothing through him: 22 moments, e.g. t+0: nothing passes into it
+```
+
+- Whole-loop faults after the fix: only the pre-existing object-internal `mesh band: SUNK INTO mesh bristles (gap -0.03u)` remains; the `bristles SUNK INTO pileTall` fault at t+5.2 is gone, and `Bodies passing into things: none`.
