@@ -1,0 +1,19 @@
+[
+ {"goal": "the learner sees the girl", "visible": "gal2", "min": 78},
+ {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95},
+ {"goal": "the soap shows big", "big": "soap", "min": 8, "t": [4.0, 6.2]},
+ {"goal": "the learner sees the soap", "sees": "soap", "min": 60, "t": [0.5, 6.2]},
+ {"goal": "her right hand lathers the top of the soap", "touches": "soap", "by": "gal2 right hand", "within": 0.02, "t": [1.6, 3.3]},
+ {"goal": "her right hand strokes out across the soap", "moves": "gal2 right hand", "min": 0.06, "t": [1.6, 2.2]},
+ {"goal": "her right hand strokes back across the soap", "moves": "gal2 right hand", "min": 0.06, "t": [2.2, 2.8]},
+ {"goal": "the foam sits on top of the soap", "offset": "foam", "from": "soap", "x": [-0.05, 0.05], "y": [0.02, 0.2], "t": [4.4, 6.2]},
+ {"goal": "the foam mound shows big", "big": "foam", "min": 3, "t": [4.4, 6.2]},
+ {"goal": "a bubble breaks off the lather and floats up", "moves": "bubble", "min": 0.1, "t": [4.5, 5.5]},
+ {"goal": "the bubble climbs above the bar", "offset": "bubble", "from": "soap", "y": [0.18, 0.55], "t": [5.0, 5.5]},
+ {"goal": "the learner sees the bubble", "sees": "bubble", "min": 60, "t": [4.6, 5.4]},
+ {"goal": "she flinches when the bubble pops", "moves": "gal2 right hand", "min": 0.1, "t": [5.6, 6.0]},
+ {"goal": "she watches the lather on the soap", "looks": "gal2", "at": "soap", "t": [4.8, 6.4], "max": 30},
+ {"goal": "nothing passes through the girl", "clear": "gal2"},
+ {"goal": "what is she scrubbing", "probe": "What is the girl scrubbing with her hand?", "choices": ["a pink bar of soap", "a pink sponge", "a pink eraser", "a bar of white chocolate"], "answer": "a pink bar of soap", "t": 2.5},
+ {"goal": "what changes from picture 1 to picture 3", "probe": "What changes from picture 1 to picture 3?", "choices": ["white foam and a bubble appear on the pink bar", "the pink bar turns blue", "the stand tips over", "a bird lands on her hand"], "answer": "white foam and a bubble appear on the pink bar", "t": [1.0, 2.5, 5.0]}
+]
