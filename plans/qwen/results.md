@@ -299,3 +299,4 @@ ERROR: the comparison gave no valid completed JSON (exit 0)
 | 2026-12-22 06:43 | 204b-marriage-build-obj-gold-ring | glimmer-basalt-mix | NOT DONE | - | 3 | 2.4 | 0 |
 | 2026-12-22 07:09 | 213-plan-face | glimmer-basalt | NEEDS OPUS | - | 1 | 21.3 | 0 |
 | 2026-12-22 07:13 | 214-plan-snow | glimmer-basalt | PLANNED, build 214b-snow-build queued | - | 2 | 26.2 | 0 |
+| 2026-12-22 07:14 | 209-plan-difficult | glimmer-basalt | NEEDS OPUS | - | 1 | 26.3 | 0 |
