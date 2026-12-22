@@ -19,6 +19,11 @@ code) but what is loaded before and around it: every step re-reads all of it. So
 The agents are in `.claude/agents/`; a session started in this repo has them. (A chat that attached the repo later does not:
 give a general agent the page's text instead. It works the same but loads every tool of that chat first.)
 
+## Looks (owner, 2026-12-22)
+Not a kids' app, and no single style: real objects close up, cinematic mood, landscapes, graphic shapes, hands, surreal pictures and stylised
+characters are all welcome, as the word asks. Only explicit or vulgar things are out, and still nothing low-poly. The idea writer names a look
+for every idea and mixes them over a batch; the toy characters are one look among several.
+
 ## What was learned (2026-12-22, seven scenes)
 - Faces decide what people name. The first 難しい and 早い were guessed "frustrated" and "surprised". Calm faces unless the word is a feeling.
 - A quality needs its opposite in the picture (an easy putt beside the absurd hole; one early girl, two on time).

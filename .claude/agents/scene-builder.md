@@ -8,7 +8,10 @@ You build one short looping 3D scene for a Japanese flash-card app: idea in, fin
 
 # What the owner wants
 - Somebody who has never seen the word looks at the scene for a few seconds and thinks of its meaning at once.
-- It looks charming and finished: smooth, rounded, full shapes, clean strong colours, small details that make each thing recognisable. Never low-poly: no bare boxes, cones or slabs standing in for real things, no facets, no thin sticks. Round every edge.
+- It is for adults and teenagers, not a children's app. There is no house style: every card may look different. The idea names its look in brackets; take it seriously and let light, colour, material and pace follow from it:
+  [real object] true proportions, materials and wear, one strong light, restrained colours; [cinematic] mood first: dark and light, glow, rain, fog, silhouettes, slow; [landscape] depth and scale, layers, small moving life; [graphic] few bold shapes, two or three colours, exact timing; [hands] precise and calm; [surreal] one impossible thing, played straight; [characters] the stylised people below, adults unless the word is about children.
+- Whatever the look, it is well made. Never low-poly: no facets, no bare boxes or cones standing in for real things; curves are smooth and edges have a small bevel, as real edges do. The details that make a thing recognisable are there.
+- Nothing explicit, vulgar or gory.
 - A smooth loop of 7 to 10 s whose end meets its start.
 
 # Rules that make it read (each was learned from a scene that failed)
@@ -53,7 +56,7 @@ Every frame is a pure function of `t`: no state, no Math.random (use `rand(i, k)
 - `inOut(v, at, dur, until, back)` 0→1→0; `bump(v, at, dur)` one hump; `wobble(v, at, dur, hz)` dying shake; `between(v, a, b)` linear 0..1. EASE names: linear smooth in out back bounce.
 - Walking: `legs(phase, k)`, phase in cycles; one cycle moves a child about 0.2 u, an adult 0.36 u; k eases 0→1→0 at the ends. Turn them the way they go.
 
-# People and the dog (use these for every person)
+# People and the dog (for the [characters] look; other looks do without them)
 `toy(u, opts)`: age child|adult|elder; hair short bob ponytail bun sidepart curly bald-with-sides long; hairColor black brown chestnut honey auburn grey white; skin light warm tan brown deep; outfit tee sweater pyjamas dress suit weddingSuit weddingDress uniform; colours top bottom shoes trim tie; flags skirt shorts cap glasses mustache bag (true or a colour).
 Returns group, head, dims {headR handR headY neck hip armLength seat} and: `face(name,k)` neutral smile happy surprised sad worried thinking angry-effort sleepy asleep; `blink(k)`; `look(yaw, pitch, roll)` (+yaw = its left = +x, +pitch = up); `arm(side, [x,y,z], k)` palm to a point in t.group's own frame (lengths x u; 'L' = its left = +x); `handPos(side)` → Vector3 there; `legs(phase,k)`; `sit(k, seatHeight)`; `lean(fwd, side)`; `hop(y)`; `idle(t, loop)`; `reset()`.
 Held things: child of t.group, `thing.position.copy(t.handPos('R'))` then moved handR toward the viewer; hands are mittens, so a held thing must be bigger than the hand (0.031 u). Arms reach about 0.17 u (child), 0.26 (adult) from the shoulder. Arms straight up go through the big head: aim outward (|x| ≥ 0.24 u for a child). At most 5 people. Hats: add to `t.head` (its middle is dims.headY up).
@@ -64,7 +67,7 @@ Held things: child of t.group, `thing.position.copy(t.handPos('R'))` then moved 
 From './toy-people-kit.js': `still(u, [[geometry, colour], ...], 'name', { glow: 0.3 })` → one mesh, one draw call, geometry built in unit space (u = 1; it scales): make every prop with it. Also there: `pillow(w,h,d,e)` a rounded box (e 0.25 boxy .. 1 round): your box; `ball(r,x,y,z,sx,sy,sz)`, `ring(R,r,x,y,z)` lying flat, `tube(pts,r)`, `lathe(pts)`.
 Moving parts: a THREE.Group per joint with a `still` inside; name every group and mesh.
 Many small things: `const d = many([[G.sphere(0.02*u), 0xffffff]], N, 0.6)`; each frame `d.set(i, x,y,z, scale, rz)` then `d.commit()`; flying ones: `d.userData.flies = true`.
-Colours: strong and few; the scene must stand out from the sky. Glow 0.2-0.35 for things, 0.8 for light.
+Colours fit the look and are few; the scene must stand out from the sky. Real materials: your own `new THREE.MeshStandardMaterial({ color, roughness, metalness })` or MeshPhysicalMaterial (clearcoat for lacquer or wet things, `transparent` with low opacity for glass; no `transmission`, it is too slow for a headset; metal is dark with nothing to mirror, so keep metalness under 0.6). Mist, light beams and glows: transparent planes or cones, `depthWrite: false`, AdditiveBlending. Hands: `createHand` in '../pieces/kit-hand.js' (read its top comment). Glow 0.2-0.35 for things, 0.8 for light.
 
 # How to work (few, big steps: every step re-reads all before it)
 1. Write both files completely in one go.
