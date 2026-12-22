@@ -1,0 +1,4 @@
+## Picture questions: 1 of 2 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as a box: answered "an open empty box" all 2 times, choices shuffled (plans/qwen/objects/out/lightbox-r1-view1/probe-1.png)
+  FAIL it is open and empty: asked "Can you see into an open, empty box with no lid?" with the word hidden, the model said "no" (The box is shown fully sealed with tape on its top seams, so no interior can be seen.); then "no" (The box's lid/top is closed and opaque, so nothing of the inside is visible.); wanted "yes" (look at plans/qwen/objects/out/lightbox-r1-view1/probe-2.png: at the learner's seat this does not show (it is open and empty): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
