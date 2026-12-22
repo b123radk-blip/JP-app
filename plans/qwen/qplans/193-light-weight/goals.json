@@ -75,7 +75,7 @@
   "goal": "she leaps with the parcel",
   "moves": "gal2",
   "dir": "up",
-  "min": 0.1,
+  "min": 0.15,
   "t": [
    5.2,
    5.5
@@ -161,7 +161,8 @@
   ],
   "answer": "She lifts a light parcel and jumps",
   "t": [
-   3,
+   3.4,
+   4.9,
    5.5
   ],
   "blockout": true

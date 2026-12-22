@@ -19,7 +19,7 @@ Child test: a girl who can barely move a heavy iron weight picks up a little par
 **Pick: idea 1**
 
 Payoff: 5.2: she leaps into the air holding the light parcel. She reacts in the same moment (both feet leave the
-ground, right hand up) and stays airborne with the parcel until 5.8.
+ground by 0.18u at the 5.5 peak, right hand up) and stays airborne with the parcel until 5.8.
 
 ## Code
 
@@ -44,7 +44,7 @@ ground, right hand up) and stays airborne with the parcel until 5.8.
 |---|---|---|
 | the girl | `gal2` at `ADULT` height: `actor('gal2', ADULT * u)` | feet at x 0.55, z 0.12, facing the learner (turn 0) |
 | the iron weight | `iron-weight` (object, scale 1.5: box 0.24 x 0.30 x 0.24) | bottom middle at x 0.18, z 0.12, flat base on the ground |
-| the light parcel | `light-parcel` (object, scale 1.5: box 0.24 x 0.195 x 0.195) | bottom middle at x 0.94, z 0.12, on the ground |
+| the light parcel | `light-parcel` (object, scale 1.5: box 0.24 x 0.195 x 0.195) | bottom middle at x 0.96, z 0.26, on the ground (in front of her; x 0.89 on the ground would overlap her 0.50-wide Idle box) |
 
 - The weight is black iron: a flat round base disc, a round bell above it, and a handle rising above the bell
   (see `objects.json`). The parcel is a white square box with a red ribbon cross on its front (+z) and one white
@@ -56,7 +56,9 @@ ground, right hand up) and stays airborne with the parcel until 5.8.
   handle. The fist must never sink into the bell: aim at the thin handle bars at y 0.28-0.30, above the bell's top.
 - **Hold the parcel by its top edge** with her left hand: `a.grip('L', parcelTop, toward, 0.02 * u, k)` with
   `parcelTop` = the parcel's live top point, then `a.hold(parcel, 'L', group, 0.02 * u)` — the parcel rests
-  against the palm, never inside the fist. It is carried beside her chest at x 0.94, z 0.12, clear of her head.
+  against the palm, never inside the fist. It is carried in front of her chest at x 0.89, z 0.26, clear of her head (it moves 0.07u left and forward as she
+lifts it, from its ground spot at x 0.96). That carried spot is closer and more toward the learner than the first
+draft's x 0.94, z 0.12, where the blockout hand fell short of its surface and the parcel read as floating detached.
 - Every frame: `gal.pose('Idle', t)` first, then `gal.alive(v, { loop: 8, look: ..., lookK: 1 })` with `look`
   the weight's world point from 0-2.6, the parcel's world point from 4.2-6.6, and `W(0.55, 0.5, 0.12)` otherwise.
 - During the weight strain (1.0-4.0) she bends: `gal.turn('Abdomen', 0.35 * inOut(v, 1.0, 0.4, 3.6, 0.4))`
@@ -70,10 +72,14 @@ ground, right hand up) and stays airborne with the parcel until 5.8.
 - 2.6 to 3.4: she strains and lifts the weight slowly to y 0.14 (its bottom), still bent, right hand on the handle.
 - 3.4 to 4.0: she gives up: the weight comes back down to the ground, she straightens.
 - 4.0 to 4.2: her right hand lets go and drops back; from 4.2 her left hand reaches to the parcel's top (grip on by 4.6).
-- 4.6 to 5.2: she picks the parcel up with her left hand, lifting it to chest height (bottom at y 0.40, beside her
-  at x 0.94, z 0.12). She looks at the parcel.
-- 5.2 to 5.8: **the payoff — she leaps.** Her feet leave the ground by 0.12u (a smooth up and down, peaking at
-  5.5), the parcel goes up with her (bottom y 0.52 at the peak), her right hand rises to about (0.38, 0.80, 0.12).
+- 4.6 to 5.2: she picks the parcel up with her left hand, lifting it to chest height (bottom at y 0.40, in front
+  of her at x 0.89, z 0.26). She looks at the parcel.
+- 5.2 to 5.8: **the payoff — she leaps.** Her feet leave the ground by 0.18u (a smooth up and down, peaking at
+  5.5), the parcel goes up with her (bottom y 0.58 at the peak, x 0.89, z 0.26), her right hand rises to about
+  (0.38, 0.80, 0.12) in world u. Every frame during 5.2-5.8 set `gal.group.userData.flies = v >= 5.2 && v <= 5.8`
+  (and clear it outside that window): she is airborne on purpose, so the built scene's fault scan must not call
+  her floating. The blockout cannot set `flies` on a model (blockout only honours it on non-model things), which
+  is why plan-check still lists the one FLOATS ABOVE fault at 5.5 — see "Goals and checks".
   Three gold star bursts (`burst(u, { s: 0.035 })`, `userData.flies = true`) pop at (0.30, 0.75, 0.35) at 5.3,
   (0.85, 0.80, 0.35) at 5.45 and (0.55, 0.95, 0.35) at 5.6 — none over her eyes.
 - 5.8 to 6.2: she lands, still holding the parcel at chest height, upright.
@@ -87,9 +93,19 @@ ground, right hand up) and stays airborne with the parcel until 5.8.
   --goals plans/qwen/qplans/193-light-weight/goals.json` (planner) and `check_goals` with card w1252560, that
   goals file, loop 8 (builder).
 - The only whole-loop fault the layout shows is the intended jump: at 5.5 the girl FLOATS ABOVE the ground by
-  0.12u (her feet leave the ground, 5.2-5.8). That is the payoff, not a fault to fix.
+  0.18u (her feet leave the ground, 5.2-5.8). That is the payoff, not a fault to fix, and the built scene will not
+  report it: the builder sets `gal.group.userData.flies` only inside 5.2-5.8 (above), which is exactly what the
+  fault scan tests on a model. If that line is missing, the built inspect will show the same 0.18u FLOATS ABOVE
+  at 5.5 — add the line, do not shrink the jump.
+- The "reads as heavy then light" probe is a THREE-picture strip, `t: [3.4, 4.9, 5.5]`, because its question asks
+  what changes "from picture 1 to picture 3": picture 1 is the strain peak (weight up 0.14u, girl bent, right hand
+  on the handle), picture 2 is the parcel already rising (bottom y about 0.30u, left hand on it, girl upright),
+  picture 3 is the leap peak (girl up 0.18u, parcel bottom y 0.58u, right hand up). The first draft asked for
+  picture 3 while showing only two frames, and the parcel sat at x 0.94, z 0.12 with the hand short of its surface,
+  so the jump read as a floating box; both are fixed here. The probe stays `"blockout": true`: it is answerable
+  from position and motion alone (the blockout parcel is a plain white box, with no ribbon or feather yet).
 - The weight and parcel must both read from the learner's seat: if a `big` or `sees` goal FAILs, move the prop
-  closer to x 0.18 / 0.94 or raise its scale — do not shrink the girl. If a `touches` goal FAILs,
+  closer to x 0.18 / 0.89 (parcel z 0.26, in front) or raise its scale — do not shrink the girl. If a `touches` goal FAILs,
   `measure` the hand and the prop at the failing moment and aim the grip at the thin handle / top edge, not the fat.
 - If `clear` FAILs on the girl, the fist is inside the bell or the parcel: move the grip point up by 0.02u.
 - When every goal passes, run the usual checks from the README: `node --check` on the files you changed,
