@@ -13,7 +13,6 @@
     "reveal": "draw",
     "emblem": "person",
     "motion": "count:2",
-    "particles": ["hearts"],
     "backdrop": "sky:day"
   },
   "sentences": [

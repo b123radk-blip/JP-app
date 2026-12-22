@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "spoon", "particles": ["snow"], "backdrop": "sky:indoor" },
+  "effect": { "material": "ivory", "reveal": "draw", "emblem": "spoon", "backdrop": "sky:indoor" },
   "sentences": [
     {
       "segments": [ { "text": "このスープは" }, { "text": "塩", "reading": "しお" }, { "text": "が" }, { "text": "少", "reading": "すこ" }, { "text": "し" }, { "text": "足", "reading": "た" }, { "text": "りない。" } ],
