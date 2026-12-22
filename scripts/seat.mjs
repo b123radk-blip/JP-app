@@ -20,7 +20,7 @@ import { checkedGoals } from './lib/input-json.mjs';
 //   { "goal": "she stays dry", "under": "canopy", "pool": "rain", "max": 0, "t": [2.6, 6] }
 //      (pieces of the pool inside the named thing's round footprint seen from above and below its middle)
 import { readFileSync } from 'node:fs';
-import { launch, serve, watchPage } from './lib/browser.mjs';
+import { launch, serve, watchPage, quiet } from './lib/browser.mjs';
 import { seatMap } from './lib/seat-page.mjs';
 import { pixelTruth } from './lib/pixel-page.mjs';
 import { mapText, judgeSeat, SEAT_GOAL } from './lib/seat.mjs';
@@ -44,6 +44,7 @@ try {
   await page.waitForFunction((i) => window.__app?.ready === true && window.__app.info().player?.id === i, id, { timeout: 90000 })
     .catch((e) => { console.log(why(`card ${id} never got ready: ${e.message}`)); process.exit(2); });
   await page.evaluate(() => { window.__app.app.screen.update = () => {}; });
+  await quiet(page);
   const end = await page.evaluate(() => window.__app.info().player.strokesEnd);
   const cam = await page.evaluate(() => { const { kit } = window.__app.app; return { pos: kit.camera.position.toArray(), target: kit.controls.target.toArray() }; });
   const loop = await page.evaluate((t) => { window.__app.seek(t); return window.__app.app.kit.scene.getObjectByName('vignette')?.userData.inspect?.loop ?? 7; }, end + 0.1);

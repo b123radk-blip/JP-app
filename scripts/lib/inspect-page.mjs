@@ -4,7 +4,8 @@
 export async function measure({ t, cam, watch = [] }) {
   const THREE = await import('three');
   const app = window.__app, { kit } = app.app, V = () => new THREE.Vector3();
-  app.seek(t); kit.scene.updateMatrixWorld(true);
+  if (window.__goto) window.__goto(t); else app.seek(t);
+  kit.scene.updateMatrixWorld(true);
   const holder = kit.scene.getObjectByName('vignette');
   if (!holder) return { error: 'this card has no scene (vignette): nothing to inspect' };
   const info = holder.userData.inspect, k = holder.getWorldScale(V()).y, u = info.u * k;
@@ -73,7 +74,7 @@ export async function measure({ t, cam, watch = [] }) {
     return false;
   };
 
-  const skins = new Map(), q = V();
+  const skins = new Map();
   const KIT_BONES = { FistR: 'handR', FistL: 'handL', Head: 'head', Neck: 'head', Torso: 'body', Hips: 'body', UpperArmR: 'armR', UpperArmL: 'armL', LowerArmR: 'foreR', LowerArmL: 'foreL', LowerLegR: 'shinR', LowerLegL: 'shinL', FootR: 'footR', FootL: 'footL' };
   const skin = (a) => {
     if (skins.has(a)) return skins.get(a);
@@ -87,7 +88,8 @@ export async function measure({ t, cam, watch = [] }) {
         for (let j = 0; j < pos.count; j += 3) pts.push(V().fromBufferAttribute(pos, j).applyMatrix4(m).applyMatrix4(mesh.matrixWorld));
       }
     } else (a.o.children[0] ?? a.o).traverse((m) => { if (m.isBone) bones.push(m); if (!m.isMesh) return; for (let j = 0; j < m.geometry.attributes.position.count; j += 3) pts.push(m.getVertexPosition(j, V()).applyMatrix4(m.matrixWorld)); });
-    const boneAt = (p) => bones.map((bn) => [bn.name, bn.getWorldPosition(q).distanceTo(p)]).sort((x, y) => x[1] - y[1])[0]?.[0] ?? '?';
+    const where = bones.map((bn) => [bn.name, bn.getWorldPosition(V())]);
+    const boneAt = (p) => { let n = '?', d = Infinity; for (const [name, w] of where) { const e = w.distanceTo(p); if (e < d) { d = e; n = name; } } return n; };
     const r = { pts, bones, boneAt }; skins.set(a, r); return r;
   };
   // the surfaces: every solid thing's own meshes (skinned ones posed); a ray straight down finds what is really under a

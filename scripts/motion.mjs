@@ -18,7 +18,7 @@ import { checkedGoals } from './lib/input-json.mjs';
 // A name is a person or animal ("grandpa"), one of its parts ("grandpa right hand", "head", "left hand", "right foot",
 // "hips", "chest"), or a prop or group by (part of) the name its code gives it (mesh.name = 'door').
 import { readFileSync } from 'node:fs';
-import { launch, serve, watchPage } from './lib/browser.mjs';
+import { launch, serve, watchPage, quiet } from './lib/browser.mjs';
 import { track } from './lib/motion-page.mjs';
 import { analyse } from './lib/motion.mjs';
 
@@ -40,6 +40,7 @@ try {
   await page.waitForFunction((i) => window.__app?.ready === true && window.__app.info().player?.id === i, id, { timeout: 90000 })
     .catch((e) => { console.log(why(`card ${id} never got ready: ${e.message}`)); process.exit(2); });
   await page.evaluate(() => { window.__app.app.screen.update = () => {}; });   // only the script moves the scene
+  await quiet(page);
   const end = await page.evaluate(() => window.__app.info().player.strokesEnd);
   // from just before the strokes finish to past the loop's wrap (and past a second wrap for short loops)
   const dts = []; for (let dt = -0.5; dt <= MAXLOOP + 0.5 + 1e-9; dt += step) dts.push(Math.round(dt * 1000) / 1000);

@@ -39,3 +39,29 @@ export function watchPage(page) {
   page.on('response', (r) => { if (r.status() >= 400) seen.push(`HTTP ${r.status()}: ${r.url()}`); });
   return (why) => `${why}\n${[...new Set(seen)].slice(0, 30).join('\n') || '(no errors seen: the page may just be slow)'}`;
 }
+
+// A page that is only measured, never looked at, does no other work: the app stops drawing itself 60 times a second (in
+// software WebGL that is most of a core), and a posed skin is worked out once per moment instead of again for every ray
+// (three.js skins each vertex of each triangle again on every raycast: 80% of seat.mjs). Same numbers, less waiting.
+// The skins are forgotten whenever the scene is updated (scene.updateMatrixWorld) or moved in time.
+export async function quiet(page) {
+  await page.evaluate(async () => {
+    const THREE = await import('three'), { kit } = window.__app.app, P = THREE.SkinnedMesh.prototype;
+    kit.renderer.setAnimationLoop(null);
+    if (P.__posed) return;
+    P.__posed = true;
+    let epoch = 0; const fresh = P.getVertexPosition, update = kit.scene.updateMatrixWorld, cache = new WeakMap();
+    kit.scene.updateMatrixWorld = function (...a) { epoch++; return update.apply(this, a); };
+    P.getVertexPosition = function (i, out) {
+      let c = cache.get(this); const n = this.geometry.attributes.position.count;
+      if (!c || c.epoch !== epoch || c.n !== n || c.geo !== this.geometry) { c = { epoch, n, geo: this.geometry, xyz: new Float64Array(n * 3).fill(NaN) }; cache.set(this, c); }
+      const k = i * 3, a = c.xyz;
+      if (a[k] !== a[k]) { fresh.call(this, i, out); a[k] = out.x; a[k + 1] = out.y; a[k + 2] = out.z; return out; }
+      return out.set(a[k], a[k + 1], a[k + 2]);
+    };
+    // to a moment: step forward from the last one when it lies ahead (seek replays the card from its first stroke)
+    let now = null;
+    // window.__jump: no playing up to a moment at all (scripts/nudge.mjs: a layout is a pure function of time)
+    window.__goto = (t) => { if (window.__jump) { window.__app.app.screen.player.at(t); now = null; epoch++; return; } const p = window.__app.app.screen?.player; if (now == null || !p?.advance || t < now) window.__app.seek(t); else if (t > now) p.advance(t - now); now = t; epoch++; };
+  });
+}

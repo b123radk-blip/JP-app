@@ -14,6 +14,7 @@ import { spawn } from 'node:child_process';
 // a child script, run alongside the others (each opens its own browser): { status, stdout, stderr } like spawnSync
 const child = (args) => new Promise((ok) => { const c = spawn(process.execPath, args), o = [], e = []; c.on('error', err => e.push(Buffer.from(err.message))); c.stdout.on('data', (d) => o.push(d)); c.stderr.on('data', (d) => e.push(d)); c.on('close', (status) => ok({ status, stdout: Buffer.concat(o).toString('utf8'), stderr: Buffer.concat(e).toString('utf8') })); });
 import { launch, serve, watchPage } from './lib/browser.mjs';
+import { reaches } from './lib/blockout-page.mjs';
 import { goalShapes, layoutShapes, shapeText } from './lib/plan-shapes.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
@@ -37,13 +38,15 @@ const recipeFile = `${OUT}/layout-effect.json`;
 writeFileSync(recipeFile, JSON.stringify(effect));
 const out = [`# Plan check of card ${id} (${card.kanji ?? ''} ${card.meaning ?? ''}) with ${file}`, ''];
 
-// 1. the models' real sizes, in u
+// 1. the models' real sizes, in u (measured while the checks below run: they don't need each other)
+const sizesNow = (async () => {
 const { base: BASE, server } = await serve(), browser = await launch();
 const page = await browser.newPage({ viewport: { width: 900, height: 720 } }), why = watchPage(page);
 await page.goto(`${BASE}?preview=1&cards=${id}&card=${id}&t=0&recipe=${encodeURIComponent(JSON.stringify(effect))}`);
 await page.waitForFunction((i) => window.__app?.ready === true && window.__app.info().player?.id === i, id, { timeout: 90000 })
   .catch((e) => { console.log(why(`card ${id} never got ready at ${BASE}: ${e.message}`)); process.exit(1); });
-const sizes = await page.evaluate(async () => {
+await page.evaluate(`window.__reaches = ${reaches}`);
+const got = await page.evaluate(async () => {
   const THREE = await import('three');
   const { kit } = window.__app.app, end = window.__app.info().player.strokesEnd; window.__app.seek(end);
   const holder = kit.scene.getObjectByName('vignette'), list = holder.children.find((c) => c.userData.blockout)?.userData.blockout ?? [];
@@ -72,34 +75,20 @@ const sizes = await page.evaluate(async () => {
     const s = (b) => b.getSize(V()).toArray().map(r).join(' x ');
     rows.push(`  ${th.model} (h ${th.h ?? 'ADULT'}): facing you ${s(front)} (w x h x d); sideways ${s(side)}; hips ${h('Hips')}, chest ${h('Torso')}, shoulders ${h('UpperArmR')}, head bone ${h('Head')}, top ${r(front.max.y - foot)}; arm ${arm ? r(arm) : '?'} (hand reaches up to about ${arm && at('UpperArmR') ? r(at('UpperArmR').y - foot + arm) : '?'})`, ...clips.map((c) => `      ${c}`));
   }
-  // each reach in the middle of its window: how far the target is from the shoulder against the arm, and where the fist got
-  const bo = holder.children.find((c) => c.userData.blockout), reach = [];
-  for (const { th, a } of list) for (const hd of (a && th.hands) || []) {
-    const side = hd.side ?? 'R', mid = hd.t ? (hd.t[0] + hd.t[1]) / 2 : 1;
-    window.__app.seek(end + mid); bo.updateWorldMatrix(true, true);
-    const tgt = V(); if (!bo.userData.target(hd.to, tgt)) continue;
-    const sh = a.node(`UpperArm${side}`)?.getWorldPosition(V()), lo = a.node(`LowerArm${side}`)?.getWorldPosition(V()), fi = a.node(`Fist${side}`)?.getWorldPosition(V());
-    if (!sh || !lo || !fi) continue;
-    const arm = sh.distanceTo(lo) + lo.distanceTo(fi), far = sh.distanceTo(tgt), gap = fi.distanceTo(tgt);
-    // a point with nothing and nobody near it only steers the arm (a hand leaving a box): out of reach there is no fault.
-    // Up to 0.04u past the arm the hand stops that much short, as below; whether the palm is on it is a `touches` goal
-    const onIt = typeof hd.to === 'string' || list.some((x) => x.a !== a && new THREE.Box3().setFromObject(x.a?.group ?? x.obj).expandByScalar(0.12 * u).containsPoint(tgt));
-    const verdict = far - arm > 0.04 * u && onIt ? `TOO FAR by ${r(far - arm)}u` : far > arm * 1.02 ? (onIt ? `OK, the arm is straight and stops ${r(far - arm)}u short` : 'OK, open space past the arm: only a direction') : gap > 0.04 * u ? `the fist stops ${r(gap)}u short` : 'OK';
-    reach.push(`  ${th.model} ${side === 'R' ? 'right' : 'left'} hand -> ${typeof hd.to === 'string' ? hd.to : `[${hd.to.join(', ')}]`} (t ${hd.t ? hd.t.join('-') : 'always'}, at t+${Math.round(mid * 100) / 100}): ${r(far)}u from the shoulder, arm ${r(arm)}u; ${verdict}`);
-  }
+  const reach = window.__reaches(THREE, end);
   window.__app.seek(end);
   return { rows, reach, resolved: list.filter(x => x.resolved).map(x => x.th.object) };
 });
 await browser.close(); server?.close();
+return got;
+})();
 if (process.argv.includes('--require-objects')) {
+  const sizes = await sizesNow;
   const expected = things.filter(t => t.object).map(t => t.object);
   if (!expected.length || JSON.stringify(expected) !== JSON.stringify(sizes.resolved)) {
     console.log('FAIL missing registered object, refusing a placeholder replay'); process.exit(2);
   }
 }
-out.push('## The models (sizes in u; a gap or door must be bigger than the size it lets through)', '', ...(sizes.rows.length ? sizes.rows : ['  (no models in the layout)']), '');
-if (sizes.reach.length) out.push('## The reaches (in the middle of each window: a hand reaches about its arm\'s length from the shoulder)', '', ...sizes.reach, '');
-
 // 2. and 3. the goals and faults over the whole loop (inspect.mjs on the layout)
 // names the layout has: things, models and the parts a made thing names (x.name = '...')
 const madeNames = (code) => (typeof code === 'string' ? [...code.matchAll(/\.name\s*=\s*['"`]([^'"`]+)['"`]/g)].map((m) => m[1]).concat(/spectacles\(/.test(code) ? ['glasses', 'lensL', 'lensR', 'rims', 'hingeL', 'hingeR', 'arms'] : []) : []);
@@ -109,12 +98,15 @@ const MOTION = (g) => g.moves != null || g.turns != null || g.still != null || g
 const SEAT = (g) => g.sees != null || g.apart != null || g.spread != null || g.under != null || g.touches != null;
 const goalsList = goalsFile ? readJSON(goalsFile) : [];
 writeFileSync(`${OUT}/look-recipes.json`, JSON.stringify({ [`${id}~plan`]: effect }));
-const [ins, moRun, seRun, lk] = await Promise.all([
+const [sizes, ins, moRun, seRun, lk] = await Promise.all([
+  sizesNow,
   child(['scripts/inspect.mjs', id, '--recipe', recipeFile, '--scan', '0.25', '--loop', LOOP, '--times', times, '--quick', '--out', `${OUT}/inspect`, ...(goalsFile ? ['--goals', goalsFile] : [])]),
   goalsFile ? child(['scripts/motion.mjs', id, '--recipe', recipeFile, '--goals', goalsFile, '--loop', LOOP]) : null,
   goalsList.some(SEAT) ? child(['scripts/seat.mjs', id, '--recipe', recipeFile, '--goals', goalsFile, '--times', '0']) : null,
-  child(['scripts/look.mjs', `${id}~plan`, '--recipes', `${OUT}/look-recipes.json`, '--times', times, '--out', `${OUT}/seat.jpg`]),
+  child(['scripts/look.mjs', `${id}~plan`, '--recipes', `${OUT}/look-recipes.json`, '--times', times, '--still', '--out', `${OUT}/seat.jpg`]),
 ]);
+out.push('## The models (sizes in u; a gap or door must be bigger than the size it lets through)', '', ...(sizes.rows.length ? sizes.rows : ['  (no models in the layout)']), '');
+if (sizes.reach.length) out.push('## The reaches (in the middle of each window: a hand reaches about its arm\'s length from the shoulder)', '', ...sizes.reach, '');
 const report = ins.stdout ?? '', lines = report.split('\n');
 if (goalsFile) {
   const goals = goalsList;

@@ -7,6 +7,7 @@
 // --cam x,y,d: look at (x, y) metres from the middle of the card from d metres away (default 0,0,1.22: the learner's seat).
 // --clip x,y,w,h: the part of the 760x620 page to keep. Default: fitted per card to the kanji and everything its scene
 //   shows at the chosen moments (at least 110,85,540,265, the old fixed crop; --no-fit keeps that one).
+// --still: the clock stands still at each moment (nothing drawn in between: faster, and exactly that moment).
 import { readFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { launch, serve } from './lib/browser.mjs';
@@ -46,7 +47,8 @@ const page = await browser.newPage({ viewport: { width: W, height: H } });
 let errors = [];
 page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) errors.push(m.text()); });
 page.on('pageerror', (e) => errors.push(e.message));
-const frame = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+const still = process.argv.includes('--still');
+const frame = () => page.evaluate((s) => { if (s) { const { kit } = window.__app.app; kit.renderer.render(kit.scene, kit.camera); return; } return new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))); }, still);
 const tiles = [], issues = [];
 for (const key of ids) {
   const id = key.split('~')[0], r = tries[key] ? `&recipe=${encodeURIComponent(JSON.stringify(tries[key]))}` : '';
@@ -56,6 +58,7 @@ for (const key of ids) {
   catch { issues.push(`${key}: did not load\n  ${[...new Set(errors)].join('\n  ')}`); continue; }
   await page.addStyleTag({ content: '#ui, #footer { display: none !important; }' });
   await page.evaluate(([x, y, d]) => { const { kit } = window.__app.app; kit.camera.position.set(x, 1.42 + y, -1.2 + d); kit.controls.target.set(x, 1.42 + y, -1.2); kit.controls.update(); }, cam);
+  if (still) await page.evaluate(() => window.__app.app.kit.renderer.setAnimationLoop(null));
   const end = await page.evaluate(() => window.__app.info().player.strokesEnd);
   const shots = [], boxes = [];
   for (const t of times ? times.map((x) => end + x) : one ? [end + 2.2] : [end * 0.55, end + 0.9, end + 3.2]) {

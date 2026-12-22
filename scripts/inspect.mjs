@@ -14,7 +14,7 @@ import { checkedGoals } from './lib/input-json.mjs';
 //   --goals g.json: a plan's goals (scripts/lib/goals.mjs), PASS or FAIL at every moment measured, first in the report;
 //   exit code 1 when one fails. --quick: numbers only, no pictures (about half the time: for the rounds in between).
 import { mkdirSync, writeFileSync, rmSync, readFileSync } from 'node:fs';
-import { launch, serve, watchPage } from './lib/browser.mjs';
+import { launch, serve, watchPage, quiet } from './lib/browser.mjs';
 import { measure, aim, installEdgeMeasure } from './lib/inspect-page.mjs';
 import { goalChecker } from './lib/goals.mjs';
 
@@ -34,6 +34,7 @@ await page.waitForFunction((i) => window.__app?.ready === true && window.__app.i
   .catch((e) => { console.log(why(`card ${id} never got ready at ${BASE}: ${e.message}`)); process.exit(1); });
 await page.addStyleTag({ content: '#ui, #footer { display: none !important; } #cap { position: fixed; left: 8px; top: 6px; font: 18px monospace; color: #fff; background: #000b; padding: 2px 6px; z-index: 9 }' });
 const edges = new Map();
+if (quick && !look) await quiet(page);
 if (process.env.QWEN_EDGE === '1') await page.evaluate(installEdgeMeasure);
 const end = await page.evaluate(() => window.__app.info().player.strokesEnd);
 // the scene's own loop (what it passes to acts()), unless --loop says otherwise

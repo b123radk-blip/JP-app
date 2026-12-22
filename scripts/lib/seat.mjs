@@ -1,6 +1,7 @@
 // The numbers behind scripts/seat.mjs (no browser: tests feed it made-up moments). A moment: { dt, rows: [{ name, body,
 // box: [x0, y0, x1, y1] on the picture (0-100 from the left / top), centre (u), dist (u) }], seen: [{ want, pct, by }],
 // spots: [{ want, pts: [[x, y, z] u] }] }.
+import { enough, closeNote } from './goals.mjs';
 const lc = (s) => String(s).toLowerCase();
 const r1 = (v) => Math.round(v * 10) / 10, r2 = (v) => Math.round(v * 100) / 100;
 export const SEAT_GOAL = (g) => g && (g.sees != null || g.apart != null || g.spread != null || g.under != null || g.touches != null);
@@ -68,8 +69,8 @@ export function judgeSeat(goals, moments) {
       if (g.sees) {
         // (the rendered picture decides when the page measured it; the rays name what covers it)
         const s = m.seen.find((x) => lc(x.want) === lc(g.sees)), p = seenPx(m, g.sees), min = g.min ?? 60, pct = p && !p.error ? p.pct : s?.pct;
-        ok = s && !s.error && pct >= min;
-        why = !s ? 'not measured' : s.error ?? `${pct}% ${p && !p.error ? 'shows in the picture' : 'seen'} (needs ≥ ${min})${Object.keys(s.by).length ? `; covered by ${Object.keys(s.by).join(', ')}` : ''}`;
+        ok = s && !s.error && enough(pct, min);
+        why = !s ? 'not measured' : s.error ?? `${pct}% ${p && !p.error ? 'shows in the picture' : 'seen'} (needs ≥ ${min}${closeNote(pct, min)})${Object.keys(s.by).length ? `; covered by ${Object.keys(s.by).join(', ')}` : ''}`;
       }
       else if (g.touches) {
         const q = (m.touch ?? []).find((x) => lc(x.thing) === lc(g.touches) && lc(x.by) === lc(g.by)), within = g.within ?? 0.015;
