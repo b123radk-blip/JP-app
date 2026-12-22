@@ -129,3 +129,7 @@ layout passed plan-check 31 of 31 with no faults and no snaps; the built scene m
 ## Commit
 
 `顔: a blank yellow ball grows a smiling face (plan 218)`
+
+## Notes from the face-eye check
+
+- "has what a real one doesn't: tiny pale-blue ball on the upper-left edge of the black part" is not right on it yet: don't build the action on that part.
