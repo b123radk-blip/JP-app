@@ -760,5 +760,19 @@
    0.14
   ],
   "k": 1
+ },
+ "snow-ring": {
+  "what": "a flat ring of twelve white balls evenly spaced on a circle, seen from the front, length along x and height along y, with a clear gap in the middle",
+  "size": [
+   0.88,
+   0.88,
+   0.06
+  ],
+  "real": [
+   1.66,
+   1.66,
+   0.11
+  ],
+  "k": 1
  }
 }
