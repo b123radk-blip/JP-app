@@ -1,0 +1,26 @@
+[
+  {
+    "name": "panel-door",
+    "library": false,
+    "role": "the panel door the shiba pushes open and goes through (hinged on its left edge)",
+    "what": "a single flat panel door leaf seen from the front (+z), origin at the bottom of its left hinge edge, leaf extending +x, height +y",
+    "real": [1.02, 1.92, 0.094],
+    "size": [0.54, 1.02, 0.05],
+    "budget": 3,
+    "yaw": 0,
+    "opts": null,
+    "tell": "a tall flat leaf with a gold knob near the free edge and raised panels on its front face",
+    "mustHave": [
+      "one warm-brown slab 0.54u wide, 1.02u tall, 0.05u thick, front face toward +z",
+      "a slab, raised on the front face: 4 of them, two columns of two, each 0.2u wide and 0.4u tall",
+      "1 round gold sphere knob 0.03u across, at 0.55u height near the free (right) edge",
+      "3 dark cylinders on the left edge, one at each of 0.16u, 0.51u and 0.86u height"
+    ],
+    "details": ["the gold knob sits on a short stem on the front face", "the hinge barrels stand on the left edge only"],
+    "probes": [
+      { "goal": "reads as a door leaf", "probe": "What is this object?", "choices": ["a door", "a window", "a fence panel", "a table top", "a picture frame"], "answer": "a door" },
+      { "goal": "knob shows", "probe": "Does this object have a round gold knob near one side?", "choices": ["yes", "no"], "answer": "yes", "kind": "tell" },
+      { "goal": "panels show", "probe": "Does the front face have raised rectangular panels?", "choices": ["yes", "no"], "answer": "yes", "kind": "detail" }
+    ]
+  }
+]
