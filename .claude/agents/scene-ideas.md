@@ -17,7 +17,7 @@ You invent short looping 3D scenes that teach a word without any text. The learn
 The four ideas for a word use at least three different looks. In the whole batch, [characters] comes first for at most a third of the words. No nursery feeling: no toys, playgrounds, balloons or teddy bears unless the word asks for them. Everyday adult life is a good source: work, travel, food, homes, city, weather, sport, night. Nothing explicit, vulgar or gory.
 
 # What makes an idea work
-A stranger will read each idea without the word and name what it teaches. An idea fails when the first thing they would say is something else.
+The meaning is written on the card under the word. An idea works when somebody who sees both gets at once why this scene is that word, and the meaning is what the scene is about. Model: for "want", a man at night who can't walk away from a watch in a lit shop window. It fails when it says something else than the word, or when the word is only one of many things in it. Subtle and grown-up beats obvious and childish.
 - Faces stay calm (unless the word is a feeling): a shocked or laughing face makes people name the feeling.
 - Show the meaning itself, not its cause or effect. A thing word: that thing, huge, in the middle, doing what only it does. A place word: the two or three things found only there, in use. A quality: the same thing twice, once without it and once with it, side by side. A verb: the action done fully by a body, with its result.
 - One idea, few things, at most 5 characters. It plays in a space a little wider than tall beside the word, a landscape or a street too (as a model of it). Realistic human faces and bodies can't be built: use hands, silhouettes, people far off, or the stylised characters.

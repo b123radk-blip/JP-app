@@ -1,0 +1,62 @@
+{
+  "町": [
+    "[landscape] From above, a huge compact cluster of rooftops, one square grid of short streets; windows glow, a bus loops round, people far off cross between bakery awning and post box, fields stopping sharply at its edges.",
+    "[graphic] Flat coloured house shapes slide in one by one, snapping into a tight square framed by four lanes; chimneys puff, small lights switch on, then the whole framed square lifts slightly as one piece.",
+    "[cinematic] Dusk from a hill: a small knot of lit streets in dark countryside, streetlamps coming on lane after lane, a few cars turning corners, until the whole huddle of roofs glows together.",
+    "[surreal] A hand-sized slab of land floats up from a wide map-like plain, carrying its own few streets, shops, lamps and tiny walkers, turning slowly so every corner of it shows."
+  ],
+  "橋": [
+    "[real object] A huge weathered stone arch spans a fast river; water slides beneath, a cart and then a walker climb over its hump from one bank and step down onto the other.",
+    "[cinematic] Night fog on a wide river; a long suspension span's lamps light one after another from the near shore, and a single car's headlights travel along it until reaching the far shore.",
+    "[surreal] Two cliffs with a deep gap; a man waits. His dog's leash stretches, then planks unroll across the air, rails rise, and he walks calmly over to the other side.",
+    "[hands] Two hands lay books as piers either side of a blue cloth stream, rest a long wooden span across, then two fingers walk from one side over the water to the other."
+  ],
+  "冬": [
+    "[landscape] One hillside with a lone farmhouse cycles from green through red leaves to bare trees; then snow buries the roof, the pond freezes solid, chimney smoke rises, and everything holds white and still.",
+    "[cinematic] A night street under a lamp, heavy snow falling; a woman in a thick coat and scarf walks past, breath clouding, hunching her shoulders, footprints filling behind her beneath black bare branches.",
+    "[real object] A close window pane: frost ferns creep from the corners across the glass, while outside bare twigs carry snow and icicles lengthen from the sill.",
+    "[graphic] A large round dial split into four coloured wedges turns; green, yellow and orange pass, then the pale blue wedge stops on top, spilling snowflakes over a bare black tree."
+  ],
+  "春": [
+    "[landscape] A snowy orchard valley thaws: white patches shrink, the stream breaks free and runs, grass turns green, then every bare branch bursts into pink blossom and two swallows return.",
+    "[real object] A close bare cherry twig with a last rim of snow; the snow drips away, fat buds swell, split, and open into pale pink flowers as a bee arrives.",
+    "[cinematic] A city avenue in soft morning light; a man takes off his heavy coat and drapes it over his arm as blossom petals drift down from trees just opening.",
+    "[graphic] A four-part coloured wheel rotates from icy blue to fresh pink and stops; green shoots punch up from the bottom edge, curl open, and round blossoms pop across the frame."
+  ],
+  "隣": [
+    "[characters] A long row of identical house doors; a woman steps out of one, takes two steps sideways, knocks on the very closest door, and hands a covered dish to the man who opens it.",
+    "[landscape] A street of spaced houses at night, one window lit amber; then the house touching its side lights up too, the pair glowing together while all farther houses stay dark.",
+    "[graphic] A row of grey squares; one turns deep red. A pulse of light hops outward and only the two squares touching its sides turn orange, pressing snugly against it.",
+    "[characters] On a long park bench with many empty places, a man sits reading; a shiba dog trots along, ignores all the space, and settles pressed right against his side."
+  ],
+  "明るい": [
+    "[real object] Two identical rooms in cutaway side by side: one dim and murky with a weak bulb, the other flooded by a brilliant lamp, every book, cup and floorboard vivid and crisp.",
+    "[cinematic] The same street corner twice, side by side: left, murky shadow where a cyclist is barely visible; right, blazing with lamps, the cyclist, bricks and puddles all perfectly clear.",
+    "[hands] Hands draw back heavy curtains from one of two matching windows; sunlight pours across that half of the table, making fruit and glass gleam while the other half stays gloomy.",
+    "[graphic] Two equal discs on black: the left a faint dull ember, the right swelling into a dazzling white-yellow blaze whose rays sweep outward and wash its whole half of the frame pale."
+  ],
+  "財布": [
+    "[real object] A huge worn brown leather billfold lies centre, unsnaps and unfolds: banknotes fan up from the long pocket, cards sit in slots, coins clink into a zip pouch, then it folds shut.",
+    "[hands] At a shop counter, hands pull a folded leather holder from a back pocket, open it, slide out a banknote, drop returned coins inside, snap it closed and hold it up.",
+    "[surreal] A giant leather fold opens like a clam on a table; coins roll in by themselves, notes slide into its slot, cards file into sleeves, and it snaps contentedly shut.",
+    "[cinematic] Rainy night pavement under a streetlamp: a dropped black leather bifold lies half open, banknote edges and cards showing, until a man's hand reaches down and picks it up."
+  ],
+  "暇": [
+    "[characters] In an office with a clock spinning from work hours to evening, a man closes his laptop, then lies back in a hammock, nothing to do, idly spinning his hat while the hands crawl.",
+    "[surreal] A wall calendar-like grid of dark filled blocks; one large block falls empty, and a woman climbs into that gap, stretches out, and lazily floats paper boats beside a slow clock.",
+    "[real object] A desk clock ticks large beside a cleared desk: shut laptop, empty tray, and a man's hands slowly stacking coins into a tower, knocking it over, and starting again.",
+    "[characters] A woman on a sofa, chores all done, folded laundry beside her; she balances a pencil on her lip, glances at the slow clock, and twirls a strand of hair."
+  ],
+  "辛い": [
+    "[surreal] Two identical bowls of noodles side by side: one pale and quiet; into the other drop red chillies, the broth turns crimson and small flames dance on its surface.",
+    "[characters] A man eats a spoonful from a plain bowl, calm; then one from a red bowl heaped with chillies, turns scarlet, fans his open mouth and gulps water, steam shooting from his ears.",
+    "[hands] Hands serve two matching plates of curry, then grind a heap of dried red chillies over one only; that sauce darkens to fiery red and shimmers with heat.",
+    "[real object] A huge glossy red chilli lies beside a green cucumber; a knife slices both, and from the red one seeds spill and flames curl up while the cucumber stays cool."
+  ],
+  "弱い": [
+    "[characters] Two men each lift the same small crate: one swings it overhead easily; the other, thin and stooped, trembles, barely raises it a finger's width, and sags back down.",
+    "[real object] Two matching wooden shelves get the same single book: the thick one holds steady, the thin spindly one bows, creaks, wobbles and folds under it.",
+    "[graphic] Two vertical bars face the same soft puff of air: the thick solid one does not move, the hair-thin one bends double, quivers and stays drooping.",
+    "[landscape] A sturdy oak and a spindly sapling in the same mild breeze: the oak barely stirs, while the sapling flops flat to the ground and cannot straighten again."
+  ]
+}
