@@ -1,0 +1,17 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high): pi --provider basalt --model Qwen4-35B-A3B --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.7 min
+
+Done. Both commits are in (not pushed).
+
+**What I built** — `src/effects/pieces/objects/letters.js`, one mesh, 1 draw call, 204 tris:
+- five cream slabs (0.148 × 0.101 u, 0.0076 u thick, 0.0025 u gaps) laid flat, stack 0.053 u tall;
+- thin grey line along each sheet's edge on the front **and** back faces (the tell's five lines);
+- the four lower sheets 0.008 u smaller, so the top sheet's edge steps out over them;
+- the top sheet turned 8° about y;
+- a red band 0.012 u wide at x 0: a strip along the top face plus the same strip down the front and back edges, standing 0.0025 u off the paper.
+
+**Last check**: `VERIFY COMPLETE: geometry passed` — length 0.161u / height 0.053u / depth 0.121u against 0.159 / 0.048 / 0.111, bottom on y = 0, centred, 1 mesh, 3 colours showing (paper 79%, grey 13%, red 7%).
+
+**Two real defects found and fixed** (measured): the first build was 3.7× too tall (0.209u) because the y positions never went through `L()` — after scaling, 0.053u; and the band started at x +0.035u reading as a small red square (2.5% of pixels) — moved to x 0 as a top + front + back ribbon, 7.4%. I also tried a closed loop under the sheets (8.7% red) and dropped it: from the side it drew a rectangle *around* the stack rather than a band on it.
+
+Report: `plans/qwen/done/200b-busy-build-obj-letters.md`. Nobody can check headset behaviour from here — the watcher's blind questions are the real test.
