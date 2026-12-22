@@ -1,0 +1,12 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "flat blue H-shaped frame with a small white sign")
+  seen: two tall thick rectangular dark-blue vertical pillars, left and right
+  seen: upper horizontal rectangular dark-blue crossbar joining the pillar tops
+  seen: lower horizontal rectangular dark-blue crossbar joining the pillars near the bottom
+  seen: small flat dark-blue square caps on top of each pillar, slightly wider than the pillars
+  seen: small rectangular white/cream plaque hanging from the upper crossbar, left of centre, with three dark horizontal stripes on its front
+  seen: bright orange background with lighter radial sunburst rays and a large pale-orange circle behind the object
+  seen: thin dark strip along the bottom of the image
+  odd: object is essentially flat and thin - from the side it looks like a single vertical line
+  odd: white plaque is off-centre and has no visible support
+  odd: frame appears to float with no base or ground connection in front of a sunset-like background
+  FAIL looks like something else: sign board is off-centre to the left and hanging from the top rail, instead of centred on the top rail

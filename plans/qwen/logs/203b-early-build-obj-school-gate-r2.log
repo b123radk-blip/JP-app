@@ -1,0 +1,8 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 0.6 min
+
+Fixed and committed (not pushed): `8024ab9d`
+
+- **Change** (only `src/effects/pieces/objects/school-gate.js`): sign centre moved from `0.81·H` to `railY` (`0.87·H`), so the light board now straddles the top rail, centred on it both horizontally and vertically — instead of hanging below it with its top flush to the rail. The 3 dark front bars follow automatically via `signY`.
+- **Verify**: `node scripts/object-verify.mjs` — all geometry checks PASS (1.025 × 0.9 × 0.094u, 1 draw call, 3 colours, second 9.4%). Re-opened `.cache/object/school-gate/views.png`: card, three-quarter, back and top views all show the sign mounted on the rail; side view unchanged (thin flat-gate profile, as expected).
+- **Report** updated in `plans/qwen/done/203b-early-build-obj-school-gate.md`.
