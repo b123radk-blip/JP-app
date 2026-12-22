@@ -1,0 +1,4 @@
+## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as a parcel: answered "a cardboard parcel tied with ribbon" all 2 times, choices shuffled (plans/qwen/objects/out/light-parcel-r1-view1/probe-1.png)
+  PASS ribbon cross shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/light-parcel-r1-view1/probe-2.png)
