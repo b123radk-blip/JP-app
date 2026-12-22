@@ -1,0 +1,12 @@
+[
+  { "name": "hood", "library": false, "role": "the blank hood the man pulls back off his head to reveal his face: the whole meaning rests on it hiding the face, then leaving it",
+    "what": "a tall baggy hood seen from the side: a straight cylinder skirt hanging down over the whole head and neck, a round dome top, the rim at the bottom (+y is up, front toward +z), no face hole, no peak, no strings",
+    "real": [0.5, 0.45, 0.54], "size": [0.5, 0.45, 0.54], "budget": 3, "yaw": 0, "opts": null,
+    "scaleWhy": "built at hu = 0.9 * u so the skirt hangs from the crown to the neck and hides the whole face; a short hood sat on the crown and read as a hat, so the skirt is 0.38 * hu tall with the rim seated at the neck by a.wear (r 0.25)",
+    "tell": "a tall blank teal hood hanging down over the head with a round dome and a dark rim band, no face hole",
+    "mustHave": ["a straight cylinder skirt of deep teal cloth, 0.5u across and 0.38 * hu tall, hanging from the dome to the rim at the neck", "a round deep teal dome on top of the skirt, 0.12 * hu tall", "a thin dark band 0.02 * hu tall ringing the bottom rim, slightly wider than the skirt", "a blank front: the skirt is one unbroken surface, with no face opening and no peak"],
+    "details": ["the dark band is a touch wider than the skirt", "the skirt is z-scaled 1.08 so it clears the face front-to-back"],
+    "probes": [
+      { "goal": "reads as a hood", "probe": "What is this object?", "choices": ["a hood", "a straw hat", "a metal helmet", "a paper bag", "a towel"], "answer": "a hood" },
+      { "goal": "no front hole", "probe": "Does this object have a hole in its front that anything could show through?", "choices": ["yes", "no"], "answer": "no", "kind": "tell" } ] }
+]

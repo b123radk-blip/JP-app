@@ -289,3 +289,4 @@ ERROR: the comparison gave no valid completed JSON (exit 0)
 | 2026-12-22 06:16 | 205-plan-everyone | glimmer-basalt | PLANNED, build 205b-everyone-build queued | - | 2 | 34.1 | 0 |
 | 2026-12-22 06:21 | 202-plan-difficult | glimmer-basalt | NEEDS OPUS | - | 2 | 40.0 | 0 |
 | 2026-12-22 06:22 | 205b-everyone-build-obj-place-ring | glimmer-basalt-mix | NOT DONE | - | 3 | 6.2 | 0 |
+| 2026-12-22 06:23 | 206-plan-face | glimmer-basalt | PLANNED | - | 2 | 41.3 | 0 |

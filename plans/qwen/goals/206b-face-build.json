@@ -1,0 +1,19 @@
+[
+ {"goal":"the hood fits his head at first","fits":"hood","on":"guy","min":90,"out":0.02,"off":0.03,"t":[0.45,0.9]},
+ {"goal":"the hood fits his head again at the end","fits":"hood","on":"guy","min":90,"out":0.02,"off":0.03,"t":[7.65,8]},
+ {"goal":"the hood hangs down over his head at first","point":"hood","near":"guy head (middle)","within":0.1,"t":[0,0.9]},
+ {"goal":"he pulls the hood back off his head","moves":"hood","dir":"left","min":0.08,"t":[1,2.4]},
+ {"goal":"the hood stays bunched at his neck during the payoff","still":"hood","max":0.04,"t":[4.6,6.4]},
+ {"goal":"his eyes show front-on at the payoff","sees":"guy eyes","min":60,"t":[4.8,6.4]},
+ {"goal":"the hood shows big","big":"hood","min":8,"t":[0,1]},
+ {"goal":"the learner sees the hood","sees":"hood","min":60,"t":[0,1]},
+ {"goal":"his right hand is on the hood while he pulls it back","touches":"hood","by":"guy right hand","within":0.02,"t":[1.4,1.6]},
+ {"goal":"his left hand is on the hood while he pulls it back","touches":"hood","by":"guy left hand","within":0.02,"t":[1.4,1.6]},
+ {"goal":"nothing passes through the man","clear":"guy"},
+ {"goal":"the learner sees the man (the tall hood hides his head on purpose)","visible":"guy","min":30},
+ {"goal":"the learner sees the kanji","visible":"kanji","min":95},
+ {"goal":"he turns to face the learner","turns":"guy","min":60,"t":[3.4,4.6]},
+ {"goal":"the hood comes back onto his head","moves":"hood","dir":"toward","min":0.08,"t":[7.2,7.6]},
+ {"goal":"what is on his head at the start","probe":"What is on his head at the start?","choices":["a hood","a straw hat","a helmet","a towel","a cap with a long peak"],"answer":"a hood","t":0.5,"blockout":true},
+ {"goal":"what changes from picture 1 to picture 3","probe":"What changes from picture 1 to picture 3?","choices":["his face comes out from under a hood and he turns to face you","he puts a second hood on","he sits down on the floor","his hair changes colour","a bird lands on his head"],"answer":"his face comes out from under a hood and he turns to face you","t":[1.5,3.2,5],"blockout":true}
+]

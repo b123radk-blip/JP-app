@@ -1,0 +1,30 @@
+[
+ {
+  "goal": "reads as a hood",
+  "probe": "What is this object?",
+  "choices": [
+   "a hood",
+   "a straw hat",
+   "a metal helmet",
+   "a paper bag",
+   "a towel"
+  ],
+  "answer": "a hood",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "no front hole",
+  "probe": "Does this object have a hole in its front that anything could show through?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "no",
+  "kind": "tell",
+  "t": 0.85
+ }
+]

@@ -1,0 +1,18 @@
+model glimmer-basalt (Muse Glimmer 1.5 Unbound (Basalt), first round high thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 12.5 min
+
+Done. Idea 3 (hood reveal) planned, checked, and committed — not pushed.
+
+**Files** (`plans/qwen/qplans/206-face/`):
+- `plan.md` — settled Ideas kept; beats over an 8 s loop: hood worn (0–1.0) → both hands pull it over the top (1.0–2.4) → head-shake with hands still on it (2.6–3.4) → turn front-on (3.4–4.6) → payoff: bare face, nod + hearts (4.6–6.4) → re-hood reset (6.8–7.6). Hood built from `guy.headR(0.18)` via `wear`, grips on the rim only.
+- `goals.json` — 24 goals: fits ×2, moves/still/turns, touches ×2, sees eyes, big/sees hood, clear, visible, kanji, 2 probes (`blockout: true`).
+- `layout.json` — blockout with the real `guy` model, keyed hood, 14 chained hand reaches.
+- `objects.json` — new object `hood` (blank teal dome + skirt, no face hole; picture-book-head scaleWhy).
+- `plans/qwen/done/206-plan-face.md` — report.
+
+**Checks:**
+- `plan-lint`: **0 errors**, 1 warning answered in Lint notes (look target is a learner-side coordinate; `looks` goals need a named track).
+- `plan-check`: **23 of 23 PASS** (2 probes BUILD, asked once built), **no TOO FAR reach, no snaps**. Final tweak via `nudge` (hood −0.042x/+0.042y), numbers copied into plan.md.
+- Only leftover whole-loop note: man 77% visible while the hood covers his head — intentional, passes the min-70 goal.
+
+Flagged in the report for the builder: the bunched hood must keep pitch −40° at z −0.40 or the head tips into it, and the re-hood reset is the one moment that could read as a second story.
