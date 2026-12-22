@@ -195,7 +195,7 @@ All checks: 26 of 26 PASS (with motion, seat and code checks)
   PASS the learner sees the kanji: 17 moments, e.g. t+0: 100% visible (needs ≥ 95)
   PASS nothing passes through the girl: 17 moments, e.g. t+0: nothing passes into it
   PASS the weight rests on the ground at rest (t+0 to t+1): 3 moments, e.g. t+0: iron-weight (dark brown/black #4d4d4d/#0d0d0d): touches the ground line (bottom of the kanji)
-  PASS the weight rests on the ground again (t+4.5 to t+5.2): 2 moments, e.g. t+0: iron-weight (dark brown/black #4d4d4d/#0d0d4d): touches the ground line (bottom of the kanji)
+  PASS the weight rests on the ground again (t+4.5 to t+5.2): 2 moments, e.g. t+4.5: iron-weight (dark brown/black #4d4d4d/#0d0d0d): touches the ground line (bottom of the kanji)
   PASS the parcel rests on the ground at rest (t+0 to t+4.2): 9 moments, e.g. t+0: light-parcel (white/skin #fdf3c9/#e8d28a): touches the ground line (bottom of the kanji)
   PASS the parcel rests on the ground again (t+7.6 to t+8): 1 moments, e.g. t+7.8: light-parcel (white/skin #fdf3c9/#e8d28a): touches the ground line (bottom of the kanji)
 ```
