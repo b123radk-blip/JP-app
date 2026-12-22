@@ -28,7 +28,7 @@ ${END} {"guesses": ["...", "...", "...", "..."], "why": "<what you see that says
 export const samePrompt = (meaning, guesses) => `Use no tool. A flash card teaches the word "${meaning}". Someone guessed:
 ${guesses.map((g, i) => `${i + 1}. ${g}`).join('\n')}
 
-Which guesses would a teacher accept as the same meaning? Other wordings of it count ("freezing", "chilly" for "cold"; "a couch" for "sofa"). A cause, a part, a place or a neighbouring idea does not ("snow" or "winter" for "cold"; "a glass" for "to drink").
+Which guesses would a teacher accept as the same meaning? Other wordings of it count ("freezing", "chilly" for "cold"; "a couch" for "sofa"). A cause, a part, a place or a neighbouring idea does not ("snow" or "winter" for "cold"; "fast" for "early": one is about speed, the other about time; "a glass" for "to drink").
 ${END} {"same": [<the numbers that count, or nothing>]}
 `;
 // the real meaning among the model's own wrong guesses; the second time in the opposite order
