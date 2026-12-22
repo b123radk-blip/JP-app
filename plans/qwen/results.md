@@ -323,3 +323,4 @@ ERROR: the comparison gave no valid completed JSON (exit 0)
 | 2026-12-22 08:48 | 219-plan-snow | glimmer-basalt | PLANNED, build 219b-snow-build queued | - | 1 | 40.9 | 0 |
 | 2026-12-22 08:50 | 219b-snow-build-obj-broom | glimmer-basalt-mix | OBJECT DONE | - | 1 | 1.7 | 0 |
 | 2026-12-22 08:51 | 220-plan-everyone | glimmer-basalt | PLANNED | - | 2 | 44.4 | 0 |
+| 2026-12-22 09:13 | 220b-everyone-build | glimmer-basalt-mix | NOT DONE | 39/40 | 4 | 21.5 | 0 |
