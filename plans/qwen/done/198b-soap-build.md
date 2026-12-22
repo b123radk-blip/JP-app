@@ -108,3 +108,53 @@ the `visible` goal is min 78 for exactly this reason (picture-book-sized bar acr
 relaxed" section).
 
 **Where I left the plan:** the flinch-path graze above — everything else passes.
+
+## Round 3
+
+**What I changed** (reviewer F1, exactly as instructed): `src/effects/vignettes/q-soap.js`, two lines.
+
+1. New waypoint `const FC = [0.37, 0.5, 0.04];` — in front of the bar, its z well under the soap's front face
+   (0.125), so the fist's skin stays clear of the bar's top-left corner on the way up.
+2. The flinch's `up` beat split in two, and the `to()` chain routed through FC:
+   `timeline(v, { ... up1: [5.5, 0.25], up2: [5.75, 0.15], ... })` and
+   `to(FC, T.up1); to(FLINCH, T.up2);` instead of `to(FLINCH, T.up);`.
+   Arrival is still 5.9 (5.75 + 0.15) and the head lift is unchanged: `who.turn('Head', -0.19 * inOut(v, 5.5, 0.4, 5.9, 0.4))`.
+
+Measured: the right hand passes [0.41, 0.41, 0.04] at t+5.6, [0.37, 0.5, 0.04] at t+5.75 (the waypoint) and
+[0.37, 0.53, 0.06] at t+5.8, staying 0.09u from the soap mesh — **no PASSES INTO at t+5.6, 5.65, 5.7, 5.75 or 5.8**
+(verified with `inspect --times 5.6,5.65,5.7,5.75,5.8`; the 14-point FistR graze of round 2 is gone). The flinch still
+reads: `she flinches when the bubble pops (t+5.6 to t+6)` measures 0.2u of hand travel, 0.18u of it up (goal ≥ 0.1).
+
+**Checks after the change**
+
+- `node --check src/effects/vignettes/q-soap.js`: no output (OK).
+- `npm test`: `105 pass / 0 fail`, `content check ok: 855 cards`, `recipe check ok`, `0 pair(s) at or above 0.72`.
+- `node scripts/check-piece-costs.mjs vignette "^q-soap$"`: `757 recipes, 0 cost mismatches`.
+- `node scripts/motion.mjs w1382590 --goals plans/qwen/goals/198b-soap-build.json`: Snaps `none`, `Motion goals: 11 of 11 PASS`.
+- `check_goals` (loop 8): `All checks: 21 of 21 PASS`, `Code check: 0 errors, 0 warnings`.
+- `node scripts/orbit.mjs w1382590 --loop 8 --out plans/qwen/renders/198b-soap-build.jpg`: rendered, committed.
+- `node scripts/inspect.mjs w1382590 --loop 8 --goals ... --times 0.5,1.8,3,4.4,5.2,5.6,5.7,5.9,6.5,7.5 --out plans/qwen/renders/198b-soap-build`: full run with pictures, Goals lines below.
+
+**Goals lines of my last inspect run** (`plans/qwen/renders/198b-soap-build/report.txt`):
+
+```
+## Goals: 7 of 7 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the learner sees the girl: 25 moments, minimum at t+4.4: 79% visible (needs ≥ 78)
+  PASS the learner sees the kanji: 25 moments, minimum at t+0: 100% visible (needs ≥ 95)
+  PASS the soap shows big (t+4 to t+6.2): 13 moments, minimum at t+4.4: shows 8.73% as big as the kanji (needs ≥ 8) [79/905 pixels]
+  PASS the foam sits on top of the soap (t+4.4 to t+6.2): 12 moments, e.g. t+4.4: at [-0.05, 0.13, 0.04] from soap
+  PASS the foam mound shows big (t+4.4 to t+6.2): 12 moments, minimum at t+4.4: shows 3.98% as big as the kanji (needs ≥ 3) [36/905 pixels]
+  PASS the bubble climbs above the bar (t+5 to t+5.5): 5 moments, e.g. t+5: at [-0.12, 0.23, 0.12] from soap
+  PASS nothing passes through the girl: 25 moments, e.g. t+0: nothing passes into it
+
+## The whole loop, every 0.5 s from t+0 to t+7.5 (numbers only; the T ids differ from moment to moment)
+
+  - t+4 to t+5.5, t+6.2 to t+6.5, t+7.5 (worst at t+4.4): model gal2: 79% visible (18% behind the soap, 3% behind the foam); shows 28% as big as the kanji
+```
+
+`POSSIBLE FAULTS` in that run is only the girl's visible share (79-84% by moment, the `visible` goal is min 78 for the
+reason the plan documents: a picture-book-sized bar held across her front; her head and both hands always show).
+No `PASSES INTO` at any of the ten measured moments.
+
+**Where I left the plan:** nowhere — every goal PASSes and the only whole-loop fault is the documented 79% visible share.
