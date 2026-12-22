@@ -1,0 +1,4 @@
+## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as a school bag: answered "a school bag" all 2 times, choices shuffled (plans/qwen/objects/out/school-bag-r2-view1/probe-1.png)
+  PASS flap shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/school-bag-r2-view1/probe-2.png)
