@@ -1,0 +1,11 @@
+model glimmer-basalt (Muse Glimmer 1.5 Unbound (Basalt), first round high thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.4 min
+
+Done and committed (not pushed). Plan for 雪 (w1386500) in `plans/qwen/qplans/214-snow/`:
+
+- **plan.md** — kept the winning idea 2 staging exactly (shiba trots 0.25 → 0.95 through falling flakes, dusted on back/head/tail, shakes ±12° at 3.6–5.0, trots back, dusted again), with full beat timing, kit code notes, and naming.
+- **layout.json** — made exact: Idle at loop open, head/tail patch keys re-derived from the dog's x (rough layout had the tail patch 1u away at t+7.2), head patch on top of the head and tail patch on the tail tip instead of sunk in ears/body.
+- **goals.json** — 15 checkable goals from the measured layout (visibility, big, ring `sees`, trot/still, plus 2 probe questions for the build). The `turns` shake goal was dropped — an unwrapped turn cancels a back-and-forth roll; the three ring `sees` goals prove the shake instead.
+- **objects.json** — new `snow-ring` object for the shake rings (layout keeps the 12-sphere `make` groups so no placeholder box occludes the dog).
+
+Checks: `plan_lint` 0 errors (2 answered `big` warnings); `plan_check` **15 of 15 PASS**, no TOO FAR reach, no snaps. Remaining faults are only skin points inside the snow patches resting on fur — documented in plan.md as expected. Report in `plans/qwen/done/214-plan-snow.md`.

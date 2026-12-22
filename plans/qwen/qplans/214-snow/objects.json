@@ -1,0 +1,54 @@
+[
+ {
+  "name": "snow-ring",
+  "library": false,
+  "setting": true,
+  "role": "the ring of white snowballs flung off the shiba when it shakes (three sizes: small, mid, large)",
+  "what": "a flat ring of twelve white balls evenly spaced on a circle, seen from the front, length along x and height along y, with a clear gap in the middle",
+  "real": [
+   1.66,
+   1.66,
+   0.11
+  ],
+  "size": [
+   0.88,
+   0.88,
+   0.06
+  ],
+  "budget": 1,
+  "yaw": 0,
+  "tell": "a circle of white balls with an empty gap in the middle",
+  "mustHave": [
+   "twelve white balls, each 0.03 of the ring diameter, spaced evenly round a circle",
+   "a ring-shaped empty gap in the middle, 0.6 of the diameter across",
+   "a flat ring plane: all twelve balls on one plane, 0.03 thick in depth"
+  ],
+  "details": [
+   "each ball is round and plain white, with no pattern or face"
+  ],
+  "probes": [
+   {
+    "goal": "reads as a ring of balls",
+    "probe": "What is this object?",
+    "choices": [
+     "a ring of white balls",
+     "a single snowball",
+     "a white plate",
+     "a wheel",
+     "a flower"
+    ],
+    "answer": "a ring of white balls"
+   },
+   {
+    "goal": "gap in the middle shows",
+    "probe": "Is there an empty gap in the middle of the balls?",
+    "choices": [
+     "yes",
+     "no"
+    ],
+    "answer": "yes",
+    "kind": "tell"
+   }
+  ]
+ }
+]

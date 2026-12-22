@@ -1,0 +1,119 @@
+[
+ {
+  "goal": "the shiba shows",
+  "visible": "shiba",
+  "min": 85
+ },
+ {
+  "goal": "the kanji stays clear",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "the shiba is the biggest thing",
+  "big": "shiba",
+  "min": 15
+ },
+ {
+  "goal": "snow sits on its back while it waits",
+  "big": "snowBack",
+  "min": 3,
+  "t": [
+   2,
+   3.4
+  ]
+ },
+ {
+  "goal": "snow sits on its head while it waits",
+  "big": "snowHead",
+  "min": 2,
+  "t": [
+   2,
+   3.4
+  ]
+ },
+ {
+  "goal": "the learner sees the shake ring",
+  "sees": "snowRingSmall",
+  "min": 60,
+  "t": [
+   3.6,
+   4.3
+  ]
+ },
+ {
+  "goal": "it trots right across the field",
+  "moves": "shiba",
+  "dir": "right",
+  "min": 0.5,
+  "t": [
+   0,
+   2
+  ]
+ },
+ {
+  "goal": "it waits still while the snow builds up",
+  "still": "shiba",
+  "max": 0.02,
+  "t": [
+   2.2,
+   3.5
+  ]
+ },
+ {
+  "goal": "it trots back the way it came",
+  "moves": "shiba",
+  "dir": "left",
+  "min": 0.5,
+  "t": [
+   5.8,
+   7.2
+  ]
+ },
+ {
+  "goal": "what is falling around the dog",
+  "probe": "What is falling around the dog?",
+  "choices": [
+   "white snowflakes",
+   "rain drops",
+   "sparks",
+   "leaves"
+  ],
+  "answer": "white snowflakes",
+  "t": 2.5
+ },
+ {
+  "goal": "what the dog does when the white builds up",
+  "probe": "What does the dog do when the white builds up on it?",
+  "choices": [
+   "shakes it off",
+   "sits down",
+   "runs away",
+   "licks it"
+  ],
+  "answer": "shakes it off",
+  "t": [
+   2,
+   4.3,
+   5.5
+  ]
+ },
+ {
+  "goal": "the learner sees the mid shake ring",
+  "sees": "snowRingMid",
+  "min": 60,
+  "t": [
+   3.9,
+   4.6
+  ]
+ },
+ {
+  "goal": "the learner sees the large shake ring",
+  "sees": "snowRingLarge",
+  "min": 60,
+  "t": [
+   4.2,
+   4.9
+  ]
+ }
+]
