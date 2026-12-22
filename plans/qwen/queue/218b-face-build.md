@@ -141,3 +141,10 @@ layout passed plan-check 31 of 31 with no faults and no snaps; the built scene m
 - alone, a fresh model did not recognise the face-nose (it said: looks like something else: first glance is a dark brown ball with a tan patch and two black ovals, not a plain brown bump): what happens in the scene must make clear what it is.
 - "has what a real one doesn't: tan patch" is not right on it yet: don't build the action on that part.
 - "has what a real one doesn't: two black ovals" is not right on it yet: don't build the action on that part.
+
+## Notes from the real objects
+
+The plan was measured with plain boxes. With the real objects in their places these goals miss; move, turn or scale
+things a little so the built scene meets them:
+
+- the nose shows big (t+3 to t+7.65): fails at t+3 to t+7.65 of 36 moments; t+3: shows 7.69% as big as the kanji (needs ≥ 8) [41/533 pixels]; t+3.75: shows 7.13% as big as the kanji (needs ≥ 8) [38/533 pixels]; t+3.7750000000000004: shows 7.32% as big as the kanji (needs ≥ 8) [39/533 pixels]

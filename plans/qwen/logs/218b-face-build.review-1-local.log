@@ -1,0 +1,15 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high)
+
+Check against the rubric, from the numbers:
+
+- Loop/faults: 31 of 31 PASS in my own `review_numbers` run (34/34 including the watcher's 3 probe goals); no measured faults at any moment; code check 0 errors, 0 warnings.
+- Beats: eyeL appears t+1, eyeR t+1.8, blink both t+6.2–6.4, wink eyeR t+6.9–7.1, all disappearing t+7.7 — exactly the plan; motion goals all PASS (eyeL/eyeR 0.37u, nose up 0.42, mouth down 0.73, ears 0.22/0.20).
+- Smoothness: Snaps: none, including the wrap.
+- Sizes/sees: ball min 93.06% (≥15); every feature ≥ its 8% `big` minimum and ≥60% seen from the seat at every window moment (worst: right eye 8.44% at t+3.5; mouth 97% seen at t+3.8, the 3% covered by the nose as planned).
+- Positions: seat middles match the plan's resting places (ball [0.7, 0.55, 0.1] centre = 0.2 bottom, eyes y 0.68 centre = 0.595 bottom, nose bottom 0.45, mouth bottom 0.34, ears bottom 0.44); kanji 100% visible throughout.
+- Plan deviations: only `nose.scale.setScalar(1.15)`, which the plan's own "Notes from the real objects" predicted was needed (7.69% → measured 10.51% min) and which the builder disclosed and verified with `try_value`; all timings/windows are verbatim from the plan.
+- Meaning: all 3 picture questions answered correctly twice with shuffled choices ("a round yellow head", "features appear on a blank ball", "a smiling face with eyes, nose and mouth").
+
+No row fails; the builder's unexplained top-view thin lines are not flagged by any fault/seat/probe number and concern a non-seat orbit angle, not the learner's view.
+
+{"decision": "approve", "summary": "All 31 checks pass independently (34/34 with the watcher's probes), no faults or snaps, every flight, blink and wink on the plan's beats, and the picture questions confirm the blank ball becomes a smiling face. The only deviation, nose scale 1.15, was predicted by the plan's own real-objects note and lifts the nose from 7.69% to 10.51% against its 8% minimum.", "fixes": []}

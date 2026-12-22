@@ -1,0 +1,406 @@
+# Inspection of card w1217730
+
+## Goals: 11 of 11 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+
+  PASS the kanji stays clear: 44 moments, minimum at t+0: 100% visible (needs ≥ 90)
+  PASS the yellow ball shows big (t+0 to t+8): 44 moments, minimum at t+6.15: shows 93.06% as big as the kanji (needs ≥ 15) [496/533 pixels]
+  PASS the left eye shows big (t+1.4 to t+6.15): 25 moments, minimum at t+1.4: shows 9.76% as big as the kanji (needs ≥ 8) [52/533 pixels]
+  PASS the left eye shows big after the blink (t+6.45 to t+7.65): 12 moments, minimum at t+6.45: shows 9.76% as big as the kanji (needs ≥ 8) [52/533 pixels]
+  PASS the right eye shows big (t+2.2 to t+6.15): 22 moments, minimum at t+3.5: shows 8.44% as big as the kanji (needs ≥ 8) [45/533 pixels]
+  PASS the right eye shows big after the blink (t+6.45 to t+6.85): 4 moments, minimum at t+6.45: shows 9.38% as big as the kanji (needs ≥ 8) [50/533 pixels]
+  PASS the right eye shows big after the wink (t+7.15 to t+7.65): 5 moments, minimum at t+7.15: shows 9.38% as big as the kanji (needs ≥ 8) [50/533 pixels]
+  PASS the nose shows big (t+3 to t+7.65): 33 moments, minimum at t+3.6: shows 9.76% as big as the kanji (needs ≥ 8) [52/533 pixels]
+  PASS the mouth shows big (t+3.8 to t+7.65): 29 moments, minimum at t+3.8: shows 13.70% as big as the kanji (needs ≥ 8) [73/533 pixels]
+  PASS the left ear shows big (t+4.6 to t+7.65): 24 moments, minimum at t+4.6: shows 15.95% as big as the kanji (needs ≥ 8) [85/533 pixels]
+  PASS the right ear shows big (t+5.2 to t+7.65): 22 moments, minimum at t+5.2: shows 16.14% as big as the kanji (needs ≥ 8) [86/533 pixels]
+
+## The whole loop, every 0.5 s from t+0 to t+8 (numbers only; the T ids differ from moment to moment)
+
+  no measured faults at any moment
+
+## t+0.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): size 0.7 x 0.7 x 0.69, centre [0.7, 0.55, 0.1], bottom 0.2, top 0.9
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  the ball (1 piece): 100% visible; shows 141% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+1.2 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): size 0.7 x 0.7 x 0.69, centre [0.7, 0.55, 0.1], bottom 0.2, top 0.9
+  T2 mesh face-eye (white #f5f5f5): size 0.17 x 0.17 x 0.04, centre [0.47, 0.7, 0.44], bottom 0.62, top 0.79
+  T3 mesh pupil (black/grey #1a1a22/#8fa8cc): size 0.07 x 0.07 x 0.06, centre [0.47, 0.7, 0.48], bottom 0.67, top 0.74
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): in the air on purpose (an effect: a star, a heart)
+  T2 mesh face-eye (white #f5f5f5): in the air on purpose (an effect: a star, a heart)
+  T3 mesh pupil (black/grey #1a1a22/#8fa8cc): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  the ball (1 piece): 94% visible (6% behind the eyeL); shows 132% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the eyeL (1 piece): 100% visible; shows 9% as big as the kanji; its top turned -12° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+2 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): size 0.7 x 0.7 x 0.69, centre [0.7, 0.55, 0.1], bottom 0.2, top 0.9
+  T2 mesh face-eye (white #f5f5f5): size 0.17 x 0.17 x 0.04, centre [0.52, 0.68, 0.42], bottom 0.6, top 0.76
+  T3 mesh pupil (black/grey #1a1a22/#8fa8cc): size 0.07 x 0.07 x 0.06, centre [0.52, 0.68, 0.45], bottom 0.65, top 0.71
+  T4 mesh face-eye (white #f5f5f5): size 0.17 x 0.17 x 0.04, centre [0.93, 0.7, 0.44], bottom 0.62, top 0.79
+  T5 mesh pupil (black/grey #1a1a22/#8fa8cc): size 0.07 x 0.07 x 0.06, centre [0.93, 0.7, 0.48], bottom 0.67, top 0.74
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): in the air on purpose (an effect: a star, a heart)
+  T2 mesh face-eye (white #f5f5f5): in the air on purpose (an effect: a star, a heart)
+  T3 mesh pupil (black/grey #1a1a22/#8fa8cc): in the air on purpose (an effect: a star, a heart)
+  T4 mesh face-eye (white #f5f5f5): in the air on purpose (an effect: a star, a heart)
+  T5 mesh pupil (black/grey #1a1a22/#8fa8cc): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  the ball (1 piece): 91% visible (7% behind the eyeL, 2% behind the eyeR); shows 128% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the eyeL (1 piece): 100% visible; shows 10% as big as the kanji; its top turned -12° toward you (0 = edge-on, 90 = facing you)
+  the eyeR (1 piece): 100% visible; shows 9% as big as the kanji; its top turned -12° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+2.8 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): size 0.7 x 0.7 x 0.69, centre [0.7, 0.55, 0.1], bottom 0.2, top 0.9
+  T2 mesh face-eye (white #f5f5f5): size 0.17 x 0.17 x 0.04, centre [0.52, 0.68, 0.42], bottom 0.6, top 0.76
+  T3 mesh pupil (black/grey #1a1a22/#8fa8cc): size 0.07 x 0.07 x 0.06, centre [0.52, 0.68, 0.45], bottom 0.65, top 0.71
+  T4 mesh face-eye (white #f5f5f5): size 0.17 x 0.17 x 0.04, centre [0.88, 0.68, 0.42], bottom 0.6, top 0.76
+  T5 mesh pupil (black/grey #1a1a22/#8fa8cc): size 0.07 x 0.07 x 0.06, centre [0.88, 0.68, 0.45], bottom 0.65, top 0.71
+  T6 mesh nose (black/dark brown #0d0603/#3a2418): size 0.18 x 0.16 x 0.12, centre [0.7, 0.48, 0.54], bottom 0.4, top 0.56
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): in the air on purpose (an effect: a star, a heart)
+  T2 mesh face-eye (white #f5f5f5): in the air on purpose (an effect: a star, a heart)
+  T3 mesh pupil (black/grey #1a1a22/#8fa8cc): in the air on purpose (an effect: a star, a heart)
+  T4 mesh face-eye (white #f5f5f5): in the air on purpose (an effect: a star, a heart)
+  T5 mesh pupil (black/grey #1a1a22/#8fa8cc): in the air on purpose (an effect: a star, a heart)
+  T6 mesh nose (black/dark brown #0d0603/#3a2418): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  the ball (1 piece): 81% visible (7% behind the nose, 7% behind the eyeL, 5% behind the eyeR); shows 114% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the eyeL (1 piece): 100% visible; shows 10% as big as the kanji; its top turned -12° toward you (0 = edge-on, 90 = facing you)
+  the eyeR (1 piece): 100% visible; shows 9% as big as the kanji; its top turned -11° toward you (0 = edge-on, 90 = facing you)
+  the nose (1 piece): 100% visible; shows 10% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+3.6 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): size 0.7 x 0.7 x 0.69, centre [0.7, 0.55, 0.1], bottom 0.2, top 0.9
+  T2 mesh face-eye (white #f5f5f5): size 0.17 x 0.17 x 0.04, centre [0.52, 0.68, 0.42], bottom 0.6, top 0.76
+  T3 mesh pupil (black/grey #1a1a22/#8fa8cc): size 0.07 x 0.07 x 0.06, centre [0.52, 0.68, 0.45], bottom 0.65, top 0.71
+  T4 mesh face-eye (white #f5f5f5): size 0.17 x 0.17 x 0.04, centre [0.88, 0.68, 0.42], bottom 0.6, top 0.76
+  T5 mesh pupil (black/grey #1a1a22/#8fa8cc): size 0.07 x 0.07 x 0.06, centre [0.88, 0.68, 0.45], bottom 0.65, top 0.71
+  T6 mesh nose (black/dark brown #0d0603/#3a2418): size 0.18 x 0.16 x 0.12, centre [0.7, 0.53, 0.51], bottom 0.45, top 0.61
+  T7 mesh mouth (brown/red #7a1010/#b02020): size 0.32 x 0.16 x 0.1, centre [0.7, 0.51, 0.48], bottom 0.43, top 0.59
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): in the air on purpose (an effect: a star, a heart)
+  T2 mesh face-eye (white #f5f5f5): in the air on purpose (an effect: a star, a heart)
+  T3 mesh pupil (black/grey #1a1a22/#8fa8cc): in the air on purpose (an effect: a star, a heart)
+  T4 mesh face-eye (white #f5f5f5): in the air on purpose (an effect: a star, a heart)
+  T5 mesh pupil (black/grey #1a1a22/#8fa8cc): in the air on purpose (an effect: a star, a heart)
+  T6 mesh nose (black/dark brown #0d0603/#3a2418): in the air on purpose (an effect: a star, a heart)
+  T7 mesh mouth (brown/red #7a1010/#b02020): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  the mouth (1 piece): 60% visible (40% behind the nose); shows 9% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the ball (1 piece): 75% visible (7% behind the nose, 7% behind the eyeL, 7% behind the mouth, 4% behind the eyeR); shows 106% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the eyeL (1 piece): 100% visible; shows 10% as big as the kanji; its top turned -12° toward you (0 = edge-on, 90 = facing you)
+  the eyeR (1 piece): 96% visible (4% behind the mouth); shows 9% as big as the kanji; its top turned -11° toward you (0 = edge-on, 90 = facing you)
+  the nose (1 piece): 93% visible (7% behind the mouth); shows 10% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+4.4 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): size 0.7 x 0.7 x 0.69, centre [0.7, 0.55, 0.1], bottom 0.2, top 0.9
+  T2 mesh face-eye (white #f5f5f5): size 0.17 x 0.17 x 0.04, centre [0.52, 0.68, 0.42], bottom 0.6, top 0.76
+  T3 mesh pupil (black/grey #1a1a22/#8fa8cc): size 0.07 x 0.07 x 0.06, centre [0.52, 0.68, 0.45], bottom 0.65, top 0.71
+  T4 mesh face-eye (white #f5f5f5): size 0.17 x 0.17 x 0.04, centre [0.88, 0.68, 0.42], bottom 0.6, top 0.76
+  T5 mesh pupil (black/grey #1a1a22/#8fa8cc): size 0.07 x 0.07 x 0.06, centre [0.88, 0.68, 0.45], bottom 0.65, top 0.71
+  T6 mesh nose (black/dark brown #0d0603/#3a2418): size 0.18 x 0.16 x 0.12, centre [0.7, 0.53, 0.51], bottom 0.45, top 0.61
+  T7 mesh mouth (brown/red #7a1010/#b02020): size 0.32 x 0.16 x 0.1, centre [0.7, 0.42, 0.46], bottom 0.34, top 0.5
+  T8 mesh earL (black/dark brown #2b1c12/#4a3320): size 0.2 x 0.25 x 0.1, centre [0.27, 0.57, 0.34], bottom 0.44, top 0.69
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): in the air on purpose (an effect: a star, a heart)
+  T2 mesh face-eye (white #f5f5f5): in the air on purpose (an effect: a star, a heart)
+  T3 mesh pupil (black/grey #1a1a22/#8fa8cc): in the air on purpose (an effect: a star, a heart)
+  T4 mesh face-eye (white #f5f5f5): in the air on purpose (an effect: a star, a heart)
+  T5 mesh pupil (black/grey #1a1a22/#8fa8cc): in the air on purpose (an effect: a star, a heart)
+  T6 mesh nose (black/dark brown #0d0603/#3a2418): in the air on purpose (an effect: a star, a heart)
+  T7 mesh mouth (brown/red #7a1010/#b02020): in the air on purpose (an effect: a star, a heart)
+  T8 mesh earL (black/dark brown #2b1c12/#4a3320): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  the mouth (1 piece): 97% visible (3% behind the nose); shows 14% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the ball (1 piece): 69% visible (10% behind the mouth, 7% behind the nose, 7% behind the eyeL, 5% behind the eyeR, 2% behind the earL); shows 97% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the eyeL (1 piece): 100% visible; shows 10% as big as the kanji; its top turned -12° toward you (0 = edge-on, 90 = facing you)
+  the eyeR (1 piece): 100% visible; shows 9% as big as the kanji; its top turned -11° toward you (0 = edge-on, 90 = facing you)
+  the nose (1 piece): 100% visible; shows 11% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the earL (1 piece): 100% visible; shows 17% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): size 0.7 x 0.7 x 0.69, centre [0.7, 0.55, 0.1], bottom 0.2, top 0.9
+  T2 mesh face-eye (white #f5f5f5): size 0.17 x 0.17 x 0.04, centre [0.52, 0.68, 0.42], bottom 0.6, top 0.76
+  T3 mesh pupil (black/grey #1a1a22/#8fa8cc): size 0.07 x 0.07 x 0.06, centre [0.52, 0.68, 0.45], bottom 0.65, top 0.71
+  T4 mesh face-eye (white #f5f5f5): size 0.17 x 0.17 x 0.04, centre [0.88, 0.68, 0.42], bottom 0.6, top 0.76
+  T5 mesh pupil (black/grey #1a1a22/#8fa8cc): size 0.07 x 0.07 x 0.06, centre [0.88, 0.68, 0.45], bottom 0.65, top 0.71
+  T6 mesh nose (black/dark brown #0d0603/#3a2418): size 0.18 x 0.16 x 0.12, centre [0.7, 0.53, 0.51], bottom 0.45, top 0.61
+  T7 mesh mouth (brown/red #7a1010/#b02020): size 0.32 x 0.16 x 0.1, centre [0.7, 0.42, 0.46], bottom 0.34, top 0.5
+  T8 mesh earL (black/dark brown #2b1c12/#4a3320): size 0.2 x 0.25 x 0.1, centre [0.3, 0.57, 0.31], bottom 0.44, top 0.69
+  T9 mesh earR (black/dark brown #2b1c12/#4a3320): size 0.2 x 0.25 x 0.1, centre [1.17, 0.57, 0.36], bottom 0.44, top 0.69
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): in the air on purpose (an effect: a star, a heart)
+  T2 mesh face-eye (white #f5f5f5): in the air on purpose (an effect: a star, a heart)
+  T3 mesh pupil (black/grey #1a1a22/#8fa8cc): in the air on purpose (an effect: a star, a heart)
+  T4 mesh face-eye (white #f5f5f5): in the air on purpose (an effect: a star, a heart)
+  T5 mesh pupil (black/grey #1a1a22/#8fa8cc): in the air on purpose (an effect: a star, a heart)
+  T6 mesh nose (black/dark brown #0d0603/#3a2418): in the air on purpose (an effect: a star, a heart)
+  T7 mesh mouth (brown/red #7a1010/#b02020): in the air on purpose (an effect: a star, a heart)
+  T8 mesh earL (black/dark brown #2b1c12/#4a3320): in the air on purpose (an effect: a star, a heart)
+  T9 mesh earR (black/dark brown #2b1c12/#4a3320): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  the mouth (1 piece): 97% visible (3% behind the nose); shows 14% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the ball (1 piece): 68% visible (10% behind the mouth, 7% behind the nose, 7% behind the eyeL, 5% behind the eyeR, 3% behind the earL); shows 96% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the eyeL (1 piece): 100% visible; shows 10% as big as the kanji; its top turned -12° toward you (0 = edge-on, 90 = facing you)
+  the eyeR (1 piece): 100% visible; shows 9% as big as the kanji; its top turned -11° toward you (0 = edge-on, 90 = facing you)
+  the nose (1 piece): 100% visible; shows 11% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the earL (1 piece): 100% visible; shows 16% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the earR (1 piece): 100% visible; shows 17% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+6.1 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): size 0.7 x 0.7 x 0.69, centre [0.7, 0.55, 0.1], bottom 0.2, top 0.9
+  T2 mesh face-eye (white #f5f5f5): size 0.17 x 0.17 x 0.04, centre [0.52, 0.68, 0.42], bottom 0.6, top 0.76
+  T3 mesh pupil (black/grey #1a1a22/#8fa8cc): size 0.07 x 0.07 x 0.06, centre [0.52, 0.68, 0.45], bottom 0.65, top 0.71
+  T4 mesh face-eye (white #f5f5f5): size 0.17 x 0.17 x 0.04, centre [0.88, 0.68, 0.42], bottom 0.6, top 0.76
+  T5 mesh pupil (black/grey #1a1a22/#8fa8cc): size 0.07 x 0.07 x 0.06, centre [0.88, 0.68, 0.45], bottom 0.65, top 0.71
+  T6 mesh nose (black/dark brown #0d0603/#3a2418): size 0.18 x 0.16 x 0.12, centre [0.7, 0.53, 0.51], bottom 0.45, top 0.61
+  T7 mesh mouth (brown/red #7a1010/#b02020): size 0.34 x 0.16 x 0.1, centre [0.7, 0.42, 0.46], bottom 0.34, top 0.5
+  T8 mesh earL (black/dark brown #2b1c12/#4a3320): size 0.2 x 0.25 x 0.1, centre [0.3, 0.57, 0.31], bottom 0.44, top 0.69
+  T9 mesh earR (black/dark brown #2b1c12/#4a3320): size 0.2 x 0.25 x 0.1, centre [1.14, 0.57, 0.33], bottom 0.44, top 0.69
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): in the air on purpose (an effect: a star, a heart)
+  T2 mesh face-eye (white #f5f5f5): in the air on purpose (an effect: a star, a heart)
+  T3 mesh pupil (black/grey #1a1a22/#8fa8cc): in the air on purpose (an effect: a star, a heart)
+  T4 mesh face-eye (white #f5f5f5): in the air on purpose (an effect: a star, a heart)
+  T5 mesh pupil (black/grey #1a1a22/#8fa8cc): in the air on purpose (an effect: a star, a heart)
+  T6 mesh nose (black/dark brown #0d0603/#3a2418): in the air on purpose (an effect: a star, a heart)
+  T7 mesh mouth (brown/red #7a1010/#b02020): in the air on purpose (an effect: a star, a heart)
+  T8 mesh earL (black/dark brown #2b1c12/#4a3320): in the air on purpose (an effect: a star, a heart)
+  T9 mesh earR (black/dark brown #2b1c12/#4a3320): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  the mouth (1 piece): 98% visible (2% behind the nose); shows 15% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the ball (1 piece): 67% visible (11% behind the mouth, 7% behind the nose, 7% behind the eyeL, 5% behind the eyeR, 3% behind the earL); shows 94% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the eyeL (1 piece): 100% visible; shows 10% as big as the kanji; its top turned -12° toward you (0 = edge-on, 90 = facing you)
+  the eyeR (1 piece): 100% visible; shows 9% as big as the kanji; its top turned -11° toward you (0 = edge-on, 90 = facing you)
+  the nose (1 piece): 100% visible; shows 11% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the earL (1 piece): 100% visible; shows 16% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the earR (1 piece): 100% visible; shows 16% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+6.3 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): size 0.7 x 0.7 x 0.69, centre [0.7, 0.55, 0.1], bottom 0.2, top 0.9
+  T2 mesh nose (black/dark brown #0d0603/#3a2418): size 0.18 x 0.16 x 0.12, centre [0.7, 0.53, 0.51], bottom 0.45, top 0.61
+  T3 mesh mouth (brown/red #7a1010/#b02020): size 0.37 x 0.16 x 0.1, centre [0.7, 0.42, 0.46], bottom 0.34, top 0.5
+  T4 mesh earL (black/dark brown #2b1c12/#4a3320): size 0.2 x 0.25 x 0.1, centre [0.3, 0.57, 0.31], bottom 0.44, top 0.69
+  T5 mesh earR (black/dark brown #2b1c12/#4a3320): size 0.2 x 0.25 x 0.1, centre [1.14, 0.57, 0.33], bottom 0.44, top 0.69
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): in the air on purpose (an effect: a star, a heart)
+  T2 mesh nose (black/dark brown #0d0603/#3a2418): in the air on purpose (an effect: a star, a heart)
+  T3 mesh mouth (brown/red #7a1010/#b02020): in the air on purpose (an effect: a star, a heart)
+  T4 mesh earL (black/dark brown #2b1c12/#4a3320): in the air on purpose (an effect: a star, a heart)
+  T5 mesh earR (black/dark brown #2b1c12/#4a3320): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  the mouth (1 piece): 99% visible (1% behind the nose); shows 16% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the ball (1 piece): 78% visible (12% behind the mouth, 7% behind the nose, 3% behind the earL); shows 109% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the nose (1 piece): 100% visible; shows 11% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the earL (1 piece): 100% visible; shows 16% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the earR (1 piece): 100% visible; shows 16% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+6.9 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): size 0.7 x 0.7 x 0.69, centre [0.7, 0.55, 0.1], bottom 0.2, top 0.9
+  T2 mesh face-eye (white #f5f5f5): size 0.17 x 0.17 x 0.04, centre [0.52, 0.68, 0.42], bottom 0.6, top 0.76
+  T3 mesh pupil (black/grey #1a1a22/#8fa8cc): size 0.07 x 0.07 x 0.06, centre [0.52, 0.68, 0.45], bottom 0.65, top 0.71
+  T4 mesh nose (black/dark brown #0d0603/#3a2418): size 0.18 x 0.16 x 0.12, centre [0.7, 0.53, 0.51], bottom 0.45, top 0.61
+  T5 mesh mouth (brown/red #7a1010/#b02020): size 0.37 x 0.16 x 0.1, centre [0.7, 0.42, 0.46], bottom 0.34, top 0.5
+  T6 mesh earL (black/dark brown #2b1c12/#4a3320): size 0.2 x 0.25 x 0.1, centre [0.3, 0.57, 0.31], bottom 0.44, top 0.69
+  T7 mesh earR (black/dark brown #2b1c12/#4a3320): size 0.2 x 0.25 x 0.1, centre [1.14, 0.57, 0.33], bottom 0.44, top 0.69
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): in the air on purpose (an effect: a star, a heart)
+  T2 mesh face-eye (white #f5f5f5): in the air on purpose (an effect: a star, a heart)
+  T3 mesh pupil (black/grey #1a1a22/#8fa8cc): in the air on purpose (an effect: a star, a heart)
+  T4 mesh nose (black/dark brown #0d0603/#3a2418): in the air on purpose (an effect: a star, a heart)
+  T5 mesh mouth (brown/red #7a1010/#b02020): in the air on purpose (an effect: a star, a heart)
+  T6 mesh earL (black/dark brown #2b1c12/#4a3320): in the air on purpose (an effect: a star, a heart)
+  T7 mesh earR (black/dark brown #2b1c12/#4a3320): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  the mouth (1 piece): 99% visible (1% behind the nose); shows 16% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the ball (1 piece): 71% visible (12% behind the mouth, 7% behind the nose, 7% behind the eyeL, 3% behind the earL); shows 100% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the eyeL (1 piece): 100% visible; shows 10% as big as the kanji; its top turned -12° toward you (0 = edge-on, 90 = facing you)
+  the nose (1 piece): 100% visible; shows 11% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the earL (1 piece): 100% visible; shows 16% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the earR (1 piece): 100% visible; shows 16% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+## t+7.2 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
+
+Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): size 0.7 x 0.7 x 0.69, centre [0.7, 0.55, 0.1], bottom 0.2, top 0.9
+  T2 mesh face-eye (white #f5f5f5): size 0.17 x 0.17 x 0.04, centre [0.52, 0.68, 0.42], bottom 0.6, top 0.76
+  T3 mesh pupil (black/grey #1a1a22/#8fa8cc): size 0.07 x 0.07 x 0.06, centre [0.52, 0.68, 0.45], bottom 0.65, top 0.71
+  T4 mesh face-eye (white #f5f5f5): size 0.17 x 0.17 x 0.04, centre [0.88, 0.68, 0.42], bottom 0.6, top 0.76
+  T5 mesh pupil (black/grey #1a1a22/#8fa8cc): size 0.07 x 0.07 x 0.06, centre [0.88, 0.68, 0.45], bottom 0.65, top 0.71
+  T6 mesh nose (black/dark brown #0d0603/#3a2418): size 0.18 x 0.16 x 0.12, centre [0.7, 0.53, 0.51], bottom 0.45, top 0.61
+  T7 mesh mouth (brown/red #7a1010/#b02020): size 0.37 x 0.16 x 0.1, centre [0.7, 0.42, 0.46], bottom 0.34, top 0.5
+  T8 mesh earL (black/dark brown #2b1c12/#4a3320): size 0.2 x 0.25 x 0.1, centre [0.3, 0.57, 0.31], bottom 0.44, top 0.69
+  T9 mesh earR (black/dark brown #2b1c12/#4a3320): size 0.2 x 0.25 x 0.1, centre [1.14, 0.57, 0.33], bottom 0.44, top 0.69
+
+What each solid thing rests on (it should touch it, unless it is meant to fly):
+  T1 mesh ball (yellow/yellow #ffdf6e/#ffde6d): in the air on purpose (an effect: a star, a heart)
+  T2 mesh face-eye (white #f5f5f5): in the air on purpose (an effect: a star, a heart)
+  T3 mesh pupil (black/grey #1a1a22/#8fa8cc): in the air on purpose (an effect: a star, a heart)
+  T4 mesh face-eye (white #f5f5f5): in the air on purpose (an effect: a star, a heart)
+  T5 mesh pupil (black/grey #1a1a22/#8fa8cc): in the air on purpose (an effect: a star, a heart)
+  T6 mesh nose (black/dark brown #0d0603/#3a2418): in the air on purpose (an effect: a star, a heart)
+  T7 mesh mouth (brown/red #7a1010/#b02020): in the air on purpose (an effect: a star, a heart)
+  T8 mesh earL (black/dark brown #2b1c12/#4a3320): in the air on purpose (an effect: a star, a heart)
+  T9 mesh earR (black/dark brown #2b1c12/#4a3320): in the air on purpose (an effect: a star, a heart)
+
+Bodies passing into things (a hand resting ON a thing may show a few points; a head or body inside one is a fault):
+  none
+
+Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
+  the mouth (1 piece): 99% visible (1% behind the nose); shows 16% as big as the kanji; its top turned -8° toward you (0 = edge-on, 90 = facing you)
+  the ball (1 piece): 66% visible (12% behind the mouth, 7% behind the nose, 7% behind the eyeL, 5% behind the eyeR, 3% behind the earL); shows 93% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  the eyeL (1 piece): 100% visible; shows 10% as big as the kanji; its top turned -12° toward you (0 = edge-on, 90 = facing you)
+  the eyeR (1 piece): 100% visible; shows 9% as big as the kanji; its top turned -11° toward you (0 = edge-on, 90 = facing you)
+  the nose (1 piece): 100% visible; shows 11% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the earL (1 piece): 100% visible; shows 16% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the earR (1 piece): 100% visible; shows 16% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
+  the kanji: 100% visible
+
+No measured faults. Still look at the pictures: the numbers cannot see everything.
+
+Pictures: open these sheets with your read tool (tiles are numbered; each tile's full-size picture is named after it):
+  plans/qwen/renders/218b-face-build/overview.jpg
+    1. the whole scene from front, t+0.5 (t0.5-scene-front.jpg)
+    2. the whole scene from right, t+0.5 (t0.5-scene-right.jpg)
+    3. what the learner sees, t+0.5 (t0.5-learner.jpg)
+    4. the whole scene from front, t+1.2 (t1.2-scene-front.jpg)
+    5. the whole scene from right, t+1.2 (t1.2-scene-right.jpg)
+    6. what the learner sees, t+1.2 (t1.2-learner.jpg)
+    7. the whole scene from front, t+2 (t2-scene-front.jpg)
+    8. the whole scene from right, t+2 (t2-scene-right.jpg)
+    9. what the learner sees, t+2 (t2-learner.jpg)
+    10. the whole scene from front, t+2.8 (t2.8-scene-front.jpg)
+    11. the whole scene from right, t+2.8 (t2.8-scene-right.jpg)
+    12. what the learner sees, t+2.8 (t2.8-learner.jpg)
+  plans/qwen/renders/218b-face-build/overview-2.jpg
+    13. the whole scene from front, t+3.6 (t3.6-scene-front.jpg)
+    14. the whole scene from right, t+3.6 (t3.6-scene-right.jpg)
+    15. what the learner sees, t+3.6 (t3.6-learner.jpg)
+    16. the whole scene from front, t+4.4 (t4.4-scene-front.jpg)
+    17. the whole scene from right, t+4.4 (t4.4-scene-right.jpg)
+    18. what the learner sees, t+4.4 (t4.4-learner.jpg)
+    19. the whole scene from front, t+5 (t5-scene-front.jpg)
+    20. the whole scene from right, t+5 (t5-scene-right.jpg)
+    21. what the learner sees, t+5 (t5-learner.jpg)
+    22. the whole scene from front, t+6.1 (t6.1-scene-front.jpg)
+    23. the whole scene from right, t+6.1 (t6.1-scene-right.jpg)
+    24. what the learner sees, t+6.1 (t6.1-learner.jpg)
+  plans/qwen/renders/218b-face-build/overview-3.jpg
+    25. the whole scene from front, t+6.3 (t6.3-scene-front.jpg)
+    26. the whole scene from right, t+6.3 (t6.3-scene-right.jpg)
+    27. what the learner sees, t+6.3 (t6.3-learner.jpg)
+    28. the whole scene from front, t+6.9 (t6.9-scene-front.jpg)
+    29. the whole scene from right, t+6.9 (t6.9-scene-right.jpg)
+    30. what the learner sees, t+6.9 (t6.9-learner.jpg)
+    31. the whole scene from front, t+7.2 (t7.2-scene-front.jpg)
+    32. the whole scene from right, t+7.2 (t7.2-scene-right.jpg)
+    33. what the learner sees, t+7.2 (t7.2-learner.jpg)
+  (no fault close-ups: no measured faults)
+  (no people close-ups: no fault names a person or animal; --people adds them)
+
+For a closer look at anything: node scripts/inspect.mjs w1217730 --look <id or x,y,z> --from <front|right|left|back|top|low|front-right|front-left> --t <seconds> [--zoom 2]
