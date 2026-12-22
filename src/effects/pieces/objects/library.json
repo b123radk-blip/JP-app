@@ -673,5 +673,19 @@
    0.3
   ],
   "k": 1
+ },
+ "light-parcel": {
+  "what": "a small white gift parcel seen from the front (+z), a square box with a red ribbon cross on its front face, length along x",
+  "size": [
+   0.16,
+   0.13,
+   0.13
+  ],
+  "real": [
+   0.3,
+   0.24,
+   0.24
+  ],
+  "k": 1
  }
 }
