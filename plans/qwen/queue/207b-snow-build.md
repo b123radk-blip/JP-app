@@ -122,3 +122,10 @@ last Goals lines, and add one line per round: what you changed, and the N of M P
 - "has what a real one doesn't: thin dark vertical dividers dividing the front into about five compartments" is not right on it yet: don't build the action on that part.
 - "has what a real one doesn't: protruding lower base/lip like a thin shelf under the main rim" is not right on it yet: don't build the action on that part.
 - "missing: four low upright walls around the bottom" is not right on it yet: don't build the action on that part.
+
+## Notes from the real objects
+
+The plan was measured with plain boxes. With the real objects in their places these goals miss; move, turn or scale
+things a little so the built scene meets them:
+
+- the learner sees the tray (t+1 to t+6.4): fails at 3 of 25 moments; t+1: 54% shows in the picture (needs ≥ 60); covered by gal2 (own body: hand, arm or hair), snow-heap; t+1.25: 55% shows in the picture (needs ≥ 60); covered by gal2 (own body: hand, arm or hair), snow-heap; t+1.5: 56% shows in the picture (needs ≥ 60); covered by gal2 (own body: hand, arm or hair), snow-heap
