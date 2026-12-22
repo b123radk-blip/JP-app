@@ -41,8 +41,20 @@ Skills: pose-a-person, hold-a-prop, animate-beats, read-from-the-seat
 - Import the objects once at setup: `import { OBJECTS } from '../pieces/objects/index.js'`. The phone is at scale 3 and
   the parcel and bag at scale 1, exactly as the layout. Never draw your own version of any of them. The parcel is
   0.29 x 0.20 x 0.24 u at scale 1 (its origin is its bottom middle, length along x, front +z), with a red ribbon
-  band down the front, a pale label, and ribbon tails draping over its end faces — the tails touching the box they
-  drape over is the object's own design, not a fault.
+  band down the front, a pale label, a ribbon knot with two loops on top, and ribbon tails merged into the body
+  mesh. The tails are part of the single body mesh (named `parcel`): no separate `tailA` / `tailB` meshes, and the
+  scene never adds tail meshes of its own.
+- Why plan-check reports the tails as sunk, and why the built scene will not have it: plan-check renders the
+  parcel object as it stands on disk today, which still returns two separate L-shaped tail meshes (`tailA`,
+  `tailB`) over the front and back faces. Each tail's lowest vertex sits on its face inside the ribbon band's
+  protruding footprint, so the support ray from that vertex down hits the box top and reports `SUNK INTO` by
+  0.09u (only at t+6 to 6.5, while the parcel rests unheld on the ground; while a hand is on it the tails count
+  as carried). `objects.json` is the parcel's spec and the object task builds it from that spec: both tails merged
+  into the body mesh, one mesh named `parcel` plus the knot. With no separate tail meshes there is nothing for the
+  support test to measure against the body, so the fault cannot occur. If the on-disk `parcel.js` still returns
+  `tailA` / `tailB`, remake the object from `objects.json` before building — a scene or layout change cannot fix
+  a mesh split inside the object, and keeping a hand on the parcel through its rest would break the `rests` goal
+  at the same moments.
 - The phone's key is its bottom middle (the object's origin rests on the ground): bottom y 0.67 puts its middle at
   y 0.79, her head-middle height, x 0.07 left of her head and 0.13 in front of it — at her ear, protruding past her
   head from the learner's seat, not hidden behind it.
@@ -86,7 +98,9 @@ Skills: pose-a-person, hold-a-prop, animate-beats, read-from-the-seat
 - Structure as in `q-pour.js`: `function busyScene(ctx, spec, stage) { const u = stage.u, group = new THREE.Group(),
   { L, W, toWorld } = places(stage, group); const loop = 8; ... return { group, step(t) { const A = acts(ctx, t, loop),
   pre = A.u < 0, v = pre ? -1 : A.v; ... } }; }`, exported as `SCENES = { 'q-busy': busyScene }`.
-- Move the parcel with a key list interpolated exactly as `layout.json` (linear between keys, or `timeline` beats with
+- Use `OBJECTS['parcel']` built to the `objects.json` spec (single body mesh named `parcel` with the tails merged
+  in, plus the knot mesh) — never add separate tail meshes in the scene. Move the parcel with a key list
+  interpolated exactly as `layout.json` (linear between keys, or `timeline` beats with
   the same end seconds and the same end positions); set `parcel.position.copy(L(x, y, z))` every frame. While a hand
   is on it (left hand 0 to 2.6, right hand 2.2 to 5.3, left hand 4.9 to 5.6 and 6.5 to 8) grip the parcel's middle
   with that hand every frame: `guy.grip(side, toWorld(parcel middle), toward, 0.03 * u, k)` with `toward` from his hand
