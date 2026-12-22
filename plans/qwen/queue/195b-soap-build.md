@@ -113,3 +113,10 @@ Skills: hold-a-prop, pose-a-person, animate-beats, read-from-the-seat
 ## Notes from the soap-bar check
 
 - "has what a real one doesn't: thin darker-pink flat plate underneath, slightly wider than the body" is not right on it yet: don't build the action on that part.
+
+## Notes from the real objects
+
+The plan was measured with plain boxes. With the real objects in their places these goals miss; move, turn or scale
+things a little so the built scene meets them:
+
+- the soap shows big (t+2.4 to t+4.5): fails at t+3 of 13 moments; t+3: shows 7.73% as big as the kanji (needs ≥ 8) [70/905 pixels]
