@@ -1,0 +1,11 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 3.4 min
+
+Round 2 done — **24 of 24 checks PASS**, committed, not pushed.
+
+**Fixes (only `src/effects/vignettes/q-early.js`):**
+- **Fist through bag:** grip radius is now the bag's true half-extent along +z for its turn (`0.09·|sin θ| + 0.035·|cos θ| + 0.02`), and the hang-out keys moved +0.06u toward the learner — `measure` showed the forearm itself crossed the bag's face plane, not just the fist.
+- **Snaps at 3.77→3.8:** the 0.1 s sweep keys became 0.2–0.3 s segments (3.6 / 3.9 / 4.1 / raised by 4.2), pushed out in z so the arm clears the turned bag.
+- **Eyes 56% at t+4:** the cause was the head turn toward the bell (hair over the eyes), not the bag — even a gentler look point gave 57%, so the 3.9–4.2 bell look is dropped; he faces the learner through the swing.
+
+**Checks:** `node --check` clean, `npm test` pass, 0 cost mismatches, motion 11/11 with no snaps, inspect Goals 7/7 with no measured faults (only the held bag "floating" at hip height, intended), orbit re-rendered.
