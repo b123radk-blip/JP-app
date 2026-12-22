@@ -24,7 +24,7 @@ import { checkPair } from './object-review-io.mjs';
 import { briefWords } from './brief-words.mjs';
 const NAME = /^[a-z][a-z0-9-]*$/, yn = (p) => p.choices?.length === 2 && p.choices.every((c) => /^(yes|no)$/i.test(c));
 
-export function lintObjects(objects, layout, { library = {}, meaning = '' } = {}) {
+export function lintObjects(objects, layout, { library = {}, meaning = '', taken = [] } = {}) {
   const out = [], say = (level, rule, msg, fix) => out.push({ level, rule, msg, fix });
   if (!Array.isArray(objects)) { say('error', 'objects', 'objects.json is not a list', 'write [ { "name": ..., "library": true | false, ... } ]'); return out; }
   const names = new Set(), words = meaning.toLowerCase().split(/[^a-z]+/).filter((w) => w.length > 3 && !/^(something|someone|thing|make|have)$/.test(w));
@@ -44,6 +44,8 @@ export function lintObjects(objects, layout, { library = {}, meaning = '' } = {}
       continue;
     }
     if (lib) { say('error', 'objects', `${n} is already in the library (${lib.what})`, `reuse it ("library": true), or give the new object another name`); continue; }
+    // (194 rewrote an object another finished card shows: it had a file but no line in library.json)
+    if (taken.includes(n)) { say('error', 'objects', `the name ${n} is taken: src/effects/pieces/objects/${n}.js belongs to another card's scene`, `give yours another name, such as ${n}-2 or one that says what is special about it`); continue; }
     const need = (ok, what, fix) => { if (!ok) say('error', 'objects', `${n}: ${what}`, fix); };
     const line = x => typeof x === 'string' && x.trim() && !/[\r\n]/.test(x);
     const texts = x => Array.isArray(x) && x.every(line);

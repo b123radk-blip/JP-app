@@ -138,7 +138,8 @@ feather's dark tip a few pixels wide), after three rounds each. Now (`lib/object
   `lib/object-views.mjs`), at the same pixels. Any side that shows it plainly is a PASS, and the build is told which side.
 - A part no side shows, or that the free description leaves out, gets one repair round; then the card goes ahead with a
   note in the build's queue file ("## Notes from the ... check").
-- Two answers that disagree are settled by a third (`--tie`, object questions only).
+- Two answers that disagree are settled by a third (`--tie`; since 2026-12-22 on scenes too: 192 and 193 ended "not done" on
+  one split picture question each).
 - After three rounds the best version tried is put back, not the last; if that one is recognised, the card goes ahead.
 - Not opening views.png after the last edit no longer costs a round of its own.
 

@@ -33,8 +33,7 @@ stop tuning it: say in plan.md what fails and why, and go on (a builder or Opus 
 - **Does it say the word?** Run `guess_meaning` (card, plan) on the three ideas before any layout. A fresh model that never
   sees the word says what each one teaches. LOST names what it reads as instead: change what happens, or pick another.
 - **One idea, nothing extra:** every person, thing and beat must add to the meaning; cut the rest. The LAST thing that
-  happens is what gets remembered, so end on the meaning (a second story after it, a gift, a dance of joy, teaches that
-  instead). At most two people and three things that matter.
+  happens is what gets remembered, so end on the meaning (a second story after it teaches that second story instead). At most two people and three things that matter.
 - **Payoff:** a line `Payoff: <second>: <what happens>`: the moment the meaning lands (the bus finally comes and he
   jumps; the light comes on and the cat blinks). Something reacts to it, 0.15-0.55 s after it, and the result stays on
   screen at least 0.4 s inside the loop.
@@ -58,7 +57,8 @@ The things the card depends on (the shoe being polished, the coat being hung, th
 by object tasks BEFORE the build, each checked alone and asked about by a model that sees only its picture. Write
 `objects.json` beside plan.md (format and rules: the top of `scripts/lib/object-lint.mjs`; plan_lint checks it):
 - **Reuse first:** read `src/effects/pieces/objects/library.json`. A thing that is there: `{ "name": "shoe3",
-  "library": true, "role": "..." }` (not the `replacedBy` ones).
+  "library": true, "role": "..." }` (not the `replacedBy` ones). A new object needs a name no file in
+  `src/effects/pieces/objects/` has: that file belongs to another card's scene.
 - **A new object:** `"library": false`, `what` (what it is and which way it faces: length along x, front toward +z),
   `real` [x, y, z] its real size in metres, `size` [x, y, z] in u = real x 0.53 (an adult, 1.7 m, is 0.9u), `budget` (draw calls), `yaw` (how the scene turns it), `opts` (a state, e.g. `{ "on": 1 }`),
   `mustHave` written in SHAPES, never in words with a second meaning (the object maker is literal: "two hands" became

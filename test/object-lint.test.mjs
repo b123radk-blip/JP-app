@@ -36,3 +36,8 @@ test('real size: a library object placed far off its k, or a new one built off i
   const small = { ...broom, size: [0.05, 0.2, 0.02] };
   assert.ok(lintObjects([small], { things: [] }, { library: {} }).some((x) => x.rule === 'scale'));
 });
+test('a new object may not take the name of a file another card uses', () => {
+  const o = { name: 'crate', library: false };
+  assert.ok(lintObjects([o], { things: [] }, { taken: ['crate'] }).some((x) => /is taken/.test(x.msg)));
+  assert.ok(!lintObjects([o], { things: [] }, { taken: ['crates'] }).some((x) => /is taken/.test(x.msg)));
+});

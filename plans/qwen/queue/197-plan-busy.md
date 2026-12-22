@@ -2,8 +2,8 @@
 
 Task: plan
 Card: w1519290
-Model: basalt
-Build model: basalt-mix
+Model: glimmer-basalt
+Build model: glimmer-basalt-mix
 Out: plans/qwen/qplans/197-busy/plan.md, plans/qwen/qplans/197-busy/goals.json, plans/qwen/qplans/197-busy/layout.json, plans/qwen/qplans/197-busy/objects.json
 Build: 197b-busy-build.md
 Blind: plans/(?:qwen|haiku)/qplans/(?!197), plans/qwen/(?:queue|done|goals|layouts|renders)/(?!197|019-boushi|examples|<), plans/qwen/objects/(?!197), plans/qwen/(?:loop|logs|results|calibration|audits|answers|tests|old|fixtures), plans/haiku/(?!PLANNING|qplans), pi-sessions, docs/(?:QWEN|BATCH-LOG|REVAMP), vignettes/q-(?!busy\b|common|pour|gesture|try-hats|hat-wind|animals|\*), git (?:log|show(?! --stat)|blame|reflog)
@@ -40,7 +40,7 @@ without it). Everything you need is under Read first.
    which the builder rewrites with the real description, models and cost); every person and prop with sizes, colours,
    positions in u and names (`mesh.name`), how each is held or worn; the beats with their seconds over the loop, every
    change coming back before the loop ends; a `Skills:` line and a `Verb:` line if it uses a verb template; the commit line.
-   Lines at the top: `Card: w1519290`, `Model: basalt`, `Reviewer: local`, `Inspect: --loop <seconds>`.
+   Lines at the top: `Card: w1519290`, `Model: glimmer-basalt`, `Reviewer: local`, `Inspect: --loop <seconds>`.
 2. `plans/qwen/qplans/197-busy/goals.json`: every requirement as a number (PLANNING.md's table), including what makes it read and look natural.
 3. `plans/qwen/qplans/197-busy/layout.json`: the blockout of the key moments.
 3b. `plans/qwen/qplans/197-busy/objects.json` (NEW, the skill's Stage 1b): the things this card's meaning rests on.

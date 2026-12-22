@@ -6,7 +6,7 @@
 // Run it with plan-check: plan-check measures the layout on the real models, plan-lint checks words, goals and layout
 // agree, the loop closes, a verb's goals are there, the key thing shows, and the kit calls do what the plan thinks.
 // Rules: scripts/lib/plan-lint.mjs. Try a kit call you are unsure of with scripts/kit-try.mjs.
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { lint } from './lib/plan-lint.mjs';
 import { lintObjects, libraryOf } from './lib/object-lint.mjs';
@@ -36,7 +36,7 @@ catch (e) { res = [{ level: 'error', rule: 'crash', msg: `plan-lint itself faile
 const objPath = arg('--objects') ?? (existsSync(join(dir, 'objects.json')) ? join(dir, 'objects.json') : null);
 if (!shapes.length && objPath) {
   const o = read(objPath);
-  res.push(...lintObjects(o, layout, {library: libraryOf(read('src/effects/pieces/objects/library.json')), meaning}));
+  res.push(...lintObjects(o, layout, {library: libraryOf(read('src/effects/pieces/objects/library.json')), meaning, taken: readdirSync('src/effects/pieces/objects').filter((f) => /\.js$/.test(f) && f !== 'index.js').map((f) => f.slice(0, -3))}));
   res.push(...keyShows(o, layout, goals));
 }
 else if (!shapes.length && (layout?.things ?? []).some(th => th.object)) res.push({ level: 'error', rule: 'objects', msg: 'the layout places library objects but there is no objects.json beside plan.md', fix: 'write objects.json (format: scripts/lib/object-lint.mjs)' });

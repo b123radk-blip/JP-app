@@ -1,6 +1,6 @@
 // The words and the judging of scripts/guess.mjs (pure, so tests can run it without a model).
 const STOP = /^(to|a|an|the|of|be|is|in|on|at|or|and|for|with|up|out|off|one|ones|s|something|someone|thing|person)$/;
-// the words of a meaning that would give it away: "to be busy; occupied" -> busy, occupied (stems, so "busily" goes too)
+// the words of a meaning that would give it away: "to be happy; glad" -> happ, glad (stems, so "happily" goes too)
 export const wordsOf = (meaning) => [...new Set(String(meaning).toLowerCase().replace(/\(.*?\)/g, ' ').split(/[^a-z]+/).filter((w) => w.length > 2 && !STOP.test(w)).map((w) => (w.length > 5 ? w.replace(/(ing|ed|ly|y|e)$/, '') : w)))];
 
 // 3-4 moments that tell the story: the start, on the way, the payoff ("Payoff: 3.2: ...") and just after it
@@ -23,7 +23,7 @@ ${END} {"guesses": ["...", "...", "...", "..."], "why": "<what you see that says
 export const samePrompt = (meaning, guesses) => `Use no tool. A flash card teaches the word "${meaning}". Someone guessed:
 ${guesses.map((g, i) => `${i + 1}. ${g}`).join('\n')}
 
-Which guesses would a teacher accept as the same meaning? Other wordings of it count ("being busy", "in a rush" for "busy"; "a couch" for "sofa"). A cause, a part, a place or a neighbouring idea does not ("phone call" or "work" for "busy"; "umbrella" for "to lend").
+Which guesses would a teacher accept as the same meaning? Other wordings of it count ("freezing", "chilly" for "cold"; "a couch" for "sofa"). A cause, a part, a place or a neighbouring idea does not ("snow" or "winter" for "cold"; "a glass" for "to drink").
 ${END} {"same": [<the numbers that count, or nothing>]}
 `;
 // the real meaning among the model's own wrong guesses; the second time in the opposite order
