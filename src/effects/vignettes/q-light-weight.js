@@ -12,6 +12,7 @@ import { between, places } from './helpers.js';
 import { ADULT } from './q-common.js';
 import { OBJECTS } from '../pieces/objects/index.js';
 import { burst } from '../pieces/kit-things.js';
+import { smooth } from '../pieces/util.js';
 import { mergeGeometries } from '../../../vendor/three/addons/utils/BufferGeometryUtils.js';
 
 function lightWeight(ctx, spec, stage) {
@@ -37,7 +38,7 @@ function lightWeight(ctx, spec, stage) {
     gal.pose('Idle', t);
     gal.group.position.copy(L(0.55, jump, 0.12)); gal.group.rotation.y = 0;
     gal.group.userData.flies = v >= 5.2 && v <= 5.8;
-    const look = W(0.18, 0.25 + wY, 0.12).lerp(W(0.55, 0.5, 0.12), between(v, 2.2, 2.6)).lerp(W(px, py + 0.1, pz), between(v, 3.9, 4.3)).lerp(W(0.55, 0.5, 0.12), between(v, 6.3, 6.7)).lerp(W(0.18, 0.25, 0.12), between(v, 7.4, 7.9));
+    const look = W(0.18, 0.25 + wY, 0.12).lerp(W(0.55, 0.5, 0.12), between(v, 2.2, 2.6)).lerp(W(px, py + 0.1, pz), smooth(between(v, 3.9, 4.3))).lerp(W(0.55, 0.5, 0.12), between(v, 6.3, 6.7)).lerp(W(0.18, 0.25, 0.12), between(v, 7.4, 7.9));
     gal.alive(v, { loop, look, lookK: 1 });
     gal.turn('Abdomen', 0.35 * inOut(v, 1.0, 0.4, 3.6, 0.4));
     weight.position.copy(L(0.18, wY, 0.12));
