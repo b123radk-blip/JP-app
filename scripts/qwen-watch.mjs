@@ -20,27 +20,34 @@
 //   the same JSON verdict. A plan line "Reviewer: local" or "Reviewer: opus" wins for that plan.
 //   A queue file with a line "Task: plan" is a planning task: Qwen writes the files its "Out:" line names (a plan, goals
 //   and a layout), plan-check runs on them, and a "Blind:" line lists patterns of files Qwen may not open (direct matches blocked and logged).
+//   --agents 8: up to 8 tasks at once (default: "agents" in scripts/qwen-models.json, else 1), each in its own copy of the
+//   repo beside this one (<repo>-agents/1 ... 8), its commits merged back here when it is done; the model server must
+//   answer that many requests at once. --task <file>: what such an agent runs: that one task, here, then exit.
 //   --calibrate plans/qwen/calibrate.json [--review-model qwen4]: test the local reviewer on old builds Opus judged, then exit.
 // A plan names its card on a line "Card: <id>" (or "(card <id>)" in its title) and may add inspect flags on a line
 // "Inspect: --loop 9". Without a card or goals file the watcher can't check goals and goes straight to the review.
+import { ideaVerdicts, settle, setPick } from './lib/idea-stage.mjs';
 import { roundNotes } from './lib/round-notes.mjs';
 import { peeked, blindLines } from './lib/blind.mjs';
 import { randomBytes } from 'node:crypto';
 import { spawnLocal, launchSpec } from './lib/launch-local.mjs';
-import { schedule, blindPatterns, validScores, taskFile, inspectArgs } from './lib/queue-policy.mjs';
+import { schedule, readyTasks, blindPatterns, validScores, taskFile, inspectArgs } from './lib/queue-policy.mjs';
 import { goalShapes } from './lib/plan-shapes.mjs';
 import { probeEvidence, describeEvidence } from './lib/object-review-io.mjs';
 import { objectProbes } from './lib/object-probes.mjs';
 import { verdict as objectVerdict, best, usable, easeBig } from './lib/object-rounds.mjs';
 import { execSync, execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, unlinkSync, rmSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, unlinkSync, rmSync, symlinkSync, copyFileSync } from 'node:fs';
+import { cpus } from 'node:os';
 import { ideasOf } from './lib/plan-rules.mjs';
-import { resolve as resolvePath, dirname } from 'node:path';
+import { resolve as resolvePath, dirname, join } from 'node:path';
 
 const BRANCH = process.env.QWEN_BRANCH || 'claude/project-thread-qtx77d', Q = 'plans/qwen/queue', D = 'plans/qwen/done', L = 'plans/qwen/logs', LOOP = 'plans/qwen/loop';
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; }, has = (k) => process.argv.includes(k);
 const once = has('--once'), every = Number(arg('--every', '60')) * 1000;
-const ROUNDS = Number(arg('--rounds', '4')), REVIEWS = Number(arg('--reviews', '2')), PLAN = Number(arg('--plan-minutes', '120')) * 60000;
+// agents share one model and one CPU, so each is slower: every time limit is stretched by this (set for each agent below)
+const SLOW = Math.max(1, Number(process.env.QWEN_SLOW) || 1);
+const ROUNDS = Number(arg('--rounds', '4')), REVIEWS = Number(arg('--reviews', '2')), PLAN = Number(arg('--plan-minutes', '120')) * 60000 * SLOW;
 // the models brad can run (scripts/qwen-models.json): pi flags, repair-round thinking, minutes per round. Repair rounds
 // (round 2 on: fixing what the checks or the Opus review found) think harder: the 2026-10-16 effort tests found medium
 // as good as xhigh at building from numbers but weaker at judging faults. PI_ARGS / REPAIR_THINKING / --minutes /
@@ -60,7 +67,7 @@ const REVIEWER = arg('--reviewer', process.env.REVIEWER || 'opus'), REVIEW_LOCAL
 const planReviewer = (plan) => (plan.match(/^Reviewer:\s*(\S+)/m)?.[1] ?? REVIEWER).toLowerCase() === 'local' ? 'local' : 'opus';
 const WIN = process.platform === 'win32', CLAUDE = process.env.CLAUDE_CMD || findClaude(), MODEL = process.env.REVIEW_MODEL || 'opus', EFFORT = process.env.REVIEW_EFFORT || 'high';
 const runtime = ['qwen-watch.mjs','lib/queue-policy.mjs','lib/launch-local.mjs','lib/plan-shapes.mjs',
-  'lib/plan-rules.mjs','lib/object-probes.mjs','lib/object-review-io.mjs'].map(f => new URL(f, import.meta.url));
+  'lib/plan-rules.mjs','lib/object-probes.mjs','lib/object-review-io.mjs','lib/idea-stage.mjs','lib/object-rounds.mjs'].map(f => new URL(f, import.meta.url));
 const fingerprint = () => runtime.map(f => readFileSync(f,'utf8')).join('\0');
 const SELF_TEXT = fingerprint();
 // Existing calls use only space-separated switches and double-quoted literal arguments.
@@ -92,7 +99,7 @@ function run(cmd, args, { ms = 15 * 60000, input = null, env = process.env } = {
     child = p;
     p.stdout.on('data', (d) => out.push(d)); p.stderr.on('data', (d) => out.push(d));
     if (input != null) { p.stdin.on('error', () => {}); p.stdin.end(input); }
-    const timer = setTimeout(() => { timedOut = true; kill(p); }, ms);
+    const timer = setTimeout(() => { timedOut = true; kill(p); }, ms * SLOW);
     p.on('error', (e) => out.push(Buffer.from(`\n${e.message}\n`)));
     p.on('close', (code, signal) => { clearTimeout(timer); child = null; ok({ code, signal, timedOut, out: Buffer.concat(out).toString('utf8'), ms: Date.now() - t0 }); });
   });
@@ -101,7 +108,8 @@ function kill(p) {
   if (!p?.pid || p.exitCode != null) return;
   try { if (WIN) execSync(`taskkill /pid ${p.pid} /T /F`, { stdio: 'ignore' }); else process.kill(-p.pid, 'SIGTERM'); } catch { try { p.kill(); } catch {} }
 }
-process.on('SIGINT', () => { if (child) { log('Ctrl+C: stopping the running agent'); kill(child); } process.exit(130); });
+const agents = new Map();   // running agents: task name -> { proc, slot }
+process.on('SIGINT', () => { for (const a of agents.values()) kill(a.proc); if (child) { log('Ctrl+C: stopping the running agent'); kill(child); } process.exit(130); });
 
 // pi gets the prompt as an @file; the session (every turn and tool run, timed) goes to .cache/pi-sessions/<plan>[-rN]/
 function runPi(name, round, prompt, ms, M) {
@@ -170,7 +178,7 @@ const fixPrompt = (name, round, why, plan = '', notes = '') => `Read plans/qwen/
 // A planning task (a queue file with "Task: plan"): Qwen writes a plan, goals and a layout for a card, as Opus does
 // (plans/haiku/PLANNING.md), and checks them with plan-check; nobody builds anything. Output: the files the task names.
 const planTaskPrompt = (name, minutes = 30) => `Read plans/qwen/README.md (your standing rules), then the skill plan-a-card (how to plan, the checks, and the kit facts plans got wrong before), then the task plans/qwen/queue/${name}, and do exactly what it says: you are the planner this time, not the builder. Write no scene code. Work in the skill's four stages (story and beats; layout checked with the tool plan_check; goals from the checked numbers; code notes), each checked before the next. Try any kit call you are unsure of with the tool kit_try. Before you commit, the tool plan_lint must show 0 errors and plan_check no FAIL, no TOO FAR reach, no snap. You have about ${minutes} minutes: write every output file early (rough is fine) and commit, then improve them; never tune numbers by hand: once 4 goals or fewer fail, the tool nudge clears them, and what it cannot clear needs another staging or goal; say in plan.md what still fails and why. Finish with the files the task asks for, committed. Do not push.\n`;
-const planFixPrompt = (name, why) => `Round 2 of the planning task plans/qwen/queue/${name} (read it again; the skill plan-a-card too). The watcher checked your files and found these problems:\n\n${why}\n\nFix the plan, goals and layout (all three must keep agreeing), run plan-lint and plan-check again until plan-lint shows 0 errors and plan-check no FAIL, update your report, and commit. Write no scene code. Do not push.\n`;
+const planFixPrompt = (name, why) => `Round 2 of the planning task plans/qwen/queue/${name} (read it again; the skill plan-a-card too). The watcher checked your files and found these problems:\n\n${why}\n\nFix the plan, goals and layout (all three must keep agreeing), run plan-lint and plan-check again until plan-lint shows 0 errors and plan-check no FAIL (once 4 goals or fewer fail, call the tool nudge instead of tuning numbers by hand), update your report, and commit. Write no scene code. Do not push.\n`;
 // files a blind task may not open: each "Blind:" pattern (a regular expression) against every path or command Qwen used
 function peeks(sd, plan, own = '') {
   const pats = blindPatterns(plan);
@@ -183,7 +191,7 @@ function peeks(sd, plan, own = '') {
 // ideas (no scores, no pick, no reasons), and scores each 0-3 on instant / story / life / new / sense. The planner
 // grades its own ideas kindly (091: a dog waiting for a bus scored 3 on everything). Problems when the plan's pick is
 // not the judge's best (by 2 or more) or the judge gives it sense 0-1.
-async function judgeIdeas(md, card, M, say, rec) {
+async function judgeIdeas(md, card, M, say, rec, only = false) {
   const plan = readFileSync(md, 'utf8'), { pick, ideas } = ideasOf(plan);
   if (ideas.length < 3 || !Number.isFinite(pick)) return [];
   const c = existsSync(`content/cards/${card}.json`) ? JSON.parse(readFileSync(`content/cards/${card}.json`, 'utf8')) : {};
@@ -216,6 +224,7 @@ Be strict and honest; do not favour any idea for its position. End with one line
   const sc = v.scores.filter((x) => ideas.some((i) => i.n === Number(x.idea)));
   const lines = sc.map((x) => `idea ${x.idea}: ${K.map((k) => `${k} ${x[k]}`).join(', ')} = ${tot(x)} (${x.why ?? ''})`);
   rec.push('Idea judge (fresh session, ideas only):', ...lines.map((l) => `- ${l}`)); say(`idea judge: ${lines.join(' | ')}`);
+  if (only) return sc;
   const mine = sc.find((x) => Number(x.idea) === pick), ok = sc.filter((x) => Number(x.sense) >= 2), best = ok.sort((a, b) => tot(b) - tot(a))[0];
   const probs = [];
   if (mine && Number(mine.sense) <= 1) probs.push(`idea judge: a fresh judge who saw only your three ideas gave your pick, idea ${pick}, sense ${mine.sense} ("${mine.why ?? ''}"): its actors do something they would not really do. Rework the idea so every actor has a real-life reason (or pick another), rescore it in ## Ideas, and change the plan to match`);
@@ -421,18 +430,45 @@ model that sees only the picture and asks what it is, and yes/no questions about
   if (files.length) say(`Watcher: queued ${files.length} object task${files.length > 1 ? 's' : ''} before the build: ${files.join(', ')}`);
   return files;
 }
+// The ideas come first, on their own: a short session writes only the three ideas, a fresh model guesses the word from
+// each and a fresh judge scores them, and the plan is made for the one that says the word. If none does, one more try.
+// -> { n, text } for the planning prompt, or null (a task with a line "Idea: ..." has its idea already)
+async function ideaStage(name, plan, md, card, M, say, rec) {
+  if (/^Idea:/m.test(plan) || process.env.QWEN_NO_IDEA_STAGE || !card || !md) return null;
+  let told = '', got = null;
+  for (let n = 1; n <= 2; n++) {
+    const r = await runPi(name, 1, `Read the skill plan-a-card, only its Stage 1 down to "Does it say the word?", then the task plans/qwen/queue/${name}. Do ONLY this now: write ${md} with nothing but the section \`## Ideas\` in the exact form the skill shows (three really different ideas, one of them [no person], scores, the pick). Each idea is two or three sentences: who or what acts, what goes wrong or changes, and the LAST thing seen, which must be the meaning. Do not name the word or its meaning in an idea. No layout, no goals, no objects, no code, no report, no commit: write the file and stop.${told}`, Math.min(M.first, 10 * 60000), M);
+    rec.push(`pi, ideas only (${M.name}): ${r.timedOut ? 'timed out' : r.code ?? r.signal ?? r.error} after ${mins(r.ms)} min.`);
+    const { ideas } = existsSync(md) ? ideasOf(readFileSync(md, 'utf8')) : { ideas: [] };
+    if (ideas.length < 3) { say('Ideas first: no list of three ideas; planning goes on without it'); return got; }
+    const g = await run(process.execPath, ['scripts/guess.mjs', card, '--ideas', md, '--model', M.name], { ms: 12 * 60000 });
+    if (/not answering/.test(g.out)) throw Error(SERVER_DOWN);
+    const s = settle(ideas, ideaVerdicts(g.out), await judgeIdeas(md, card, M, say, rec, true));
+    writeFileSync(md, setPick(readFileSync(md, 'utf8'), s.n));
+    say(`Ideas first (try ${n}): idea ${s.n}${s.ok ? '' : ', but it does not say the word yet'}`); rec.push(...s.why.map((w) => `- ${w}`));
+    got = { n: s.n, body: ideas.find((i) => i.n === s.n).body, text: `The ideas are already settled in ${md} (a fresh model guessed the word from each, a fresh judge scored them): plan idea ${s.n} and keep the Ideas section as it is.\n${s.why.join('\n')}${s.ok ? '' : `\nIdea ${s.n} still reads as something else: sharpen what happens and how it ends so the meaning is the last thing seen.`}` };
+    if (s.ok) break;
+    told = `\n\nThe three ideas now in ${md} were tested on a fresh model and none says the word:\n${s.why.join('\n')}\nWrite three NEW ones that avoid those readings.`;
+  }
+  commitLeftovers(`Ideas first: ${name}`);
+  return got;
+}
 // What does it teach? (scripts/guess.mjs) A fresh model guesses the word from the picture alone. -> the LOST line, or null
-async function guessMeaning(card, M, args, rec, say) {
+// (one LOST can be bad luck, 石鹸 was lost once and then guessed twice: it counts when a second fresh model agrees)
+async function guessMeaning(card, M, args, rec, say, again = false) {
   const r = await run(process.execPath, ['scripts/guess.mjs', card, '--model', M.name, ...args], { ms: 12 * 60000 });
   if (/not answering/.test(r.out)) throw Error(SERVER_DOWN);
   const lines = r.out.split(/\r?\n/).filter((l) => /^## What does it teach|^\s+(GUESSED|PICKED|LOST) /.test(l));
   if (![0, 1].includes(r.code) || lines.length < 2) { say(`Guess the meaning: could not run (${tail(r.out, 1)})`); return null; }
   rec.push('```', ...lines, '```'); say(`Guess the meaning: ${lines[1].trim().slice(0, 300)}`);
+  if (r.code === 1 && !again) return guessMeaning(card, M, args, rec, say, true);
   return r.code === 1 ? lines.find((l) => /^\s+LOST /.test(l)).trim() : null;
 }
 async function planTask(name, plan, M, t0, base, rec, say) {
+  const outs = (plan.match(/^Out:\s*(.+)$/m)?.[1] ?? '').split(/\s*,\s*/).filter(Boolean), card = plan.match(/^Card:\s*(\S+)/m)?.[1], md = outs.find((f) => f.endsWith('.md'));
+  say('## The ideas'); const settled = await ideaStage(name, plan, md, card, M, say, rec);
   say('## Qwen plans');
-  let r = await runPi(name, 1, planTaskPrompt(name, Math.round(M.first / 60000)), M.first, M);
+  let r = await runPi(name, 1, planTaskPrompt(name, Math.round(M.first / 60000)) + (settled ? `\n\n${settled.text}\n` : ''), M.first, M);
   if (r.stuck) say(`Watcher: stopped Qwen's round early: ${r.stuck}`);
   mkdirSync(L, { recursive: true }); mkdirSync(D, { recursive: true }); mkdirSync(LOOP, { recursive: true });
   const status = r.timedOut ? 'timed out' : r.code ?? r.signal ?? r.error;
@@ -446,16 +482,14 @@ async function planTask(name, plan, M, t0, base, rec, say) {
   if (r.code !== 0 && !r.stuck && !r.timedOut) return 'NOT DONE: planner process failed';
   const seen = peeks(r.sd, plan, name); say(seen.length ? `Watcher: BLIND BROKEN: Qwen opened ${seen.join(', ')}` : 'Watcher: blind kept (no forbidden file opened)');
   // the outputs: each "Out:" path must exist (and parse, for .json); then plan-check on the layout with the goals
-  const outs = (plan.match(/^Out:\s*(.+)$/m)?.[1] ?? '').split(/\s*,\s*/).filter(Boolean);
   let missing = [];
   const findMissing = () => { missing = []; for (const f of outs) { if (!existsSync(f)) { missing.push(`${f} (missing)`); continue; } if (f.endsWith('.json')) { try { JSON.parse(readFileSync(f, 'utf8').replace(/^\uFEFF/,'')); } catch (e) { missing.push(`${f} (not JSON: ${e.message})`); } } } };
   findMissing();
   say(missing.length ? `Watcher: outputs wrong: ${missing.join('; ')}` : `Watcher: outputs there: ${outs.join(', ')}`);
-  const card = plan.match(/^Card:\s*(\S+)/m)?.[1], lay = outs.find((f) => /layout/.test(f) && f.endsWith('.json')), gl = outs.find((f) => /goals/.test(f) && f.endsWith('.json'));
-  const md = outs.find((f) => f.endsWith('.md'));
+  const lay = outs.find((f) => /layout/.test(f) && f.endsWith('.json')), gl = outs.find((f) => /goals/.test(f) && f.endsWith('.json'));
   if (!card || !md || !lay || !gl) return 'NOT DONE: require Card and Out with plan.md, layout.json and goals.json';
   // plan-check (the layout on the real models) and plan-lint (the plan against itself); one fix round if either complains
-  let faults = [], crashed = null, guessed = false;
+  let faults = [], crashed = null, lost = null;
   const verify = async () => {
     const probs = []; faults = [];
     if (missing.length) return probs;
@@ -474,7 +508,9 @@ async function planTask(name, plan, M, t0, base, rec, say) {
       // the ideas, judged by fresh eyes (once the Ideas section itself is complete)
       if (ls.some(l => /^ERROR crash/.test(l)) || !ls.some(l => /^plan-lint:/.test(l))) throw Error('lint evaluator incomplete: ' + tail(pl.out,4));
       if (probs.some(p => /^plan-lint ERROR shape/.test(p))) return probs;
-      if (!crashed && card && pl.code === 0) probs.push(...await judgeIdeas(md, card, M, say, rec));
+      // (ideas settled before the plan are not judged again, unless the plan changed its pick)
+      const now = ideasOf(readFileSync(md, 'utf8')), kept = settled && now.pick === settled.n && now.ideas.find((i) => i.n === now.pick)?.body.slice(0, 60) === settled.body.slice(0, 60);
+      if (!crashed && card && pl.code === 0 && !kept) probs.push(...await judgeIdeas(md, card, M, say, rec));
     }
     if (card && lay && gl && existsSync(lay) && existsSync(gl)) {
       const pc = await run(process.execPath, ['scripts/plan-check.mjs', card, lay, '--goals', gl], { ms: 5 * 60000 });
@@ -506,12 +542,11 @@ async function planTask(name, plan, M, t0, base, rec, say) {
           probs.push(...pl.filter(l => /^\s+FAIL /.test(l)).map(l => 'plan picture ' + l.trim()));
         }
       }
-      // every number is right: does the rough scene say the word? Asked once; a plan that still reads as something else
-      // after its repair round is built anyway, with that on record for the person who judges it
+      // every number is right: does the rough scene say the word? Lost before its repair round: repair it. Lost again: the
+      // plan is held, not built (all six scenes of 2026-12-22 read, finished, as their rough scene had)
       if (!probs.length && !crashed && pc.code === 0) {
-        const lostTo = await guessMeaning(card, M, ['--layout', lay, '--plan', md], rec, say);
-        if (lostTo && !guessed) probs.push(`plan picture, what it teaches: a fresh model saw only the rough scene. ${lostTo} Change the staging or the ending so the last thing seen is the meaning, and cut what does not add to it`);
-        guessed = true;
+        lost = await guessMeaning(card, M, ['--layout', lay, '--plan', md], rec, say);
+        if (lost) probs.push(`what it teaches: two fresh models saw only the rough scene. ${lost} Change the staging or the ending so the last thing seen is the meaning, and cut what does not add to it`);
       }
     }
     return probs;
@@ -552,6 +587,7 @@ async function planTask(name, plan, M, t0, base, rec, say) {
   const picLeft = probs.filter((x) => x.startsWith('plan picture')).length; probs = probs.filter((x) => !x.startsWith('plan picture'));
   if (picLeft) say(`Watcher: the plan's picture check still fails ${picLeft} question${picLeft > 1 ? 's' : ''} on the blockout; building anyway`);
   if (probs.length) say(`Watcher: still wrong after round 2:\n${probs.map((x) => `- ${x.slice(0, 400)}`).join('\n')}`);
+  if (lost && probs.length === 1) return `NEEDS OPUS: the plan passes its numbers but teaches another word: ${lost.replace(/\s+/g, ' ').slice(0, 220)}`;
   if (probs.length) return `NEEDS OPUS: ${probs.length} problem${probs.length > 1 ? 's' : ''} left (plan-check / plan-lint)`;
   if (missing.length) return `NOT DONE: ${missing.length} output${missing.length > 1 ? 's' : ''} missing or broken`;
   // "Build: <name>.md": a clean plan queues its own build (the plan as the queue file, its goals as the build's goals),
@@ -651,7 +687,7 @@ const checkText = (c) => [c.testOk ? 'npm test: passed' : `npm test FAILED:\n\`\
   c.goalsOk == null ? '' : `${c.goalsLine}\n${c.goalLines.join('\n')}${c.inspectTail ? `\n\`\`\`\n${c.inspectTail}\n\`\`\`` : ''}`].filter(Boolean).join('\n\n');
 
 // files neither agent may change: the plan, its goals, and the measuring code
-const PROTECTED = (name) => ['scripts/lib/input-json.mjs','scripts/lib/queue-policy.mjs','scripts/lib/launch-local.mjs','scripts/lib/plan-shapes.mjs','scripts/lib/plan-rules.mjs','scripts/lib/brief-words.mjs','scripts/lib/browser.mjs','scripts/nudge.mjs','scripts/guess.mjs','scripts/lib/nudge.mjs','scripts/lib/guess.mjs','scripts/lib/ask-model.mjs','scripts/lib/check-engine.mjs','scripts/lib/blockout-page.mjs','src/app/screens/preview.js','src/effects/vignettes/blockout.js',`plans/qwen/goals/${bare(name)}.layout.json`,`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/lib/realism.mjs', 'scripts/lib/body.mjs', 'plans/qwen/verbs/sweep.json', 'plans/qwen/verbs/index.json', ...['hand-over', 'wear-face', 'wear-head', 'unlock-open', 'leap', 'eat-drink'].map((v) => `plans/qwen/verbs/${v}.json`), 'scripts/plan-lint.mjs', 'scripts/lib/plan-lint.mjs', 'scripts/plan-check.mjs', 'scripts/kit-try.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts', 'scripts/probe.mjs', 'scripts/object-check.mjs', 'scripts/object-verify.mjs', 'scripts/lib/object-probes.mjs', 'scripts/lib/object-views.mjs', 'scripts/lib/object-rounds.mjs', 'scripts/lib/object-review-io.mjs', 'scripts/pi/skills/make-an-object/SKILL.md', 'scripts/describe-object.mjs', 'scripts/read-back.mjs', 'src/effects/pieces/objects/library.json', 'scripts/lib/object-lint.mjs', 'src/effects/pieces/object-parts.js', 'src/effects/pieces/shape-kit.js', 'src/effects/vignettes/object-view.js', ...(existsSync(`${Q}/${name}`) ? [readFileSync(`${Q}/${name}`, 'utf8').match(/^Probe:\s*(\S+\.json)\s*$/m)?.[1]].filter(Boolean) : [])];
+const PROTECTED = (name) => ['scripts/lib/input-json.mjs','scripts/lib/queue-policy.mjs','scripts/lib/launch-local.mjs','scripts/lib/plan-shapes.mjs','scripts/lib/plan-rules.mjs','scripts/lib/brief-words.mjs','scripts/lib/browser.mjs','scripts/nudge.mjs','scripts/guess.mjs','scripts/lib/nudge.mjs','scripts/lib/guess.mjs','scripts/lib/idea-stage.mjs','scripts/lib/object-rounds.mjs','scripts/merge-keys.mjs','.gitattributes','scripts/lib/ask-model.mjs','scripts/lib/check-engine.mjs','scripts/lib/blockout-page.mjs','src/app/screens/preview.js','src/effects/vignettes/blockout.js',`plans/qwen/goals/${bare(name)}.layout.json`,`${Q}/${name}`, 'scripts/qwen-models.json', `plans/qwen/goals/${bare(name)}.json`, 'scripts/inspect.mjs', 'scripts/lib/goals.mjs', 'scripts/lib/inspect-page.mjs', 'scripts/motion.mjs', 'scripts/lib/motion.mjs', 'scripts/lib/motion-page.mjs', 'scripts/seat.mjs', 'scripts/lib/seat.mjs', 'scripts/lib/seat-page.mjs', 'scripts/lib/pixel-page.mjs', 'scripts/lib/realism.mjs', 'scripts/lib/body.mjs', 'plans/qwen/verbs/sweep.json', 'plans/qwen/verbs/index.json', ...['hand-over', 'wear-face', 'wear-head', 'unlock-open', 'leap', 'eat-drink'].map((v) => `plans/qwen/verbs/${v}.json`), 'scripts/plan-lint.mjs', 'scripts/lib/plan-lint.mjs', 'scripts/plan-check.mjs', 'scripts/kit-try.mjs', 'scripts/scene-lint.mjs', 'scripts/lib/scene-lint.mjs', 'scripts/qwen-watch.mjs', 'scripts/qtool.mjs', 'scripts/pi/jp-tools.ts', 'scripts/probe.mjs', 'scripts/object-check.mjs', 'scripts/object-verify.mjs', 'scripts/lib/object-probes.mjs', 'scripts/lib/object-views.mjs', 'scripts/lib/object-rounds.mjs', 'scripts/lib/object-review-io.mjs', 'scripts/pi/skills/make-an-object/SKILL.md', 'scripts/describe-object.mjs', 'scripts/read-back.mjs', 'src/effects/pieces/objects/library.json', 'scripts/lib/object-lint.mjs', 'src/effects/pieces/object-parts.js', 'src/effects/pieces/shape-kit.js', 'src/effects/vignettes/object-view.js', ...(existsSync(`${Q}/${name}`) ? [readFileSync(`${Q}/${name}`, 'utf8').match(/^Probe:\s*(\S+\.json)\s*$/m)?.[1]].filter(Boolean) : [])];
 function guard(name, base) {
   const files = PROTECTED(name);
   const diff = gitArgs('diff','--no-renames','--name-only','-z',base,'--',...files).split('\0').filter(Boolean);
@@ -936,7 +972,7 @@ async function executeTask(name) {
     if (eased.length || fails.length) { git(`add ${gl} "${Q}/${name}"`); git(`commit -q -m "Real objects measured for ${bare(name)}"`); base = git('rev-parse HEAD'); plan = readFileSync(`${Q}/${name}`, 'utf8').replace(/^\uFEFF/,''); }
     rec.push(`Real-object layout rechecked before builder${fails.length ? `: ${fails.length} goal${fails.length > 1 ? 's' : ''} passed on to it` : ''}.`);
   }
-  let why = null, badNote = null, notes = '', reviews = 0, outcome = null, lastCheck = null, round = 0, ran = 0;
+  let why = null, badNote = null, notes = '', reviews = 0, outcome = null, lastCheck = null, round = 0, ran = 0, sentBack = false;
   const say = (s) => { rec.push(s); log(s.split('\n')[0]); };
   if (M.error) {   // a model the watcher can't run: say so once (a NOT DONE report), don't retry every minute
     mkdirSync(D, { recursive: true }); writeFileSync(`${D}/${name}`, `# NOT DONE (written by qwen-watch)\n\nThe plan's model can't run: ${M.error}.\n`);
@@ -988,8 +1024,14 @@ async function executeTask(name) {
     if (!lastCheck.ok) { why = syntaxNote(base) + (badNote ? `${badNote}\n\n` : '') + checkText(lastCheck) + (g ? `\n\nAlso: the watcher ${g}.` : ''); badNote = null; push(name, rec); continue; }
     // The review starts on a clean tree. Checkers can leave tracked render artefacts.
     commitLeftovers('Build checks ' + name);
-    // on record for the person who judges the scene: what a fresh pair of eyes takes it to mean (no verdict yet)
-    if (lastCheck.card ?? plan.match(/^Card:[ \t]*(\S+)/m)?.[1]) await guessMeaning(plan.match(/^Card:[ \t]*(\S+)/m)[1], M, [], rec, say);
+    // what two fresh pairs of eyes take it to mean. Another word: one round to fix that, then the card waits for a person
+    // instead of being approved (2026-12-22: both 忙しい scenes passed every number, were approved, and taught another word)
+    const lostTo = plan.match(/^Card:[ \t]*(\S+)/m)?.[1] ? await guessMeaning(plan.match(/^Card:[ \t]*(\S+)/m)[1], M, [], rec, say) : null;
+    if (lostTo && sentBack) { outcome = `NEEDS A LOOK: every number passes, but it reads as another word: ${lostTo.replace(/\s+/g, ' ').slice(0, 220)}`; break; }
+    if (lostTo && round < ROUNDS) {
+      sentBack = true; why = `Every measured goal passes, but two fresh models that saw only the finished scene took it for another word.\n\n${lostTo}\n\nKeep the plan's story and goals. Make what says the meaning bigger, clearer and last, and make what says the other word smaller or quieter, then check the goals again.`;
+      say('Watcher: sent back, it reads as another word'); push(name, rec); continue;
+    }
     const who = planReviewer(plan) === 'local' ? 'local reviewer' : 'Opus';
     if (reviewOff && who === 'Opus') { outcome = `CHECKS PASS, NOT REVIEWED (review ${reviewOff})`; break; }
     let v = null;
@@ -1027,6 +1069,84 @@ function sync() {
   catch (e) { try { git('merge --abort'); } catch {} throw new Error(`the pull could not merge (a conflict: fix it by hand): ${e.stderr?.toString().trim() || e.message}`); }
 }
 
+// ---- several agents at once ----
+function agentCount() {
+  let n = arg('--agents'); if (n == null) try { n = JSON.parse(readFileSync('scripts/qwen-models.json', 'utf8')).agents; } catch {}
+  return Math.min(16, Math.max(1, Math.floor(Number(n)) || 1));
+}
+const queueRows = () => (existsSync(Q) ? readdirSync(Q) : []).filter(f => f.endsWith('.md')).map(name => {
+  const report = existsSync(`${D}/${name}`), file = `${LOOP}/${bare(name)}.md`;
+  return {name,report,text:readFileSync(`${Q}/${name}`,'utf8').replace(/^\uFEFF/,''),loop:report && existsSync(file) ? readFileSync(file,'utf8') : ''};
+});
+const inDir = (dir, ...args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8', maxBuffer: 32 << 20, stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+// an agent's own copy of the repo, at this checkout's commit: a git worktree (it shares the history), with this
+// checkout's node_modules. What an earlier, interrupted run left there is thrown away: its task was never merged.
+function agentCopy(slot) {
+  // (git must not see the link: "node_modules/" in .gitignore means a real folder)
+  const ex = join(resolvePath(git('rev-parse --git-common-dir')), 'info', 'exclude'), had = existsSync(ex) ? readFileSync(ex, 'utf8') : '';
+  if (!/^\/node_modules$/m.test(had)) { mkdirSync(dirname(ex), { recursive: true }); writeFileSync(ex, `${had.trimEnd()}\n/node_modules\n`); }
+  const dir = join(process.env.QWEN_AGENTS_DIR || `${resolvePath('.')}-agents`, String(slot)), head = git('rev-parse HEAD'), branch = `agent-${slot}`;
+  if (!existsSync(join(dir, '.git'))) { mkdirSync(dirname(dir), { recursive: true }); gitArgs('worktree', 'prune'); gitArgs('worktree', 'add', '-q', '--force', '-B', branch, dir, head); }
+  else { try { inDir(dir, 'merge', '--abort'); } catch {} inDir(dir, 'checkout', '-q', '-f', '-B', branch, head); inDir(dir, 'clean', '-fdq'); }
+  if (existsSync('node_modules') && !existsSync(join(dir, 'node_modules'))) symlinkSync(resolvePath('node_modules'), join(dir, 'node_modules'), WIN ? 'junction' : 'dir');
+  // (the watcher's own tests passed here already: an agent's npm test need not run them again)
+  if (existsSync('.cache/pipeline-tests.json')) { mkdirSync(join(dir, '.cache'), { recursive: true }); copyFileSync('.cache/pipeline-tests.json', join(dir, '.cache/pipeline-tests.json')); }
+  return dir;
+}
+const SERVER_EXIT = 75, tries = new Map();   // tasks an unreachable server cut off, and how often
+function startAgent(name, slot, n) {
+  const dir = agentCopy(slot), base = inDir(dir, 'rev-parse', 'HEAD'), pass = process.argv.slice(2).filter((a, i, all) => !['--agents', '--every', '--once'].includes(a) && !['--agents', '--every'].includes(all[i - 1]));
+  const env = { ...process.env, QWEN_SLOW: String(1 + (n - 1) / 4), JP_CPUS: String(Math.max(1, Math.floor(cpus().length / n))) };
+  const proc = spawnLocal(process.execPath, ['scripts/qwen-watch.mjs', '--task', name, ...pass], { cwd: dir, env, detached: !WIN, stdio: ['ignore', 'pipe', 'pipe'] });
+  const show = (d) => { for (const l of d.toString('utf8').split(/\r?\n/)) if (l.trim()) console.log(`(${slot}) ${l}`); };
+  proc.stdout.on('data', show); proc.stderr.on('data', show);
+  const done = new Promise((ok) => { proc.on('error', (e) => { log(e.message); ok({ name, slot, dir, base, code: -1 }); }); proc.on('close', (code) => ok({ name, slot, dir, base, code })); });
+  agents.set(name, { proc, slot, done }); log(`Starting ${name} (agent ${slot})`);
+}
+// an agent's finished commits come back here. A clash (two tasks changed the same lines) keeps the agent's work on a
+// branch of its own and says so in the task's report; nothing here is left half merged.
+function bringBack({ name, slot, dir, code }) {
+  if (code === SERVER_EXIT) { const k = (tries.get(name) ?? 0) + 1; tries.set(name, k); if (k < 3) { log(`${name}: the model server stopped answering; it will run again`); return false; } }
+  else if (code !== 0) { const k = (tries.get(name) ?? 0) + 1; tries.set(name, k); if (k < 2) { log(`${name}: agent ${slot} stopped (exit ${code}); it will run again`); return true; } }
+  const before = git('rev-parse HEAD'); let clash = null;
+  try { gitArgs('-c', 'merge.jpkeys.driver=node scripts/merge-keys.mjs %O %A %B %P', 'merge', '-q', '--no-ff', '--no-edit', '-m', `Merge ${bare(name)} (agent ${slot})`, `agent-${slot}`); }
+  catch (e) { clash = gitArgs('diff', '--name-only', '--diff-filter=U').split(/\r?\n/).filter(Boolean).join(', ') || (e.stderr?.toString().trim() ?? e.message); try { git('merge --abort'); } catch {} }
+  if (!clash) { const bad = brokenJs(before); if (bad.length) { clash = `${bad.join(', ')} (merged, it no longer parses)`; gitArgs('reset', '-q', '--hard', before); } }
+  if (!clash && existsSync(`${D}/${name}`)) return true;
+  // no clean merge, or an agent that ended twice without a report: say so, once, so the task doesn't start over for ever
+  const keep = `agent-work/${bare(name)}`; gitArgs('branch', '-f', keep, `agent-${slot}`);
+  try { gitArgs('push', '-q', '-f', 'origin', keep); } catch {}
+  const why = clash ? `its work could not be merged: ${clash}` : `the agent stopped (exit ${code}) before a report`;
+  mkdirSync(D, { recursive: true }); mkdirSync(LOOP, { recursive: true });
+  writeFileSync(`${D}/${name}`, `# NOT DONE (written by qwen-watch)\n\n${why[0].toUpperCase()}${why.slice(1)}. The work is on the branch ${keep}.\n`);
+  writeFileSync(`${LOOP}/${bare(name)}.md`, `# Loop: ${name}\n\n## Outcome: NOT DONE: ${why.replace(/\s+/g, ' ')}\n`);
+  commitLeftovers(`Agent work kept aside: ${name}`); log(`${name}: ${why}; kept on the branch ${keep}`);
+  return true;
+}
+async function manyAgents(n) {
+  const mark = gitArgs('rev-parse', '--git-path', 'qwen-active.json'); let stop = false, said = '';
+  writeFileSync(mark, JSON.stringify({ name: `${n} agents`, pid: process.pid }), { flag: 'wx' });
+  try {
+    for (;;) {
+      const { ready, waiting } = readyTasks(queueRows(), [...agents.keys()]);
+      if (!stop) for (const name of ready.slice(0, Math.max(0, n - agents.size))) {
+        const used = new Set([...agents.values()].map((a) => a.slot)); let slot = 1; while (used.has(slot)) slot++;
+        startAgent(name, slot, n);
+      }
+      if (!agents.size) { if (!stop) waiting.forEach(log); return; }
+      const now = [...agents.keys()].join(', '); if (now !== said) { said = now; log(`${agents.size} of ${n} agents working: ${now}`); }
+      // until one is done, or it is time to look for new tasks
+      const r = await Promise.race([...[...agents.values()].map((a) => a.done), new Promise((ok) => setTimeout(ok, every).unref?.())]);
+      if (r) { agents.delete(r.name); if (!bringBack(r)) stop = true; }
+      try {
+        sync(); if (git('rev-list --count FETCH_HEAD..HEAD') !== '0') gitArgs('push', '-q', 'origin', BRANCH);
+      } catch (e) { log(`could not pull or push now: ${e.stderr?.toString().trim() || e.message}`); }
+      if (r) log(`${r.name}: ${queueRows().find((x) => x.name === r.name)?.loop.match(/^## Outcome: (.*)$/m)?.[1] ?? 'stopped'}`);
+      if (!stop && fingerprint() !== SELF_TEXT) { stop = true; log('the watcher itself was updated: the agents finish what they are on, then it restarts'); }
+    }
+  } finally { for (const a of agents.values()) kill(a.proc); agents.clear(); try { unlinkSync(mark); } catch {} }
+}
+
 async function pass() {
   const active = gitArgs('rev-parse','--git-path','qwen-active.json');
   // a marker left by a worker that is gone (window closed, PC restarted) with nothing uncommitted is cleared: the task
@@ -1053,13 +1173,12 @@ async function pass() {
     const r = spawnSync(process.execPath, process.argv.slice(1), { stdio: 'inherit' });
     process.exit(r.status ?? 0);
   }
+  const n = agentCount();
+  if (n > 1) return manyAgents(n);
   // No two watcher instances may own a checkout. A crashed worker leaves a visible hold.
   const attempted = new Set();
   while (existsSync(Q)) {
-    const rows = readdirSync(Q).filter(f => f.endsWith('.md')).map(name => {
-      const report = existsSync(`${D}/${name}`), file = `${LOOP}/${bare(name)}.md`;
-      return {name,report,text:readFileSync(`${Q}/${name}`,'utf8').replace(/^\uFEFF/,''),loop:report && existsSync(file) ? readFileSync(file,'utf8') : ''};
-    });
+    const rows = queueRows();
     const {next,waiting} = schedule(rows);
     if (!next) { waiting.forEach(log); return; }
     if (attempted.has(next)) throw Error('no queue progress: ' + next);
@@ -1114,6 +1233,11 @@ if (!reviewOff && REVIEWER !== 'local') { const v = await run(CLAUDE, ['--versio
 if (reviewOff) log(`Opus review ${reviewOff}`);
 { const M = modelFor(DEFAULT_MODEL); if (M.error) { log(`can't start: ${M.error}`); process.exit(1); }
   log(`watching ${BRANCH} for plans in ${Q} with ${M.label} (pi ${M.pi}${M.repair ? `; repair rounds --thinking ${M.repair}` : ''}); a plan's "Model:" line picks another (Ctrl+C stops)`); }
+// one agent's work: this one task in this copy; the watcher that started it merges the commits
+if (arg('--task')) {
+  try { const r = await doPlan(arg('--task')); process.exit(r === SERVER_DOWN ? SERVER_EXIT : 0); }
+  catch (e) { log(`error: ${e.stderr?.toString().trim() || e.message}`); process.exit(e.message === SERVER_DOWN ? SERVER_EXIT : 1); }
+}
 for (;;) {
   try { await pass(); } catch (e) { log(`error: ${e.stderr?.toString().trim() || e.message}`); if (once) process.exitCode = 1; }
   if (once) break;

@@ -26,7 +26,7 @@ const { list, build } = knobs(layout.things, { keep, big: goals.filter((g) => g.
 if (!list.length) { console.log('nothing may move'); process.exit(2); }
 
 // (a worker is a browser of its own: a page's work runs on one core. Two cores stay free for the model and the server)
-const N = Math.max(1, Math.min(8, Number(arg('--workers', Math.max(1, Math.min(8, Math.floor(cpus().length / 2)))))));
+const N = Math.max(1, Math.min(8, Number(arg('--workers', Math.max(1, Math.min(8, Number(process.env.JP_CPUS) || Math.floor(cpus().length / 2)))))));
 const crew = await Promise.all([...Array(N)].map(() => openEngine({ id, effect, goals, loop })));
 const zero = list.map(() => 0), short = (rows) => rows.filter((r) => !r.ok).map((r) => `  FAIL ${r.goal}`);
 let tried = 0;

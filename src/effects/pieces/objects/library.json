@@ -687,5 +687,36 @@
    0.21
   ],
   "k": 1
+ },
+ "handset": {
+  "what": "the red receiver of an old telephone, standing on end, both cups facing +z; at an ear (kit a.phoneAtEar, layout worn on ear) it says \"on the phone\" where a smartphone vanishes behind the hand",
+  "size": [
+   0.042,
+   0.12,
+   0.048
+  ],
+  "real": [
+   0.08,
+   0.23,
+   0.09
+  ],
+  "k": 1
+ },
+ "folder": {
+  "what": "a closed coloured file of papers lying flat, its white sheets showing at the front edge; opts.colour 0 red, 1 yellow, 2 blue, 3 green, 4 orange; stacked they say \"work\"",
+  "size": [
+   0.17,
+   0.035,
+   0.133
+  ],
+  "real": [
+   0.32,
+   0.066,
+   0.25
+  ],
+  "k": 1,
+  "opts": {
+   "colour": 1
+  }
  }
 }

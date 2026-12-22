@@ -34,7 +34,7 @@ function run(cmd, args, ms) {
     try { p = spawnLocal(cmd, args, {stdio:['ignore','pipe','pipe']}); }
     catch (e) { ok({code:2, out:e.message, timedOut}); return; }
     p.stdout.on('data', (d) => out.push(d)); p.stderr.on('data', (d) => out.push(d));
-    const timer = setTimeout(() => { timedOut = true; try { if (WIN) execSync(`taskkill /pid ${p.pid} /T /F`, { stdio: 'ignore' }); else p.kill(); } catch {} }, ms);
+    const timer = setTimeout(() => { timedOut = true; try { if (WIN) execSync(`taskkill /pid ${p.pid} /T /F`, { stdio: 'ignore' }); else p.kill(); } catch {} }, ms * (Number(process.env.QWEN_SLOW) || 1));
     p.on('error', (e) => out.push(Buffer.from(`\n${e.message}\n`)));
     p.on('close', (code) => { clearTimeout(timer); ok({ code, timedOut, out: Buffer.concat(out).toString('utf8') }); });
   });

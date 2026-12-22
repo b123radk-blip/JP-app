@@ -1,2 +1,7 @@
 src/effects/vcat-hb.js merge=union
+src/effects/vcat-qw.js merge=jpkeys
+src/effects/pieces/objects/library.json merge=jpkeys
+src/effects/pieces/objects/index.js merge=union
+plans/qwen/results.md merge=union
+plans/qwen/queue/*.md merge=union
 *.cmd text eol=crlf

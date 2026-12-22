@@ -79,3 +79,5 @@ import obj_desk_fan_gl from './desk-fan-gl.js'; OBJECTS['desk-fan-gl'] = obj_des
 import obj_soap from './soap.js'; OBJECTS['soap'] = obj_soap;
 import obj_lightbox from './lightbox.js'; OBJECTS['lightbox'] = obj_lightbox;
 import obj_letters from './letters.js'; OBJECTS['letters'] = obj_letters;
+import obj_handset from './handset.js'; OBJECTS['handset'] = obj_handset;
+import obj_folder from './folder.js'; OBJECTS['folder'] = obj_folder;

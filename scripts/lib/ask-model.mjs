@@ -17,7 +17,7 @@ export function lastJson(txt, key) {
   }
   return null;
 }
-export async function askModel(flags, text, { key, img = null, log = null, ms = 4 * 60000 }) {
+export async function askModel(flags, text, { key, img = null, log = null, ms = 4 * 60000 * (Number(process.env.QWEN_SLOW) || 1) }) {
   const tok = randomBytes(6).toString('hex'), dir = '.cache/probe-anon', sess = `${dir}/session-${tok}`, pf = `${dir}/prompt-${tok}.md`, anon = img && `${dir}/img-${tok}.png`;
   mkdirSync(dir, { recursive: true });
   if (img) { copyFileSync(img, anon); text = text.replace('{IMG}', anon); }

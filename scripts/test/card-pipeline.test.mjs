@@ -167,13 +167,19 @@ function worker(t,mode='ok') {
   write('src/effects/pieces/objects/index.js','export const OBJECTS = {};\n');
   write('src/effects/pieces/objects/library.json','{}');
   write('content/cards/demo.json','{"effect":{}}');
-  write('plans/qwen/queue/a.md','Task: plan\r\nCard: demo\r\nModel: basalt\r\nBuild model: basalt-mix\r\nBuild: b.md\r\nOut: p/plan.md, p/layout.json, p/goals.json, p/objects.json\r\n');
+  write('plans/qwen/queue/a.md','Task: plan\r\nCard: demo\r\nModel: basalt\r\nBuild model: basalt-mix\r\nBuild: b.md\r\n'+(mode==='ideas'?'':'Idea: a crate\r\n')+'Out: p/plan.md, p/layout.json, p/goals.json, p/objects.json\r\n');
   const fake=file('fixture.mjs');
   write('fixture.mjs',`#!/usr/bin/env node
 import fs from 'node:fs';
 const log=x=>fs.appendFileSync('.cache/calls',x+'\\n');
 const p=fs.readFileSync(process.argv.find(x=>x.startsWith('@')).slice(1),'utf8');
-if(p.includes('you are the planner')) {
+if(p.includes('Do ONLY this now')) {
+ log('ideas'); const again=p.includes('none says the word'); fs.mkdirSync('p',{recursive:true});
+ fs.writeFileSync('p/plan.md','## Ideas\\n'+[1,2,3].map(n=>n+'. '+(again?'New idea ':'Idea ')+n+' happens. Scores: instant 3, story 3, life 3, new 3, sense 3 = 15').join('\\n')+'\\n\\n**Pick: idea 1**\\n');
+} else if(p.includes('You judge ideas')) {
+ log('judge'); console.log(JSON.stringify({scores:[1,2,3].map(n=>({idea:n,instant:2,story:2,life:2,new:n===3?3:2,sense:2,why:'w'}))}));
+} else if(p.includes('you are the planner')) {
+ fs.writeFileSync('.cache/planner.md',p);
  log('plan');
  if(process.env.MODE==='offline'){console.log('ECONNREFUSED');process.exit(1);}
  fs.mkdirSync('p',{recursive:true});
@@ -206,7 +212,11 @@ if(p.includes('you are the planner')) {
   emit('motion','## Motion goals: 1 of 1 PASS\n  PASS moves smoothly: ok');
   emit('scene-lint','## Code check: 0 errors');
   emit('qtool','restored');
-  emit('guess','## What does it teach? READS (x)\n\n  GUESSED the scene: said "a crate" first');
+  write('scripts/guess.mjs',`const fs=await import('node:fs'), mode=process.env.MODE;
+    if(process.argv.includes('--ideas')){ const again=fs.readFileSync('p/plan.md','utf8').includes('New idea');
+      console.log('## What does it teach? READS\\n\\n'+[1,2,3].map(n=>again&&n===2?'  GUESSED idea 2: said "a crate" first':'  LOST idea '+n+(n===1?' (your pick)':'')+': reads as "a bus"').join('\\n'));process.exit(1); }
+    const lost=mode==='reads'&&!process.argv.includes('--layout')||mode==='roughlost'&&process.argv.includes('--layout');
+    console.log('## What does it teach? '+(lost?'LOST':'READS')+' (x)\\n\\n  '+(lost?'LOST the scene: reads as "a bus" (guesses: "a bus")':'GUESSED the scene: said "a crate" first'));process.exit(lost?1:0);`);
   write('scripts/nudge.mjs',`(await import('node:fs')).writeFileSync('p/nudged','x');console.log('All pass: 1 of 1\\nMoved: crate x -0.042u');`);
   write('scripts/probe.mjs',`if(process.argv.includes('--goals') && process.env.MODE==='drop'){
     console.log('ERROR: the model server is not answering');process.exit(2);
@@ -222,8 +232,8 @@ if(p.includes('you are the planner')) {
     process.exit(n===rows.length?0:1);
   } console.log('## Picture questions: 1 of 1 PASS\\n  PASS which: a');`);
   git('add','.');git('commit','-qm','fixture');git('push','-qu','origin','worker');
-  const run=()=>spawnSync(process.execPath,['scripts/qwen-watch.mjs','--once','--no-review','--reviewer','local','--model','basalt'],{
-    cwd,timeout:45000,encoding:'utf8',env:{...process.env,PI_ARGS:'',PI_CMD:fake,PI_JS:fake,MODE:mode,QWEN_BRANCH:'worker',...(mode==='nudge'?{}:{QWEN_PLAN_ONE_ROUND:'1'}),npm_config_offline:'true'}});
+  const run=(...more)=>spawnSync(process.execPath,['scripts/qwen-watch.mjs','--once','--no-review','--reviewer','local','--model','basalt',...more,'--agents','1'],{
+    cwd,timeout:45000,encoding:'utf8',env:{...process.env,PI_ARGS:'',PI_CMD:fake,PI_JS:fake,MODE:mode,QWEN_BRANCH:'worker',QWEN_AGENTS_DIR:join(root,'agents'),...(mode==='nudge'?{}:{QWEN_PLAN_ONE_ROUND:'1'}),npm_config_offline:'true'}});
   return {run,read,write,git,has:p=>existsSync(file(p))};
 }
 for(const [mode,expected] of [['nudge','plan build object replay build review'],['detail','plan object object replay build review'],['above','plan object replay build review'],['worse','plan object object object replay build review'],['ok','plan object replay build review'],['failed','plan object object object'],['small','plan object replay build review'],['gone','plan object replay'],['odd','plan object object replay build review'],['drop','plan object replay build'],['offline','plan']]) {
@@ -260,6 +270,41 @@ for(const [mode,expected] of [['nudge','plan build object replay build review'],
     }
   });
 }
+test('ideas come first: none says the word, so three new ones; the one that is guessed is planned and not judged again',t=>{
+  const w=worker(t,'ideas'), r=w.run(), out=r.stdout+r.stderr;
+  assert.equal(w.read('.cache/calls').trim().split(/\r?\n/).slice(0,5).join(' '),'ideas judge ideas judge plan',out);
+  assert.match(w.read('.cache/planner.md'),/plan idea 2 and keep/);
+  assert.match(w.read('plans/qwen/loop/a.md'),/Ideas first \(try 2\): idea 2/);
+});
+test('a finished scene that reads as another word goes back once, then waits for a person; it is never approved',t=>{
+  const w=worker(t,'reads'), r=w.run(), out=r.stdout+r.stderr;
+  assert.equal(w.read('.cache/calls').trim().split(/\r?\n/).join(' '),'plan object replay build build',out);
+  assert.match(w.read('plans/qwen/loop/b.md'),/## Outcome: NEEDS A LOOK: .*reads as "a bus"/);
+});
+test('a plan whose rough scene still reads as another word is held, not built',t=>{
+  const w=worker(t,'roughlost'); w.run();
+  assert.match(w.read('plans/qwen/loop/a.md'),/## Outcome: NEEDS OPUS: the plan passes its numbers but teaches another word/);
+  assert.ok(!w.has('plans/qwen/queue/b.md'));
+});
+test('three agents at once: every task is done in its own copy and merged back, a clash is kept aside',t=>{
+  const w=worker(t,'ok');
+  w.write('src/effects/vcat-qw.js',"export const QW = {\n  'q-old': 1,\n};\n"); w.write('src/same.js','export const a = 0;\n');
+  w.write('.gitattributes',readFileSync('.gitattributes','utf8')); w.write('plans/qwen/results.md','# results\n');
+  const pi=w.read('fixture.mjs').replace("else {log('build');}",`else {log('build'); const n=p.match(/([xy][12])\\.md/)?.[1]; if(n){
+    fs.writeFileSync('src/effects/vcat-qw.js',fs.readFileSync('src/effects/vcat-qw.js','utf8').replace('\\n};',"\\n  'q-"+n+"': 2,\\n};")); if(n[0]==='y') fs.writeFileSync('src/same.js','export const a = "'+n+'";\\n'); }}`);
+  w.write('fixture.mjs',pi);
+  for(const n of ['x1','x2','y1','y2']) w.write('plans/qwen/queue/'+n+'.md','Task: build\nModel: basalt\n# '+n+'\n');
+  w.git('add','.');w.git('commit','-qm','four builds');w.git('push','-q','origin','worker');
+  const r=w.run('--agents','3'), out=r.stdout+r.stderr;
+  assert.equal(r.status,0,out); assert.match(out,/3 of 3 agents working/);
+  for(const n of ['x1','x2','y1','y2','a','b','b-obj-crate']) assert.ok(w.has('plans/qwen/done/'+n+'.md'),n+'\n'+out);
+  const list=w.read('src/effects/vcat-qw.js'); for(const k of ['q-old','q-x1','q-x2']) assert.ok(list.includes("'"+k+"'"),list);
+  const kept=['y1','y2'].filter(n=>/could not be merged/.test(w.read('plans/qwen/loop/'+n+'.md'))); assert.equal(kept.length,1,out);
+  assert.ok(w.git('branch','--list','agent-work/*').includes(kept[0]));
+  assert.match(w.read('plans/qwen/loop/b.md'),/APPROVED by local/);
+  assert.equal(w.git('status','--porcelain'),''); assert.ok(!w.has('.git/qwen-active.json'));
+  assert.equal(w.git('rev-parse','HEAD'),w.git('rev-parse','origin/worker'));
+});
 test('pre-existing untracked changes and interrupted checkout stay untouched',t=>{
   const w=worker(t);
   w.write('notes.txt','keep');assert.match(w.run().stdout,/untracked files \(left alone\): notes\.txt/);

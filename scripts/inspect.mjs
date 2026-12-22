@@ -207,6 +207,7 @@ function faultsOf(m) {
   const gap = (t) => Math.abs(Number(/gap (-?[\d.]+)u/.exec(t)?.[1] ?? 0));
   return [...m.support.filter((s) => s.fault).map((s) => ({ text: s.text, point: s.point, score: gap(s.text) })),
     ...m.through.map((h) => ({ text: h.text, point: h.point, score: Number(/(\d+) skin points/.exec(h.text)?.[1] ?? 1) })),
+    ...(m.wrong ?? []).map((h) => ({ text: h.text, point: h.point, score: 2 })),
     ...m.touching.map((h) => ({ text: h.text, point: h.point, score: 1 })),
     ...m.fits.filter((h) => h.fault).map((h) => ({ text: `${h.text}: FITS BADLY`, point: h.point, score: 100 - h.cover })),
     ...m.hidden.filter((h) => h.pct != null && !h.prop && (h.glyph ? h.pct < 80 : h.pct < 85 || h.frame < 90)).map((h) => ({ text: h.text, id: h.id, hidden: true, score: 100 - Math.min(h.pct, h.frame) }))];

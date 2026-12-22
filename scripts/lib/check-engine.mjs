@@ -52,6 +52,7 @@ export async function openEngine({ id, effect, goals, loop }) {
     }
     const text = gc.lines(spans, 0.25).filter((l) => /^  (PASS|FAIL)/.test(l));
     gc.scores().forEach((s, i) => { if (moments.some((dt) => inWin(s.goal, dt))) rows.push({ goal: s.goal.goal, ok: s.ok, frac: s.frac, short: s.short, text: text[i].trim() }); });
+    for (const w of gc.broken()) rows.push({ goal: w.rule, ok: false, frac: w.at.size / moments.length, short: 0.3, text: `FAIL (every card) ${w.text}` });
     if (moveGoals.length || fine) {
       const step = fine ? 1 / 30 : 0.1, dts = []; for (let dt = -0.5; dt <= loop + 0.5 + 1e-9; dt += step) dts.push(Math.round(dt * 1000) / 1000);
       const r = await page.evaluate(track, { times: dts.map((d) => end + d) }); if (r.error) throw Error(r.error);

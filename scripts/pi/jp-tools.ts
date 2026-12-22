@@ -16,7 +16,7 @@ function qtool(cwd, args, signal, script = "scripts/qtool.mjs") {
     const out = [];
     let killed = false;
     const stop = () => { killed = true; p.kill(); };
-    const timer = setTimeout(stop, 6 * 60000);
+    const timer = setTimeout(stop, 6 * 60000 * (Number(process.env.QWEN_SLOW) || 1));
     signal?.addEventListener?.("abort", stop, { once: true });
     p.stdout.on("data", (d) => out.push(d));
     p.stderr.on("data", (d) => out.push(d));
@@ -46,7 +46,7 @@ export default function (pi) {
       return {block:true, reason:"Blind trial. This reference is excluded. Continue from the supplied brief."};
   });
   // A shell command has no time limit of its own: one `while(true){}` cost a whole 15-minute round (192b, 2026-12-22).
-  const LIMIT = 240;
+  const LIMIT = Math.round(240 * (Number(process.env.QWEN_SLOW) || 1));
   pi.on("tool_call", event => {
     if (event.toolName !== "bash" || !event.input) return;
     if (!(event.input.timeout > 0) || event.input.timeout > LIMIT) event.input.timeout = LIMIT;

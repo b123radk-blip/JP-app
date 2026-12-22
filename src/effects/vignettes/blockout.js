@@ -37,6 +37,8 @@
 // "head" with "r" (rim radius in heights) seats a hat (a.wear). Give the person before the thing. Sized from the person:
 // `"make": "return spectacles(who('grandpa'))"` (kit-worn.js: rings round his measured eyes, panes, arms; parts lensL
 // lensR rims hingeL hingeR arms; about 3% of the kanji from the seat, so a `big` goal on glasses asks min 3).
+// A phone at the ear: `"worn": { "by": "gal2", "on": "ear", "side": "R", "t": [[0, 8]] }` (a.phoneAtEar): the phone lies
+// against that side of the head and that hand holds it, so give the hand no `hands` entry in those windows.
 // Library objects: `"object": "shoe3"` places the ready object (src/effects/pieces/objects/, list in library.json;
 // `"scale": 1.2`, `"opts": {"on": 1}`), resting on its origin like a made thing. An object the plan's objects.json still
 // has to make (not in the library yet) stands in as its `box` [x, y, z] (its planned size) until it is built.
@@ -180,11 +182,17 @@ function blockout(ctx, spec, stage) {
             if (v < w0 || v > w1) continue;
             const whole = w0 < 0.05 && w1 > loop - 0.05, f = whole || ramp <= 0 ? 1 : Math.min(ease((v - w0) / ramp), ease((w1 - v) / ramp));
             const p0 = it.holder.position.clone(), q0 = it.holder.quaternion.clone();
+            if (wn.on === 'ear') continue;                // with the hands, below
             if (wn.on === 'head') a.wear(it.holder, group, (wn.r ?? 0.1), { sink: wn.sink ?? 0 }); else a.onEyes(it.holder, group, { out: wn.out ?? 0.024 });
             it.holder.position.lerpVectors(p0, it.holder.position.clone(), f); it.holder.quaternion.slerpQuaternions(q0, it.holder.quaternion.clone(), f);
             it.holder.updateMatrixWorld(true);
           }
         }
+      }
+      for (const it of list) for (const [w0, w1] of it.th.worn?.on === 'ear' ? it.th.worn.t ?? [[0, loop]] : []) {
+        const a = actors[it.th.worn.by], k = windowK([w0, w1], v); if (!a || k <= 0) continue;
+        a.phoneAtEar(it.th.worn.side ?? 'R', it.holder, group, k);
+        if (k > 0.5) it.obj.userData.heldBy = a.group.uuid; (it.obj.userData.gripBy ??= []).push(a.group.uuid);
       }
       for (const { th, a } of cast) {
         const hs = th.hands ?? [], side = (h) => h.side ?? 'R';

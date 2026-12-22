@@ -14,13 +14,18 @@ export function dependencyOK(text, loop) {
   return /^APPROVED by /.test(outcome);
 }
 
-// Re-evaluate after every task. Blocked rows stay open for an explicit repair.
-// Wait: all is a drain barrier. It never jumps past an unresolved named dependency.
-export function schedule(rows) {
+// Every task that can start now, in order. running: names already being worked on. A task whose card (or object) a running
+// or earlier-listed task is changing waits for it, so two agents never write the same scene.
+// Wait: all is a drain barrier. It never jumps past an unresolved named dependency, and runs alone.
+export function readyTasks(rows, running = []) {
   const open = rows.filter(r => !r.report).sort((a,b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   const index = new Map(rows.map(r => [r.name, r]));
-  const waiting = [], barriers = [];
+  const subject = (text) => /^Task:[ \t]*object\b/m.test(text) ? 'object ' + (text.match(/^Object:[ \t]*(\S+)/m)?.[1] ?? '?')
+    : text.match(/^Card:[ \t]*(\S+)/m)?.[1] ? 'card ' + text.match(/^Card:[ \t]*(\S+)/m)[1] : null;
+  const busy = new Set(running.map(n => subject(index.get(n)?.text ?? '')).filter(Boolean));
+  const ready = [], waiting = [], barriers = [];
   for (const {name, text} of open) {
+    if (running.includes(name)) continue;
     const deps = [...text.matchAll(/^Wait:[ \t]*([^\r\n]*)/gm)].flatMap(m => m[1].split(/[,\s]+/).filter(Boolean));
     if (!taskFile(name)) { waiting.push(name + ' invalid task filename'); continue; }
     if (deps.length === 1 && deps[0] === 'all') { barriers.push(name); continue; }
@@ -31,10 +36,17 @@ export function schedule(rows) {
       else if (!r.report) reasons.push(n + ' pending (check for a cycle)');
       else if (!dependencyOK(r.text, r.loop)) reasons.push(n + ' failed or unverified');
     }
-    if (!reasons.length) return {next:name, waiting};
-    waiting.push(name + ' blocked by ' + reasons.join(', '));
+    const s = subject(text);
+    if (!reasons.length && s && busy.has(s)) { waiting.push(name + ' waits: another task is on ' + s); continue; }
+    if (!reasons.length) { ready.push(name); if (s) busy.add(s); } else waiting.push(name + ' blocked by ' + reasons.join(', '));
   }
-  return {next: waiting.length ? undefined : barriers[0], waiting};
+  if (!ready.length && !waiting.length && !running.length && barriers.length) ready.push(barriers[0]);
+  return {ready, waiting};
+}
+// Re-evaluate after every task. Blocked rows stay open for an explicit repair.
+export function schedule(rows) {
+  const {ready, waiting} = readyTasks(rows);
+  return {next: ready[0], waiting};
 }
 
 export function blindPatterns(text) {

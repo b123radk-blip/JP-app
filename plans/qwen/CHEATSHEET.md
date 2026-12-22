@@ -74,6 +74,11 @@ The scene's group does not sit at the world's origin. `const { L, W, toWorld } =
 - Reach: `a.handTo('R', worldPoint, k)`. Point in the person's own frame: `a.local(x, y, z)` (in heights, x to its
   left, z to its front).
 - Hold a thing: `a.grip('R', centre, toward, r, k)` then `a.hold(prop, 'R', group, r)` (skill `hold-a-prop`).
+- Look at a FIXED point, not at a thing that goes quickly back and forth (a bar being rubbed, a saw): the middle of its path.
+  A head that swings along fails the motion check ("heads stay steady").
+- On the phone: `a.phoneAtEar('R', handset, group, k)` every frame, last: it lays the phone at the ear, turns it and puts the hand
+  on it (set nothing else). Use the library's red `handset` (scale about 2), the person facing the learner; a smartphone at an
+  ear vanishes behind the hand. Holding a phone by coordinates failed (it floated beside her head).
 - Gestures (k from 0 to 1): `toMouth sip toEar cupEar shadeEyes wave point holdOut bow nod shake write`.
 - Bend: `a.turn('Abdomen' | 'Torso' | 'Head', ax, ay, az)` (+ax tips forward).
 - Body points: `a.at('mouth' | 'eyes' | 'earR' | 'chest' | 'lap' | 'over')`.

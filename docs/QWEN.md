@@ -172,6 +172,34 @@ Measured on 99 minutes of planning: 56% was waiting for plan-check, and half its
   from the finished scene (on record in the loop file, no verdict yet: calibrate it on cards brad has judged first).
 - Shell commands in pi stop after 240 s (`jp-tools.ts`): one `while(true){}` had cost a whole round.
 
+## The idea test counts, and faults no card may have (2026-12-22)
+
+Brad's blind picks on three words agreed with `guess.mjs` every time, while both 忙しい scenes passed every measured goal,
+were approved, and taught another word. So:
+- **Ideas first** (`ideaStage`, `scripts/lib/idea-stage.mjs`): before any layout a short session writes only the three ideas, a fresh
+  model guesses the word from each and the judge scores them; the best one that says the word is planned (none does: three new
+  ones, once). A task line `Idea: <text>` skips this.
+- **LOST means another round.** Asked again by a second fresh model first (one LOST can be bad luck). A rough scene that is
+  still LOST after its repair round is held (NEEDS OPUS), not built. A finished one goes back to the builder once, then ends as
+  `NEEDS A LOOK`, never APPROVED.
+- **Every card** (inspect goals, `ALWAYS` in `scripts/lib/goals.mjs`; motion): a phone beside a head is at the ear and in a hand,
+  nothing someone holds is in another person's face, stacked things touch, and no head swings along with a thing going
+  quickly back and forth (石鹸). Checked on 190 existing cards: no false alarm.
+- Kit: `a.phoneAtEar`, layout `"worn": { "on": "ear" }`, library objects `handset` and `folder`.
+
+## Several agents at once (2026-12-22)
+
+`"agents": 8` in `scripts/qwen-models.json` (or `node scripts/qwen-watch.mjs --agents 8`; `--agents 1` turns it off). The watcher
+starts up to that many tasks side by side. Each runs in its own copy of the repo (git worktrees in `<repo>-agents/1` ... `8`,
+about 300 MB each, made the first time, safe to delete while the watcher is stopped), and its commits are merged back here
+one at a time and pushed.
+- The model server must answer that many requests at once, with a full context for each.
+- Time limits are stretched (2.75 times for 8), since the agents share the model and the CPU.
+- Two tasks on the same card never run together; `Wait:` lines work as before; `Wait: all` runs alone.
+- Shared lists (`vcat-qw.js`, `library.json`) merge entry by entry (`scripts/merge-keys.mjs`). A real clash keeps the work on the
+  branch `agent-work/<task>` and says so in the task's report.
+- Ctrl+C or a server that stops: unfinished tasks start over next time; nothing half done is merged.
+
 ## Read it back (2026-12-07)
 Many misses came from the brief's words, not the building ("two hands" on a clock gave human hands). `node
 scripts/read-back.mjs <object task.md> --model basalt`: a fresh model reads only the brief (no files, no code) and says

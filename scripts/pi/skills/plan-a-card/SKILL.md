@@ -30,6 +30,8 @@ stop tuning it: say in plan.md what fails and why, and go on (a builder or Opus 
   ```
   Three numbered lines, nothing else in the list; the pick is the highest total with sense at least 2 (both checked). A fresh judge then scores your three ideas without your scores; if
   it rates another idea 2 or more higher, or your pick low on sense, the plan comes back to you.
+- **Settled already?** When the task prompt says the ideas are settled (a fresh model guessed the word from each before you
+  started), keep the Ideas section and its `Settled:` line, and plan that idea.
 - **Does it say the word?** Run `guess_meaning` (card, plan) on the three ideas before any layout. A fresh model that never
   sees the word says what each one teaches. LOST names what it reads as instead: change what happens, or pick another.
 - **One idea, nothing extra:** every person, thing and beat must add to the meaning; cut the rest. The LAST thing that
@@ -46,6 +48,9 @@ stop tuning it: say in plan.md what fails and why, and go on (a builder or Opus 
   - **Alive:** every person calls `a.alive(v, { loop, look, lookK })` right after `pose()` (breath, weight shift,
     glances; nobody stands frozen 1.5 s: the motion check fails it). Say in the beats what each person LOOKS at
     (the cup going down, the friend, the bus): layout `"looks": [{ "at": "cup", "t": [a, b] }]` and a `looks` goal.
+    The point is fixed: the middle of a rubbing or sawing path, not the thing itself (her head would swing along).
+    On the phone: layout `"worn": { "by": "gal2", "on": "ear", "side": "R", "t": [[0, 8]] }` on the red `handset` (scale about 2),
+    no `hands` entry for that hand; in the code `a.phoneAtEar`.
     Animals too: a tail, an ear, a head that turns toward what happens.
   - **Bodies:** elbows fold one way and necks turn about 75° at most (the motion check measures them): reach in front
     of the body; turn the body toward a thing behind it instead of twisting the arm.

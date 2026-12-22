@@ -1,0 +1,180 @@
+[
+ {
+  "goal": "the woman shows",
+  "visible": "gal2",
+  "min": 80
+ },
+ {
+  "goal": "the boy shows",
+  "visible": "guy2",
+  "min": 80
+ },
+ {
+  "goal": "the kanji stays clear",
+  "visible": "kanji",
+  "min": 90
+ },
+ {
+  "goal": "the red phone shows at her ear",
+  "big": "handset",
+  "min": 8
+ },
+ {
+  "goal": "the last file shows on the stack",
+  "big": "file4",
+  "min": 8,
+  "t": [
+   5.5,
+   6.9
+  ]
+ },
+ {
+  "goal": "sweat flies off her head at the end",
+  "big": "sweat",
+  "min": 3,
+  "t": [
+   5.6,
+   6.0
+  ]
+ },
+ {
+  "goal": "the learner sees the phone",
+  "sees": "handset",
+  "min": 60,
+  "t": [
+   0,
+   8
+  ]
+ },
+ {
+  "goal": "the learner sees the last file",
+  "sees": "file4",
+  "min": 60,
+  "t": [
+   5.5,
+   6.8
+  ]
+ },
+ {
+  "goal": "nothing through her",
+  "clear": "gal2"
+ },
+ {
+  "goal": "nothing through him",
+  "clear": "guy2"
+ },
+ {
+  "goal": "her arm carries the files",
+  "touches": "file0",
+  "by": "gal2 left hand",
+  "t": [
+   0,
+   8
+  ]
+ },
+ {
+  "goal": "he pulls at her shirt",
+  "point": "guy2 left hand",
+  "near": "gal2 hips",
+  "within": 0.28,
+  "t": [
+   1.0,
+   1.8
+  ]
+ },
+ {
+  "goal": "he pulls again, last tug",
+  "point": "guy2 left hand",
+  "near": "gal2 hips",
+  "within": 0.28,
+  "t": [
+   5.5,
+   6.5
+  ]
+ },
+ {
+  "goal": "file 1 drops onto the stack",
+  "moves": "file1",
+  "dir": "down",
+  "min": 0.6,
+  "t": [
+   1.0,
+   1.4
+  ]
+ },
+ {
+  "goal": "file 4 drops onto the stack",
+  "moves": "file4",
+  "dir": "down",
+  "min": 0.5,
+  "t": [
+   5.0,
+   5.4
+  ]
+ },
+ {
+  "goal": "she looks down at him",
+  "looks": "gal2",
+  "at": "guy2",
+  "t": [
+   1.3,
+   1.6
+  ],
+  "max": 60
+ },
+ {
+  "goal": "she looks at the new file",
+  "looks": "gal2",
+  "at": "file4",
+  "t": [
+   5.1,
+   5.3
+  ],
+  "max": 45
+ },
+ {
+  "goal": "everything at once",
+  "probe": "What is the woman doing in these pictures, all at the same time?",
+  "choices": [
+   "talking on the phone and carrying more and more files while a child pulls at her",
+   "reading books to a child",
+   "stacking books on a shelf",
+   "waving to a friend"
+  ],
+  "answer": "talking on the phone and carrying more and more files while a child pulls at her",
+  "t": [
+   1.4,
+   4.2,
+   5.9
+  ]
+ },
+ {
+  "goal": "red thing is a phone",
+  "probe": "What is the red thing at the side of her head?",
+  "choices": [
+   "a telephone",
+   "a hat",
+   "a brush",
+   "a bow",
+   "a cup"
+  ],
+  "answer": "a telephone",
+  "t": 5.8
+ },
+ {
+  "goal": "she is hard pressed",
+  "probe": "How does the woman feel at the end?",
+  "choices": [
+   "she has too much to do at once",
+   "sleepy",
+   "bored",
+   "she has nothing to do"
+  ],
+  "answer": "she has too much to do at once",
+  "t": [
+   5.0,
+   5.7,
+   6.3
+  ]
+ }
+]

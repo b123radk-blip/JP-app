@@ -134,7 +134,11 @@ export function shortfall(why) {
   }
   return Math.min(2, s);
 }
+// what no card may do, whatever its plan asks (inspect-page.mjs `wrong`); one line each, only on cards it comes up on. A
+// single measured moment is let go (a phone on its way to the ear passes the cheek).
+const ALWAYS = { phone: 'a phone is held at the ear, in a hand', face: 'nothing someone holds is in another person\'s face', stack: 'stacked things lie on each other' };
 export function goalChecker(all) {
+  const always = new Map();   // rule|who -> { rule, at: Set, text }
   const goals = all.filter((g) => !motionGoal(g));
   const seen = goals.map(() => ({ n: 0, bad: [], worst: null }));
   // the names to measure from the learner's seat (props by name; people and the kanji are always measured)
@@ -144,6 +148,7 @@ export function goalChecker(all) {
     watch: () => names,
     // every measured moment (dt: seconds after the last stroke)
     note(m, dt) {
+      for (const w of m.wrong ?? []) { const k = `${w.rule}|${w.text.replace(/\bT\d+ /g, '').replace(/[\d.]+/g, '#').slice(0, 60)}`; if (!always.has(k)) always.set(k, { rule: w.rule, at: new Set(), text: w.text.replace(/\bT\d+ /g, '') }); always.get(k).at.add(dt); }
       goals.forEach((g, i) => {
         if (g.t && (dt < g.t[0] - 1e-6 || dt > g.t[1] + 1e-6)) return;
         const r = judge(g, m), e = seen[i];
@@ -155,16 +160,18 @@ export function goalChecker(all) {
     },
     // for a search (scripts/nudge.mjs): per goal, how often and by how much it misses
     scores: () => seen.map((e, i) => ({ goal: goals[i], ok: e.n > 0 && !e.bad.length, frac: e.n ? e.bad.length / e.n : 1, short: e.short ?? 0 })),
-    failed: () => seen.filter((e) => !e.n || e.bad.length).length,
+    broken: () => [...always.values()].filter((w) => w.at.size > 1),
+    failed() { return seen.filter((e) => !e.n || e.bad.length).length + this.broken().length; },
     lines(spans, step) {
-      const pass = goals.length - this.failed();
-      const out = [`## Goals: ${pass} of ${goals.length} PASS (checked at every moment measured; a goal passes only if it holds at all of them)`, ''];
+      const broken = this.broken(), total = goals.length + broken.length, pass = total - this.failed();
+      const out = [`## Goals: ${pass} of ${total} PASS (checked at every moment measured; a goal passes only if it holds at all of them)`, ''];
       goals.forEach((g, i) => {
         const e = seen[i], when = g.t ? ` (t+${g.t[0]} to t+${g.t[1]})` : '';
         if (!e.n) out.push(`  FAIL ${g.goal ?? JSON.stringify(g)}${when}: no moment measured in its time (add it to --times or use --scan)`);
         else if (e.bad.length) out.push(`  FAIL ${g.goal ?? JSON.stringify(g)}${when}: fails at ${spans(e.bad.sort((a, b) => a - b), step)} of ${e.n} moments; ${[...e.why.values()].slice(0, 3).map((w) => `t+${w.dt}: ${w.why}`).join('; ')}`);
         else out.push(`  PASS ${g.goal ?? JSON.stringify(g)}${when}: ${e.n} moments, ${g.big || g.visible ? 'minimum at' : 'e.g.'} t+${e.ok.dt}: ${e.ok.why}`);
       });
+      for (const w of broken) out.push(`  FAIL (every card) ${ALWAYS[w.rule]}: fails at ${spans([...w.at].sort((a, b) => a - b), step)}; ${w.text}`);
       return [...out, ''];
     },
   };

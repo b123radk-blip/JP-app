@@ -116,6 +116,7 @@ export async function measure({ t, cam, watch = [] }) {
     }
     return [hit[0], hit[1]];
   };
+  const stacks = [];
   const support = solid.map((a) => {
     // the points it stands on: a model's lowest skin points (its soles), a mesh's bottom middle
     // (a mesh shaped like an L or a T, such as a shower column with its arm out, has nothing under its box's middle:
@@ -131,12 +132,16 @@ export async function measure({ t, cam, watch = [] }) {
     // a small thing on a person (a moustache, a hat, a cup in the hand) is worn or held, not standing anywhere
     const carrier = carrierOf(a) ?? holderOf(a);
     if (carrier) return { id: a.id, text: `${label(a)}: carried or worn by ${label(carrier)} (it moves with them: check it sits right in the close-ups)`, gap: 0, point: a.box.getCenter(V()).toArray(), fault: false };
-    const wearer = a.kind === 'mesh' && models().find((m) => m.box.intersectsBox(a.box) && a.box.getSize(V()).length() < 0.5 * m.box.getSize(V()).length());
+    // (really on the body, not just inside the big box round a person: letters stacked by someone's feet stand on the floor)
+    const wearer = a.kind === 'mesh' && models().find((m) => m.box.intersectsBox(a.box) && a.box.getSize(V()).length() < 0.5 * m.box.getSize(V()).length() && skin(m).pts.some((p) => a.box.distanceToPoint(p) < 0.04 * u));
     if (a.o.userData.flies) return { id: a.id, text: `${label(a)}: in the air on purpose (an effect: a star, a heart)`, gap: 0, point: a.box.getCenter(V()).toArray(), fault: false };
     if (wearer) return { id: a.id, text: `${label(a)}: is on ${label(wearer)} (worn or held: check it sits right in the close-ups)`, gap: 0, point: a.box.getCenter(V()).toArray(), fault: false };
     const best = feet.map((p) => { const [y, b] = below(p, a, from(p)); return [p.y - y, b, p]; }).sort((x, y) => Math.abs(x[0]) - Math.abs(y[0]))[0];
     const gap = U(best[0]), on = best[1] ? label(best[1]) : 'the ground line (bottom of the kanji)';
     const flat = a.kind === 'mesh' && a.box.max.y - a.box.min.y < 0.12 * u && Math.abs(a.box.max.y - floorY) <= 0.02 * u && !best[1];
+    // a thin thing lying over another (a letter on a stack of letters) shows light under it at a gap a table would not
+    const thin = U(a.box.max.y - a.box.min.y);
+    if (a.kind === 'mesh' && best[1]?.kind === 'mesh' && thin < 0.03 && gap > 0.012 && gap <= 0.05) stacks.push({ rule: 'stack', id: a.id, text: `${label(a)} hangs ${gap}u above ${label(best[1])}, more than a gap nobody sees (0.012u): lay it on top`, point: best[2].toArray() });
     const verdict = flat ? 'is ground: its top is on' : Math.abs(gap) <= 0.02 ? 'touches' : gap < 0 ? 'SUNK INTO' : gap > 0.5 ? 'is high in the air above' : 'FLOATS ABOVE';
     return { id: a.id, text: `${label(a)}: ${verdict} ${on}${Math.abs(gap) > 0.02 && !flat ? ` (gap ${gap}u)` : ''}`, gap, point: best[2].toArray(), fault: verdict === 'SUNK INTO' || verdict === 'FLOATS ABOVE' };
   });
@@ -259,6 +264,39 @@ export async function measure({ t, cam, watch = [] }) {
     }
   }
 
+  // things wrong on any card, whatever its plan asks (scripts/lib/goals.mjs `always`): each { rule, id, text, point }
+  const wrong = stacks;
+  for (const b of bodies) {
+    const eyes = b.marks.eyes, mid = b.marks['head (middle)'], model = models().find((x) => x.id === b.id); if (!eyes || !mid) continue;
+    const { pts, boneAt } = skin(model), head = pts.filter((p) => /head|hair/i.test(boneAt(p))); if (head.length < 8) continue;
+    const hb = new THREE.Box3().setFromPoints(head), wide = U(hb.max.x - hb.min.x);
+    const fl = Math.hypot(eyes[0] - mid[0], eyes[2] - mid[2]), fwd = fl > 0.02 ? [(eyes[0] - mid[0]) / fl, (eyes[2] - mid[2]) / fl] : null;
+    // (up along the head, so a head bent over its work doesn't lift the phone at its ear)
+    const f3 = V().set(...eyes).sub(V().set(...mid)).normalize(), up = V().set(0, 1, 0).addScaledVector(f3, -f3.y).normalize().toArray();
+    // a phone held beside a head is at its ear: level with the lower half of the face, against the head, in a hand
+    const phones = []; holder.traverse((o) => { if (/(^|[^a-z])(phone|smartphone|handset|receiver)([^a-z]|$)/i.test(o.name) && shown(o) && !phones.some((p) => { for (let q = o.parent; q; q = q.parent) if (q === p) return true; return false; })) phones.push(o); });
+    for (const o of fwd ? phones : []) {
+      const box = new THREE.Box3().setFromObject(o); if (box.isEmpty()) continue;
+      const c = P(box.getCenter(V())), d = [c[0] - mid[0], c[2] - mid[2]], fistTo = (m) => { let w = 9; m.o.traverse((x) => { if (/^Fist[RL]$/.test(x.name)) w = Math.min(w, box.distanceToPoint(x.getWorldPosition(V()))); }); return w; };
+      if (models().some((m) => m !== model && fistTo(m) < fistTo(model))) continue;   // someone else's phone
+      const along = d[0] * fwd[0] + d[1] * fwd[1], side = Math.abs(d[0] * fwd[1] - d[1] * fwd[0]);
+      if (Math.hypot(...d) > 0.8 * wide || side < Math.abs(along) || c[1] < b.marks.neck[1] - 0.05 || c[1] > U(hb.max.y - floorY) + 0.12) continue;   // not by this ear
+      const off = U(Math.min(...head.map((p) => box.distanceToPoint(p)), Math.hypot(...['x', 'y', 'z'].map((k) => Math.max(0, box.min[k] - hb.max[k], hb.min[k] - box.max[k]))))), hand = U(fistTo(model)), high = Math.round(100 * [0, 1, 2].reduce((v, i) => v + (c[i] - eyes[i]) * up[i], 0)) / 100;
+      const bad = [high > 0.06 ? `${high}u above her eyes` : high < -0.14 ? `${-high}u below her eyes` : '', off > 0.06 ? `${off}u away from her head` : '', hand > 0.09 ? `${hand}u from the nearest hand` : ''].filter(Boolean).join(', ').replaceAll('her ', '');
+      if (bad) wrong.push({ rule: 'phone', id: b.id, text: `the ${o.name} beside ${b.name}'s head is not at the ear (${bad}): use a.phoneAtEar(side, phone, group, k), in a layout "worn": {"by": "${b.name}", "on": "ear", "side": "R"}`, point: box.getCenter(V()).toArray() });
+    }
+    // what someone else holds stays out of this face: nothing solid touches it
+    for (const x of solid) {
+      if (x.kind !== 'mesh' || x.o.userData.flies || carrierOf(x) === model || fits.some((f) => f.id === x.id)) continue;
+      const near = (m) => { let w = 9; m.o.traverse((q) => { if (/^Fist[RL]$/.test(q.name)) w = Math.min(w, x.box.distanceToPoint(q.getWorldPosition(V()))); }); return w; };
+      const other = models().filter((m) => m !== model).some((m) => near(m) < 0.07 * u); if (!other || near(model) < 0.07 * u || !x.box.intersectsBox(hb)) continue;
+      const mb = meshesOf.get(x) ?? own(x), inv = x.o.matrixWorld.clone().invert(), lb = new THREE.Box3(), sc = x.o.getWorldScale(V()).y;
+      for (const m of mb) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); lb.union(m.geometry.boundingBox.clone().applyMatrix4(inv.clone().multiply(m.matrixWorld))); }
+      const hit = head.filter((p) => lb.distanceToPoint(p.clone().applyMatrix4(inv)) * sc < 0.015 * u);
+      if (hit.length >= 3) wrong.push({ rule: 'face', id: b.id, text: `${label(x)}, which someone else holds, is against ${b.name}'s face (${hit.length} points): move it or ${b.name} at least 0.05u apart`, point: hit[0].toArray() });
+    }
+  }
+
   // who hides whom from a camera: each model (and the kanji, and the meaning label) drawn alone, then everything together,
   // in flat colours (render target). Card text is drawn over everything (no depth test): what lies under the meaning label
   // is hidden by it, so that is counted from the label's own pixels.
@@ -333,7 +371,7 @@ export async function measure({ t, cam, watch = [] }) {
       hidden.push({ id: a.id, watch: a.watch, prop: !!a.watch, pct, glyph: !!a.glyph, frame, area, top, box, seenPx:seen, glyphPx:kanjiPx, edge:mask ? globalThis.jpEdge(mask,lit,W) : null, text: `${who}: ${pct}% visible${behind ? ` (${behind})` : ''}${frame < 100 ? `; only ${frame}% of it inside the picture` : ''}${area != null && !a.glyph ? `; shows ${area}% as big as the kanji` : ''}${topText}` });
     });
   }
-  return { u, origin: [origin.x, floorY, origin.z], items: items.map(({ id, kind, body, name, size, centre, bottom, top, world, radius }) => ({ id, kind, body, name, size, centre, bottom, top, world, radius })), support, through, fits, hands, touching, hidden, bodies };
+  return { u, origin: [origin.x, floorY, origin.z], items: items.map(({ id, kind, body, name, size, centre, bottom, top, world, radius }) => ({ id, kind, body, name, size, centre, bottom, top, world, radius })), support, through, fits, hands, touching, hidden, bodies, wrong };
 }
 
 // point the camera at world point `target` from a named side, `dist` metres away

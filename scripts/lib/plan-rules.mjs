@@ -37,7 +37,7 @@ export function planRules(plan, goals, results, { meaning = '' } = {}) {
       const p = ideas.find((i) => i.n === pick), best = Math.max(...ideas.map((i) => i.total));
       if (!p) say('error', 'ideas', `the pick, idea ${pick}, is not in the list`, '');
       else {
-        if (p.total < best) say('error', 'ideas', `the pick, idea ${pick}, scores ${p.total}, below the best (${best})`, 'pick the best total, or rescore honestly');
+        if (p.total < best && !new RegExp(`^Settled: idea ${pick}\\b`, 'm').test(plan)) say('error', 'ideas', `the pick, idea ${pick}, scores ${p.total}, below the best (${best})`, 'pick the best total, or rescore honestly');
         if ((p.scores.sense ?? 3) < 2) say('error', 'ideas', `the pick, idea ${pick}, scores ${p.scores.sense} on sense`, 'pick an idea whose actors do what they would really do, for a reason a child knows (a cat does not read a newspaper)');
       }
     }

@@ -21,6 +21,7 @@ const FIST_MID = [0, 0.053, 0.015], FIST_HALF = 0.037, PALM = { R: -1, L: 1 };
 
 const v1 = new THREE.Vector3(), v2 = new THREE.Vector3(), v3 = new THREE.Vector3(), v4 = new THREE.Vector3(), v5 = new THREE.Vector3();
 const q1 = new THREE.Quaternion(), q2 = new THREE.Quaternion(), q3 = new THREE.Quaternion(), qa = new THREE.Quaternion();
+const MIDS = new WeakMap();                     // a phone's own middle (a.phoneAtEar), measured once
 const SHAPES = new Map();                        // each model's head shape (a.shape), measured once
 
 // what a scene asked of a hand that cannot be right, for scripts/motion.mjs to report (nothing is drawn or changed by it)
@@ -212,6 +213,32 @@ export function actor(name, h, { tint = SKIN } = {}) {
       const p = bones.Head.getWorldPosition(new THREE.Vector3()).add(v1.set(e.x * s, e.y * s, (e.z + out) * s).applyQuaternion(gq).applyQuaternion(rot));
       prop.position.copy(space.worldToLocal(p));
       prop.quaternion.copy(space.getWorldQuaternion(q1).invert().multiply(rot.multiply(gq)));
+    },
+    // a phone at the ear: the phone lies flat against the side of the head (hair included), its screen (+z) to the ear and
+    // its lower end toward the mouth, and the palm holds it from outside. Sets the phone's place and turn itself (k: 0 = the
+    // clip's arm and the phone where the scene put it). prop: any upright phone or handset, screen or earpiece toward +z.
+    // Use the red `handset` (scale 1.7) with the person facing the learner (turn within 20 degrees): its side view is what
+    // says "on the phone". A smartphone there vanishes behind the hand.
+    phoneAtEar(side, prop, space, k = 1) {
+      if (!ok || k <= 0) return;
+      const h = a.shape(), e = h.eyes ?? { x: 0, y: 0.14 }, y = e.y - 0.045, z = 0.05, sd = SIDE[side];
+      const near = h.pts.filter((p) => p.x * sd > 0 && Math.abs(p.y - y) < 0.07 && Math.abs(p.z - z) < 0.07).map((p) => p.x * sd).sort((p, q) => p - q);
+      const half = near.length ? near[Math.floor(0.92 * (near.length - 1))] : 0.17, s = scale();
+      if (!MIDS.has(prop)) {                          // the prop's own middle and half depth, measured once, unturned
+        const keep = [prop.position.clone(), prop.quaternion.clone(), prop.parent]; prop.removeFromParent();
+        prop.position.set(0, 0, 0); prop.quaternion.identity(); prop.updateMatrixWorld(true);
+        const b = new THREE.Box3().setFromObject(prop); MIDS.set(prop, { mid: b.getCenter(new THREE.Vector3()), deep: (b.max.z - b.min.z) / 2 });
+        prop.position.copy(keep[0]); prop.quaternion.copy(keep[1]); keep[2]?.add(prop);
+      }
+      a.turn('Head', 0, 0, -sd * 0.1 * k);            // the head leans into it a little
+      const { mid, deep } = MIDS.get(prop), wk = space.getWorldScale(new THREE.Vector3()).y, r = deep * wk;
+      const gq = g.getWorldQuaternion(new THREE.Quaternion()), rot = headTurn(new THREE.Quaternion()).multiply(gq);
+      const out = new THREE.Vector3(sd, 0, 0).applyQuaternion(rot);
+      const at = bones.Head.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(sd * half * s, y * s, z * s).applyQuaternion(rot)).addScaledVector(out, r);
+      const q = rot.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.4, -sd * Math.PI / 2, 0, 'XYZ')));
+      a.grip(side, at, out.clone().negate(), r, k);
+      const pq = space.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(q), pp = space.worldToLocal(at.clone()).sub(mid.clone().applyQuaternion(pq));
+      prop.position.lerp(pp, k); prop.quaternion.slerp(pq, k); prop.updateMatrixWorld(true);
     },
     // (older) a prop at the wrist bone plus an offset in heights in the actor's frame; prefer grip + hold
     carry(prop, side, space, grip = [0, 0, 0]) {

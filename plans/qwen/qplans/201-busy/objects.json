@@ -1,0 +1,15 @@
+[
+ {
+  "name": "handset",
+  "library": true,
+  "role": "the red telephone at her right ear, all loop long",
+  "scaleWhy": "at its real size it is a few pixels from the learner's seat; the red cups at both ends of her fist are what says phone"
+ },
+ {
+  "name": "folder",
+  "library": true,
+  "role": "five files of work stacking up on her left forearm (opts.colour 0-4)",
+  "scaleWhy": "a shade over real size so five make a stack up to her chin",
+  "setting": true
+ }
+]
