@@ -129,3 +129,13 @@ Skills: hold-a-prop, pose-a-person, animate-beats, read-from-the-seat
 
 - "feather sticks out" is not right on it yet: don't build the action on that part.
 - "missing: a white feather sticking up out of the top of the box" is not right on it yet: don't build the action on that part.
+
+## Notes from the real objects
+
+The plan was measured with plain boxes. With the real objects in their places these goals miss; move, turn or scale
+things a little so the built scene meets them:
+
+- the parcel rests on the ground at rest (t+0 to t+4.2): fails at t+0 to t+4 of 17 moments; t+0: light-parcel (white #f7f5ef): SUNK INTO T4 mesh light-parcel (red #d92632) (gap -0.2u)
+- the parcel rests on the ground again (t+7.6 to t+8): fails at t+7.75 of 1 moments; t+7.75: light-parcel (white #f7f5ef): SUNK INTO T4 mesh light-parcel (red #d92632) (gap -0.2u)
+- her right hand grips the weight handle (t+1.4 to t+2.6): fails at 7 of 7 moments; t+1.4: 0.075u from skin to surface (0 of 475 skin points within 0.01u); to meet the hand the iron-weight would move 0.064u toward the learner, 0.033u up, 0.02u right (needs ≤ 0.015); t+1.5: 0.075u from skin to surface (0 of 475 skin points within 0.01u); to meet the hand the iron-weight would move 0.063u toward the learner, 0.034u up, 0.021u right (needs ≤ 0.015); t+1.75: 0.075u from skin to surface (0 of 475 
+- her right hand grips the weight handle as it lands (t+3.4 to t+4): fails at 5 of 5 moments; t+3.4: 0.035u from skin to surface (0 of 475 skin points within 0.01u); to meet the hand the iron-weight would move 0.029u toward the learner, 0.017u right, 0.009u up (needs ≤ 0.015); t+3.5: 0.043u from skin to surface (0 of 475 skin points within 0.01u); to meet the hand the iron-weight would move 0.034u toward the learner, 0.02u up, 0.017u right (needs ≤ 0.015); t+3.7: 0.057u from skin to surface (
