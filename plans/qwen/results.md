@@ -284,3 +284,4 @@ ERROR: the comparison gave no valid completed JSON (exit 0)
 | 2026-12-22 04:42 | 200b-busy-build | basalt-mix | APPROVED by local basalt-mix | 32/32 | 2 | 16.1 | 0 |
 | 2026-12-22 05:51 | 207-plan-snow | glimmer-basalt | PLANNED, build 207b-snow-build queued | - | 1 | 9.5 | 0 |
 | 2026-12-22 06:07 | 207b-snow-build-obj-snow-tray | glimmer-basalt-mix | OBJECT DONE | - | 3 | 15.2 | 0 |
+| 2026-12-22 06:09 | 208-plan-door | glimmer-basalt | NEEDS OPUS | - | 2 | 27.1 | 0 |
