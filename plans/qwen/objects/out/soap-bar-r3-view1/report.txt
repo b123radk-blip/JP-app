@@ -1,0 +1,5 @@
+## Picture questions: 3 of 3 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as a bar of soap: answered "a bar of soap" all 2 times, choices shuffled (plans/qwen/objects/out/soap-bar-r3-view1/probe-1.png)
+  PASS ridges show on top: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/soap-bar-r3-view1/probe-2.png)
+  PASS front face is plain: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/soap-bar-r3-view1/probe-3.png)
