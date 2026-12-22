@@ -1,0 +1,198 @@
+[
+ {
+  "goal": "the ringing phone shows big on the desk",
+  "big": "phone",
+  "min": 8,
+  "t": [
+   1.2,
+   2.2
+  ]
+ },
+ {
+  "goal": "the learner sees the ringing phone",
+  "sees": "phone",
+  "min": 60,
+  "t": [
+   1.2,
+   2.2
+  ]
+ },
+ {
+  "goal": "the waiting cup shows big on the desk",
+  "big": "teacup",
+  "min": 8,
+  "t": [
+   0,
+   1.5
+  ]
+ },
+ {
+  "goal": "the learner sees the waiting cup",
+  "sees": "teacup",
+  "min": 60,
+  "t": [
+   0,
+   1.5
+  ]
+ },
+ {
+  "goal": "the open door shows big",
+  "big": "door",
+  "min": 8,
+  "t": [
+   3.8,
+   4.8
+  ]
+ },
+ {
+  "goal": "the learner sees the open door",
+  "sees": "door",
+  "min": 60,
+  "t": [
+   3.8,
+   4.8
+  ]
+ },
+ {
+  "goal": "the door swings open",
+  "turns": "door",
+  "min": 60,
+  "t": [
+   3.4,
+   4.2
+  ]
+ },
+ {
+  "goal": "the door stays open while the friend steps out",
+  "still": "door",
+  "t": [
+   4.3,
+   4.7
+  ],
+  "max": 0.02,
+  "maxTurn": 5
+ },
+ {
+  "goal": "the woman steps toward the door",
+  "moves": "gal2",
+  "min": 0.1,
+  "dir": "toward",
+  "t": [
+   2.2,
+   3
+  ]
+ },
+ {
+  "goal": "the learner sees the woman",
+  "visible": "gal2",
+  "min": 85
+ },
+ {
+  "goal": "the learner sees the friend in the doorway",
+  "visible": "guy2",
+  "min": 85,
+  "t": [
+   4.2,
+   4.8
+  ]
+ },
+ {
+  "goal": "the learner sees the kanji",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "nothing passes through the woman",
+  "clear": "gal2"
+ },
+ {
+  "goal": "she looks at the phone when it rings",
+  "looks": "gal2",
+  "at": "phone",
+  "t": [
+   1.6,
+   2.2
+  ],
+  "max": 30
+ },
+ {
+  "goal": "she looks at the friend in the doorway",
+  "looks": "gal2",
+  "at": "guy2",
+  "t": [
+   4.2,
+   4.8
+  ],
+  "max": 30
+ },
+ {
+  "goal": "the friend looks at her",
+  "looks": "guy2",
+  "at": "gal2",
+  "t": [
+   4.5,
+   4.8
+  ],
+  "max": 30
+ },
+ {
+  "goal": "her right hand touches the knob as she opens the door",
+  "touches": "knob",
+  "by": "gal2 right hand",
+  "within": 0.015,
+  "t": [
+   3.8,
+   4.2
+  ]
+ },
+ {
+  "goal": "her left hand touches the paper while writing",
+  "touches": "paper",
+  "by": "gal2 left hand",
+  "within": 0.015,
+  "t": [
+   1,
+   2
+  ]
+ },
+ {
+  "goal": "her left hand touches the paper when she writes again",
+  "touches": "paper",
+  "by": "gal2 left hand",
+  "within": 0.015,
+  "t": [
+   7,
+   8
+  ]
+ },
+ {
+  "goal": "what changes from picture 1 to picture 3",
+  "probe": "What changes from picture 1 to picture 3?",
+  "choices": [
+   "a door opens to a friend while a phone keeps ringing",
+   "she sits down at the desk",
+   "she walks away from the desk",
+   "she puts on a hat"
+  ],
+  "answer": "a door opens to a friend while a phone keeps ringing",
+  "t": [
+   1.5,
+   4.2,
+   7.2
+  ],
+  "blockout": true
+ },
+ {
+  "goal": "who is at the door",
+  "probe": "What is at the door?",
+  "choices": [
+   "a friend",
+   "a cat",
+   "a package",
+   "nothing"
+  ],
+  "answer": "a friend",
+  "t": 4.2,
+  "blockout": true
+ }
+]
