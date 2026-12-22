@@ -1,0 +1,54 @@
+[
+ {
+  "name": "ring",
+  "library": false,
+  "role": "a large gold wedding ring, one held by each person; the two link through each other at the payoff",
+  "what": "a plain gold wedding ring: a smooth circular band facing +z, its flat circular face toward the viewer, made from one torus",
+  "real": [
+   0.021,
+   0.021,
+   0.004
+  ],
+  "size": [
+   0.011,
+   0.011,
+   0.002
+  ],
+  "budget": 1,
+  "yaw": 0,
+  "opts": null,
+  "scaleWhy": "a real 2 cm ring is a few pixels from the learner's seat; shown 30x, like a picture-book ring, so the two can be seen to link through each other",
+  "tell": "one unbroken gold circle with a hollow centre, seen face-on",
+  "mustHave": [
+   "one smooth gold torus, outer diameter 0.021 m, band 0.004 m thick, facing +z",
+   "a hole: a circular opening 0.8 of the outer diameter through the middle of the band, front to back, empty inside",
+   "one band only, count 1: no gem, no engraving, no second band"
+  ],
+  "details": [
+   "the band's circular cross-section: shiny on the outside, plain inside the hollow centre"
+  ],
+  "probes": [
+   {
+    "goal": "reads as a ring",
+    "probe": "What is this object?",
+    "choices": [
+     "a ring",
+     "a plate",
+     "a lifebuoy",
+     "a wheel"
+    ],
+    "answer": "a ring"
+   },
+   {
+    "goal": "the hollow centre shows",
+    "probe": "Is there a hollow empty centre inside the circle?",
+    "choices": [
+     "yes",
+     "no"
+    ],
+    "answer": "yes",
+    "kind": "tell"
+   }
+  ]
+ }
+]
