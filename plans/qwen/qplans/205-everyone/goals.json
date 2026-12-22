@@ -1,0 +1,226 @@
+[
+ {
+  "goal": "the empty front place shows big while it is still empty",
+  "big": "place",
+  "min": 8,
+  "t": [
+   0,
+   3.2
+  ]
+ },
+ {
+  "goal": "the learner sees the empty front place",
+  "sees": "place",
+  "min": 60,
+  "t": [
+   0,
+   3.2
+  ]
+ },
+ {
+  "goal": "the learner sees the leader",
+  "visible": "guy",
+  "min": 70
+ },
+ {
+  "goal": "the learner sees the man in back at the start",
+  "visible": "guy2",
+  "min": 70,
+  "t": [
+   0,
+   1.5
+  ]
+ },
+ {
+  "goal": "the learner sees the man in back once she is in place",
+  "visible": "guy2",
+  "min": 70,
+  "t": [
+   3.4,
+   7
+  ]
+ },
+ {
+  "goal": "the learner sees the grandpa in back at the start",
+  "visible": "grandpa",
+  "min": 70,
+  "t": [
+   0,
+   1.5
+  ]
+ },
+ {
+  "goal": "the learner sees the grandpa in back once she is in place",
+  "visible": "grandpa",
+  "min": 70,
+  "t": [
+   3.4,
+   7
+  ]
+ },
+ {
+  "goal": "the learner sees the girl left out",
+  "visible": "gal2",
+  "min": 70
+ },
+ {
+  "goal": "the learner sees the word",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "the girl walks in to fill the empty place",
+  "moves": "gal2",
+  "min": 0.4,
+  "t": [
+   1.6,
+   3.2
+  ]
+ },
+ {
+  "goal": "her foot lands on the gold ring",
+  "point": "gal2 right foot",
+  "near": [
+   0.55,
+   0.04,
+   0.35
+  ],
+  "within": 0.12,
+  "t": [
+   3.4,
+   5
+  ]
+ },
+ {
+  "goal": "the leader beckons her in",
+  "moves": "guy right hand",
+  "dir": "up",
+  "min": 0.05,
+  "t": [
+   1,
+   1.5
+  ]
+ },
+ {
+  "goal": "the back row watches her walk in",
+  "looks": "guy",
+  "at": "gal2",
+  "t": [
+   2,
+   3
+  ],
+  "max": 30
+ },
+ {
+  "goal": "everyone waves: the leader raises his hand",
+  "moves": "guy right hand",
+  "dir": "up",
+  "min": 0.06,
+  "t": [
+   5,
+   5.5
+  ]
+ },
+ {
+  "goal": "everyone waves: the man in back raises his hand",
+  "moves": "guy2 right hand",
+  "dir": "up",
+  "min": 0.06,
+  "t": [
+   5,
+   5.5
+  ]
+ },
+ {
+  "goal": "everyone waves: the grandpa raises his hand",
+  "moves": "grandpa right hand",
+  "dir": "up",
+  "min": 0.06,
+  "t": [
+   5,
+   5.5
+  ]
+ },
+ {
+  "goal": "everyone waves: the girl raises her hand",
+  "moves": "gal2 right hand",
+  "dir": "up",
+  "min": 0.06,
+  "t": [
+   5,
+   5.5
+  ]
+ },
+ {
+  "goal": "the leader's hand stays up beside his head",
+  "point": "guy right hand",
+  "near": [
+   0.09,
+   0.74,
+   0.13
+  ],
+  "within": 0.12,
+  "t": [
+   5.6,
+   6.6
+  ]
+ },
+ {
+  "goal": "the girl's hand stays up beside her head",
+  "point": "gal2 right hand",
+  "near": [
+   0.42,
+   0.74,
+   0.46
+  ],
+  "within": 0.12,
+  "t": [
+   5.6,
+   6.6
+  ]
+ },
+ {
+  "goal": "nothing passes through the leader",
+  "clear": "guy"
+ },
+ {
+  "goal": "nothing passes through the man in back",
+  "clear": "guy2"
+ },
+ {
+  "goal": "nothing passes through the grandpa",
+  "clear": "grandpa"
+ },
+ {
+  "goal": "nothing passes through the girl",
+  "clear": "gal2"
+ },
+ {
+  "goal": "what changes: one person joins and everyone waves together",
+  "probe": "What changes from picture 1 to picture 3?",
+  "choices": [
+   "One person joins a group and everyone waves together",
+   "A group takes a photo",
+   "Birds gather on a branch",
+   "People sit down for a meal"
+  ],
+  "answer": "One person joins a group and everyone waves together",
+  "t": [
+   1,
+   3.6,
+   6.2
+  ]
+ },
+ {
+  "goal": "the last thing seen is everyone waving",
+  "probe": "What are the people doing?",
+  "choices": [
+   "Waving together",
+   "Sleeping",
+   "Eating",
+   "Walking away"
+  ],
+  "answer": "Waving together",
+  "t": 6.2
+ }
+]
