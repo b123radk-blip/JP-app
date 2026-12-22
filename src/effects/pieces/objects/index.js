@@ -78,3 +78,4 @@ import obj_post_box_gl from './post-box-gl.js'; OBJECTS['post-box-gl'] = obj_pos
 import obj_desk_fan_gl from './desk-fan-gl.js'; OBJECTS['desk-fan-gl'] = obj_desk_fan_gl;
 import obj_soap from './soap.js'; OBJECTS['soap'] = obj_soap;
 import obj_lightbox from './lightbox.js'; OBJECTS['lightbox'] = obj_lightbox;
+import obj_letters from './letters.js'; OBJECTS['letters'] = obj_letters;
