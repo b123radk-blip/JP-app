@@ -91,3 +91,4 @@ picture question: ## Picture questions: 1 of 3 PASS (the word hidden; a model th
   PASS the gold is a ring round a plainer disc: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/place-ring-r3-six-2/probe-1.png) "View 5 shows a gold ring around a plainer brown disc in the middle."; "View 5 shows a gold ring round a plainer brown disc in the middle."
 ```
 six views of "the gold is a ring round a plainer disc": shows (from above), not from the card view
+## Outcome: NOT DONE: 1 problems after 3 rounds (6.2 min, 0 Opus calls)
