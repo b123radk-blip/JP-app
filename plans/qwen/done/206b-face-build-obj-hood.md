@@ -1,21 +1,32 @@
 # Report: 206b-face-build-obj-hood.md
 
-## What I changed
-- `src/effects/pieces/objects/hood.js`: one merged `solidProp` (1 draw call) built from three lathes, all z-scaled 1.08:
-  - body: straight deep-teal cylinder skirt (0.50u across, up to 0.33u) rising into a round elliptical dome (0.12u tall, top at 0.45u), unbroken front — no face hole, peak or strings.
-  - dark rim band 0.02u tall at the bottom, 1.06x the skirt radius (slightly wider).
-  - pale-teal seam ring at the dome/skirt junction (added after the first check: the brief's two colours alone failed the 3-colour visibility check; seam shows 6.2% from front and back).
+## What I changed (round 2, probe FAIL: read as "a metal helmet")
+- `src/effects/pieces/objects/hood.js` only. The round-1 build was a smooth straight
+  cylinder with a same-radius dome — helmet/beanie silhouette. Rebuilt the outline:
+  - Skirt is now a pleated cloth skirt (custom ring geometry, 12 folds deepening
+    toward the hem), flaring from 0.185u radius at the dome base to 0.25u at the hem
+    (helmet is widest at top; a hood hangs widest at the neck).
+  - Skirt lengthened to the brief's 0.38u (dome base at 0.40u, dome 0.12u, total 0.52u);
+    dome narrowed and given a slightly gathered/pointed profile (cos^1.4).
+  - Pale seam ring at the dome/skirt junction now clears the fold peaks (was dashed
+    through the folds); dark throat disc inside the hem reads as the hood's opening
+    from above. Dark rim band and blank front unchanged (no face hole, peak, strings).
 
 ## Where I left the plan, and why
-- Nowhere. Measured length 0.53u (band is wider than skirt, as specified), depth 0.572u (z-scale 1.08), height 0.45u.
+- Nowhere. Measured length 0.544u, height 0.52u, depth 0.588u — all within 25% of
+  0.5 / 0.45 / 0.54. z-scale 1.08 kept.
 
 ## Checks
 ```
-Object hood: length 0.53u (x), height 0.45u (y), depth 0.572u (z); 1 mesh (draw calls), 952 triangles
-Colours as the card shows it: #006666 83.6%, #003333 10.2%, #339999 6.2% (back identical)
+Object hood: length 0.544u (x), height 0.52u (y), depth 0.588u (z); 1 mesh (draw calls), 2132 triangles
+Colours as the card shows it: #009999 87.4%, #003333 9.6%, #33cccc 3.0% (back identical)
   PASS has something to see / length / height / depth / rests on y = 0 / centred / draw calls at most 3 / triangles / colours that show
 VERIFY COMPLETE: geometry passed
 ```
+Views checked in `.cache/object/hood/views.png`: pleated flared skirt, narrower
+gathered dome, continuous seam, dark opening from above, all five views.
 
 ## What still looks wrong
-- In the views the dome reads fairly full/rounded rather than a shallow cap, though it measures 0.12u. The seam ring makes the dome/skirt division clear. No other defect seen in any of the five views.
+- The dome still reads fairly round/mushroom-like from the front; the hood read rests
+  mainly on the flared pleated skirt and dark hem opening. Within the brief's
+  "round dome, no peak", no further shape change was made.
