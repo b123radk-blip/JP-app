@@ -44,3 +44,49 @@ picture question: ## Picture questions: 3 of 3 PASS (the word hidden; a model th
   FAIL missing: white feather sticking up out of the top of the box
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "white gift box with a red cross ribbon")
+## Round 2: Qwen fixes the light-parcel
+pi (glimmer-basalt-mix): 0 after 0.7 min.
+```
+## Object light-parcel: length 0.172u (x), height 0.161u (y), depth 0.142u (z); 2 meshes (draw calls), 776 triangles; about 71 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #ffffff 65.4%, #cc3333 30.1%, #cccccc 4.3%, #999966 0.3%
+Colours from the back: #ffffff 66.6%, #cc3333 30.6%, #cccccc 2.7%
+
+  PASS has something to see: 2 meshes
+  PASS length about 0.16u: 0.172u
+  PASS height about 0.13u: 0.161u
+  PASS depth about 0.13u: 0.142u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0u, z 0u
+  PASS its own place and turn are zero: a scene can set them safely
+  PASS draw calls at most 3: 2
+  PASS triangles at most 8000: 776
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 30.1%
+
+Pictures: .cache/object/light-parcel/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture)
+  PASS reads as a parcel: answered "a gift parcel" all 2 times, choices shuffled (plans/qwen/objects/out/light-parcel-r2-view1/probe-1.png)
+  PASS ribbon shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/light-parcel-r2-view1/probe-2.png)
+  FAIL feather sticks out: asked "Is there a feather sticking out of the top?" with the word hidden, the model said "no" (The only thing sticking up at the top right is a small plain triangular corner of the white box, with no feather shape or texture visible.); then "unclear: I cannot tell from the picture" (A grey triangular shape sticks out at the top, but it is too small and indistinct to identify as a feather.); wanted "yes" (look at plans/qwen/objects/out/light-parcel-r2-view1/probe-3.png: at the learner's seat this does not show (feather sticks out): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
+```
+picture question: ## Picture questions: 2 of 3 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Picture questions: 0 of 1 PASS (the word hidden; a model that sees only the picture)
+  FAIL feather sticks out: asked "Is there a feather sticking out of the top?" with the word hidden, the model said "no" (Views 1, 2, 4 and 6 show only a small white flap/bow on top and view 3 shows a thin pin-like stick, with no feather-like shape in any view.); then "no" (Views 1, 2, 4 and 6 show only a small white lump on top and view 3 shows a thin stick, with no feather visible in any view.); wanted "yes" (look at plans/qwen/objects/out/light-parcel-r2-six-1/probe-1.png: at the learner's seat this does not show (feather sticks out): make that part bigger, prouder of the body, in a stronger colour, and on every side the picture shows, then run probe again)
+```
+six views of "feather sticks out": no view shows it
+```
+## Describe it: FAIL (a fresh model described the five views without the brief: "white gift box with red cross ribbon")
+  seen: main box: flat rectangular cuboid, off-white/light grey, wider than tall, slightly darker grey bottom edge
+  seen: ribbon: bright red vertical and horizontal bands forming a cross on the front, wrapping over the top and around the sides and back, ends protruding slightly past the box sides
+  seen: top lump: small pale grey rounded dome/mound on the top edge of the box, with a thin dark line through it seen from above
+  seen: thin stick: very thin short light-grey vertical pin protruding just above the top edge, visible in the side view
+  odd: top lump looks like a separate grey mound/shell, not a ribbon bow, with a thin dark line through it
+  odd: thin vertical stick visible only from the side does not clearly match the dome seen from the front
+  odd: red ribbon ends stick out slightly beyond the box faces on the sides
+  FAIL has what a real one doesn't: pale grey rounded dome/mound on top of the box instead of a feather
+  FAIL missing: white feather sticking up out of the top of the box
+```
+Describe it: FAIL (a fresh model described the five views without the brief: "white gift box with red cross ribbon")
