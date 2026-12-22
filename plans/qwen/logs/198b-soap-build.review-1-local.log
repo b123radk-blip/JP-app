@@ -1,0 +1,21 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high)
+
+Review table (numbers first):
+
+| Rubric question | Number | Verdict |
+|---|---|---|
+| Any FAIL / fault? | 21/21 checks here, 23/23 with the watcher's probes; one whole-loop fault: gal2 79% visible at t+4.4 (goal 78, plan relaxes 85 with a reason) | pass (documented) |
+| Beats on time? | reach 1.0→1.6, strokes end 2.2/2.8/3.4 (0.14/0.15u vs the plan's 0.185 across A–B), drop ends t+3.87 (plan 3.8), foam 3.8–4.4, bubble 4.4–5.5 shrinking to 0 by 5.6, flinch 5.5–5.9, settle 6.1–7.5, release 7.5–8 | pass, **except the head** |
+| Head beat the right way? | plan: "her head lifts 11°". Measured in the 5.5–5.9 window: eyes y 0.54→0.51, top of head 0.77→0.75 — `a.turn('Head', +0.19 …)` pitches the face **down** (kit: `nod` uses +0.28, `sip` uses −0.3) | **wrong way** |
+| Snaps / loop | none, ends where it starts | pass |
+| Big enough | soap 8.73% (≥8), foam 3.98% (≥3) | pass (tight, both above the floor) |
+| Hidden | kanji 100%, soap 92–100%, bubble 98–100%, girl min 79% | pass |
+| Blob | soap overlaps gal2 78–100% on the picture (plan: bar held across her front); soap/foam/bubble all clear of the kanji box (kanji ends x 67.4, soap starts 72) | pass |
+| Held prop | left palm 0.007–0.014u from the bar's side face all loop (r 0.012), right hand touching 1.6–3.3 | pass |
+| Face / eyes | 72–77% at the rub and payoff; 33–41% at the flinch (5.6–5.9) — she has turned ~71–77° to watch the bar, which the `looks` goal (≤30° off soap) requires; no face goal, plan accepts it, probes answer right | noted, not a builder fix |
+| Code / cost | scene-lint 0 errors 0 warnings; `check-piece-costs vignette '^q-soap$'` → 757 recipes, 0 mismatches; girl z 0.107 vs plan 0.147 with a stated reason (forearm through the bar) | pass |
+| Plan numbers | A/B/REST/FLINCH/FLY0/FLY1, soap at (0.458,0.30,0.17), foam point (0.411,0.44,0.212), TEEN, scale 1.054 all as written | pass |
+
+One real problem: the flinch's head beat moves the opposite way to the plan's words, and the one-character flip is safe (`try_value`: all 21 still PASS, the `looks` goal goes 5°→12°, still well under 30; the fault list is unchanged). The face turning away during the payoff is the plan's own design (she must look at the bar), so it is not a fix for the builder.
+
+{"decision": "fix", "summary": "Everything measures green: 23 of 23 goals (watcher's runs), no snaps, costs and scene-lint clean, beats within 0.1 s of the plan, soap 8.7% / foam 4.0% of the kanji, the bar held against the palm 0.007-0.014u all loop. One beat goes the wrong way: the plan says her head lifts 11 degrees at the pop, but a.turn('Head', +0.19 ...) pitches the face down (eyes 0.54 -> 0.51, crown 0.77 -> 0.75 over 5.5-5.9).", "fixes": [{"id": "F1", "where": "src/effects/vignettes/q-soap.js, soapScene step(), the who.turn('Head', ...) line", "problem": "The flinch's head beat dips instead of lifting: the plan's words say \"her head lifts 11 degrees (5.5 to 5.9)\", but turn's first axis is pitch with positive = down (kit nod uses +0.28, sip -0.3). Measured through the window: gal2 eyes y 0.54 at t+5.45 -> 0.52 at 5.7 -> 0.51 at 5.95, top of the head 0.77 -> 0.75, so the chin drops as the bubble pops.", "change": "Flip the sign only: who.turn('Head', -0.19 * inOut(v, 5.5, 0.4, 5.9, 0.4)); keep the timings and the 0.19 rad. Re-run check_goals on plans/qwen/goals/198b-soap-build.json (loop 8): all goals must still PASS - with the flip 'she watches the lather on the soap' reads 12 degrees off soap (limit 30) and no snaps or new faults appear."}]}
