@@ -130,3 +130,4 @@ picture question: ## Picture questions: 3 of 3 PASS (the word hidden; a model th
   FAIL missing: white feather sticking up out of the top
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "white gift box with red cross ribbon")
+## Outcome: NOT DONE: 2 problems after 3 rounds (4.7 min, 0 Opus calls)

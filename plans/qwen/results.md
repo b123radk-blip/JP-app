@@ -257,3 +257,4 @@ ERROR: the comparison gave no valid completed JSON (exit 0)
 | 2026-12-21 23:56 | 192b-soap-build-obj-soap-bar | glimmer-basalt-mix | OBJECT DONE | - | 2 | 1.6 | 0 |
 | 2026-12-22 00:04 | 193-plan-light-weight | glimmer-basalt | PLANNED, build 193b-light-weight-build queued | - | 2 | 7.7 | 0 |
 | 2026-12-22 00:07 | 193b-light-weight-build-obj-iron-weight | glimmer-basalt-mix | OBJECT DONE | - | 2 | 3.1 | 0 |
+| 2026-12-22 00:12 | 193b-light-weight-build-obj-light-parcel | glimmer-basalt-mix | NOT DONE | - | 3 | 4.7 | 0 |
