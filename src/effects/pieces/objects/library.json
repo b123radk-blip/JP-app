@@ -802,5 +802,19 @@
    0.004
   ],
   "k": 1
+ },
+ "face-ear": {
+  "what": "a brown ear shape seen from the front, front toward +z, taller than wide",
+  "size": [
+   0.24,
+   0.22,
+   0.11
+  ],
+  "real": [
+   0.06,
+   0.07,
+   0.025
+  ],
+  "k": 1
  }
 }
