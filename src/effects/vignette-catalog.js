@@ -487,5 +487,6 @@ export const VIGNETTES = {
   'object-view': VM(8, 'one object from the object library alone (object tasks, scripts/object-check.mjs; not for cards): name, yaw, tilt, spin (a turn per loop), size, opts, center (on the kanji spot), show (k times bigger about its base)', [], { loop: 8, name: '', yaw: 0, tilt: 0, spin: false, opts: {}, center: false, show: 1 }),
   'kit-try': VM((o) => (o.who ? PERSON_DC[o.who] ?? 4 : 0) + 1, "a planner's dry run of kit calls on the real model (scripts/kit-try.mjs; not for cards): who, h, at, turn, setup, step (code)", (o) => (o.who ? [o.who] : []), { loop: 8, who: null, h: 'ADULT', at: [0.7, 0, 0], turn: 0, setup: '', step: '' }),
   'toy-lineup': V(20, 'review sheet of the toy characters (toy-people.js), not for cards: page 1-7, yaw', { page: 1, yaw: 0 }),
+  'hand-lineup': VM(24, 'the realistic hands: page 1 poses, 2 holds, 3 a table and a side view (review only)', ['hand']),
   kit: V(21, 'review sheet of the props kit: hand poses, a person walking, hammer, nail, board, plate, ball, heart, burst (not for cards)', { pose: 'all' }),
 };

@@ -64,4 +64,6 @@ export const MODELS = {
   grayElephant: 'everything/animals/elephant.glb', panda: 'everything/animals/panda.glb',
   monkey: 'everything/animals/monkey.glb', bear: 'everything/animals/bear.glb', lion: 'everything/animals/lion.glb',
   giraffe: 'everything/animals/giraffe.glb', penguin: 'everything/animals/penguin.glb',
+  // the realistic hand (pieces/real-hand.js; built by scripts/build-hand.mjs)
+  hand: 'hands/hand.glb',
 };

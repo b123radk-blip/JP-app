@@ -39,6 +39,7 @@ export function modelsOf(effect) {
 }
 export const loadModelsFor = (effect) => Promise.all(modelsOf(effect).map(loadModel));
 export const hasModel = (name) => ready.has(name);
+export const modelScene = (name) => ready.get(name)?.scene ?? null;      // the loaded file itself, for a piece that builds its own mesh from it
 
 // A copy of a loaded model, `height` tall (or `width` wide), standing on y = 0, centred on x and z, facing +z (the viewer).
 // tint: { materialName: colour } recolours a part. Returns { group, pose(clip, time, loop = true), poseBlend(a, ta, b, tb, k, loop), node(name), materials, dc }. A model that is not loaded gives an empty

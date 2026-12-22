@@ -140,3 +140,4 @@ L R; three.js drops the dots: `FootL`), so a gesture made by turning bones after
 | lion | everything/animals/lion.glb | 162 | 1 | Mat_Standard | static |
 | giraffe | everything/animals/giraffe.glb | 78 | 1 | Mat_Standard | static |
 | penguin | everything/animals/penguin.glb | 51 | 1 | Mat_Standard | static |
+| hand | hands/hand.glb | 431 | 1 |  | static |

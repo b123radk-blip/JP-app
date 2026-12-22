@@ -104,7 +104,7 @@ if (has('--final')) {
   const own = await page.evaluate(() => { let n = 0; window.__app.app.kit.scene.getObjectByName('vignette').traverse((o) => { if (o.isMesh || o.isPoints || o.isLine) n += Array.isArray(o.material) ? o.material.length : 1; }); return n; });
   const what = code.split('\n').filter((l, i, a) => l.startsWith('//') && a.slice(0, i).every((x) => x.startsWith('//'))).map((l) => l.slice(3)).join(' ').replace(/'/g, '’').replace(/\\/g, '').split(/(?<=\.) /).slice(0, 2).join(' ').slice(0, 260);
   if (!Number.isFinite(was)) problems.push(`no line for ${scene} in ${CAT}`);
-  else writeFileSync(CAT, cat.replace(line, () => `  '${scene}': VM(${own}, '${what}', []),`));
+  else writeFileSync(CAT, cat.replace(line, (l) => `  '${scene}': VM(${own}, '${what}', ${/\[[^\]]*\](?=\),?$)/.exec(l)?.[0] ?? '[]'}),`));     // the models it loads stay
   console.log(`draw calls: ${own} (written into the catalog)`);
 }
 if (errors.length) problems.push(...[...new Set(errors)].slice(0, 3).map((e) => `page error: ${e}`));
