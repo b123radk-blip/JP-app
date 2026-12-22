@@ -1,0 +1,26 @@
+[
+  {
+    "name": "iron-gate",
+    "library": false,
+    "role": "the heavy iron gate the cat cannot open; the red padlock hangs on its front",
+    "what": "a dark iron garden gate seen from the front (+z), length along x, resting on y = 0: seven vertical bars between two horizontal rails, with a thicker hinge post at the left end",
+    "real": [1.3, 1.15, 0.05],
+    "size": [0.689, 0.61, 0.027],
+    "budget": 2,
+    "yaw": 0,
+    "opts": null,
+    "tell": "seven vertical iron bars between two horizontal iron rails",
+    "mustHave": [
+      "seven dark grey box bars, each 0.015 wide and the full gate height, evenly spaced across the width, running the full height of the gate",
+      "two dark grey box rails, one near the top and one near the middle, joining all the bars",
+      "a thicker dark grey hinge post at the left end, 0.06 of the width across",
+      "a small flat light-grey hasp plate on the front (+z) at 0.23 left of the centre, its bottom 0.30 up from the base and its top 0.42 up"
+    ],
+    "details": ["the rounded ball cap on top of each vertical bar", "the hasp plate is flat on the front face, not sticking out past it"],
+    "probes": [
+      { "goal": "reads as an iron gate", "probe": "What is this object?", "choices": ["an iron gate", "a window frame", "a ladder", "a fence panel", "a wooden door"], "answer": "an iron gate" },
+      { "goal": "bars between rails show", "probe": "Can you see vertical bars between two horizontal rails?", "choices": ["yes", "no"], "answer": "yes", "kind": "tell" },
+      { "goal": "hasp plate shows", "probe": "Is there a flat plate on the front face of this gate?", "choices": ["yes", "no"], "answer": "yes", "kind": "detail" }
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {"goal": "the learner sees the cat", "visible": "cat", "min": 80},
+  {"goal": "the learner sees the kanji", "visible": "kanji", "min": 95},
+  {"goal": "the gate shows big", "big": "gate", "min": 15, "t": [0.5, 7.5]},
+  {"goal": "the learner sees the gate", "sees": "gate", "min": 60, "t": [0.5, 7.5]},
+  {"goal": "the padlock shows big", "big": "padlock", "min": 8, "t": [0.5, 7.5]},
+  {"goal": "the learner sees the padlock", "sees": "padlock", "min": 60, "t": [0.5, 7.5]},
+  {"goal": "the padlock stays on the gate, near the cat's front", "offset": "padlock", "from": "cat", "x": [0.12, 0.5], "y": [0.05, 0.32], "z": [-0.05, 0.1], "t": [0.8, 1.4]},
+  {"goal": "the cat lunges right at the padlock", "moves": "cat", "dir": "right", "min": 0.06, "t": [0.6, 1.2]},
+  {"goal": "the cat tips forward onto the padlock", "turns": "cat", "min": 25, "t": [0.6, 1.2]},
+  {"goal": "the cat stands up on its hind legs", "turns": "cat", "min": 25, "t": [1.8, 2.2]},
+  {"goal": "the strongest lunge goes further right", "moves": "cat", "dir": "right", "min": 0.08, "t": [3.4, 4.0]},
+  {"goal": "the gate never moves while the cat tries", "still": "gate", "max": 0.01, "maxTurn": 2, "t": [0.5, 7.5]},
+  {"goal": "the padlock never moves while the cat tries", "still": "padlock", "max": 0.01, "maxTurn": 2, "t": [0.5, 7.5]},
+  {"goal": "what is locked on the gate", "probe": "What is locked on the gate?", "choices": ["a red padlock", "a blue key", "a wooden handle", "a cat flap"], "answer": "a red padlock", "t": 0.5},
+  {"goal": "what changes from picture 1 to picture 3", "probe": "What changes from picture 1 to picture 3?", "choices": ["the cat tries the gate three times and it never opens", "the gate opens wide", "the cat walks away with the padlock", "the padlock turns gold"], "answer": "the cat tries the gate three times and it never opens", "t": [0.3, 2.5, 6.5]}
+]
