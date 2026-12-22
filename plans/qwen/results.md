@@ -258,3 +258,4 @@ ERROR: the comparison gave no valid completed JSON (exit 0)
 | 2026-12-22 00:04 | 193-plan-light-weight | glimmer-basalt | PLANNED, build 193b-light-weight-build queued | - | 2 | 7.7 | 0 |
 | 2026-12-22 00:07 | 193b-light-weight-build-obj-iron-weight | glimmer-basalt-mix | OBJECT DONE | - | 2 | 3.1 | 0 |
 | 2026-12-22 00:12 | 193b-light-weight-build-obj-light-parcel | glimmer-basalt-mix | NOT DONE | - | 3 | 4.7 | 0 |
+| 2026-12-22 00:34 | 194-plan-busy | glimmer-basalt | PLANNED, build 194b-busy-build queued | - | 2 | 22.7 | 0 |
