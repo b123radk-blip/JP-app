@@ -788,5 +788,19 @@
    0.094
   ],
   "k": 1
+ },
+ "ring": {
+  "what": "a plain gold wedding ring: a smooth circular band facing +z, its flat circular face toward the viewer, made from one torus",
+  "size": [
+   0.011,
+   0.011,
+   0.002
+  ],
+  "real": [
+   0.021,
+   0.021,
+   0.004
+  ],
+  "k": 1
  }
 }
