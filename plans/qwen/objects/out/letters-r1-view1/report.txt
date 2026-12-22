@@ -1,0 +1,4 @@
+## Picture questions: 2 of 2 PASS (the word hidden; a model that sees only the picture)
+
+  PASS reads as a bundle of paper: answered "a bundle of paper" all 2 times, choices shuffled (plans/qwen/objects/out/letters-r1-view1/probe-1.png)
+  PASS the band shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/letters-r1-view1/probe-2.png)

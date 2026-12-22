@@ -1,0 +1,9 @@
+## Describe it: PASS (a fresh model described the five views without the brief: "a stack of pale paper sheets bound by a red band")
+  seen: stack of 10-12 thin cream sheets, layered horizontally, ragged edges
+  seen: large smooth cream top sheet overhanging the ends
+  seen: dark red band crossing the stack vertically in the middle, wrapped over the top
+  seen: grey-beige shadowed bottom block beneath the sheets
+  seen: slightly lifted top-sheet corner visible from above
+  odd: red band appears as two detached vertical red lines floating at the sides in the side view instead of one wrapping strap
+  odd: top sheet is skewed and juts out asymmetrically
+  odd: extremely wide and flat slab proportions
