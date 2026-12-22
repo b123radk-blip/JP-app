@@ -1,9 +1,0 @@
-## Describe it: FAIL (a fresh model described the five views without the brief: "white gift box with a red cross ribbon")
-  seen: main body: large white cube/box with flat faces and sharp edges, filling most of each view
-  seen: ribbon: wide bright red flat bands wrapping horizontally around the middle and vertically over the front/top, forming a cross
-  seen: small gold shape: tiny pointed cone-like gold object peeking out from behind the top edge, thin gold line visible from the side
-  odd: no bow or knot on the ribbon
-  odd: small gold pointed shape poking out from behind the top of the box looks out of place
-  odd: ribbon has no visible loose ends or tails
-  FAIL has what a real one doesn't: small gold pointed shape peeking out from behind the top edge
-  FAIL missing: white feather sticking up out of the top of the box

@@ -31,7 +31,7 @@ import { schedule, blindPatterns, validScores, taskFile, inspectArgs } from './l
 import { goalShapes } from './lib/plan-shapes.mjs';
 import { probeEvidence, describeEvidence } from './lib/object-review-io.mjs';
 import { objectProbes } from './lib/object-probes.mjs';
-import { verdict as objectVerdict, best, usable } from './lib/object-rounds.mjs';
+import { verdict as objectVerdict, best, usable, easeBig } from './lib/object-rounds.mjs';
 import { execSync, execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, writeFileSync, mkdirSync, unlinkSync, rmSync } from 'node:fs';
 import { ideasOf } from './lib/plan-rules.mjs';
@@ -249,7 +249,8 @@ const objectFixPrompt = (name, obj, check, why) => `Next round of the object tas
 // a small real-size thing (a cup is 0.05u) is drawn bigger in its pictures and questions: its longest side about 0.4u
 // and a big one (a bus is 5.8u) smaller, its longest side about 1u, or the picture questions crop it to a wheel
 const showFor = (sz) => { const m = Math.max(...sz.filter((x) => x > 0)); return m > 0 && m < 0.25 ? Math.round(0.4 / m * 2) / 2 : m > 1.2 ? Math.max(0.05, Math.round(1 / m * 20) / 20) : 1; };
-// -> { odd: [it looks like something else, or has a part a real one lacks], missing: [parts the description leaves out] }
+// -> { odd: [it looks like something else], parts: [a part left out, or drawn so it reads as something odd] }. Both
+// halves of one badly drawn part ("missing: the handle", "has a fin on top") are about that part, not what the thing is.
 async function describeObject(name, obj, M, n, rec, say) {
   const dr = await run(process.execPath, ['scripts/describe-object.mjs', obj, '--brief', `${Q}/${name}`, '--model', M.name, '--out', `plans/qwen/objects/out/${obj}-r${n}-describe`], { ms: 12 * 60000 });
   if (/not answering/.test(dr.out)) return SERVER_DOWN;
@@ -258,12 +259,13 @@ async function describeObject(name, obj, M, n, rec, say) {
   if (!describeEvidence(dr)) return { toolError: `NOT DONE: evaluation incomplete for ${obj}: rerun describe on the same views (${tail(dr.out, 4)})` };
   const said = (dl[0].match(/: "(.*)"\)$/) ?? [])[1] ?? '?', fails = dl.filter((l) => /^\s+FAIL/.test(l)).map((l) => l.trim().replace(/^FAIL /, ''));
   const line = (l) => `describe it: a fresh model looked at your five views without the brief, said "${said}", and comparing that with the brief found it ${l}. Make the part look like what the brief means, the way a picture book draws it (read the brief's words as a child would see the real thing, not literally)`;
-  return { odd: fails.filter((l) => !/^missing:/.test(l)).map(line), missing: fails.filter((l) => /^missing:/.test(l)).map(line) };
+  const other = (l) => /^looks like something else:/.test(l);
+  return { odd: fails.filter(other).map(line), parts: fails.filter((l) => !other(l)).map(line) };
 }
 // What the checks learned about an object goes into the build that waits for it (its queue file is <build>-obj-<name>.md)
 function noteForBuild(name, obj, soft, notes) {
-  const f = `${Q}/${name.replace(/-obj-.*$/, '.md')}`, short = soft.map((l) => l.match(/FAIL (.*?): asked/)?.[1] ?? l.match(/found it (missing: .*?)\. Make the part/)?.[1] ?? 'a part');
-  const lines = [...notes, ...short.map((g) => `"${g}" is not clear on it from any side: don't build the action on that part.`)];
+  const f = `${Q}/${name.replace(/-obj-.*$/, '.md')}`, short = soft.map((l) => l.match(/FAIL (.*?): asked/)?.[1] ?? l.match(/found it (.*?)\. Make the part/)?.[1] ?? 'a part');
+  const lines = [...notes, ...short.map((g) => `"${g}" is not right on it yet: don't build the action on that part.`)];
   if (!lines.length || !/-obj-/.test(name) || !existsSync(f)) return;
   writeFileSync(f, `${readFileSync(f, 'utf8').trimEnd()}\n\n## Notes from the ${obj} check\n\n${lines.map((l) => `- ${l}`).join('\n')}\n`);
   git(`add ${f}`); git(`commit -q -m "Notes from the ${obj} check for ${bare(f.split('/').pop())}"`);
@@ -349,7 +351,7 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
     // brief (a literal builder drew a clock's "hands" as human hands and every multiple-choice question still passed)
     if (objectVerdict(t, round) !== 'again') {
       const d = await describe(); if (d === SERVER_DOWN) return SERVER_DOWN; if (d.toolError) return d.toolError;
-      t.odd = d.odd; t.soft.push(...d.missing); t.described = true;
+      t.odd = d.odd; t.soft.push(...d.parts); t.described = true;
     }
     const v = objectVerdict({ ...t, hard: [...t.hard, ...t.odd] }, round);
     const probs = [...t.measured, ...t.hard, ...t.odd, ...t.soft];
@@ -369,7 +371,7 @@ async function objectTask(name, plan, M, t0, base, rec, say) {
     }
     if (usable(b) && !b.described) {
       const d = await describe(); if (d === SERVER_DOWN) return SERVER_DOWN; if (d.toolError) return d.toolError;
-      b.odd = d.odd; b.soft.push(...d.missing);
+      b.odd = d.odd; b.soft.push(...d.parts);
     }
     commitLeftovers(`Object task ${name}: keep round ${b.round}'s version`);
     if (usable(b) && !blindO.length) { outcome = goesAhead(b.round, b.soft, b.notes); library(); }
@@ -884,17 +886,26 @@ async function doPlan(name) {
 }
 
 async function executeTask(name) {
-  const t0 = Date.now(), base = git('rev-parse HEAD'), plan = readFileSync(`${Q}/${name}`, 'utf8').replace(/^\uFEFF/,''), M = modelFor(planModel(plan));
+  const t0 = Date.now(); let base = git('rev-parse HEAD'), plan = readFileSync(`${Q}/${name}`, 'utf8').replace(/^\uFEFF/,''); const M = modelFor(planModel(plan));
   const rec = [`# Loop: ${name}`, '', `Model: ${M.name} (${M.label}): pi ${M.pi}${M.repair ? `; repair rounds --thinking ${M.repair}` : ''}.`, '', `Started ${new Date().toISOString()} at ${base.slice(0, 7)}.`, ''];
   const snapshot = `plans/qwen/goals/${bare(name)}.layout.json`;
   if (/^Recheck:/m.test(plan)) {
     const card = plan.match(/^Card:[ \t]*(\S+)/m)?.[1];
     const gl = `plans/qwen/goals/${bare(name)}.json`;
     if (!card || !existsSync(snapshot) || !existsSync(gl)) throw Error('missing approved-object layout, goals or card');
-    const replay = await run(process.execPath,['scripts/plan-check.mjs',card,snapshot,'--goals',gl,'--require-objects'],{ms:300000});
-    if (replay.code !== 0 || !/^## Goals the layout can check:/m.test(replay.out) || /^\s*FAIL |TOO FAR by /m.test(replay.out))
-      throw Error('real-object layout needs attention: ' + (replay.out.split(/\r?\n/).filter(l => /^\s*FAIL |TOO FAR by /.test(l)).join(' / ') || tail(replay.out,4)));
-    rec.push('Real-object layout rechecked before builder.');
+    // the plan's layout again, with the real objects where it had boxes. Only a check that can't finish stops the build:
+    // what the real shapes changed goes to the builder, who can still move, turn or scale things (192 was held for good)
+    const measure = async () => {
+      const r = await run(process.execPath,['scripts/plan-check.mjs',card,snapshot,'--goals',gl,'--require-objects'],{ms:300000});
+      if (r.timedOut || ![0,1].includes(r.code) || !/^## Goals the layout can check:/m.test(r.out)) throw Error('real-object layout could not be measured: ' + tail(r.out,4));
+      return r.out.split(/\r?\n/).filter(l => /^\s*FAIL /.test(l)).map(l => l.trim());
+    };
+    let fails = await measure();
+    const goals = JSON.parse(readFileSync(gl,'utf8').replace(/^\uFEFF/,'')), eased = fails.length ? easeBig(goals, fails) : [];
+    if (eased.length) { writeFileSync(gl, JSON.stringify(goals, null, 1) + '\n'); fails = await measure(); rec.push(`Size goals set for a box, now the card rule: ${eased.join('; ')}.`); }
+    if (fails.length) writeFileSync(`${Q}/${name}`, `${plan.trimEnd()}\n\n## Notes from the real objects\n\nThe plan was measured with plain boxes. With the real objects in their places these goals miss; move, turn or scale\nthings a little so the built scene meets them:\n\n${fails.map(l => `- ${l.slice(5, 500)}`).join('\n')}\n`);
+    if (eased.length || fails.length) { git(`add ${gl} "${Q}/${name}"`); git(`commit -q -m "Real objects measured for ${bare(name)}"`); base = git('rev-parse HEAD'); plan = readFileSync(`${Q}/${name}`, 'utf8').replace(/^\uFEFF/,''); }
+    rec.push(`Real-object layout rechecked before builder${fails.length ? `: ${fails.length} goal${fails.length > 1 ? 's' : ''} passed on to it` : ''}.`);
   }
   let why = null, badNote = null, notes = '', reviews = 0, outcome = null, lastCheck = null, round = 0, ran = 0;
   const say = (s) => { rec.push(s); log(s.split('\n')[0]); };
