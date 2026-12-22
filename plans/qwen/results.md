@@ -311,3 +311,4 @@ ERROR: the comparison gave no valid completed JSON (exit 0)
 | 2026-12-22 07:28 | 211b-marriage-build | glimmer-basalt-mix | APPROVED by local glimmer-basalt-mix | 26/26 | 1 | 6.7 | 0 |
 | 2026-12-22 07:32 | 212-plan-everyone | glimmer-basalt | PLANNED | - | 2 | 44.7 | 0 |
 | 2026-12-22 07:36 | 212b-everyone-build | glimmer-basalt-mix | APPROVED by local glimmer-basalt-mix | 33/33 | 1 | 3.5 | 0 |
+| 2026-12-22 08:29 | 217-plan-early | glimmer-basalt | NEEDS OPUS | - | 1 | 22.2 | 0 |
