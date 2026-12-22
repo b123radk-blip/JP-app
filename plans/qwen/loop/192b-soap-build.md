@@ -75,3 +75,28 @@ Watcher's checks: npm test passed; ## Goals: 17 of 18 PASS
   PASS her left hand rubs the soap bar the other way (t+3.6 to t+4.8): 8 moments, e.g. t+3.6: 0.008u from skin to surface (12 of 475 skin points within 0.01u); to meet the hand the soap would move 0.008u right (needs ≤ 0.015)
   PASS her eyes show (t+1.8 to t+5.2): 21 moments, e.g. t+1.8: 74% shows in the picture (needs ≥ 60)
 ```
+## Round 4: Qwen fixes
+pi (glimmer-basalt-mix, --thinking high): 0 after 2.7 min.
+Watcher's checks: npm test passed; ## Goals: 19 of 20 PASS
+```
+  PASS the soap bar shows big (t+1.8 to t+5.2): 9 moments, minimum at t+5: shows 12.38% as big as the kanji (needs ≥ 8) [112/905 pixels]
+  PASS the learner sees the woman: 16 moments, e.g. t+0: 87% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 16 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  PASS nothing passes through the woman: 16 moments, e.g. t+0: nothing passes into it
+  PASS moves smoothly: no snaps, the loop ends where it starts: no snaps
+  PASS joints move as a body can: elbows fold one way, necks turn within reach: every elbow and neck stays in a human range
+  PASS alive: nobody stands frozen for 1.5 s (a breath, a glance, a weight shift: kit a.alive): no frozen interval found outside declared rest holds
+  PASS nothing slides by itself: a thing lying on the ground moves along it only while something moving pushes it: every move has a cause
+  PASS the body works with the hands: a long move of a held thing comes with the hips or chest moving: every long move of a held thing has the body in it
+  PASS tools go and come back: a held tool used in strokes returns between them: no held thing creeps one way in steps
+  PASS she looks at the soap bar (t+1.8 to t+5.2): gal2's face is up to 11° off soap (worst near t+1.83) (103 samples, needs ≤ 30°; face the target or move the hold inside the gaze ramp)
+  PASS the bar pushes toward the learner as she rubs (t+1.6 to t+2.8): soap moves toward 0.05u (needs ≥ 0.05; all of it: toward you 0.05)
+  PASS the bubbles swell up at the payoff (t+4 to t+4.4): bubbles moves up 0.11u (needs ≥ 0.05; all of it: up 0.11)
+  PASS the learner sees the soap bar (t+1.8 to t+5.2): 21 moments, e.g. t+1.8: 100% shows in the picture (needs ≥ 60); covered by gal2 (own body: hand, arm or hair)
+  PASS her right hand holds the soap bar (t+1.6 to t+5.2): 23 moments, e.g. t+1.6: 0.005u from skin to surface (13 of 475 skin points within 0.01u); to meet the hand the soap would move 0.005u left (needs ≤ 0.015)
+  PASS her left hand rubs the soap bar (t+2 to t+3.2): 7 moments, e.g. t+2: 0.01u from skin to surface (0 of 475 skin points within 0.01u); to meet the hand the soap would move 0.01u right (needs ≤ 0.015)
+  PASS her left hand rubs the soap bar the other way (t+3.6 to t+4.8): 8 moments, e.g. t+3.6: 0.008u from skin to surface (16 of 475 skin points within 0.01u); to meet the hand the soap would move 0.007u right (needs ≤ 0.015)
+  PASS her eyes show (t+1.8 to t+5.2): 21 moments, e.g. t+1.8: 74% shows in the picture (needs ≥ 60)
+  PASS picture question: what is she holding up in front of her?: answered "a bar of soap" all 2 times, choices shuffled (.cache/qwen-check/192b-soap-build/probe/probe-1.png)
+  FAIL picture question: what changes at the payoff?: asked "What changes from picture 1 to picture 3?" with the word hidden, the model said "unclear: I cannot tell from the picture" (Pictures 1 and 3 show the same standing person holding the bowl with a similarly small white puff, with no clear lasting change.); then "bubbles grow around her hands" (White puffs by her held bowl grow into a large cloud in picture 2 before shrinking in picture 3.); wanted "bubbles grow around her hands" (look at .cache/qwen-check/192b-soap-build/probe/probe-2.png: make the bubbles grow around her hands unmistakable from the learner's seat: its outline, its size, what it does, then run probe again)
+```
