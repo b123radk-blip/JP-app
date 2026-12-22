@@ -1,0 +1,26 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high)
+
+# Review: 198b-soap-build, card w1382590 (石鹸)
+
+## Table (measured numbers)
+
+| Question | Number | Verdict |
+|---|---|---|
+| Anything wrong in the loop? | My 0.5 s scan: 21/21 PASS. But a finer inspect at t+5.5–5.8 (the builder's own run) FAILS `nothing passes through the girl` at **t+5.7**: 14 skin points of FistR inside the soap mesh | **FAIL** (see below) |
+| Beats when the plan says? | reach starts t+1, on top by 1.6; strokes 1.6-2.2/2.2-2.8/2.8-3.4; drop ends t+3.87 (plan 3.8); flinch exactly 5.5-5.9 (0.23u up); settle 6.1-7.5 + release 7.5-8; look 4.3-6.8; all ±0.2 s | pass |
+| Smooth and loops? | Snaps: none, through the wrap | pass |
+| Key thing big enough? | soap 8.73% (min 8), foam 3.98% (min 3), bubble 6.4% of kanji height at 4.4 | pass |
+| Hidden? | girl 79% worst at t+4.4 (goal min 78, plan-documented relaxation); soap 92-100%; bubble 98-100% during 4.6-5.4 | pass |
+| Flat top edge-on? | soap top turned -7° reported but the `big`/`sees` goals carry it; no faces goal fails | pass |
+| Two things a blob? | soap vs foam vs bubble boxes distinct; no overlaps asked apart | pass |
+| Face/eyes? | no face goal; `looks` at 12° off (max 30) | pass |
+| Held/worn right? | left hand 0.005-0.014u from the bar all loop (grip on side face, documented); right hand touching 1.6-3.3 (76-98 skin points) | pass |
+| Code slips | 0 errors, 0 warnings; cost check 0 mismatches; npm test passed | pass |
+| Plan numbers kept? | girl z 0.107 vs 0.147 and grip point changes are documented in the report with reasons; REST/FLINCH/FLY/A/B/A_ points match the plan | pass |
+| Round 2's fix | head lift now −0.19 (lifts, eyes 0.54→0.56 through the pop), plan's "head lifts 11°" intent met | pass |
+
+## The one problem
+
+The flinch rise is the plan's straight line REST (0.438, 0.36, 0.04) → FLINCH (0.363, 0.60, 0.12). At t+5.7 the fist is at (0.40, 0.48, 0.08) and its skin grazes the bar's top-front corner (box x 0.335-0.585, y 0.295-0.465, z 0.125-0.215) — 14 points inside, ~t+5.6-5.85. The builder proved it is not caused by round 2's head-flip and left it for the plan; but the builder already uses the sanctioned waypoint pattern (UP, WP) for exactly this reason on the rub paths, so this is a builder-sized fix, not a plan redesign. A waypoint that keeps the fist in front of the bar (z ≤ ~0.05) until it is above y 0.465 clears it; the flinch goal (≥ 0.1u in t+5.6-6.0) still holds with the same 5.5-5.9 arrival.
+
+{"decision": "fix", "summary": "All goals pass at the 0.5 s scan and every beat lands on time, but a finer inspect at t+5.7 shows the flinch hand's straight REST->FLINCH line grazing the soap's top-front corner (14 FistR skin points inside), failing 'nothing passes through the girl'. Route the flinch rise over a waypoint in front of the bar, as the rub path already does.", "fixes": [{"id": "F1", "where": "src/effects/vignettes/q-soap.js, step() (the flinch 'up' beat and the `to()` chain)", "problem": "At t+5.7 the right fist is at [0.40, 0.48, 0.08] on the straight REST (0.438, 0.36, 0.04) -> FLINCH (0.363, 0.6, 0.12) line and 14 skin points of FistR are inside the soap mesh (box x 0.335-0.585, y 0.295-0.465, z 0.125-0.215); goal 'nothing passes through the girl' FAILS at t+5.7 (graze window ~t+5.6-5.85).", "change": "Split the 'up' beat in the timeline into two and add a waypoint FC = [0.37, 0.5, 0.04] (in front of the bar, z well under its front face 0.125, so the fist stays clear of its corner): replace `up: [5.5, 0.4]` with `up1: [5.5, 0.25]` and `up2: [5.75, 0.15]`, and in the `to()` chain use `to(FC, T.up1); to(FLINCH, T.up2);` in place of `to(FLINCH, T.up)`. Keep the 5.9 arrival and 0.19 rad head lift. Verify with `inspect --times 5.6,5.65,5.7,5.75,5.8` (no PASSES INTO at any of them) and that 'she flinches when the bubble pops' still moves >= 0.1u in t+5.6-6.0 (expect ~0.14u up)."}]}
