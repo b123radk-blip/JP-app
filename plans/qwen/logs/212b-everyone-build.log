@@ -1,0 +1,15 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 2.5 min
+
+Done — plan 212b built and committed (not pushed).
+
+**Scene:** `q-everyone` in `src/effects/vignettes/q-everyone.js` — five real models (suitWoman, guy2, gal2, guy3, gal3) in one line facing the learner; right hands rise left-to-right at 0.5/1.5/2.5/3.5/4.5 s with a wave sway, each person looks at the next, all wave together 5.2–7.0, hands down by 7.4. Catalog line updated in `src/effects/vcat-qw.js`.
+
+**Checks:**
+- `check_goals`: **31 of 31 PASS**, 21/21 goals, no whole-loop faults, no snaps
+- `npm test`: content + recipe checks ok, 0 pairs ≥ 0.72
+- `check-piece-costs`: 0 mismatches; `motion` beats match the plan; `seat` all five ~144–160% of kanji height, woman's eyes 77–79%; `inspect`: no measured faults; orbit sheet looked right
+
+**One deviation, measured not guessed:** woman2's and man2's hand targets moved slightly (0.94 instead of 1.00; [1.37, 0.76, 0.45] instead of [1.42, 0.76, 0.34]) — as written man2's hand was 0.01u past the hand-up goal's x limit and woman2's hand grazed his upper arm at t+4.5. Verified via `try_value` (28 → 31 of 31) before keeping.
+
+Report committed at `plans/qwen/done/212b-everyone-build.md`.
