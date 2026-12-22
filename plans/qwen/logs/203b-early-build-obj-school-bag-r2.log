@@ -1,0 +1,15 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.4 min
+
+Fixed and committed (`c8912431`, not pushed).
+
+**Why it read as a lunch box:** the flap was just a dark lid band and the pocket a flat light panel — no straps or fastenings anywhere.
+
+**Changes — only `src/effects/pieces/objects/school-bag.js`:**
+- Softly rounded body instead of a sharp tin box
+- Kept the specified flap (0.18 × 0.06, top third) and pocket (0.10 × 0.08, lower front), but added two dark straps hanging from the flap ending in gold buckles, plus a dark top flap and gold clasp on the pocket — a satchel closure, not a lid
+- Added dark straps down both sides and two shoulder straps with gold adjusters on the back, so every turning view shows a bag. Still 0 wheels, 0 top handles
+
+**Check:** `object-verify` passes (0.188 × 0.22 × 0.087u, 1 draw call, 4 colours showing). I looked at `.cache/object/school-bag/views.png`: front now reads as a satchel with buckled straps, back as shoulder straps.
+
+The picture probe itself is watcher-side and can't be re-run locally, so that's left for the watcher.
