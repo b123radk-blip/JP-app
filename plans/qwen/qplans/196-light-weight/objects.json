@@ -1,0 +1,106 @@
+[
+ {
+  "name": "iron-weight",
+  "library": false,
+  "role": "the heavy iron kettlebell she strains to lift",
+  "what": "a heavy iron kettlebell seen from the front (+z): a dark grey round bell body with a thick curved handle arching over the top, front toward +z",
+  "real": [
+   0.3,
+   0.32,
+   0.3
+  ],
+  "size": [
+   0.159,
+   0.17,
+   0.159
+  ],
+  "budget": 3,
+  "yaw": 0,
+  "tell": "the thick handle arching over a dark round bell body",
+  "mustHave": [
+   "a dark iron-grey round bell body, 0.9 of the width and 0.55 of the height below the handle",
+   "a thick light-steel handle arching over the top of the bell, its two feet set into the bell",
+   "a flat dark grey circular base disc, 0.8 of the bell width, on the bottom of the bell"
+  ],
+  "details": [
+   "the handle is a half-round tube, not a flat bar",
+   "the bell body is one smooth round shape, no seams"
+  ],
+  "probes": [
+   {
+    "goal": "reads as a kettlebell",
+    "probe": "What is this object?",
+    "choices": [
+     "a kettlebell",
+     "a teapot",
+     "a football",
+     "a cooking pot"
+    ],
+    "answer": "a kettlebell"
+   },
+   {
+    "goal": "handle shows",
+    "probe": "Does a thick handle arch over the top of this object?",
+    "choices": [
+     "yes",
+     "no"
+    ],
+    "answer": "yes",
+    "kind": "tell"
+   }
+  ]
+ },
+ {
+  "name": "light-parcel",
+  "library": false,
+  "role": "the big parcel that looks heavy but floats up with no effort",
+  "what": "a cardboard parcel box seen from the front (+z): a rectangular cardboard box, length along x, front toward +z, with a red ribbon crossing its front in two directions and a pale shipping label on the front face",
+  "real": [
+   0.36,
+   0.3,
+   0.28
+  ],
+  "size": [
+   0.191,
+   0.159,
+   0.148
+  ],
+  "budget": 3,
+  "yaw": 0,
+  "tell": "the red ribbon crossing the front of a cardboard box in two directions",
+  "mustHave": [
+   "a rectangular tan cardboard box, 0.36 m long and 0.30 m high, its front face toward the viewer",
+   "1 red ribbon band, 0.035 m wide, running vertically down the front face and over the top",
+   "1 red ribbon band, 0.035 m wide, running horizontally across the front face, crossing the vertical band",
+   "a pale rectangular shipping-label slab, 0.10 m wide and 0.07 m high, on the front face, clear of the ribbons"
+  ],
+  "details": [
+   "the two red bands cross each other on the front face",
+   "the label sits low on the front face"
+  ],
+  "probes": [
+   {
+    "goal": "reads as a parcel",
+    "probe": "What is this object?",
+    "choices": [
+     "a cardboard parcel tied with ribbon",
+     "a wooden crate",
+     "a handbag",
+     "a book"
+    ],
+    "answer": "a cardboard parcel tied with ribbon"
+   },
+   {
+    "goal": "ribbon cross shows",
+    "probe": "Does a red ribbon cross the front of this box in two directions?",
+    "choices": [
+     "yes",
+     "no"
+    ],
+    "answer": "yes",
+    "kind": "tell"
+   }
+  ],
+  "scaleWhy": "the parcel is the whole story: shown 1.25x beside the woman, like a picture book, so its ribbon reads from the seat"
+ }
+]

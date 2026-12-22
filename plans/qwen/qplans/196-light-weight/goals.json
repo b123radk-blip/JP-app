@@ -1,0 +1,219 @@
+[
+ {
+  "goal": "the learner sees the woman",
+  "visible": "gal2",
+  "min": 85
+ },
+ {
+  "goal": "the learner sees the kanji",
+  "visible": "kanji",
+  "min": 95
+ },
+ {
+  "goal": "the iron weight shows",
+  "big": "iron-weight",
+  "min": 8,
+  "t": [
+   0,
+   3.2
+  ]
+ },
+ {
+  "goal": "the light parcel shows big at the payoff",
+  "big": "light-parcel",
+  "min": 15,
+  "t": [
+   4.2,
+   6.8
+  ]
+ },
+ {
+  "goal": "the light parcel is in view at the payoff",
+  "visible": "light-parcel",
+  "min": 70,
+  "t": [
+   4.2,
+   6.8
+  ]
+ },
+ {
+  "goal": "the iron weight rests on the step at first",
+  "rests": "iron-weight",
+  "on": "step",
+  "t": [
+   0,
+   1
+  ]
+ },
+ {
+  "goal": "the iron weight rests on the step again",
+  "rests": "iron-weight",
+  "on": "step",
+  "t": [
+   3.4,
+   8
+  ]
+ },
+ {
+  "goal": "the parcel rests on the ground at first",
+  "rests": "light-parcel",
+  "on": "ground",
+  "t": [
+   0,
+   3.2
+  ]
+ },
+ {
+  "goal": "the parcel rests on the ground again",
+  "rests": "light-parcel",
+  "on": "ground",
+  "t": [
+   7.6,
+   8
+  ]
+ },
+ {
+  "goal": "her right hand holds the weight handle",
+  "touches": "iron-weight",
+  "by": "gal2 right hand",
+  "within": 0.015,
+  "t": [
+   1.6,
+   2.4
+  ]
+ },
+ {
+  "goal": "her left hand holds the parcel",
+  "touches": "light-parcel",
+  "by": "gal2 left hand",
+  "within": 0.015,
+  "t": [
+   4.6,
+   5.2
+  ]
+ },
+ {
+  "goal": "her left hand holds the parcel as it floats down",
+  "touches": "light-parcel",
+  "by": "gal2 left hand",
+  "within": 0.015,
+  "t": [
+   5.6,
+   6.4
+  ]
+ },
+ {
+  "goal": "nothing passes through her",
+  "clear": "gal2"
+ },
+ {
+  "goal": "she watches the weight",
+  "looks": "gal2",
+  "at": "iron-weight",
+  "t": [
+   0.8,
+   1.6
+  ],
+  "max": 30
+ },
+ {
+  "goal": "she watches the parcel",
+  "looks": "gal2",
+  "at": "light-parcel",
+  "t": [
+   4.6,
+   6.6
+  ],
+  "max": 30
+ },
+ {
+  "goal": "the weight rises only a little under strain",
+  "moves": "iron-weight",
+  "min": 0.08,
+  "dir": "up",
+  "t": [
+   1,
+   2.4
+  ]
+ },
+ {
+  "goal": "the parcel rises easily to her hands",
+  "moves": "light-parcel",
+  "min": 0.3,
+  "dir": "up",
+  "t": [
+   3.4,
+   4.6
+  ]
+ },
+ {
+  "goal": "the parcel drifts down slowly, it does not drop",
+  "moves": "light-parcel",
+  "min": 0.2,
+  "dir": "down",
+  "t": [
+   5.2,
+   6.2
+  ]
+ },
+ {
+  "goal": "the parcel floats up on the toss",
+  "moves": "light-parcel",
+  "min": 0.3,
+  "dir": "up",
+  "t": [
+   4.6,
+   5.2
+  ]
+ },
+ {
+  "goal": "what arrives is a parcel, not a stone or a bag",
+  "probe": "What is she holding when she catches it in the air?",
+  "choices": [
+   "a cardboard parcel tied with red ribbon",
+   "a stone",
+   "a handbag",
+   "a ball"
+  ],
+  "answer": "a cardboard parcel tied with red ribbon",
+  "t": [
+   4.8,
+   5.8,
+   6.5
+  ]
+ },
+ {
+  "goal": "the heavy thing strains her and the light thing floats",
+  "probe": "What changes from the first picture to the last?",
+  "choices": [
+   "she struggles with a heavy weight, then a parcel floats down to her",
+   "she sweeps the floor, then dances",
+   "she drinks from a cup, then sits down",
+   "she lifts a box, then falls asleep"
+  ],
+  "answer": "she struggles with a heavy weight, then a parcel floats down to her",
+  "t": [
+   2,
+   5.8,
+   6.5
+  ]
+ },
+ {
+  "goal": "the learner sees the iron-weight",
+  "sees": "iron-weight",
+  "min": 60,
+  "t": [
+   0,
+   3.2
+  ]
+ },
+ {
+  "goal": "the learner sees the light-parcel",
+  "sees": "light-parcel",
+  "min": 60,
+  "t": [
+   4.2,
+   6.8
+  ]
+ }
+]

@@ -1,0 +1,29 @@
+[
+ {
+  "goal": "reads as a kettlebell",
+  "probe": "What is this object?",
+  "choices": [
+   "a kettlebell",
+   "a teapot",
+   "a football",
+   "a cooking pot"
+  ],
+  "answer": "a kettlebell",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "handle shows",
+  "probe": "Does a thick handle arch over the top of this object?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.85
+ }
+]

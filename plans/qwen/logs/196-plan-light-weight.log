@@ -1,0 +1,20 @@
+model glimmer-basalt (Muse Glimmer 1.5 Unbound (Basalt), first round high thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 5.3 min
+
+Done — plan for 軽い (w1252560) written, checked, and committed (not pushed).
+
+**Idea:** One woman strains (deep bow) to lift a heavy iron kettlebell off a low step, raising it only 0.10u; then she picks up a big parcel with no effort, tosses it, and it floats slowly back down to her hands. Heavy, then light. The guess check: a fresh model guessed "light" first.
+
+**Files** (in `plans/qwen/qplans/196-light-weight/`):
+- `plan.md` — ideas/scores, beats over the 8 s loop, exact positions and grip details
+- `layout.json` — blockout (gal2 at 0.508, 0.12; weight on a step; parcel at scale 1.25)
+- `goals.json` — 28 measurable goals + 2 picture probes
+- `objects.json` — new `iron-weight` kettlebell and `light-parcel` (neither is in the library)
+
+**Checks:**
+- `plan-lint: 0 errors, 0 warnings`
+- `plan-check: Goals the layout can check: 28 of 28 PASS` — no TOO FAR reach, no snaps, no measured faults
+
+Notable staging fixes along the way: the bow pivots at the shoulder, so the weight needed a low step to be reachable; the weight goes to the right hand and the parcel to the left (shoulder positions); the parcel is enlarged 1.25× (with `scaleWhy`) so its ribbon reads from the seat.
+
+Commits: `Qwen plans 軽い (task 196)` and the report in `plans/qwen/done/196-plan-light-weight.md`.
