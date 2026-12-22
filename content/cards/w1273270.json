@@ -8,13 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "scene": [{ "type": "tree", "glyph": 1 }],
-    "backdrop": "sky:day",
-    "particles": ["leaves"]
-  },
+  "effect": {"material":"ivory","reveal":"draw","particles":["leaves"],"backdrop":"sky:day","vignette":{"type":"q-park"}},
   "sentences": [
     {
       "segments": [ { "text": "今朝", "reading": "けさ" }, { "text": "私", "reading": "わたし" }, { "text": "は" }, { "text": "公園", "reading": "こうえん" }, { "text": "に" }, { "text": "行", "reading": "い" }, { "text": "った。" } ],

@@ -26,3 +26,15 @@ give a general agent the page's text instead. It works the same but loads every 
 - Shared people: `src/effects/vignettes/toy-people.js` (line-up: vignette `toy-lineup`, page 1-7). About 20,000-34,000 triangles and
   4-5 draw calls each; a frame costs about 0.3 ms of script on a cloud core while moving, under 0.1 ms standing still.
   Not yet tried in the headset: check the frame rate with みんな (five people).
+
+## The lean page, measured (2026-12-22)
+| | full brief, 5 scenes | one page, 2 scenes (公園 静か) |
+|---|---|---|
+| tokens reported at the end | 170,000-187,000 | 110,000 and 125,000 |
+| of which loaded before any work (a chat with every tool; about 80,000, from an agent that wrote one small file) | about 80,000 | about 80,000 |
+| the work itself | 90,000-107,000 | 30,000 and 45,000 |
+| tool calls, minutes | 21-31, 7-15 | 15 and 18, 5 |
+
+The four-tool agent of `.claude/agents` should drop most of the 80,000; that has not been measured yet.
+Blind guess of the finished scenes by Haiku: 静か "quiet" at once; 公園 "swing, slide, playground" (a place needs more than its two
+biggest things: bench, path or fountain in view).

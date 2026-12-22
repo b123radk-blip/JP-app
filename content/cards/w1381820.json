@@ -8,14 +8,7 @@
   "pos": ["adj-na"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "emblem": "zzz",
-    "particles": ["motes"],
-    "backdrop": "sky:night",
-    "motion": "float"
-  },
+  "effect": {"material":"ivory","reveal":"draw","particles":["motes"],"backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-quiet"}},
   "sentences": [
     {
       "segments": [ { "text": "静", "reading": "しず" }, { "text": "かに" }, { "text": "雨", "reading": "あめ" }, { "text": "が" }, { "text": "降", "reading": "ふ" }, { "text": "っていた。" } ],
