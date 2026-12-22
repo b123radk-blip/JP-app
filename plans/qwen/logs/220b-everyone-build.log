@@ -1,0 +1,11 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 7.5 min
+
+Done — committed, not pushed.
+
+- Built `q-everyone` (`src/effects/vignettes/q-everyone.js`) exactly from the plan's staging: six actors in a shallow arc, right-hand wave rippling left→right from t=1.0, all six waving by 5.4, hands down by 7.4, loop 8 s. Filled in the real `q-everyone` catalog line in `src/effects/vcat-qw.js`.
+- Two small deviations, both validated with `try_value` before keeping: `lookK: 0` instead of the planned look window (glances covered two pairs of eyes), and guy2's wave-hand y 0.740 → 0.780.
+- Checks: `npm test` exit 0 (112 pass), cost check `0 cost mismatches`, motion `Snaps: none`, 7/7, `check_goals` **38 of 38 PASS** (goals 25/25, seat 6/6), inspect `Goals: 25 of 25 PASS`, `No measured faults`. The only inspection POSSIBLE FAULT (gal2 81% visible behind guy3) is above its 75 goal.
+- Report: `plans/qwen/done/220b-everyone-build.md` (commit `9494f39d`; code commit `6b1fdfa0`).
+
+One thing to note for review: the orbit sheet only renders t+0.5 and t+1.5, so the later ripple is verified by motion/seat/goals numbers, not by a picture.
