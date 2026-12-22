@@ -673,5 +673,19 @@
    0.24
   ],
   "k": 1
+ },
+ "letters": {
+  "what": "a thick stack of flat paper sheets seen three-quarter from the front: the sheets lie horizontal, length along x, the stack's top face up (+y), its front edge toward +z",
+  "size": [
+   0.159,
+   0.048,
+   0.111
+  ],
+  "real": [
+   0.3,
+   0.09,
+   0.21
+  ],
+  "k": 1
  }
 }
