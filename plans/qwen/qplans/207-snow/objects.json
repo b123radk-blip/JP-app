@@ -1,0 +1,26 @@
+[
+  {
+    "name": "snow-tray",
+    "library": false,
+    "role": "the shallow tray she holds out flat with both hands, catching falling snow that heaps up in it — what 雪 is about",
+    "what": "a shallow rectangular wooden tray seen three-quarter from the front (+z): a flat bottom board with four low upright walls and no lid, its open top facing up (+y), length along x",
+    "real": [0.38, 0.05, 0.28],
+    "size": [0.201, 0.027, 0.148],
+    "scaleWhy": "the tray is the whole story of the card; shown 1.3x like a picture book so a child sees the open tray and the heap from the learner's seat" ,
+    "budget": 2,
+    "yaw": 0,
+    "opts": null,
+    "tell": "a shallow open tray: four low walls around a flat bottom, wide and thin, with nothing inside it",
+    "mustHave": [
+      "a flat rectangular bottom board, light wood brown, about 0.9 of the width along x and 0.7 of the width along z",
+      "four low upright walls about 0.9 of the whole height tall around the bottom, light wood brown, with no lid",
+      "a darker wood rim band about 0.3 of the whole height tall along the top edge of each of the 4 walls",
+      "an open top with no lid, the empty inside floor about 0.5 of the height below the rim showing"
+    ],
+    "details": ["the darker rim band runs along all four top edges"],
+    "probes": [
+      { "goal": "reads as a tray", "probe": "What is this object?", "choices": ["a shallow open tray", "a flat lid", "a plate of rice", "a shoe", "a book"], "answer": "a shallow open tray" },
+      { "goal": "it is open and shallow", "probe": "Is this a shallow, open tray with low walls and no lid?", "choices": ["yes", "no"], "answer": "yes", "kind": "tell" }
+    ]
+  }
+]
