@@ -1,0 +1,12 @@
+## Describe it: FAIL (a fresh model described the five views without the brief: "dark round disc with C-shaped rings on one face")
+  seen: main body: thick flat circular/oval disc, dark brown to near-black, glossy, plain smooth back
+  seen: outer ring: lighter brown tubular C-shaped band, lying flat on the front face, gap on the right
+  seen: inner arc: thinner dark C-shaped arc inside the outer ring, gap on the right
+  seen: centre: flat dark circular recessed area inside the arcs
+  odd: rings appear only on one face, back is completely blank
+  odd: inner arc duplicates the outer ring at a smaller size
+  odd: both arcs are open on the right side
+  FAIL looks like something else: round disc, not a taller-than-wide ear shape
+  FAIL has what a real one doesn't: C-shaped outer ring on the front face
+  FAIL has what a real one doesn't: inner C-shaped arc on the front face
+  FAIL missing: smooth dome front 0.18u across
