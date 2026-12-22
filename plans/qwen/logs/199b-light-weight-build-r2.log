@@ -1,0 +1,17 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.6 min
+
+Done. Round 2 complete, working tree clean, both commits in, nothing pushed.
+
+**What was wrong:** the payoff probe's strip (t 0.56 / 2.45 / 4.2 / 5.95) landed within 0.05 s of a pop apex every time, so all four stills showed the box at the same hip height — the judge read "the box stays in her hand... only her legs wiggle".
+
+**The fix (one number):** the strip times and the two move-goal windows are fixed by the goals, so the only lever was the bounce timing. Bounces 1 and 3 stay at the plan's 0.2 / 3.8 (their apexes must stay in the goal windows); bounces 2 and 4 moved from 2.0 / 5.6 to **1.45 / 4.9**, so each ends with the box back in her hand just before its strip frame. The strip now reads **out / in / out / in** — a pop visible in stills instead of one pose repeated. Pop size (0.18u), feet on the floor, body shape and everything else unchanged.
+
+**Results:**
+- `check_goals` / inspect: **17 of 17 PASS**, no whole-loop faults, no snaps.
+- Probe: **3 of 3 PASS** — the payoff now answered "the box jumps up out of her hand while her feet stay on the ground: it weighs nothing" 2/2 (the round-1 FAIL), "an empty box" 2/2, "no" 2/2.
+- `npm test` 106/0 fail, 0 cost mismatches, `node --check` silent; orbit (six views) and inspect sheets clean — at 0.6 the box floats out of the lowered hand, at 2.45 it sits gripped at her hip.
+
+**Deviations noted in the report:** the plan's beat list said pops at 0.6/2.4/4.2/6.0; they are now at 0.6/1.85/4.2/5.3, and the last pop is at 5.3 with the tail at rest — the alternating strip was the only way to make the payoff readable in the goals' fixed frames. `guess.mjs --layout` was not re-run since it reads the unchanged blockout; the built-scene probe is the check that failed and now passes.
+
+The user should check in a headset: the pop's readability in real motion, and whether the alternating bounce rhythm (1.25 s / 2.35 s / 1.15 s gaps) feels natural.
