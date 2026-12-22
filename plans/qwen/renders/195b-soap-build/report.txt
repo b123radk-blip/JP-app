@@ -1,12 +1,12 @@
 # Inspection of card w1382590
 
-## Goals: 5 of 6 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
+## Goals: 6 of 6 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
 
-  PASS the learner sees the woman: 19 moments, minimum at t+4.4: 85% visible (needs ≥ 85)
+  PASS the learner sees the woman: 19 moments, minimum at t+3.45: 85% visible (needs ≥ 85)
   PASS the learner sees the kanji: 19 moments, minimum at t+0: 100% visible (needs ≥ 95)
   PASS nothing passes through the woman: 19 moments, e.g. t+0: nothing passes into it
-  FAIL the soap shows big (t+2.4 to t+4.5): fails at t+3 to t+4.5 of 9 moments; t+3: shows 6.85% as big as the kanji (needs ≥ 8) [62/905 pixels]; t+3.4: shows 7.51% as big as the kanji (needs ≥ 8) [68/905 pixels]; t+3.5: shows 7.40% as big as the kanji (needs ≥ 8) [67/905 pixels]
-  PASS the soap top turns toward the learner (t+2.4 to t+4.5): 9 moments, e.g. t+2.4: its top is turned 24° toward you (needs ≥ 20)
+  PASS the soap shows big (t+2.4 to t+4.5): 9 moments, minimum at t+3.4: shows 7.85% as big as the kanji (needs ≥ 8, close enough) [71/905 pixels]
+  PASS the soap top turns toward the learner (t+2.4 to t+4.5): 9 moments, e.g. t+2.4: its top is turned 31° toward you (needs ≥ 20)
   PASS the foam shows big (t+3.4 to t+5.4): 8 moments, minimum at t+3.45: shows 7.07% as big as the kanji (needs ≥ 5) [64/905 pixels]
 
 ## The whole loop, every 0.5 s from t+0 to t+6.5 (numbers only; the T ids differ from moment to moment)
@@ -16,8 +16,8 @@
 ## t+1 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
-  T1 model gal2: size 0.55 x 0.95 x 0.53, centre [0.82, 0.47, 0.17], bottom 0, top 0.94
-  T2 mesh soap (red/pink #d96695/#e98bb1): size 0.26 x 0.16 x 0.17, centre [0.85, 0.48, 0.36], bottom 0.4, top 0.56
+  T1 model gal2: size 0.55 x 0.95 x 0.54, centre [0.81, 0.47, 0.18], bottom 0, top 0.94
+  T2 mesh soap (red/pink #d96695/#e98bb1): size 0.26 x 0.17 x 0.17, centre [0.85, 0.47, 0.37], bottom 0.39, top 0.56
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
   T1 model gal2: touches the ground line (bottom of the kanji)
@@ -27,12 +27,12 @@ Bodies passing into things (a hand resting ON a thing may show a few points; a h
   none
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
-  T1 model gal2 right hand at [0.67,0.46,0.35]: nearest own body part chest 0.23u away; nearest other thing T2 mesh soap (red/pink #d96695/#e98bb1) 0.05u away
+  T1 model gal2 right hand at [0.67,0.45,0.36]: nearest own body part chest 0.24u away; nearest other thing T2 mesh soap (red/pink #d96695/#e98bb1) 0.05u away
   T1 model gal2 left hand at [1.01,0.48,0.34]: nearest own body part left shoulder 0.28u away; nearest other thing T2 mesh soap (red/pink #d96695/#e98bb1) 0.03u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
-  T1 model gal2: 91% visible (9% behind the soap); shows 49% as big as the kanji
-  the soap (1 piece): 92% visible (8% behind T1 model gal2); shows 9% as big as the kanji; its top turned 25° toward you (0 = edge-on, 90 = facing you)
+  T1 model gal2: 92% visible (8% behind the soap); shows 49% as big as the kanji
+  the soap (1 piece): 92% visible (8% behind T1 model gal2); shows 9% as big as the kanji; its top turned 31° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
 No measured faults. Still look at the pictures: the numbers cannot see everything.
@@ -41,8 +41,8 @@ No measured faults. Still look at the pictures: the numbers cannot see everythin
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
   T1 model gal2: size 0.49 x 0.93 x 0.53, centre [0.8, 0.46, 0.19], bottom 0, top 0.93
-  T2 mesh soap (red/pink #d96695/#e98bb1): size 0.26 x 0.16 x 0.17, centre [0.81, 0.48, 0.36], bottom 0.4, top 0.56
-  T3 pool foam (white #ffffff): size 0.32 x 0.15 x 0.21, centre [0.81, 0.56, 0.4], bottom 0.48, top 0.63
+  T2 mesh soap (red/pink #d96695/#e98bb1): size 0.26 x 0.17 x 0.17, centre [0.81, 0.47, 0.37], bottom 0.39, top 0.56
+  T3 pool foam (white #ffffff): size 0.32 x 0.15 x 0.21, centre [0.81, 0.56, 0.39], bottom 0.48, top 0.64
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
   T1 model gal2: touches the ground line (bottom of the kanji)
@@ -52,13 +52,13 @@ Bodies passing into things (a hand resting ON a thing may show a few points; a h
   none
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
-  T1 model gal2 right hand at [0.63,0.45,0.36]: nearest own body part right shoulder 0.21u away; nearest other thing T2 mesh soap (red/pink #d96695/#e98bb1) 0.05u away
-  T1 model gal2 left hand at [0.99,0.46,0.34]: nearest own body part left shoulder 0.25u away; nearest other thing T2 mesh soap (red/pink #d96695/#e98bb1) 0.04u away
+  T1 model gal2 right hand at [0.63,0.45,0.37]: nearest own body part right shoulder 0.22u away; nearest other thing T2 mesh soap (red/pink #d96695/#e98bb1) 0.05u away
+  T1 model gal2 left hand at [0.99,0.46,0.35]: nearest own body part left shoulder 0.26u away; nearest other thing T2 mesh soap (red/pink #d96695/#e98bb1) 0.05u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
-  T1 model gal2: 86% visible (9% behind the soap, 5% behind the foam); shows 50% as big as the kanji
-  the soap (1 piece): 77% visible (14% behind the foam, 9% behind T1 model gal2); shows 7% as big as the kanji; its top turned 25° toward you (0 = edge-on, 90 = facing you)
-  the foam (1 piece): 80% visible (15% behind the soap, 5% behind T1 model gal2); shows 7% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  T1 model gal2: 85% visible (10% behind the soap, 6% behind the foam); shows 49% as big as the kanji
+  the soap (1 piece): 79% visible (13% behind the foam, 8% behind T1 model gal2); shows 8% as big as the kanji; its top turned 31° toward you (0 = edge-on, 90 = facing you)
+  the foam (1 piece): 81% visible (15% behind the soap, 4% behind T1 model gal2); shows 7% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
 No measured faults. Still look at the pictures: the numbers cannot see everything.
@@ -66,9 +66,9 @@ No measured faults. Still look at the pictures: the numbers cannot see everythin
 ## t+5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
-  T1 model gal2: size 0.5 x 0.94 x 0.55, centre [0.84, 0.46, 0.17], bottom 0, top 0.93
-  T2 mesh soap (red/pink #d96695/#e98bb1): size 0.26 x 0.16 x 0.17, centre [0.85, 0.48, 0.36], bottom 0.4, top 0.56
-  T3 pool foam (white #ffffff): size 0.32 x 0.15 x 0.21, centre [0.85, 0.56, 0.4], bottom 0.48, top 0.63
+  T1 model gal2: size 0.51 x 0.94 x 0.56, centre [0.84, 0.46, 0.17], bottom 0, top 0.93
+  T2 mesh soap (red/pink #d96695/#e98bb1): size 0.26 x 0.17 x 0.17, centre [0.85, 0.47, 0.37], bottom 0.39, top 0.56
+  T3 pool foam (white #ffffff): size 0.32 x 0.15 x 0.21, centre [0.85, 0.56, 0.39], bottom 0.48, top 0.64
   T4 mesh bubble1 (white #dff2ff): size 0.07 x 0.07 x 0.07, centre [0.97, 0.72, 0.43], bottom 0.68, top 0.75
   T5 mesh bubble2 (white #dff2ff): size 0.06 x 0.06 x 0.06, centre [0.92, 0.7, 0.43], bottom 0.67, top 0.73
   T6 mesh bubble3 (white #dff2ff): size 0.05 x 0.05 x 0.05, centre [0.84, 0.73, 0.45], bottom 0.71, top 0.76
@@ -84,13 +84,13 @@ Bodies passing into things (a hand resting ON a thing may show a few points; a h
   none
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
-  T1 model gal2 right hand at [0.67,0.46,0.36]: nearest own body part right shoulder 0.23u away; nearest other thing T2 mesh soap (red/pink #d96695/#e98bb1) 0.05u away
-  T1 model gal2 left hand at [1.02,0.48,0.34]: nearest own body part left shoulder 0.28u away; nearest other thing T2 mesh soap (red/pink #d96695/#e98bb1) 0.04u away
+  T1 model gal2 right hand at [0.67,0.45,0.36]: nearest own body part right shoulder 0.23u away; nearest other thing T2 mesh soap (red/pink #d96695/#e98bb1) 0.05u away
+  T1 model gal2 left hand at [1.02,0.47,0.34]: nearest own body part left shoulder 0.28u away; nearest other thing T2 mesh soap (red/pink #d96695/#e98bb1) 0.04u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
-  T1 model gal2: 86% visible (7% behind the soap, 6% behind the foam, 1% behind other things (props, labels)); shows 50% as big as the kanji
-  the soap (1 piece): 77% visible (15% behind the foam, 8% behind T1 model gal2); shows 7% as big as the kanji; its top turned 25° toward you (0 = edge-on, 90 = facing you)
-  the foam (1 piece): 81% visible (15% behind the soap, 4% behind T1 model gal2); shows 7% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
+  T1 model gal2: 85% visible (8% behind the soap, 6% behind the foam, 1% behind other things (props, labels)); shows 50% as big as the kanji
+  the soap (1 piece): 79% visible (13% behind the foam, 8% behind T1 model gal2); shows 8% as big as the kanji; its top turned 31° toward you (0 = edge-on, 90 = facing you)
+  the foam (1 piece): 82% visible (14% behind the soap, 4% behind T1 model gal2); shows 7% as big as the kanji; its top turned -9° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
 No measured faults. Still look at the pictures: the numbers cannot see everything.

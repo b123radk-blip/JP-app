@@ -11,7 +11,7 @@ import { solidProp } from '../pieces/kit-rig.js';
 import { G } from '../pieces/shape-kit.js';
 import { many } from '../pieces/kit-things.js';
 
-const PITCH = 35 * Math.PI / 180;                       // bar top toward the learner
+const PITCH = 42 * Math.PI / 180;                       // bar top toward the learner
 const HALF = 0.1305;                                    // half the bar's length, in u (0.261 / 2)
 const TOP = 0.0945;                                     // bar top above its resting origin, in u (0.021 * 4.5)
 const KEYS = [                                          // [time, x, y] of the bar's bottom middle, in u
@@ -58,7 +58,7 @@ function soapScene(ctx, spec, stage) {
     // foam scale: hidden, grows 2.6-3.2, full to 5.9, back to 0.35 by 6.6, gone by 7
     const fs = pre ? 0 : v < 2.6 ? 0 : v < 3.2 ? lerp(0.35, 1, smooth(between(v, 2.6, 3.2)))
       : v < 5.9 ? 1 : v < 6.6 ? lerp(1, 0.35, smooth(between(v, 5.9, 6.6))) : 1 - between(v, 6.6, 7);
-    foam.position.copy(L(cx, cyTop + 0.09 * u, czTop)); foam.scale.setScalar(Math.max(1e-4, fs)); foam.visible = fs > 0.01;
+    foam.position.copy(L(cx, cyTop + 0.13 * u, czTop - 0.06 * u)); foam.scale.setScalar(Math.max(1e-4, fs)); foam.visible = fs > 0.01;
     soapG.position.copy(L(cx, cy, 0.34));
     bubbles.forEach((b, i) => {
       const [r, s, e] = BUBBLES[i];
@@ -77,7 +77,7 @@ function soapScene(ctx, spec, stage) {
     // both hands grip the live end faces (end centre: half length along x, top height pitched up)
     const k = pre ? A.setup : 1;
     const mid = toWorld(L(cx, cy + 0.063 * Math.cos(PITCH), 0.34 + 0.063 * Math.sin(PITCH)));
-    const rPt = mid.clone().add(new THREE.Vector3(-HALF * u + 0.02 * u, 0, 0)), lPt = mid.clone().add(new THREE.Vector3(HALF * u + 0.02 * u, 0, 0));
+    const rPt = mid.clone().add(new THREE.Vector3(-HALF * u + 0.02 * u, 0, 0)), lPt = mid.clone().add(new THREE.Vector3(HALF * u + 0.025 * u, 0, 0));
     who.grip('R', rPt, new THREE.Vector3(1, 0, 0), 0.012 * u, k);
     who.grip('L', lPt, new THREE.Vector3(-1, 0, 0), 0.012 * u, k);
   } };
