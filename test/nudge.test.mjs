@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { knobs, cost, strategy } from '../scripts/lib/nudge.mjs';
 import { shortfall, enough, goalChecker } from '../scripts/lib/goals.mjs';
-import { wordsOf, momentsOf, verdictOf, pickPrompt } from '../scripts/lib/guess.mjs';
+import { wordsOf, exactHits, momentsOf, verdictOf, pickPrompt } from '../scripts/lib/guess.mjs';
 
 const things = [
   { model: 'gal2', keys: [[0, 0.5, 0, 0.2, 0], [7, 0.5, 0, 0.2, 0]], hands: [{ side: 'L', to: [0.7, 0.55, 0.3], t: [1, 3] }] },
@@ -45,6 +45,7 @@ test('how far a goal is missed is read from the words; near enough passes and sa
 test('guess the meaning: hidden words, moments round the payoff, verdicts', () => {
   assert.deepEqual(wordsOf('cold; chilly'), ['cold', 'chil']); assert.deepEqual(wordsOf('to lend (something)'), ['lend']);
   assert.deepEqual(momentsOf('Payoff: 5.2: he jumps', 8), [0.3, 2.86, 5.3, 6]); assert.equal(momentsOf('', 8).length, 4);
+  assert.deepEqual(exactHits('cold; chilly', ['snow', 'Being cold', 'a cold drink', 'chilly']), [2, 4]); assert.deepEqual(exactHits('to lend', ['lend', 'umbrella']), [1]);
   const g = ['snow', 'winter', 'ice', 'coat'];
   assert.equal(verdictOf('cold', g, [3], []).verdict, 'GUESSED'); assert.equal(verdictOf('cold', g, [], ['cold', 'cold']).verdict, 'PICKED');
   const l = verdictOf('cold', g, [], ['cold', 'snow']); assert.equal(l.verdict, 'LOST'); assert.match(l.text, /reads as "snow"/);

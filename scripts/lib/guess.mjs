@@ -3,6 +3,11 @@ const STOP = /^(to|a|an|the|of|be|is|in|on|at|or|and|for|with|up|out|off|one|one
 // the words of a meaning that would give it away: "to be happy; glad" -> happ, glad (stems, so "happily" goes too)
 export const wordsOf = (meaning) => [...new Set(String(meaning).toLowerCase().replace(/\(.*?\)/g, ' ').split(/[^a-z]+/).filter((w) => w.length > 2 && !STOP.test(w)).map((w) => (w.length > 5 ? w.replace(/(ing|ed|ly|y|e)$/, '') : w)))];
 
+// guesses that are the meaning word for word ("a bar of rain" is not "rain"; "to run" is "run"): no judge needed, and none
+// may say no to them (2026-12-22: the judge passed over the very word, and a scene that was guessed counted as lost)
+const plain = (s) => String(s).toLowerCase().replace(/\(.*?\)/g, ' ').replace(/[^a-z ]/g, ' ').split(/\s+/).filter((w) => w && !/^(to|a|an|the|be|being|is)$/.test(w)).join(' ');
+export const exactHits = (meaning, guesses) => { const senses = String(meaning).split(/[;,/]/).map(plain).filter(Boolean); return guesses.map((g, i) => (senses.includes(plain(g)) ? i + 1 : 0)).filter(Boolean); };
+
 // 3-4 moments that tell the story: the start, on the way, the payoff ("Payoff: 3.2: ...") and just after it
 export function momentsOf(plan, loop) {
   const p = Number(/^Payoff:\s*(?:t\+)?([\d.]+)/m.exec(plan)?.[1]), r = (v) => Math.round(Math.min(loop - 0.2, Math.max(0.2, v)) * 100) / 100;

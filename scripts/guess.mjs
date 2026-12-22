@@ -12,7 +12,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { ideasOf } from './lib/plan-rules.mjs';
 import { modelFlags, askModel } from './lib/ask-model.mjs';
-import { guessPrompt, samePrompt, pickPrompt, verdictOf, wordsOf, momentsOf } from './lib/guess.mjs';
+import { guessPrompt, samePrompt, pickPrompt, verdictOf, wordsOf, momentsOf, exactHits } from './lib/guess.mjs';
 
 const arg = (k, d = null) => { const i = process.argv.indexOf(k); return i > 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith('--') ? process.argv[i + 1] : d; }, has = (k) => process.argv.includes(k);
 const id = process.argv[2];
@@ -47,7 +47,7 @@ for (const [k, c] of cases.entries()) {
   const say = async (prompt, key, img, tag) => { const v = await askModel(flags, prompt, { key, img, log: `${OUT}/case-${k + 1}-${tag}` }); if (v.error) { console.log(`ERROR: ${v.error}`); process.exit(2); } return v; };
   const g = await say(first, 'guesses', c.img, 'guess'), guesses = (Array.isArray(g.guesses) ? g.guesses : []).map(String).filter(Boolean).slice(0, 4);
   if (!guesses.length) { console.log('ERROR: no guesses in the answer'); process.exit(2); }
-  const same = await say(samePrompt(meaning, guesses), 'same', null, 'same'), hit = (Array.isArray(same.same) ? same.same : []).map(Number).filter((n) => n >= 1 && n <= guesses.length);
+  const same = await say(samePrompt(meaning, guesses), 'same', null, 'same'), hit = [...new Set([...exactHits(meaning, guesses), ...(Array.isArray(same.same) ? same.same : []).map(Number).filter((n) => n >= 1 && n <= guesses.length)])].sort((p, q) => p - q);
   let picks = [];
   if (!hit.includes(1)) for (const turn of [0, 1]) { const { prompt, order } = pickPrompt({ ...c, text }, meaning, guesses.filter((_, i) => !hit.includes(i + 1)), turn); const v = await say(prompt, 'answer', c.img, `pick${turn + 1}`); picks.push(order['ABCDEFGH'.indexOf(String(v.answer).trim().charAt(0).toUpperCase())] ?? '?'); }
   const v = verdictOf(meaning, guesses, hit, picks);
