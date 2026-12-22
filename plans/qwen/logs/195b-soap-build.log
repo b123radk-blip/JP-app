@@ -1,0 +1,6 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.0 min
+
+Done. Built the `q-soap` scene for 石鹸 (w1382590), updated its catalog entry, ran the checks (18 of 19 goal checks pass; motion has no snaps; cost check clean), rendered the orbit sheet, and wrote the report to `plans/qwen/done/195b-soap-build.md`. Committed, not pushed.
+
+One goal remains failing and is documented in the report: “the soap shows big” once the foam covers the bar (7.5% vs ≥8%).
