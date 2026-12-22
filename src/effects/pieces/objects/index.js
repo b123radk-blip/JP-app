@@ -87,3 +87,4 @@ import obj_school_bag from './school-bag.js'; OBJECTS['school-bag'] = obj_school
 import obj_snow_ring from './snow-ring.js'; OBJECTS['snow-ring'] = obj_snow_ring;
 import obj_panel_door from './panel-door.js'; OBJECTS['panel-door'] = obj_panel_door;
 import obj_ring from './ring.js'; OBJECTS['ring'] = obj_ring;
+import obj_face_ball from './face-ball.js'; OBJECTS['face-ball'] = obj_face_ball;
