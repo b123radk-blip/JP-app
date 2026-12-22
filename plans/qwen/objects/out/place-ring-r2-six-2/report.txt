@@ -1,0 +1,3 @@
+## Picture questions: 1 of 1 PASS (the word hidden; a model that sees only the picture)
+
+  PASS the gold is a ring round a plainer disc: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/place-ring-r2-six-2/probe-1.png) "View 5 shows a gold ring surrounding a plain brown disc in the centre."; "View 5 shows a gold ring round a plainer brown disc in the middle."
