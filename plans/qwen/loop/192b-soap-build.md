@@ -52,3 +52,26 @@ Watcher's checks: npm test passed; ## Goals: 17 of 18 PASS
   PASS her left hand rubs the soap bar the other way (t+3.6 to t+4.8): 8 moments, e.g. t+3.6: 0.008u from skin to surface (12 of 475 skin points within 0.01u); to meet the hand the soap would move 0.008u right (needs ≤ 0.015)
   PASS her eyes show (t+1.8 to t+5.2): 21 moments, e.g. t+1.8: 74% shows in the picture (needs ≥ 60)
 ```
+## Round 3: Qwen fixes
+pi (glimmer-basalt-mix, --thinking high): timed out after 15.1 min.
+Watcher's checks: npm test passed; ## Goals: 17 of 18 PASS
+```
+  PASS the soap bar shows big (t+1.8 to t+5.2): 9 moments, minimum at t+5: shows 12.38% as big as the kanji (needs ≥ 8) [112/905 pixels]
+  PASS the learner sees the woman: 16 moments, e.g. t+0: 87% visible (needs ≥ 85)
+  PASS the learner sees the kanji: 16 moments, e.g. t+0: 100% visible (needs ≥ 95)
+  FAIL nothing passes through the woman: fails at t+3.5 of 16 moments; t+3.5: model gal2 PASSES INTO mesh soap (skin/teal #f2e6a8/#7fb2d9): 5 skin points inside it, near the bones FistR, Head, Neck
+  PASS moves smoothly: no snaps, the loop ends where it starts: no snaps
+  PASS joints move as a body can: elbows fold one way, necks turn within reach: every elbow and neck stays in a human range
+  PASS alive: nobody stands frozen for 1.5 s (a breath, a glance, a weight shift: kit a.alive): no frozen interval found outside declared rest holds
+  PASS nothing slides by itself: a thing lying on the ground moves along it only while something moving pushes it: every move has a cause
+  PASS the body works with the hands: a long move of a held thing comes with the hips or chest moving: every long move of a held thing has the body in it
+  PASS tools go and come back: a held tool used in strokes returns between them: no held thing creeps one way in steps
+  PASS she looks at the soap bar (t+1.8 to t+5.2): gal2's face is up to 10° off soap (worst near t+1.8) (103 samples, needs ≤ 30°; face the target or move the hold inside the gaze ramp)
+  PASS the bar pushes toward the learner as she rubs (t+1.6 to t+2.8): soap moves toward 0.05u (needs ≥ 0.05; all of it: toward you 0.05)
+  PASS the bubbles swell up at the payoff (t+4 to t+4.4): bubbles moves up 0.11u (needs ≥ 0.05; all of it: up 0.11)
+  PASS the learner sees the soap bar (t+1.8 to t+5.2): 21 moments, e.g. t+1.8: 100% shows in the picture (needs ≥ 60); covered by gal2 (own body: hand, arm or hair)
+  PASS her right hand holds the soap bar (t+1.6 to t+5.2): 23 moments, e.g. t+1.6: 0.005u from skin to surface (9 of 475 skin points within 0.01u); to meet the hand the soap would move 0.005u left (needs ≤ 0.015)
+  PASS her left hand rubs the soap bar (t+2 to t+3.2): 7 moments, e.g. t+2: 0.011u from skin to surface (0 of 475 skin points within 0.01u); to meet the hand the soap would move 0.011u right (needs ≤ 0.015)
+  PASS her left hand rubs the soap bar the other way (t+3.6 to t+4.8): 8 moments, e.g. t+3.6: 0.008u from skin to surface (12 of 475 skin points within 0.01u); to meet the hand the soap would move 0.008u right (needs ≤ 0.015)
+  PASS her eyes show (t+1.8 to t+5.2): 21 moments, e.g. t+1.8: 74% shows in the picture (needs ≥ 60)
+```
