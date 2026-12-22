@@ -96,3 +96,10 @@ Skills: animate-beats, hold-a-prop, pose-a-person, read-from-the-seat
 ## Commit
 
 `軽い: heavy weight strains her, light parcel floats (plan 196)`, then the report as the README says.
+
+## Notes from the real objects
+
+The plan was measured with plain boxes. With the real objects in their places these goals miss; move, turn or scale
+things a little so the built scene meets them:
+
+- the iron weight shows (t+0 to t+3.2): fails at t+0 to t+3.2 of 15 moments; t+0: shows 6.11% as big as the kanji (needs ≥ 8) [39/638 pixels]; t+1.5: shows 5.64% as big as the kanji (needs ≥ 8) [36/638 pixels]; t+2: shows 5.17% as big as the kanji (needs ≥ 8) [33/638 pixels]
