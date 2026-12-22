@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:day","vignette":{"type":"q-voice"}},
+  "effect": {"material":"ivory","reveal":"draw","backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-voice-wave"}},
   "sentences": [
     {
       "segments": [ { "text": "あなたの" }, { "text": "声", "reading": "こえ" }, { "text": "が" }, { "text": "聞", "reading": "き" }, { "text": "けてうれしいわ。" } ],

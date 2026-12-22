@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:noon","vignette":{"type":"q-sea-open"}},
+  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:dusk","vignette":{"type":"q-sea-dusk"}},
   "sentences": [
     {
       "segments": [ { "text": "右手", "reading": "みぎて" }, { "text": "に" }, { "text": "海", "reading": "うみ" }, { "text": "が" }, { "text": "見", "reading": "み" }, { "text": "えますよ。" } ],

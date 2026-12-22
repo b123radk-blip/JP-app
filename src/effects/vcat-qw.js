@@ -99,4 +99,6 @@ export const QW = {
   'q-sea-open': VM(6, '海 sea (w1201190): a block of deep blue sea, rounded at its cut edge, rolls toward the viewer in long swells with white caps. A small sailing boat rocks over them, a dolphin leaps (0-1 s and every 4 s) and a wide wall of water curls over, crashes into a patch o', []),
   'q-voice': VM(25, '声 voice (w1380440): a big toy child’s head in profile, cut open at the throat, talks. The two bands in its throat quiver and glow, a mint-green ribbon rises from them and flows out through the moving lips.', []),
   'q-want': VM(11, '欲しい (w1547330): a child, bright and hopeful, wants a red kite hung on a shop stand. Loop 10 s, starting and ending on the reach: both arms at the kite, up on tiptoe, little "give me" grabs that stop just short of its lower edge.', []),
+  'q-voice-wave': VM(7, '声 voice (w1380440): a dark profile of an adult head rimmed with light speaks two short phrases. Its lips open and a speech waveform (slim mirrored bars in syllable groups) leaves them, travels right and fades.', []),
+  'q-sea-dusk': VM(13, '海 sea (w1201190): open water at dusk. Long swells (five travelling sines, whole periods in the 8 s loop) roll toward the viewer from a horizon with the last orange light, its path broken into glitter.', []),
 };
