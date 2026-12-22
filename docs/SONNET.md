@@ -69,3 +69,12 @@ Haiku's guess of the finished scenes, one guesser each (a small sample: the same
 - A wistful face reads "sad", a hopeful one "happy": wanting has to show in something other than the face.
 - `scene-new.mjs 海` takes the kanji card when a kanji and a word are written alike, and would replace its scene: give the card id (`w1201190:q-sea-open`).
 - `scene-ideas.mjs score` only knows the card's own wording: "energetic" for 元気 (lively) counts as a miss. Read the guesses too.
+
+## Batch 2 (2026-12-22): 町 橋 冬 春 隣 明るい 財布 暇 辛い 弱い, looks mixed
+Ideas for all ten in one call (37,000 tokens), the owner approved one idea a word, then each word got a full page of art direction
+(`plans/briefs/<scene>.md`: look, beats, focus, mood, colours, what to avoid) and one builder. 83,000-108,000 tokens a word, 6-10 minutes
+each, three at a time; no scene was rebuilt. Small repairs afterwards: a scene lapping over the word (use `at` / `size` in the card's
+vignette), cars driving off the land, flames cut off at the top of their sheet, a sky that swallowed the props (looked at two others with
+`look.mjs --recipes`), resting hands lying palm up.
+- The page of direction is what lifts the result: say what the light does, what is held longest, and what the scene must NOT become.
+- Weakest part: close-up hands (`createHand` has capsule fingers). A better hand would lift every [hands] scene.

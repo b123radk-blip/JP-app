@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "scene": ["river", "bridge"], "backdrop": "sky:day" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":{"type":"sky","preset":"night","moon":false,"stars":0},"vignette":{"type":"q-bridge-fog","at":[0.1,0.0],"size":0.94}},
   "sentences": [
     {
       "segments": [ { "text": "あの" }, { "text": "橋", "reading": "はし" }, { "text": "は" }, { "text": "大変", "reading": "たいへん" }, { "text": "美", "reading": "うつく" }, { "text": "しい。" } ],

@@ -8,13 +8,7 @@
   "pos": ["adj-i"],
   "kanji": ["660e"],
   "builtFrom": [{ "k": "明", "m": "bright" }],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "emblem": "lightbulb",
-    "particles": ["sparks"],
-    "backdrop": "sky:noon"
-  },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:indoor","vignette":{"type":"q-bright-curtain"}},
   "sentences": [
     {
       "segments": [ { "text": "明", "reading": "あか" }, { "text": "るい" }, { "text": "色", "reading": "いろ" }, { "text": "が" }, { "text": "私", "reading": "わたし" }, { "text": "たちの" }, { "text": "目", "reading": "め" }, { "text": "を" }, { "text": "引", "reading": "ひ" }, { "text": "いた。" } ],

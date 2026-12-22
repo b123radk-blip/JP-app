@@ -8,7 +8,7 @@
   "pos": ["n", "adv"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "particles": ["petals"], "backdrop": "sky:dawn" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:day","vignette":{"type":"q-spring-twig"}},
   "sentences": [
     {
       "segments": [ { "text": "多", "reading": "おお" }, { "text": "くの" }, { "text": "植物", "reading": "しょくぶつ" }, { "text": "は" }, { "text": "春", "reading": "はる" }, { "text": "に" }, { "text": "花", "reading": "はな" }, { "text": "をつける。" } ],

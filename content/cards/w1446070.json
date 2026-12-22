@@ -8,13 +8,7 @@
   "pos": ["n", "adv"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "particles": ["snow"],
-    "backdrop": "sky:twilight",
-    "motion": "pulse"
-  },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":{"type":"sky","preset":"night","moon":false,"stars":0},"vignette":{"type":"q-winter-street"}},
   "sentences": [
     {
       "segments": [ { "text": "まもなく" }, { "text": "冬", "reading": "ふゆ" }, { "text": "だ。" } ],

@@ -8,7 +8,7 @@
   "pos": ["adj-no", "n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "house", "motion": "drift:right", "backdrop": "sky:day" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:day","vignette":{"type":"q-beside-bench"}},
   "sentences": [
     {
       "segments": [ { "text": "私", "reading": "わたし" }, { "text": "は" }, { "text": "隣", "reading": "となり" }, { "text": "の" }, { "text": "部屋", "reading": "へや" }, { "text": "の" }, { "text": "中", "reading": "なか" }, { "text": "を" }, { "text": "見", "reading": "み" }, { "text": "た。" } ],

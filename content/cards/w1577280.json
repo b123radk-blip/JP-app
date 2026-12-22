@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "zzz", "backdrop": "sky:golden" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:lake","vignette":{"type":"q-free-time"}},
   "sentences": [
     {
       "segments": [ { "text": "今晩", "reading": "こんばん" }, { "text": "暇", "reading": "ひま" }, { "text": "かな？" } ],

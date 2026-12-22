@@ -8,7 +8,7 @@
   "pos": ["adj-i"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "particles": ["flames"], "backdrop": "halo", "emblem": "bowl" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":{"type":"sky","preset":"night","moon":false,"stars":false},"vignette":{"type":"q-spicy-bowl"}},
   "sentences": [
     {
       "segments": [ { "text": "カレーが" }, { "text": "辛", "reading": "から", "base": "から", "dict": true }, { "text": "くて、" }, { "text": "水", "reading": "みず" }, { "text": "を" }, { "text": "飲", "reading": "の" }, { "text": "みました。" } ],

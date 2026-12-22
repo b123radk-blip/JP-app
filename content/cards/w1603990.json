@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "scene": ["road"], "emblem": "house", "backdrop": "sky:dusk" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:twilight","vignette":{"type":"q-town-lights","at":[-0.06,-0.06],"size":1.12}},
   "sentences": [
     {
       "segments": [ { "text": "あれがこの" }, { "text": "町", "reading": "まち" }, { "text": "の" }, { "text": "大通", "reading": "おおどお" }, { "text": "りだ。" } ],

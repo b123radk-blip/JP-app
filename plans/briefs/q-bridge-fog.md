@@ -1,0 +1,7 @@
+Folder: /home/claude/work/b2/q-bridge-fog (work only there). Word: 橋 "bridge", noun. Card w1237410, scene q-bridge-fog.
+
+[cinematic] Night fog on a wide river. A long suspension bridge crosses the whole scene at a slight angle, near end big at the left front, far end small at the right back: two tall towers, main cables in true catenary curves, many vertical hangers, a deck with railings, stone piers standing in the water. Its lamps light one after another from the near bank to the far one; when the last is lit, one car's headlights travel along the deck from bank to bank, their beams soft in the fog; then the lamps go out softly in the same order and the loop closes.
+Focus: the bridge joining two banks: both dark banks must be seen, and water between them with the lamps' long broken reflections. Fog in two or three drifting layers between towers and water. Mood: grand, calm. Colours: deep blue-grey, warm sodium lamps, one white pair of headlights.
+Avoid: a toy bridge, thin lines that vanish at this size (the cables must be visible), fog that hides the bridge.
+
+Work: first read /home/claude/jp-app/.claude/agents/scene-builder.md (updated today) and follow that version where it differs from yours. Check the loop once with `--n 12` when it is nearly done, looking for stiff or odd moments between the poses. The machine is slow and shared: command timeouts of 5 minutes, nothing in the background.
