@@ -160,3 +160,8 @@ floor and the box below her shoulders.
 ## Commit
 
 `軽い: a girl bounces lightly on her toes while a little box jumps out of her hand (plan 199)`, then the report as the README says.
+
+## Notes from the lightbox check
+
+- "it is open and empty" does not show from the card view, only from above. If the scene depends on it, turn or tilt the lightbox so that side faces the learner.
+- "has what a real one doesn't: lighter cream strips (bands) around the upper and lower edges of the body, which a plain cardboard carton does not have" is not right on it yet: don't build the action on that part.
