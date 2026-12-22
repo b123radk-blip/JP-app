@@ -129,3 +129,7 @@ layout passed plan-check 31 of 31 with no faults and no snaps; the built scene m
 ## Commit
 
 `顔: a blank yellow ball grows a smiling face (plan 218)`
+
+## Notes from the face-ball check
+
+- "plain yellow surface" does not show from the card view, only three-quarter. If the scene depends on it, turn or tilt the face-ball so that side faces the learner.
