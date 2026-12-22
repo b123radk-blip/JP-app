@@ -1,0 +1,30 @@
+[
+ {
+  "goal": "reads as a bundle of paper",
+  "probe": "What is this object?",
+  "choices": [
+   "a bundle of paper",
+   "a bar of soap",
+   "a bar of chocolate",
+   "a folded map",
+   "a brick"
+  ],
+  "answer": "a bundle of paper",
+  "t": [
+   0.05,
+   0.85,
+   4.9
+  ]
+ },
+ {
+  "goal": "the band shows",
+  "probe": "Can you see a red band wrapped round the stack?",
+  "choices": [
+   "yes",
+   "no"
+  ],
+  "answer": "yes",
+  "kind": "tell",
+  "t": 0.85
+ }
+]
