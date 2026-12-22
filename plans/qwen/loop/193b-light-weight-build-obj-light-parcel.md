@@ -90,3 +90,43 @@ six views of "feather sticks out": no view shows it
   FAIL missing: white feather sticking up out of the top of the box
 ```
 Describe it: FAIL (a fresh model described the five views without the brief: "white gift box with red cross ribbon")
+## Round 3: Qwen fixes the light-parcel
+pi (glimmer-basalt-mix): 0 after 1.5 min.
+```
+## Object light-parcel: length 0.18u (x), height 0.161u (y), depth 0.142u (z); 2 meshes (draw calls), 512 triangles; about 75 px wide at the learner's seat
+Colours as the card shows it (share of the object's pixels, drawn flat): #ffffff 64.1%, #cc3333 29.4%, #666699 5.3%, #663333 0.8%, #99cccc 0.4%
+Colours from the back: #ffffff 65.9%, #cc3333 30.3%, #666699 3.2%, #663333 0.5%, #99cccc 0.1%
+
+  PASS has something to see: 2 meshes
+  PASS length about 0.16u: 0.18u
+  PASS height about 0.13u: 0.161u
+  PASS depth about 0.13u: 0.142u
+  PASS rests on y = 0: bottom at 0u
+  PASS centred on its origin (x and z): middle at x 0.004u, z 0u
+  PASS its own place and turn are zero: a scene can set them safely
+  PASS draw calls at most 3: 2
+  PASS triangles at most 8000: 512
+  PASS colours that show (3 or more, the second at least 4% of the object): 3 colours over 1.5%, the second 29.4%
+
+Pictures: .cache/object/light-parcel/views.png (open it and look: does each view show the thing, not a box?)
+VERIFY COMPLETE: geometry passed
+```
+```
+## Picture questions: 3 of 3 PASS (the word hidden; a model that sees only the picture)
+  PASS reads as a parcel: answered "a gift parcel" all 2 times, choices shuffled (plans/qwen/objects/out/light-parcel-r3-view1/probe-1.png)
+  PASS ribbon shows: answered "yes" all 2 times, choices shuffled (plans/qwen/objects/out/light-parcel-r3-view1/probe-2.png)
+  PASS feather sticks out: answered "yes" 2 of 3 times (split, settled by a third), choices shuffled (plans/qwen/objects/out/light-parcel-r3-view1/probe-3.png)
+```
+picture question: ## Picture questions: 3 of 3 PASS (the word hidden; a model that sees only the picture) (view group 1)
+```
+## Describe it: FAIL (a fresh model described the five views without the brief: "white gift box with red cross ribbon")
+  seen: main body: large flat-sided off-white cube, centred, darker grey shading on side/bottom faces
+  seen: red ribbon: bright red flat band wrapping vertically and horizontally around the box, forming a cross on front and back, projecting slightly past the edges
+  seen: top object: small irregular light blue-grey jagged fan/gear-like shape peeking from behind the top edge, with a dark brown narrow strip through its middle
+  seen: background: flat solid dark-blue field with black dividers and white angle labels at the top
+  odd: top object looks like a saw blade or gear rather than a gift bow
+  odd: no bow, knot or lid seam visible on the box
+  FAIL has what a real one doesn't: jagged fan/gear-like saw-blade shape on top
+  FAIL missing: white feather sticking up out of the top
+```
+Describe it: FAIL (a fresh model described the five views without the brief: "white gift box with red cross ribbon")
