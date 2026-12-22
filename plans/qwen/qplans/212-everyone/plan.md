@@ -37,23 +37,24 @@ Verb: none
 
 | Thing | Name | Where |
 |---|---|---|
-| the woman | `suitWoman`, `ADULT`, named `woman` | feet at (0.22, 0, 0), facing the learner (turn 0) the whole loop; `Idle` |
-| the first figure | `row-figure` (object, `opts.colour` 0 = red), named `fig1` | bottom middle (0.57, 0, 0), facing the learner; its raised arm `fig1-arm` pivots at (0.68, 0.58, 0) |
-| the second figure | `row-figure` (object, `opts.colour` 1 = blue), named `fig2` | bottom middle (0.83, 0, 0); arm `fig2-arm` pivots at (0.94, 0.58, 0) |
-| the third figure | `row-figure` (object, `opts.colour` 2 = green), named `fig3` | bottom middle (1.08, 0, 0); arm `fig3-arm` pivots at (1.19, 0.58, 0) |
-| the girl | `gal2`, `TEEN`, named `girl` | feet at (1.35, 0, 0), facing the learner (turn 0) the whole loop; `Idle` |
+| the woman | `suitWoman`, `ADULT`, named `woman` | feet at (0.078, 0, 0.3), facing the learner (turn 0) the whole loop; `Idle` |
+| the first figure | `row-figure` (object, `opts.colour` 0 = red), named `fig1` | bottom middle (0.46, 0, 0.5), facing the learner; its raised arm `fig1-arm` pivots at (0.57, 0.58, 0.5) |
+| the second figure | `row-figure` (object, `opts.colour` 1 = blue), named `fig2` | bottom middle (0.68, 0, 0.5); arm `fig2-arm` pivots at (0.79, 0.58, 0.5) |
+| the third figure | `row-figure` (object, `opts.colour` 2 = green), named `fig3` | bottom middle (0.92, 0, 0.5); arm `fig3-arm` pivots at (1.03, 0.58, 0.5) |
+| the girl | `gal2`, `TEEN`, named `girl` | feet at (1.28, 0, 0.3), facing the learner (turn 0) the whole loop; `Idle` |
 | each raised arm | a cylinder, radius 0.028u, length 0.38u, in its figure's colour (`fig1-arm` red, `fig2-arm` blue, `fig3-arm` green) | origin at the shoulder pivot above, built extending +y from the origin, so a roll of 180° points it straight down and a roll of 0° points it straight up |
 
-The figures' left arms hang down as part of the `row-figure` object; only the right arm is animated. Nothing
-stands in front of a face: everyone stands on the ground line (z = 0) in one row, in the order woman, fig1,
-fig2, fig3, girl, left to right.
+The figures' left arms hang down as part of the `row-figure` object; only the right arm is animated. Everyone
+stands on the ground line in one row, in the order woman, fig1, fig2, fig3, girl, left to right. The woman and
+girl stand 0.3u toward the learner and the figures 0.5u toward the learner, so the people's hanging arms
+never cut through a figure's body (checked: same-plane rows clip); the line still reads left to right.
 
 ## Timing (loop 8 s, `const A = acts(ctx, t, loop)`, `v` = seconds into the loop)
 
 - All loop: the woman and the girl stand in `Idle` and call `alive`. The woman's right hand is raised from
-  0.5 to 7.0 (target (0.32, 0.74, 0.10)); her left hand rests at (0.10, 0.50, 0.08) from 0.5 to 7.0. The
-  girl's hands stay down until 4.5, then her right hand rises to (1.43, 0.67, 0.10) and her left to
-  (1.24, 0.44, 0.08), held to 7.0. Both hands ease out over 0.4 s after 7.0, so the loop ends where it began.
+  0.5 to 7.0 (target (0.16, 0.74, 0.40)); her left hand rests at (0.0, 0.50, 0.40) from 0.5 to 7.0. The
+  girl's hands stay down until 4.5, then her right hand rises to (1.36, 0.67, 0.40) and her left to
+  (1.19, 0.44, 0.36), held to 7.0. Both hands ease out over 0.4 s after 7.0, so the loop ends where it began.
 - 0.9 to 1.9: the woman's arm is up; the first figure's arm stays down until 1.5, then rolls 180° to 0°
   (straight up) between 1.5 and 1.9. The woman looks at `fig1` from 1.0 to 4.2.
 - 2.5 to 2.9: the second figure's arm rolls 180° to 0° (straight up).
@@ -75,10 +76,10 @@ Imports: `const { L, W, toWorld } = places(stage, group)` from `./helpers.js`; `
 const woman = actor('suitWoman', ADULT * u); woman.group.userData.actorName = 'woman';
 const girl = actor('gal2', TEEN * u); girl.group.userData.actorName = 'girl';
 const COLOURS = [0xe23b3b, 0x2b7de0, 0x2fae4e];
-const figs = [0.57, 0.83, 1.08].map((x, i) => {
-  const f = OBJECTS['row-figure'](u, { colour: i }); f.name = `fig${i + 1}`; f.position.set(L(x, 0, 0)); group.add(f);
+const figs = [0.46, 0.68, 0.92].map((x, i) => {
+  const f = OBJECTS['row-figure'](u, { colour: i }); f.name = `fig${i + 1}`; f.position.set(L(x, 0, 0.5)); group.add(f);
   const arm = mesh(G.cyl(0.028 * u, 0.028 * u, 0.38 * u, 0, 0.19 * u, 0), solid(COLOURS[i]));
-  arm.name = `fig${i + 1}-arm`; arm.position.set(L(x + 0.11, 0.58, 0)); group.add(arm);
+  arm.name = `fig${i + 1}-arm`; arm.position.set(L(x + 0.11, 0.58, 0.5)); group.add(arm);
   return { f, arm };
 });
 ```
@@ -92,10 +93,10 @@ girl.pose('Idle', t); girl.alive(v, { loop, look: girlLook, lookK: girlLookK });
 
 `womanLook` / `girlLook` are the fixed `W(...)` points from the looks bullet below, `null` outside their
 windows; `womanLookK` / `girlLookK` ease in and out over 0.4 s inside the windows. `group.updateWorldMatrix(true, true)` before any hand call that follows a look.
-- Woman looks: `look: W(0.57, 0.72, 0)` (fig1's head), `lookK` easing in and out over 0.4 s inside 1.0 to
-  4.2; else no look. Girl looks: `look: W(0.22, 0.82, 0)` (the woman's head), `lookK` easing in and out over
+- Woman looks: `look: W(0.46, 0.45, 0.5)` (fig1, its middle), `lookK` easing in and out over 0.4 s inside 1.0 to
+  4.2; else no look. Girl looks: `look: W(0.12, 0.82, 0.3)` (the woman's head), `lookK` easing in and out over
   0.4 s inside 4.9 to 7.0; else no look.
-- Woman's hands: `woman.handTo('R', W(0.32, 0.74, 0.10), k)` and `woman.handTo('L', W(0.10, 0.50, 0.08), k)`
+- Woman's hands: `woman.handTo('R', W(0.16, 0.74, 0.40), k)` and `woman.handTo('L', W(0.0, 0.50, 0.40), k)`
   with `k = inOut(v, 0.5, 0.4, 7.0, 0.4)` (1 from 0.9 to 7.0, eased out by 7.4). Girl's hands: same call with
   her targets, `k = inOut(v, 4.5, 0.4, 7.0, 0.4)`.
 - Figure arms: `const up = clamp01(between(v, a, b) - between(v, 7.0, 7.5)); arm.rotation.z = (180 - 180 * up) * Math.PI / 180`
@@ -117,11 +118,10 @@ the last seconds show the whole line waving.
 
 - big: the figures are 0.81u tall but only 0.27u wide, so their `big` goals ask 8, not 15; the two real
   people carry the size.
-- visible: the woman and girl goals use their layout names `woman` / `girl` (the actors' `actorName`), not
-  the model names `suitWoman` / `gal2`; both people are covered, at min 85.
-- flies: a `fig*-arm` at t = 0 sits inside its figure's layout box only because the box (0.27u wide) is wider
-  than the real body cylinder (0.18u across); the pivot is at the shoulder, x +0.11u, on the body's surface,
-  and the arm hangs beside the body, not through it.
+- flies: a `fig*-arm` at t = 0 sits inside its figure's (and, at the 0.22u spacing, the next figure's) layout
+  box only because the box (0.27u wide) is wider than the real body cylinder (0.18u across) and neighbouring
+  boxes overlap by 0.05u; the pivot is at the shoulder, x +0.11u, on the body's surface, and the arm hangs
+  beside the body, not through it.
 - unheld: the three `fig*-arm` cylinders are attached at their shoulder pivots and are never held by a hand;
   they carry `"flies": true` in the layout so the unheld rule (and the FLOATS ABOVE check, which a pivoted
   arm's free end would trip by design) does not fire on them.
