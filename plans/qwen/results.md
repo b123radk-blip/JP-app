@@ -286,3 +286,4 @@ ERROR: the comparison gave no valid completed JSON (exit 0)
 | 2026-12-22 06:07 | 207b-snow-build-obj-snow-tray | glimmer-basalt-mix | OBJECT DONE | - | 3 | 15.2 | 0 |
 | 2026-12-22 06:09 | 208-plan-door | glimmer-basalt | NEEDS OPUS | - | 2 | 27.1 | 0 |
 | 2026-12-22 06:14 | 201-busy-build | glimmer-basalt-mix | APPROVED by local glimmer-basalt-mix | 27/27 | 2 | 32.6 | 0 |
+| 2026-12-22 06:16 | 205-plan-everyone | glimmer-basalt | PLANNED, build 205b-everyone-build queued | - | 2 | 34.1 | 0 |
