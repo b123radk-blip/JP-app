@@ -1,0 +1,14 @@
+model glimmer-basalt-mix (Muse Glimmer 1.5 Unbound (Basalt), first round low thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking low --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 1.5 min
+
+Done — `iron-weight` is built and verified.
+
+**Object** (`src/effects/pieces/objects/iron-weight.js`): one `solidProp` (1 draw call, 1088 triangles) — flat round black iron base disc (0.144u wide × 0.03u tall, on y=0), a lathed bell body (0.112u wide, to 0.14u), and a round-bar U handle (radius 0.013u) rising to 0.21u with a clear gap under it. Three iron greys separate the parts.
+
+**Final check** (`node scripts/object-verify.mjs`): `VERIFY COMPLETE: geometry passed` — 0.144 × 0.21 × 0.144u, rests on y=0, centred, 3 colours showing (48% / 26.8% / 25.1%).
+
+**Views**: card, three-quarter, side, back and from-above all read as a kettlebell on a flat round base with the handle up.
+
+One defect was fixed along the way: the lathe profile wasn't multiplied by `u`, so the bell dominated the bounding box regardless of scaling — after fixing, the size reported correctly.
+
+Report written to `plans/qwen/done/193b-light-weight-build-obj-iron-weight.md` and committed (not pushed).
