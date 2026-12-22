@@ -3,7 +3,7 @@
 ## Goals: 9 of 9 PASS (checked at every moment measured; a goal passes only if it holds at all of them)
 
   PASS the iron weight shows big: 17 moments, minimum at t+3: shows 13.32% as big as the kanji (needs ≥ 8) [85/638 pixels]
-  PASS the light parcel shows big: 17 moments, minimum at t+0: shows 21.32% as big as the kanji (needs ≥ 8) [136/638 pixels]
+  PASS the light parcel shows big: 17 moments, minimum at t+6: shows 11.29% as big as the kanji (needs ≥ 8) [72/638 pixels]
   PASS the learner sees the girl: 17 moments, e.g. t+0: 100% visible (needs ≥ 85)
   PASS the learner sees the kanji: 17 moments, e.g. t+0: 100% visible (needs ≥ 95)
   PASS nothing passes through the girl: 17 moments, e.g. t+0: nothing passes into it
@@ -21,7 +21,7 @@
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
   T1 model gal2: size 0.5 x 0.91 x 0.42, centre [0.56, 0.45, 0.15], bottom 0, top 0.91
   T2 mesh iron-weight (dark brown/black #4d4d4d/#0d0d0d): size 0.22 x 0.31 x 0.22, centre [0.18, 0.16, 0.12], bottom 0, top 0.31
-  T3 mesh light-parcel (white/skin #fdf3c9/#e8d28a): size 0.24 x 0.24 x 0.2, centre [0.96, 0.12, 0.26], bottom 0, top 0.24
+  T3 mesh light-parcel (white/skin #fdf3c9/#e8d28a): size 0.18 x 0.17 x 0.15, centre [0.96, 0.09, 0.26], bottom 0, top 0.17
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
   T1 model gal2: touches the ground line (bottom of the kanji)
@@ -33,11 +33,11 @@ Bodies passing into things (a hand resting ON a thing may show a few points; a h
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
   T1 model gal2 right hand at [0.44,0.28,0]: nearest own body part hips 0.17u away; nearest other thing T2 mesh iron-weight (dark brown/black #4d4d4d/#0d0d0d) 0.15u away
-  T1 model gal2 left hand at [0.73,0.26,0.07]: nearest own body part left knee 0.14u away; nearest other thing T3 mesh light-parcel (white/skin #fdf3c9/#e8d28a) 0.15u away
+  T1 model gal2 left hand at [0.73,0.26,0.07]: nearest own body part left knee 0.14u away; nearest other thing T3 mesh light-parcel (white/skin #fdf3c9/#e8d28a) 0.21u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
   T1 model gal2: 100% visible; shows 83% as big as the kanji
-  the light-parcel (1 piece): 100% visible; shows 21% as big as the kanji; its top turned -4° toward you (0 = edge-on, 90 = facing you)
+  the light-parcel (1 piece): 100% visible; shows 11% as big as the kanji; its top turned -4° toward you (0 = edge-on, 90 = facing you)
   the iron-weight (1 piece): 100% visible; shows 14% as big as the kanji; its top turned -5° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
@@ -48,7 +48,7 @@ No measured faults. Still look at the pictures: the numbers cannot see everythin
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
   T1 model gal2: size 0.62 x 0.87 x 0.5, centre [0.5, 0.43, 0.21], bottom 0, top 0.86
   T2 mesh iron-weight (dark brown/black #4d4d4d/#0d0d0d): size 0.22 x 0.31 x 0.22, centre [0.18, 0.16, 0.12], bottom 0, top 0.31
-  T3 mesh light-parcel (white/skin #fdf3c9/#e8d28a): size 0.24 x 0.24 x 0.2, centre [0.96, 0.12, 0.26], bottom 0, top 0.24
+  T3 mesh light-parcel (white/skin #fdf3c9/#e8d28a): size 0.18 x 0.17 x 0.15, centre [0.96, 0.09, 0.26], bottom 0, top 0.17
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
   T1 model gal2: touches the ground line (bottom of the kanji)
@@ -60,11 +60,11 @@ Bodies passing into things (a hand resting ON a thing may show a few points; a h
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
   T1 model gal2 right hand at [0.29,0.34,0.13]: nearest own body part right shoulder 0.28u away; nearest other thing T2 mesh iron-weight (dark brown/black #4d4d4d/#0d0d0d) 0.03u away
-  T1 model gal2 left hand at [0.73,0.27,0.03]: nearest own body part left knee 0.14u away; nearest other thing T3 mesh light-parcel (white/skin #fdf3c9/#e8d28a) 0.18u away
+  T1 model gal2 left hand at [0.73,0.27,0.03]: nearest own body part left knee 0.14u away; nearest other thing T3 mesh light-parcel (white/skin #fdf3c9/#e8d28a) 0.24u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
   T1 model gal2: 100% visible (0% behind the iron-weight); shows 81% as big as the kanji
-  the light-parcel (1 piece): 100% visible; shows 21% as big as the kanji; its top turned -4° toward you (0 = edge-on, 90 = facing you)
+  the light-parcel (1 piece): 100% visible; shows 11% as big as the kanji; its top turned -4° toward you (0 = edge-on, 90 = facing you)
   the iron-weight (1 piece): 97% visible (3% behind T1 model gal2); shows 13% as big as the kanji; its top turned -5° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
@@ -75,7 +75,7 @@ No measured faults. Still look at the pictures: the numbers cannot see everythin
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
   T1 model gal2: size 0.63 x 0.86 x 0.52, centre [0.49, 0.43, 0.23], bottom 0, top 0.86
   T2 mesh iron-weight (dark brown/black #4d4d4d/#0d0d0d): size 0.22 x 0.31 x 0.22, centre [0.18, 0.23, 0.12], bottom 0.07, top 0.38
-  T3 mesh light-parcel (white/skin #fdf3c9/#e8d28a): size 0.24 x 0.24 x 0.2, centre [0.96, 0.12, 0.26], bottom 0, top 0.24
+  T3 mesh light-parcel (white/skin #fdf3c9/#e8d28a): size 0.18 x 0.17 x 0.15, centre [0.96, 0.09, 0.26], bottom 0, top 0.17
 
 What each solid thing rests on (it should touch it, unless it is meant to fly):
   T1 model gal2: touches the ground line (bottom of the kanji)
@@ -87,11 +87,11 @@ Bodies passing into things (a hand resting ON a thing may show a few points; a h
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
   T1 model gal2 right hand at [0.28,0.38,0.13]: nearest own body part right shoulder 0.26u away; nearest other thing T2 mesh iron-weight (dark brown/black #4d4d4d/#0d0d0d) 0u away (inside its box: touching or passing through)
-  T1 model gal2 left hand at [0.73,0.26,0.04]: nearest own body part left knee 0.14u away; nearest other thing T3 mesh light-parcel (white/skin #fdf3c9/#e8d28a) 0.17u away
+  T1 model gal2 left hand at [0.73,0.26,0.04]: nearest own body part left knee 0.14u away; nearest other thing T3 mesh light-parcel (white/skin #fdf3c9/#e8d28a) 0.23u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
   T1 model gal2: 100% visible (0% behind the iron-weight); shows 76% as big as the kanji
-  the light-parcel (1 piece): 100% visible; shows 21% as big as the kanji; its top turned -4° toward you (0 = edge-on, 90 = facing you)
+  the light-parcel (1 piece): 100% visible; shows 11% as big as the kanji; its top turned -4° toward you (0 = edge-on, 90 = facing you)
   the iron-weight (1 piece): 96% visible (4% behind T1 model gal2); shows 13% as big as the kanji; its top turned -5° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 
@@ -100,9 +100,9 @@ No measured faults. Still look at the pictures: the numbers cannot see everythin
 ## t+5.5 (u = 0.300 m; positions are [x from the kanji's right edge, y above the ground line, z toward you], in u)
 
 Things (id, kind, name or colour, size w x h x d, centre, bottom and top height):
-  T1 model gal2: size 0.63 x 0.94 x 0.46, centre [0.64, 0.65, 0.1], bottom 0.18, top 1.12
+  T1 model gal2: size 0.64 x 0.94 x 0.46, centre [0.64, 0.65, 0.1], bottom 0.18, top 1.12
   T2 mesh iron-weight (dark brown/black #4d4d4d/#0d0d0d): size 0.22 x 0.31 x 0.22, centre [0.18, 0.16, 0.12], bottom 0, top 0.31
-  T3 mesh light-parcel (white/skin #fdf3c9/#e8d28a): size 0.24 x 0.24 x 0.2, centre [0.89, 0.7, 0.26], bottom 0.58, top 0.82
+  T3 mesh light-parcel (white/skin #fdf3c9/#e8d28a): size 0.18 x 0.17 x 0.15, centre [0.89, 0.67, 0.26], bottom 0.58, top 0.75
   T4 mesh yellow #ffe060: size 0.03 x 0.03 x 0, centre [0.3, 0.75, 0.35], bottom 0.73, top 0.77
   T5 mesh yellow #ffe060: size 0.02 x 0.02 x 0, centre [0.85, 0.8, 0.35], bottom 0.79, top 0.81
 
@@ -118,11 +118,11 @@ Bodies passing into things (a hand resting ON a thing may show a few points; a h
 
 Hands (is each where the plan wants it? "nearest own body part" says where on the body it is):
   T1 model gal2 right hand at [0.38,0.8,0.12]: nearest own body part right shoulder 0.14u away; nearest other thing T4 mesh yellow #ffe060 0.24u away
-  T1 model gal2 left hand at [0.89,0.75,0.12]: nearest own body part left shoulder 0.22u away; nearest other thing T3 mesh light-parcel (white/skin #fdf3c9/#e8d28a) 0.04u away
+  T1 model gal2 left hand at [0.89,0.7,0.12]: nearest own body part left shoulder 0.22u away; nearest other thing T3 mesh light-parcel (white/skin #fdf3c9/#e8d28a) 0.07u away
 
 Seen from the learner's seat (the app's own camera): how much of each person or animal, of the kanji and of each prop the goals name, shows
-  T1 model gal2: 94% visible (6% behind the light-parcel); shows 81% as big as the kanji
-  the light-parcel (1 piece): 100% visible; shows 22% as big as the kanji; its top turned -11° toward you (0 = edge-on, 90 = facing you)
+  T1 model gal2: 96% visible (4% behind the light-parcel); shows 82% as big as the kanji
+  the light-parcel (1 piece): 100% visible; shows 12% as big as the kanji; its top turned -10° toward you (0 = edge-on, 90 = facing you)
   the iron-weight (1 piece): 100% visible; shows 14% as big as the kanji; its top turned -5° toward you (0 = edge-on, 90 = facing you)
   the kanji: 100% visible
 

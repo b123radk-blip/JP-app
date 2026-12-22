@@ -19,7 +19,7 @@ function lightWeight(ctx, spec, stage) {
   const u = stage.u, group = new THREE.Group(), { L, W, toWorld } = places(stage, group);
   const gal = actor('gal2', ADULT * u);
   const weight = OBJECTS['iron-weight'](1.5 * u); weight.name = 'iron-weight';
-  const parcelParts = []; OBJECTS['light-parcel'](1.5 * u).traverse((o) => { if (o.isMesh) parcelParts.push(o); });
+  const parcelParts = []; OBJECTS['light-parcel'](1.1 * u).traverse((o) => { if (o.isMesh) parcelParts.push(o); });
   // one mesh for the whole parcel: its box and ribbon interpenetrate by design, and inspect measures each mesh on its own
   const parcel = new THREE.Mesh(mergeGeometries(parcelParts.map((m) => m.geometry)), parcelParts[0].material);
   parcel.name = 'light-parcel'; parcel.frustumCulled = false;
@@ -48,7 +48,7 @@ function lightWeight(ctx, spec, stage) {
     if (handUp > 0.01 && gripW <= 0.01) gal.handTo('R', W(0.38, 0.80, 0.12), handUp);
     parcelHolder.position.copy(L(px, py, pz));
     const gripP = inOut(v, 4.2, 0.4, 6.2, 0.6);
-    if (gripP > 0.01) gal.grip('L', W(px, py + 0.225, pz - 0.07), TOWARD_P, 0.02 * u, gripP);
+    if (gripP > 0.01) gal.grip('L', W(px, py + 0.173, pz - 0.07), TOWARD_P, 0.02 * u, gripP);
     popAt(b1, bump(v, 5.3, 0.3), 0.30, 0.75, 0.35);
     popAt(b2, bump(v, 5.45, 0.3), 0.85, 0.80, 0.35);
     popAt(b3, bump(v, 5.6, 0.3), 0.55, 0.95, 0.35);
