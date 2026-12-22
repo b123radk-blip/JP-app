@@ -1,0 +1,43 @@
+# Loop: 213-plan-face.md
+
+Model: glimmer-basalt (Muse Glimmer 1.5 Unbound (Basalt), first round high thinking, repairs high): pi --provider glimmer-basalt --model glimmer-unbound --thinking high; repair rounds --thinking high.
+
+Started 2026-12-22T06:47:48.959Z at 5480f10.
+
+## The ideas
+pi, ideas only (glimmer-basalt): 0 after 0.7 min.
+Idea judge (fresh session, ideas only):
+- idea 1: instant 3, story 2, life 3, new 1, sense 3 = 12 (Making faces is the plainest possible action for "face", so it adds little novelty.)
+- idea 2: instant 2, story 2, life 3, new 2, sense 2 = 11 (A wink is a human habit dogs rarely do, and the dog may read as "dog" rather than "face".)
+- idea 3: instant 3, story 3, life 2, new 1, sense 3 = 12 (Standing and changing expression alone is plain, with no story beyond the face itself.)
+- idea 4: instant 2, story 3, life 2, new 3, sense 3 = 13 (Two faces split attention and the copying risks reading as mimicry rather than "face".)
+- idea 5: instant 2, story 2, life 2, new 1, sense 3 = 10 (Turning an animal's head is a familiar template and its face reads as "fox" first.)
+- idea 6: instant 1, story 2, life 2, new 2, sense 3 = 10 (Eyes shut and a spoon make it read as tasting food, not as showing a face.)
+- idea 7: instant 1, story 2, life 3, new 2, sense 3 = 11 (The snort at the ground makes it read as "horse" before its face is shown.)
+- idea 8: instant 3, story 1, life 1, new 1, sense 3 = 9 (Sequential pointing is a plain lesson with little change or reaction.)
+- idea 9: instant 2, story 2, life 2, new 2, sense 3 = 11 (Hands covering the mouth hide the face at its key moment, so a kiss reads first.)
+idea judge: idea 1: instant 3, story 2, life 3, new 1, sense 3 = 12 (Making faces is the plainest possible action for "face", so it adds little novelty.) | idea 2: instant 2, story 2, life 3, new 2, sense 2 = 11 (A wink is a human habit dogs rarely do, and the dog may read as "dog" rather than "face".) | idea 3: instant 3, story 3, life 2, new 1, sense 3 = 12 (Standing and changing expression alone is plain, with no story beyond the face itself.) | idea 4: instant 2, story 3, life 2, new 3, sense 3 = 13 (Two faces split attention and the copying risks reading as mimicry rather than "face".) | idea 5: instant 2, story 2, life 2, new 1, sense 3 = 10 (Turning an animal's head is a familiar template and its face reads as "fox" first.) | idea 6: instant 1, story 2, life 2, new 2, sense 3 = 10 (Eyes shut and a spoon make it read as tasting food, not as showing a face.) | idea 7: instant 1, story 2, life 3, new 2, sense 3 = 11 (The snort at the ground makes it read as "horse" before its face is shown.) | idea 8: instant 3, story 1, life 1, new 1, sense 3 = 9 (Sequential pointing is a plain lesson with little change or reaction.) | idea 9: instant 2, story 2, life 2, new 2, sense 3 = 11 (Hands covering the mouth hide the face at its key moment, so a kiss reads first.)
+Ideas first (try 1): 3 of 9 ideas say the word; staging ideas 4, 1, 8
+- idea 4: GUESSED, said "face" as guess 3, after "mirror"; judge 13 of 15 (Two faces split attention and the copying risks reading as mimicry rather than "face".)
+- idea 1: GUESSED, said "face" first; judge 12 of 15 (Making faces is the plainest possible action for "face", so it adds little novelty.)
+- idea 8: GUESSED, said "face" first; judge 9 of 15 (Sequential pointing is a plain lesson with little change or reaction.)
+- idea 3: LOST, reads as "grandpa" (guesses: "grandpa", "old man", "grandfather", "smile"). Take out what says "grandpa", or make what says the meaning bigger, earlier and last. What it saw: An old man fills the center of the scene from start to finish, so a child would name the person first.; judge 12 of 15 (Standing and changing expression alone is plain, with no story beyond the face itself.)
+- idea 2: LOST, reads as "dog" (guesses: "dog", "shiba", "puppy", "pet"). Take out what says "dog", or make what says the meaning bigger, earlier and last. What it saw: The large shiba dog dominates the entire animation, with no other object or named event present.; judge 11 of 15 (A wink is a human habit dogs rarely do, and the dog may read as "dog" rather than "face".)
+- idea 7: LOST, reads as "horse" (guesses: "horse", "pony", "mare", "stallion"). Take out what says "horse", or make what says the meaning bigger, earlier and last. What it saw: The animation shows a horse moving and looking at the learner, so a child would name the animal itself.; judge 11 of 15 (The snort at the ground makes it read as "horse" before its face is shown.)
+- idea 9: LOST, reads as "grandma" (guesses: "grandma", "kiss", "old woman", "goodbye"). Take out what says "grandma", or make what says the meaning bigger, earlier and last. What it saw: A large old woman dominates the frame, so a child would most likely name the person rather than the kiss-blowing action.; judge 11 of 15 (Hands covering the mouth hide the face at its key moment, so a kiss reads first.)
+- idea 5: LOST, reads as "fox" (guesses: "fox", "kitsune", "wild animal", "animal"). Take out what says "fox", or make what says the meaning bigger, earlier and last. What it saw: A large fox is the only subject and fills the center of the animation.; judge 10 of 15 (Turning an animal's head is a familiar template and its face reads as "fox" first.)
+- idea 6: LOST, reads as "chef" (guesses: "chef", "cook", "food", "spoon"). Take out what says "chef", or make what says the meaning bigger, earlier and last. What it saw: A large chef dominates the scene, so a child would name the person before the spoon or the tasting.; judge 10 of 15 (Eyes shut and a spoon make it read as tasting food, not as showing a face.)
+pi, rough scene 1 (idea 4): 0 after 4.1 min.
+Rough scene 1 (idea 4): LOST the rough scene: reads as "hat" (guesses: "hat", "cap", "friend", "hair"). Take out what says "hat", or make what says the meaning bigger, earlier and last. What it saw: A pink head-covering appears on top of both people's heads and settles down over thei
+pi, rough scene 2 (idea 1): 0 after 0.9 min.
+Rough scene 2 (idea 1): LOST the rough scene: reads as "girl" (guesses: "girl", "child", "person", "woman"). Take out what says "girl", or make what says the meaning bigger, earlier and last. What it saw: A young person with long reddish hair in a ponytail turns to face the viewer.
+pi, rough scene 3 (idea 8): 0 after 1.3 min.
+Rough scene 3 (idea 8): LOST the rough scene: reads as "salaryman" (guesses: "man", "businessman", "salaryman", "gentleman"). Take out what says "salaryman", or make what says the meaning bigger, earlier and last. What it saw: A man in a suit and tie simply stands and idles, with no 
+Compared rough scenes 1 and 2: SECOND: A plainly turns one unobstructed face toward the viewer, while B distracts with a strange red ring over an eye. Weakest point: A's first frame is a side view with the face hidden by hair, so the idea only becomes clear as the turn completes.
+Compared rough scenes 2 and 3: SECOND: A keeps a large, front-facing face unhidden in every frame and briefly touches it with a hand, making 'face' the clearest reading. Weakest point: The hand-to-face emphasis lasts only in frame 2; the other three frames are nearly identical static front 
+pi, rough scene 4 (idea 8): 0 after 2.4 min.
+Rough scene 4 (idea 8): LOST the rough scene: reads as "party hat" (guesses: "hat", "party hat", "balloons", "juggler"). Take out what says "party hat", or make what says the meaning bigger, earlier and last. What it saw: He raises his hand to his head and colorful balls then sit on 
+Compared rough scenes 1 and 2: SECOND: A turns a single person to face the viewer so the face is plainly the focus, while B hides faces behind an odd red blob and a second person. Weakest point: A's first frame is side-on, so the face is hidden until the turn completes.
+Compared rough scenes 2 and 3: SECOND: A keeps a large, front-facing face unhidden in every frame and briefly points to it with a hand, while B hides the face at first. Weakest point: Three of A's four frames are nearly identical static poses, so the face idea rests on one brief hand raise 
+Compared rough scenes 3 and 4: FIRST: B plainly shows a front-facing person touching their cheek, with nothing distracting from the face. Weakest point: B only touches the face in one frame and otherwise stands idle, so the action is brief.
+## Outcome: NEEDS OPUS: no staged idea says the word: LOST the rough scene: reads as "salaryman" (guesses: "man", "businessman", "salaryman", "gentleman"). Take out what says "salaryman", or make what says the meaning bigger, earlier and last. What it saw: A man in a suit a (21.3 min, 0 Opus calls)
