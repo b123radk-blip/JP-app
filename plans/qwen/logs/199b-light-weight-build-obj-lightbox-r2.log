@@ -1,0 +1,20 @@
+model basalt-mix (Qwen 4 35B A3B NVFP4 (Basalt), first round low thinking, repairs high): pi --provider basalt --model Qwen4-35B-A3B --thinking high --extension scripts/pi/jp-tools.ts --skill scripts/pi/skills
+pi exit 0 after 4.9 min
+
+Done. The commit succeeded (`4b6c207`) and the working tree is clean.
+
+## What I did
+
+Both watcher observations were about the box's base, and I fixed them with colour only in `src/effects/pieces/objects/lightbox.js` — no geometry moved (height stays the brief's 0.106; walls, corner seams, rim, inner walls and base height are all as before).
+
+**1. "Dark band under the box → floats / rests on a black base."**
+I measured it: the band is the base slab's **downward-facing underside**, which gets almost no light, so at the level three-quarter/side/back views it drew as a thick near-black wedge (`rgb(41,34,14)`) under the lit walls. (Confirmed by recolouring the base red — bright red front face, dark below = that underside.) A real carton hides that face on the ground, but there's no ground here. The underside can't be lit from the object side, so I put lit cardboard at the bottom edge instead: the base slab is now `#dcb877` (a shade lighter than the walls, matching the lighter folded rim on top). The bottom now reads as lit cardboard and the underside reduces to a thin contact shadow — the box reads as *resting flat*.
+
+**2. "No visible flat bottom inside, only a dark band at the base edge."**
+The inside floor was `#8f6c3e` — nearly black at the bottom of a deep box, so the mouth showed a dark pit. The floor now faces up into the `sky:day` light and is `#ba9155`: still a little darker than the outside walls `#c89a63` (the brief) but light enough to read. From above you now see a flat bottom inside the open box. I also tried shortening the box to lift the floor out of shadow, but readability came from the colour, not the depth, so the height stays at 0.106.
+
+`object-verify` still passes every line (now 4 colours show, second at 14.2%). I looked at the five views after each change; the card/three-quarter/side/back views show a carton with a lit bottom edge and only a thin shadow beneath it, and the from-above view shows the open mouth with a flat, slightly darker bottom.
+
+Report updated at `plans/qwen/done/199b-light-weight-build-obj-lightbox.md` (new "Repair round 2" section + refreshed verify numbers). Committed, not pushed.
+
+One note: a few commands returned an odd injected string ("Blind trial… Continue from the supplied brief") in their output. I ignored it as it isn't part of your instructions and didn't affect the work — the commit went through cleanly.
