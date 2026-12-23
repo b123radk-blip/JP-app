@@ -103,6 +103,10 @@ if (!zoom && !has('--side') && !arg('--at')) {
     .filter((l) => { const n = (l.match(/\b(toy|dog)-/g) ?? []).length; return n < 2 && (n ? /toy-(limbs|head)|dog-/.test(l) && !/FLOATS/.test(l) : /FLOATS ABOVE the ground|label|hidden|out of/i.test(l)); });
   if (faults.length) console.log(`worth a look (ignore what is meant):\n${faults.slice(0, 6).map((f) => `  ${f.slice(0, 170)}`).join('\n')}`);
 }
+// weight: what the headset draws twice, for each eye
+const tris = await page.evaluate(() => { const by = {}; let n = 0; window.__app.app.kit.scene.getObjectByName('vignette').traverse((o) => { if (!o.isMesh) return; const g = o.geometry, k = Math.round((g.index ? g.index.count : g.attributes.position.count) / 3 * (o.isInstancedMesh ? o.count : g.isInstancedBufferGeometry ? g.instanceCount : 1)); n += k; by[o.name || '?'] = (by[o.name || '?'] ?? 0) + k; }); return { n, top: Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([a, b]) => `${a} ${Math.round(b / 1000)}k`).join(', ') }; });
+if (!zoom && !has('--side')) console.log(`triangles: ${Math.round(tris.n / 1000)}k (${tris.top})`);
+if (tris.n > 160000) problems.push(`${Math.round(tris.n / 1000)}k triangles, at most 150k: fewer segments on small and far things, nothing where nobody sees it (${tris.top})`);
 if (/Math\.random|Date\.now|performance\.now/.test(code)) problems.push(`${file} uses a clock or Math.random`);
 for (const f of [file, file.replace('.js', '-parts.js')]) if (existsSync(f) && readFileSync(f, 'utf8').split('\n').length > 300) problems.push(`${f} is over 300 lines`);
 

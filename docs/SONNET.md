@@ -91,3 +91,11 @@ The dearest was 封筒 (two hands, a flap and a letter that must stay inside: 11
 - Small repairs afterwards: salt grains that lay in a smile, see-through ovals for steam, grey paper, 220k triangles in the wood (what lies inside the crowns is left out now: 158k),
   and a white-out as the loop's reset (no flashes: this is watched in a headset).
 - Link `node_modules` in the repo before `scene-new.mjs`, or the word folders have none.
+
+## Batch 4 (2026-12-22): 色 机 大勢 緑 甘い バス コーヒー 丸い 薄い ペン
+68,000-99,000 tokens a word (81,000 on average, 814,000 in all) plus 31,000 for the ideas; 6-19 minutes each (three builders and the checks share two cores). None was rebuilt.
+- New hold: a pen in the writing grip (`h.pen` / `h.placePen`), found with the same search as the chopsticks.
+- `scene-check` now counts triangles and stops at 160k: the first 色 had 378k, nearly all in the rounded corners of window frames (156k looks the same).
+- Anything searched or planned at load (the 320 walkers of 大勢: 0.7 s) is worked out beforehand and stored as numbers, or the headset stutters when the card opens.
+- Ask for the length of the key moment: 薄い had its best picture (a block beside a line) for one second; it is held for two now.
+- A lathe's or tube's seam shows as a crease once the shape is bent: turn it to the back.

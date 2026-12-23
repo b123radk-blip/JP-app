@@ -8,14 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "emblem": "car",
-    "scene": ["road"],
-    "backdrop": "sky:morning",
-    "motion": "bounce"
-  },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":{"type":"sky","preset":"night","moon":false,"stars":false},"vignette":{"type":"q-bus-night"}},
   "sentences": [
     {
       "segments": [ { "text": "バスに" }, { "text": "乗", "reading": "の" }, { "text": "り" }, { "text": "遅", "reading": "おく" }, { "text": "れるなよ。" } ],

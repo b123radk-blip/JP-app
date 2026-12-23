@@ -8,7 +8,7 @@
   "pos": ["n", "adj-no"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "leaf", "backdrop": "sky:forest" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:forest","vignette":{"type":"q-green-fern"}},
   "sentences": [
     {
       "segments": [ { "text": "あなたは" }, { "text": "緑", "reading": "みどり" }, { "text": "と" }, { "text": "青", "reading": "あお" }, { "text": "を" }, { "text": "見分", "reading": "みわ" }, { "text": "けることができますか。" } ],

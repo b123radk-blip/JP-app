@@ -8,14 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "emblem": "book",
-    "scene": ["room"],
-    "backdrop": "sky:indoor",
-    "motion": "float"
-  },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":{"type":"sky","preset":"twilight","moon":false},"vignette":{"type":"q-desk-lamp"}},
   "sentences": [
     {
       "segments": [ { "text": "弟", "reading": "おとうと" }, { "text": "は" }, { "text": "机", "reading": "つくえ" }, { "text": "に" }, { "text": "向", "reading": "む" }, { "text": "かっている。" } ],

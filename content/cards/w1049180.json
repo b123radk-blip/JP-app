@@ -8,13 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "emblem": { "type": "cup", "drink": "#4a2a10" },
-    "backdrop": "sky:indoor",
-    "motion": "float"
-  },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:golden","vignette":{"type":"q-coffee-pour"}},
   "sentences": [
     {
       "segments": [ { "text": "コーヒーを" }, { "text": "飲", "reading": "の" }, { "text": "みますか。" } ],

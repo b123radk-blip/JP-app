@@ -5,7 +5,7 @@
   "primaryReading": "いろ",
   "readings": { "kun": ["いろ"], "on": ["ショク", "シキ"] },
   "mnemonic": "A painter (⺈) bent over a curled-up palette (巴), cycling through every colour: colour.",
-  "effect": { "material": "rainbow", "backdrop": "sky:night", "emblem": "rainbow" },
+  "effect": {"material":"ivory","backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-color-street"}},
   "sentences": [
     {
       "segments": [ { "text": "葉", "reading": "は" }, { "text": "の" }, { "text": "色", "reading": "いろ" }, { "text": "が" }, { "text": "変", "reading": "か" }, { "text": "わり" }, { "text": "始", "reading": "はじ" }, { "text": "めた。" } ],
