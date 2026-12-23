@@ -11,17 +11,15 @@
   "effect": {
     "material": "ivory",
     "reveal": "draw",
-    "emblem": "bag",
-    "scene": ["room:shop"],
-    "backdrop": "sky:indoor",
-    "motion": "float"
+    "backdrop": "sky:twilight",
+    "vignette": { "type": "q-store-floors" }
   },
   "sentences": [
     {
-      "segments": [ { "text": "あのデパートで" }, { "text": "新", "reading": "あたら" }, { "text": "しいコートを" }, { "text": "買", "reading": "か" }, { "text": "いたい。" } ],
-      "en": "I would like to buy a new coat at that department store.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [155750, 258787] }
+      "segments": [ { "text": "デパートの" }, { "text": "五階", "reading": "ごかい" }, { "text": "で" }, { "text": "靴", "reading": "くつ" }, { "text": "を" }, { "text": "買", "reading": "か" }, { "text": "いました。" } ],
+      "en": "I bought shoes on the store's fifth floor.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word デパート" },

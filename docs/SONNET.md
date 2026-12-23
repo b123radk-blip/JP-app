@@ -159,3 +159,10 @@ The example sentence says what happens in the picture (また: 風で帽子が�
 - Checked group by group on one combined sheet (8 moments a scene), then all on the study card.
 - 鼻: a nose alone, all round bulges, can be taken for something rude from far off. A body part needs its neighbours: it is a piece of a marble face now (cheeks, lip and mouth in the same distance field).
 - An awning, a lamp or a sign needs its posts, or it floats.
+
+## Round 9 (2026-12-23): 24 words in eight groups
+ボタン 毎朝 デパート | カレー つまらない 食堂 | ベッド フォーク 若い | ラジオ 横 クラス | ポケット パーティー 飴 | とても 明日 セーター | 綺麗 頭 スプーン | 警官 まずい 去年
+132,000-160,000 tokens a group, 1,168,000 in all, 49,000 a card, plus 26,000 for the ideas. None was rebuilt.
+- What goes into a pocket, a box or a slot is cut off exactly at its opening (`clipBelow` in q-deep-pocket-parts.js), not deeper: skin showed through the cloth.
+- The thing that carries the meaning must also be lit in its key moment (横: the lying lamp was the darkest thing).
+- The sentence uses the meaning on the card: 綺麗 says "pretty", so the sentence is about the garden, not about the clean glass.

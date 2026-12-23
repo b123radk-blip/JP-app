@@ -8,13 +8,18 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "particles": ["notes", "sparks"], "backdrop": "sky:night" },
+  "effect": {
+    "material": "ivory",
+    "reveal": "draw",
+    "backdrop": { "type": "sky", "preset": "lake", "moon": false },
+    "vignette": { "type": "q-house-party" }
+  },
   "sentences": [
     {
-      "segments": [ { "text": "パーティーは" }, { "text": "終", "reading": "お" }, { "text": "わった。" } ],
-      "en": "The party is over.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [198435, 35626] }
+      "segments": [ { "text": "友達", "reading": "ともだち" }, { "text": "の" }, { "text": "家", "reading": "いえ" }, { "text": "でパーティーをしました。" } ],
+      "en": "We had a party at a friend's house.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word パーティー" },

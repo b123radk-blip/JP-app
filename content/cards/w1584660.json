@@ -11,16 +11,15 @@
   "effect": {
     "material": "ivory",
     "reveal": "draw",
-    "emblem": "arrow:right",
-    "backdrop": "sky:dawn",
-    "motion": "drift:right"
+    "backdrop": { "type": "sky", "preset": "night", "moon": false },
+    "vignette": { "type": "q-tomorrow-suit" }
   },
   "sentences": [
     {
-      "segments": [ { "text": "明日", "reading": "あした", "base": null, "dict": true }, { "text": "出", "reading": "で" }, { "text": "かけるんですか？" } ],
-      "en": "Will you go out tomorrow?",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [231541, 68907] }
+      "segments": [ { "text": "明日", "reading": "あした", "dict": true }, { "text": "は" }, { "text": "新", "reading": "あたら" }, { "text": "しい" }, { "text": "会社", "reading": "かいしゃ" }, { "text": "に" }, { "text": "行", "reading": "い" }, { "text": "きます。" } ],
+      "en": "Tomorrow I go to my new company.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word 明日" },

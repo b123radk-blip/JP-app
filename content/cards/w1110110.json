@@ -8,13 +8,13 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "plate", "backdrop": "sky:day" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "plain", "vignette": { "type": "q-fork-twirl" } },
   "sentences": [
     {
-      "segments": [ { "text": "その" }, { "text": "子", "reading": "こ" }, { "text": "はナイフとフォークをうまく" }, { "text": "使", "reading": "つか" }, { "text": "う。" } ],
-      "en": "The child handles a knife and fork well.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [210248, 47513] }
+      "segments": [ { "text": "フォークでスパゲッティを" }, { "text": "食", "reading": "た" }, { "text": "べます。" } ],
+      "en": "I eat spaghetti with a fork.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word フォーク" },

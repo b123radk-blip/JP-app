@@ -8,13 +8,18 @@
   "pos": ["adv"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "exclaim", "motion": "grow", "backdrop": "sky:noon" },
+  "effect": {
+    "material": "ivory",
+    "reveal": "draw",
+    "backdrop": { "type": "sky", "preset": "night", "moon": false },
+    "vignette": { "type": "q-very-hot-tea" }
+  },
   "sentences": [
     {
-      "segments": [ { "text": "この" }, { "text": "花", "reading": "はな" }, { "text": "はとても" }, { "text": "美", "reading": "うつく" }, { "text": "しい。" } ],
-      "en": "This flower is very beautiful.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [222740, 60054] }
+      "segments": [ { "text": "このお" }, { "text": "茶", "reading": "ちゃ" }, { "text": "はとても" }, { "text": "熱", "reading": "あつ" }, { "text": "いです。" } ],
+      "en": "This tea is very hot.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word とても" },

@@ -11,16 +11,15 @@
   "effect": {
     "material": "ivory",
     "reveal": "draw",
-    "emblem": "arrow:left",
-    "particles": ["leaves"],
-    "backdrop": "sky:golden"
+    "backdrop": "sky:indoor",
+    "vignette": { "type": "q-last-year-tree" }
   },
   "sentences": [
     {
-      "segments": [ { "text": "去年", "reading": "きょねん" }, { "text": "は" }, { "text": "雨", "reading": "あめ" }, { "text": "が" }, { "text": "多", "reading": "おお" }, { "text": "かった。" } ],
-      "en": "We had a lot of rain last year.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [182213, 19422] }
+      "segments": [ { "text": "去年", "reading": "きょねん" }, { "text": "、ここに" }, { "text": "木", "reading": "き" }, { "text": "を" }, { "text": "植", "reading": "う" }, { "text": "えました。" } ],
+      "en": "I planted a tree here last year.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word 去年" },

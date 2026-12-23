@@ -174,8 +174,8 @@
   "en": "This cat is very cute."
  },
  "w1591900": {
-  "text": "この部屋は綺麗ですね。",
-  "en": "This room is clean, isn't it?"
+  "text": "窓から綺麗な庭が見えます。",
+  "en": "I can see a pretty garden from the window."
  },
  "w1576060": {
   "text": "おととしの夏は暑かったです。",
@@ -194,8 +194,8 @@
   "en": "I bought two hundred grams of meat."
  },
  "w1153520": {
-  "text": "子供に飴をあげました。",
-  "en": "I gave the child a sweet."
+  "text": "赤い飴を一つもらいました。",
+  "en": "I got one piece of red candy."
  },
  "w1511600": {
   "text": "名前をかたかなで書きます。",
@@ -327,8 +327,8 @@
   "en": "Where is the embassy?"
  },
  "w1495000": {
-  "text": "このパンはまずいです。",
-  "en": "This bread tastes bad."
+  "text": "この料理はとてもまずいです。",
+  "en": "This dish tastes really bad."
  },
  "w1207590": {
   "text": "学校まで十五分かかります。",
@@ -546,5 +546,89 @@
  "w1299400": {
   "text": "雑誌のきれいな写真を見ています。",
   "en": "I'm looking at pretty photos in a magazine."
+ },
+ "w1123880": {
+  "text": "シャツにボタンをつけました。",
+  "en": "I sewed a button on the shirt."
+ },
+ "w1039140": {
+  "text": "カレーをご飯にかけます。",
+  "en": "I pour curry over the rice."
+ },
+ "w1524700": {
+  "text": "毎朝、歯を磨きます。",
+  "en": "I brush my teeth every morning."
+ },
+ "w1119650": {
+  "text": "疲れたので、早くベッドに入りました。",
+  "en": "I was tired, so I went to bed early."
+ },
+ "w1008190": {
+  "text": "この映画はとてもつまらないです。",
+  "en": "This movie is very boring."
+ },
+ "w1083590": {
+  "text": "デパートの五階で靴を買いました。",
+  "en": "I bought shoes on the store's fifth floor."
+ },
+ "w1138860": {
+  "text": "ラジオから古い歌が聞こえます。",
+  "en": "An old song is coming from the radio."
+ },
+ "w1324300": {
+  "text": "若い人は階段を上るのが速いです。",
+  "en": "Young people climb stairs fast."
+ },
+ "w1358550": {
+  "text": "学校の食堂で昼ご飯を食べます。",
+  "en": "I eat lunch in the school cafeteria."
+ },
+ "w1110110": {
+  "text": "フォークでスパゲッティを食べます。",
+  "en": "I eat spaghetti with a fork."
+ },
+ "w1180570": {
+  "text": "疲れたので、横になりました。",
+  "en": "I was tired, so I lay down."
+ },
+ "w1100760": {
+  "text": "友達の家でパーティーをしました。",
+  "en": "We had a party at a friend's house."
+ },
+ "w1124970": {
+  "text": "ポケットから鍵を出しました。",
+  "en": "I took a key out of my pocket."
+ },
+ "w1008630": {
+  "text": "このお茶はとても熱いです。",
+  "en": "This tea is very hot."
+ },
+ "w1044070": {
+  "text": "このクラスは学生が少ないです。",
+  "en": "This class has few students."
+ },
+ "w1584660": {
+  "text": "明日は新しい会社に行きます。",
+  "en": "Tomorrow I go to my new company."
+ },
+ "w1074270": {
+  "text": "赤いセーターを編んでいます。",
+  "en": "I'm knitting a red sweater."
+ },
+ "w1582310": {
+  "text": "猫が頭の上に座っています。",
+  "en": "The cat is sitting on my head."
+ },
+ "w1252330": {
+  "text": "警官が車を止めました。",
+  "en": "The police officer stopped the car."
+ },
+ "w1072590": {
+  "text": "スプーンでプリンを食べます。",
+  "en": "I eat pudding with a spoon."
+ },
+ "w1231690": {
+  "text": "去年、ここに木を植えました。",
+  "en": "I planted a tree here last year."
  }
 }

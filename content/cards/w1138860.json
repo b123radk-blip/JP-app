@@ -8,19 +8,13 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "emblem": "speaker",
-    "backdrop": "sky:indoor",
-    "particles": ["notes"]
-  },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:indoor", "vignette": { "type": "q-old-radio" } },
   "sentences": [
     {
-      "segments": [ { "text": "そのニュースはラジオで" }, { "text": "聞", "reading": "き" }, { "text": "いたよ。" } ],
-      "en": "I heard the news on the radio.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [212803, 50087] }
+      "segments": [ { "text": "ラジオから" }, { "text": "古", "reading": "ふる" }, { "text": "い" }, { "text": "歌", "reading": "うた" }, { "text": "が" }, { "text": "聞", "reading": "き" }, { "text": "こえます。" } ],
+      "en": "An old song is coming from the radio.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word ラジオ" },

@@ -8,13 +8,13 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "spoon", "backdrop": "sky:day" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:indoor", "vignette": { "type": "q-spoon-pudding" } },
   "sentences": [
     {
-      "segments": [ { "text": "スプーンがありません。" } ],
-      "en": "There is a spoon missing.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [214526, 51818] }
+      "segments": [ { "text": "スプーンでプリンを" }, { "text": "食", "reading": "た" }, { "text": "べます。" } ],
+      "en": "I eat pudding with a spoon.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word スプーン" },
