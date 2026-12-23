@@ -5,7 +5,7 @@
   "primaryReading": "あ",
   "readings": { "kun": ["ひら(く)", "ひら(き)", "びら(き)", "ひら(ける)"], "on": ["カイ"] },
   "mnemonic": "Two hands (开) push the gate (門) open and light pours in: open.",
-  "effect": { "material": "lacquer", "backdrop": "sky:dusk", "scene": ["gate"], "parts": { "开": { "material": "skin" } } },
+  "effect": {"material":"lacquer","backdrop":"plain","parts":{"开":{"material":"skin"}},"vignette":{"type":"q-push-open"}},
   "sentences": [
     {
       "segments": [ { "text": "ぐいと" }, { "text": "押", "reading": "お" }, { "text": "すとドアは" }, { "text": "開", "reading": "ひら" }, { "text": "いた。" } ],

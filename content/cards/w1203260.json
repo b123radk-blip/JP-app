@@ -4,23 +4,22 @@
   "word": "他",
   "primaryReading": "ほか",
   "furigana": [{ "text": "他", "reading": "ほか" }],
-  "meaning": "another place; some other place",
+  "meaning": "other; the rest",
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
   "effect": {
     "material": "ivory",
     "reveal": "draw",
-    "emblem": "signpost",
-    "motion": "drift:right",
-    "backdrop": "sky:day"
+    "backdrop": { "type": "sky", "preset": "night", "moon": false },
+    "vignette": { "type": "q-other-colors" }
   },
   "sentences": [
     {
-      "segments": [ { "text": "他", "reading": "ほか" }, { "text": "の" }, { "text": "誰", "reading": "だれ" }, { "text": "もだめなのです。" } ],
-      "en": "Nobody else can.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [138584, 274651] }
+      "segments": [ { "text": "他", "reading": "ほか" }, { "text": "の" }, { "text": "色", "reading": "いろ" }, { "text": "はありますか。" } ],
+      "en": "Do you have any other colors?",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word 他" },

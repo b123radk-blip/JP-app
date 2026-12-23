@@ -8,13 +8,18 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "particles": ["steam"], "backdrop": "sky:dusk" },
+  "effect": {
+    "material": "ivory",
+    "reveal": "draw",
+    "backdrop": { "type": "sky", "preset": "night", "moon": false },
+    "vignette": { "type": "q-cigarette-ash" }
+  },
   "sentences": [
     {
-      "segments": [ { "text": "たばこは" }, { "text": "体", "reading": "からだ" }, { "text": "に" }, { "text": "悪", "reading": "わる" }, { "text": "いよ。" } ],
+      "segments": [ { "text": "たばこは" }, { "text": "体", "reading": "からだ" }, { "text": "に" }, { "text": "悪", "reading": "わる" }, { "text": "いです。" } ],
       "en": "Smoking is bad for your health.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [203415, 40661] }
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word たばこ" },

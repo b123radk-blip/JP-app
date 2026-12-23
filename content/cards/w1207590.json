@@ -4,17 +4,17 @@
   "word": "かかる",
   "primaryReading": "かかる",
   "furigana": [{ "text": "かかる" }],
-  "meaning": "to take",
+  "meaning": "to take (time or money)",
   "pos": ["v5r", "vi"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "clock", "backdrop": "sky:day" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:day", "vignette": { "type": "q-fifteen-minutes" } },
   "sentences": [
     {
-      "segments": [ { "text": "学校", "reading": "がっこう" }, { "text": "まで" }, { "text": "十五", "reading": "じゅうご" }, { "text": "分", "reading": "ふん" }, { "text": "かかります。" } ],
+      "segments": [ { "text": "学校", "reading": "がっこう" }, { "text": "まで" }, { "text": "十五分", "reading": "じゅうごふん" }, { "text": "かかります。" } ],
       "en": "It takes fifteen minutes to get to school.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "written": true }
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word かかる" },

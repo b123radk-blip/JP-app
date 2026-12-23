@@ -1,1 +1,170 @@
-{"w1042610": ["この荷物[にもつ]は五[ご]キロです。", "This package weighs five kilos."], "w1046810": ["肉[にく]を二百[にひゃく]グラム買[か]いました。", "I bought 200 grams of meat."], "w1132570": ["このキリンは五[ご]メートルです。", "This giraffe is five meters tall."], "w2839962": ["残[のこ]りのクッキーはゼロです。", "There are zero cookies left."], "w1557630": ["外[そと]は零度[れいど]です。", "It is zero degrees outside."], "w1600790": ["彼女[かのじょ]は二十歳[はたち]になりました。", "She turned twenty."], "w1511600": ["名前[なまえ]をかたかなで書[か]きます。", "I write my name in katakana."], "w1507090": ["平仮名[ひらがな]はやさしいです。", "Hiragana is easy."], "w1079760": ["テストはとても難[むずか]しかったです。", "The test was very hard."], "w1123590": ["ボールペンで名前[なまえ]を書[か]いてください。", "Please write your name in ballpoint pen."], "w1078750": ["テープでふたを閉[し]めました。", "I taped the lid shut."], "w1078810": ["テープレコーダーで歌[うた]を聞[き]きます。", "I listen to songs on a tape recorder."], "w1148640": ["ワイシャツにアイロンをかけます。", "I iron my dress shirt."], "w1074260": ["このズボンは少[すこ]し長[なが]いです。", "These trousers are a little long."], "w1607260": ["靴下[くつした]と靴[くつ]をはく。", "I put on my socks and shoes."], "w1120410": ["本[ほん]のページをめくります。", "I turn the pages of the book."], "w1087820": ["赤[あか]いドアを開[あ]けました。", "I opened the red door."], "958b": ["ぐいと押[お]すとドアは開[あ]いた。", "With a firm push, the door opened."], "w1157170": ["彼[かれ]はなんでも一人[ひとり]でする人[ひと]です。", "He does everything by himself."], "w1012980": ["私[わたし]がやります。", "I'll do it."], "w1240825": ["父[ちち]は銀行[ぎんこう]に勤[つと]めています。", "My father works at a bank."], "w1577980": ["池[いけ]に大[おお]きな魚[さかな]がいる。", "There is a big fish in the pond."], "w1207590": ["学校[がっこう]まで十五分[じゅうごふん]かかります。", "It takes fifteen minutes to get to school."], "w1597150": ["たばこは体[からだ]に悪[わる]いです。", "Smoking is bad for your health."], "w2820690": ["今日[きょう]はとてもいい天気[てんき]です。", "The weather is very nice today."], "w1605870": ["よくかんで食[た]べてください。", "Please chew your food well."], "w1254760": ["結構[けっこう]なお茶[ちゃ]ですね。", "What splendid tea."], "w1551790": ["とてもりっぱな城[しろ]ですね。", "What a splendid castle."], "w1584930": ["余[あま]りのケーキを食[た]べました。", "I ate the leftover cake."], "w1457440": ["豚肉[ぶたにく]でとんかつを作[つく]ります。", "I make cutlets with pork."], "w1203260": ["他[ほか]の色[いろ]はありますか。", "Do you have any other colors?"], "w1512070": ["この辺[へん]に銀行[ぎんこう]はありますか。", "Is there a bank around here?"], "w1191740": ["早[はや]くうちに帰[かえ]りました。", "I went home early."], "w1579100": ["今朝[けさ]は雪[ゆき]でした。", "It was snowy this morning."], "w1289470": ["今晩[こんばん]は月[つき]がきれいです。", "The moon is beautiful tonight."], "w1524730": ["毎晩[まいばん]、星[ほし]を見[み]ます。", "I look at the stars every night."], "w1379380": ["この学校[がっこう]の生徒[せいと]は元気[げんき]です。", "The students at this school are lively."], "w1552750": ["留学生[りゅうがくせい]が空港[くうこう]に着[つ]きました。", "The exchange student arrived at the airport."], "w1002120": ["おまわりさんに道[みち]を聞[き]きました。", "I asked a police officer the way."], "w1012550": ["もしもし、田中[たなか]です。", "Hello, this is Tanaka."], "w1189130": ["どうぞ、食[た]べてください。", "Please, help yourself."], "w1009000": ["どうもありがとうございます。", "Thank you very much."]}
+{
+ "w1042610": [
+  "この荷物[にもつ]は五[ご]キロです。",
+  "This package weighs five kilos."
+ ],
+ "w1046810": [
+  "肉[にく]を二百[にひゃく]グラム買[か]いました。",
+  "I bought 200 grams of meat."
+ ],
+ "w1132570": [
+  "このキリンは五[ご]メートルです。",
+  "This giraffe is five meters tall."
+ ],
+ "w2839962": [
+  "残[のこ]りのクッキーはゼロです。",
+  "There are zero cookies left."
+ ],
+ "w1557630": [
+  "外[そと]は零度[れいど]です。",
+  "It is zero degrees outside."
+ ],
+ "w1600790": [
+  "彼女[かのじょ]は二十歳[はたち]になりました。",
+  "She turned twenty."
+ ],
+ "w1511600": [
+  "名前[なまえ]をかたかなで書[か]きます。",
+  "I write my name in katakana."
+ ],
+ "w1507090": [
+  "平仮名[ひらがな]はやさしいです。",
+  "Hiragana is easy."
+ ],
+ "w1079760": [
+  "テストはとても難[むずか]しかったです。",
+  "The test was very hard."
+ ],
+ "w1123590": [
+  "ボールペンで名前[なまえ]を書[か]いてください。",
+  "Please write your name in ballpoint pen."
+ ],
+ "w1078750": [
+  "テープでふたを閉[し]めました。",
+  "I taped the lid shut."
+ ],
+ "w1078810": [
+  "テープレコーダーで歌[うた]を聞[き]きます。",
+  "I listen to songs on a tape recorder."
+ ],
+ "w1148640": [
+  "ワイシャツにアイロンをかけます。",
+  "I iron my dress shirt."
+ ],
+ "w1074260": [
+  "このズボンは少[すこ]し長[なが]いです。",
+  "These trousers are a little long."
+ ],
+ "w1607260": [
+  "靴下[くつした]と靴[くつ]をはく。",
+  "I put on my socks and shoes."
+ ],
+ "w1120410": [
+  "本[ほん]のページをめくります。",
+  "I turn the pages of the book."
+ ],
+ "w1087820": [
+  "赤[あか]いドアを開[あ]けました。",
+  "I opened the red door."
+ ],
+ "958b": [
+  "ぐいと押[お]すとドアは開[あ]いた。",
+  "With a firm push, the door opened."
+ ],
+ "w1157170": [
+  "彼[かれ]はなんでも一人[ひとり]でする人[ひと]です。",
+  "He does everything by himself."
+ ],
+ "w1012980": [
+  "私[わたし]がやるから、大丈夫[だいじょうぶ]。",
+  "I'll do it, so don't worry."
+ ],
+ "w1240825": [
+  "父[ちち]は銀行[ぎんこう]に勤[つと]めています。",
+  "My father works at a bank."
+ ],
+ "w1577980": [
+  "池[いけ]に大[おお]きな魚[さかな]がいる。",
+  "There is a big fish in the pond."
+ ],
+ "w1207590": [
+  "学校[がっこう]まで十五分[じゅうごふん]かかります。",
+  "It takes fifteen minutes to get to school."
+ ],
+ "w1597150": [
+  "たばこは体[からだ]に悪[わる]いです。",
+  "Smoking is bad for your health."
+ ],
+ "w2820690": [
+  "今日[きょう]はとてもいい天気[てんき]です。",
+  "The weather is very nice today."
+ ],
+ "w1605870": [
+  "よくかんで食[た]べてください。",
+  "Please chew your food well."
+ ],
+ "w1254760": [
+  "結構[けっこう]なお茶[ちゃ]ですね。",
+  "What splendid tea."
+ ],
+ "w1551790": [
+  "とてもりっぱな城[しろ]ですね。",
+  "What a splendid castle."
+ ],
+ "w1584930": [
+  "余[あま]りのケーキを食[た]べました。",
+  "I ate the leftover cake."
+ ],
+ "w1457440": [
+  "豚肉[ぶたにく]でとんかつを作[つく]ります。",
+  "I make cutlets with pork."
+ ],
+ "w1203260": [
+  "他[ほか]の色[いろ]はありますか。",
+  "Do you have any other colors?"
+ ],
+ "w1512070": [
+  "この辺[へん]に銀行[ぎんこう]はありますか。",
+  "Is there a bank around here?"
+ ],
+ "w1191740": [
+  "早[はや]くうちに帰[かえ]りました。",
+  "I went home early."
+ ],
+ "w1579100": [
+  "今朝[けさ]は雪[ゆき]でした。",
+  "It was snowy this morning."
+ ],
+ "w1289470": [
+  "今晩[こんばん]は月[つき]がきれいです。",
+  "The moon is beautiful tonight."
+ ],
+ "w1524730": [
+  "毎晩[まいばん]、星[ほし]を見[み]ます。",
+  "I look at the stars every night."
+ ],
+ "w1379380": [
+  "この学校[がっこう]の生徒[せいと]は元気[げんき]です。",
+  "The students at this school are lively."
+ ],
+ "w1552750": [
+  "留学生[りゅうがくせい]が空港[くうこう]に着[つ]きました。",
+  "The exchange student arrived at the airport."
+ ],
+ "w1002120": [
+  "おまわりさんに道[みち]を聞[き]きました。",
+  "I asked a police officer the way."
+ ],
+ "w1012550": [
+  "もしもし、田中[たなか]です。",
+  "Hello, this is Tanaka."
+ ],
+ "w1189130": [
+  "どうぞ、食[た]べてください。",
+  "Please, help yourself."
+ ],
+ "w1009000": [
+  "どうもありがとうございます。",
+  "Thank you very much."
+ ]
+}

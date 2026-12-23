@@ -8,13 +8,18 @@
   "pos": ["n", "adv"],
   "kanji": ["6bce", "6669"],
   "builtFrom": [{ "k": "毎", "m": "every" }, { "k": "晩", "m": "nightfall" }],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "crescent", "motion": "count:3", "backdrop": "sky:night" },
+  "effect": {
+    "material": "ivory",
+    "reveal": "draw",
+    "backdrop": { "type": "sky", "preset": "night", "moon": false },
+    "vignette": { "type": "q-stars-every-night" }
+  },
   "sentences": [
     {
-      "segments": [ { "text": "私", "reading": "わたし" }, { "text": "は" }, { "text": "毎晩", "reading": "まいばん" }, { "text": "ラジオを" }, { "text": "聞", "reading": "き" }, { "text": "きます。" } ],
-      "en": "I listen to the radio every night.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [152683, 261866] }
+      "segments": [ { "text": "毎晩", "reading": "まいばん" }, { "text": "、" }, { "text": "星", "reading": "ほし" }, { "text": "を" }, { "text": "見", "reading": "み" }, { "text": "ます。" } ],
+      "en": "I look at the stars every night.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word 毎晩" },

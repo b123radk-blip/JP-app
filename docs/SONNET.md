@@ -180,3 +180,10 @@ The example sentence says what happens in the picture (また: 風で帽子が�
 - A family shares the place and the people; only the thing that differs in meaning changes (whose hand, how far, which one is lit).
 - Builders named helper files freely (`-set`, `-props`, `-hall-parts`) and `scene-new --bring` left them behind: the whole app would not start. It now brings every new file, and `test/imports.test.mjs` fails when an import points at nothing.
 - The dictionary's first sense is not always the one the word is taught for: どうして now says "why; for what reason" (JMdict sense 2), いかが "how about; how". Look at meaning, sentence and scene together before building.
+
+## Round 12 (2026-12-23): the last 42 words in fourteen groups; every card in the deck now has a scene
+キロ グラム メートル | ゼロ 零 二十歳 | かたかな 平仮名 テスト | ボールペン テープ テープレコーダー | ワイシャツ ズボン はく | ページ ドア 開 | する やる 勤める | いる かかる たばこ | いい よく 結構 | りっぱ 余り 豚肉 | 他 辺 うち | 今朝 今晩 毎晩 | 生徒 留学生 おまわりさん | もしもし どうぞ どうも
+123,000-157,000 tokens a group, 1,909,000 in all, 45,000 a card. None was rebuilt.
+- Meanings set to the sense the scene and sentence use (all JMdict): キロ "kilogram; kilometre", 他 "other; the rest", かかる "to take (time or money)".
+- A kana verb's sentence must contain the word as written on the card (やる, not やります): the content check wants to see it.
+- Two people on nothing look unfinished: every indoor scene gets a floor (ズボン got one afterwards).

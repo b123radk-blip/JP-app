@@ -8,13 +8,13 @@
   "pos": ["adj-na"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "trophy", "backdrop": "sky:golden", "motion": "float" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:day", "vignette": { "type": "q-splendid-castle" } },
   "sentences": [
     {
-      "segments": [ { "text": "彼", "reading": "かれ" }, { "text": "はその" }, { "text": "仕事", "reading": "しごと" }, { "text": "を" }, { "text": "りっぱ" }, { "text": "にやった。" } ],
-      "en": "He made a fine job of it.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [112828, 290848] }
+      "segments": [ { "text": "とてもりっぱな" }, { "text": "城", "reading": "しろ" }, { "text": "ですね。" } ],
+      "en": "What a splendid castle.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word りっぱ" },

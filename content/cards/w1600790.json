@@ -8,13 +8,18 @@
   "pos": ["n"],
   "kanji": ["4e8c", "5341"],
   "builtFrom": [{ "k": "二", "m": "two" }, { "k": "十", "m": "ten" }],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "trophy", "particles": ["sparks"], "backdrop": "sky:dawn" },
+  "effect": {
+    "material": "ivory",
+    "reveal": "draw",
+    "backdrop": "sky:twilight",
+    "vignette": { "type": "q-twenty-candles" }
+  },
   "sentences": [
     {
-      "segments": [ { "text": "彼女", "reading": "かのじょ" }, { "text": "は" }, { "text": "二十歳", "reading": "はたち" }, { "text": "だと" }, { "text": "言", "reading": "い" }, { "text": "ったが、それは" }, { "text": "嘘", "reading": "うそ" }, { "text": "だった。" } ],
-      "en": "She said she was twenty years old, which was not true.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [87650, 310118] }
+      "segments": [ { "text": "彼女", "reading": "かのじょ" }, { "text": "は" }, { "text": "二十歳", "reading": "はたち" }, { "text": "になりました。" } ],
+      "en": "She turned twenty.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word 二十歳" },

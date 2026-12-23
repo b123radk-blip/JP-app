@@ -8,13 +8,13 @@
   "pos": ["n"],
   "kanji": ["540d"],
   "builtFrom": [{ "k": "名", "m": "name" }],
-  "effect": { "material": "ivory", "reveal": "draw", "particles": ["kana"], "backdrop": "sky:dawn" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:indoor", "vignette": { "type": "q-kana-brush" } },
   "sentences": [
     {
       "segments": [ { "text": "平仮名", "reading": "ひらがな" }, { "text": "はやさしいです。" } ],
       "en": "Hiragana is easy.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "written": true }
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word 平仮名" },

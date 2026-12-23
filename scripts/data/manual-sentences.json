@@ -183,15 +183,15 @@
  },
  "w1557630": {
   "text": "外は零度です。",
-  "en": "It's zero degrees outside."
+  "en": "It is zero degrees outside."
  },
  "w1123590": {
   "text": "ボールペンで名前を書いてください。",
-  "en": "Please write your name with a ballpoint pen."
+  "en": "Please write your name in ballpoint pen."
  },
  "w1046810": {
   "text": "肉を二百グラム買いました。",
-  "en": "I bought two hundred grams of meat."
+  "en": "I bought 200 grams of meat."
  },
  "w1153520": {
   "text": "赤い飴を一つもらいました。",
@@ -316,7 +316,7 @@
  },
  "w1042610": {
   "text": "この荷物は五キロです。",
-  "en": "This bag weighs five kilos."
+  "en": "This package weighs five kilos."
  },
  "w1595020": {
   "text": "寿司に醤油を少しつけます。",
@@ -332,8 +332,7 @@
  },
  "w1207590": {
   "text": "学校まで十五分かかります。",
-  "en": "It takes fifteen minutes to get to school.",
-  "surface": "かかり"
+  "en": "It takes fifteen minutes to get to school."
  },
  "w2261500": {
   "text": "おばさんは母の妹です。",
@@ -854,5 +853,137 @@
  "w1202170": {
   "text": "皆さん、こんにちは。",
   "en": "Hello, everyone."
+ },
+ "w1132570": {
+  "text": "このキリンは五メートルです。",
+  "en": "This giraffe is five meters tall."
+ },
+ "w2839962": {
+  "text": "残りのクッキーはゼロです。",
+  "en": "There are zero cookies left."
+ },
+ "w1600790": {
+  "text": "彼女は二十歳になりました。",
+  "en": "She turned twenty."
+ },
+ "w1079760": {
+  "text": "テストはとても難しかったです。",
+  "en": "The test was very hard."
+ },
+ "w1078750": {
+  "text": "テープでふたを閉めました。",
+  "en": "I taped the lid shut."
+ },
+ "w1078810": {
+  "text": "テープレコーダーで歌を聞きます。",
+  "en": "I listen to songs on a tape recorder."
+ },
+ "w1148640": {
+  "text": "ワイシャツにアイロンをかけます。",
+  "en": "I iron my dress shirt."
+ },
+ "w1074260": {
+  "text": "このズボンは少し長いです。",
+  "en": "These trousers are a little long."
+ },
+ "w1607260": {
+  "text": "靴下と靴をはく。",
+  "en": "I put on my socks and shoes."
+ },
+ "w1120410": {
+  "text": "本のページをめくります。",
+  "en": "I turn the pages of the book."
+ },
+ "w1087820": {
+  "text": "赤いドアを開けました。",
+  "en": "I opened the red door."
+ },
+ "w1157170": {
+  "text": "彼はなんでも一人でする人です。",
+  "en": "He does everything by himself."
+ },
+ "w1012980": {
+  "text": "私がやるから、大丈夫。",
+  "en": "I'll do it, so don't worry."
+ },
+ "w1240825": {
+  "text": "父は銀行に勤めています。",
+  "en": "My father works at a bank."
+ },
+ "w1577980": {
+  "text": "池に大きな魚がいる。",
+  "en": "There is a big fish in the pond."
+ },
+ "w1597150": {
+  "text": "たばこは体に悪いです。",
+  "en": "Smoking is bad for your health."
+ },
+ "w2820690": {
+  "text": "今日はとてもいい天気です。",
+  "en": "The weather is very nice today."
+ },
+ "w1605870": {
+  "text": "よくかんで食べてください。",
+  "en": "Please chew your food well."
+ },
+ "w1254760": {
+  "text": "結構なお茶ですね。",
+  "en": "What splendid tea."
+ },
+ "w1551790": {
+  "text": "とてもりっぱな城ですね。",
+  "en": "What a splendid castle."
+ },
+ "w1457440": {
+  "text": "豚肉でとんかつを作ります。",
+  "en": "I make cutlets with pork."
+ },
+ "w1203260": {
+  "text": "他の色はありますか。",
+  "en": "Do you have any other colors?"
+ },
+ "w1512070": {
+  "text": "この辺に銀行はありますか。",
+  "en": "Is there a bank around here?"
+ },
+ "w1191740": {
+  "text": "早くうちに帰りました。",
+  "en": "I went home early."
+ },
+ "w1579100": {
+  "text": "今朝は雪でした。",
+  "en": "It was snowy this morning."
+ },
+ "w1289470": {
+  "text": "今晩は月がきれいです。",
+  "en": "The moon is beautiful tonight."
+ },
+ "w1524730": {
+  "text": "毎晩、星を見ます。",
+  "en": "I look at the stars every night."
+ },
+ "w1379380": {
+  "text": "この学校の生徒は元気です。",
+  "en": "The students at this school are lively."
+ },
+ "w1552750": {
+  "text": "留学生が空港に着きました。",
+  "en": "The exchange student arrived at the airport."
+ },
+ "w1002120": {
+  "text": "おまわりさんに道を聞きました。",
+  "en": "I asked a police officer the way."
+ },
+ "w1012550": {
+  "text": "もしもし、田中です。",
+  "en": "Hello, this is Tanaka."
+ },
+ "w1189130": {
+  "text": "どうぞ、食べてください。",
+  "en": "Please, help yourself."
+ },
+ "w1009000": {
+  "text": "どうもありがとうございます。",
+  "en": "Thank you very much."
  }
 }

@@ -8,13 +8,13 @@
   "pos": ["vs-i"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "hand", "motion": "bounce", "backdrop": "sky:day" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:day", "vignette": { "type": "q-does-it-all" } },
   "sentences": [
     {
-      "segments": [ { "text": "私", "reading": "わたし" }, { "text": "は" }, { "text": "夏", "reading": "なつ" }, { "text": "には" }, { "text": "水泳", "reading": "すいえい" }, { "text": "をする。" } ],
-      "en": "I swim in the summer.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [158072, 256458] }
+      "segments": [ { "text": "彼", "reading": "かれ" }, { "text": "はなんでも" }, { "text": "一人", "reading": "ひとり" }, { "text": "でする" }, { "text": "人", "reading": "ひと" }, { "text": "です。" } ],
+      "en": "He does everything by himself.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word する" },

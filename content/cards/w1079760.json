@@ -8,13 +8,13 @@
   "pos": ["n", "vs", "vt"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "sheet", "backdrop": "sky:indoor" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:indoor", "vignette": { "type": "q-hard-test" } },
   "sentences": [
     {
-      "segments": [ { "text": "来週", "reading": "らいしゅう" }, { "text": "からテストが" }, { "text": "始", "reading": "はじ" }, { "text": "まる。" } ],
-      "en": "Tests start next week.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [78665, 325051] }
+      "segments": [ { "text": "テストはとても" }, { "text": "難", "reading": "むずか" }, { "text": "しかったです。" } ],
+      "en": "The test was very hard.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word テスト" },

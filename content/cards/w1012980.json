@@ -8,13 +8,13 @@
   "pos": ["v5r", "vt"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "hand", "motion": "shove:right", "backdrop": "sky:noon" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:day", "vignette": { "type": "q-ill-do-it" } },
   "sentences": [
     {
-      "segments": [ { "text": "それは" }, { "text": "私", "reading": "わたし" }, { "text": "のやることだ。" } ],
-      "en": "That is my own affair.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [205134, 42376] }
+      "segments": [ { "text": "私", "reading": "わたし" }, { "text": "がやるから、" }, { "text": "大丈夫", "reading": "だいじょうぶ" }, { "text": "。" } ],
+      "en": "I'll do it, so don't worry.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word やる" },

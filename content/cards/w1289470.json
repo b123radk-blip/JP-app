@@ -11,16 +11,15 @@
   "effect": {
     "material": "ivory",
     "reveal": "draw",
-    "emblem": { "type": "crescent", "color": "#ffd27a" },
-    "motion": "pulse",
-    "backdrop": "sky:twilight"
+    "backdrop": { "type": "sky", "preset": "night", "moon": false },
+    "vignette": { "type": "q-moon-tonight" }
   },
   "sentences": [
     {
-      "segments": [ { "text": "今晩", "reading": "こんばん" }, { "text": "は" }, { "text": "少", "reading": "すこ" }, { "text": "し" }, { "text": "熱", "reading": "ねつ" }, { "text": "っぽいのです。" } ],
-      "en": "I feel a bit feverish tonight.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [171230, 243247] }
+      "segments": [ { "text": "今晩", "reading": "こんばん" }, { "text": "は" }, { "text": "月", "reading": "つき" }, { "text": "がきれいです。" } ],
+      "en": "The moon is beautiful tonight.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word 今晩" },

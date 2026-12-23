@@ -8,13 +8,13 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "ignite", "emblem": "film", "backdrop": "sky:dusk" },
+  "effect": { "material": "ivory", "reveal": "ignite", "backdrop": "sky:day", "vignette": { "type": "q-tape-roll" } },
   "sentences": [
     {
-      "segments": [ { "text": "私", "reading": "わたし" }, { "text": "はテープを" }, { "text": "買", "reading": "か" }, { "text": "います。" } ],
-      "en": "I buy a tape.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [159466, 255057] }
+      "segments": [ { "text": "テープでふたを" }, { "text": "閉", "reading": "し" }, { "text": "めました。" } ],
+      "en": "I taped the lid shut.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "reviewed", "rule": "word テープ" },
