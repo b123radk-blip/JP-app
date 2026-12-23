@@ -12,7 +12,6 @@
     "material": "ivory",
     "reveal": "draw",
     "emblem": "note",
-    "particles": ["notes"],
     "backdrop": "sky:golden",
     "motion": "float"
   },

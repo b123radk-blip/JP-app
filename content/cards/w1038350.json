@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "camera", "backdrop": "sky:day", "particles": ["sparks"] },
+  "effect": { "material": "ivory", "reveal": "draw", "emblem": "camera", "backdrop": "sky:day" },
   "sentences": [
     {
       "segments": [ { "text": "おじさんがぼくにカメラをくれました。" } ],
