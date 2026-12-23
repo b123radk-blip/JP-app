@@ -8,7 +8,7 @@
   "pos": ["adj-i"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "motion": "vanish", "backdrop": "sky:night" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:night","vignette":{"type":"q-none-hook"}},
   "sentences": [
     {
       "segments": [ { "text": "それを" }, { "text": "買", "reading": "か" }, { "text": "うお" }, { "text": "金", "reading": "かね" }, { "text": "がない。" } ],

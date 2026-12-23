@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["5b50"],
   "builtFrom": [{ "k": "子", "m": "child" }],
-  "effect": { "material": "ivory", "reveal": "draw", "scene": ["room"], "backdrop": "sky:indoor", "motion": "bounce" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:dusk","vignette":{"type":"q-chair-trots"}},
   "sentences": [
     {
       "segments": [ { "text": "ちょっと" }, { "text": "椅子", "reading": "いす" }, { "text": "をずらしてくれない？" } ],

@@ -8,7 +8,7 @@
   "pos": ["adj-i"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "heart", "backdrop": "sky:dawn" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:snow","vignette":{"type":"q-cute-hedgehog"}},
   "sentences": [
     {
       "segments": [ { "text": "この" }, { "text": "猫", "reading": "ねこ" }, { "text": "はとても" }, { "text": "可愛", "reading": "かわい" }, { "text": "いです。" } ],

@@ -99,3 +99,12 @@ The dearest was 封筒 (two hands, a flap and a letter that must stay inside: 11
 - Anything searched or planned at load (the 320 walkers of 大勢: 0.7 s) is worked out beforehand and stored as numbers, or the headset stutters when the card opens.
 - Ask for the length of the key moment: 薄い had its best picture (a block beside a line) for one second; it is held for two now.
 - A lathe's or tube's seam shows as a crease once the shape is bent: turn it to the back.
+
+## Batch 5 (2026-12-22): これ もう ない 痛い 椅子 可愛い ギター カメラ 玄関 危ない, the first with abstract words
+79,000-99,000 tokens a word (89,000 on average, 887,000 in all) plus 30,000 for the ideas; 7-11 minutes each. None was rebuilt.
+- Abstract words work when the one difference they carry stands side by side: これ the near pear against two far ones, もう the hourglass that is through against the one still running,
+  ない the bare hook between full ones. まだ can use the same two hourglasses the other way round.
+- Watch for a picture that says the opposite: the pale trace of the missing key was so crisp that a key seemed to hang there. "Not there" needs less, not more.
+- A glow's colour speaks: red means warning or pain, gold means good.
+- [characters] men: give an adult an adult's hair, a mustache or glasses, plain clothes; the toy with short black hair and dots reads as a child.
+- `scene-check` counts meshes now and stops at 45 (ギター had 88, 17 after joining parts of one material).

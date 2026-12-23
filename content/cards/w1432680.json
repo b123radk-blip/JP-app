@@ -8,7 +8,7 @@
   "pos": ["adj-i"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "bolt", "motion": "shake", "backdrop": "sky:storm" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-ouch-toe"}},
   "sentences": [
     {
       "segments": [ { "text": "噛", "reading": "か" }, { "text": "むと" }, { "text": "痛", "reading": "いた" }, { "text": "いですか。" } ],

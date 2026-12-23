@@ -8,7 +8,7 @@
   "pos": ["adj-i"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "exclaim", "motion": "shake", "backdrop": "sky:storm" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-danger-road"}},
   "sentences": [
     {
       "segments": [ { "text": "間一髪", "reading": "かんいっぱつ" }, { "text": "！" }, { "text": "危", "reading": "あぶ" }, { "text": "ないところでした。" } ],

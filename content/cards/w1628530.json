@@ -8,13 +8,7 @@
   "pos": ["pn"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "emblem": "box",
-    "motion": "drift:toward",
-    "backdrop": "sky:morning"
-  },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-this-pear"}},
   "sentences": [
     {
       "segments": [ { "text": "これは" }, { "text": "面白", "reading": "おもしろ" }, { "text": "い" }, { "text": "本", "reading": "ほん" }, { "text": "だよ。" } ],
