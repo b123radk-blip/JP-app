@@ -8,13 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "emblem": "spoon",
-    "particles": ["sparks"],
-    "backdrop": "sky:indoor"
-  },
+  "effect": {"material":"ivory","reveal":"draw","particles":["sparks"],"backdrop":"sky:indoor","vignette":{"type":"q-sugar-tea"}},
   "sentences": [
     {
       "segments": [ { "text": "お" }, { "text": "砂糖", "reading": "さとう" }, { "text": "を" }, { "text": "取", "reading": "と" }, { "text": "って" }, { "text": "下", "reading": "くだ" }, { "text": "さい。" } ],

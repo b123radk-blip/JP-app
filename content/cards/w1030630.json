@@ -8,14 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "motion": "drift:up",
-    "emblem": "arrow:up",
-    "scene": ["room"],
-    "backdrop": "sky:indoor"
-  },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-lift-doors"}},
   "sentences": [
     {
       "segments": [ { "text": "エレベーターはどこですか。" } ],

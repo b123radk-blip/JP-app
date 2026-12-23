@@ -8,13 +8,7 @@
   "pos": ["adj-i"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "motion": { "type": "stretch", "axis": "x", "to": 0.7 },
-    "scene": ["room"],
-    "backdrop": "sky:indoor"
-  },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-narrow-room"}},
   "sentences": [
     {
       "segments": [ { "text": "この" }, { "text": "部屋", "reading": "へや" }, { "text": "は" }, { "text": "私", "reading": "わたし" }, { "text": "たちにとって" }, { "text": "狭", "reading": "せま" }, { "text": "すぎる。" } ],

@@ -8,7 +8,7 @@
   "pos": ["adj-i"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "particles": ["wind", "leaves"], "backdrop": "sky:morning" },
+  "effect": {"material":"ivory","reveal":"draw","particles":["wind"],"backdrop":"sky:deep","vignette":{"type":"q-windchime-shade"}},
   "sentences": [
     {
       "segments": [ { "text": "日増", "reading": "ひま" }, { "text": "しに" }, { "text": "涼", "reading": "すず" }, { "text": "しくなっていく。" } ],

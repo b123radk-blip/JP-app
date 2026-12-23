@@ -8,12 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "emblem": { "type": "shirt", "color": "#c03030" },
-    "backdrop": "sky:indoor"
-  },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":{"type":"sky","preset":"night","moon":false,"stars":false},"vignette":{"type":"q-necktie-knot"}},
   "sentences": [
     {
       "segments": [ { "text": "ネクタイがほどけてるよ。" } ],

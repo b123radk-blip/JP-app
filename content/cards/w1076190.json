@@ -8,13 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "emblem": { "type": "car", "color": "#ffd030" },
-    "scene": ["road"],
-    "backdrop": "sky:night"
-  },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:dusk","vignette":{"type":"q-taxi-door"}},
   "sentences": [
     {
       "segments": [ { "text": "タクシーで" }, { "text": "行", "reading": "い" }, { "text": "きませんか。" } ],

@@ -125,3 +125,16 @@ Token counts are the ones the agents report at the end; the re-reading of a grow
 - **Grouping does**: about 39,000 a card. Reusing another word's parts from a new builder (まだ) saves nothing: the saving is one builder reading and learning once.
 - Tested on one closely related group only. Unrelated words in one builder: not tried yet.
 - Fixed on the way: a sleeve that pointed its open end at the viewer, and one that jumped 17 degrees after a `put` (now measured from the wrist, with a test).
+
+## Batch 6 (2026-12-23): 砂糖 村 また | 狭い エレベーター 野菜 | タクシー 涼しい レコード ネクタイ: unrelated words in one builder
+Two builders made three unrelated words each, four words were built alone; same length of directions, same effort. Tokens as the agents report them.
+
+| | Tokens a card | Minutes a card | Blind judge: clarity / craft |
+|---|---|---|---|
+| Three in one (154,000 and 135,000) | 48,000 | 4.7 | 7.8 / 7.0 |
+| Alone (105,000 74,000 74,000 91,000) | 86,000 | 7.2 | 8.5 / 6.8 |
+
+- **Grouping unrelated words works**: 44% fewer tokens a card. The judge's three best were all from the groups (村 エレベーター 野菜), one of them a third card. The lower clarity is また alone (4): its idea, not its making; without it the groups have 8.6.
+- One judge, one look at six stills each: good enough to go on, not a measurement to the decimal.
+- So: groups of three from now on, one card finished and committed before the next, an abstract word with an idea that shows its meaning in a still.
+- Touched up afterwards: the street of タクシー leaned to the viewer (the eye is level with the ground), wallpaper below the floor in 狭い, a kinked handle and spoon in 砂糖 (`G.tube` is nearly straight between its points), old autumn leaves in 涼しい, a grey shirt in ネクタイ. The builder page has these now.
