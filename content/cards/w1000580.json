@@ -8,7 +8,7 @@
   "pos": ["pn"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "box", "motion": "drift:away", "backdrop": "sky:dusk" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":{"type":"sky","preset":"dusk","moon":false},"vignette":{"type":"q-far-pear"}},
   "sentences": [
     {
       "segments": [ { "text": "あれを" }, { "text": "見", "reading": "み" }, { "text": "せてください。" } ],

@@ -141,4 +141,8 @@ export const QW = {
   'q-ouch-toe': VM(14, '痛い painful (w1432680): a moonlit bedroom. A sleepy man in pyjamas walks barefoot along a heavy wooden bed and catches his little toe on the bed leg (1.7 s): he stops, one beat of nothing, then it arrives (2.35): eyes squeezed, teeth gritted, shoulders up, he h', []),
   'q-this-pear': VM(21, 'これ this one (w1628530): a still life. A long dark table runs away with three identical pears, one near, two far back, dim and hazy.', ['hand']),
   'q-danger-road': VM(26, '危ない dangerous (w1218380): a mountain road at night that simply ends over a gorge. A barrier’s red lamp breathes on the broken edge (once a second), the rail hangs torn into the depth, stones come loose and fall.', []),
+  'q-that-pear': VM(16, 'それ that, by you (w1006970): a still life. Across the table the listener’s left hand lies beside a pear.', ['hand']),
+  'q-far-pear': VM(19, 'あれ that over there (w1000580): a still life. A long table runs back to an arched window niche in the dusk; on its sill, far off and small, one pear.', ['hand']),
+  'q-which-pear': VM(21, 'どれ which one (w1009290): a still life. Three equal pears side by side in one even light.', ['hand']),
+  'q-still-sand': VM(26, 'まだ still / not yet (w1527110): the partner of もう. One big hourglass on a dark desk, its pale gold sand still running; two small ones behind ran through long ago.', ['hand']),
 };

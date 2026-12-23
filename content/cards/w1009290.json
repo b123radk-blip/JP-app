@@ -8,7 +8,7 @@
   "pos": ["pn"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "box", "motion": "tilt", "backdrop": "sky:twilight" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":{"type":"sky","preset":"deep","moon":false},"vignette":{"type":"q-which-pear"}},
   "sentences": [
     {
       "segments": [ { "text": "どれが" }, { "text": "私", "reading": "わたし" }, { "text": "たちの" }, { "text": "車", "reading": "くるま" }, { "text": "ですか。" } ],

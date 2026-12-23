@@ -108,3 +108,20 @@ The dearest was 封筒 (two hands, a flap and a letter that must stay inside: 11
 - A glow's colour speaks: red means warning or pain, gold means good.
 - [characters] men: give an adult an adult's hair, a mustache or glasses, plain clothes; the toy with short black hair and dots reads as a child.
 - `scene-check` counts meshes now and stops at 45 (ギター had 88, 17 after joining parts of one material).
+
+## Tool and grouping test (2026-12-23): same effort, same directions, new tools
+Token counts are the ones the agents report at the end; the re-reading of a growing conversation inside a run is not in them.
+
+| | Before | After |
+|---|---|---|
+| 封筒 again | 111,000, 37 steps | 89,000, 19 steps |
+| コーヒー again | 90,000, 26 steps | 93,000, 21 steps |
+| 玄関 again | 96,000, 16 steps | 94,000, 17 steps |
+| まだ alone, reusing もう's hourglass | (89,000, the average of batch 5) | 92,000, 31 steps |
+| それ あれ どれ, one builder | (3 x 89,000) | 116,000 for all three, 43 steps, 12 minutes |
+
+- **Quality held**: two blind judges (order swapped) gave the new versions 86 points in all and the shipped ones 87, and split on コーヒー and 玄関. The shipped versions stay.
+- **`hand-moves.js` and `scene-kit.js` do not save tokens** worth counting (7% over the three, all of it from 封筒). Keep them for fewer faults, not for cost.
+- **Grouping does**: about 39,000 a card. Reusing another word's parts from a new builder (まだ) saves nothing: the saving is one builder reading and learning once.
+- Tested on one closely related group only. Unrelated words in one builder: not tried yet.
+- Fixed on the way: a sleeve that pointed its open end at the viewer, and one that jumped 17 degrees after a `put` (now measured from the wrist, with a test).
