@@ -153,3 +153,9 @@ The example sentence says what happens in the picture (また: 風で帽子が�
 - A group's builder corrected the directions: a car from the back left cannot turn right round the corner building. Check left and right from the driver's seat, not from the picture.
 - Touched up: road wider than its two cars (まっすぐ), a fluted cone of cheese made a loose heap (もっと: rounded top, uneven foot, no regular waves round it), ナイフ from a flat blue sky to a warm dark one and a real toasted crumb. Silver, glass and steam need a dark or warm ground.
 - Look at every new card with `study-shot.mjs` as well: the study view stands further left than scene-check.
+
+## Round 8 (2026-12-23): 24 words in eight groups (テレビ 厚い 郵便局 | 鼻 にぎやか コート | バター いつも ホテル | ポスト 細い 誕生日 | 醤油 便利 門 | かばん ちょっと レストラン | コップ 沢山 アパート | シャワー すぐに 雑誌)
+123,000-185,000 tokens a group, 1,177,000 in all, 49,000 a card, plus 26,000 for the ideas (2 a word are enough). None was rebuilt.
+- Checked group by group on one combined sheet (8 moments a scene), then all on the study card.
+- 鼻: a nose alone, all round bulges, can be taken for something rude from far off. A body part needs its neighbours: it is a piece of a marble face now (cheeks, lip and mouth in the same distance field).
+- An awning, a lamp or a sign needs its posts, or it floats.

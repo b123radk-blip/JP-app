@@ -8,13 +8,13 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "mask", "motion": "pulse", "backdrop": "sky:day" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "plain", "vignette": { "type": "q-marble-nose" } },
   "sentences": [
     {
-      "segments": [ { "text": "鼻", "reading": "はな" }, { "text": "が" }, { "text": "出", "reading": "で" }, { "text": "ているよ。かみなさい。" } ],
-      "en": "Your nose is running. Blow it.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [85518, 35123] }
+      "segments": [ { "text": "花", "reading": "はな" }, { "text": "の" }, { "text": "匂", "reading": "にお" }, { "text": "いで" }, { "text": "鼻", "reading": "はな" }, { "text": "がかゆくなりました。" } ],
+      "en": "The smell of the flower made my nose itch.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word 鼻" },

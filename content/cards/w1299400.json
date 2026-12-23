@@ -8,13 +8,13 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "book", "backdrop": "sky:day" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:day", "vignette": { "type": "q-magazine-pages" } },
   "sentences": [
     {
-      "segments": [ { "text": "その" }, { "text": "雑誌", "reading": "ざっし" }, { "text": "はどこで" }, { "text": "買", "reading": "か" }, { "text": "えますか。" } ],
-      "en": "Where can I buy that magazine?",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [210481, 47747] }
+      "segments": [ { "text": "雑誌", "reading": "ざっし" }, { "text": "のきれいな" }, { "text": "写真", "reading": "しゃしん" }, { "text": "を" }, { "text": "見", "reading": "み" }, { "text": "ています。" } ],
+      "en": "I'm looking at pretty photos in a magazine.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word 雑誌" },

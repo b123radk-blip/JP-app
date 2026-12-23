@@ -8,13 +8,18 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "bed", "backdrop": "sky:night" },
+  "effect": {
+    "material": "ivory",
+    "reveal": "draw",
+    "backdrop": { "type": "sky", "preset": "dusk", "moon": false },
+    "vignette": { "type": "q-sea-hotel" }
+  },
   "sentences": [
     {
-      "segments": [ { "text": "このホテルではだめだ。" } ],
-      "en": "This hotel will not do.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [223166, 60497] }
+      "segments": [ { "text": "海", "reading": "うみ" }, { "text": "の" }, { "text": "近", "reading": "ちか" }, { "text": "くのホテルに" }, { "text": "泊", "reading": "と" }, { "text": "まりました。" } ],
+      "en": "I stayed at a hotel near the sea.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word ホテル" },

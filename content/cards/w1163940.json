@@ -8,13 +8,13 @@
   "pos": ["adv"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "dots:1", "motion": "shrink", "backdrop": "sky:day" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:dusk", "vignette": { "type": "q-little-wine" } },
   "sentences": [
     {
-      "segments": [ { "text": "ちょっと" }, { "text": "話", "reading": "はなし" }, { "text": "があります。" } ],
-      "en": "I have something to tell you.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [202705, 17430] }
+      "segments": [ { "text": "ワインをちょっとだけ" }, { "text": "飲", "reading": "の" }, { "text": "みます。" } ],
+      "en": "I'll have just a little wine.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word ちょっと" },

@@ -8,13 +8,13 @@
   "pos": ["adv"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "bolt", "backdrop": "sky:noon" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:noon", "vignette": { "type": "q-quick-waiter" } },
   "sentences": [
     {
-      "segments": [ { "text": "はい、すぐに" }, { "text": "行", "reading": "い" }, { "text": "きます。" } ],
-      "en": "Yes, I'm coming!",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [198393, 35584] }
+      "segments": [ { "text": "注文", "reading": "ちゅうもん" }, { "text": "すると、すぐに" }, { "text": "料理", "reading": "りょうり" }, { "text": "が" }, { "text": "来", "reading": "き" }, { "text": "ました。" } ],
+      "en": "I ordered, and the food came right away.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word すぐに" },

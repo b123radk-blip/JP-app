@@ -8,13 +8,13 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "scene": ["gate"], "backdrop": "sky:morning" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:forest", "vignette": { "type": "q-temple-gate" } },
   "sentences": [
     {
-      "segments": [ { "text": "この" }, { "text": "門", "reading": "もん" }, { "text": "から" }, { "text": "庭", "reading": "にわ" }, { "text": "に" }, { "text": "入", "reading": "い" }, { "text": "れる。" } ],
-      "en": "This gate allows access to the garden.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [219323, 56640] }
+      "segments": [ { "text": "お" }, { "text": "寺", "reading": "てら" }, { "text": "の" }, { "text": "大", "reading": "おお" }, { "text": "きな" }, { "text": "門", "reading": "もん" }, { "text": "が" }, { "text": "開", "reading": "ひら" }, { "text": "きました。" } ],
+      "en": "The temple's big gate opened.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word 門" },

@@ -11,15 +11,15 @@
   "effect": {
     "material": "ivory",
     "reveal": "draw",
-    "motion": { "type": "stretch", "axis": "x", "to": 0.75 },
-    "backdrop": "sky:dawn"
+    "backdrop": { "type": "sky", "preset": "night", "moon": false },
+    "vignette": { "type": "q-thin-thread" }
   },
   "sentences": [
     {
-      "segments": [ { "text": "彼", "reading": "かれ" }, { "text": "は" }, { "text": "太", "reading": "ふと" }, { "text": "っているくせに" }, { "text": "声", "reading": "こえ" }, { "text": "は" }, { "text": "細", "reading": "ほそ" }, { "text": "い。" } ],
-      "en": "His voice is thin even though he is fat.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [102553, 301141] }
+      "segments": [ { "text": "細", "reading": "ほそ" }, { "text": "い" }, { "text": "糸", "reading": "いと" }, { "text": "を" }, { "text": "針", "reading": "はり" }, { "text": "に" }, { "text": "通", "reading": "とお" }, { "text": "します。" } ],
+      "en": "I pass a thin thread through a needle.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word 細い" },

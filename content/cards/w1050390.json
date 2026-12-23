@@ -8,18 +8,13 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "emblem": { "type": "cup", "drink": "#9fd0ff" },
-    "backdrop": "sky:day"
-  },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:day", "vignette": { "type": "q-water-glass" } },
   "sentences": [
     {
-      "segments": [ { "text": "コップは" }, { "text": "水", "reading": "みず" }, { "text": "でいっぱいだ。" } ],
-      "en": "The glass is full of water.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [224105, 61441] }
+      "segments": [ { "text": "コップに" }, { "text": "冷", "reading": "つめ" }, { "text": "たい" }, { "text": "水", "reading": "みず" }, { "text": "を" }, { "text": "入", "reading": "い" }, { "text": "れました。" } ],
+      "en": "I poured cold water into the glass.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word コップ" },
