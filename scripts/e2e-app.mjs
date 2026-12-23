@@ -30,11 +30,12 @@ async function open(query = '?debug=1&today=2026-10-06', { mockXR = false, size 
 const info = (page) => page.evaluate(() => window.__app.info());
 const shot = (page, name) => page.screenshot({ path: `${OUT}/app-${name}.png` });
 async function click(page, id) {                      // a REAL mouse click at the button's projected screen position (exercises the raycast)
-  await page.waitForFunction((i) => window.__app.ids().includes(i), id, { timeout: 8000 });
+  await page.waitForFunction((i) => window.__app.ids().includes(i), id, { timeout: 30000 });
   const p = await page.evaluate((i) => window.__app.screenPos(i), id);
+  if (!p) return click(page, id);                     // gone again: the card's times moved when its voice clips finished loading
   await page.mouse.move(p.x, p.y); await page.mouse.click(p.x, p.y); await page.waitForTimeout(250);
 }
-const waitCard = (page, id) => page.waitForFunction((cid) => window.__app.info().player?.id === cid, id, { timeout: 15000 }).catch(async (e) => {
+const waitCard = (page, id) => page.waitForFunction((cid) => window.__app.info().player?.id === cid, id, { timeout: 40000 }).catch(async (e) => {
   const i = await info(page); console.log(`waiting for card ${id} failed; state:`, JSON.stringify({ screen: i.screen, player: i.player && { id: i.player.id, active: i.player.active, revealed: i.player.revealed }, ids: i.ids }));
   await page.screenshot({ path: '/tmp/claude-0/e2e-fail.png' }); throw e;
 });
@@ -45,14 +46,15 @@ const close = (page, y) => page.evaluate((cy) => { const { kit } = window.__app.
 const deckIds = JSON.parse(readFileSync('content/decks/n5.json', 'utf8')).cards;
 const budget = (st) => st && Object.keys(EFFECTS.budget).every((k) => st[k] <= EFFECTS.budget[k]);
 // rate every card of the current session Good until the session ends; returns the card ids seen, in order
-async function rateAll(page, onCard = async () => {}) {
+async function rateAll(page, onCard = async () => {}, after = null) {          // `after`: the card just rated, which may still be on screen
   const seen = [];
   for (;;) {
-    await page.waitForFunction((prev) => { const i = window.__app.info(); return i.screen === 'done' || (i.player && i.player.id !== prev); }, seen.at(-1) ?? null, { timeout: 15000 });
+    await page.waitForFunction((prev) => { const i = window.__app.info(); return i.screen === 'done' || (i.player && i.player.id !== prev); }, seen.at(-1) ?? after, { timeout: 40000 });
     const i = await info(page);
     if (i.screen === 'done') return seen;
     seen.push(i.player.id); await onCard(i);
-    await seekEnd(page); await click(page, 'rate-good');
+    await page.waitForLoadState('networkidle', { timeout: 5000 }).catch(() => {});   // voice clips in: they set when the ratings come
+    await seekEnd(page); await seekEnd(page); await click(page, 'rate-good');
   }
 }
 
@@ -60,7 +62,8 @@ async function rateAll(page, onCard = async () => {}) {
 let page = await open();
 let st = await info(page);
 check(st.screen === 'home' && st.ids.join() === 'deck-n5', 'home shows one pressable deck tile (N4-N1 are "coming soon" and not pressable)');
-check(!(await page.locator('#buttons button').allInnerTexts()).some((b) => b.startsWith('Sound')) && !(await page.locator('#footer').innerText()).includes('Voice'), 'no voice clips yet: no Sound button and no voice credit');
+const hasVoice = Object.keys(JSON.parse(readFileSync('audio/manifest.json', 'utf8')).clips ?? {}).length > 0;
+check((await page.locator('#buttons button').allInnerTexts()).some((b) => b.startsWith('Sound')) === hasVoice && (await page.locator('#footer').innerText()).includes('Voice') === hasVoice, `Sound button and voice credit ${hasVoice ? 'are there (the voice is rendered)' : 'stay away while there are no clips'}`);
 await shot(page, '1-home');
 await click(page, 'deck-n5');
 await waitCard(page, '65e5'); st = await info(page);
@@ -83,8 +86,8 @@ const overBudget = [];
 const day1 = ['65e5', '706b', ...await rateAll(page, async (i) => {
   if (!budget(i.player.effect)) overBudget.push(i.player.id);
   if (i.player.id === '6c34') { await seekEnd(page); await shot(page, '7-water-rating'); }
-})];
-check(day1.join() === deckIds.slice(0, 10).join(), `day 1 shows the first 10 cards of the deck in order (new-card limit): ${day1.length}`);
+}, '706b')];
+check(day1.join() === deckIds.slice(0, 10).join(), `day 1 shows the first 10 cards of the deck in order (new-card limit): ${day1.length}${day1.join() === deckIds.slice(0, 10).join() ? "" : ` ${day1.join(" ")}`}`);
 check(!overBudget.length, `every effect stays within the performance budget ${overBudget.join(' ')}`);
 await page.waitForTimeout(300); await shot(page, '8-done');
 st = await info(page);
@@ -105,7 +108,7 @@ await setDay(page, 1);
 await click(page, 'deck-n5'); await waitCard(page, '65e5'); st = await info(page);
 check(st.player.active, 'day 2: after only ONE good day, 日 still shows its animation');
 const wordsSeen = [];
-const day2 = ['65e5', ...await (async () => { await seekEnd(page); await click(page, 'rate-good'); return rateAll(page, async (i) => { if (i.player.type === 'word') { wordsSeen.push(i.player.id); if (!budget(i.player.effect)) overBudget.push(i.player.id); } }); })()];
+const day2 = ['65e5', ...await (async () => { await seekEnd(page); await click(page, 'rate-good'); return rateAll(page, async (i) => { if (i.player.type === 'word') { wordsSeen.push(i.player.id); if (!budget(i.player.effect)) overBudget.push(i.player.id); } }, '65e5'); })()];
 check(day2.length === 20 && day2.slice(10).join() === deckIds.slice(10, 20).join(), `day 2: the 10 due cards, then 10 new ones in deck order (${day2.length})`);
 check(wordsSeen.length >= 3, `day 2 brings the first word cards, each drawn from its kanji (${wordsSeen.join(' ')})`);
 const deckJson = JSON.parse(readFileSync('content/decks/n5.json', 'utf8'));
@@ -179,7 +182,7 @@ for (const [id, name, test] of [[plainWord, '16-word-plain-kanji', (p) => p.glyp
 }
 
 page = await open(`?preview=1&card=6c34&t=2&recipe=${encodeURIComponent(JSON.stringify({ material: 'heat', reveal: 'ignite', particles: ['flames'], backdrop: 'halo' }))}`);
-st = await info(page);
+await page.waitForFunction(() => window.__app.info().player?.effect); st = await info(page);
 check(st.player.id === '6c34' && st.player.paused && st.player.effect.drawCalls === 2 + 1 + 1, `a URL recipe is tried on 水 (heat material: 2 draw calls for the whole kanji, + flames + halo) and t= freezes the time (${st.player.effect.drawCalls})`);
 await page.close();
 
