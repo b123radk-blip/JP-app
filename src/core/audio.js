@@ -11,6 +11,7 @@ export function createAudio({ onNote = () => {} } = {}) {
     count: () => Object.keys(clips).length,
     get credit() { return credit; },
     has: (id) => !!(id && clips[id]),
+    says: (id, text) => api.has(id) && (clips[id].text === undefined || clips[id].text === text),   // false: the sentence was changed after its clip was made
     get enabled() { return enabled; },
     setEnabled(b) { enabled = b; if (!b) api.stop(); },
     // Load a clip's metadata so its length is known; resolves with the duration in seconds (or `fallback`).

@@ -8,13 +8,18 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {"material":"ivory","reveal":"draw","backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-vegetable-crate"}},
+  "effect": {
+    "material": "ivory",
+    "reveal": "draw",
+    "backdrop": { "type": "sky", "preset": "night", "moon": false },
+    "vignette": { "type": "q-vegetable-crate" }
+  },
   "sentences": [
     {
-      "segments": [ { "text": "その" }, { "text": "店", "reading": "みせ" }, { "text": "は" }, { "text": "野菜", "reading": "やさい" }, { "text": "を" }, { "text": "売", "reading": "う" }, { "text": "っている。" } ],
-      "en": "The store deals in vegetables.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [207603, 44856] }
+      "segments": [ { "text": "木箱", "reading": "きばこ" }, { "text": "が" }, { "text": "野菜", "reading": "やさい" }, { "text": "でいっぱいになりました。" } ],
+      "en": "The crate is now full of vegetables.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word 野菜" },

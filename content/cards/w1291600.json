@@ -8,13 +8,19 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {"material":"ivory","reveal":"draw","particles":["sparks"],"backdrop":"sky:indoor","vignette":{"type":"q-sugar-tea"}},
+  "effect": {
+    "material": "ivory",
+    "reveal": "draw",
+    "particles": ["sparks"],
+    "backdrop": "sky:indoor",
+    "vignette": { "type": "q-sugar-tea" }
+  },
   "sentences": [
     {
-      "segments": [ { "text": "お" }, { "text": "砂糖", "reading": "さとう" }, { "text": "を" }, { "text": "取", "reading": "と" }, { "text": "って" }, { "text": "下", "reading": "くだ" }, { "text": "さい。" } ],
-      "en": "Pass the sugar, please.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [227138, 64487] }
+      "segments": [ { "text": "紅茶", "reading": "こうちゃ" }, { "text": "に" }, { "text": "砂糖", "reading": "さとう" }, { "text": "をもう" }, { "text": "一", "reading": "ひと" }, { "text": "つ" }, { "text": "入", "reading": "い" }, { "text": "れます。" } ],
+      "en": "I'll put one more sugar in the tea.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word 砂糖" },

@@ -8,13 +8,18 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {"material":"ivory","reveal":"draw","backdrop":{"type":"sky","preset":"night","moon":false,"stars":false},"vignette":{"type":"q-record-needle"}},
+  "effect": {
+    "material": "ivory",
+    "reveal": "draw",
+    "backdrop": { "type": "sky", "preset": "night", "moon": false, "stars": false },
+    "vignette": { "type": "q-record-needle" }
+  },
   "sentences": [
     {
-      "segments": [ { "text": "あのレコードはこの" }, { "text": "店", "reading": "みせ" }, { "text": "で" }, { "text": "買", "reading": "か" }, { "text": "ったんだ。" } ],
-      "en": "I bought that record in this store.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [231234, 68600] }
+      "segments": [ { "text": "レコードに" }, { "text": "針", "reading": "はり" }, { "text": "を" }, { "text": "落", "reading": "お" }, { "text": "とすと、" }, { "text": "音楽", "reading": "おんがく" }, { "text": "が" }, { "text": "流", "reading": "なが" }, { "text": "れました。" } ],
+      "en": "The needle hit the record and music played.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "reviewed", "rule": "word レコード" },

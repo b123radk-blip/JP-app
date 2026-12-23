@@ -8,13 +8,19 @@
   "pos": ["adj-i"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {"material":"ivory","reveal":"draw","particles":["wind"],"backdrop":"sky:deep","vignette":{"type":"q-windchime-shade"}},
+  "effect": {
+    "material": "ivory",
+    "reveal": "draw",
+    "particles": ["wind"],
+    "backdrop": "sky:deep",
+    "vignette": { "type": "q-windchime-shade" }
+  },
   "sentences": [
     {
-      "segments": [ { "text": "日増", "reading": "ひま" }, { "text": "しに" }, { "text": "涼", "reading": "すず" }, { "text": "しくなっていく。" } ],
-      "en": "It's getting cooler day by day.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [122850, 281152] }
+      "segments": [ { "text": "涼", "reading": "すず" }, { "text": "しい" }, { "text": "風", "reading": "かぜ" }, { "text": "が" }, { "text": "吹", "reading": "ふ" }, { "text": "いて、" }, { "text": "風鈴", "reading": "ふうりん" }, { "text": "が" }, { "text": "鳴", "reading": "な" }, { "text": "りました。" } ],
+      "en": "A cool breeze blew; the wind chime rang.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word 涼しい" },

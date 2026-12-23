@@ -60,7 +60,7 @@ function plainText(card, assets, size) {
 export async function createCardPlayer(app, { card, assets, active, index, total, labels, onRate, onExit }) {
   const { kit, input, audio } = app, Y = LAYOUT.y;
   const sentence = card.sentences[0];
-  const sayId = sentenceClipId(card, 0), len = await audio.duration(sayId, T.fallbackAudioLen);
+  const clipId = sentenceClipId(card, 0), sayId = audio.says(clipId, sentence.segments.map((s) => s.text).join('')) ? clipId : null, len = await audio.duration(sayId, T.fallbackAudioLen);
   const group = new THREE.Group(), texts = [], buttons = [];
   const addText = (t, x, y) => { t.mesh.position.set(x, y, 0); group.add(t.mesh); texts.push(t); return t; };
   const addButton = (opts, x, y, parent = group) => { const b = createButton(input, opts); b.group.position.set(x, y, 0.004); parent.add(b.group); buttons.push(b); return b; };
@@ -68,12 +68,12 @@ export async function createCardPlayer(app, { card, assets, active, index, total
   addText(makeLabel(`${index + 1} / ${total}`, { size: 0.035, weight: 400, color: COLORS.textDim, glow: null }), 0, Y.top);
   addButton({ id: 'exit', label: 'Exit', width: 0.16, height: 0.065, size: 0.032, onSelect: () => { audio.stop(); onExit(); } }, -0.62, Y.top);
 
-  let effect = null, plain = null;
+  let effect = null, plain = null, small = [];
   if (active) {
     effect = createEffect(card.effect, { ...assets, glyphHeight: LAYOUT.glyphHeight });
     effect.setPassthrough(app.passthrough);
     effect.group.position.y = Y.kanji; group.add(effect.group);
-    addPlainFurigana(card, assets, effect, addText);
+    small = addPlainFurigana(card, assets, effect, addText);
   } else plain = addText(plainText(card, assets, Math.min(0.22, 0.62 / [...cardText(card)].length)), 0, Y.kanji);
 
   // the reading line above (a kana-only word shows it only once: the word itself)
@@ -117,7 +117,8 @@ export async function createCardPlayer(app, { card, assets, active, index, total
     effect?.step(t, dt);
     const rt = revealT === null ? -1 : t - revealT;
     const f = (at) => (rt < 0 ? 0 : smooth((rt - at) / T.fade));
-    furi.setOpacity(f(S.reading)); meaning.setOpacity(f(S.meaning)); aid.forEach((x) => x.setOpacity(f(S.meaning))); jp.setOpacity(f(S.sentence)); en.setOpacity(f(S.english));
+    furi.setOpacity(f(S.reading)); small.forEach((x) => x.setOpacity(1 - f(S.reading)));   // the full reading takes the small ones' place
+    meaning.setOpacity(f(S.meaning)); aid.forEach((x) => x.setOpacity(f(S.meaning))); jp.setOpacity(f(S.sentence)); en.setOpacity(f(S.english));
     if (rt >= 0 && !saidReading && rt >= S.reading) { saidReading = true; if (active) audio.play(readingClipId(card)); }
     if (rt >= 0 && !saidSentence && rt >= S.say) { saidSentence = true; audio.play(sayId); }
     const rf = f(S.rating);

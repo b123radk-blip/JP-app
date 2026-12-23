@@ -368,5 +368,46 @@
  "6b21": {
   "text": "次の駅で降ります。",
   "en": "I get off at the next station."
+ },
+ "w1291600": {
+  "text": "紅茶に砂糖をもう一つ入れます。",
+  "en": "I'll put one more sugar in the tea."
+ },
+ "w1406820": {
+  "text": "夜になると、村の家に明かりがつきます。",
+  "en": "At night, the village houses light up."
+ },
+ "w1524930": {
+  "text": "風で帽子がまた飛んでしまいました。",
+  "en": "The wind has blown his hat off again."
+ },
+ "w1237680": {
+  "text": "部屋がだんだん狭くなってきました。",
+  "en": "The room has slowly become narrower.",
+  "surface": "狭く"
+ },
+ "w1030630": {
+  "text": "エレベーターが来て、ドアが開きました。",
+  "en": "The elevator came and its doors opened."
+ },
+ "w1537370": {
+  "text": "木箱が野菜でいっぱいになりました。",
+  "en": "The crate is now full of vegetables."
+ },
+ "w1076190": {
+  "text": "手を上げると、タクシーが止まりました。",
+  "en": "When she raised her hand, a taxi stopped."
+ },
+ "w1554370": {
+  "text": "涼しい風が吹いて、風鈴が鳴りました。",
+  "en": "A cool breeze blew; the wind chime rang."
+ },
+ "w1144940": {
+  "text": "レコードに針を落とすと、音楽が流れました。",
+  "en": "The needle hit the record and music played."
+ },
+ "w1092820": {
+  "text": "出かける前に、赤いネクタイを締めます。",
+  "en": "He puts on a red tie before going out."
  }
 }

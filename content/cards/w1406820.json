@@ -8,13 +8,13 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:dusk","vignette":{"type":"q-village-dusk"}},
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:dusk", "vignette": { "type": "q-village-dusk" } },
   "sentences": [
     {
-      "segments": [ { "text": "町", "reading": "まち" }, { "text": "は" }, { "text": "村", "reading": "むら" }, { "text": "よりも" }, { "text": "大", "reading": "おお" }, { "text": "きい。" } ],
-      "en": "Towns are larger than villages.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [126109, 277883] }
+      "segments": [ { "text": "夜", "reading": "よる" }, { "text": "になると、" }, { "text": "村", "reading": "むら" }, { "text": "の" }, { "text": "家", "reading": "いえ" }, { "text": "に" }, { "text": "明", "reading": "あ" }, { "text": "かりがつきます。" } ],
+      "en": "At night, the village houses light up.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word 村" },

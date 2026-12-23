@@ -12,7 +12,7 @@ const LOOP = 9.6, TILT = 0.58, LIT = [3.1, 4.3, 3.7, 4.6, 2.3, 2.7, 3.4, 4.0];
 
 // far ridges: flat soft-edged silhouettes that fade into the air
 function ridge(u, { y, amp, seed, day, eve }) {
-  const s = new THREE.Shape(), x0 = 0.12, x1 = 1.58; s.moveTo(x0, 0.02);
+  const s = new THREE.Shape(), x0 = 0.36, x1 = 1.58; s.moveTo(x0, 0.02);
   for (let i = 0; i <= 120; i++) { const k = i / 120, x = x0 + (x1 - x0) * k, taper = Math.min(1, k * 7, (1 - k) * 7); s.lineTo(x, 0.02 + (y + amp * (Math.sin(x * 7 + seed) * 0.7 + Math.sin(x * 17 + seed * 3) * 0.3) + (i % 2 ? 0.009 * rand(i, seed) : 0)) * Math.sqrt(taper)); }
   s.lineTo(x1, 0.02); s.closePath();
   const m = new THREE.ShaderMaterial({ uniforms: { d: U.d, a: { value: new THREE.Color(day) }, b: { value: new THREE.Color(eve) } },

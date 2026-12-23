@@ -138,3 +138,11 @@ Two builders made three unrelated words each, four words were built alone; same 
 - One judge, one look at six stills each: good enough to go on, not a measurement to the decimal.
 - So: groups of three from now on, one card finished and committed before the next, an abstract word with an idea that shows its meaning in a still.
 - Touched up afterwards: the street of タクシー leaned to the viewer (the eye is level with the ground), wallpaper below the floor in 狭い, a kinked handle and spoon in 砂糖 (`G.tube` is nearly straight between its points), old autumn leaves in 涼しい, a grey shirt in ネクタイ. The builder page has these now.
+
+## Sentences that tell the scene (owner, 2026-12-23)
+The example sentence says what happens in the picture (また: 風で帽子がまた飛んでしまいました。"The wind has blown his hat off again."). Written with the directions, for every new scene.
+- Everyday words, polite form, the card's word in it, at most 21 characters; English at most 43 characters, or it takes a second line that touches the Japanese.
+- True for the scene, and natural Japanese first: rather a plain sentence than a complete description.
+- `scripts/set-scene-sentences.mjs`, the text also in `scripts/data/manual-sentences.json`; then verify-sentences, build:font, voice:list, review:list. Both analysers must read it as written; when they are wrong (箱 at the start), another wording.
+- A changed sentence is silent until VOICEVOX has made its clip again (the app compares the texts). All stay `needsNativeReview`.
+- `node scripts/study-shot.mjs <dir> <id>:<s>` photographs the real study card.

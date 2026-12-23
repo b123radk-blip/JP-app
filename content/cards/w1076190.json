@@ -8,13 +8,13 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:dusk","vignette":{"type":"q-taxi-door"}},
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:dusk", "vignette": { "type": "q-taxi-door" } },
   "sentences": [
     {
-      "segments": [ { "text": "タクシーで" }, { "text": "行", "reading": "い" }, { "text": "きませんか。" } ],
-      "en": "Let's go by taxi, shall we?",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [236801, 40967] }
+      "segments": [ { "text": "手", "reading": "て" }, { "text": "を" }, { "text": "上", "reading": "あ" }, { "text": "げると、タクシーが" }, { "text": "止", "reading": "と" }, { "text": "まりました。" } ],
+      "en": "When she raised her hand, a taxi stopped.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word タクシー" },
