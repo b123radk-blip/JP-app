@@ -8,18 +8,13 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "emblem": { "type": "person", "color": "#e090a0" },
-    "backdrop": "sky:dusk"
-  },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:golden", "vignette": { "type": "q-aunt-tree" } },
   "sentences": [
     {
-      "segments": [ { "text": "おばさんは" }, { "text": "先生", "reading": "せんせい" }, { "text": "です。" } ],
-      "en": "My aunt is a teacher.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "written": true }
+      "segments": [ { "text": "おばさんは" }, { "text": "母", "reading": "はは" }, { "text": "の" }, { "text": "妹", "reading": "いもうと" }, { "text": "です。" } ],
+      "en": "My aunt is my mother's younger sister.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word おばさん" },

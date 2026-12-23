@@ -173,3 +173,10 @@ The example sentence says what happens in the picture (また: 風で帽子が�
 - Abstract words that worked: おととし as two hops back over three snow globes, ここ as the one lit, patted seat, いいえ as the waving palm before the heaped plate, 次 as the row that moves up.
 - A long skirt stays below the knee in a spin: the eye is at ground level and looks under a hem that rises.
 - 死ぬ: an insect at the end of summer, quiet, no comedy.
+
+## Round 11 (2026-12-23): 40 small words in eleven families
+この その あの どの | そこ あそこ どこ そば | こちら そちら あちら どちら | おじいさん おばあさん おばさん | 妹 奥さん あなた | はい ええ そう ああ | さあ じゃ では それでは | それから そうして でも しかし | どう いかが どうして なぜ | いくら いつ どなた | どんな こんな 皆さん
+126,000-166,000 tokens a group, 1,592,000 in all, 40,000 a card. Four related words in one place (one hat shop, one flat with a cat) cost no more than three unrelated ones. None was rebuilt.
+- A family shares the place and the people; only the thing that differs in meaning changes (whose hand, how far, which one is lit).
+- Builders named helper files freely (`-set`, `-props`, `-hall-parts`) and `scene-new --bring` left them behind: the whole app would not start. It now brings every new file, and `test/imports.test.mjs` fails when an import points at nothing.
+- The dictionary's first sense is not always the one the word is taught for: どうして now says "why; for what reason" (JMdict sense 2), いかが "how about; how". Look at meaning, sentence and scene together before building.

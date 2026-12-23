@@ -8,13 +8,18 @@
   "pos": ["pn"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "question", "backdrop": "sky:twilight" },
+  "effect": {
+    "material": "ivory",
+    "reveal": "draw",
+    "backdrop": { "type": "sky", "preset": "night", "moon": false },
+    "vignette": { "type": "q-who-is-it" }
+  },
   "sentences": [
     {
-      "segments": [ { "text": "あの" }, { "text": "方", "reading": "かた" }, { "text": "はどなたですか。" } ],
-      "en": "Who is that person?",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "written": true }
+      "segments": [ { "text": "すみません、どなたですか。" } ],
+      "en": "Excuse me, who is it?",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word どなた" },

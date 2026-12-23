@@ -8,13 +8,13 @@
   "pos": ["adv"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "question", "backdrop": "sky:dusk" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:noon", "vignette": { "type": "q-why-blue" } },
   "sentences": [
     {
-      "segments": [ { "text": "なぜそんな" }, { "text": "事", "reading": "こと" }, { "text": "を" }, { "text": "言", "reading": "い" }, { "text": "うの？" } ],
-      "en": "Why do you say that?",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [199240, 36442] }
+      "segments": [ { "text": "空", "reading": "そら" }, { "text": "はなぜ" }, { "text": "青", "reading": "あお" }, { "text": "いのですか。" } ],
+      "en": "Why is the sky blue?",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word なぜ" },

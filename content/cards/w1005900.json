@@ -11,16 +11,15 @@
   "effect": {
     "material": "ivory",
     "reveal": "draw",
-    "emblem": { "type": "hand", "color": "#ffd27a" },
-    "motion": "wave",
-    "backdrop": "sky:day"
+    "backdrop": { "type": "sky", "preset": "day" },
+    "vignette": { "type": "q-well-bye" }
   },
   "sentences": [
     {
-      "segments": [ { "text": "じゃ、" }, { "text": "行", "reading": "い" }, { "text": "きましょう。" } ],
-      "en": "Well then, let's go.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "written": true }
+      "segments": [ { "text": "じゃ、また" }, { "text": "明日", "reading": "あした", "dict": true }, { "text": "。" } ],
+      "en": "Well then, see you tomorrow.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word じゃ" },

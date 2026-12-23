@@ -8,13 +8,13 @@
   "pos": ["adj-pn"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "hand", "motion": "drift:right", "backdrop": "sky:day" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:dusk", "vignette": { "type": "q-hat-that" } },
   "sentences": [
     {
-      "segments": [ { "text": "私", "reading": "わたし" }, { "text": "はその" }, { "text": "家", "reading": "いえ" }, { "text": "を" }, { "text": "出", "reading": "で" }, { "text": "ました。" } ],
-      "en": "I got out of that house.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [160272, 254249] }
+      "segments": [ { "text": "その" }, { "text": "帽子", "reading": "ぼうし" }, { "text": "はいくらですか。" } ],
+      "en": "How much is that hat?",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word その" },

@@ -8,13 +8,18 @@
   "pos": ["pn"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "pin", "motion": "drift:away", "backdrop": "sky:dusk" },
+  "effect": {
+    "material": "ivory",
+    "reveal": "draw",
+    "backdrop": { "type": "sky", "preset": "night", "moon": false },
+    "vignette": { "type": "q-cat-far" }
+  },
   "sentences": [
     {
-      "segments": [ { "text": "あそこのカウンターです。" } ],
-      "en": "It's at that counter.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [234396, 71772] }
+      "segments": [ { "text": "あそこに" }, { "text": "猫", "reading": "ねこ" }, { "text": "がいます。" } ],
+      "en": "There's a cat over there.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word あそこ" },

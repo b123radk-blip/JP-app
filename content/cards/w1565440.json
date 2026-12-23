@@ -8,13 +8,13 @@
   "pos": ["int"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "exclaim", "backdrop": "sky:day", "motion": "float" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:indoor", "vignette": { "type": "q-ah-i-see" } },
   "sentences": [
     {
-      "segments": [ { "text": "ああ、なるほど！" } ],
-      "en": "Ah, gotcha!",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [9611877, 9611880] }
+      "segments": [ { "text": "ああ、わかりました。" } ],
+      "en": "Ah, now I see!",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word ああ" },

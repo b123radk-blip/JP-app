@@ -8,13 +8,13 @@
   "pos": ["adv"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "question", "backdrop": "sky:day" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:dusk", "vignette": { "type": "q-how-look" } },
   "sentences": [
     {
-      "segments": [ { "text": "再来週", "reading": "さらいしゅう" }, { "text": "の" }, { "text": "木曜日", "reading": "もくようび" }, { "text": "はどう？" } ],
-      "en": "How about two weeks from Thursday?",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [170804, 243676] }
+      "segments": [ { "text": "この" }, { "text": "服", "reading": "ふく" }, { "text": "はどうですか。" } ],
+      "en": "How do these clothes look?",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word どう" },

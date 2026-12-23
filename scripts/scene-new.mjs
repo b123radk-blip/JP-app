@@ -34,7 +34,7 @@ if (argv[0] === '--bring') {
   for (const dir of argv.slice(1)) {
     const it = JSON.parse(readFileSync(join(dir, '.scene.json'), 'utf8'));
     for (const { id, scene } of it.all ?? [it]) {
-    for (const f of readdirSync(join(dir, V)).filter((x) => x === `${scene}.js` || x.startsWith(`${scene}-parts`))) copyFileSync(join(dir, V, f), join(V, f));
+    for (const f of readdirSync(join(dir, V)).filter((x) => x === `${scene}.js` || x.startsWith(`${scene}-parts`) || !existsSync(join(V, x)))) copyFileSync(join(dir, V, f), join(V, f));
     copyFileSync(join(dir, `content/cards/${id}.json`), `content/cards/${id}.json`);
     register('.', scene); writeFileSync(CAT, setLine(readFileSync(CAT, 'utf8'), scene, line(readFileSync(join(dir, CAT), 'utf8'), scene)));
     console.log(`${scene}: brought back (${id})`);

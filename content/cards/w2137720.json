@@ -8,13 +8,13 @@
   "pos": ["adv"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "check", "motion": "bow", "backdrop": "sky:day" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:dawn", "vignette": { "type": "q-do-it-so" } },
   "sentences": [
     {
-      "segments": [ { "text": "私", "reading": "わたし" }, { "text": "もそう" }, { "text": "思", "reading": "おも" }, { "text": "います。" } ],
-      "en": "I think so too.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "written": true }
+      "segments": [ { "text": "私", "reading": "わたし" }, { "text": "もそうします。" } ],
+      "en": "I'll do it that way, too.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word そう" },

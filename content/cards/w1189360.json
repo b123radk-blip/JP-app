@@ -8,13 +8,13 @@
   "pos": ["pn"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "signpost", "motion": "tilt", "backdrop": "sky:twilight" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:dawn", "vignette": { "type": "q-way-which" } },
   "sentences": [
     {
-      "segments": [ { "text": "私", "reading": "わたし" }, { "text": "はどちらも" }, { "text": "好", "reading": "す" }, { "text": "きです。" } ],
-      "en": "I like both.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [159295, 255228] }
+      "segments": [ { "text": "海", "reading": "うみ" }, { "text": "はどちらですか。" } ],
+      "en": "Which way is the sea?",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word どちら" },

@@ -8,13 +8,13 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "ring", "backdrop": "sky:dawn", "particles": ["hearts"] },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:day", "vignette": { "type": "q-his-wife" } },
   "sentences": [
     {
-      "segments": [ { "text": "いい" }, { "text": "奥", "reading": "おく" }, { "text": "さんになるよ。" } ],
-      "en": "You will make a good wife.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [229377, 66734] }
+      "segments": [ { "text": "彼", "reading": "かれ" }, { "text": "の" }, { "text": "奥", "reading": "おく" }, { "text": "さんは" }, { "text": "医者", "reading": "いしゃ" }, { "text": "です。" } ],
+      "en": "His wife is a doctor.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word 奥さん" },

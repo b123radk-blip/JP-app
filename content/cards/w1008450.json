@@ -8,13 +8,18 @@
   "pos": ["conj"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "hand", "backdrop": "sky:dusk" },
+  "effect": {
+    "material": "ivory",
+    "reveal": "draw",
+    "backdrop": { "type": "sky", "preset": "night", "moon": false, "stars": false },
+    "vignette": { "type": "q-lets-begin" }
+  },
   "sentences": [
     {
-      "segments": [ { "text": "では" }, { "text": "今晩", "reading": "こんばん" }, { "text": "またね、さようなら。" } ],
-      "en": "See you tonight, then. Cheers!",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [202137, 39349] }
+      "segments": [ { "text": "では、" }, { "text": "始", "reading": "はじ" }, { "text": "めましょう。" } ],
+      "en": "Well then, let's begin.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word では" },

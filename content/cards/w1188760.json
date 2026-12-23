@@ -8,13 +8,13 @@
   "pos": ["pn"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "clock", "motion": "tilt", "backdrop": "sky:twilight" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:twilight", "vignette": { "type": "q-when-train" } },
   "sentences": [
     {
-      "segments": [ { "text": "問題", "reading": "もんだい" }, { "text": "はいつ" }, { "text": "始", "reading": "はじ" }, { "text": "めるかだ。" } ],
-      "en": "The question is when to start.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [79849, 323868] }
+      "segments": [ { "text": "電車", "reading": "でんしゃ" }, { "text": "はいつ" }, { "text": "来", "reading": "き" }, { "text": "ますか。" } ],
+      "en": "When will the train come?",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word いつ" },
