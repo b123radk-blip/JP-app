@@ -1,5 +1,5 @@
 // The realistic hands for review (pieces/real-hand.js). page 1: poses, palm and back; 2: holds (a coin, bars of three sizes,
-// a rope of cloth); 3: resting on a table, pointing down, from the side; 4: chopsticks. `turn` turns them all (degrees).
+// a rope of cloth); 3: resting on a table, pointing down, from the side; 4: chopsticks; 5: writing. `turn` turns them all (degrees).
 import * as THREE from 'three';
 import { realHand } from '../pieces/real-hand.js';
 import { places } from './helpers.js';
@@ -21,6 +21,14 @@ function make(ctx, spec, stage) {
       h.pose(h.sticks(gap * h.K)).placeSticks({ along: [-0.85 * w, -0.45, 0.25], up: [0, 1, 0.2], elbow: [0.8 * u * w, -0.1 * u, 0.1 * u] });
       for (const i of [0, 1]) { const { from, to } = h.stick(i), m = thing(g, new THREE.CylinderGeometry(0.0025 * u, 0.0055 * u, from.distanceTo(to), 20), 0x7a1f1a, from.clone().lerp(to, 0.5)); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), to.clone().sub(from).normalize()); }
     });
+  } else if (page === 5) {                                        // a pen in the writing grip, right and left
+    thing(group, new THREE.BoxGeometry(1.5 * u, 0.02 * u, 0.7 * u), 0xf4efe2, L(0.75, 0.29, 0)).rotation.y = turn;
+    for (const [side, x] of [['R', 0.35], ['L', 1.1]]) {
+      const g = new THREE.Group(), w = side === 'L' ? -1 : 1; g.position.copy(L(x, 0.3, 0)); g.rotation.y = turn; group.add(g); const h = realHand(u, { side, size: 0.4, arm: 0.4 }); g.add(h.group);
+      h.pose(h.pen()).placePen({ fingers: [-0.75 * w, 0, -0.65], elbow: [0.75 * u * w, 0.12 * u, 0.6 * u] });
+      const { from, to } = h.penLine(), m = thing(g, new THREE.CylinderGeometry(0.0096 * u, 0.0096 * u, from.distanceTo(to) * 0.9, 24), 0x1f3a6a, from.clone().lerp(to, 0.45)), q = to.clone().sub(from).normalize(); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), q);
+      thing(g, new THREE.CylinderGeometry(0.0015 * u, 0.0096 * u, from.distanceTo(to) * 0.1, 24), 0xd8b050, from.clone().lerp(to, 0.95)).quaternion.copy(m.quaternion);
+    }
   } else {
     thing(group, new THREE.BoxGeometry(1.5 * u, 0.04 * u, 0.7 * u), 0x6b4428, L(0.75, 0.28, 0));
     put(0.3, 0.3, { side: 'L', cuff: 0xf2f2ee, sleeve: 0x88a8cc }, 'rest', 'palm', [0.2, 0, -1], [0, -1, 0], { at: [0, 0.028 * u, 0.1 * u] });

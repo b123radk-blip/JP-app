@@ -8,7 +8,7 @@
   "pos": ["adj-i"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "gem", "particles": ["hearts"], "backdrop": "sky:dawn" },
+  "effect": { "material": "ivory", "reveal": "draw", "emblem": "gem", "backdrop": "sky:dawn" },
   "sentences": [
     {
       "segments": [ { "text": "このチョコレートはとっても" }, { "text": "甘", "reading": "あま" }, { "text": "くておいしい。" } ],

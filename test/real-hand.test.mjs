@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Vector3 } from 'three';
 import { skeleton, HAND_POSES } from '../src/effects/pieces/real-hand-pose.js';
-import { stickPose, stickLine } from '../src/effects/pieces/real-hand-sticks.js';
+import { stickPose, stickLine, PEN, penLine } from '../src/effects/pieces/real-hand-sticks.js';
 import { limitPose, limitWrist } from '../src/effects/pieces/real-hand-limits.js';
 
 const b = readFileSync('assets/models/hands/hand.glb'), n = b.readUInt32LE(12), sk = skeleton(Object.fromEntries(JSON.parse(b.subarray(20, 20 + n)).meshes[0].extras.joints));
@@ -33,4 +33,10 @@ test('realistic hand: chopsticks held the correct way', () => {
     assert.ok(far('thumb', 1) < 0.045 && far('index', 1) < 0.045, `thumb and index on the upper stick at ${gap}: ${far('thumb', 1).toFixed(3)} ${far('index', 1).toFixed(3)}`);
     assert.ok(Math.abs(stickLine(0, gap, new Vector3(), new Vector3()).to.distanceTo(stickLine(1, gap, new Vector3(), new Vector3()).to) - gap) < 1e-3);
   }
+});
+test('realistic hand: a pen in the writing grip', () => {
+  limitPose(PEN.pose.slice()).forEach((x, i) => assert.ok(Math.abs(x - PEN.pose[i]) < 1e-3, `joint ${i}`)); sk.set(PEN.pose);
+  const { from, to } = penLine(new Vector3(), new Vector3()), d = to.clone().sub(from).normalize(), up = new Vector3(...PEN.up);
+  for (const n of ['thumb', 'index']) { const w = sk.at(n).sub(from); assert.ok(Math.abs(w.addScaledVector(d, -w.dot(d)).length() - PEN.r) < 0.02, `${n} on the pen`); }
+  assert.ok(Math.abs(sk.jointAt('pinky-finger-tip').dot(up) - 0.035 - to.dot(up)) < 0.03 || to.dot(up) < sk.jointAt('pinky-finger-tip').dot(up), 'the nib reaches the paper');
 });

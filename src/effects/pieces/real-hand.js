@@ -13,11 +13,14 @@
 //   chopsticks: h.pose(h.sticks(gap)), tips `gap` apart (0 to 0.2 x size x u), then h.placeSticks({ at, along, up, elbow }):
 //     at the middle between the tips, along the way the sticks point, up the way the upper one opens; h.stick(0 | 1) ->
 //     { from, to }: the thick end and the tip of the lower / upper stick now (1.3 hands long, about 0.013 hands thick)
+//   writing: h.pose(h.pen()), then h.placePen({ at, fingers, up, elbow }): at the nib's point on the paper, up away from the
+//     paper, fingers the way the hand points along it; h.penLine() -> { from, to } the pen's end and nib (0.8 hands long,
+//     0.024 hands thick, radius). Lift the pen: move `at` along up. Works for a brush, a pencil, a scalpel or a needle too
 //   h.point(name) -> where such a point is now, to put the held thing there. h.along() -> the bar's direction in a grip.
 import * as THREE from 'three';
 import { modelScene } from '../models.js';
 import { skeleton, HAND_POSES, mixPose } from './real-hand-pose.js';
-import { STICKS, stickPose, stickLine } from './real-hand-sticks.js';
+import { STICKS, stickPose, stickLine, PEN, penLine } from './real-hand-sticks.js';
 import { limitPose, limitWrist } from './real-hand-limits.js';
 
 const SKIN = { light: 0xe8b796, warm: 0xd99c74, tan: 0xc08457, brown: 0x8d5a3b, deep: 0x5d3a28 };
@@ -114,6 +117,14 @@ export function realHand(u, { side = 'R', size = 0.42, skin = 'light', sleeve = 
       const turn = frame(vec(along), vec(up)).multiply(frame(d, w).transpose()), Y = V(0, 1, 0).transformDirection(turn), Z = V(0, 0, 1).transformDirection(turn);
       api.place({ by: 'wrist', fingers: Y, palm: Z }); const a = api.stick(0).to.add(api.stick(1).to).multiplyScalar(0.5);
       return api.place({ by: 'wrist', at: vec(at).clone().sub(a), fingers: Y, palm: Z, elbow });
+    },
+    pen: () => PEN.pose,
+    penLine() { const l = penLine(V(), V()); for (const p of [l.from, l.to]) { p.x *= s; p.multiplyScalar(K).applyQuaternion(group.quaternion).add(group.position); } return l; },
+    placePen({ at = [0, 0, 0], fingers = [-0.6, 0, -0.8], up = [0, 1, 0], elbow = null }) {
+      const n = V(...PEN.up), y = V(0, 1, 0), N = vec(up).clone().normalize(), F = vec(fingers).clone(); n.x *= s; y.addScaledVector(n, -y.dot(n)).normalize(); F.addScaledVector(N, -F.dot(N)).normalize();
+      const turn = new THREE.Matrix4().makeBasis(y, n, V().crossVectors(y, n)).transpose().premultiply(new THREE.Matrix4().makeBasis(F, N, V().crossVectors(F, N)));
+      const Y = V(0, 1, 0).transformDirection(turn), Z = V(0, 0, 1).transformDirection(turn); api.place({ by: 'wrist', fingers: Y, palm: Z });
+      return api.place({ by: 'wrist', at: vec(at).clone().sub(api.penLine().to), fingers: Y, palm: Z, elbow });
     },
     place({ at = [0, 0, 0], by = 'palm', fingers = [0, 1, 0], palm = [0, 0, 1], elbow = null }) {
       const y = vec(fingers).clone().normalize(), z = vec(palm).clone(); z.addScaledVector(y, -z.dot(y)).normalize(); const x = V().crossVectors(y, z);
