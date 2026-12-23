@@ -1517,7 +1517,7 @@
     {"id":"w1548220-reading","card":"w1548220","kind":"reading","text":"らいねん","reading":"ライネン","spoken":"ライネン","speed":{"normal":0.9,"slow":0.7}},
     {"id":"w1548220-s1","card":"w1548220","kind":"sentence","text":"来年は会えるでしょう。","reading":"ライネンハアエルデショウ","spoken":"ライネンワアエルデショウ","seg":[["来年","らいねん"],"は",["会","あ"],"えるでしょう。"],"en":"I will be able to see you next year.","speed":{"normal":1,"slow":0.75}},
     {"id":"w1548370-reading","card":"w1548370","kind":"reading","text":"たのむ","reading":"タノム","spoken":"タノム","speed":{"normal":0.9,"slow":0.7}},
-    {"id":"w1548370-s1","card":"w1548370","kind":"sentence","text":"あなたに頼んでもよろしいですか。","reading":"アナタニタノンデモヨロシイデスカ","spoken":"アナタニタノンデモヨロシイデスカ","seg":["あなたに",["頼","たの"],"んでもよろしいですか。"],"en":"May I request a favour of you?","speed":{"normal":1,"slow":0.75}},
+    {"id":"w1548370-s1","card":"w1548370","kind":"sentence","text":"隣の人に犬の世話を頼みました。","reading":"トナリノヒトニイヌノセワヲタノミマシタ","spoken":"トナリノヒトニイヌノセワオタノミマシタ","seg":[["隣","となり"],"の",["人","ひと"],"に",["犬","いぬ"],"の",["世話","せわ"],"を",["頼","たの"],"みました。"],"en":"I asked my neighbor to look after my dog.","speed":{"normal":1,"slow":0.75}},
     {"id":"w1549140-reading","card":"w1549140","kind":"reading","text":"たまご","reading":"タマゴ","spoken":"タマゴ","speed":{"normal":0.9,"slow":0.7}},
     {"id":"w1549140-s1","card":"w1549140","kind":"sentence","text":"卵は硬くゆでてください。","reading":"タマゴハカタクユデテクダサイ","spoken":"タマゴワカタクユデテクダサイ","seg":[["卵","たまご"],"は",["硬","かた"],"くゆでてください。"],"en":"Boil the eggs hard.","speed":{"normal":1,"slow":0.75}},
     {"id":"w1551790-reading","card":"w1551790","kind":"reading","text":"りっぱ","reading":"リッパ","spoken":"リッパ","speed":{"normal":0.9,"slow":0.7}},

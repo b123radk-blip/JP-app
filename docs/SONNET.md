@@ -187,3 +187,6 @@ The example sentence says what happens in the picture (また: 風で帽子が�
 - Meanings set to the sense the scene and sentence use (all JMdict): キロ "kilogram; kilometre", 他 "other; the rest", かかる "to take (time or money)".
 - A kana verb's sentence must contain the word as written on the card (やる, not やります): the content check wants to see it.
 - Two people on nothing look unfinished: every indoor scene gets a floor (ズボン got one afterwards).
+
+## After round 12: 頼む, and the check that found it
+The full `npm run e2e` showed that 頼む still pointed at an empty stub (a plan for the local models that was never built). It got q-please-mind-dog (106,000 tokens, built alone). `test/no-stubs.test.mjs` now fails when a deck card has no real scene. Run the e2e after every round, with nothing else running: it opens all 855 cards.
