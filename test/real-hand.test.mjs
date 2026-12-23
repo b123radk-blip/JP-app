@@ -52,3 +52,11 @@ test('hand moves: what is held goes exactly where it is put, and impossible list
   assert.throws(() => handPlay(h, { u: 1, L, rest: [1, 0, 0], moves: [{ t: 1, do: 'put', to: [0, 0, 0] }] }), /nothing is held/);
   assert.throws(() => handPlay(h, { u: 1, L, rest: [1, 0, 0], moves: [{ t: 1, do: 'tap', at: [0, 0, 0] }, { t: 1.1, do: 'tap', at: [0.5, 0, 0] }] }), /before the one before it is over/);
 });
+test('hand moves: the sleeve never jumps', async () => {
+  const { handPlay } = await import('../src/effects/pieces/hand-moves.js'), { Group, Matrix4 } = await import('three'); let elbow = null;
+  const reach = { grip: 0.4, pinch: 0.8, palm: 0.3, index: 0.95, wrist: 0 }, group = new Group();                  // a stick for a hand: its points lie along the fingers
+  const h = { group, pose: () => h, pinch: () => 'p', grip: () => 'g', point: (n) => new Vector3(0, reach[n] * 0.35, 0).applyQuaternion(group.quaternion).add(group.position),
+    place({ at, by, fingers, palm, elbow: e }) { const y = fingers.clone(), z = palm.clone(); group.quaternion.setFromRotationMatrix(new Matrix4().makeBasis(new Vector3().crossVectors(y, z), y, z)); group.position.copy(at).sub(y.multiplyScalar(reach[by] * 0.35)); if (e) elbow = e.clone().sub(group.position); return h; } };
+  const cup = new Group(), play = handPlay(h, { u: 1, L: (...p) => new Vector3(...p), rest: [1.3, 0.4, 0.3], moves: [{ t: 1, do: 'pick', what: cup, r: 0.04, elbow: [0.5, -0.1, 0.3] }, { t: 2, do: 'put', to: [0.5, 0, 0], elbow: [0.5, -0.1, 0.3] }, { t: 3.5, do: 'tap', at: [0.8, 0.3, 0], fingers: [-0.4, -0.8, -0.2] }] });
+  play(0); let last = elbow.clone(); for (let v = 0.02; v < 5; v += 0.02) { play(v); assert.ok(elbow.angleTo(last) < 0.2, `${(elbow.angleTo(last) * 57.3).toFixed(0)} degrees at ${v.toFixed(2)} s`); last = elbow.clone(); }
+});

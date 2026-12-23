@@ -11,7 +11,7 @@
 //     { t: 8.0, do: 'touch', at: [..], until: 8.6 },  { t: 8.0, do: 'point', at: [..], until: 9 },  { t: 9.2, do: 'rest', at: [..] }
 //   ] });      every frame: play(v)     (v: seconds into the loop; the hand starts and ends at `rest`)
 // Places are plan points [x, y, z]; `at` on pick / push = where on the thing it is taken (default: its origin). Any move may
-// have its own fingers, palm, lift (height of the arc, u), quick (seconds for the way there), elbow (an offset from the hand, u;
+// have its own fingers, palm, lift (height of the arc, u), quick (seconds for the way there), elbow (an offset from the wrist, u;
 // default: in line behind the fingers, dropping when that points at the viewer). Things and hand are children of the same group.
 // play.hand(t, 'pinch') -> where a point of the hand is at second t. Move times too close together are an error with a text.
 import * as THREE from 'three';
@@ -53,7 +53,7 @@ export function handPlay(h, { u, L, rest, restPose = 'relaxed', fingers = [-0.8,
   for (let i = 1; i < keys.length; i++) if (keys[i].t < keys[i - 1].t - 1e-6) throw new Error(`handPlay: the move at about ${keys[i].t.toFixed(2)} s begins before the one before it is over (${keys[i - 1].t.toFixed(2)} s): give it ${(keys[i - 1].t - keys[i].t + 0.3).toFixed(1)} s more`);
   // (an arm that would point at the viewer drops down instead: nobody should look into the end of a sleeve)
   const tail = (k) => { if (k.elbow) return V(k.elbow).multiplyScalar(u); const d = V([0, -1, 0]).applyQuaternion(k.q), over = Math.max(0, d.z - 0.3); d.y -= 0.6 * over; d.z -= 0.2 * over; return d.normalize().multiplyScalar(0.6 * u); };
-  const put = (k, at, q, by = k.by) => { if (k.r != null) h.grip(k.r * u); const f = V([0, 1, 0]).applyQuaternion(q); return h.place({ at, by, fingers: f, palm: V([0, 0, 1]).applyQuaternion(q), elbow: k.el ?? at.clone().add(tail({ q })) }); };
+  const put = (k, at, q, by = k.by) => { if (k.r != null) h.grip(k.r * u); const f = V([0, 1, 0]).applyQuaternion(q); const to = { at, by, fingers: f, palm: V([0, 0, 1]).applyQuaternion(q) }; h.place(to); return h.place({ ...to, elbow: h.point('wrist').add(k.el ?? tail({ q })) }); };   // (from the wrist, whatever point leads)
   for (const k of keys) { h.pose(k.pose); put(k, k.at, k.q); k.wrist = h.point('wrist'); k.pose ??= 'relaxed'; }
   function hand(v) {
     let i = 0; while (i < keys.length - 2 && v >= keys[i + 1].t) i++;
@@ -61,7 +61,7 @@ export function handPlay(h, { u, L, rest, restPose = 'relaxed', fingers = [-0.8,
     const gap = Math.max(1e-3, b.t - a.t), d = Math.min(gap, b.quick ?? Math.max(0.16, 0.3 + 0.7 * A.distanceTo(B) / u)), k = ease(Math.min(1, Math.max(0, (v - (b.t - d)) / d)));
     const at = A.clone().lerp(B, k); at.y += b.lift * u * Math.sin(Math.PI * k); const q = a.q.clone().slerp(b.q, k);
     h.pose(a.pose, b.pose, k);
-    const e = at.clone().add(tail(a).lerp(tail(b), k)); return put({ r: same ? b.r : null, el: e }, at, q, same ? a.by : 'wrist');
+    const e = tail(a).lerp(tail(b), k); return put({ r: same ? b.r : null, el: e }, at, q, same ? a.by : 'wrist');
   }
   // where a held thing sits in the hand, and where it is left
   const M = new THREE.Matrix4(), handM = () => { h.group.updateMatrix(); return h.group.matrix; }, homes = new Map();
