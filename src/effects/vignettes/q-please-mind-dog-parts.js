@@ -8,7 +8,7 @@ import { rand } from './timeline.js';
 const INK = 0x1d1210, PINK = 0xe8707e, WHITE = 0xffffff, BRASS = 0xe0ac3c;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const box = (w, h, d, r, x, y, z) => rbox(w, h, d, r).translate(x, y, z);
-const group = (name, ...kids) => { const g = new THREE.Group(); g.name = name; g.add(...kids); return g; };
+const group = (name, ...kids) => { const g = new THREE.Group(); g.name = name; if (kids.length) g.add(...kids); return g; };
 
 // front of the house: wall with an open doorway (x 0.9..1.36), the door swung back flat on the wall, lamp, step
 export function house(u, L) {

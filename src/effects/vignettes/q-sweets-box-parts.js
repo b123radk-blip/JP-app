@@ -8,7 +8,7 @@ import { solid, rbox } from './scene-kit.js';
 const std = (o) => new THREE.MeshStandardMaterial(o);
 const phys = (o) => new THREE.MeshPhysicalMaterial(o);
 const mesh = (g, m, name) => { const o = new THREE.Mesh(g, m); o.name = name; return o; };
-const group = (name, ...kids) => { const g = new THREE.Group(); g.name = name; g.add(...kids); return g; };
+const group = (name, ...kids) => { const g = new THREE.Group(); g.name = name; if (kids.length) g.add(...kids); return g; };
 // move every vertex: f(v) changes it in place
 const bend = (geo, f) => { const p = geo.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); f(v); p.setXYZ(i, v.x, v.y, v.z); } geo.computeVertexNormals(); return geo; };
 const sweet = (bits, name, glow = 0.16) => still(1, bits, name, { glow });

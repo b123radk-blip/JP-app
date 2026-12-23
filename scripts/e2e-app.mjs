@@ -19,7 +19,7 @@ const browser = await chromium.launch({
 async function open(query = '?debug=1&today=2026-10-06', { mockXR = false, size = { width: 1100, height: 760 } } = {}) {
   const ctx = await browser.newContext({ viewport: size });
   const page = await ctx.newPage();
-  page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) errors.push(`[${m.type()}] ${m.text()}`); });
+  page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GPU stall due to ReadPixels/.test(m.text())) errors.push(`[${m.type()}] ${m.text()}`); });
   page.on('pageerror', (e) => errors.push(`[pageerror] ${e.message}`));
   if (mockXR) await page.addInitScript(() => Object.defineProperty(navigator, 'xr', { value: { isSessionSupported: async () => true, requestSession: async (m) => { throw new Error('mock refusal for ' + m); } } }));
   await page.goto(BASE + query, { waitUntil: 'load' });

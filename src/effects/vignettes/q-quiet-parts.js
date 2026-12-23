@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { G } from '../pieces/shape-kit.js';
 import { still, ball, ring, lathe, tube, pillow } from './toy-people-kit.js';
 
-const hinge = (name, ...kids) => { const g = new THREE.Group(); g.name = name; g.add(...kids); return g; };
+const hinge = (name, ...kids) => { const g = new THREE.Group(); g.name = name; if (kids.length) g.add(...kids); return g; };
 
 // a cymbal: its hollow face looks along +z, the bell and red knob along -z
 export function cymbal(u, name) {
