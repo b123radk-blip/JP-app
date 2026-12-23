@@ -8,13 +8,13 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "bowl", "motion": "pulse", "backdrop": "sky:indoor" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:golden", "vignette": { "type": "q-hungry-belly" } },
   "sentences": [
     {
-      "segments": [ { "text": "お" }, { "text": "腹", "reading": "なか" }, { "text": "がぺこぺこです。" } ],
-      "en": "I'm starved.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [226688, 64032] }
+      "segments": [ { "text": "お" }, { "text": "腹", "reading": "なか" }, { "text": "がとてもすいています。" } ],
+      "en": "I'm very hungry.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word お腹" },

@@ -166,3 +166,10 @@ The example sentence says what happens in the picture (また: 風で帽子が�
 - What goes into a pocket, a box or a slot is cut off exactly at its opening (`clipBelow` in q-deep-pocket-parts.js), not deeper: skin showed through the cloth.
 - The thing that carries the meaning must also be lit in its key moment (横: the lying lamp was the darkest thing).
 - The sentence uses the meaning on the card: 綺麗 says "pretty", so the sentence is about the garden, not about the clean glass.
+
+## Round 10 (2026-12-23): 24 words in eight groups, eight of them small or abstract
+テーブル いいえ カップ | ニュース ここ 鶏肉 | シャツ おととし お酒 | スカート 易しい ストーブ | トイレ いくつ スポーツ | ハンカチ 次 フィルム | カレンダー たて お菓子 | お腹 死ぬ ノート
+114,000-162,000 tokens a group, 1,136,000 in all, 47,000 a card, plus 27,000 for the ideas. None was rebuilt.
+- Abstract words that worked: おととし as two hops back over three snow globes, ここ as the one lit, patted seat, いいえ as the waving palm before the heaped plate, 次 as the row that moves up.
+- A long skirt stays below the knee in a spin: the eye is at ground level and looks under a hem that rises.
+- 死ぬ: an insect at the end of summer, quiet, no comedy.

@@ -8,13 +8,18 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "camera", "backdrop": "sky:day", "motion": "tilt" },
+  "effect": {
+    "material": "ivory",
+    "reveal": "draw",
+    "backdrop": { "type": "sky", "preset": "night", "moon": false },
+    "vignette": { "type": "q-film-roll" }
+  },
   "sentences": [
     {
-      "segments": [ { "text": "フィルムがなくなった。" } ],
-      "en": "My film has run out.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [197224, 34406] }
+      "segments": [ { "text": "このフィルムで" }, { "text": "写真", "reading": "しゃしん" }, { "text": "を" }, { "text": "撮", "reading": "と" }, { "text": "りました。" } ],
+      "en": "I took photos with this film.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word フィルム" },

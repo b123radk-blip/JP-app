@@ -8,13 +8,18 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "book", "backdrop": "sky:day", "motion": "float" },
+  "effect": {
+    "material": "ivory",
+    "reveal": "draw",
+    "backdrop": "sky:golden",
+    "vignette": { "type": "q-flower-notebook" }
+  },
   "sentences": [
     {
-      "segments": [ { "text": "私", "reading": "わたし" }, { "text": "はノートがほしい。" } ],
-      "en": "I want a notebook.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [159173, 255352] }
+      "segments": [ { "text": "ノートに" }, { "text": "花", "reading": "はな" }, { "text": "の" }, { "text": "絵", "reading": "え" }, { "text": "をかきました。" } ],
+      "en": "I drew a flower in my notebook.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word ノート" },

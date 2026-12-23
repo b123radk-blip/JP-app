@@ -11,15 +11,15 @@
   "effect": {
     "material": "ivory",
     "reveal": "draw",
-    "motion": { "type": "stretch", "axis": "y", "to": 1.3 },
-    "backdrop": "sky:day"
+    "backdrop": "sky:indoor",
+    "vignette": { "type": "q-cut-lengthwise" }
   },
   "sentences": [
     {
-      "segments": [ { "text": "たてに" }, { "text": "線", "reading": "せん" }, { "text": "を" }, { "text": "書", "reading": "か" }, { "text": "いてください。" } ],
-      "en": "Please draw a vertical line.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "written": true }
+      "segments": [ { "text": "きゅうりをたてに" }, { "text": "切", "reading": "き" }, { "text": "りました。" } ],
+      "en": "I cut the cucumber lengthwise.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word たて" },

@@ -8,13 +8,13 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "shirt", "backdrop": "sky:day" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:noon", "vignette": { "type": "q-shirt-on-line" } },
   "sentences": [
     {
-      "segments": [ { "text": "白", "reading": "しろ" }, { "text": "いシャツはありますか。" } ],
-      "en": "Do you have any shirt in white?",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [121441, 282565] }
+      "segments": [ { "text": "白", "reading": "しろ" }, { "text": "いシャツを" }, { "text": "外", "reading": "そと" }, { "text": "に" }, { "text": "干", "reading": "ほ" }, { "text": "しました。" } ],
+      "en": "I hung a white shirt outside to dry.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word シャツ" },

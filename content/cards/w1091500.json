@@ -8,13 +8,18 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "globe", "backdrop": "sky:morning" },
+  "effect": {
+    "material": "ivory",
+    "reveal": "draw",
+    "backdrop": { "type": "sky", "preset": "night", "moon": false },
+    "vignette": { "type": "q-news-studio" }
+  },
   "sentences": [
     {
-      "segments": [ { "text": "このニュースは" }, { "text": "初耳", "reading": "はつみみ" }, { "text": "です。" } ],
-      "en": "This news is new to me.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [223412, 60744] }
+      "segments": [ { "text": "テレビで" }, { "text": "今日", "reading": "きょう" }, { "text": "のニュースを" }, { "text": "見", "reading": "み" }, { "text": "ました。" } ],
+      "en": "I watched today's news on TV.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word ニュース" },

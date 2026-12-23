@@ -8,13 +8,13 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "particles": ["embers"], "backdrop": "halo", "scene": ["room"] },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:lake", "vignette": { "type": "q-wood-stove" } },
   "sentences": [
     {
-      "segments": [ { "text": "ストーブで" }, { "text": "体", "reading": "からだ" }, { "text": "を" }, { "text": "温", "reading": "あたた" }, { "text": "めなさい。" } ],
-      "en": "Warm up using the stove.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [214597, 51890] }
+      "segments": [ { "text": "ストーブの" }, { "text": "前", "reading": "まえ" }, { "text": "で" }, { "text": "手", "reading": "て" }, { "text": "を" }, { "text": "温", "reading": "あたた" }, { "text": "めます。" } ],
+      "en": "I warm my hands in front of the stove.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word ストーブ" },

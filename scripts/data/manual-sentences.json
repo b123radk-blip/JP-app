@@ -152,8 +152,8 @@
   "surface": "辛く"
  },
  "w1310730": {
-  "text": "庭の古い木が死にました。",
-  "en": "The old tree in the garden died.",
+  "text": "夏の終わりに蝉が死にました。",
+  "en": "The cicada died at the end of summer.",
   "surface": "死に"
  },
  "w1421850": {
@@ -178,8 +178,8 @@
   "en": "I can see a pretty garden from the window."
  },
  "w1576060": {
-  "text": "おととしの夏は暑かったです。",
-  "en": "Summer the year before last was hot."
+  "text": "おととし、この町に来ました。",
+  "en": "I came to this town the year before last."
  },
  "w1557630": {
   "text": "外は零度です。",
@@ -290,8 +290,8 @@
   "en": "Let's make a plan for the trip."
  },
  "w1335640": {
-  "text": "たてに線を書いてください。",
-  "en": "Please draw a vertical line."
+  "text": "きゅうりをたてに切りました。",
+  "en": "I cut the cucumber lengthwise."
  },
  "w2137720": {
   "text": "私もそう思います。",
@@ -630,5 +630,89 @@
  "w1231690": {
   "text": "去年、ここに木を植えました。",
   "en": "I planted a tree here last year."
+ },
+ "w1078630": {
+  "text": "テーブルの上に料理が並んでいます。",
+  "en": "Dishes are set out on the table."
+ },
+ "w1091500": {
+  "text": "テレビで今日のニュースを見ました。",
+  "en": "I watched today's news on TV."
+ },
+ "w1061520": {
+  "text": "白いシャツを外に干しました。",
+  "en": "I hung a white shirt outside to dry."
+ },
+ "w1067470": {
+  "text": "彼女は長いスカートをはいています。",
+  "en": "She is wearing a long skirt."
+ },
+ "w1084810": {
+  "text": "このトイレはとてもきれいです。",
+  "en": "This toilet is very clean."
+ },
+ "w1096420": {
+  "text": "ハンカチで手を拭きました。",
+  "en": "I dried my hands with a handkerchief."
+ },
+ "w1070790": {
+  "text": "ストーブの前で手を温めます。",
+  "en": "I warm my hands in front of the stove."
+ },
+ "w1037670": {
+  "text": "カップに熱い紅茶を入れます。",
+  "en": "I pour hot tea into the cup."
+ },
+ "w1109380": {
+  "text": "このフィルムで写真を撮りました。",
+  "en": "I took photos with this film."
+ },
+ "w1039220": {
+  "text": "カレンダーを一枚めくりました。",
+  "en": "I turned a page of the calendar."
+ },
+ "w1002610": {
+  "text": "お腹がとてもすいています。",
+  "en": "I'm very hungry."
+ },
+ "w1253020": {
+  "text": "鶏肉を炭で焼いています。",
+  "en": "I'm grilling chicken over charcoal."
+ },
+ "w1001710": {
+  "text": "きれいなお菓子をたくさんもらいました。",
+  "en": "I got lots of pretty sweets."
+ },
+ "w1329015": {
+  "text": "友達とお酒を飲みました。",
+  "en": "I drank sake with a friend."
+ },
+ "w1073210": {
+  "text": "週末は公園でスポーツをします。",
+  "en": "I play sports in the park on weekends."
+ },
+ "w1093450": {
+  "text": "ノートに花の絵をかきました。",
+  "en": "I drew a flower in my notebook."
+ },
+ "w1288810": {
+  "text": "どうぞ、ここに座ってください。",
+  "en": "Please, sit here."
+ },
+ "w1219960": {
+  "text": "みかんはいくつありますか。",
+  "en": "How many oranges are there?"
+ },
+ "w1583250": {
+  "text": "いいえ、もうお腹がいっぱいです。",
+  "en": "No, thank you. I'm already full."
+ },
+ "w1157000": {
+  "text": "この問題はとても易しいです。",
+  "en": "This problem is very easy."
+ },
+ "w1316380": {
+  "text": "次の人、どうぞ。",
+  "en": "Next person, please."
  }
 }

@@ -8,13 +8,13 @@
   "pos": ["adj-i"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "check", "motion": "bounce", "backdrop": "sky:noon" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:indoor", "vignette": { "type": "q-two-puzzles" } },
   "sentences": [
     {
-      "segments": [ { "text": "この" }, { "text": "本", "reading": "ほん" }, { "text": "は" }, { "text": "私", "reading": "わたし" }, { "text": "が" }, { "text": "読", "reading": "よ" }, { "text": "めるほど" }, { "text": "易", "reading": "やさ" }, { "text": "しい。" } ],
-      "en": "This book is easy enough for me to read.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [219623, 56944] }
+      "segments": [ { "text": "この" }, { "text": "問題", "reading": "もんだい" }, { "text": "はとても" }, { "text": "易", "reading": "やさ" }, { "text": "しいです。" } ],
+      "en": "This problem is very easy.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word 易しい" },

@@ -11,16 +11,15 @@
   "effect": {
     "material": "ivory",
     "reveal": "draw",
-    "emblem": "pin",
-    "motion": "drift:toward",
-    "backdrop": "sky:morning"
+    "backdrop": { "type": "sky", "preset": "twilight", "moon": false },
+    "vignette": { "type": "q-sit-here" }
   },
   "sentences": [
     {
-      "segments": [ { "text": "すぐにここへ" }, { "text": "来", "reading": "き" }, { "text": "なさい。" } ],
-      "en": "Come here at once.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [214956, 52251] }
+      "segments": [ { "text": "どうぞ、ここに" }, { "text": "座", "reading": "すわ" }, { "text": "ってください。" } ],
+      "en": "Please, sit here.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word ここ" },
