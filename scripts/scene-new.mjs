@@ -1,6 +1,7 @@
 // Get words ready for the scene builder (.claude/agents/scene-builder.md): each word gets its own copy of the repo with an
 // empty scene, registered and on its card, so several can be built at once without touching each other.
 //   node scripts/scene-new.mjs 傘:q-umbrella-2 [重い:q-heavy ...] [--into ../scenes]     set up (a name is optional)
+//   node scripts/scene-new.mjs それ:q-that-pear+あれ:q-far-pear                             a + : these share one folder (one builder)
 //   node scripts/scene-new.mjs --bring ../scenes/q-heavy [...]                            bring finished scenes back here
 // The copies have no CLAUDE.md: the builder's own page says all it needs, and that file alone is about 8,000 tokens.
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync, copyFileSync, symlinkSync, rmSync, appendFileSync } from 'node:fs';
@@ -31,11 +32,13 @@ function recipe(root, id, scene) {                                          // t
 
 if (argv[0] === '--bring') {
   for (const dir of argv.slice(1)) {
-    const { id, scene } = JSON.parse(readFileSync(join(dir, '.scene.json'), 'utf8'));
+    const it = JSON.parse(readFileSync(join(dir, '.scene.json'), 'utf8'));
+    for (const { id, scene } of it.all ?? [it]) {
     for (const f of readdirSync(join(dir, V)).filter((x) => x === `${scene}.js` || x.startsWith(`${scene}-parts`))) copyFileSync(join(dir, V, f), join(V, f));
     copyFileSync(join(dir, `content/cards/${id}.json`), `content/cards/${id}.json`);
     register('.', scene); writeFileSync(CAT, setLine(readFileSync(CAT, 'utf8'), scene, line(readFileSync(join(dir, CAT), 'utf8'), scene)));
     console.log(`${scene}: brought back (${id})`);
+    }
   }
   console.log('Now: npm test, look at them, commit.'); process.exit(0);
 }
@@ -44,19 +47,24 @@ const at = argv.indexOf('--into'), into = resolve(at >= 0 ? argv[at + 1] : '../s
 const cards = readdirSync('content/cards').map((f) => [f.slice(0, -5), JSON.parse(readFileSync(`content/cards/${f}`, 'utf8'))]);
 if (git('.', 'status', '--porcelain', '--', 'src', 'content', 'scripts')) say('commit your changes first: the copies are made from the last commit');
 mkdirSync(into, { recursive: true });
-for (const w of words) {
-  const [word, given] = w.split(':'), hit = cards.find(([i, c]) => i === word) ?? cards.find(([, c]) => (c.word ?? c.kanji) === word);
-  if (!hit) { console.log(`${word}: no such card`); continue; }
-  const [id, c] = hit, scene = given ?? `q-${String(c.meaning).toLowerCase().replace(/\(.*?\)/g, '').split(/[;,/]/)[0].replace(/^\s*(to|a|an|the)\s+/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`, dir = join(into, scene);
-  if (existsSync(join(V, `${scene}.js`)) && !given) { console.log(`${word}: ${scene} exists already; give another name (${word}:${scene}-2)`); continue; }
-  rmSync(dir, { recursive: true, force: true }); execFileSync('git', ['clone', '-q', '--shared', '.', dir]);
-  if (existsSync('node_modules')) symlinkSync(resolve('node_modules'), join(dir, 'node_modules'), 'junction');
-  appendFileSync(join(dir, '.git/info/exclude'), '\nnode_modules\n.scene.json\n');
-  writeFileSync(join(dir, '.scene.json'), JSON.stringify({ id, scene, word: c.word ?? c.kanji }));
-  writeFileSync(join(dir, V, `${scene}.js`), `// ${c.word ?? c.kanji} (${id}): an empty scene; the builder replaces this file.\nimport * as THREE from 'three';\nexport const SCENES = { '${scene}': () => ({ group: new THREE.Group(), step() {} }) };\n`);
-  register(dir, scene); recipe(dir, id, scene);
-  writeFileSync(join(dir, CAT), setLine(readFileSync(join(dir, CAT), 'utf8'), scene, `  '${scene}': VM(0, '(empty)', []),`));
-  for (const f of ['CLAUDE.md']) if (existsSync(join(dir, f))) { git(dir, 'update-index', '--skip-worktree', f); rmSync(join(dir, f)); }
-  git(dir, 'add', '-A'); git(dir, '-c', 'user.name=scene', '-c', 'user.email=scene@local', 'commit', '-q', '-m', `start ${scene}`);
-  console.log(`${dir}\n  word ${c.word ?? c.kanji} (${c.primaryReading}), "${c.meaning}" [${c.pos ?? 'kanji'}], card ${id}, scene ${scene}`);
+if (!existsSync('node_modules')) say('link node_modules first (the folders get the same link)');
+for (const group of words) {
+  let dir = null; const all = [];
+  for (const w of group.split('+')) {
+    const [word, given] = w.split(':'), hit = cards.find(([i, c]) => i === word) ?? cards.find(([, c]) => (c.word ?? c.kanji) === word);
+    if (!hit) { console.log(`${word}: no such card`); continue; }
+    const [id, c] = hit, scene = given ?? `q-${String(c.meaning).toLowerCase().replace(/\(.*?\)/g, '').split(/[;,/]/)[0].replace(/^\s*(to|a|an|the)\s+/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+    if (existsSync(join(V, `${scene}.js`)) && !given) { console.log(`${word}: ${scene} exists already; give another name (${word}:${scene}-2)`); continue; }
+    if (!dir) {
+      dir = join(into, scene); rmSync(dir, { recursive: true, force: true }); execFileSync('git', ['clone', '-q', '--shared', '.', dir]);
+      symlinkSync(resolve('node_modules'), join(dir, 'node_modules'), 'junction'); appendFileSync(join(dir, '.git/info/exclude'), '\nnode_modules\n.scene.json\n');
+      if (existsSync(join(dir, 'CLAUDE.md'))) { git(dir, 'update-index', '--skip-worktree', 'CLAUDE.md'); rmSync(join(dir, 'CLAUDE.md')); }
+    }
+    writeFileSync(join(dir, V, `${scene}.js`), `// ${c.word ?? c.kanji} (${id}): an empty scene; the builder replaces this file.\nimport * as THREE from 'three';\nexport const SCENES = { '${scene}': () => ({ group: new THREE.Group(), step() {} }) };\n`);
+    register(dir, scene); recipe(dir, id, scene); writeFileSync(join(dir, CAT), setLine(readFileSync(join(dir, CAT), 'utf8'), scene, `  '${scene}': VM(0, '(empty)', []),`));
+    all.push({ id, scene, word: c.word ?? c.kanji });
+    console.log(`${dir}\n  word ${c.word ?? c.kanji} (${c.primaryReading}), "${c.meaning}" [${c.pos ?? 'kanji'}], card ${id}, scene ${scene}`);
+  }
+  if (!dir) continue;
+  writeFileSync(join(dir, '.scene.json'), JSON.stringify({ ...all[0], all })); git(dir, 'add', '-A'); git(dir, '-c', 'user.name=scene', '-c', 'user.email=scene@local', 'commit', '-q', '-m', `start ${all.map((x) => x.scene).join(' ')}`);
 }

@@ -40,3 +40,15 @@ test('realistic hand: a pen in the writing grip', () => {
   for (const n of ['thumb', 'index']) { const w = sk.at(n).sub(from); assert.ok(Math.abs(w.addScaledVector(d, -w.dot(d)).length() - PEN.r) < 0.02, `${n} on the pen`); }
   assert.ok(Math.abs(sk.jointAt('pinky-finger-tip').dot(up) - 0.035 - to.dot(up)) < 0.03 || to.dot(up) < sk.jointAt('pinky-finger-tip').dot(up), 'the nib reaches the paper');
 });
+test('hand moves: what is held goes exactly where it is put, and impossible lists say so', async () => {
+  const { handPlay } = await import('../src/effects/pieces/hand-moves.js'), { Group } = await import('three'), { Matrix4 } = await import('three');
+  const group = new Group(), h = { group, pose: () => h, pinch: () => 'p', grip: () => 'g', place({ at, fingers, palm }) { const y = fingers.clone(), z = palm.clone(); group.quaternion.setFromRotationMatrix(new Matrix4().makeBasis(new Vector3().crossVectors(y, z), y, z)); group.position.copy(at); return h; }, point: () => group.position.clone() };
+  const L = (...p) => new Vector3(...p), cup = new Group(); cup.position.set(0.4, 0.3, 0.1);
+  const moves = [{ t: 1, do: 'pick', what: cup, at: [0.4, 0.36, 0.1], r: 0.04 }, { t: 2, do: 'carry', to: [0.6, 0.5, 0.1] }, { t: 2.2, do: 'tilt', angle: 0.8, until: 3.2 }, { t: 4.4, do: 'put', to: [0.8, 0.3, 0] }];
+  const play = handPlay(h, { u: 1, L, rest: [1.3, 0.4, 0.3], moves }), at = (v) => { play(v); return cup.position.clone(); };
+  for (const [v, p] of [[0, [0.4, 0.3, 0.1]], [1, [0.4, 0.3, 0.1]], [2, [0.6, 0.5, 0.1]], [4.4, [0.8, 0.3, 0]], [6, [0.8, 0.3, 0]], [0.5, [0.4, 0.3, 0.1]]]) assert.ok(at(v).distanceTo(new Vector3(...p)) < 1e-5, `at ${v} s: ${at(v).toArray()}`);
+  play(2.9); assert.ok(Math.abs(cup.rotation.z - 0.8) < 1e-5); play(5); assert.ok(Math.abs(cup.rotation.z) < 1e-5);
+  let last = at(0); for (let v = 0.02; v < 6; v += 0.02) { const p = at(v); assert.ok(p.distanceTo(last) < 0.05, `a jump at ${v.toFixed(2)} s`); last = p; }
+  assert.throws(() => handPlay(h, { u: 1, L, rest: [1, 0, 0], moves: [{ t: 1, do: 'put', to: [0, 0, 0] }] }), /nothing is held/);
+  assert.throws(() => handPlay(h, { u: 1, L, rest: [1, 0, 0], moves: [{ t: 1, do: 'tap', at: [0, 0, 0] }, { t: 1.1, do: 'tap', at: [0.5, 0, 0] }] }), /before the one before it is over/);
+});

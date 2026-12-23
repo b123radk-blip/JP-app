@@ -1,10 +1,12 @@
 // The realistic hands for review (pieces/real-hand.js). page 1: poses, palm and back; 2: holds (a coin, bars of three sizes,
-// a rope of cloth); 3: resting on a table, pointing down, from the side; 4: chopsticks; 5: writing. `turn` turns them all (degrees).
+// a rope of cloth); 3: resting on a table, pointing down, from the side; 4: chopsticks; 5: writing; 6: moves (hand-moves.js) and parts (scene-kit.js). `turn` turns them all (degrees).
 import * as THREE from 'three';
 import { realHand } from '../pieces/real-hand.js';
 import { places } from './helpers.js';
+import { kitLineup } from './kit-lineup.js';
 
 function make(ctx, spec, stage) {
+  if (spec.page === 6) return kitLineup(ctx, spec, stage);
   const u = stage.u, group = new THREE.Group(), { L } = places(stage, group), page = spec.page ?? 1, turn = (spec.turn ?? 0) * Math.PI / 180;
   const put = (x, y, o, pose, by, fingers, palm, more = {}) => {
     const g = new THREE.Group(); g.position.copy(L(x, y, 0)); g.rotation.y = turn; group.add(g); const h = realHand(u, { size: 0.36, arm: 0.3, ...o }); g.add(h.group); h.pose(typeof pose === 'function' ? pose(h) : pose).place({ by, fingers, palm, ...more }); return { g, h };

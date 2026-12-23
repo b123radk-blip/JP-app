@@ -1,0 +1,15 @@
+Folder: /home/claude/work/t1/q-that-pear (work only there). THREE cards built together, one scene file each, all sharing one parts file:
+- それ "that (the thing by you, the listener); it", card w1006970, scene q-that-pear
+- あれ "that (thing) over there, away from both of us", card w1000580, scene q-far-pear
+- どれ "which (one of these)?", card w1009290, scene q-which-pear
+They join これ "this (by me)", which exists: open src/effects/vignettes/q-this-pear.js and q-this-pear-parts.js (these two only) and use its pear, table and light. Put what is new in q-that-pear-parts.js. Each scene file stays short.
+
+[hands] Old still-life look as in これ: dark wood, warm side light, ripe pears. The speaker is always the same RIGHT hand with the dark-blue sleeve, coming from the lower right beside the viewer. In これ it touches and lifts the pear in front of it. The other three must be told apart from これ and from each other at one glance, by WHERE the pear is and what the hand does:
+- それ: across the table sits the listener: a second person's LEFT hand (another skin tone, light linen sleeve with a cuff, coming from the far left / back edge, arm pointing toward us) rests on the table right beside a pear, close to it, thumb almost touching. The speaker's hand comes in from our side, stops well short, and points at that pear with the index finger, a clear gap of 0.25 u or more between fingertip and pear. On the pointing the warm light comes up on the pear by the other hand. The listener's hand answers: its fingers lift, it takes the pear lightly and tilts it a little toward us (this one?), the pointing finger dips once: yes, that one. Hold: pointing hand here, lit pear in the other's hand there, the longest beat. On our side of the table lies nothing.
+- あれ: the pear is FAR from both: the table runs back to a window niche or a high shelf in the dusk far behind, and there it stands alone, small, on the sill with evening light behind it. Two hands on the near edge: the speaker's points with a stretched arm up and away into the distance, the listener's hand lies beside it on the near side too, both on this side; the light goes on far away, on the small pear, a soft rim and a long glow through the haze. Hold: two hands near and dark, the one lit pear far off, the longest beat.
+- どれ: three equal pears side by side within reach, all in the same even light, none brighter than the others. The speaker's hand, index finger out, hovers over the first, over the second, over the third, back to the second, slows, wavers between two, and stays in the air; the fingers open, palm up, resting on nothing: which one? No pear is ever touched or lit. Hold the open hand before the three equal pears, the longest beat.
+Skies: それ "day" may be too bright for this look; choose for each card a dark sky that differs a little in colour (これ has night).
+Hand size about 0.38 for the near hand, the listener's 0.34. At most about 30 draw calls a scene.
+Check every scene with its own name (scene-check takes it), each `--final`; one commit.
+Avoid: arrows, question marks, circles, faces.
+The machine is slow and shared: command timeouts of 5 minutes, nothing in the background.
