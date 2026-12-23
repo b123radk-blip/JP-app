@@ -8,7 +8,7 @@
   "pos": ["adj-i"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "motion": "shrink", "backdrop": "sky:day" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:noon","vignette":{"type":"q-low-plane"}},
   "sentences": [
     {
       "segments": [ { "text": "この" }, { "text": "机", "reading": "つくえ" }, { "text": "は" }, { "text": "私", "reading": "わたし" }, { "text": "にはちょっと" }, { "text": "低", "reading": "ひく" }, { "text": "い。" } ],

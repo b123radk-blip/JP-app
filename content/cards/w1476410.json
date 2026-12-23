@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "bowl", "backdrop": "sky:indoor" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-chopsticks-hand"}},
   "sentences": [
     {
       "segments": [ { "text": "その" }, { "text": "少年", "reading": "しょうねん" }, { "text": "は" }, { "text": "箸", "reading": "はし" }, { "text": "で" }, { "text": "食", "reading": "た" }, { "text": "べてみた。" } ],

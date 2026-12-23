@@ -5,12 +5,7 @@
   "primaryReading": "あさ",
   "readings": { "kun": ["あさ"], "on": ["チョウ"] },
   "mnemonic": "The sun rises through the grass (𠦝) while the moon (月) still hangs there: morning.",
-  "effect": {
-    "material": "gold",
-    "backdrop": "sunrise",
-    "emblem": { "type": "crescent", "at": [-0.3, 0.1] },
-    "parts": { "月": {} }
-  },
+  "effect": {"material":"gold","backdrop":{"type":"sky","preset":"night","moon":false,"stars":false},"parts":{"月":{}},"vignette":{"type":"q-morning-window"}},
   "sentences": [
     {
       "segments": [ { "text": "朝", "reading": "あさ" }, { "text": "から" }, { "text": "雨", "reading": "あめ" }, { "text": "が" }, { "text": "降", "reading": "ふ" }, { "text": "っている。" } ],

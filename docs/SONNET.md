@@ -82,3 +82,12 @@ vignette), cars driving off the land, flames cut off at the top of their sheet, 
 - Realistic hands need realistic arms: the elbow in line behind the fingers, coming in from the side.
 - `real-hand-limits.js`: published joint ranges, applied to every pose and wrist; `scene-check` names a wrist that was asked for more. (The thumb's base has no fitting published
   number: judged by eye. Fingers through a prop are not checked.)
+
+## Batch 3 (2026-12-22): 朝 一緒 秋 塩 低い 寒い 暑い 箸 暗い 封筒, looks mixed, hands where the word needs them
+69,000-111,000 tokens a word (83,000 on average, 827,000 in all) plus 27,000 for the ideas of all ten; 6-16 minutes each, three at a time. None was rebuilt.
+The dearest was 封筒 (two hands, a flap and a letter that must stay inside: 111,000); hands holding one thing cost no more than other scenes (塩 81,000, 箸 85,000).
+- A hold that has to be right (chopsticks) is worth making once as a tool: a search over the hand's joints with contacts, clearances and the joint limits
+  (`real-hand-sticks.js`), then a scene just says where the tips go.
+- Small repairs afterwards: salt grains that lay in a smile, see-through ovals for steam, grey paper, 220k triangles in the wood (what lies inside the crowns is left out now: 158k),
+  and a white-out as the loop's reset (no flashes: this is watched in a headset).
+- Link `node_modules` in the repo before `scene-new.mjs`, or the word folders have none.

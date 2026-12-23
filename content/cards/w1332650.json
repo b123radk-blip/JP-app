@@ -8,7 +8,7 @@
   "pos": ["n", "adv"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "particles": ["leaves"], "backdrop": "sky:golden" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:day","vignette":{"type":"q-autumn-hill"}},
   "sentences": [
     {
       "segments": [ { "text": "秋", "reading": "あき" }, { "text": "には" }, { "text": "木の葉", "reading": "このは" }, { "text": "が" }, { "text": "落", "reading": "お" }, { "text": "ちる。" } ],

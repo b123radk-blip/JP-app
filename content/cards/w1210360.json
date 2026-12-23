@@ -8,7 +8,7 @@
   "pos": ["adj-i"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "particles": ["snow"], "motion": "shake", "backdrop": "sky:snow" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:snow","vignette":{"type":"q-cold-busstop"}},
   "sentences": [
     {
       "segments": [ { "text": "寒", "reading": "さむ" }, { "text": "いからコートを" }, { "text": "着", "reading": "き" }, { "text": "るべきだ。" } ],

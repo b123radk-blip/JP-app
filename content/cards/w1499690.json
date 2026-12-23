@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "letter", "backdrop": "sky:indoor" },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:indoor","vignette":{"type":"q-envelope-hands"}},
   "sentences": [
     {
       "segments": [ { "text": "だれがこの" }, { "text": "封筒", "reading": "ふうとう" }, { "text": "を" }, { "text": "破", "reading": "やぶ" }, { "text": "って" }, { "text": "開", "reading": "あ" }, { "text": "けたのか。" } ],

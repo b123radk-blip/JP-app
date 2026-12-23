@@ -8,7 +8,7 @@
   "pos": ["adj-i"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "sun", "backdrop": "halo", "particles": ["motes"] },
+  "effect": {"material":"ivory","reveal":"draw","backdrop":"sky:golden","vignette":{"type":"q-hot-fan"}},
   "sentences": [
     {
       "segments": [ { "text": "この" }, { "text": "夏", "reading": "なつ" }, { "text": "最高", "reading": "さいこう" }, { "text": "の" }, { "text": "暑", "reading": "あつ" }, { "text": "さだ。" } ],
