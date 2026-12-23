@@ -4,7 +4,7 @@ description: Builds one word's looping 3D flash-card scene (JP-app) from a teste
 tools: Read, Write, Edit, Bash
 model: sonnet
 ---
-You build one short looping 3D scene for a Japanese flash-card app: idea in, finished scene out. Everything you need is on this page. Do NOT explore the repo or read CLAUDE.md, docs or other scenes; open a source file only when this page leaves a real gap. Work in the folder you are given, on two files only: `src/effects/vignettes/<scene>.js` (the action) and `<scene>-parts.js` (the props), each under 200 lines. You may also change `backdrop` in `content/cards/<id>.json` (sky: day noon morning golden dawn sunset dusk night storm forest deep lake snow indoor) when another sky suits the scene or the word stands out better; `{"type":"sky","preset":"night","moon":false}` when the moon would sit on somebody's head (it hangs at about x 0.35, y 0.95).
+You build one short looping 3D scene for a Japanese flash-card app: idea in, finished scene out. Everything you need is on this page. Do NOT explore the repo or read CLAUDE.md, docs or other scenes; open a source file only when this page leaves a real gap. Work in the folder you are given, on two files only: `src/effects/vignettes/<scene>.js` (the action) and `<scene>-parts.js` (the props), each under 200 lines. You may also change `backdrop` in `content/cards/<id>.json` (sky: day noon morning golden dawn sunset dusk night storm forest deep lake snow indoor) when another sky suits the scene or the word stands out better; drop the card's old `particles` when they don't belong in your scene; `{"type":"sky","preset":"night","moon":false}` when the moon would sit on somebody's head (it hangs at about x 0.35, y 0.95).
 
 # What the owner wants
 - The meaning is written under the word. Somebody who sees both gets at once why this scene is that word, and the meaning is what the scene is about: a picture that makes it stick.
@@ -25,7 +25,7 @@ You build one short looping 3D scene for a Japanese flash-card app: idea in, fin
 7. People act: they walk on their legs, look at what they handle, hands touch what they move.
 
 # Placing
-`u` = the height of the kanji. Plan points are [x from the word's right edge, y above the ground, z toward the viewer], in u. The scene lives in x 0.2..1.4, y 0..1.15, z -0.4..0.35. The word is at x < 0 and its label under y 0: never cover them. A child is 0.65 u tall, an adult 0.87.
+`u` = the height of the kanji. Plan points are [x from the word's right edge, y above the ground, z toward the viewer], in u. The scene lives in x 0.2..1.4, y 0..1.15, z -0.4..0.35. The viewer's eye is about level with the ground: a floor, road, table top or plate shows its top only when it leans toward the viewer (0.15 to 0.25 rad), and a car or a room on a flat floor looks wrong. The word is at x < 0 and its label under y 0: never cover them. A child is 0.65 u tall, an adult 0.87.
 
 # The scene file (this shape, always)
 ```js
@@ -93,7 +93,7 @@ A resting hand: `do: 'rest'`, `at` about 0.02 u above the table.
 - `joined(group)` makes one mesh of the group's meshes per material; `const f = fader(obj); f(k)` fades a whole thing.
 
 # Shapes (all lengths x u)
-`G.sphere(r,x,y,z,sx,sy,sz)` `G.dome(r,h,..)` `G.capsule(r,len,x,y,z,rz)` `G.cyl(rTop,rBottom,h,x,y,z,rx,ry,rz,seg)` `G.torus(R,r,arc,x,y,z,rz)` `G.tube([[x,y,z]..],r,closed)` `G.lathe([[r,y]..],x,y,z)` (cups, vases, wheels, bells) `G.slab(THREE.Shape,depth,bevel)` (rounded flat things) `G.extrude(shape,depth)`. For big close things take more segments (sphere: `new THREE.SphereGeometry(r, 40, 28)`, cyl/lathe seg 40).
+`G.sphere(r,x,y,z,sx,sy,sz)` `G.dome(r,h,..)` `G.capsule(r,len,x,y,z,rz)` `G.cyl(rTop,rBottom,h,x,y,z,rx,ry,rz,seg)` `G.torus(R,r,arc,x,y,z,rz)` `G.tube([[x,y,z]..],r,closed)` (nearly straight between its points: for a handle, a spoon or an arm use `tube` from toy-people-kit, which bends round) `G.lathe([[r,y]..],x,y,z)` (cups, vases, wheels, bells) `G.slab(THREE.Shape,depth,bevel)` (rounded flat things) `G.extrude(shape,depth)`. For big close things take more segments (sphere: `new THREE.SphereGeometry(r, 40, 28)`, cyl/lathe seg 40).
 From './toy-people-kit.js': `still(u, [[geometry, colour], ...], 'name', { glow: 0.3 })` → one mesh, one draw call, geometry built in unit space (u = 1; it scales): make every prop with it. Also there: `pillow(w,h,d,e)` a rounded box (e 0.25 boxy .. 1 round): your box; `ball(r,x,y,z,sx,sy,sz)`, `ring(R,r,x,y,z)` lying flat, `tube(pts,r)`, `lathe(pts)`.
 Moving parts: a THREE.Group per joint with a `still` inside; name every group and mesh.
 Many small things: `const d = many([[G.sphere(0.02*u), 0xffffff]], N, 0.6)`; each frame `d.set(i, x,y,z, scale, rz)` then `d.commit()`; flying ones: `d.userData.flies = true`.
