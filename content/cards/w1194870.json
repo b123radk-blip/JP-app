@@ -8,13 +8,13 @@
   "pos": ["n"],
   "kanji": ["82b1"],
   "builtFrom": [{ "k": "花", "m": "flower" }],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "flower", "scene": ["room"], "backdrop": "sky:indoor" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:indoor", "vignette": { "type": "q-vase-tulips" } },
   "sentences": [
     {
-      "segments": [ { "text": "赤", "reading": "あか" }, { "text": "いバラが" }, { "text": "花瓶", "reading": "かびん" }, { "text": "にある。" } ],
-      "en": "There is a red rose in the vase.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [142286, 272284] }
+      "segments": [ { "text": "花瓶", "reading": "かびん" }, { "text": "に" }, { "text": "赤", "reading": "あか" }, { "text": "い" }, { "text": "花", "reading": "はな" }, { "text": "を" }, { "text": "入", "reading": "い" }, { "text": "れました。" } ],
+      "en": "I put red flowers in the vase.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word 花瓶" },

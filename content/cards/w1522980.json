@@ -8,20 +8,13 @@
   "pos": ["n"],
   "kanji": ["672c"],
   "builtFrom": [{ "k": "本", "m": "book" }],
-  "effect": {
-    "material": "ivory",
-    "reveal": "draw",
-    "emblem": "book",
-    "scene": ["room"],
-    "motion": "count:3",
-    "backdrop": "sky:sunset"
-  },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:indoor", "vignette": { "type": "q-bookshelf-fly" } },
   "sentences": [
     {
-      "segments": [ { "text": "その" }, { "text": "本棚", "reading": "ほんだな" }, { "text": "は" }, { "text": "作", "reading": "つく" }, { "text": "りつけになっている。" } ],
-      "en": "The bookshelf is built in.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [206598, 43846] }
+      "segments": [ { "text": "本棚", "reading": "ほんだな" }, { "text": "に" }, { "text": "本", "reading": "ほん" }, { "text": "がきれいに" }, { "text": "並", "reading": "なら" }, { "text": "んでいます。" } ],
+      "en": "Books are neatly lined up on the bookshelf.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word 本棚" },

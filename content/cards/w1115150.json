@@ -11,16 +11,15 @@
   "effect": {
     "material": "ivory",
     "reveal": "draw",
-    "scene": ["ripples"],
-    "particles": ["bubbles"],
-    "backdrop": "sky:noon"
+    "backdrop": { "type": "sky", "preset": "night", "moon": false },
+    "vignette": { "type": "q-night-pool" }
   },
   "sentences": [
     {
-      "segments": [ { "text": "私", "reading": "わたし" }, { "text": "はプールで" }, { "text": "泳", "reading": "およ" }, { "text": "ぐのは" }, { "text": "好", "reading": "す" }, { "text": "きではない。" } ],
-      "en": "I don't like to swim in the pool.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [159022, 255503] }
+      "segments": [ { "text": "彼女", "reading": "かのじょ" }, { "text": "は" }, { "text": "夜", "reading": "よる" }, { "text": "のプールで" }, { "text": "泳", "reading": "およ" }, { "text": "いでいます。" } ],
+      "en": "She is swimming in the pool at night.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word プール" },

@@ -8,13 +8,13 @@
   "pos": ["adv"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "plus", "motion": "grow", "backdrop": "sky:day" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:indoor", "vignette": { "type": "q-more-cheese" } },
   "sentences": [
     {
-      "segments": [ { "text": "もっと" }, { "text": "上", "reading": "うえ" }, { "text": "を" }, { "text": "向", "reading": "む" }, { "text": "きなさい。" } ],
-      "en": "Look up more.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [193265, 30430] }
+      "segments": [ { "text": "チーズをもっとかけてください。" } ],
+      "en": "Please put more cheese on it.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word もっと" },

@@ -8,13 +8,18 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "particles": ["flames"], "backdrop": "sky:night" },
+  "effect": {
+    "material": "ivory",
+    "reveal": "draw",
+    "backdrop": { "type": "sky", "preset": "night", "moon": false, "stars": false },
+    "vignette": { "type": "q-match-candle" }
+  },
   "sentences": [
     {
-      "segments": [ { "text": "マッチを" }, { "text": "持", "reading": "も" }, { "text": "っていますか。" } ],
-      "en": "Have you got a match?",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [195348, 32522] }
+      "segments": [ { "text": "マッチでろうそくに" }, { "text": "火", "reading": "ひ" }, { "text": "をつけます。" } ],
+      "en": "I light a candle with a match.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word マッチ" },

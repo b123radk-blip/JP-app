@@ -8,13 +8,13 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "material": "ivory", "reveal": "draw", "emblem": "knife", "backdrop": "sky:day" },
+  "effect": { "material": "ivory", "reveal": "draw", "backdrop": "sky:indoor", "vignette": { "type": "q-butter-knife" } },
   "sentences": [
     {
-      "segments": [ { "text": "ナイフが" }, { "text": "切", "reading": "き" }, { "text": "れなくなった。" } ],
-      "en": "My knife has lost its edge.",
-      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-10-06", "needsNativeReview": true },
-      "source": { "tatoeba": [199352, 36553] }
+      "segments": [ { "text": "ナイフでパンにバターを" }, { "text": "塗", "reading": "ぬ" }, { "text": "ります。" } ],
+      "en": "I spread butter on the bread with a knife.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-23", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
     }
   ],
   "review": { "recipe": "draft", "rule": "word ナイフ" },

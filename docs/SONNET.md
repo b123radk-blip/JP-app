@@ -146,3 +146,10 @@ The example sentence says what happens in the picture (また: 風で帽子が�
 - `scripts/set-scene-sentences.mjs`, the text also in `scripts/data/manual-sentences.json`; then verify-sentences, build:font, voice:list, review:list. Both analysers must read it as written; when they are wrong (箱 at the start), another wording.
 - A changed sentence is silent until VOICEVOX has made its clip again (the app compares the texts). All stay `needsNativeReview`.
 - `node scripts/study-shot.mjs <dir> <id>:<s>` photographs the real study card.
+
+## Batch 7 (2026-12-23): マッチ 廊下 もっと | 花瓶 プール 短い | パン 本棚 まっすぐ | ナイフ 角 うるさい: all in groups, sentences first
+126,000-142,000 tokens a group (541,000 in all, 45,000 a card) plus 27,000 for the ideas; 12-22 minutes a group. None was rebuilt.
+- The sentence is written before the directions and stands in them: the scene is built to show it.
+- A group's builder corrected the directions: a car from the back left cannot turn right round the corner building. Check left and right from the driver's seat, not from the picture.
+- Touched up: road wider than its two cars (まっすぐ), a fluted cone of cheese made a loose heap (もっと: rounded top, uneven foot, no regular waves round it), ナイフ from a flat blue sky to a warm dark one and a real toasted crumb. Silver, glass and steam need a dark or warm ground.
+- Look at every new card with `study-shot.mjs` as well: the study view stands further left than scene-check.
