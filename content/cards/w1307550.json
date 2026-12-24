@@ -8,7 +8,7 @@
   "pos": ["v1", "vt"],
   "kanji": ["59cb"],
   "builtFrom": [{ "k": "始", "m": "commence" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-baton-up"}},
   "sentences": [
     {
       "segments": [ { "text": "指揮者", "reading": "しきしゃ" }, { "text": "が" }, { "text": "演奏", "reading": "えんそう" }, { "text": "を" }, { "text": "始", "reading": "はじ" }, { "text": "めました。" } ],

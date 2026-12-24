@@ -8,7 +8,7 @@
   "pos": ["n", "adj-no"],
   "kanji": ["4e21", "65b9"],
   "builtFrom": [{ "k": "両", "m": "both" }, { "k": "方", "m": "direction" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-both-ices"}},
   "sentences": [
     {
       "segments": [ { "text": "迷", "reading": "まよ" }, { "text": "いましたが、" }, { "text": "両方", "reading": "りょうほう" }, { "text": "買", "reading": "か" }, { "text": "いました。" } ],

@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-tennis-grandma"}},
   "sentences": [
     {
       "segments": [ { "text": "祖母", "reading": "そぼ" }, { "text": "はテニスがとても" }, { "text": "強", "reading": "つよ" }, { "text": "いです。" } ],

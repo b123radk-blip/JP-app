@@ -8,7 +8,7 @@
   "pos": ["v5u", "vt"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-seal-gets-fish"}},
   "sentences": [
     {
       "segments": [ { "text": "アザラシは" }, { "text": "魚", "reading": "さかな" }, { "text": "をもらうまで" }, { "text": "待", "reading": "ま" }, { "text": "ちます。" } ],

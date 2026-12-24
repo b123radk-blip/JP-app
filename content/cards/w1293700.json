@@ -8,7 +8,7 @@
   "pos": ["adv"],
   "kanji": ["6700"],
   "builtFrom": [{ "k": "最", "m": "utmost" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-smallest-doll"}},
   "sentences": [
     {
       "segments": [ { "text": "これが" }, { "text": "最", "reading": "もっと" }, { "text": "も" }, { "text": "小", "reading": "ちい" }, { "text": "さい" }, { "text": "人形", "reading": "にんぎょう" }, { "text": "です。" } ],

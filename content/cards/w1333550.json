@@ -8,7 +8,7 @@
   "pos": ["v5r", "vi"],
   "kanji": ["96c6"],
   "builtFrom": [{ "k": "集", "m": "gather" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-cat-meeting"}},
   "sentences": [
     {
       "segments": [ { "text": "夜", "reading": "よる" }, { "text": "、" }, { "text": "公園", "reading": "こうえん" }, { "text": "に" }, { "text": "猫", "reading": "ねこ" }, { "text": "が" }, { "text": "集", "reading": "あつ" }, { "text": "まります。" } ],

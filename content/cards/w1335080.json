@@ -8,7 +8,7 @@
   "pos": ["adj-na"],
   "kanji": ["5341", "5206"],
   "builtFrom": [{ "k": "十", "m": "ten" }, { "k": "分", "m": "part" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:forest","vignette":{"type":"q-plank-reaches"}},
   "sentences": [
     {
       "segments": [ { "text": "この" }, { "text": "板", "reading": "いた" }, { "text": "の" }, { "text": "長", "reading": "なが" }, { "text": "さは" }, { "text": "十分", "reading": "じゅうぶん" }, { "text": "です。" } ],

@@ -208,3 +208,19 @@ The full `npm run e2e` showed that 頼む still pointed at an empty stub (a plan
 - A smooth plain tube rising from somebody's lap can look rude: the plaster leg (入院) got a pyjama knee, a standing foot and toes.
 - Hands fade out before they leave the table, not under it (送る). A sleeve whose elbow comes straight at the viewer shows its open end (だめ): lead it out to the side, but let the wrist check have the last word.
 - One stray bright thing (a red shirt in the typhoon) takes the eye off the word: leave it out.
+
+## Round 15 (2026-12-24): 30 N4 words in ten groups, ten builders at once
+始める 急ぐ 最後 | 十分 最も 大事 | 集まる 交通 人口 | もらう 両方 おもちゃ | 高校生 通う 校長 | 背中 気持ち 安心 | 聞こえる 小鳥 発音 | 着物 見物 帰り | 下がる 向かう 別れる | テニス 引き出し ピアノ
+136,000-164,000 tokens a group, 1,516,000 in all, 51,000 a card; 20 minutes from the start to the last commit. None was rebuilt; three got a small fix from the director.
+- Meanings set to the sense the scene and sentence use: 最後 "end; last", 向かう "to go towards; to head towards".
+- Abstract words that worked: 十分 as the third plank, the first one that reaches; 最も as nesting dolls down to a grain under a lens; 発音 as two ribbons of sound that match at last; 帰り as the slow way back up a sledge hill.
+- Little figures of people never hang from hooks, not even painted wooden ones (人口): they stand on a shelf now.
+- Fur or grass scattered with 0.618 for the height AND 2.4 for the angle falls into one spiral line, because both are the golden ratio: the bear (背中) was bare below the waist. Two independent steps: 0.7549 and 0.5698.
+- `sky:morning` and `sky:golden` are brown-orange round a scene that has its own blue sky: `day` for those (通う).
+
+## To look at (Brad)
+Scenes the director was not fully happy with, one line each.
+- Round 15: 高校生 `q-riverbank-uniforms`: the faces look younger than seventeen.
+- Round 15: 交通 `q-town-transport`: busy; is each vehicle large enough in the headset?
+- Round 15: 見物 `q-open-top-bus`: 153k triangles and 42 draw calls, the heaviest of the round: watch the frame rate.
+- Round 15: 小鳥 `q-bird-on-hand`: the bird is small on purpose; is it large enough?

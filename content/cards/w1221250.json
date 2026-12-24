@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["5e30"],
   "builtFrom": [{ "k": "帰", "m": "homecoming" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:dusk","vignette":{"type":"q-sled-way-back"}},
   "sentences": [
     {
       "segments": [ { "text": "行", "reading": "い" }, { "text": "きは" }, { "text": "楽", "reading": "らく" }, { "text": "ですが、" }, { "text": "帰", "reading": "かえ" }, { "text": "りは" }, { "text": "大変", "reading": "たいへん" }, { "text": "です。" } ],

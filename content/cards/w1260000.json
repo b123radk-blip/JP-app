@@ -8,7 +8,7 @@
   "pos": ["n", "vs", "vt"],
   "kanji": ["898b", "7269"],
   "builtFrom": [{ "k": "見", "m": "see" }, { "k": "物", "m": "thing" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-open-top-bus"}},
   "sentences": [
     {
       "segments": [ { "text": "バスで" }, { "text": "町", "reading": "まち" }, { "text": "を" }, { "text": "見物", "reading": "けんぶつ" }, { "text": "しました。" } ],

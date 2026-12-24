@@ -8,7 +8,7 @@
   "pos": ["adj-na"],
   "kanji": ["5927", "4e8b"],
   "builtFrom": [{ "k": "大", "m": "large" }, { "k": "事", "m": "matter" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:storm","vignette":{"type":"q-nest-in-rain"}},
   "sentences": [
     {
       "segments": [ { "text": "大事", "reading": "だいじ" }, { "text": "な" }, { "text": "卵", "reading": "たまご" }, { "text": "を" }, { "text": "雨", "reading": "あめ" }, { "text": "から" }, { "text": "守", "reading": "まも" }, { "text": "ります。" } ],

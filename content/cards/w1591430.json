@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["6c17", "6301"],
   "builtFrom": [{ "k": "気", "m": "spirit" }, { "k": "持", "m": "hold" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:snow","vignette":{"type":"q-monkey-bath"}},
   "sentences": [
     {
       "segments": [ { "text": "雪", "reading": "ゆき" }, { "text": "の" }, { "text": "中", "reading": "なか" }, { "text": "の" }, { "text": "温泉", "reading": "おんせん" }, { "text": "は" }, { "text": "気持", "reading": "きも" }, { "text": "ちがいいです。" } ],

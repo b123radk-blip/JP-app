@@ -8,7 +8,7 @@
   "pos": ["v1", "vi"],
   "kanji": ["805e"],
   "builtFrom": [{ "k": "聞", "m": "hear" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-through-the-wall"}},
   "sentences": [
     {
       "segments": [ { "text": "隣", "reading": "となり" }, { "text": "からバイオリンが" }, { "text": "聞", "reading": "き" }, { "text": "こえます。" } ],

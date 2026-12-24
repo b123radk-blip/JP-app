@@ -8,7 +8,7 @@
   "pos": ["v5u", "vi"],
   "kanji": ["901a"],
   "builtFrom": [{ "k": "通", "m": "pass through" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-boat-to-school"}},
   "sentences": [
     {
       "segments": [ { "text": "私", "reading": "わたし" }, { "text": "は" }, { "text": "船", "reading": "ふね" }, { "text": "で" }, { "text": "学校", "reading": "がっこう" }, { "text": "に" }, { "text": "通", "reading": "かよ" }, { "text": "っています。" } ],

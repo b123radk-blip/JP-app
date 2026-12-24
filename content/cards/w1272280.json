@@ -8,7 +8,7 @@
   "pos": ["n", "vs"],
   "kanji": ["4ea4", "901a"],
   "builtFrom": [{ "k": "交", "m": "mingle" }, { "k": "通", "m": "pass through" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-town-transport"}},
   "sentences": [
     {
       "segments": [ { "text": "この" }, { "text": "町", "reading": "まち" }, { "text": "は" }, { "text": "交通", "reading": "こうつう" }, { "text": "が" }, { "text": "便利", "reading": "べんり" }, { "text": "です。" } ],

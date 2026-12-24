@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["6700", "5f8c"],
   "builtFrom": [{ "k": "最", "m": "utmost" }, { "k": "後", "m": "behind" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:snow","vignette":{"type":"q-last-penguin"}},
   "sentences": [
     {
       "segments": [ { "text": "最後", "reading": "さいご" }, { "text": "のペンギンが" }, { "text": "飛", "reading": "と" }, { "text": "び" }, { "text": "込", "reading": "こ" }, { "text": "みました。" } ],

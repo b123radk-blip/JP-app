@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["4eba", "53e3"],
   "builtFrom": [{ "k": "人", "m": "person" }, { "k": "口", "m": "mouth" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-village-plus-one"}},
   "sentences": [
     {
       "segments": [ { "text": "村", "reading": "むら" }, { "text": "の" }, { "text": "人口", "reading": "じんこう" }, { "text": "が" }, { "text": "一人", "reading": "ひとり" }, { "text": "増", "reading": "ふ" }, { "text": "えました。" } ],

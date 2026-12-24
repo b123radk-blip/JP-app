@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["5c0f", "9ce5"],
   "builtFrom": [{ "k": "小", "m": "little" }, { "k": "鳥", "m": "bird" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-bird-on-hand"}},
   "sentences": [
     {
       "segments": [ { "text": "小鳥", "reading": "ことり" }, { "text": "が" }, { "text": "手", "reading": "て" }, { "text": "に" }, { "text": "乗", "reading": "の" }, { "text": "りました。" } ],

@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["5f15", "51fa"],
   "builtFrom": [{ "k": "引", "m": "pull" }, { "k": "出", "m": "exit" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-drawer-town"}},
   "sentences": [
     {
       "segments": [ { "text": "引", "reading": "ひ" }, { "text": "き" }, { "text": "出", "reading": "だ" }, { "text": "しの" }, { "text": "中", "reading": "なか" }, { "text": "に" }, { "text": "小", "reading": "ちい" }, { "text": "さい" }, { "text": "町", "reading": "まち" }, { "text": "があります。" } ],

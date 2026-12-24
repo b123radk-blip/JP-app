@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-grand-piano"}},
   "sentences": [
     {
       "segments": [ { "text": "誰", "reading": "だれ" }, { "text": "もいない" }, { "text": "部屋", "reading": "へや" }, { "text": "でピアノが" }, { "text": "鳴", "reading": "な" }, { "text": "りました。" } ],

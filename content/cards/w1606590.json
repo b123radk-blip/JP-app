@@ -8,7 +8,7 @@
   "pos": ["v1", "vi"],
   "kanji": ["5225"],
   "builtFrom": [{ "k": "別", "m": "separate" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-night-train-goodbye"}},
   "sentences": [
     {
       "segments": [ { "text": "駅", "reading": "えき" }, { "text": "のホームで" }, { "text": "友達", "reading": "ともだち" }, { "text": "と" }, { "text": "別", "reading": "わか" }, { "text": "れました。" } ],

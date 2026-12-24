@@ -8,7 +8,7 @@
   "pos": ["n", "adj-na", "vs", "vi"],
   "kanji": ["5b89", "5fc3"],
   "builtFrom": [{ "k": "安", "m": "relax" }, { "k": "心", "m": "heart" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:snow","vignette":{"type":"q-lighthouse-relief"}},
   "sentences": [
     {
       "segments": [ { "text": "灯台", "reading": "とうだい" }, { "text": "の" }, { "text": "光", "reading": "ひかり" }, { "text": "を" }, { "text": "見", "reading": "み" }, { "text": "て" }, { "text": "安心", "reading": "あんしん" }, { "text": "しました。" } ],

@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["7740", "7269"],
   "builtFrom": [{ "k": "着", "m": "wear" }, { "k": "物", "m": "thing" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-crane-kimono"}},
   "sentences": [
     {
       "segments": [ { "text": "この" }, { "text": "着物", "reading": "きもの" }, { "text": "には" }, { "text": "鶴", "reading": "つる" }, { "text": "が" }, { "text": "飛", "reading": "と" }, { "text": "んでいます。" } ],

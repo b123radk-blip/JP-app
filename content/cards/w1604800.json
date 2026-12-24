@@ -8,7 +8,7 @@
   "pos": ["v5u", "vi"],
   "kanji": ["5411"],
   "builtFrom": [{ "k": "向", "m": "facing" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-toward-the-moon"}},
   "sentences": [
     {
       "segments": [ { "text": "ロケットは" }, { "text": "月", "reading": "つき" }, { "text": "に" }, { "text": "向", "reading": "む" }, { "text": "かっています。" } ],
