@@ -1,0 +1,22 @@
+{
+  "id": "w1193950",
+  "type": "word",
+  "word": "火事",
+  "primaryReading": "かじ",
+  "furigana": [{ "text": "火", "reading": "か" }, { "text": "事", "reading": "じ" }],
+  "meaning": "fire; conflagration",
+  "pos": ["n"],
+  "kanji": ["706b", "4e8b"],
+  "builtFrom": [{ "k": "火", "m": "fire" }, { "k": "事", "m": "matter" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "隣", "reading": "となり" }, { "text": "の" }, { "text": "家", "reading": "いえ" }, { "text": "が" }, { "text": "火事", "reading": "かじ" }, { "text": "です。" } ],
+      "en": "The house next door is on fire.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1193950, "jlpt": 4 }
+}

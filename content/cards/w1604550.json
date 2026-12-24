@@ -1,0 +1,22 @@
+{
+  "id": "w1604550",
+  "type": "word",
+  "word": "見つかる",
+  "primaryReading": "みつかる",
+  "furigana": [{ "text": "見", "reading": "み" }, { "text": "つかる" }],
+  "meaning": "to be found; to be discovered",
+  "pos": ["v5r", "vi"],
+  "kanji": ["898b"],
+  "builtFrom": [{ "k": "見", "m": "see" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "眼鏡", "reading": "めがね" }, { "text": "が" }, { "text": "見", "reading": "み" }, { "text": "つかりました。" } ],
+      "en": "The glasses have been found.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1604550, "jlpt": 4 }
+}

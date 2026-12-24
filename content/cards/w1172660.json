@@ -1,0 +1,22 @@
+{
+  "id": "w1172660",
+  "type": "word",
+  "word": "運ぶ",
+  "primaryReading": "はこぶ",
+  "furigana": [{ "text": "運", "reading": "はこ" }, { "text": "ぶ" }],
+  "meaning": "to carry; to transport",
+  "pos": ["v5b", "vt"],
+  "kanji": ["904b"],
+  "builtFrom": [{ "k": "運", "m": "carry" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "二人", "reading": "ふたり" }, { "text": "でピアノを" }, { "text": "運", "reading": "はこ" }, { "text": "びます。" } ],
+      "en": "The two of them carry a piano.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1172660, "jlpt": 4 }
+}

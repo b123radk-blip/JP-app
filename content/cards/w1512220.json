@@ -1,0 +1,22 @@
+{
+  "id": "w1512220",
+  "type": "word",
+  "word": "返事",
+  "primaryReading": "へんじ",
+  "furigana": [{ "text": "返", "reading": "へん" }, { "text": "事", "reading": "じ" }],
+  "meaning": "reply; answer",
+  "pos": ["n", "vs", "vi"],
+  "kanji": ["8fd4", "4e8b"],
+  "builtFrom": [{ "k": "返", "m": "return" }, { "k": "事", "m": "matter" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "すぐに" }, { "text": "返事", "reading": "へんじ" }, { "text": "が" }, { "text": "来", "reading": "き" }, { "text": "ました。" } ],
+      "en": "The reply came at once.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1512220, "jlpt": 4 }
+}

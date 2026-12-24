@@ -1,0 +1,22 @@
+{
+  "id": "w1402730",
+  "type": "word",
+  "word": "送る",
+  "primaryReading": "おくる",
+  "furigana": [{ "text": "送", "reading": "おく" }, { "text": "る" }],
+  "meaning": "to send; to dispatch",
+  "pos": ["v5r", "vt"],
+  "kanji": ["9001"],
+  "builtFrom": [{ "k": "送", "m": "escort" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "孫", "reading": "まご" }, { "text": "に" }, { "text": "荷物", "reading": "にもつ" }, { "text": "を" }, { "text": "送", "reading": "おく" }, { "text": "りました。" } ],
+      "en": "I sent a parcel to my grandchild.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1402730, "jlpt": 4 }
+}

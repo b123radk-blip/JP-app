@@ -1,0 +1,22 @@
+{
+  "id": "w1207270",
+  "type": "word",
+  "word": "楽しむ",
+  "primaryReading": "たのしむ",
+  "furigana": [{ "text": "楽", "reading": "たの" }, { "text": "しむ" }],
+  "meaning": "to enjoy; to take pleasure in",
+  "pos": ["v5m", "vt"],
+  "kanji": ["697d"],
+  "builtFrom": [{ "k": "楽", "m": "music" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "祖父", "reading": "そふ" }, { "text": "だけが" }, { "text": "楽", "reading": "たの" }, { "text": "しんでいます。" } ],
+      "en": "Only my grandfather is enjoying it.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1207270, "jlpt": 4 }
+}

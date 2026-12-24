@@ -1,0 +1,22 @@
+{
+  "id": "w1153930",
+  "type": "word",
+  "word": "安全",
+  "primaryReading": "あんぜん",
+  "furigana": [{ "text": "安", "reading": "あん" }, { "text": "全", "reading": "ぜん" }],
+  "meaning": "safety; security",
+  "pos": ["n", "adj-na"],
+  "kanji": ["5b89", "5168"],
+  "builtFrom": [{ "k": "安", "m": "relax" }, { "k": "全", "m": "whole" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "ロープがあるから" }, { "text": "安全", "reading": "あんぜん" }, { "text": "です。" } ],
+      "en": "It's safe because there is a rope.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1153930, "jlpt": 4 }
+}

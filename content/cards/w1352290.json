@@ -1,0 +1,22 @@
+{
+  "id": "w1352290",
+  "type": "word",
+  "word": "上がる",
+  "primaryReading": "あがる",
+  "furigana": [{ "text": "上", "reading": "あ" }, { "text": "がる" }],
+  "meaning": "to rise; to go up",
+  "pos": ["v5r", "vi"],
+  "kanji": ["4e0a"],
+  "builtFrom": [{ "k": "上", "m": "up" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "凧", "reading": "たこ" }, { "text": "が" }, { "text": "空", "reading": "そら" }, { "text": "に" }, { "text": "上", "reading": "あ" }, { "text": "がりました。" } ],
+      "en": "The kite rose into the sky.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1352290, "jlpt": 4 }
+}

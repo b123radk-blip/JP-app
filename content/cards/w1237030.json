@@ -1,0 +1,22 @@
+{
+  "id": "w1237030",
+  "type": "word",
+  "word": "教会",
+  "primaryReading": "きょうかい",
+  "furigana": [{ "text": "教", "reading": "きょう" }, { "text": "会", "reading": "かい" }],
+  "meaning": "church; congregation",
+  "pos": ["n"],
+  "kanji": ["6559", "4f1a"],
+  "builtFrom": [{ "k": "教", "m": "teach" }, { "k": "会", "m": "meeting" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "丘", "reading": "おか" }, { "text": "の" }, { "text": "上", "reading": "うえ" }, { "text": "に" }, { "text": "教会", "reading": "きょうかい" }, { "text": "があります。" } ],
+      "en": "There is a church on the hill.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1237030, "jlpt": 4 }
+}

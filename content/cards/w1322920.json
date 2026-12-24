@@ -1,0 +1,22 @@
+{
+  "id": "w1322920",
+  "type": "word",
+  "word": "社長",
+  "primaryReading": "しゃちょう",
+  "furigana": [{ "text": "社", "reading": "しゃ" }, { "text": "長", "reading": "ちょう" }],
+  "meaning": "company president; manager",
+  "pos": ["n"],
+  "kanji": ["793e", "9577"],
+  "builtFrom": [{ "k": "社", "m": "company" }, { "k": "長", "m": "long" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "うちの" }, { "text": "社長", "reading": "しゃちょう" }, { "text": "は" }, { "text": "犬", "reading": "いぬ" }, { "text": "です。" } ],
+      "en": "Our company president is a dog.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1322920, "jlpt": 4 }
+}

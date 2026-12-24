@@ -1,0 +1,22 @@
+{
+  "id": "w1333560",
+  "type": "word",
+  "word": "集める",
+  "primaryReading": "あつめる",
+  "furigana": [{ "text": "集", "reading": "あつ" }, { "text": "める" }],
+  "meaning": "to collect; to assemble",
+  "pos": ["v1", "vt"],
+  "kanji": ["96c6"],
+  "builtFrom": [{ "k": "集", "m": "gather" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "妹", "reading": "いもうと" }, { "text": "は" }, { "text": "貝", "reading": "かい" }, { "text": "を" }, { "text": "集", "reading": "あつ" }, { "text": "めています。" } ],
+      "en": "My little sister collects shells.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1333560, "jlpt": 4 }
+}

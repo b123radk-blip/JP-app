@@ -1,0 +1,22 @@
+{
+  "id": "w1172870",
+  "type": "word",
+  "word": "運転手",
+  "primaryReading": "うんてんしゅ",
+  "furigana": [{ "text": "運", "reading": "うん" }, { "text": "転", "reading": "てん" }, { "text": "手", "reading": "しゅ" }],
+  "meaning": "driver; chauffeur",
+  "pos": ["n"],
+  "kanji": ["904b", "8ee2", "624b"],
+  "builtFrom": [{ "k": "運", "m": "carry" }, { "k": "転", "m": "revolve" }, { "k": "手", "m": "hand" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "バスの" }, { "text": "運転手", "reading": "うんてんしゅ" }, { "text": "が" }, { "text": "手", "reading": "て" }, { "text": "を" }, { "text": "振", "reading": "ふ" }, { "text": "りました。" } ],
+      "en": "The bus driver waved.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1172870, "jlpt": 4 }
+}

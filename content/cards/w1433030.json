@@ -1,0 +1,22 @@
+{
+  "id": "w1433030",
+  "type": "word",
+  "word": "通る",
+  "primaryReading": "とおる",
+  "furigana": [{ "text": "通", "reading": "とお" }, { "text": "る" }],
+  "meaning": "to go by; to go past",
+  "pos": ["v5r", "vi"],
+  "kanji": ["901a"],
+  "builtFrom": [{ "k": "通", "m": "pass through" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "窓", "reading": "まど" }, { "text": "の" }, { "text": "前", "reading": "まえ" }, { "text": "をキリンが" }, { "text": "通", "reading": "とお" }, { "text": "りました。" } ],
+      "en": "A giraffe went past the window.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1433030, "jlpt": 4 }
+}

@@ -1,0 +1,26 @@
+Folder: G:/AI/JP-app/.cache/scenes/r14/q-shell-summer (work only there). 3 cards by one builder, in this order. Each gets its own look, its own two files (<scene>.js and <scene>-parts.js) and the full care of a card built alone.
+- 思い出す "to recall; to remember", card w1309260, scene q-shell-summer
+- 考える "to think (about, of)", card w1281020, scene q-chess-pigeon
+- 決める "to decide; to choose", card w1254180, scene q-rock-paper
+
+Finish one card completely (write, check, fix, `--final`, commit with the word as message) before you write the next. The last deserves as many looks at its picture sheet as the first: usually 3 to 5 rounds for each card. The aim of 10 to 14 tool calls is per card.
+
+# 思い出す "to recall; to remember": q-shell-summer
+The card's sentence, which the scene must show: 夏の海を思い出しました。 "I remembered the sea in summer."
+[surreal] A desk at a window in deep winter: snow falls outside, grey-blue light, a cold lamp, a tidy pile of plain books, an open drawer. A woman's hands (thick grey woollen sleeves) search in the drawer and find a big spiral shell, wipe the dust off with the thumb, and hold it still. A low golden light begins to glow in its mouth. Water runs out of the shell, clear and turquoise, over the desk, foam at its edge; the desk top turns to sand; the books become a small jetty, the lamp grows into the sun, a tiny sailing boat glides by, a straw hat rolls along the beach, and a small girl in a sundress runs after it, a little transparent, warm in colour like an old film. The snow outside the window falls on, slowly. Hold: the summer sea spread out on the winter desk between the two hands with the shell, the longest beat. Then the water runs back into the shell, the light goes out, and one real grain of sand glitters on the wood.
+Focus: TO REMEMBER: the thing in the hand brings back a whole past summer. Cold present and warm memory in strong contrast at the same time.
+Avoid: a thought bubble (the kanji's card), collecting shells (another card this round), sadness, detached hands: the sleeves run out at the lower edge.
+
+# 考える "to think (about, of)": q-chess-pigeon
+The card's sentence, which the scene must show: 次の手を考えています。 "I'm thinking about my next move."
+[characters] Dry humour. A stone chess table in an autumn park, golden light, two stone stools. On the right-hand stool a man of about forty-five (toy, tweed jacket, scarf, glasses) sits bent over the board, chin on his fist, forehead furrowed. Opposite him, on the other stool, on a pile of two books, stands a perfectly ordinary grey pigeon. The board is turned towards us, with only a few big pieces, black and ivory. He reaches for the knight, stops, shakes his head, draws the hand back. He strokes his chin. He reaches for the bishop, almost; no. A leaf lands on his head; he does not notice. A second one, a third. The pigeon steps from one foot to the other, looks at us, then at him, waits, pecks one piece forward with a click. His eyes grow wide; he sinks his chin into both fists and begins to think all over again. Hold: him with chin on his fist, eyes wandering over the board, leaves on his hair, the pigeon waiting, the longest beat.
+Focus: TO THINK: long, hard, silent thinking. His head and hand large; the eyes move from piece to piece while everything else is still.
+Avoid: a light bulb or an idea, question marks, thought bubbles, sleep, sadness.
+
+# 決める "to decide; to choose": q-rock-paper
+The card's sentence, which the scene must show: じゃんけんで決めます。 "We decide it with rock-paper-scissors."
+[hands] A round table in a small restaurant, warm lamp above, dark around it. In the middle on a white plate lies one last golden fried dumpling, steaming, gleaming, lit like a jewel. Three hands with different sleeves and skins (a denim jacket from the left, a white shirt with a cufflink from the right, a green knitted jumper from the upper edge) have their chopsticks laid down beside the plate. All three make a fist and bob together, once, twice, three times, and show: fist, fist, fist: a draw. A short pause. Again, one, two, three: scissors, scissors, scissors: a draw. All three hands lean closer, tremble slightly. Again, one, two, three: two fists, and one flat hand: paper wins. The two fists sink on to the table; the flat hand turns over, bows with its fingers, takes the chopsticks and lifts the dumpling out. Hold: the three hands over the last dumpling at the moment of the throw, stone, stone and paper clearly formed, the longest beat.
+Focus: TO DECIDE: the question (one dumpling, three people) and the moment that settles it. Hand shapes big, clean and clearly different.
+Avoid: choosing from several cakes (the kanji's card), a coin, fighting, hands without sleeves, fingers that look like a rude gesture: scissors are index and middle finger, palm sideways.
+
+Work: first read G:/AI/JP-app/.claude/agents/scene-builder.md and follow that version where it differs from yours. Leave the sentences on the cards alone. Keep the scene right of the word: nothing at x < 0.12. Indoor scenes have a floor, and people stand on it. Check the loop once with `--n 12` when it is nearly done, looking for stiff or odd moments between the poses. Other builders share the machine: command timeouts of 5 minutes, nothing in the background.

@@ -1,0 +1,22 @@
+{
+  "id": "w1215260",
+  "type": "word",
+  "word": "間に合う",
+  "primaryReading": "まにあう",
+  "furigana": [{ "text": "間", "reading": "ま" }, { "text": "に" }, { "text": "合", "reading": "あ" }, { "text": "う" }],
+  "meaning": "to be in time (for)",
+  "pos": ["v5u", "vi"],
+  "kanji": ["9593", "5408"],
+  "builtFrom": [{ "k": "間", "m": "interval" }, { "k": "合", "m": "fit" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "花火", "reading": "はなび" }, { "text": "に" }, { "text": "間", "reading": "ま" }, { "text": "に" }, { "text": "合", "reading": "あ" }, { "text": "いました。" } ],
+      "en": "We made it in time for the fireworks.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1215260, "jlpt": 4 }
+}

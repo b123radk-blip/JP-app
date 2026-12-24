@@ -1,0 +1,22 @@
+{
+  "id": "w1371320",
+  "type": "word",
+  "word": "水泳",
+  "primaryReading": "すいえい",
+  "furigana": [{ "text": "水", "reading": "すい" }, { "text": "泳", "reading": "えい" }],
+  "meaning": "swimming",
+  "pos": ["n", "vs", "vi"],
+  "kanji": ["6c34", "6cf3"],
+  "builtFrom": [{ "k": "水", "m": "water" }, { "k": "泳", "m": "swim" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "水泳", "reading": "すいえい" }, { "text": "の" }, { "text": "選手", "reading": "せんしゅ" }, { "text": "が" }, { "text": "飛", "reading": "と" }, { "text": "び" }, { "text": "込", "reading": "こ" }, { "text": "みました。" } ],
+      "en": "The swimmers dived in.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1371320, "jlpt": 4 }
+}

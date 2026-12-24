@@ -1,0 +1,22 @@
+{
+  "id": "w1281020",
+  "type": "word",
+  "word": "考える",
+  "primaryReading": "かんがえる",
+  "furigana": [{ "text": "考", "reading": "かんが" }, { "text": "える" }],
+  "meaning": "to think (about, of)",
+  "pos": ["v1", "vt"],
+  "kanji": ["8003"],
+  "builtFrom": [{ "k": "考", "m": "consider" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "次", "reading": "つぎ" }, { "text": "の" }, { "text": "手", "reading": "て" }, { "text": "を" }, { "text": "考", "reading": "かんが" }, { "text": "えています。" } ],
+      "en": "I'm thinking about my next move.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1281020, "jlpt": 4 }
+}

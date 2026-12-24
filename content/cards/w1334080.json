@@ -1,0 +1,22 @@
+{
+  "id": "w1334080",
+  "type": "word",
+  "word": "住所",
+  "primaryReading": "じゅうしょ",
+  "furigana": [{ "text": "住", "reading": "じゅう" }, { "text": "所", "reading": "しょ" }],
+  "meaning": "address; residence",
+  "pos": ["n"],
+  "kanji": ["4f4f", "6240"],
+  "builtFrom": [{ "k": "住", "m": "dwell" }, { "k": "所", "m": "place" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "この" }, { "text": "住所", "reading": "じゅうしょ" }, { "text": "に" }, { "text": "手紙", "reading": "てがみ" }, { "text": "を" }, { "text": "届", "reading": "とど" }, { "text": "けます。" } ],
+      "en": "I deliver the letter to this address.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1334080, "jlpt": 4 }
+}

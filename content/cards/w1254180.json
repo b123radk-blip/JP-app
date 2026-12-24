@@ -1,0 +1,22 @@
+{
+  "id": "w1254180",
+  "type": "word",
+  "word": "決める",
+  "primaryReading": "きめる",
+  "furigana": [{ "text": "決", "reading": "き" }, { "text": "める" }],
+  "meaning": "to decide; to choose",
+  "pos": ["v1", "vt"],
+  "kanji": ["6c7a"],
+  "builtFrom": [{ "k": "決", "m": "decide" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "じゃんけんで" }, { "text": "決", "reading": "き" }, { "text": "めます。" } ],
+      "en": "We decide it with rock-paper-scissors.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1254180, "jlpt": 4 }
+}

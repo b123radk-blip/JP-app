@@ -1,0 +1,22 @@
+{
+  "id": "w1245470",
+  "type": "word",
+  "word": "空気",
+  "primaryReading": "くうき",
+  "furigana": [{ "text": "空", "reading": "くう" }, { "text": "気", "reading": "き" }],
+  "meaning": "air; atmosphere",
+  "pos": ["n"],
+  "kanji": ["7a7a", "6c17"],
+  "builtFrom": [{ "k": "空", "m": "sky" }, { "k": "気", "m": "spirit" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "タイヤに" }, { "text": "空気", "reading": "くうき" }, { "text": "を" }, { "text": "入", "reading": "い" }, { "text": "れます。" } ],
+      "en": "I put air in the tyre.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1245470, "jlpt": 4 }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w1409110",
+  "type": "word",
+  "word": "だめ",
+  "primaryReading": "だめ",
+  "furigana": [{ "text": "だめ" }],
+  "meaning": "no good; not serving its purpose",
+  "pos": ["adj-na", "n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "この" }, { "text": "靴", "reading": "くつ" }, { "text": "はもうだめです。" } ],
+      "en": "These shoes are no good any more.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1409110, "jlpt": 4 }
+}

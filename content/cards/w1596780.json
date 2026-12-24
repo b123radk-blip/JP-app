@@ -1,0 +1,22 @@
+{
+  "id": "w1596780",
+  "type": "word",
+  "word": "台風",
+  "primaryReading": "たいふう",
+  "furigana": [{ "text": "台", "reading": "たい" }, { "text": "風", "reading": "ふう" }],
+  "meaning": "typhoon; hurricane",
+  "pos": ["n"],
+  "kanji": ["53f0", "98a8"],
+  "builtFrom": [{ "k": "台", "m": "pedestal" }, { "k": "風", "m": "wind" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "大", "reading": "おお" }, { "text": "きな" }, { "text": "台風", "reading": "たいふう" }, { "text": "が" }, { "text": "来", "reading": "き" }, { "text": "ました。" } ],
+      "en": "A big typhoon came.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1596780, "jlpt": 4 }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w1172910",
+  "type": "word",
+  "word": "運動",
+  "primaryReading": "うんどう",
+  "furigana": [{ "text": "運動", "reading": "うんどう" }],
+  "meaning": "exercise; physical training",
+  "pos": ["n", "vs", "vi"],
+  "kanji": ["904b", "52d5"],
+  "builtFrom": [{ "k": "運", "m": "carry" }, { "k": "動", "m": "move" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "毎朝", "reading": "まいあさ" }, { "text": "みんなで" }, { "text": "運動", "reading": "うんどう" }, { "text": "します。" } ],
+      "en": "Everyone exercises together each morning.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1172910, "jlpt": 4 }
+}

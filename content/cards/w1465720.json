@@ -1,0 +1,22 @@
+{
+  "id": "w1465720",
+  "type": "word",
+  "word": "入院",
+  "primaryReading": "にゅういん",
+  "furigana": [{ "text": "入院", "reading": "にゅういん" }],
+  "meaning": "hospitalization; hospitalisation",
+  "pos": ["n", "vs", "vi"],
+  "kanji": ["5165", "9662"],
+  "builtFrom": [{ "k": "入", "m": "enter" }, { "k": "院", "m": "institution" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "祖父", "reading": "そふ" }, { "text": "は" }, { "text": "入院", "reading": "にゅういん" }, { "text": "しています。" } ],
+      "en": "My grandfather is in hospital.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1465720, "jlpt": 4 }
+}

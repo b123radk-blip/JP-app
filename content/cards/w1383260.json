@@ -1,0 +1,22 @@
+{
+  "id": "w1383260",
+  "type": "word",
+  "word": "赤ちゃん",
+  "primaryReading": "あかちゃん",
+  "furigana": [{ "text": "赤", "reading": "あか" }, { "text": "ちゃん" }],
+  "meaning": "baby; infant",
+  "pos": ["n"],
+  "kanji": ["8d64"],
+  "builtFrom": [{ "k": "赤", "m": "red" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "赤", "reading": "あか" }, { "text": "ちゃんが" }, { "text": "笑", "reading": "わら" }, { "text": "いました。" } ],
+      "en": "The baby laughed.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1383260, "jlpt": 4 }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w1309260",
+  "type": "word",
+  "word": "思い出す",
+  "primaryReading": "おもいだす",
+  "furigana": [{ "text": "思", "reading": "おも" }, { "text": "い" }, { "text": "出", "reading": "だ" }, { "text": "す" }],
+  "meaning": "to recall; to remember",
+  "pos": ["v5s", "vt"],
+  "kanji": ["601d", "51fa"],
+  "builtFrom": [{ "k": "思", "m": "think" }, { "k": "出", "m": "exit" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "夏", "reading": "なつ" }, { "text": "の" }, { "text": "海", "reading": "うみ" }, { "text": "を" }, { "text": "思", "reading": "おも" }, { "text": "い" }, { "text": "出", "reading": "だ" }, { "text": "しました。" } ],
+      "en": "I remembered the sea in summer.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1309260, "jlpt": 4 }
+}

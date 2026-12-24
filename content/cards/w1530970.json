@@ -1,0 +1,22 @@
+{
+  "id": "w1530970",
+  "type": "word",
+  "word": "無理",
+  "primaryReading": "むり",
+  "furigana": [{ "text": "無", "reading": "む" }, { "text": "理", "reading": "り" }],
+  "meaning": "impossible",
+  "pos": ["adj-na", "n"],
+  "kanji": ["7121", "7406"],
+  "builtFrom": [{ "k": "無", "m": "nothingness" }, { "k": "理", "m": "logic" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "ゾウが" }, { "text": "車", "reading": "くるま" }, { "text": "に" }, { "text": "乗", "reading": "の" }, { "text": "るのは" }, { "text": "無理", "reading": "むり" }, { "text": "です。" } ],
+      "en": "An elephant can't possibly fit in the car.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 14" },
+  "source": { "jmdict": 1530970, "jlpt": 4 }
+}
