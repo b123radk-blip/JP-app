@@ -5,14 +5,17 @@ import { createRequire } from 'node:module';
 import { existsSync, statSync, createReadStream } from 'node:fs';
 import { createServer } from 'node:http';
 import { extname, join, resolve, sep } from 'node:path';
+import { config } from './pc.mjs';
 
 const GLOBAL = '/opt/node22/lib/node_modules/', CLOUD_CHROME = '/opt/pw-browsers/chromium';
 
-export async function launch() {
+// Software WebGL gives the same pictures on every machine, with or without a graphics card. `round.mjs speed` may choose the
+// card on a PC where it is faster and shows the same (JP_GL=swiftshader or d3d11 overrides it).
+export async function launch(extra = []) {
   const { chromium } = existsSync(`${GLOBAL}playwright`) ? createRequire(`${GLOBAL}_`)('playwright') : await import('playwright');
-  const executablePath = process.env.CHROME || (existsSync(CLOUD_CHROME) ? CLOUD_CHROME : undefined);
-  // software WebGL: the same pictures on every machine, with or without a GPU
-  return chromium.launch({ executablePath, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'] });
+  const executablePath = process.env.CHROME || (existsSync(CLOUD_CHROME) ? CLOUD_CHROME : undefined), gl = process.env.JP_GL || config().gl || 'swiftshader';
+  const draw = gl === 'swiftshader' ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [`--use-angle=${gl}`, '--enable-gpu'];
+  return chromium.launch({ executablePath, args: ['--use-gl=angle', ...draw, '--ignore-gpu-blocklist', '--no-sandbox', ...extra] });
 }
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.json': 'application/json', '.css': 'text/css',

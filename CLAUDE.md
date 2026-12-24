@@ -23,7 +23,7 @@ Read this file and docs/ARCHITECTURE.md first; open code only for the part you a
 | `npm install` | dev dependencies (three, Noto Sans JP source, svg-path-properties) |
 | `npm run serve` | http://localhost:8080 (start it detached: `setsid nohup python3 -m http.server 8080 &`) |
 | `npm test` | unit tests (`node --test`) + content check + recipe check (similarity, look-alikes, contrast). Must pass before every push |
-| `npm run e2e` | headless Chromium end-to-end run (needs the server); writes `docs/screenshots/app-*.png`. Look at them |
+| `npm run e2e` | headless Chromium end-to-end run; writes `docs/screenshots/app-*.png`. Look at them |
 | `npm run preview-shots` | every deck card through `?preview=1` -> `docs/screenshots/preview-sheet-<n>.jpg` (36 per sheet; `-- 65e5,w1206900` for some cards, `OUT=.cache/review` to keep the committed sheets). Look at them |
 | `npm run data:fetch` / `data:build` | open sources -> `.cache/` (gitignored) -> `data/lexicon/` (words, kanji) + sentence candidates |
 | `node scripts/curriculum.mjs --level n5 [--plan 150]` | deck order + `requires`; work list of missing cards in `.cache/work/`. `--plan N` picks the next N kanji by how many words they unlock (N5 > N4 > N3, `scripts/lib/order.mjs`) and saves them in `scripts/data/kanji-plan.json`; later runs reuse that plan |
@@ -147,6 +147,7 @@ would someone who has never seen the kanji guess its meaning from the scene alon
   r, k)` brings the palm against a thing of radius r, twisting the forearm so the palm faces `toward` (hand -> thing: a
   glass from the side, a bowl from below, a head from above), then `a.hold(prop, 'R', group, r)` places it there. Hats: size them from `a.headR(depth)` (the measured head) and seat them every frame with `a.wear(hat, group, r)` (`q-try-hats.js`); glasses: `a.shape().eyes` (measured eyes: `apart`, `half` face width, `z`) and `a.onEyes(glasses, group, { out })`. Review: `{ "vignette": { "type": "q-gesture", "g": "wave" } }`; examples `q-eat`
   `q-drink` `q-meet` (vignettes/q-gestures.js). Let a recipe pick the person (`who`) and cost it with `pdc()`.
+- **A whole round of cards: `/round 24`** (docs/PC-ROUNDS.md; `scripts/round.mjs` setup words start look finish).
 - **New scenes: docs/SONNET.md** (ideas tested as text, then the agent `scene-builder`). The app is for adults and teenagers: no house style, every card picks the look that serves its word (docs/SONNET.md, Looks); nothing low-poly, nothing vulgar. The toy characters (`vignettes/toy-people.js`) are one look among several; faces stay calm unless the word is a feeling. `node scripts/scene-check.mjs <scene>`: one sheet of the loop plus the faults.
 - Trial loop: recipes in a JSON (`"id~a": effect`), `node scripts/look.mjs ids --recipes try.json --times -0.4,1,2.2,3.2`
   (the crop fits each card's kanji and scene; `--clip x,y,w,h` or `--no-fit` for a fixed one), fix, then

@@ -1,20 +1,16 @@
 // End-to-end check of the app in headless Chromium (software WebGL): real mouse clicks on the 3D buttons, a multi-day scenario
 // with the fake clock, a mocked XR `select` aimed at a button, and screenshots into docs/screenshots/app-*.png.
-// Usage: npm run serve (other shell), then npm run e2e. Exit code 1 if any check fails. It cannot test a real headset.
-import { createRequire } from 'node:module';
+// Usage: npm run e2e (it serves the repo itself). Exit code 1 if any check fails. It cannot test a real headset.
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { EFFECTS } from '../src/config.js';
-const { chromium } = createRequire('/opt/node22/lib/node_modules/_')('playwright');
+import { launch, serve } from './lib/browser.mjs';
 
-const BASE = process.env.BASE || 'http://localhost:8080/', OUT = process.env.OUT || 'docs/screenshots';
+const { base: BASE, server } = await serve(), OUT = process.env.OUT || 'docs/screenshots';
 mkdirSync(OUT, { recursive: true });
 const failures = [], errors = [];
 const check = (cond, msg) => { if (!cond) failures.push(msg); console.log(`${cond ? 'ok  ' : 'FAIL'} ${msg}`); };
-const browser = await chromium.launch({
-  executablePath: process.env.CHROME || '/opt/pw-browsers/chromium',
-  args: ['--disable-background-networking', '--disable-component-update', '--no-first-run', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox', '--autoplay-policy=no-user-gesture-required'],
-});
+const browser = await launch(['--disable-background-networking', '--disable-component-update', '--no-first-run', '--autoplay-policy=no-user-gesture-required']);
 
 async function open(query = '?debug=1&today=2026-10-06', { mockXR = false, size = { width: 1100, height: 760 } } = {}) {
   const ctx = await browser.newContext({ viewport: size });
@@ -37,7 +33,7 @@ async function click(page, id) {                      // a REAL mouse click at t
 }
 const waitCard = (page, id) => page.waitForFunction((cid) => window.__app.info().player?.id === cid, id, { timeout: 40000 }).catch(async (e) => {
   const i = await info(page); console.log(`waiting for card ${id} failed; state:`, JSON.stringify({ screen: i.screen, player: i.player && { id: i.player.id, active: i.player.active, revealed: i.player.revealed }, ids: i.ids }));
-  await page.screenshot({ path: '/tmp/claude-0/e2e-fail.png' }); throw e;
+  await page.screenshot({ path: '.cache/e2e-fail.png' }); throw e;
 });
 const seekEnd = async (page) => { const t = (await info(page)).player.times.rating + 0.6; await page.evaluate((x) => window.__app.seek(x), t); await page.waitForTimeout(250); };
 const setDay = (page, n) => page.evaluate((k) => { window.__app.app.clock.addDays(k); window.__app.app.show('home'); }, n);
@@ -223,6 +219,6 @@ check(!hit.atEmptySpace && hit.screenAfterEmpty === 'home' && !hit.noPose, 'a se
 await page.close();
 
 check(errors.length === 0, errors.length ? `console errors/warnings:\n  ${errors.join('\n  ')}` : 'no console errors or warnings');
-await browser.close();
+await browser.close(); server?.close();
 console.log(failures.length ? `\n${failures.length} check(s) FAILED` : '\nall checks passed');
 process.exit(failures.length ? 1 : 0);

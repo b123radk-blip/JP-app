@@ -1,18 +1,14 @@
 // Contact sheets of every card's animation through the preview page (?preview=1), to compare cards side by side.
-// Usage: npm run serve (other shell), then npm run preview-shots [-- 65e5,706b] [-- --both]
+// Usage: npm run preview-shots [-- 65e5,706b] [-- --both]
 //   -> docs/screenshots/preview-sheet-<n>.jpg (36 cards each); single shots in .cache/preview/ (not committed)
 // One moment per card: 2.5 s after the last stroke (emblem out, idle motion running); --both adds halfway through the strokes.
-import { createRequire } from 'node:module';
 import { mkdirSync, writeFileSync } from 'node:fs';
-const { chromium } = createRequire('/opt/node22/lib/node_modules/_')('playwright');
+import { launch, serve } from './lib/browser.mjs';
 
-const BASE = process.env.BASE || 'http://localhost:8080/', OUT = process.env.OUT || 'docs/screenshots', SHOTS = '.cache/preview';
+const { base: BASE, server } = await serve(), OUT = process.env.OUT || 'docs/screenshots', SHOTS = '.cache/preview';
 const both = process.argv.includes('--both'), only = process.argv.slice(2).find((a) => !a.startsWith('--'));
 mkdirSync(SHOTS, { recursive: true });
-const browser = await chromium.launch({
-  executablePath: process.env.CHROME || '/opt/pw-browsers/chromium',
-  args: ['--disable-background-networking', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--no-sandbox'],
-});
+const browser = await launch();
 const page = await browser.newPage({ viewport: { width: 760, height: 620 } });
 const errors = [];
 page.on('console', (m) => { if (['error', 'warning'].includes(m.type())) errors.push(m.text()); });
@@ -44,5 +40,5 @@ for (let n = 0; n * PER < tiles.length; n++) {
 }
 console.log(`${Math.ceil(tiles.length / PER)} sheet(s): ${OUT}/preview-sheet-*.jpg`);
 console.log(errors.length ? `CONSOLE ISSUES:\n${errors.join('\n')}` : 'no console errors or warnings');
-await browser.close();
+await browser.close(); server?.close();
 process.exit(errors.length ? 1 : 0);

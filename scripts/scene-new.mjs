@@ -61,6 +61,7 @@ for (const group of words) {
     if (!dir) {
       dir = join(into, scene); rmSync(dir, { recursive: true, force: true }); execFileSync('git', ['clone', '-q', '--shared', '.', dir]);
       symlinkSync(resolve('node_modules'), join(dir, 'node_modules'), 'junction'); appendFileSync(join(dir, '.git/info/exclude'), '\nnode_modules\n.scene.json\n');
+      if (existsSync('.cache/pipeline-tests.json')) { mkdirSync(join(dir, '.cache'), { recursive: true }); copyFileSync('.cache/pipeline-tests.json', join(dir, '.cache/pipeline-tests.json')); }   // the checkers' own tests passed here: not again in every folder
       if (existsSync(join(dir, 'CLAUDE.md'))) { git(dir, 'update-index', '--skip-worktree', 'CLAUDE.md'); rmSync(join(dir, 'CLAUDE.md')); }
     }
     writeFileSync(join(dir, V, `${scene}.js`), `// ${c.word ?? c.kanji} (${id}): an empty scene; the builder replaces this file.\nimport * as THREE from 'three';\nexport const SCENES = { '${scene}': () => ({ group: new THREE.Group(), step() {} }) };\n`);
