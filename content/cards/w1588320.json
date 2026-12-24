@@ -8,7 +8,7 @@
   "pos": ["v5s", "vt"],
   "kanji": ["5199"],
   "builtFrom": [{ "k": "写", "m": "copy" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-trace-at-window"}},
   "sentences": [
     {
       "segments": [ { "text": "窓", "reading": "まど" }, { "text": "に" }, { "text": "紙", "reading": "かみ" }, { "text": "を" }, { "text": "当", "reading": "あ" }, { "text": "てて" }, { "text": "絵", "reading": "え" }, { "text": "を" }, { "text": "写", "reading": "うつ" }, { "text": "しました。" } ],

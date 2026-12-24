@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["6d88"],
   "builtFrom": [{ "k": "消", "m": "extinguish" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-erase-the-tail"}},
   "sentences": [
     {
       "segments": [ { "text": "消", "reading": "け" }, { "text": "しゴムで" }, { "text": "猫", "reading": "ねこ" }, { "text": "のしっぽを" }, { "text": "消", "reading": "け" }, { "text": "しました。" } ],

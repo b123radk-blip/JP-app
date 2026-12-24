@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["4e57", "7269"],
   "builtFrom": [{ "k": "乗", "m": "ride" }, { "k": "物", "m": "thing" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-vehicle-parade"}},
   "sentences": [
     {
       "segments": [ { "text": "色々", "reading": "いろいろ" }, { "text": "な" }, { "text": "乗", "reading": "の" }, { "text": "り" }, { "text": "物", "reading": "もの" }, { "text": "が" }, { "text": "走", "reading": "はし" }, { "text": "っています。" } ],

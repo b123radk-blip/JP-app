@@ -229,6 +229,15 @@ The full `npm run e2e` showed that 頼む still pointed at an empty stub (a plan
 - `sky:golden` was too brown once more (近所): `day`.
 - `['hand']` is the third argument of `VM` in vcat-qw.js; anywhere else the hand silently doesn't load.
 
+## Round 17 (2026-12-24): 30 N4 words in ten groups, ten builders at once
+花見 旅館 乗り物 | やっと 足りる 無くなる | コンサート アナウンサー 新聞社 | カーテン ガラス ごみ | 太る ひどい 真面目 | 動く 止む 開く | 小学校 遠く 通り | ガソリン オートバイ しっかり | サンドイッチ ジャム 消しゴム | いただく 知らせる 写す
+135,000-170,000 tokens a group, 1,492,000 in all, 50,000 a card; about 22 minutes of building (the usage limit stopped it for three and a half hours in the middle; every builder went on from where it was). None was rebuilt; four cards got a small fix from the director.
+- Meanings set to the sense the scene and sentence use: 無くなる "to be lost; to be missing", ひどい "terrible; awful", しっかり "tightly; firmly", 知らせる "to notify; to let know".
+- Somebody who flies, falls or hangs wears trousers (アナウンサー): in a headset one can look from below.
+- `sky:sunset` is a loud red all round the scene and drowns red and orange things (ガソリン, オートバイ): `dusk`.
+- A thing in the background needs its own ground under it, not only a hill behind it (無くなる, the cubs in the shoe).
+- Briefs are 141 to 160 words again; they had grown to 180. The scenes are none the worse for it.
+
 ## To look at (Brad)
 Scenes the director was not fully happy with, one line each.
 - Round 15: 高校生 `q-riverbank-uniforms`: the faces look younger than seventeen.
@@ -241,3 +250,8 @@ Scenes the director was not fully happy with, one line each.
 - Round 16: 間違える `q-wrong-door`: the bears are partly hidden behind the door.
 - Round 16: 売り場 `q-bed-department`: does it say "department" or only "beds"?
 - Word list: ぶどう (w1498880) is listed as "martial arts"; the N4 word is probably "grape". Left out until Brad decides.
+- Round 17: 太る `q-hamster-too-round`: the hamster is small in the picture; does the growing show?
+- Round 17: 真面目 `q-serious-guard`: 42 draw calls and about 150k triangles: watch the frame rate.
+- Round 17: 旅館 `q-mountain-inn`: 43 draw calls; the people are tiny beside the house.
+- Round 17: コンサート `q-night-concert`: the raised arms of the crowd look like pegs; 42 draw calls.
+- Round 17: 通り `q-tree-lined-street`: in winter a dark round halo stands in the blue sky.

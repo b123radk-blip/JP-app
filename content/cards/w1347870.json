@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["5c0f", "5b66", "6821"],
   "builtFrom": [{ "k": "小", "m": "little" }, { "k": "学", "m": "study" }, { "k": "校", "m": "exam" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-school-rabbits"}},
   "sentences": [
     {
       "segments": [ { "text": "小学校", "reading": "しょうがっこう" }, { "text": "でうさぎを" }, { "text": "飼", "reading": "か" }, { "text": "っています。" } ],

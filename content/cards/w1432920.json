@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["901a"],
   "builtFrom": [{ "k": "通", "m": "pass through" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-tree-lined-street"}},
   "sentences": [
     {
       "segments": [ { "text": "この" }, { "text": "通", "reading": "とお" }, { "text": "りには" }, { "text": "大", "reading": "おお" }, { "text": "きい" }, { "text": "木", "reading": "き" }, { "text": "が" }, { "text": "並", "reading": "なら" }, { "text": "んでいます。" } ],

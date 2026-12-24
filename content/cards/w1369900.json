@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-sort-the-rubbish"}},
   "sentences": [
     {
       "segments": [ { "text": "ごみは" }, { "text": "分", "reading": "わ" }, { "text": "けて" }, { "text": "捨", "reading": "す" }, { "text": "ててください。" } ],

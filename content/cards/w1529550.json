@@ -8,7 +8,7 @@
   "pos": ["v5r", "vi"],
   "kanji": ["7121"],
   "builtFrom": [{ "k": "無", "m": "nothingness" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-missing-shoe"}},
   "sentences": [
     {
       "segments": [ { "text": "靴", "reading": "くつ" }, { "text": "が" }, { "text": "片方", "reading": "かたほう" }, { "text": "無", "reading": "な" }, { "text": "くなりました。" } ],

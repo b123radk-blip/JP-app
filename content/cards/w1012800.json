@@ -8,7 +8,7 @@
   "pos": ["adv"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-at-last-summit"}},
   "sentences": [
     {
       "segments": [ { "text": "やっと" }, { "text": "山", "reading": "やま" }, { "text": "の" }, { "text": "上", "reading": "うえ" }, { "text": "に" }, { "text": "着", "reading": "つ" }, { "text": "きました。" } ],

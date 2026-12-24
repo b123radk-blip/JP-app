@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["65c5", "9928"],
   "builtFrom": [{ "k": "旅", "m": "trip" }, { "k": "館", "m": "building" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:snow","vignette":{"type":"q-mountain-inn"}},
   "sentences": [
     {
       "segments": [ { "text": "山", "reading": "やま" }, { "text": "の" }, { "text": "中", "reading": "なか" }, { "text": "の" }, { "text": "古", "reading": "ふる" }, { "text": "い" }, { "text": "旅館", "reading": "りょかん" }, { "text": "に" }, { "text": "泊", "reading": "と" }, { "text": "まりました。" } ],

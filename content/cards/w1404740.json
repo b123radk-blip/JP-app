@@ -8,7 +8,7 @@
   "pos": ["v1", "vi"],
   "kanji": ["8db3"],
   "builtFrom": [{ "k": "足", "m": "leg" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-paint-just-enough"}},
   "sentences": [
     {
       "segments": [ { "text": "ペンキは" }, { "text": "最後", "reading": "さいご" }, { "text": "まで" }, { "text": "足", "reading": "た" }, { "text": "りました。" } ],

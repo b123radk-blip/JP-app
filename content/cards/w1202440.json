@@ -8,7 +8,7 @@
   "pos": ["v5k", "vi", "vt"],
   "kanji": ["958b"],
   "builtFrom": [{ "k": "開", "m": "open" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:dusk","vignette":{"type":"q-open-hands-butterfly"}},
   "sentences": [
     {
       "segments": [ { "text": "手", "reading": "て" }, { "text": "を" }, { "text": "開", "reading": "ひら" }, { "text": "くと、" }, { "text": "蝶", "reading": "ちょう" }, { "text": "がいました。" } ],

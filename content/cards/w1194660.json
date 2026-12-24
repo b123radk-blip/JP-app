@@ -8,7 +8,7 @@
   "pos": ["n", "vs"],
   "kanji": ["82b1", "898b"],
   "builtFrom": [{ "k": "花", "m": "flower" }, { "k": "見", "m": "see" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-blossom-picnic"}},
   "sentences": [
     {
       "segments": [ { "text": "川", "reading": "かわ" }, { "text": "のそばで" }, { "text": "花見", "reading": "はなみ" }, { "text": "をしました。" } ],

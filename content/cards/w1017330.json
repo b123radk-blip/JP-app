@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:snow","vignette":{"type":"q-announcer-in-storm"}},
   "sentences": [
     {
       "segments": [ { "text": "アナウンサーが" }, { "text": "風", "reading": "かぜ" }, { "text": "の" }, { "text": "中", "reading": "なか" }, { "text": "で" }, { "text": "話", "reading": "はな" }, { "text": "しています。" } ],

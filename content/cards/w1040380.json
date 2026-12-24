@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-glass-fish"}},
   "sentences": [
     {
       "segments": [ { "text": "熱", "reading": "あつ" }, { "text": "いガラスで" }, { "text": "魚", "reading": "さかな" }, { "text": "を" }, { "text": "作", "reading": "つく" }, { "text": "りました。" } ],

@@ -8,7 +8,7 @@
   "pos": ["v5k", "vi"],
   "kanji": ["52d5"],
   "builtFrom": [{ "k": "動", "m": "move" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-island-moves"}},
   "sentences": [
     {
       "segments": [ { "text": "昼寝", "reading": "ひるね" }, { "text": "の" }, { "text": "間", "reading": "あいだ" }, { "text": "に" }, { "text": "島", "reading": "しま" }, { "text": "が" }, { "text": "動", "reading": "うご" }, { "text": "きました。" } ],

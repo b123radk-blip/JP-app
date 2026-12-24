@@ -8,7 +8,7 @@
   "pos": ["adj-na", "n"],
   "kanji": ["771f", "9762", "76ee"],
   "builtFrom": [{ "k": "真", "m": "true" }, { "k": "面", "m": "mask" }, { "k": "目", "m": "eye" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-serious-guard"}},
   "sentences": [
     {
       "segments": [ { "text": "この" }, { "text": "兵士", "reading": "へいし" }, { "text": "はとても" }, { "text": "真面目", "reading": "まじめ" }, { "text": "です。" } ],

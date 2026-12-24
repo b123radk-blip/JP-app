@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-jam-in-jars"}},
   "sentences": [
     {
       "segments": [ { "text": "苺", "reading": "いちご" }, { "text": "でジャムを" }, { "text": "作", "reading": "つく" }, { "text": "りました。" } ],

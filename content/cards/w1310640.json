@@ -8,7 +8,7 @@
   "pos": ["v5m", "vi"],
   "kanji": ["6b62"],
   "builtFrom": [{ "k": "止", "m": "stop" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:snow","vignette":{"type":"q-rain-stops"}},
   "sentences": [
     {
       "segments": [ { "text": "朝", "reading": "あさ" }, { "text": "からの" }, { "text": "雨", "reading": "あめ" }, { "text": "がやっと" }, { "text": "止", "reading": "や" }, { "text": "みました。" } ],

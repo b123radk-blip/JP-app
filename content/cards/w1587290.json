@@ -8,7 +8,7 @@
   "pos": ["v5k", "vt"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-tea-ceremony"}},
   "sentences": [
     {
       "segments": [ { "text": "お" }, { "text": "茶", "reading": "ちゃ" }, { "text": "をいただく" }, { "text": "前", "reading": "まえ" }, { "text": "に" }, { "text": "礼", "reading": "れい" }, { "text": "をします。" } ],

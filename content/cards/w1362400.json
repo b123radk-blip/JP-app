@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["65b0", "805e", "793e"],
   "builtFrom": [{ "k": "新", "m": "new" }, { "k": "聞", "m": "hear" }, { "k": "社", "m": "company" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-printing-house"}},
   "sentences": [
     {
       "segments": [ { "text": "新聞社", "reading": "しんぶんしゃ" }, { "text": "は" }, { "text": "夜", "reading": "よる" }, { "text": "も" }, { "text": "忙", "reading": "いそが" }, { "text": "しいです。" } ],

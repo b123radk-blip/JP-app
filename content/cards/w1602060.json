@@ -8,7 +8,7 @@
   "pos": ["adj-i"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-terrible-haircut"}},
   "sentences": [
     {
       "segments": [ { "text": "床屋", "reading": "とこや" }, { "text": "でひどい" }, { "text": "髪", "reading": "かみ" }, { "text": "になりました。" } ],
