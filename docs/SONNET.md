@@ -238,6 +238,16 @@ The full `npm run e2e` showed that 頼む still pointed at an empty stub (a plan
 - A thing in the background needs its own ground under it, not only a hill behind it (無くなる, the cubs in the shoe).
 - Briefs are 141 to 160 words again; they had grown to 180. The scenes are none the worse for it.
 
+## Round 18 (2026-12-24): 30 N4 words in ten groups, ten builders at once
+見つける 会場 昼間 | ほとんど はっきり すっかり | プレゼント ベル ビル | アルバイト 中学校 昼休み | うまい どんどん もし | 建てる 急行 ガソリンスタンド | スーツ ひげ アクセサリー | ステーキ サラダ ごちそう | 押し入れ 忘れ物 エスカレーター | 点く くれる 楽しみ
+130,000-171,000 tokens a group, 1,483,000 in all, 49,000 a card; 23 minutes from the start to the last commit. None was rebuilt; six cards got a small fix from the director.
+- Meanings set to the sense the scene and sentence use: どんどん "rapidly; steadily", 急行 "express (train)".
+- Abstract words that worked: もし as an ostrich with a second self drawn in light that flies; はっきり as a blurred town that is sharp only inside a pair of glasses; ほとんど as the last slice nobody dares to take.
+- `sky:dawn` is as red as `sunset` (見つける, 建てる): `forest` and `day`.
+- An animal that "looks in from the edge of the picture" is a loose head in the headset, which has no edge (ステーキ): whole animal or none. The same for a child's arms from below the floor (プレゼント).
+- A scene that fades its hands itself must leave their material `transparent`: switched off, the sleeve ends in an open tube (スーツ).
+- Brad ended the run after this round. Directions for a round 19 (30 cards, sentences checked) are written: `plans/drafts/19.json`; copy it to `plans/rounds/19.json` to start.
+
 ## To look at (Brad)
 Scenes the director was not fully happy with, one line each.
 - Round 15: 高校生 `q-riverbank-uniforms`: the faces look younger than seventeen.
@@ -255,3 +265,8 @@ Scenes the director was not fully happy with, one line each.
 - Round 17: 旅館 `q-mountain-inn`: 43 draw calls; the people are tiny beside the house.
 - Round 17: コンサート `q-night-concert`: the raised arms of the crowd look like pegs; 42 draw calls.
 - Round 17: 通り `q-tree-lined-street`: in winter a dark round halo stands in the blue sky.
+- Round 18: はっきり `q-sharp-in-lens`: does the sharp picture sit inside the lenses for both eyes?
+- Round 18: ビル `q-window-cleaner`: the cleaner and the people in the offices are small; the tower reaches high above the word.
+- Round 18: くれる `q-dog-gives-ball`: the throws are quick and the dog's back hides part of the hand then.
+- Round 18: アクセサリー `q-magpie-jewels`: a black bird on a dark sky; bright enough?
+- Round 18: 昼休み `q-digger-naps`: 43 draw calls: watch the frame rate.

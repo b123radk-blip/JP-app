@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["4e2d", "5b66", "6821"],
   "builtFrom": [{ "k": "中", "m": "in" }, { "k": "学", "m": "study" }, { "k": "校", "m": "exam" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-floor-cloth-race"}},
   "sentences": [
     {
       "segments": [ { "text": "中学校", "reading": "ちゅうがっこう" }, { "text": "ではみんなで" }, { "text": "掃除", "reading": "そうじ" }, { "text": "をします。" } ],

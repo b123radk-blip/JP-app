@@ -8,7 +8,7 @@
   "pos": ["v1-s", "vt"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-dog-gives-ball"}},
   "sentences": [
     {
       "segments": [ { "text": "犬", "reading": "いぬ" }, { "text": "がボールをくれるので、" }, { "text": "投", "reading": "な" }, { "text": "げます。" } ],

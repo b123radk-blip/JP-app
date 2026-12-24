@@ -8,7 +8,7 @@
   "pos": ["n", "vs", "vi"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-mascot-job"}},
   "sentences": [
     {
       "segments": [ { "text": "着", "reading": "き" }, { "text": "ぐるみのアルバイトをしています。" } ],

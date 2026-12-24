@@ -8,7 +8,7 @@
   "pos": ["adv"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-if-i-had-wings"}},
   "sentences": [
     {
       "segments": [ { "text": "もし" }, { "text": "空", "reading": "そら" }, { "text": "を" }, { "text": "飛", "reading": "と" }, { "text": "べたら、" }, { "text": "海", "reading": "うみ" }, { "text": "を" }, { "text": "見", "reading": "み" }, { "text": "ます。" } ],

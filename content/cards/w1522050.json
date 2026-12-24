@@ -8,7 +8,7 @@
   "pos": ["adv"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-pizza-almost-gone"}},
   "sentences": [
     {
       "segments": [ { "text": "ピザはほとんどなくなりました。" } ],

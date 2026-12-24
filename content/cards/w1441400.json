@@ -8,7 +8,7 @@
   "pos": ["v5k", "vi"],
   "kanji": ["70b9"],
   "builtFrom": [{ "k": "点", "m": "spot" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-tree-lights-up"}},
   "sentences": [
     {
       "segments": [ { "text": "ツリーの" }, { "text": "明", "reading": "あ" }, { "text": "かりが" }, { "text": "点", "reading": "つ" }, { "text": "きました。" } ],

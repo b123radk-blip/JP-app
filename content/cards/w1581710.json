@@ -8,7 +8,7 @@
   "pos": ["n", "adv"],
   "kanji": ["663c", "9593"],
   "builtFrom": [{ "k": "昼", "m": "daytime" }, { "k": "間", "m": "interval" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-owl-by-day"}},
   "sentences": [
     {
       "segments": [ { "text": "ふくろうは" }, { "text": "昼間", "reading": "ひるま" }, { "text": "、" }, { "text": "寝", "reading": "ね" }, { "text": "ています。" } ],

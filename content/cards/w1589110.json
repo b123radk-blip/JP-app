@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["62bc", "5165"],
   "builtFrom": [{ "k": "押", "m": "push" }, { "k": "入", "m": "enter" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-futon-closet"}},
   "sentences": [
     {
       "segments": [ { "text": "布団", "reading": "ふとん" }, { "text": "を" }, { "text": "押", "reading": "お" }, { "text": "し" }, { "text": "入", "reading": "い" }, { "text": "れに" }, { "text": "入", "reading": "い" }, { "text": "れました。" } ],

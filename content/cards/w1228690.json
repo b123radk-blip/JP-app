@@ -8,7 +8,7 @@
   "pos": ["n", "vs", "adj-no", "vi"],
   "kanji": ["6025", "884c"],
   "builtFrom": [{ "k": "急", "m": "hurry" }, { "k": "行", "m": "going" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-express-passes"}},
   "sentences": [
     {
       "segments": [ { "text": "急行", "reading": "きゅうこう" }, { "text": "はこの" }, { "text": "駅", "reading": "えき" }, { "text": "に" }, { "text": "止", "reading": "と" }, { "text": "まりません。" } ],

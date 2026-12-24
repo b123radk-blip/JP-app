@@ -8,7 +8,7 @@
   "pos": ["adj-i"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-origami-grandma"}},
   "sentences": [
     {
       "segments": [ { "text": "祖母", "reading": "そぼ" }, { "text": "は" }, { "text": "折", "reading": "お" }, { "text": "り" }, { "text": "紙", "reading": "がみ" }, { "text": "がとてもうまいです。" } ],

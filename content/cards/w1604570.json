@@ -8,7 +8,7 @@
   "pos": ["v1", "vt"],
   "kanji": ["898b"],
   "builtFrom": [{ "k": "見", "m": "see" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:forest","vignette":{"type":"q-truffle-pig"}},
   "sentences": [
     {
       "segments": [ { "text": "豚", "reading": "ぶた" }, { "text": "が" }, { "text": "大", "reading": "おお" }, { "text": "きいきのこを" }, { "text": "見", "reading": "み" }, { "text": "つけました。" } ],

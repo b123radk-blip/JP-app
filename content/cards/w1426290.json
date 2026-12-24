@@ -8,7 +8,7 @@
   "pos": ["n", "adv"],
   "kanji": ["663c", "4f11"],
   "builtFrom": [{ "k": "昼", "m": "daytime" }, { "k": "休", "m": "rest" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-digger-naps"}},
   "sentences": [
     {
       "segments": [ { "text": "昼休", "reading": "ひるやす" }, { "text": "みは" }, { "text": "機械", "reading": "きかい" }, { "text": "も" }, { "text": "休", "reading": "やす" }, { "text": "みます。" } ],

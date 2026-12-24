@@ -8,7 +8,7 @@
   "pos": ["n", "adj-na"],
   "kanji": ["697d"],
   "builtFrom": [{ "k": "楽", "m": "music" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-gamer-grandma"}},
   "sentences": [
     {
       "segments": [ { "text": "祖母", "reading": "そぼ" }, { "text": "の" }, { "text": "楽", "reading": "たの" }, { "text": "しみは" }, { "text": "夜", "reading": "よる" }, { "text": "のゲームです。" } ],

@@ -8,7 +8,7 @@
   "pos": ["adv", "adv-to"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:dusk","vignette":{"type":"q-all-white-garden"}},
   "sentences": [
     {
       "segments": [ { "text": "庭", "reading": "にわ" }, { "text": "がすっかり" }, { "text": "白", "reading": "しろ" }, { "text": "くなりました。" } ],

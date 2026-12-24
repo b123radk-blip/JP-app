@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["4f1a", "5834"],
   "builtFrom": [{ "k": "会", "m": "meeting" }, { "k": "場", "m": "location" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-hall-made-ready"}},
   "sentences": [
     {
       "segments": [ { "text": "会場", "reading": "かいじょう" }, { "text": "の" }, { "text": "準備", "reading": "じゅんび" }, { "text": "ができました。" } ],

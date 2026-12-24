@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["5fd8", "7269"],
   "builtFrom": [{ "k": "忘", "m": "forget" }, { "k": "物", "m": "thing" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-lost-property"}},
   "sentences": [
     {
       "segments": [ { "text": "駅", "reading": "えき" }, { "text": "には" }, { "text": "忘", "reading": "わす" }, { "text": "れ" }, { "text": "物", "reading": "もの" }, { "text": "がたくさんあります。" } ],

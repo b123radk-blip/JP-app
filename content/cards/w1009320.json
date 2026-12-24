@@ -8,7 +8,7 @@
   "pos": ["adv", "adv-to"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-beanstalk-grows"}},
   "sentences": [
     {
       "segments": [ { "text": "豆", "reading": "まめ" }, { "text": "の" }, { "text": "木", "reading": "き" }, { "text": "がどんどん" }, { "text": "伸", "reading": "の" }, { "text": "びます。" } ],

@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": [],
   "builtFrom": [],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-petrol-station-night"}},
   "sentences": [
     {
       "segments": [ { "text": "夜", "reading": "よる" }, { "text": "のガソリンスタンドは" }, { "text": "静", "reading": "しず" }, { "text": "かです。" } ],

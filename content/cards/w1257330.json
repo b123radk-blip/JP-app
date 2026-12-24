@@ -8,7 +8,7 @@
   "pos": ["v1", "vt"],
   "kanji": ["5efa"],
   "builtFrom": [{ "k": "建", "m": "build" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-beaver-lodge"}},
   "sentences": [
     {
       "segments": [ { "text": "ビーバーが" }, { "text": "川", "reading": "かわ" }, { "text": "に" }, { "text": "家", "reading": "いえ" }, { "text": "を" }, { "text": "建", "reading": "た" }, { "text": "てました。" } ],
