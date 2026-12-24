@@ -38,7 +38,7 @@ async function speed() {
   const one = (scene, gl) => new Promise((ok) => { const t = Date.now(), c = spawn(process.execPath, ['scripts/scene-check.mjs', scene, '--n', '8'], { env: { ...process.env, JP_GL: gl } }); let o = ''; c.stdout.on('data', (d) => { o += d; }); c.on('close', () => ok({ s: (Date.now() - t) / 1000, fine: /picture:/.test(o) })); });
   const pic = () => readFileSync(`.cache/scene/${SCENES[0]}.jpg`).toString('base64');
   const soft = await one(SCENES[0], 'swiftshader'); if (!soft.fine) die('the scene check does not run: node scripts/scene-check.mjs q-pork-cutlet');
-  const a = pic(); let gl = 'swiftshader', best = soft.s;
+  const a = pic(), ways = [['swiftshader', soft.s]];
   console.log(`one scene check, software drawing: ${soft.s.toFixed(1)} s`);
   if (WIN) {
     const g = await one(SCENES[0], 'd3d11'), b = g.fine && pic();
@@ -51,14 +51,20 @@ async function speed() {
         const w = document.createElement('canvas').getContext('webgl2'), e = w?.getExtension('WEBGL_debug_renderer_info'); return { diff: A.length === B.length ? d / (A.length / 4 * 3) : 255, name: e ? w.getParameter(e.UNMASKED_RENDERER_WEBGL) : '?' };
       }, [a, b]); await br.close(); delete process.env.JP_GL;
       console.log(`one scene check, ${r.name}: ${g.s.toFixed(1)} s, pictures differ by ${r.diff.toFixed(1)} of 255`);
-      if (r.diff < 6 && g.s < soft.s * 0.85) { gl = 'd3d11'; best = g.s; }
+      if (r.diff < 6) ways.push(['d3d11', g.s]);
     }
   }
-  const t = Date.now(), all = await Promise.all(SCENES.map((s) => one(s, gl))), eight = (Date.now() - t) / 1000, slow = eight / best;
-  // a builder checks for about a third of its time: eight checks at the same moment is what ten builders do at their busiest
-  const builders = all.some((x) => !x.fine) ? 3 : slow < 2.5 ? 10 : slow < 4 ? 8 : slow < 6 ? 6 : 3;
-  writeFileSync(CONFIG, JSON.stringify({ ...config(), gl, builders, check: +best.toFixed(1), eight: +eight.toFixed(1) }));
-  console.log(`eight checks at once: ${eight.toFixed(1)} s (${slow.toFixed(1)} times one)\n-> drawing with ${gl === 'd3d11' ? 'the graphics card' : 'software'}, ${builders} builders at once (${cpus().length} processor threads)`);
+  // what counts is many at once, not one alone: several browsers can queue up for one graphics card
+  let gl, eight = Infinity, check;
+  for (const [way, alone] of ways) {
+    const t = Date.now(), all = await Promise.all(SCENES.map((x) => one(x, way))), took = (Date.now() - t) / 1000, failed = all.filter((x) => !x.fine).length;
+    console.log(`eight checks at once, ${way === 'd3d11' ? 'graphics card' : 'software'}: ${took.toFixed(1)} s${failed ? `, ${failed} FAILED` : ''}`);
+    if (!failed && took < eight) { gl = way; eight = took; check = alone; }
+  }
+  // measured on Brad's PC (round 13): a builder spends about 270 s on a card, some 7 checks of it. Keep the checks under 70% of what the PC can do.
+  const threads = cpus().length, builders = gl ? Math.max(3, Math.min(10, Math.floor(threads * 0.65), Math.round(0.7 * (8 / eight) * 270 / 7))) : 3;
+  writeFileSync(CONFIG, JSON.stringify({ ...config(), gl: gl ?? 'swiftshader', builders, check: +(check ?? soft.s).toFixed(1), eight: gl ? +eight.toFixed(1) : null }));
+  console.log(`-> drawing with ${gl === 'd3d11' ? 'the graphics card' : 'software'}, ${builders} builders at once (${threads} processor threads)`);
 }
 async function setup() {
   const step = (name, r, fix) => { console.log(`${r.ok ? 'ok  ' : 'STOP'} ${name}`); if (!r.ok) die(`${last(r.err || r.out, 6)}\n${fix}`); };
@@ -178,7 +184,10 @@ async function finish(n) {
   lists(); const v = python('.venv-tts', ['scripts/verify-sentences.py', '--quiet']); console.log(last(v.out));
   const t = run('npm', ['run', 'test:full']); console.log(`${t.ok ? 'tests: pass' : 'TESTS FAIL'}\n${(t.out + t.err).split('\n').filter((l) => /^# (pass|fail)|^not ok|check ok|FAILED|^ - /.test(l)).join('\n')}`);
   const c = node('scripts/check-piece-costs.mjs', 'vignette', pattern); console.log(last(c.out + (c.ok ? '' : c.err), c.ok ? 1 : 8));
-  await sheet(`.cache/round/${n}.jpg`, all.map((x) => ({ file: `${dirs[R.groups.findIndex((g) => g.includes(x))]}/.cache/scene/${x.scene}.jpg`, caption: `${read(cardFile(x.id)).word ?? read(cardFile(x.id)).kanji}: ${x.sentence[0].replace(/\[[^\]]*\]!?/g, '')} ${x.sentence[1]}` })).filter((x) => existsSync(x.file)), { cols: 2, width: 900 });
+  // the whole loop of every scene again (a builder's last look may have been a close-up), four at a time
+  const queue = [...all], shoot = async () => { for (let x; (x = queue.shift());) await new Promise((ok) => spawn(process.execPath, ['scripts/scene-check.mjs', x.scene, '--n', '8'], { stdio: 'ignore' }).on('close', ok)); };
+  await Promise.all([shoot(), shoot(), shoot(), shoot()]);
+  await sheet(`.cache/round/${n}.jpg`, all.map((x) => ({ file: `.cache/scene/${x.scene}.jpg`, caption: `${read(cardFile(x.id)).word ?? read(cardFile(x.id)).kanji}: ${x.sentence[0].replace(/\[[^\]]*\]!?/g, '')} ${x.sentence[1]}` })).filter((x) => existsSync(x.file)), { cols: 2, width: 900 });
   console.log(`picture: ${fwd(resolve(`.cache/round/${n}.jpg`))}`); status(n); if (!t.ok || !c.ok) process.exit(1);
 }
 function clean(n) {

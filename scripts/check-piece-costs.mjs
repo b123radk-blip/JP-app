@@ -27,7 +27,7 @@ page.on('pageerror', (e) => errors.push(e.message));
 let bad = 0;
 for (const r of recipes.filter((x) => (!only || x[only] !== undefined) && (!pat || pat.test(x.vignette?.type ?? x.vignette ?? '')))) {
   await page.goto(`${BASE}?preview=1&cards=${ID}&card=${ID}&t=0&recipe=${encodeURIComponent(JSON.stringify(r))}`, { waitUntil: 'load' });
-  await page.waitForFunction(() => window.__app?.ready && window.__app.info().player?.effect, null, { timeout: 60000 }).catch(() => { throw new Error(`never ready: ${JSON.stringify(r.vignette ?? r)} ${errors.join(' | ')}`); });
+  await page.waitForFunction(() => window.__app?.ready && window.__app.info().player?.effect, null, { timeout: 120000 }).catch(() => { throw new Error(`never ready: ${JSON.stringify(r.vignette ?? r)} ${errors.join(' | ')}`); });
   const built = await page.evaluate(() => window.__app.info().player.effect), est = estimateCost(normalizeRecipe(r), data.strokes.length, data.components);
   const ok = built.drawCalls === est.drawCalls && built.particles === est.particles && built.pointLights === est.pointLights;
   if (!ok) { bad++; console.log(`MISMATCH ${JSON.stringify(r)}: built ${JSON.stringify(built)} declared ${JSON.stringify(est)}`); }
