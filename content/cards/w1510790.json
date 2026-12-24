@@ -1,0 +1,22 @@
+{
+  "id": "w1510790",
+  "type": "word",
+  "word": "変わる",
+  "primaryReading": "かわる",
+  "furigana": [{ "text": "変", "reading": "か" }, { "text": "わる" }],
+  "meaning": "to change; to be transformed",
+  "pos": ["v5r", "vi"],
+  "kanji": ["5909"],
+  "builtFrom": [{ "k": "変", "m": "change" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "カメレオンの" }, { "text": "色", "reading": "いろ" }, { "text": "が" }, { "text": "変", "reading": "か" }, { "text": "わりました。" } ],
+      "en": "The chameleon's colour changed.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 13" },
+  "source": { "jmdict": 1510790, "jlpt": 4 }
+}

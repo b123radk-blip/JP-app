@@ -1,0 +1,22 @@
+{
+  "id": "w1378520",
+  "type": "word",
+  "word": "生きる",
+  "primaryReading": "いきる",
+  "furigana": [{ "text": "生", "reading": "い" }, { "text": "きる" }],
+  "meaning": "to live; to exist",
+  "pos": ["v1", "vi"],
+  "kanji": ["751f"],
+  "builtFrom": [{ "k": "生", "m": "life" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "カメは" }, { "text": "百年", "reading": "ひゃくねん" }, { "text": "以上", "reading": "いじょう" }, { "text": "生", "reading": "い" }, { "text": "きます。" } ],
+      "en": "Tortoises live for more than 100 years.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 13" },
+  "source": { "jmdict": 1378520, "jlpt": 4 }
+}

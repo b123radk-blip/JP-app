@@ -1,4 +1,38 @@
 {
+ "5929": {
+  "text": "あしたの天気はどうですか。",
+  "en": "What will the weather be like tomorrow?"
+ },
+ "5973": {
+  "text": "あの女の人は先生です。",
+  "en": "That woman is a teacher."
+ },
+ "7528": {
+  "text": "今日は用があります。",
+  "en": "I have something to do today."
+ },
+ "7530": {
+  "text": "ここは田んぼです。",
+  "en": "This is a rice paddy."
+ },
+ "8033": {
+  "text": "うさぎは耳が長い。",
+  "en": "Rabbits have long ears."
+ },
+ "8449": {
+  "text": "葉が赤くなりました。",
+  "en": "The leaves turned red."
+ },
+ "8981": {
+  "text": "お金は要りません。",
+  "en": "No money is needed.",
+  "surface": "要り"
+ },
+ "9055": {
+  "text": "答えが違います。",
+  "en": "The answer is wrong.",
+  "surface": "違い"
+ },
  "_note": "Written example sentences for cards Tatoeba cannot serve (counters and dates there use digits). Same checks as Tatoeba sentences (scripts/pick-sentences.py), and needsNativeReview like every sentence. \"surface\": how the word appears in the sentence when conjugated (知っ for 知る).",
  "4e00": {
   "text": "一時に会いましょう。",
@@ -8,21 +42,9 @@
   "text": "あの人はだれですか。",
   "en": "Who is that person?"
  },
- "5929": {
-  "text": "あしたの天気はどうですか。",
-  "en": "What will the weather be like tomorrow?"
- },
- "5973": {
-  "text": "あの女の人は先生です。",
-  "en": "That woman is a teacher."
- },
  "624b": {
   "text": "手を洗ってください。",
   "en": "Please wash your hands."
- },
- "7530": {
-  "text": "ここは田んぼです。",
-  "en": "This is a rice paddy."
  },
  "767e": {
   "text": "このりんごは百円です。",
@@ -31,10 +53,6 @@
  "79c1": {
   "text": "私は学生です。",
   "en": "I am a student."
- },
- "8033": {
-  "text": "うさぎは耳が長い。",
-  "en": "Rabbits have long ears."
  },
  "8eca": {
   "text": "車で学校へ行きます。",
@@ -210,10 +228,6 @@
   "en": "Please wash your hands.",
   "surface": "洗っ"
  },
- "8449": {
-  "text": "葉が赤くなりました。",
-  "en": "The leaves turned red."
- },
  "w1270590": {
   "text": "毎朝、御飯を食べます。",
   "en": "I eat rice every morning."
@@ -245,10 +259,6 @@
   "text": "次は私の番です。",
   "en": "It's my turn next."
  },
- "7528": {
-  "text": "今日は用があります。",
-  "en": "I have something to do today."
- },
  "9cf4": {
   "text": "鳥が鳴いています。",
   "en": "The birds are singing.",
@@ -274,16 +284,6 @@
  "w1008460": {
   "text": "高いです。でも、買います。",
   "en": "It's expensive. But I'll buy it."
- },
- "9055": {
-  "text": "答えが違います。",
-  "en": "The answer is wrong.",
-  "surface": "違い"
- },
- "8981": {
-  "text": "お金は要りません。",
-  "en": "No money is needed.",
-  "surface": "要り"
  },
  "8a08": {
   "text": "旅行の計画を立てましょう。",
@@ -989,5 +989,53 @@
  "w1548370": {
   "text": "隣の人に犬の世話を頼みました。",
   "en": "I asked my neighbor to look after my dog."
+ },
+ "w1259140": {
+  "text": "窓から高い山が見えます。",
+  "en": "A high mountain is visible from the window."
+ },
+ "w1340000": {
+  "text": "船が港を出発しました。",
+  "en": "The ship departed from the harbour."
+ },
+ "w1172830": {
+  "text": "祖母は速い車を運転します。",
+  "en": "My grandmother drives a fast car."
+ },
+ "w1486360": {
+  "text": "クジャクの羽は美しいです。",
+  "en": "The peacock's feathers are beautiful."
+ },
+ "w1378520": {
+  "text": "カメは百年以上生きます。",
+  "en": "Tortoises live for more than 100 years."
+ },
+ "w1252090": {
+  "text": "旅行の計画を立てています。",
+  "en": "We are planning a trip."
+ },
+ "w1312420": {
+  "text": "剣道の試合を見ました。",
+  "en": "I watched a kendo match."
+ },
+ "w1365250": {
+  "text": "親切な人が席を譲りました。",
+  "en": "A kind person gave up their seat."
+ },
+ "w1510790": {
+  "text": "カメレオンの色が変わりました。",
+  "en": "The chameleon's colour changed."
+ },
+ "w1426530": {
+  "text": "頭に注意してください。",
+  "en": "Please watch your head."
+ },
+ "w1156530": {
+  "text": "みんなの意見が違います。",
+  "en": "Everyone has a different opinion."
+ },
+ "w1358490": {
+  "text": "家族で食事をしています。",
+  "en": "The family is having a meal."
  }
 }

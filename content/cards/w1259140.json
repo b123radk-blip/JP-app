@@ -1,0 +1,22 @@
+{
+  "id": "w1259140",
+  "type": "word",
+  "word": "見える",
+  "primaryReading": "みえる",
+  "furigana": [{ "text": "見", "reading": "み" }, { "text": "える" }],
+  "meaning": "to be seen; to be visible",
+  "pos": ["v1", "vi"],
+  "kanji": ["898b"],
+  "builtFrom": [{ "k": "見", "m": "see" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "窓", "reading": "まど" }, { "text": "から" }, { "text": "高", "reading": "たか" }, { "text": "い" }, { "text": "山", "reading": "やま" }, { "text": "が" }, { "text": "見", "reading": "み" }, { "text": "えます。" } ],
+      "en": "A high mountain is visible from the window.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 13" },
+  "source": { "jmdict": 1259140, "jlpt": 4 }
+}

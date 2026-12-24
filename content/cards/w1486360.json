@@ -1,0 +1,22 @@
+{
+  "id": "w1486360",
+  "type": "word",
+  "word": "美しい",
+  "primaryReading": "うつくしい",
+  "furigana": [{ "text": "美", "reading": "うつく" }, { "text": "しい" }],
+  "meaning": "beautiful; pretty",
+  "pos": ["adj-i"],
+  "kanji": ["7f8e"],
+  "builtFrom": [{ "k": "美", "m": "beauty" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "クジャクの" }, { "text": "羽", "reading": "はね" }, { "text": "は" }, { "text": "美", "reading": "うつく" }, { "text": "しいです。" } ],
+      "en": "The peacock's feathers are beautiful.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 13" },
+  "source": { "jmdict": 1486360, "jlpt": 4 }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w1358490",
+  "type": "word",
+  "word": "食事",
+  "primaryReading": "しょくじ",
+  "furigana": [{ "text": "食事", "reading": "しょくじ" }],
+  "meaning": "meal",
+  "pos": ["n", "vs", "vi"],
+  "kanji": ["98df", "4e8b"],
+  "builtFrom": [{ "k": "食", "m": "eat" }, { "k": "事", "m": "matter" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "家族", "reading": "かぞく" }, { "text": "で" }, { "text": "食事", "reading": "しょくじ" }, { "text": "をしています。" } ],
+      "en": "The family is having a meal.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 13" },
+  "source": { "jmdict": 1358490, "jlpt": 4 }
+}

@@ -1,0 +1,26 @@
+Folder: G:/AI/JP-app/.cache/scenes/r13/q-peacock-fan (work only there). 3 cards by one builder, in this order. Each gets its own look, its own two files (<scene>.js and <scene>-parts.js) and the full care of a card built alone.
+- 美しい "beautiful; pretty", card w1486360, scene q-peacock-fan
+- 生きる "to live; to exist", card w1378520, scene q-tortoise-century
+- 計画 "plan; project", card w1252090, scene q-trip-map-cat
+
+Finish one card completely (write, check, fix, `--final`, commit with the word as message) before you write the next. The last deserves as many looks at its picture sheet as the first: usually 3 to 5 rounds for each card. The aim of 10 to 14 tool calls is per card.
+
+# 美しい "beautiful; pretty": q-peacock-fan
+The card's sentence, which the scene must show: クジャクの羽は美しいです。 "The peacock's feathers are beautiful."
+[graphic] Like a precious folding screen: a dark, almost black teal background with a faint gold leaf shimmer, a mossy stone terrace as the floor. A peacock stands in profile, neck of deep shining blue, small crown, the long train lying behind him like a dull green cloth. A plain brown hen picks at some grains in front and takes no notice. He shakes himself, a shiver runs along the train, it rises, and opens feather by feather into an enormous round fan: rows of eyes in gold, copper, turquoise and violet, each lighting up as it swings into place, from the middle to both sides. He turns to face us, the fan trembles and a wave of light runs through it in rings. The hen lifts her head, at last, stops chewing, and a grain falls out of her beak. Hold: the complete open fan, symmetrical, glowing, the longest beat. Then it closes like a paper fan and she goes on eating.
+Focus: BEAUTIFUL: the open fan of eyes, rich in colour, perfectly regular, as big as the scene allows and not cut off.
+Avoid: flowers (the kanji's own card), a make-up mirror, a cartoon bird, a woman.
+
+# 生きる "to live; to exist": q-tortoise-century
+The card's sentence, which the scene must show: カメは百年以上生きます。 "Tortoises live for more than 100 years."
+[characters] One garden, one place, a hundred years. In the middle, large, a giant tortoise with a high, scarred, finely patterned shell; behind it a stone wall, a small tree and a wooden bench. A little girl (toy, about six, red ribbon, old-fashioned dress) crouches and holds out a leaf; the tortoise stretches its neck slowly and bites. Light sweeps over like a year going by, leaves fall, snow flies, blossom comes: the tree is taller, and a grown woman with the same red ribbon holds out a leaf; bite. Again the seasons sweep: the tree is thick and wide, and an old lady with white hair and the red ribbon sits on the bench and holds out a leaf; bite. Again: she ties her ribbon in the hair of a small granddaughter, and the girl holds out the leaf. The tortoise chews exactly as on the first day and blinks slowly. Hold: the old lady and the girl beside the calm, chewing, breathing tortoise under the great tree, the longest beat.
+Focus: TO LIVE: the tortoise breathes, blinks and eats through all the years. It stays the biggest thing, with a clearly living head; its shell lifts a little with each breath.
+Avoid: graves, sadness or illness, a birth, an egg, clocks or calendars, writing. The girl's skirt covers her knees when she crouches.
+
+# 計画 "plan; project": q-trip-map-cat
+The card's sentence, which the scene must show: 旅行の計画を立てています。 "We are planning a trip."
+[hands] Dry humour. A large map lies on an oak table under a warm lamp in the evening, tilted well towards us: sea in pale blue, an island in cream with raised paper mountains, a forest, a lake, a hot spring with a wisp of steam, a castle, a beach; pictures only, no writing. Two pairs of hands, one from the right in a blue jumper, one from the upper edge in a mustard shirt, plan together: one sets a red pin at the harbour, the other one at the castle, then lake, then hot spring; a red thread is pulled from pin to pin and draws the route; a tiny wooden train is put at the start and pushed along the thread as a test. Then a big ginger cat steps on to the map and lies down right on the middle of the route. The hands stop, both turn palms up, consider; then the pins are moved and the thread is laid in a neat curve round the cat. A finger follows the new route to the end and taps it. Hold: the finished route, thread and pins, round the sleeping cat, fingers pointing at the goal, the longest beat.
+Focus: a PLAN: the route being laid out in pins and red thread before anybody travels. Red thread thick and bright enough to be seen at once.
+Avoid: building plans, tape measures and clocks (the kanji's cards), a calendar, a treasure cross, a real country's shape, detached hands: all have sleeves that run out of the picture.
+
+Work: first read G:/AI/JP-app/.claude/agents/scene-builder.md and follow that version where it differs from yours. Leave the sentences on the cards alone. Keep the scene right of the word: nothing at x < 0.12. Indoor scenes have a floor, and people stand on it. Check the loop once with `--n 12` when it is nearly done, looking for stiff or odd moments between the poses. Other builders share the machine: command timeouts of 5 minutes, nothing in the background.

@@ -1,0 +1,22 @@
+{
+  "id": "w1340000",
+  "type": "word",
+  "word": "出発",
+  "primaryReading": "しゅっぱつ",
+  "furigana": [{ "text": "出発", "reading": "しゅっぱつ" }],
+  "meaning": "departure; leaving",
+  "pos": ["n", "vs", "vi"],
+  "kanji": ["51fa", "767a"],
+  "builtFrom": [{ "k": "出", "m": "exit" }, { "k": "発", "m": "departure" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "船", "reading": "ふね" }, { "text": "が" }, { "text": "港", "reading": "みなと" }, { "text": "を" }, { "text": "出発", "reading": "しゅっぱつ" }, { "text": "しました。" } ],
+      "en": "The ship departed from the harbour.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 13" },
+  "source": { "jmdict": 1340000, "jlpt": 4 }
+}

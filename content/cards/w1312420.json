@@ -1,0 +1,22 @@
+{
+  "id": "w1312420",
+  "type": "word",
+  "word": "試合",
+  "primaryReading": "しあい",
+  "furigana": [{ "text": "試", "reading": "し" }, { "text": "合", "reading": "あい" }],
+  "meaning": "match; game",
+  "pos": ["n", "vs", "vi"],
+  "kanji": ["8a66", "5408"],
+  "builtFrom": [{ "k": "試", "m": "test" }, { "k": "合", "m": "fit" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "剣道", "reading": "けんどう" }, { "text": "の" }, { "text": "試合", "reading": "しあい" }, { "text": "を" }, { "text": "見", "reading": "み" }, { "text": "ました。" } ],
+      "en": "I watched a kendo match.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 13" },
+  "source": { "jmdict": 1312420, "jlpt": 4 }
+}

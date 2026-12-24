@@ -1,0 +1,22 @@
+{
+  "id": "w1156530",
+  "type": "word",
+  "word": "意見",
+  "primaryReading": "いけん",
+  "furigana": [{ "text": "意", "reading": "い" }, { "text": "見", "reading": "けん" }],
+  "meaning": "opinion; view",
+  "pos": ["n"],
+  "kanji": ["610f", "898b"],
+  "builtFrom": [{ "k": "意", "m": "idea" }, { "k": "見", "m": "see" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "みんなの" }, { "text": "意見", "reading": "いけん" }, { "text": "が" }, { "text": "違", "reading": "ちが" }, { "text": "います。" } ],
+      "en": "Everyone has a different opinion.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 13" },
+  "source": { "jmdict": 1156530, "jlpt": 4 }
+}

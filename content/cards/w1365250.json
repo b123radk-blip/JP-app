@@ -1,0 +1,22 @@
+{
+  "id": "w1365250",
+  "type": "word",
+  "word": "親切",
+  "primaryReading": "しんせつ",
+  "furigana": [{ "text": "親", "reading": "しん" }, { "text": "切", "reading": "せつ" }],
+  "meaning": "kind; gentle",
+  "pos": ["adj-na", "n"],
+  "kanji": ["89aa", "5207"],
+  "builtFrom": [{ "k": "親", "m": "parent" }, { "k": "切", "m": "cut" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "親切", "reading": "しんせつ" }, { "text": "な" }, { "text": "人", "reading": "ひと" }, { "text": "が" }, { "text": "席", "reading": "せき" }, { "text": "を" }, { "text": "譲", "reading": "ゆず" }, { "text": "りました。" } ],
+      "en": "A kind person gave up their seat.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 13" },
+  "source": { "jmdict": 1365250, "jlpt": 4 }
+}

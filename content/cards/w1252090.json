@@ -1,0 +1,22 @@
+{
+  "id": "w1252090",
+  "type": "word",
+  "word": "計画",
+  "primaryReading": "けいかく",
+  "furigana": [{ "text": "計", "reading": "けい" }, { "text": "画", "reading": "かく" }],
+  "meaning": "plan; project",
+  "pos": ["n", "vs", "vt"],
+  "kanji": ["8a08", "753b"],
+  "builtFrom": [{ "k": "計", "m": "plan" }, { "k": "画", "m": "picture" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "旅行", "reading": "りょこう" }, { "text": "の" }, { "text": "計画", "reading": "けいかく" }, { "text": "を" }, { "text": "立", "reading": "た" }, { "text": "てています。" } ],
+      "en": "We are planning a trip.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 13" },
+  "source": { "jmdict": 1252090, "jlpt": 4 }
+}

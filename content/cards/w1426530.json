@@ -1,0 +1,22 @@
+{
+  "id": "w1426530",
+  "type": "word",
+  "word": "注意",
+  "primaryReading": "ちゅうい",
+  "furigana": [{ "text": "注", "reading": "ちゅう" }, { "text": "意", "reading": "い" }],
+  "meaning": "care; caution",
+  "pos": ["n", "vs", "vi"],
+  "kanji": ["6ce8", "610f"],
+  "builtFrom": [{ "k": "注", "m": "pour" }, { "k": "意", "m": "idea" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "頭", "reading": "あたま" }, { "text": "に" }, { "text": "注意", "reading": "ちゅうい" }, { "text": "してください。" } ],
+      "en": "Please watch your head.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 13" },
+  "source": { "jmdict": 1426530, "jlpt": 4 }
+}
