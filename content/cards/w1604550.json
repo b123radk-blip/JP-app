@@ -8,7 +8,7 @@
   "pos": ["v5r", "vi"],
   "kanji": ["898b"],
   "builtFrom": [{ "k": "見", "m": "see" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-glasses-found"}},
   "sentences": [
     {
       "segments": [ { "text": "眼鏡", "reading": "めがね" }, { "text": "が" }, { "text": "見", "reading": "み" }, { "text": "つかりました。" } ],

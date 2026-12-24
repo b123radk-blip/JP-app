@@ -8,7 +8,7 @@
   "pos": ["v5r", "vt"],
   "kanji": ["9001"],
   "builtFrom": [{ "k": "送", "m": "escort" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-parcel-journey"}},
   "sentences": [
     {
       "segments": [ { "text": "孫", "reading": "まご" }, { "text": "に" }, { "text": "荷物", "reading": "にもつ" }, { "text": "を" }, { "text": "送", "reading": "おく" }, { "text": "りました。" } ],

@@ -8,7 +8,7 @@
   "pos": ["v5b", "vt"],
   "kanji": ["904b"],
   "builtFrom": [{ "k": "運", "m": "carry" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-piano-stairs"}},
   "sentences": [
     {
       "segments": [ { "text": "二人", "reading": "ふたり" }, { "text": "でピアノを" }, { "text": "運", "reading": "はこ" }, { "text": "びます。" } ],

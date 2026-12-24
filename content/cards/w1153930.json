@@ -8,7 +8,7 @@
   "pos": ["n", "adj-na"],
   "kanji": ["5b89", "5168"],
   "builtFrom": [{ "k": "安", "m": "relax" }, { "k": "全", "m": "whole" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:golden","vignette":{"type":"q-rope-holds"}},
   "sentences": [
     {
       "segments": [ { "text": "ロープがあるから" }, { "text": "安全", "reading": "あんぜん" }, { "text": "です。" } ],

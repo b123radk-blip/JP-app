@@ -8,7 +8,7 @@
   "pos": ["n", "vs", "vi"],
   "kanji": ["6c34", "6cf3"],
   "builtFrom": [{ "k": "水", "m": "water" }, { "k": "泳", "m": "swim" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:deep","vignette":{"type":"q-swim-race"}},
   "sentences": [
     {
       "segments": [ { "text": "水泳", "reading": "すいえい" }, { "text": "の" }, { "text": "選手", "reading": "せんしゅ" }, { "text": "が" }, { "text": "飛", "reading": "と" }, { "text": "び" }, { "text": "込", "reading": "こ" }, { "text": "みました。" } ],

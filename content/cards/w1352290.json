@@ -8,7 +8,7 @@
   "pos": ["v5r", "vi"],
   "kanji": ["4e0a"],
   "builtFrom": [{ "k": "上", "m": "up" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-kite-rises"}},
   "sentences": [
     {
       "segments": [ { "text": "凧", "reading": "たこ" }, { "text": "が" }, { "text": "空", "reading": "そら" }, { "text": "に" }, { "text": "上", "reading": "あ" }, { "text": "がりました。" } ],

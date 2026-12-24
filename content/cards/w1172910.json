@@ -8,7 +8,7 @@
   "pos": ["n", "vs", "vi"],
   "kanji": ["904b", "52d5"],
   "builtFrom": [{ "k": "運", "m": "carry" }, { "k": "動", "m": "move" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-park-exercise"}},
   "sentences": [
     {
       "segments": [ { "text": "毎朝", "reading": "まいあさ" }, { "text": "みんなで" }, { "text": "運動", "reading": "うんどう" }, { "text": "します。" } ],

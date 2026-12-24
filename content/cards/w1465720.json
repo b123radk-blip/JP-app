@@ -8,7 +8,7 @@
   "pos": ["n", "vs", "vi"],
   "kanji": ["5165", "9662"],
   "builtFrom": [{ "k": "入", "m": "enter" }, { "k": "院", "m": "institution" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-grandpa-ward"}},
   "sentences": [
     {
       "segments": [ { "text": "祖父", "reading": "そふ" }, { "text": "は" }, { "text": "入院", "reading": "にゅういん" }, { "text": "しています。" } ],

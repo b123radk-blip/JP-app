@@ -199,3 +199,12 @@ The full `npm run e2e` showed that 頼む still pointed at an empty stub (a plan
 - Many thin things in front of a big one hide it: thirty paper ribbons became sixteen, and the ship larger (出発).
 - A kanji with a dark look (発) needs a lighter sky than `golden`: `dawn`.
 - 富士山 is read differently by the two checkers; the sentence says 高い山.
+
+## Round 14 (2026-12-24): 30 N4 words in ten groups, ten builders at once
+送る 返事 住所 | 運ぶ 無理 集める | 間に合う 通る 運転手 | 赤ちゃん 起こす 入院 | 火事 台風 安全 | 思い出す 考える 決める | 見つかる 正しい だめ | 運動 水泳 楽しむ | 社長 会話 教会 | 空気 上がる 用意
+141,000-179,000 tokens a group, 1,608,000 in all, 54,000 a card. None was rebuilt; five got a small fix from the director.
+- Meanings set to the sense the scene and sentence use: 無理 "impossible", 起こす "to wake; to wake up".
+- Abstract words that worked: 会話 as a game of catch with speech bubbles, 住所 as three pictures that lead to one door, だめ as crossed forearms.
+- A smooth plain tube rising from somebody's lap can look rude: the plaster leg (入院) got a pyjama knee, a standing foot and toes.
+- Hands fade out before they leave the table, not under it (送る). A sleeve whose elbow comes straight at the viewer shows its open end (だめ): lead it out to the side, but let the wrist check have the last word.
+- One stray bright thing (a red shirt in the typhoon) takes the eye off the word: leave it out.

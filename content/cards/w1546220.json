@@ -8,7 +8,7 @@
   "pos": ["n", "vs", "vt"],
   "kanji": ["7528", "610f"],
   "builtFrom": [{ "k": "用", "m": "utilize" }, { "k": "意", "m": "idea" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:twilight","vignette":{"type":"q-squirrel-winter"}},
   "sentences": [
     {
       "segments": [ { "text": "リスが" }, { "text": "冬", "reading": "ふゆ" }, { "text": "の" }, { "text": "用意", "reading": "ようい" }, { "text": "をしています。" } ],

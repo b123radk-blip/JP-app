@@ -8,7 +8,7 @@
   "pos": ["v1", "vt"],
   "kanji": ["6c7a"],
   "builtFrom": [{ "k": "決", "m": "decide" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-rock-paper"}},
   "sentences": [
     {
       "segments": [ { "text": "じゃんけんで" }, { "text": "決", "reading": "き" }, { "text": "めます。" } ],

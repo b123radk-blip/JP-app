@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["793e", "9577"],
   "builtFrom": [{ "k": "社", "m": "company" }, { "k": "長", "m": "long" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:dusk","vignette":{"type":"q-dog-president"}},
   "sentences": [
     {
       "segments": [ { "text": "うちの" }, { "text": "社長", "reading": "しゃちょう" }, { "text": "は" }, { "text": "犬", "reading": "いぬ" }, { "text": "です。" } ],

@@ -8,7 +8,7 @@
   "pos": ["v1", "vt"],
   "kanji": ["8003"],
   "builtFrom": [{ "k": "考", "m": "consider" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:golden","vignette":{"type":"q-chess-pigeon"}},
   "sentences": [
     {
       "segments": [ { "text": "次", "reading": "つぎ" }, { "text": "の" }, { "text": "手", "reading": "て" }, { "text": "を" }, { "text": "考", "reading": "かんが" }, { "text": "えています。" } ],

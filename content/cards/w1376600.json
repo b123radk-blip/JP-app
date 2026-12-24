@@ -8,7 +8,7 @@
   "pos": ["adj-i"],
   "kanji": ["6b63"],
   "builtFrom": [{ "k": "正", "m": "correct" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-right-wire"}},
   "sentences": [
     {
       "segments": [ { "text": "正", "reading": "ただ" }, { "text": "しい" }, { "text": "線", "reading": "せん" }, { "text": "を" }, { "text": "切", "reading": "き" }, { "text": "りました。" } ],

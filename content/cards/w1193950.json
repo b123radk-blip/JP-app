@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["706b", "4e8b"],
   "builtFrom": [{ "k": "火", "m": "fire" }, { "k": "事", "m": "matter" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-house-fire"}},
   "sentences": [
     {
       "segments": [ { "text": "隣", "reading": "となり" }, { "text": "の" }, { "text": "家", "reading": "いえ" }, { "text": "が" }, { "text": "火事", "reading": "かじ" }, { "text": "です。" } ],

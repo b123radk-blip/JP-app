@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["8d64"],
   "builtFrom": [{ "k": "赤", "m": "red" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-baby-laughs"}},
   "sentences": [
     {
       "segments": [ { "text": "赤", "reading": "あか" }, { "text": "ちゃんが" }, { "text": "笑", "reading": "わら" }, { "text": "いました。" } ],

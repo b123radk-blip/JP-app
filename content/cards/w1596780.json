@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["53f0", "98a8"],
   "builtFrom": [{ "k": "台", "m": "pedestal" }, { "k": "風", "m": "wind" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:dusk","vignette":{"type":"q-typhoon-eye"}},
   "sentences": [
     {
       "segments": [ { "text": "大", "reading": "おお" }, { "text": "きな" }, { "text": "台風", "reading": "たいふう" }, { "text": "が" }, { "text": "来", "reading": "き" }, { "text": "ました。" } ],

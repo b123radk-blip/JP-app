@@ -8,7 +8,7 @@
   "pos": ["adj-na", "n"],
   "kanji": ["7121", "7406"],
   "builtFrom": [{ "k": "無", "m": "nothingness" }, { "k": "理", "m": "logic" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:dusk","vignette":{"type":"q-elephant-car"}},
   "sentences": [
     {
       "segments": [ { "text": "ゾウが" }, { "text": "車", "reading": "くるま" }, { "text": "に" }, { "text": "乗", "reading": "の" }, { "text": "るのは" }, { "text": "無理", "reading": "むり" }, { "text": "です。" } ],

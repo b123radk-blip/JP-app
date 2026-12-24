@@ -8,7 +8,7 @@
   "pos": ["v5s", "vt"],
   "kanji": ["601d", "51fa"],
   "builtFrom": [{ "k": "思", "m": "think" }, { "k": "出", "m": "exit" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-shell-summer"}},
   "sentences": [
     {
       "segments": [ { "text": "夏", "reading": "なつ" }, { "text": "の" }, { "text": "海", "reading": "うみ" }, { "text": "を" }, { "text": "思", "reading": "おも" }, { "text": "い" }, { "text": "出", "reading": "だ" }, { "text": "しました。" } ],

@@ -8,7 +8,7 @@
   "pos": ["v1", "vt"],
   "kanji": ["96c6"],
   "builtFrom": [{ "k": "集", "m": "gather" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-shell-tray"}},
   "sentences": [
     {
       "segments": [ { "text": "妹", "reading": "いもうと" }, { "text": "は" }, { "text": "貝", "reading": "かい" }, { "text": "を" }, { "text": "集", "reading": "あつ" }, { "text": "めています。" } ],

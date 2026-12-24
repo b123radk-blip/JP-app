@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["904b", "8ee2", "624b"],
   "builtFrom": [{ "k": "運", "m": "carry" }, { "k": "転", "m": "revolve" }, { "k": "手", "m": "hand" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-bus-driver-salute"}},
   "sentences": [
     {
       "segments": [ { "text": "バスの" }, { "text": "運転手", "reading": "うんてんしゅ" }, { "text": "が" }, { "text": "手", "reading": "て" }, { "text": "を" }, { "text": "振", "reading": "ふ" }, { "text": "りました。" } ],

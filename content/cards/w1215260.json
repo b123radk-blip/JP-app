@@ -8,7 +8,7 @@
   "pos": ["v5u", "vi"],
   "kanji": ["9593", "5408"],
   "builtFrom": [{ "k": "間", "m": "interval" }, { "k": "合", "m": "fit" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-fireworks-just"}},
   "sentences": [
     {
       "segments": [ { "text": "花火", "reading": "はなび" }, { "text": "に" }, { "text": "間", "reading": "ま" }, { "text": "に" }, { "text": "合", "reading": "あ" }, { "text": "いました。" } ],

@@ -8,7 +8,7 @@
   "pos": ["v5m", "vt"],
   "kanji": ["697d"],
   "builtFrom": [{ "k": "楽", "m": "music" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-coaster-grandpa"}},
   "sentences": [
     {
       "segments": [ { "text": "祖父", "reading": "そふ" }, { "text": "だけが" }, { "text": "楽", "reading": "たの" }, { "text": "しんでいます。" } ],

@@ -8,7 +8,7 @@
   "pos": ["n", "vs", "vi"],
   "kanji": ["8fd4", "4e8b"],
   "builtFrom": [{ "k": "返", "m": "return" }, { "k": "事", "m": "matter" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-bottle-reply"}},
   "sentences": [
     {
       "segments": [ { "text": "すぐに" }, { "text": "返事", "reading": "へんじ" }, { "text": "が" }, { "text": "来", "reading": "き" }, { "text": "ました。" } ],

@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["4f4f", "6240"],
   "builtFrom": [{ "k": "住", "m": "dwell" }, { "k": "所", "m": "place" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:dusk","vignette":{"type":"q-address-blue-door"}},
   "sentences": [
     {
       "segments": [ { "text": "この" }, { "text": "住所", "reading": "じゅうしょ" }, { "text": "に" }, { "text": "手紙", "reading": "てがみ" }, { "text": "を" }, { "text": "届", "reading": "とど" }, { "text": "けます。" } ],
