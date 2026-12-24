@@ -1,0 +1,22 @@
+{
+  "id": "w1190860",
+  "type": "word",
+  "word": "おかしい",
+  "primaryReading": "おかしい",
+  "furigana": [{ "text": "おかしい" }],
+  "meaning": "funny; amusing",
+  "pos": ["adj-i"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "鏡", "reading": "かがみ" }, { "text": "の" }, { "text": "中", "reading": "なか" }, { "text": "の" }, { "text": "顔", "reading": "かお" }, { "text": "がおかしいです。" } ],
+      "en": "My face in the mirror looks funny.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1190860, "jlpt": 4 }
+}

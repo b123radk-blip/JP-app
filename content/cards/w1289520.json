@@ -1,0 +1,22 @@
+{
+  "id": "w1289520",
+  "type": "word",
+  "word": "今夜",
+  "primaryReading": "こんや",
+  "furigana": [{ "text": "今", "reading": "こん" }, { "text": "夜", "reading": "や" }],
+  "meaning": "this evening; tonight",
+  "pos": ["n", "adv"],
+  "kanji": ["4eca", "591c"],
+  "builtFrom": [{ "k": "今", "m": "now" }, { "k": "夜", "m": "night" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "今夜", "reading": "こんや" }, { "text": "は" }, { "text": "庭", "reading": "にわ" }, { "text": "で" }, { "text": "寝", "reading": "ね" }, { "text": "ます。" } ],
+      "en": "Tonight I'm sleeping in the garden.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1289520, "jlpt": 4 }
+}

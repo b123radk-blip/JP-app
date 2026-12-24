@@ -1,0 +1,22 @@
+{
+  "id": "w1284430",
+  "type": "word",
+  "word": "合う",
+  "primaryReading": "あう",
+  "furigana": [{ "text": "合", "reading": "あ" }, { "text": "う" }],
+  "meaning": "to fit; to match",
+  "pos": ["v5u", "vi"],
+  "kanji": ["5408"],
+  "builtFrom": [{ "k": "合", "m": "fit" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "やっと" }, { "text": "合", "reading": "あ" }, { "text": "う" }, { "text": "鍵", "reading": "かぎ" }, { "text": "を" }, { "text": "見", "reading": "み" }, { "text": "つけました。" } ],
+      "en": "At last I found the key that fits.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1284430, "jlpt": 4 }
+}

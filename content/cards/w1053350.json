@@ -1,0 +1,22 @@
+{
+  "id": "w1053350",
+  "type": "word",
+  "word": "コンピュータ",
+  "primaryReading": "コンピュータ",
+  "furigana": [{ "text": "コンピュータ" }],
+  "meaning": "computer",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "昔", "reading": "むかし" }, { "text": "のコンピュータは" }, { "text": "大", "reading": "おお" }, { "text": "きかったです。" } ],
+      "en": "Computers used to be huge.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1053350, "jlpt": 4 }
+}

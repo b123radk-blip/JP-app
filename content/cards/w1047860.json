@@ -1,0 +1,22 @@
+{
+  "id": "w1047860",
+  "type": "word",
+  "word": "ケーキ",
+  "primaryReading": "ケーキ",
+  "furigana": [{ "text": "ケーキ" }],
+  "meaning": "cake",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "ケーキをきれいに" }, { "text": "切", "reading": "き" }, { "text": "りました。" } ],
+      "en": "I cut the cake neatly.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1047860, "jlpt": 4 }
+}

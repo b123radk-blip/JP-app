@@ -1,0 +1,22 @@
+{
+  "id": "w1591420",
+  "type": "word",
+  "word": "決まる",
+  "primaryReading": "きまる",
+  "furigana": [{ "text": "決", "reading": "き" }, { "text": "まる" }],
+  "meaning": "to be decided; to be settled",
+  "pos": ["v5r", "vi"],
+  "kanji": ["6c7a"],
+  "builtFrom": [{ "k": "決", "m": "decide" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "旅行", "reading": "りょこう" }, { "text": "の" }, { "text": "場所", "reading": "ばしょ" }, { "text": "が" }, { "text": "決", "reading": "き" }, { "text": "まりました。" } ],
+      "en": "The place for our trip is decided.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1591420, "jlpt": 4 }
+}

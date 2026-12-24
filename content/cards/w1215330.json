@@ -1,0 +1,22 @@
+{
+  "id": "w1215330",
+  "type": "word",
+  "word": "間違える",
+  "primaryReading": "まちがえる",
+  "furigana": [{ "text": "間", "reading": "ま" }, { "text": "違", "reading": "ちが" }, { "text": "える" }],
+  "meaning": "to make a mistake (in)",
+  "pos": ["v1", "vt"],
+  "kanji": ["9593", "9055"],
+  "builtFrom": [{ "k": "間", "m": "interval" }, { "k": "違", "m": "differ" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "部屋", "reading": "へや" }, { "text": "を" }, { "text": "間違", "reading": "まちが" }, { "text": "えてしまいました。" } ],
+      "en": "I went into the wrong room.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1215330, "jlpt": 4 }
+}

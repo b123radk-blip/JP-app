@@ -1,0 +1,22 @@
+{
+  "id": "w1556630",
+  "type": "word",
+  "word": "冷える",
+  "primaryReading": "ひえる",
+  "furigana": [{ "text": "冷", "reading": "ひ" }, { "text": "える" }],
+  "meaning": "to grow cold; to get chilly",
+  "pos": ["v1", "vi"],
+  "kanji": ["51b7"],
+  "builtFrom": [{ "k": "冷", "m": "cool" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "川", "reading": "かわ" }, { "text": "ですいかが" }, { "text": "冷", "reading": "ひ" }, { "text": "えています。" } ],
+      "en": "A watermelon is chilling in the stream.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1556630, "jlpt": 4 }
+}

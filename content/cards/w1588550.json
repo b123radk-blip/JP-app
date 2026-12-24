@@ -1,0 +1,22 @@
+{
+  "id": "w1588550",
+  "type": "word",
+  "word": "売り場",
+  "primaryReading": "うりば",
+  "furigana": [{ "text": "売", "reading": "う" }, { "text": "り" }, { "text": "場", "reading": "ば" }],
+  "meaning": "selling area; counter",
+  "pos": ["n"],
+  "kanji": ["58f2", "5834"],
+  "builtFrom": [{ "k": "売", "m": "sell" }, { "k": "場", "m": "location" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "ベッド" }, { "text": "売", "reading": "う" }, { "text": "り" }, { "text": "場", "reading": "ば" }, { "text": "で" }, { "text": "寝", "reading": "ね" }, { "text": "てしまいました。" } ],
+      "en": "I fell asleep in the bed department.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1588550, "jlpt": 4 }
+}

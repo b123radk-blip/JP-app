@@ -1,0 +1,22 @@
+{
+  "id": "w1467910",
+  "type": "word",
+  "word": "熱心",
+  "primaryReading": "ねっしん",
+  "furigana": [{ "text": "熱", "reading": "ねっ" }, { "text": "心", "reading": "しん" }],
+  "meaning": "zealous; enthusiastic",
+  "pos": ["adj-na", "n"],
+  "kanji": ["71b1", "5fc3"],
+  "builtFrom": [{ "k": "熱", "m": "heat" }, { "k": "心", "m": "heart" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "犬", "reading": "いぬ" }, { "text": "が" }, { "text": "熱心", "reading": "ねっしん" }, { "text": "に" }, { "text": "穴", "reading": "あな" }, { "text": "を" }, { "text": "掘", "reading": "ほ" }, { "text": "っています。" } ],
+      "en": "The dog is digging away with zeal.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1467910, "jlpt": 4 }
+}

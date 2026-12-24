@@ -1,0 +1,22 @@
+{
+  "id": "w1371920",
+  "type": "word",
+  "word": "水道",
+  "primaryReading": "すいどう",
+  "furigana": [{ "text": "水", "reading": "すい" }, { "text": "道", "reading": "どう" }],
+  "meaning": "water supply; water service",
+  "pos": ["n"],
+  "kanji": ["6c34", "9053"],
+  "builtFrom": [{ "k": "水", "m": "water" }, { "k": "道", "m": "road-way" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "水道", "reading": "すいどう" }, { "text": "の" }, { "text": "水", "reading": "みず" }, { "text": "は" }, { "text": "山", "reading": "やま" }, { "text": "から" }, { "text": "来", "reading": "き" }, { "text": "ます。" } ],
+      "en": "Our tap water comes from the mountains.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1371920, "jlpt": 4 }
+}

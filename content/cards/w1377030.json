@@ -1,0 +1,22 @@
+{
+  "id": "w1377030",
+  "type": "word",
+  "word": "正月",
+  "primaryReading": "しょうがつ",
+  "furigana": [{ "text": "正", "reading": "しょう" }, { "text": "月", "reading": "がつ" }],
+  "meaning": "New Year",
+  "pos": ["n"],
+  "kanji": ["6b63", "6708"],
+  "builtFrom": [{ "k": "正", "m": "correct" }, { "k": "月", "m": "month" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "正月", "reading": "しょうがつ" }, { "text": "に" }, { "text": "餅", "reading": "もち" }, { "text": "を" }, { "text": "焼", "reading": "や" }, { "text": "きました。" } ],
+      "en": "We grilled rice cakes at New Year.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1377030, "jlpt": 4 }
+}

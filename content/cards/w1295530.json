@@ -1,0 +1,22 @@
+{
+  "id": "w1295530",
+  "type": "word",
+  "word": "細かい",
+  "primaryReading": "こまかい",
+  "furigana": [{ "text": "細", "reading": "こま" }, { "text": "かい" }],
+  "meaning": "small; fine; minute",
+  "pos": ["adj-i"],
+  "kanji": ["7d30"],
+  "builtFrom": [{ "k": "細", "m": "slender" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "時計", "reading": "とけい" }, { "text": "の" }, { "text": "部品", "reading": "ぶひん" }, { "text": "はとても" }, { "text": "細", "reading": "こま" }, { "text": "かいです。" } ],
+      "en": "The parts of a watch are very small.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1295530, "jlpt": 4 }
+}

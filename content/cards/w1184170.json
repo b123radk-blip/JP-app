@@ -1,0 +1,22 @@
+{
+  "id": "w1184170",
+  "type": "word",
+  "word": "下げる",
+  "primaryReading": "さげる",
+  "furigana": [{ "text": "下", "reading": "さ" }, { "text": "げる" }],
+  "meaning": "to lower",
+  "pos": ["v1", "vt"],
+  "kanji": ["4e0b"],
+  "builtFrom": [{ "k": "下", "m": "down" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "ゴールの" }, { "text": "高", "reading": "たか" }, { "text": "さを" }, { "text": "下", "reading": "さ" }, { "text": "げました。" } ],
+      "en": "We lowered the height of the hoop.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1184170, "jlpt": 4 }
+}

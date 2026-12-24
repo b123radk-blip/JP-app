@@ -1,0 +1,22 @@
+{
+  "id": "w1465850",
+  "type": "word",
+  "word": "入学",
+  "primaryReading": "にゅうがく",
+  "furigana": [{ "text": "入学", "reading": "にゅうがく" }],
+  "meaning": "admission; entrance",
+  "pos": ["n", "vs", "vi"],
+  "kanji": ["5165", "5b66"],
+  "builtFrom": [{ "k": "入", "m": "enter" }, { "k": "学", "m": "study" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "入学", "reading": "にゅうがく" }, { "text": "の" }, { "text": "日", "reading": "ひ" }, { "text": "に" }, { "text": "写真", "reading": "しゃしん" }, { "text": "を" }, { "text": "撮", "reading": "と" }, { "text": "りました。" } ],
+      "en": "We took a photo on her first school day.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1465850, "jlpt": 4 }
+}

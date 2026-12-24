@@ -1,0 +1,22 @@
+{
+  "id": "w1505190",
+  "type": "word",
+  "word": "文学",
+  "primaryReading": "ぶんがく",
+  "furigana": [{ "text": "文", "reading": "ぶん" }, { "text": "学", "reading": "がく" }],
+  "meaning": "literature",
+  "pos": ["n"],
+  "kanji": ["6587", "5b66"],
+  "builtFrom": [{ "k": "文", "m": "sentence" }, { "k": "学", "m": "study" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "彼女", "reading": "かのじょ" }, { "text": "は" }, { "text": "文学", "reading": "ぶんがく" }, { "text": "が" }, { "text": "好", "reading": "す" }, { "text": "きです。" } ],
+      "en": "She loves literature.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1505190, "jlpt": 4 }
+}

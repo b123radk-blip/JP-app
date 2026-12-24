@@ -1,0 +1,22 @@
+{
+  "id": "w1542070",
+  "type": "word",
+  "word": "遊び",
+  "primaryReading": "あそび",
+  "furigana": [{ "text": "遊", "reading": "あそ" }, { "text": "び" }],
+  "meaning": "play; playing",
+  "pos": ["n"],
+  "kanji": ["904a"],
+  "builtFrom": [{ "k": "遊", "m": "play" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "かくれんぼは" }, { "text": "楽", "reading": "たの" }, { "text": "しい" }, { "text": "遊", "reading": "あそ" }, { "text": "びです。" } ],
+      "en": "Hide-and-seek is a fun game.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1542070, "jlpt": 4 }
+}

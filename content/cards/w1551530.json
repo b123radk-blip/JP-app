@@ -1,0 +1,22 @@
+{
+  "id": "w1551530",
+  "type": "word",
+  "word": "立てる",
+  "primaryReading": "たてる",
+  "furigana": [{ "text": "立", "reading": "た" }, { "text": "てる" }],
+  "meaning": "to stand (something) up",
+  "pos": ["v1", "vt"],
+  "kanji": ["7acb"],
+  "builtFrom": [{ "k": "立", "m": "stand up" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "卵", "reading": "たまご" }, { "text": "をテーブルに" }, { "text": "立", "reading": "た" }, { "text": "てました。" } ],
+      "en": "I stood an egg up on the table.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1551530, "jlpt": 4 }
+}

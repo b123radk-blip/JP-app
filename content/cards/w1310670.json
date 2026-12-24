@@ -1,0 +1,22 @@
+{
+  "id": "w1310670",
+  "type": "word",
+  "word": "止める",
+  "primaryReading": "とめる",
+  "furigana": [{ "text": "止", "reading": "と" }, { "text": "める" }],
+  "meaning": "to stop; to turn off",
+  "pos": ["v1", "vt"],
+  "kanji": ["6b62"],
+  "builtFrom": [{ "k": "止", "m": "stop" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "犬", "reading": "いぬ" }, { "text": "がボールを" }, { "text": "止", "reading": "と" }, { "text": "めました。" } ],
+      "en": "The dog stopped the ball.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1310670, "jlpt": 4 }
+}

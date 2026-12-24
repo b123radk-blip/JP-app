@@ -1,0 +1,22 @@
+{
+  "id": "w1242350",
+  "type": "word",
+  "word": "近所",
+  "primaryReading": "きんじょ",
+  "furigana": [{ "text": "近", "reading": "きん" }, { "text": "所", "reading": "じょ" }],
+  "meaning": "neighbourhood; neighborhood",
+  "pos": ["n", "adj-no"],
+  "kanji": ["8fd1", "6240"],
+  "builtFrom": [{ "k": "近", "m": "near" }, { "k": "所", "m": "place" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "近所", "reading": "きんじょ" }, { "text": "の" }, { "text": "人", "reading": "ひと" }, { "text": "に" }, { "text": "野菜", "reading": "やさい" }, { "text": "をあげました。" } ],
+      "en": "I gave some vegetables to a neighbour.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1242350, "jlpt": 4 }
+}

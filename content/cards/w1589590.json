@@ -1,0 +1,22 @@
+{
+  "id": "w1589590",
+  "type": "word",
+  "word": "終わり",
+  "primaryReading": "おわり",
+  "furigana": [{ "text": "終", "reading": "お" }, { "text": "わり" }],
+  "meaning": "end; ending",
+  "pos": ["n"],
+  "kanji": ["7d42"],
+  "builtFrom": [{ "k": "終", "m": "end" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "線路", "reading": "せんろ" }, { "text": "はここで" }, { "text": "終", "reading": "お" }, { "text": "わりです。" } ],
+      "en": "This is where the tracks end.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1589590, "jlpt": 4 }
+}

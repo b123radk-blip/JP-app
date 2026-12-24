@@ -1,0 +1,22 @@
+{
+  "id": "w1532910",
+  "type": "word",
+  "word": "鳴る",
+  "primaryReading": "なる",
+  "furigana": [{ "text": "鳴", "reading": "な" }, { "text": "る" }],
+  "meaning": "to sound; to ring",
+  "pos": ["v5r", "vi"],
+  "kanji": ["9cf4"],
+  "builtFrom": [{ "k": "鳴", "m": "chirp" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "お" }, { "text": "寺", "reading": "てら" }, { "text": "の" }, { "text": "鐘", "reading": "かね" }, { "text": "が" }, { "text": "鳴", "reading": "な" }, { "text": "りました。" } ],
+      "en": "The temple bell rang.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1532910, "jlpt": 4 }
+}

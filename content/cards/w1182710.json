@@ -1,0 +1,22 @@
+{
+  "id": "w1182710",
+  "type": "word",
+  "word": "屋上",
+  "primaryReading": "おくじょう",
+  "furigana": [{ "text": "屋", "reading": "おく" }, { "text": "上", "reading": "じょう" }],
+  "meaning": "rooftop",
+  "pos": ["n"],
+  "kanji": ["5c4b", "4e0a"],
+  "builtFrom": [{ "k": "屋", "m": "roof" }, { "k": "上", "m": "up" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "ビルの" }, { "text": "屋上", "reading": "おくじょう" }, { "text": "で" }, { "text": "野菜", "reading": "やさい" }, { "text": "を" }, { "text": "作", "reading": "つく" }, { "text": "っています。" } ],
+      "en": "We grow vegetables on the roof.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1182710, "jlpt": 4 }
+}

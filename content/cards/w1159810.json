@@ -1,0 +1,22 @@
+{
+  "id": "w1159810",
+  "type": "word",
+  "word": "医学",
+  "primaryReading": "いがく",
+  "furigana": [{ "text": "医", "reading": "い" }, { "text": "学", "reading": "がく" }],
+  "meaning": "medicine; medical science",
+  "pos": ["n"],
+  "kanji": ["533b", "5b66"],
+  "builtFrom": [{ "k": "医", "m": "doctor" }, { "k": "学", "m": "study" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "姉", "reading": "あね" }, { "text": "は" }, { "text": "医学", "reading": "いがく" }, { "text": "を" }, { "text": "勉強", "reading": "べんきょう" }, { "text": "しています。" } ],
+      "en": "My big sister is studying medicine.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1159810, "jlpt": 4 }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w1589350",
+  "type": "word",
+  "word": "思う",
+  "primaryReading": "おもう",
+  "furigana": [{ "text": "思", "reading": "おも" }, { "text": "う" }],
+  "meaning": "to think; to consider",
+  "pos": ["v5u", "vt"],
+  "kanji": ["601d"],
+  "builtFrom": [{ "k": "思", "m": "think" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "もうすぐ" }, { "text": "雨", "reading": "あめ" }, { "text": "が" }, { "text": "降", "reading": "ふ" }, { "text": "ると" }, { "text": "思", "reading": "おも" }, { "text": "います。" } ],
+      "en": "I think it's going to rain soon.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1589350, "jlpt": 4 }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w1510650",
+  "type": "word",
+  "word": "変える",
+  "primaryReading": "かえる",
+  "furigana": [{ "text": "変", "reading": "か" }, { "text": "える" }],
+  "meaning": "to change; to alter",
+  "pos": ["v1", "vt"],
+  "kanji": ["5909"],
+  "builtFrom": [{ "k": "変", "m": "change" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "壁", "reading": "かべ" }, { "text": "の" }, { "text": "色", "reading": "いろ" }, { "text": "を" }, { "text": "黄色", "reading": "きいろ" }, { "text": "に" }, { "text": "変", "reading": "か" }, { "text": "えました。" } ],
+      "en": "I changed the wall's colour to yellow.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1510650, "jlpt": 4 }
+}

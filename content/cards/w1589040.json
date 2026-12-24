@@ -1,0 +1,22 @@
+{
+  "id": "w1589040",
+  "type": "word",
+  "word": "遅れる",
+  "primaryReading": "おくれる",
+  "furigana": [{ "text": "遅", "reading": "おく" }, { "text": "れる" }],
+  "meaning": "to be late; to be delayed",
+  "pos": ["v1", "vi"],
+  "kanji": ["9045"],
+  "builtFrom": [{ "k": "遅", "m": "slow" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "花婿", "reading": "はなむこ" }, { "text": "が" }, { "text": "結婚式", "reading": "けっこんしき" }, { "text": "に" }, { "text": "遅", "reading": "おく" }, { "text": "れました。" } ],
+      "en": "The groom was late for his wedding.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 16" },
+  "source": { "jmdict": 1589040, "jlpt": 4 }
+}
