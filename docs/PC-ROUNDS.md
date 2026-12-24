@@ -26,7 +26,7 @@ New cards go into the N4 deck, which stays switched off in the app (`content/dec
    `node_modules/.jp-pc.json` exists (else `node scripts/round.mjs setup`). The round's number is one higher than the newest in `plans/rounds/` and `plans/briefs/`.
 2. **Words.** `node scripts/round.mjs words <twice the number>` lists the most useful ones. Take words that can be shown; leave out words that only grammar
    explains and near-twins of a word in the same round. Look at each word's meaning: it is the dictionary's FIRST sense, not always the one the word is taught
-   for (どうして said "how"). Another sense may be set with `"meaning"`, in the wording of JMdict, only when you are sure of it.
+   for (どうして said "how"; 運転 says "operation (of a machine)" where "driving" is meant). Another sense may be set with `"meaning"`, in the wording of JMdict, only when you are sure of it.
 3. **Directions.** Read `plans/briefs/batch-12-group-2.md` and `-group-13.md` once: that is the level of detail and the tone. Write `plans/rounds/<n>.json`
    (format: top of `scripts/round.mjs`), three cards a group, related words together. For each card:
    - `sentence`: Japanese that TELLS WHAT HAPPENS in the scene, everyday and natural, at most 21 characters, containing the word as the card writes it (a verb

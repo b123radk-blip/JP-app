@@ -9,7 +9,7 @@
 //   node scripts/round.mjs clean 14         deletes the round's folders (only after it is committed)
 // plans/rounds/14.json: { "groups": [[{ "id": "w1172660", "scene": "q-carry-piano", "sentence": ["ピアノを運[はこ]びます。", "They carry a piano."],
 //   "brief": "[characters] what is seen, from first to last ...", "focus": "...", "avoid": "...", "meaning"?: "another JMdict sense" }, ...], ...] }
-import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync, rmdirSync, unlinkSync, lstatSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { cpus } from 'node:os';
 import { resolve } from 'node:path';
@@ -84,8 +84,10 @@ function words(n) {
   const have = new Set(readdirSync('content/cards').map((f) => f.slice(0, -5))), hex = (c) => c.codePointAt(0).toString(16), taken = new Set([...have].filter((i) => i[0] === 'w').map((i) => read(cardFile(i))).map((c) => `${c.word} ${c.primaryReading}`));
   const list = lexicon().filter((w) => w.level === 4 && !w.affix && !have.has(w.id) && (w.kanaOnly || w.furigana) && w.kanji.every((c) => have.has(hex(c))) && !(w.kanji.length === 1 && [...w.word].length === 1) && !taken.has(`${w.word} ${w.reading}`)).sort((a, b) => (b.use ?? 0) - (a.use ?? 0));
   console.log(`${list.length} N4 words need no new kanji. The ${Math.min(n, list.length)} most useful (id, word, reading, meaning):`);
-  for (const w of list.slice(0, n)) console.log(`${w.id}  ${w.word}  ${w.reading ?? w.word}  ${w.meaning}  [${w.pos.join(',')}]`);
+  for (const w of list.slice(0, n)) console.log(`${w.id}  ${w.word}  ${w.kanaOnly ? w.word : noSuru(w, w.reading)}  ${w.meaning}  [${w.pos.join(',')}]`);
 }
+// the JLPT list writes 運転 with the reading うんてんする: the card's word is 運転, うんてん
+const noSuru = (w, r) => (w.word.endsWith('する') ? r : r.replace(/する$/, ''));
 async function start(n) {
   const R = planOf(n), all = R.groups.flat(), lex = new Map(lexicon().map((w) => [w.id, w])), bad = [], dir = dirOf(n), branch = git('branch', '--show-current').out.trim();
   if (/kanji-3d-galaxy-xr|^main$/.test(branch)) die(`this is the live app's branch (${branch}): switch to the test branch first`);
@@ -114,8 +116,8 @@ async function start(n) {
     let card;
     if (existsSync(cardFile(c.id))) { card = read(cardFile(c.id)); card.sentences[0] = sentence; } else {
       const w = lex.get(c.id), ids = w.kanji.map((k) => k.codePointAt(0).toString(16)).filter((h) => existsSync(cardFile(h))), first = (m) => m.split(/;\s*/)[0];
-      card = { id: c.id, type: 'word', word: w.word, primaryReading: w.kanaOnly ? w.word : w.reading.length > (w.furigana.map((f) => f.reading ?? f.text).join('')).length ? w.furigana.map((f) => f.reading ?? f.text).join('') : w.reading,   // 運転 うんてん, not the list's うんてんする
-        furigana: w.furigana.map(({ text, reading }) => (reading ? { text, reading } : { text })), meaning: w.meaning, pos: w.pos, kanji: ids, builtFrom: ids.map((h) => { const k = read(cardFile(h)); return { k: k.kanji, m: first(k.meaning) }; }),
+      card = { id: c.id, type: 'word', word: w.word, primaryReading: w.kanaOnly ? w.word : noSuru(w, w.reading),
+        furigana: w.kanaOnly ? [{ text: w.word }] : w.furigana.map(({ text, reading }) => (reading ? { text, reading: noSuru(w, reading) } : { text })), meaning: w.meaning, pos: w.pos, kanji: ids, builtFrom: ids.map((h) => { const k = read(cardFile(h)); return { k: k.kanji, m: first(k.meaning) }; }),
         effect: { backdrop: 'sky:day' }, sentences: [sentence], review: { recipe: 'draft', rule: `round ${n}` }, source: { jmdict: w.seq, jlpt: w.level } };
       deck.cards.push(c.id); deck.requires[c.id] = ids; made.push(w.word);
     }
@@ -181,6 +183,8 @@ async function finish(n) {
 }
 function clean(n) {
   if (git('status', '--porcelain', '--', 'src', 'content').out.trim()) die('commit the round first');
+  // first the link to node_modules by itself, so that nothing can ever be deleted through it
+  for (const d of existsSync(dirOf(n)) ? readdirSync(dirOf(n)) : []) { const l = `${dirOf(n)}/${d}/node_modules`; try { if (!lstatSync(l).isSymbolicLink()) continue; } catch { continue; } try { unlinkSync(l); } catch { rmdirSync(l); } }
   rmSync(dirOf(n), { recursive: true, force: true, maxRetries: 5, retryDelay: 500 }); console.log(`round ${n}'s folders are gone`);
 }
 
