@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["90e8", "9577"],
   "builtFrom": [{ "k": "部", "m": "section" }, { "k": "長", "m": "long" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-stamp-boss"}},
   "sentences": [
     {
       "segments": [ { "text": "部長", "reading": "ぶちょう" }, { "text": "は" }, { "text": "毎日", "reading": "まいにち" }, { "text": "判子", "reading": "はんこ" }, { "text": "を" }, { "text": "押", "reading": "お" }, { "text": "します。" } ],

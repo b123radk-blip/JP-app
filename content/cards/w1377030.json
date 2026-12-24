@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["6b63", "6708"],
   "builtFrom": [{ "k": "正", "m": "correct" }, { "k": "月", "m": "month" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:dawn","vignette":{"type":"q-new-year-mochi"}},
   "sentences": [
     {
       "segments": [ { "text": "正月", "reading": "しょうがつ" }, { "text": "に" }, { "text": "餅", "reading": "もち" }, { "text": "を" }, { "text": "焼", "reading": "や" }, { "text": "きました。" } ],

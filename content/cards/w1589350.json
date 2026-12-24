@@ -8,7 +8,7 @@
   "pos": ["v5u", "vt"],
   "kanji": ["601d"],
   "builtFrom": [{ "k": "思", "m": "think" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-i-think-rain"}},
   "sentences": [
     {
       "segments": [ { "text": "もうすぐ" }, { "text": "雨", "reading": "あめ" }, { "text": "が" }, { "text": "降", "reading": "ふ" }, { "text": "ると" }, { "text": "思", "reading": "おも" }, { "text": "います。" } ],

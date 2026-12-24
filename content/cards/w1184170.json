@@ -8,7 +8,7 @@
   "pos": ["v1", "vt"],
   "kanji": ["4e0b"],
   "builtFrom": [{ "k": "下", "m": "down" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-lower-the-hoop"}},
   "sentences": [
     {
       "segments": [ { "text": "ゴールの" }, { "text": "高", "reading": "たか" }, { "text": "さを" }, { "text": "下", "reading": "さ" }, { "text": "げました。" } ],

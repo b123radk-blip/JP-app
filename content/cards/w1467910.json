@@ -8,7 +8,7 @@
   "pos": ["adj-na", "n"],
   "kanji": ["71b1", "5fc3"],
   "builtFrom": [{ "k": "熱", "m": "heat" }, { "k": "心", "m": "heart" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-eager-digger"}},
   "sentences": [
     {
       "segments": [ { "text": "犬", "reading": "いぬ" }, { "text": "が" }, { "text": "熱心", "reading": "ねっしん" }, { "text": "に" }, { "text": "穴", "reading": "あな" }, { "text": "を" }, { "text": "掘", "reading": "ほ" }, { "text": "っています。" } ],

@@ -8,7 +8,7 @@
   "pos": ["adj-i"],
   "kanji": ["7d30"],
   "builtFrom": [{ "k": "細", "m": "slender" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-watch-parts"}},
   "sentences": [
     {
       "segments": [ { "text": "時計", "reading": "とけい" }, { "text": "の" }, { "text": "部品", "reading": "ぶひん" }, { "text": "はとても" }, { "text": "細", "reading": "こま" }, { "text": "かいです。" } ],

@@ -8,7 +8,7 @@
   "pos": ["v1", "vi"],
   "kanji": ["9045"],
   "builtFrom": [{ "k": "遅", "m": "slow" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-late-groom"}},
   "sentences": [
     {
       "segments": [ { "text": "花婿", "reading": "はなむこ" }, { "text": "が" }, { "text": "結婚式", "reading": "けっこんしき" }, { "text": "に" }, { "text": "遅", "reading": "おく" }, { "text": "れました。" } ],

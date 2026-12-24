@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["98db", "884c", "5834"],
   "builtFrom": [{ "k": "飛", "m": "fly" }, { "k": "行", "m": "going" }, { "k": "場", "m": "location" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-grass-airfield"}},
   "sentences": [
     {
       "segments": [ { "text": "飛行場", "reading": "ひこうじょう" }, { "text": "に" }, { "text": "小", "reading": "ちい" }, { "text": "さい" }, { "text": "飛行機", "reading": "ひこうき" }, { "text": "が" }, { "text": "来", "reading": "き" }, { "text": "ました。" } ],

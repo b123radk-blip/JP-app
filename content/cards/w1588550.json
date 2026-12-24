@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["58f2", "5834"],
   "builtFrom": [{ "k": "売", "m": "sell" }, { "k": "場", "m": "location" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-bed-department"}},
   "sentences": [
     {
       "segments": [ { "text": "ベッド" }, { "text": "売", "reading": "う" }, { "text": "り" }, { "text": "場", "reading": "ば" }, { "text": "で" }, { "text": "寝", "reading": "ね" }, { "text": "てしまいました。" } ],

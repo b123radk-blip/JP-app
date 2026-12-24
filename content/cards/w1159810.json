@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["533b", "5b66"],
   "builtFrom": [{ "k": "医", "m": "doctor" }, { "k": "学", "m": "study" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-skeleton-study"}},
   "sentences": [
     {
       "segments": [ { "text": "姉", "reading": "あね" }, { "text": "は" }, { "text": "医学", "reading": "いがく" }, { "text": "を" }, { "text": "勉強", "reading": "べんきょう" }, { "text": "しています。" } ],

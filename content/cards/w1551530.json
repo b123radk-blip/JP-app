@@ -8,7 +8,7 @@
   "pos": ["v1", "vt"],
   "kanji": ["7acb"],
   "builtFrom": [{ "k": "立", "m": "stand up" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"plain","vignette":{"type":"q-egg-on-end"}},
   "sentences": [
     {
       "segments": [ { "text": "卵", "reading": "たまご" }, { "text": "をテーブルに" }, { "text": "立", "reading": "た" }, { "text": "てました。" } ],

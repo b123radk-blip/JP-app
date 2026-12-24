@@ -219,9 +219,25 @@ The full `npm run e2e` showed that 頼む still pointed at an empty stub (a plan
 - `sky:morning` and `sky:golden` are brown-orange round a scene that has its own blue sky: `day` for those (通う).
 - The end-to-end test failed on the graphics card and passed unchanged with software drawing: seven notes of the card's shader compiler counted as console warnings, no errors. The round had been pushed before the director had read that result; the page says now to read it first.
 
+## Round 16 (2026-12-24): 30 N4 words in ten groups, ten builders at once
+最初 終わり 遅れる | 思う 決まる 合う | 遊び 熱心 細かい | 入学 医学 文学 | 下げる 部長 止める | 正月 近所 今夜 | 冷える 水道 鳴る | ケーキ 売り場 コンピュータ | 間違える おかしい 変える | 飛行場 屋上 立てる
+130,000-176,000 tokens a group, 1,562,000 in all, 52,000 a card; 22 minutes from the start to the last commit. None was rebuilt; four got a small fix from the director.
+- Meanings set to the sense the scene and sentence use: 最初 "beginning; first", 合う "to fit; to match", 細かい "small; fine; minute", 下げる "to lower".
+- A child never falls on her back in a skirt with her legs up (入学): she sways on her heels and is caught. Briefs with a fall say "trousers" or leave the fall out.
+- Nothing long and round hangs at a hip (a sausage, 熱心): a bone, held at the chest.
+- A held shoe seen from the side reads as food without heel, opening and laces (遅れる).
+- `sky:golden` was too brown once more (近所): `day`.
+- `['hand']` is the third argument of `VM` in vcat-qw.js; anywhere else the hand silently doesn't load.
+
 ## To look at (Brad)
 Scenes the director was not fully happy with, one line each.
 - Round 15: 高校生 `q-riverbank-uniforms`: the faces look younger than seventeen.
 - Round 15: 交通 `q-town-transport`: busy; is each vehicle large enough in the headset?
 - Round 15: 見物 `q-open-top-bus`: 153k triangles and 42 draw calls, the heaviest of the round: watch the frame rate.
 - Round 15: 小鳥 `q-bird-on-hand`: the bird is small on purpose; is it large enough?
+- Round 16: 細かい `q-watch-parts`: 45 draw calls; the hand's thumb can look like a thumbs-up.
+- Round 16: 合う `q-old-key-fits`: dim and fairly small; does the matching shape show?
+- Round 16: 遅れる `q-late-groom` and おかしい `q-funny-mirror`: about 150k triangles and 40 draw calls each: watch the frame rate.
+- Round 16: 間違える `q-wrong-door`: the bears are partly hidden behind the door.
+- Round 16: 売り場 `q-bed-department`: does it say "department" or only "beds"?
+- Word list: ぶどう (w1498880) is listed as "martial arts"; the N4 word is probably "grape". Left out until Brad decides.

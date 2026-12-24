@@ -8,7 +8,7 @@
   "pos": ["v1", "vi"],
   "kanji": ["51b7"],
   "builtFrom": [{ "k": "冷", "m": "cool" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-melon-stream"}},
   "sentences": [
     {
       "segments": [ { "text": "川", "reading": "かわ" }, { "text": "ですいかが" }, { "text": "冷", "reading": "ひ" }, { "text": "えています。" } ],

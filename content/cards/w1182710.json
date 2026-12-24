@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["5c4b", "4e0a"],
   "builtFrom": [{ "k": "屋", "m": "roof" }, { "k": "上", "m": "up" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-rooftop-garden"}},
   "sentences": [
     {
       "segments": [ { "text": "ビルの" }, { "text": "屋上", "reading": "おくじょう" }, { "text": "で" }, { "text": "野菜", "reading": "やさい" }, { "text": "を" }, { "text": "作", "reading": "つく" }, { "text": "っています。" } ],

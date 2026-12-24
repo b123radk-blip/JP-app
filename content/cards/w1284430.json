@@ -8,7 +8,7 @@
   "pos": ["v5u", "vi"],
   "kanji": ["5408"],
   "builtFrom": [{ "k": "合", "m": "fit" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-old-key-fits"}},
   "sentences": [
     {
       "segments": [ { "text": "やっと" }, { "text": "合", "reading": "あ" }, { "text": "う" }, { "text": "鍵", "reading": "かぎ" }, { "text": "を" }, { "text": "見", "reading": "み" }, { "text": "つけました。" } ],

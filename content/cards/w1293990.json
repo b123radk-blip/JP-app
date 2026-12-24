@@ -8,7 +8,7 @@
   "pos": ["adj-no", "n", "adv"],
   "kanji": ["6700", "521d"],
   "builtFrom": [{ "k": "最", "m": "utmost" }, { "k": "初", "m": "first time" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-first-footprints"}},
   "sentences": [
     {
       "segments": [ { "text": "雪", "reading": "ゆき" }, { "text": "の" }, { "text": "上", "reading": "うえ" }, { "text": "の" }, { "text": "最初", "reading": "さいしょ" }, { "text": "の" }, { "text": "足跡", "reading": "あしあと" }, { "text": "です。" } ],

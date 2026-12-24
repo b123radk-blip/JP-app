@@ -8,7 +8,7 @@
   "pos": ["v5r", "vi"],
   "kanji": ["6c7a"],
   "builtFrom": [{ "k": "決", "m": "decide" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-dart-decides"}},
   "sentences": [
     {
       "segments": [ { "text": "旅行", "reading": "りょこう" }, { "text": "の" }, { "text": "場所", "reading": "ばしょ" }, { "text": "が" }, { "text": "決", "reading": "き" }, { "text": "まりました。" } ],

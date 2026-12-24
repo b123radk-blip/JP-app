@@ -8,7 +8,7 @@
   "pos": ["n", "adj-no"],
   "kanji": ["8fd1", "6240"],
   "builtFrom": [{ "k": "近", "m": "near" }, { "k": "所", "m": "place" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-over-the-fence"}},
   "sentences": [
     {
       "segments": [ { "text": "近所", "reading": "きんじょ" }, { "text": "の" }, { "text": "人", "reading": "ひと" }, { "text": "に" }, { "text": "野菜", "reading": "やさい" }, { "text": "をあげました。" } ],

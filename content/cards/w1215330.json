@@ -8,7 +8,7 @@
   "pos": ["v1", "vt"],
   "kanji": ["9593", "9055"],
   "builtFrom": [{ "k": "間", "m": "interval" }, { "k": "違", "m": "differ" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:night","vignette":{"type":"q-wrong-door"}},
   "sentences": [
     {
       "segments": [ { "text": "部屋", "reading": "へや" }, { "text": "を" }, { "text": "間違", "reading": "まちが" }, { "text": "えてしまいました。" } ],

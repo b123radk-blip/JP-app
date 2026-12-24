@@ -8,7 +8,7 @@
   "pos": ["v5r", "vi"],
   "kanji": ["9cf4"],
   "builtFrom": [{ "k": "鳴", "m": "chirp" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":{"type":"sky","preset":"twilight","moon":false},"vignette":{"type":"q-temple-bell"}},
   "sentences": [
     {
       "segments": [ { "text": "お" }, { "text": "寺", "reading": "てら" }, { "text": "の" }, { "text": "鐘", "reading": "かね" }, { "text": "が" }, { "text": "鳴", "reading": "な" }, { "text": "りました。" } ],

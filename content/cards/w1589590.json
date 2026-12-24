@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["7d42"],
   "builtFrom": [{ "k": "終", "m": "end" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-end-of-the-line"}},
   "sentences": [
     {
       "segments": [ { "text": "線路", "reading": "せんろ" }, { "text": "はここで" }, { "text": "終", "reading": "お" }, { "text": "わりです。" } ],

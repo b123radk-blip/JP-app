@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["6587", "5b66"],
   "builtFrom": [{ "k": "文", "m": "sentence" }, { "k": "学", "m": "study" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":{"type":"sky","preset":"night","moon":false},"vignette":{"type":"q-book-world"}},
   "sentences": [
     {
       "segments": [ { "text": "彼女", "reading": "かのじょ" }, { "text": "は" }, { "text": "文学", "reading": "ぶんがく" }, { "text": "が" }, { "text": "好", "reading": "す" }, { "text": "きです。" } ],

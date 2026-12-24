@@ -8,7 +8,7 @@
   "pos": ["v1", "vt"],
   "kanji": ["5909"],
   "builtFrom": [{ "k": "変", "m": "change" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-paint-the-wall"}},
   "sentences": [
     {
       "segments": [ { "text": "壁", "reading": "かべ" }, { "text": "の" }, { "text": "色", "reading": "いろ" }, { "text": "を" }, { "text": "黄色", "reading": "きいろ" }, { "text": "に" }, { "text": "変", "reading": "か" }, { "text": "えました。" } ],

@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["904a"],
   "builtFrom": [{ "k": "遊", "m": "play" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-hide-and-seek"}},
   "sentences": [
     {
       "segments": [ { "text": "かくれんぼは" }, { "text": "楽", "reading": "たの" }, { "text": "しい" }, { "text": "遊", "reading": "あそ" }, { "text": "びです。" } ],

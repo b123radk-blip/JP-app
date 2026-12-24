@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["6c34", "9053"],
   "builtFrom": [{ "k": "水", "m": "water" }, { "k": "道", "m": "road-way" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-mountain-to-tap"}},
   "sentences": [
     {
       "segments": [ { "text": "水道", "reading": "すいどう" }, { "text": "の" }, { "text": "水", "reading": "みず" }, { "text": "は" }, { "text": "山", "reading": "やま" }, { "text": "から" }, { "text": "来", "reading": "き" }, { "text": "ます。" } ],

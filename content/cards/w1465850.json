@@ -8,7 +8,7 @@
   "pos": ["n", "vs", "vi"],
   "kanji": ["5165", "5b66"],
   "builtFrom": [{ "k": "入", "m": "enter" }, { "k": "学", "m": "study" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:noon","vignette":{"type":"q-first-school-photo"}},
   "sentences": [
     {
       "segments": [ { "text": "入学", "reading": "にゅうがく" }, { "text": "の" }, { "text": "日", "reading": "ひ" }, { "text": "に" }, { "text": "写真", "reading": "しゃしん" }, { "text": "を" }, { "text": "撮", "reading": "と" }, { "text": "りました。" } ],
