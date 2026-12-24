@@ -1,0 +1,22 @@
+{
+  "id": "w1589110",
+  "type": "word",
+  "word": "押し入れ",
+  "primaryReading": "おしいれ",
+  "furigana": [{ "text": "押", "reading": "お" }, { "text": "し" }, { "text": "入", "reading": "い" }, { "text": "れ" }],
+  "meaning": "closet; (built-in) wardrobe",
+  "pos": ["n"],
+  "kanji": ["62bc", "5165"],
+  "builtFrom": [{ "k": "押", "m": "push" }, { "k": "入", "m": "enter" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "布団", "reading": "ふとん" }, { "text": "を" }, { "text": "押", "reading": "お" }, { "text": "し" }, { "text": "入", "reading": "い" }, { "text": "れに" }, { "text": "入", "reading": "い" }, { "text": "れました。" } ],
+      "en": "I put the futon away in the closet.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1589110, "jlpt": 4 }
+}

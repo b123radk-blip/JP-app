@@ -1,0 +1,22 @@
+{
+  "id": "w1012500",
+  "type": "word",
+  "word": "もし",
+  "primaryReading": "もし",
+  "furigana": [{ "text": "もし" }],
+  "meaning": "if; in case",
+  "pos": ["adv"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "もし" }, { "text": "空", "reading": "そら" }, { "text": "を" }, { "text": "飛", "reading": "と" }, { "text": "べたら、" }, { "text": "海", "reading": "うみ" }, { "text": "を" }, { "text": "見", "reading": "み" }, { "text": "ます。" } ],
+      "en": "If I could fly, I'd go and see the sea.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1012500, "jlpt": 4 }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w1198660",
+  "type": "word",
+  "word": "会場",
+  "primaryReading": "かいじょう",
+  "furigana": [{ "text": "会", "reading": "かい" }, { "text": "場", "reading": "じょう" }],
+  "meaning": "assembly hall; meeting place",
+  "pos": ["n"],
+  "kanji": ["4f1a", "5834"],
+  "builtFrom": [{ "k": "会", "m": "meeting" }, { "k": "場", "m": "location" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "会場", "reading": "かいじょう" }, { "text": "の" }, { "text": "準備", "reading": "じゅんび" }, { "text": "ができました。" } ],
+      "en": "The hall is ready.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1198660, "jlpt": 4 }
+}

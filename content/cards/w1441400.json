@@ -1,0 +1,22 @@
+{
+  "id": "w1441400",
+  "type": "word",
+  "word": "点く",
+  "primaryReading": "つく",
+  "furigana": [{ "text": "点", "reading": "つ" }, { "text": "く" }],
+  "meaning": "to be lit; to catch fire",
+  "pos": ["v5k", "vi"],
+  "kanji": ["70b9"],
+  "builtFrom": [{ "k": "点", "m": "spot" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "ツリーの" }, { "text": "明", "reading": "あ" }, { "text": "かりが" }, { "text": "点", "reading": "つ" }, { "text": "きました。" } ],
+      "en": "The lights on the tree came on.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1441400, "jlpt": 4 }
+}

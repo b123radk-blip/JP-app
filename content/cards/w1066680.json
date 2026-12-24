@@ -1,0 +1,22 @@
+{
+  "id": "w1066680",
+  "type": "word",
+  "word": "スーツ",
+  "primaryReading": "スーツ",
+  "furigana": [{ "text": "スーツ" }],
+  "meaning": "suit (clothing)",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "新", "reading": "あたら" }, { "text": "しいスーツを" }, { "text": "作", "reading": "つく" }, { "text": "りました。" } ],
+      "en": "I had a new suit made.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1066680, "jlpt": 4 }
+}

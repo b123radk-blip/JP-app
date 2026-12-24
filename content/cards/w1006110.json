@@ -1,0 +1,22 @@
+{
+  "id": "w1006110",
+  "type": "word",
+  "word": "すっかり",
+  "primaryReading": "すっかり",
+  "furigana": [{ "text": "すっかり" }],
+  "meaning": "all; completely",
+  "pos": ["adv", "adv-to"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "庭", "reading": "にわ" }, { "text": "がすっかり" }, { "text": "白", "reading": "しろ" }, { "text": "くなりました。" } ],
+      "en": "The garden has turned completely white.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1006110, "jlpt": 4 }
+}

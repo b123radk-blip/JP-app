@@ -1,0 +1,22 @@
+{
+  "id": "w1310460",
+  "type": "word",
+  "word": "うまい",
+  "primaryReading": "うまい",
+  "furigana": [{ "text": "うまい" }],
+  "meaning": "skillful; skilful",
+  "pos": ["adj-i"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "祖母", "reading": "そぼ" }, { "text": "は" }, { "text": "折", "reading": "お" }, { "text": "り" }, { "text": "紙", "reading": "がみ" }, { "text": "がとてもうまいです。" } ],
+      "en": "My grandmother is great at origami.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1310460, "jlpt": 4 }
+}

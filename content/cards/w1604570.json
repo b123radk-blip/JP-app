@@ -1,0 +1,22 @@
+{
+  "id": "w1604570",
+  "type": "word",
+  "word": "見つける",
+  "primaryReading": "みつける",
+  "furigana": [{ "text": "見", "reading": "み" }, { "text": "つける" }],
+  "meaning": "to find; to discover",
+  "pos": ["v1", "vt"],
+  "kanji": ["898b"],
+  "builtFrom": [{ "k": "見", "m": "see" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "豚", "reading": "ぶた" }, { "text": "が" }, { "text": "大", "reading": "おお" }, { "text": "きいきのこを" }, { "text": "見", "reading": "み" }, { "text": "つけました。" } ],
+      "en": "The pig found a big mushroom.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1604570, "jlpt": 4 }
+}

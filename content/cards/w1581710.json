@@ -1,0 +1,22 @@
+{
+  "id": "w1581710",
+  "type": "word",
+  "word": "昼間",
+  "primaryReading": "ひるま",
+  "furigana": [{ "text": "昼", "reading": "ひる" }, { "text": "間", "reading": "ま" }],
+  "meaning": "daytime; during the day",
+  "pos": ["n", "adv"],
+  "kanji": ["663c", "9593"],
+  "builtFrom": [{ "k": "昼", "m": "daytime" }, { "k": "間", "m": "interval" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "ふくろうは" }, { "text": "昼間", "reading": "ひるま" }, { "text": "、" }, { "text": "寝", "reading": "ね" }, { "text": "ています。" } ],
+      "en": "Owls sleep during the day.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1581710, "jlpt": 4 }
+}

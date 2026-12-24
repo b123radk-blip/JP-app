@@ -1,0 +1,22 @@
+{
+  "id": "w1019420",
+  "type": "word",
+  "word": "アルバイト",
+  "primaryReading": "アルバイト",
+  "furigana": [{ "text": "アルバイト" }],
+  "meaning": "part-time job; side job",
+  "pos": ["n", "vs", "vi"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "着", "reading": "き" }, { "text": "ぐるみのアルバイトをしています。" } ],
+      "en": "I work part-time in a mascot costume.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1019420, "jlpt": 4 }
+}

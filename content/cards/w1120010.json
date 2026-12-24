@@ -1,0 +1,22 @@
+{
+  "id": "w1120010",
+  "type": "word",
+  "word": "ベル",
+  "primaryReading": "ベル",
+  "furigana": [{ "text": "ベル" }],
+  "meaning": "bell",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "受付", "reading": "うけつけ" }, { "text": "のベルを" }, { "text": "鳴", "reading": "な" }, { "text": "らしました。" } ],
+      "en": "I rang the bell at the front desk.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1120010, "jlpt": 4 }
+}

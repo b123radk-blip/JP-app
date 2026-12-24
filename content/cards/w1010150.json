@@ -1,0 +1,22 @@
+{
+  "id": "w1010150",
+  "type": "word",
+  "word": "はっきり",
+  "primaryReading": "はっきり",
+  "furigana": [{ "text": "はっきり" }],
+  "meaning": "clearly; plainly",
+  "pos": ["adv", "adv-to"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "眼鏡", "reading": "めがね" }, { "text": "をかけると、はっきり" }, { "text": "見", "reading": "み" }, { "text": "えます。" } ],
+      "en": "With glasses on, I can see clearly.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1010150, "jlpt": 4 }
+}

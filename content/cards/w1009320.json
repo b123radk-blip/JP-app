@@ -1,0 +1,22 @@
+{
+  "id": "w1009320",
+  "type": "word",
+  "word": "どんどん",
+  "primaryReading": "どんどん",
+  "furigana": [{ "text": "どんどん" }],
+  "meaning": "rapidly; steadily",
+  "pos": ["adv", "adv-to"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "豆", "reading": "まめ" }, { "text": "の" }, { "text": "木", "reading": "き" }, { "text": "がどんどん" }, { "text": "伸", "reading": "の" }, { "text": "びます。" } ],
+      "en": "The beanstalk grows and grows.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1009320, "jlpt": 4 }
+}

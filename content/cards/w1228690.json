@@ -1,0 +1,22 @@
+{
+  "id": "w1228690",
+  "type": "word",
+  "word": "急行",
+  "primaryReading": "きゅうこう",
+  "furigana": [{ "text": "急", "reading": "きゅう" }, { "text": "行", "reading": "こう" }],
+  "meaning": "express (train)",
+  "pos": ["n", "vs", "adj-no", "vi"],
+  "kanji": ["6025", "884c"],
+  "builtFrom": [{ "k": "急", "m": "hurry" }, { "k": "行", "m": "going" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "急行", "reading": "きゅうこう" }, { "text": "はこの" }, { "text": "駅", "reading": "えき" }, { "text": "に" }, { "text": "止", "reading": "と" }, { "text": "まりません。" } ],
+      "en": "The express doesn't stop at this station.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1228690, "jlpt": 4 }
+}

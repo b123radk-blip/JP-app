@@ -1,0 +1,22 @@
+{
+  "id": "w1593590",
+  "type": "word",
+  "word": "ごちそう",
+  "primaryReading": "ごちそう",
+  "furigana": [{ "text": "ごちそう" }],
+  "meaning": "treat; entertainment",
+  "pos": ["n", "vs", "vt"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "テーブルの" }, { "text": "上", "reading": "うえ" }, { "text": "にごちそうが" }, { "text": "並", "reading": "なら" }, { "text": "んでいます。" } ],
+      "en": "A feast is laid out on the table.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1593590, "jlpt": 4 }
+}

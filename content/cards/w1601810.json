@@ -1,0 +1,22 @@
+{
+  "id": "w1601810",
+  "type": "word",
+  "word": "ひげ",
+  "primaryReading": "ひげ",
+  "furigana": [{ "text": "ひげ" }],
+  "meaning": "moustache; mustache",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "祖父", "reading": "そふ" }, { "text": "のひげはとても" }, { "text": "長", "reading": "なが" }, { "text": "いです。" } ],
+      "en": "My grandfather's beard is very long.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1601810, "jlpt": 4 }
+}

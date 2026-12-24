@@ -1,0 +1,22 @@
+{
+  "id": "w1116840",
+  "type": "word",
+  "word": "プレゼント",
+  "primaryReading": "プレゼント",
+  "furigana": [{ "text": "プレゼント" }],
+  "meaning": "present; gift",
+  "pos": ["n", "vs", "vt"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "このプレゼントは" }, { "text": "誰", "reading": "だれ" }, { "text": "からでしょうか。" } ],
+      "en": "I wonder who this present is from.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1116840, "jlpt": 4 }
+}

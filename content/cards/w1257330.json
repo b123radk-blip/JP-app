@@ -1,0 +1,22 @@
+{
+  "id": "w1257330",
+  "type": "word",
+  "word": "建てる",
+  "primaryReading": "たてる",
+  "furigana": [{ "text": "建", "reading": "た" }, { "text": "てる" }],
+  "meaning": "to build; to construct",
+  "pos": ["v1", "vt"],
+  "kanji": ["5efa"],
+  "builtFrom": [{ "k": "建", "m": "build" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "ビーバーが" }, { "text": "川", "reading": "かわ" }, { "text": "に" }, { "text": "家", "reading": "いえ" }, { "text": "を" }, { "text": "建", "reading": "た" }, { "text": "てました。" } ],
+      "en": "A beaver built a house in the river.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1257330, "jlpt": 4 }
+}

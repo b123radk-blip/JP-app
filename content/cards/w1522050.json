@@ -1,0 +1,22 @@
+{
+  "id": "w1522050",
+  "type": "word",
+  "word": "ほとんど",
+  "primaryReading": "ほとんど",
+  "furigana": [{ "text": "ほとんど" }],
+  "meaning": "almost; nearly",
+  "pos": ["adv"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "ピザはほとんどなくなりました。" } ],
+      "en": "The pizza is almost all gone.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1522050, "jlpt": 4 }
+}

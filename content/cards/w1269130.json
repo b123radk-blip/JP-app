@@ -1,0 +1,22 @@
+{
+  "id": "w1269130",
+  "type": "word",
+  "word": "くれる",
+  "primaryReading": "くれる",
+  "furigana": [{ "text": "くれる" }],
+  "meaning": "to give; to let (one) have",
+  "pos": ["v1-s", "vt"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "犬", "reading": "いぬ" }, { "text": "がボールをくれるので、" }, { "text": "投", "reading": "な" }, { "text": "げます。" } ],
+      "en": "The dog gives me the ball, so I throw it.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1269130, "jlpt": 4 }
+}

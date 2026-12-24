@@ -1,0 +1,22 @@
+{
+  "id": "w1028580",
+  "type": "word",
+  "word": "エスカレーター",
+  "primaryReading": "エスカレーター",
+  "furigana": [{ "text": "エスカレーター" }],
+  "meaning": "escalator",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "犬", "reading": "いぬ" }, { "text": "がエスカレーターに" }, { "text": "乗", "reading": "の" }, { "text": "っています。" } ],
+      "en": "A dog is riding the escalator.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1028580, "jlpt": 4 }
+}

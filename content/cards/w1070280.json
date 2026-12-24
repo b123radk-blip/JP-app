@@ -1,0 +1,22 @@
+{
+  "id": "w1070280",
+  "type": "word",
+  "word": "ステーキ",
+  "primaryReading": "ステーキ",
+  "furigana": [{ "text": "ステーキ" }],
+  "meaning": "steak",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "今夜", "reading": "こんや" }, { "text": "はステーキを" }, { "text": "焼", "reading": "や" }, { "text": "きます。" } ],
+      "en": "Tonight I'm cooking steak.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1070280, "jlpt": 4 }
+}

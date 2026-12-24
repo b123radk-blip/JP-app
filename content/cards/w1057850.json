@@ -1,0 +1,22 @@
+{
+  "id": "w1057850",
+  "type": "word",
+  "word": "サラダ",
+  "primaryReading": "サラダ",
+  "furigana": [{ "text": "サラダ" }],
+  "meaning": "salad",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "庭", "reading": "にわ" }, { "text": "の" }, { "text": "野菜", "reading": "やさい" }, { "text": "でサラダを" }, { "text": "作", "reading": "つく" }, { "text": "りました。" } ],
+      "en": "I made a salad from garden vegetables.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1057850, "jlpt": 4 }
+}

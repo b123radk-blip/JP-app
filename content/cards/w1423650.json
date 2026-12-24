@@ -1,0 +1,22 @@
+{
+  "id": "w1423650",
+  "type": "word",
+  "word": "中学校",
+  "primaryReading": "ちゅうがっこう",
+  "furigana": [{ "text": "中", "reading": "ちゅう" }, { "text": "学", "reading": "がっ" }, { "text": "校", "reading": "こう" }],
+  "meaning": "junior high school; middle school",
+  "pos": ["n"],
+  "kanji": ["4e2d", "5b66", "6821"],
+  "builtFrom": [{ "k": "中", "m": "in" }, { "k": "学", "m": "study" }, { "k": "校", "m": "exam" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "中学校", "reading": "ちゅうがっこう" }, { "text": "ではみんなで" }, { "text": "掃除", "reading": "そうじ" }, { "text": "をします。" } ],
+      "en": "At junior high, everyone helps clean.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1423650, "jlpt": 4 }
+}

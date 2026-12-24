@@ -1,0 +1,22 @@
+{
+  "id": "w1040260",
+  "type": "word",
+  "word": "ガソリンスタンド",
+  "primaryReading": "ガソリンスタンド",
+  "furigana": [{ "text": "ガソリンスタンド" }],
+  "meaning": "gas station; petrol station",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "夜", "reading": "よる" }, { "text": "のガソリンスタンドは" }, { "text": "静", "reading": "しず" }, { "text": "かです。" } ],
+      "en": "The petrol station is quiet at night.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1040260, "jlpt": 4 }
+}

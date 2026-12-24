@@ -1,0 +1,356 @@
+{
+ "groups": [
+  [
+   {
+    "id": "w1604570",
+    "scene": "q-truffle-pig",
+    "sentence": [
+     "豚[ぶた]が大[おお]きいきのこを見[み]つけました。",
+     "The pig found a big mushroom."
+    ],
+    "brief": "[landscape] Dry humour. An autumn oak wood in slanting light: thick mossy trunks, roots, a carpet of brown and gold leaves, thin mist. A pink pig with floppy ears and a red neckerchief, large, on a loose lead held by an old farmer woman (toy, elder, headscarf, basket, boots) goes along with its snout to the ground. Sniff: a stone: pushed aside. Sniff: an old boot: no. Sniff: an acorn: eaten. It walks on, past, stops with one foot in the air, goes back a step. Its ears rise. It pushes the leaves apart with its snout, digs, earth flies: and there it is: an enormous round mushroom, brown cap with a shine, as big as the pig's head, in a soft pool of light. She throws up her hands. She cuts a small slice, the pig gets it. Hold: the pig beaming beside the uncovered giant mushroom in the leaves, the longest beat.",
+    "focus": "TO FIND something: searching first, wrong things, then the uncovered thing itself, big and lit, and the finder beside it.",
+    "avoid": "lost glasses or keys (other cards), a treasure chest, a magnifying glass, an animal treated roughly."
+   },
+   {
+    "id": "w1198660",
+    "scene": "q-hall-made-ready",
+    "sentence": [
+     "会場[かいじょう]の準備[じゅんび]ができました。",
+     "The hall is ready."
+    ],
+    "brief": "[landscape] A big empty HALL cut open at the front like a stage model: polished wooden floor, high arched windows with evening blue, a stage with a dark red backdrop at one end, bare walls. A caretaker (toy, elder, overalls, broom) stands alone in the middle and looks round. Then everything arrives as if by itself in exact rhythm: a long carpet unrolls to the stage; chairs march in and click into four curved rows; garlands of cloth swing from wall to wall; round lamps sink from the ceiling and light up warm one after the other; a lectern, flowers in tall vases left and right, a table with glasses in a pyramid. The double doors at the side open, golden light, and the first guests in fine clothes come in, look up, take their places. Hold: the whole hall ready and shining, rows of chairs before the stage, lamps lit, the first guests at the door, the longest beat.",
+    "focus": "THE HALL as the place for an event: big room, stage, rows of seats, decoration, doors where people come in.",
+    "avoid": "a concert in progress or a crowd (other cards), a wedding, a school, writing on banners."
+   },
+   {
+    "id": "w1581710",
+    "scene": "q-owl-by-day",
+    "sentence": [
+     "ふくろうは昼間[ひるま]、寝[ね]ています。",
+     "Owls sleep during the day."
+    ],
+    "brief": "[landscape] Dry humour. A thick old oak with a round hole in its trunk, a meadow, a village far below. High noon: a big sun, blue sky, white clouds, sharp short shadows. In the hole, large, sits a round tawny owl, both eyes shut, breathing slowly. The day goes on round it as loudly as it can: a woodpecker hammers right above its head, two bees argue, a boy's kite flutters past, a squirrel cracks nuts on its branch, a cow bell. The owl opens one eye the width of a hair, sees the sun, closes it, pulls down a leaf like a sleeping mask. For a moment dusk comes, stars, moon: both eyes spring open, huge and orange; Then the sun rises: yawn, eyes shut, leaf down. Hold: the owl asleep under its leaf in the bright midday sun with everything awake around it, the longest beat.",
+    "focus": "DAYTIME: the bright high sun and the busy day are the subject; the owl that sleeps through it proves it. Day lasts long, night is short.",
+    "avoid": "night as the main picture, a clock, a frightening owl, an alarm clock."
+   }
+  ],
+  [
+   {
+    "id": "w1522050",
+    "scene": "q-pizza-almost-gone",
+    "sentence": [
+     "ピザはほとんどなくなりました。",
+     "The pizza is almost all gone."
+    ],
+    "brief": "[real object] A huge round pizza straight from the oven on a round wooden board, seen from slightly above and leaning to us, on a dark table under a low lamp: blistered golden crust, red sauce, white melted cheese with brown spots, basil leaves, olives; cut into ten slices, steaming. From all sides hands come in (three or four different ones: skin, sleeves, a bracelet), each takes a slice, long cheese threads stretch and snap: one, two, three gaps; the board with its floury cut marks appears; quicker, five, six, seven, eight, nine. Now there is ONE narrow slice left on the large empty board, with a basil leaf, in the middle of crumbs. Everybody's hands come back at the same time, stop round it in a circle, withdraw politely, one after another. Nobody dares. Hold: the big empty round board with the one last slice, faint rings of sauce where all the rest was, the longest beat.",
+    "focus": "ALMOST ALL: nine tenths gone, one tenth left. The size of the empty board against the little that remains.",
+    "avoid": "an empty plate (another card says zero), cookies, a fight, burnt food, a pizza box with writing."
+   },
+   {
+    "id": "w1010150",
+    "scene": "q-sharp-in-lens",
+    "sentence": [
+     "眼鏡[めがね]をかけると、はっきり見[み]えます。",
+     "With glasses on, I can see clearly."
+    ],
+    "brief": "[landscape] A view from a hill: a small harbour town with red roofs, a white church, boats, mountains with snow, in bright noon colours: but all of it is BLURRED: only soft round patches of colour that melt into each other (build it as soft glowing discs in the right places and colours; not as a filter). From the right two hands (realistic, light sleeves) bring a large pair of round GLASSES with thin black frames, held by the bows, into the picture and move them in front of the view: and in the two round lenses, exactly there, everything is sharp: each roof tile, window frames, masts, a gull with its feathers, a woman who hangs out washing, snow ridges; outside the frames it stays soft. The glasses glide over the town: whatever they pass over becomes clear. Hold: glasses in the middle, needle-sharp picture inside the lenses, blur all round, the longest beat.",
+    "focus": "CLEARLY: blurred against sharp, side by side in one picture, along the edge of the lenses. The details inside are fine and rich in contrast.",
+    "avoid": "lost glasses found (another card), an eye test with letters, a face, a telescope."
+   },
+   {
+    "id": "w1006110",
+    "scene": "q-all-white-garden",
+    "sentence": [
+     "庭[にわ]がすっかり白[しろ]くなりました。",
+     "The garden has turned completely white."
+    ],
+    "brief": "[landscape] A garden in the last light of a winter afternoon, still full of colour: green lawn, a red wheelbarrow, a blue bench, a yellow watering can, a bird house, a clipped round bush, a stone dwarf with a pointed red cap, a garden table with an apple on it, a low wooden fence, a small house behind with a lit window. Snow lies down softly: first as a dust, one sees each colour through it; then edges, then cushions; the green goes, the path goes, the bench becomes a white loaf, the barrow a white hill, the watering can a white bird. On the table the apple is the last red thing: it gets a cap, a coat: gone. The tip of the dwarf's cap still shows: Now there is not one single spot of colour, everything is round and white and silent. Hold: the garden COMPLETELY white, soft shapes that one can still guess, the longest beat.",
+    "focus": "COMPLETELY: nothing is left out: colour after colour goes until the very last spot. The last red point is large and clear before it goes.",
+    "avoid": "footprints (another card), a snowman, a snowstorm, a white-out of the whole picture: shapes keep blue shadows and the sky stays dusky."
+   }
+  ],
+  [
+   {
+    "id": "w1116840",
+    "scene": "q-wrapped-bicycle",
+    "sentence": [
+     "このプレゼントは誰[だれ]からでしょうか。",
+     "I wonder who this present is from."
+    ],
+    "brief": "[real object] Dry humour. A living-room floor of warm wood, evening lamp, a shelf behind. Presents stand there: a small square one in blue with a white bow, a round one in gold, and in the middle, large, a PRESENT wrapped most carefully in red paper with white dots and a giant silver bow: and it is unmistakably a bicycle: two round wheels wrapped, frame wrapped, handlebars wrapped, bell wrapped, every spoke hinted at in the paper folds. A hand (realistic, cardigan sleeve) ties the last loop, puts a second tiny bow on the wrapped bell, strokes the paper smooth, draws back, content: nobody will guess. The wrapped bell goes ring by itself, muffled. The hand comes back and lays a finger on it: shh. A child's two small hands appear at the lower edge... and feel along a wheel. Hold: the bicycle-shaped present with its giant bow among the ordinary parcels, the longest beat.",
+    "focus": "A PRESENT: gift paper, ribbon, big bow, a loving hand. The comic shape comes second: paper and bow must be bright and clear.",
+    "avoid": "an unwrapped bicycle, Christmas figures, writing on a tag, a birthday cake."
+   },
+   {
+    "id": "w1120010",
+    "scene": "q-desk-bell",
+    "sentence": [
+     "受付[うけつけ]のベルを鳴[な]らしました。",
+     "I rang the bell at the front desk."
+    ],
+    "brief": "[real object] Dry humour. The reception desk of a grand old hotel: dark polished mahogany with a brass edge, behind it a wall of small pigeon holes with keys on red tassels, a green lamp, a big fern. In the middle of the empty desk, large, a shining brass desk BELL: domed cap, little button on top, black base: the whole room is mirrored in its dome. A gloved finger comes down: ding! A fine ring of light runs out over the wood, the button jumps up. Nobody. The finger drums. Ding. Ding ding. A key swings on its hook; the fern moves: from behind it a very old page boy's cap rises, sinks. Ding: suddenly six small doors of the pigeon holes open and out of each a mouse in a tiny red cap looks and bows. The finger draws back, astonished. Hold: finger on the bell, its dome trembling with rings of light, the longest beat.",
+    "focus": "A BELL: the brass desk bell is by far the biggest and brightest thing.",
+    "avoid": "a temple bell or a bicycle bell (other cards), an alarm, a door bell, writing or figures."
+   },
+   {
+    "id": "w1106010",
+    "scene": "q-window-cleaner",
+    "sentence": [
+     "高[たか]いビルの窓[まど]を拭[ふ]いています。",
+     "He's cleaning a tall building's windows."
+    ],
+    "brief": "[landscape] Dry humour. A glass office TOWER, tall and slim, goes up through the whole picture and beyond; behind it smaller buildings of the city in blue haze, clouds mirrored in its panes, far below tiny cars and trees. On two ropes before the glass front hangs a narrow platform with a rail; on it a window cleaner (toy, adult, orange helmet, harness, blue overalls, moustache) with a long squeegee and a bucket. He soaps a pane: white foam, draws the rubber down in one line: behind it the picture becomes clear: an office with people who sit in a meeting and all look at him. The platform rises a floor: soap, wipe: a man who dances alone with a broom, freezes. Next: a cat on a desk, which lays its paw on the glass opposite his hand. Hold: the whole high building with him small before it, one row of panes shining clean, city far below, the longest beat.",
+    "focus": "A MULTI-STOREY BUILDING: height, many floors, rows of windows, the street far below. The tower is much bigger than everything else.",
+    "avoid": "danger or falling, a rooftop garden (another card), a house, writing on the building."
+   }
+  ],
+  [
+   {
+    "id": "w1019420",
+    "scene": "q-mascot-job",
+    "sentence": [
+     "着[き]ぐるみのアルバイトをしています。",
+     "I work part-time in a mascot costume."
+    ],
+    "brief": "[characters] Dry humour. A square before an amusement park on a hot summer day: In the middle a giant fluffy pink rabbit mascot (a costume, head as big as an armchair, fixed happy grin, dungarees) hands out balloons, waves with both paws, dances three steps, is hugged by two small children. A round clock on a post without figures reaches the hour, a chime: the rabbit walks round the corner of the cart, sits down heavily on a box, takes hold of its own head with both paws: and lifts it OFF: inside, small and red in the face, is a student with glasses and hair stuck to his forehead (toy, about twenty). The park's manager comes, puts a small brown envelope into his paw, he bows, pats it, opens a thick text book on the rabbit's knee. Hold: him in the costume's body, rabbit head beside him, envelope and book in his paws, the longest beat.",
+    "focus": "PART-TIME JOB: a student who earns a little money with a funny job for a few hours: costume, pay envelope, study book.",
+    "avoid": "a known mascot, horror, children seeing him without the head, writing or signs on the envelope."
+   },
+   {
+    "id": "w1423650",
+    "scene": "q-floor-cloth-race",
+    "sentence": [
+     "中学校[ちゅうがっこう]ではみんなで掃除[そうじ]をします。",
+     "At junior high, everyone helps clean."
+    ],
+    "brief": "[characters] Dry humour. The long wooden corridor of a Japanese JUNIOR HIGH SCHOOL after lessons: a row of windows with a sports ground and a chestnut tree behind, on the other side a sliding classroom door with a pane, shoe lockers at the end, buckets, brooms. Pupils of about thirteen (toy, between child and adult; dark stand-up collar uniforms and sailor collars with a white scarf, headscarves tied on for cleaning, indoor slippers with a coloured toe): three kneel in a row, hands on folded floor cloths, bottoms up like sprinters, side by side at one line. A girl with a broom lifts it like a starting flag. Off! They push their cloths along the boards at full speed, legs running, leaving three shining wet stripes. The one in front brakes too late, slides past the end into the pile of buckets. Hold: the three racing towards us with their cloths, stripes shining behind, the longest beat.",
+    "focus": "JUNIOR HIGH SCHOOL: uniforms, about thirteen, school corridor with classroom door; they clean their own school together.",
+    "avoid": "small children with satchels, older students at sunset (another card), a principal, punishment, skirts riding up: the girls stand with broom and duster."
+   },
+   {
+    "id": "w1426290",
+    "scene": "q-digger-naps",
+    "sentence": [
+     "昼休[ひるやす]みは機械[きかい]も休[やす]みます。",
+     "At lunch break even the machines rest."
+    ],
+    "brief": "[characters] Dry humour. A building site under a high midday sun: brown earth, a half-built brick wall, planks, a crane far behind. A big yellow excavator digs, a road roller goes to and fro, a cement mixer turns, a man hammers, dust, everything shakes in the same rhythm. A steam whistle on a post puffs a white cloud: noon: and everything stops in the middle of its movement. Stillness, a lark. Three workers (toy, adult: helmets, overalls, one woman) sit down in a row on a stack of planks in the shade, set down their helmets, unpack wrapped lunch boxes and flasks. And behind them the machines rest too: the excavator lays its long arm down on the earth, folds in its bucket like a head on its paws and its lamps close slowly like eyes; the roller leans against it. Hold: people eating in a row, the machines asleep behind them, sun straight above, the longest beat.",
+    "focus": "LUNCH BREAK: work, stop, rest and eat at noon, work. The packed lunches and the sleeping digger are both clear.",
+    "avoid": "danger or accident, an office, a school canteen (another card), writing on machines, a clock with figures."
+   }
+  ],
+  [
+   {
+    "id": "w1310460",
+    "scene": "q-origami-grandma",
+    "sentence": [
+     "祖母[そぼ]は折[お]り紙[がみ]がとてもうまいです。",
+     "My grandmother is great at origami."
+    ],
+    "brief": "[hands] A low table of light wood by a paper window, soft daylight. On the left two young hands (realistic, tee-shirt sleeve) struggle with a red square of paper: fold, wrong, unfold, press: the result is a crumpled lump with one ear. On the right two old hands (realistic, thinner, soft grey cardigan sleeves) take a blue square and fold as others breathe: corner to corner, a crease with a fingernail, open, in, out, turn: no movement too many, and in a few seconds a perfect crane stands there with sharp wings. A pull at the tail: it beats its wings. Without a pause a green square: a frog; it jumps over the lump. The old hands take the lump, two folds, one breath of air into it: it becomes a rose. Hold: the row of flawless animals before the old hands, the crumpled attempt beside them for comparison, the longest beat.",
+    "focus": "SKILFUL: the ease and exactness of the old hands against the clumsy ones; the finished pieces are sharp and beautiful.",
+    "avoid": "mocking, a face, magic light effects that suggest a trick, a kimono as subject, scissors."
+   },
+   {
+    "id": "w1009320",
+    "scene": "q-beanstalk-grows",
+    "sentence": [
+     "豆[まめ]の木[き]がどんどん伸[の]びます。",
+     "The beanstalk grows and grows."
+    ],
+    "meaning": "rapidly; steadily",
+    "brief": "[surreal] Dry humour. A tidy little cottage garden with a white fence, blue sky. A gardener (toy, elder, straw hat, watering can, waistcoat) presses one bean into the earth, waters it, sits down on his chair and unfolds a newspaper. A green tip comes out, bows, and goes up: steadily, without ever stopping: two leaves, four, eight, a tendril winds round the chair leg; past his knees, past the paper, past his hat; it lifts the hat off and takes it along; past the roof gutter, past the weather cock, a bird has to move its nest up twice. Now it is as thick as a tree and grows through a cloud, a hole with a fluffy rim remains. He looks up at last, holds the watering can upside down: empty. Hold: the stalk in the middle of its growth, tip still climbing and unrolling into the cloud, his hat high up on it, the longest beat.",
+    "focus": "RAPIDLY AND STEADILY, ON AND ON: the growth that doesn't stop, stage after stage past clear marks (knee, hat, roof, cloud).",
+    "avoid": "a giant, a castle, drums, jerks or stops in the growth."
+   },
+   {
+    "id": "w1012500",
+    "scene": "q-if-i-had-wings",
+    "sentence": [
+     "もし空[そら]を飛[と]べたら、海[うみ]を見[み]ます。",
+     "If I could fly, I'd go and see the sea."
+    ],
+    "brief": "[surreal] Dry humour. A wide dry savannah with golden grass, one flat-topped tree, a high blue sky with small clouds. An ostrich, large, long bare neck, big lashes, fluffy black body, tiny wings, watches a line of swallows go over the sky. It looks at its own small wings, beats them once: It closes its eyes. And now the IF: out of its body rises a second ostrich, made only of a fine white glowing line and see-through pale blue, light as a soap bubble; that one unfolds enormous wings, runs three steps, and flies: round the tree, up between the clouds, legs stretched out behind, blissful; under it, also only drawn in light, waves, a beach and a palm appear. The drawn one dives, laughs, comes back and sinks into the real one like a sigh. Hold: solid ostrich standing on the ground, above it its see-through self in full flight over the drawn sea, the longest beat.",
+    "focus": "IF: the real and the imagined at the same time: solid below, only drawn in light above. The two styles must be clearly different.",
+    "avoid": "a question mark, a dream while sleeping, real flying, a thought bubble (another card), falling."
+   }
+  ],
+  [
+   {
+    "id": "w1257330",
+    "scene": "q-beaver-lodge",
+    "sentence": [
+     "ビーバーが川[かわ]に家[いえ]を建[た]てました。",
+     "A beaver built a house in the river."
+    ],
+    "brief": "[landscape] Dry humour. A clear mountain river between firs, late light, big round stones. A beaver, large, wet brown fur, orange teeth, flat tail, with a pencil behind its ear, surveys an empty spot in the water with one eye closed. Then it BUILDS: it gnaws a young tree, crrr, it falls; rolls the trunk into the water, sets it upright; the next, the next, crosswise; pats mud into the gaps with its tail like a trowel, slap, slap; lays branches for a roof, a flat stone for a doorstep; Stage by stage a dome grows out of the water: foundation, walls, roof. As a last thing it sets a small round window frame of bent willow, hangs out a leaf as a curtain, and a thread of smoke rises. A light goes on. Hold: the beaver patting the last bit of mud on to its nearly finished house, pile of gnawed logs beside, the longest beat.",
+    "focus": "TO BUILD: material, work, stages, the finished house. The house grows in front of our eyes and the builder does it.",
+    "avoid": "bricks (the kanji's card), a building site with people (another card), a flood, a beaver with clothes."
+   },
+   {
+    "id": "w1228690",
+    "scene": "q-express-passes",
+    "sentence": [
+     "急行[きゅうこう]はこの駅[えき]に止[と]まりません。",
+     "The express doesn't stop at this station."
+    ],
+    "meaning": "express (train)",
+    "brief": "[cinematic] Dry humour. A tiny country station among rice fields at blue dusk: a wooden shelter with a lamp, a platform with flower boxes, two rails in front, a signal. On the bench a man with a hat and a suitcase (toy, adult, moustache), a woman with a hen in a basket (toy, elder). At the side track the small old local train, one carriage, green, waits humbly with half-closed lamps. A white light in the distance; and the EXPRESS comes through: long, low, red and silver with a pointed nose, windows melted into one band of light; it doesn't slow down in the least; hats, newspapers, feathers, petals fly up in its wind; the man leans into it holding his hat; then only red tail lights and silence. The little local rings its bell shyly: now it may go. Hold: the long shining express rushing through past the platform with the people bent in its wind, the longest beat.",
+    "focus": "EXPRESS: fast, long, modern, does not stop, against the slow little local that has to wait.",
+    "avoid": "people near the edge or in danger, an accident, a farewell (another card), writing on trains or signs, flicker of the windows: a smooth band."
+   },
+   {
+    "id": "w1040260",
+    "scene": "q-petrol-station-night",
+    "sentence": [
+     "夜[よる]のガソリンスタンドは静[しず]かです。",
+     "The petrol station is quiet at night."
+    ],
+    "brief": "[cinematic] Night on a lonely road between dark hills, a sky full of stars. In the middle, like an island of light, an old PETROL STATION: a flat white roof on two round pillars, lit from beneath, three red rounded pumps with glass globes on top that glow cream-white, hoses in loops, a small glass-walled hut with a warm lamp, a rack of oil cans, a water bucket. An attendant (toy, elder, cap, overalls) sits on a tilted chair beside the pumps with a harmonica; Headlamps come out of the dark: a dusty small car with a canoe on the roof rolls in. He gets up, unhooks the hose, puts the nozzle in, the round dial on the pump turns; he wipes the windscreen in two strokes; The car goes, its tail lights shrink over the hill. Hold: car at the pump, hose in its tank, the whole lit station in the huge dark, the longest beat.",
+    "focus": "A PETROL STATION: roof, row of pumps with hoses, attendant, car being filled.",
+    "avoid": "writing, prices or brand signs, smoking, a canister (another card), crime mood."
+   }
+  ],
+  [
+   {
+    "id": "w1066680",
+    "scene": "q-tailor-suit",
+    "sentence": [
+     "新[あたら]しいスーツを作[つく]りました。",
+     "I had a new suit made."
+    ],
+    "brief": "[real object] A tailor's workshop, dark green walls, one tall window with soft light, a shelf with rolls of cloth, a big pair of shears, chalk, reels. In the middle on a wooden stand a tailor's dummy without a head. Round it a SUIT comes into being: then flat pieces of midnight-blue wool with a fine stripe fly in and lay themselves round it: back, fronts, collar, one sleeve, the other; white tacking threads run along the seams in quick even stitches; two hands (realistic, waistcoat sleeves with sleeve garters) draw a chalk line, set a pin, smooth the lapel; the white threads are pulled out all at once; a waistcoat beneath, a white shirt, a dark red tie, trousers with a sharp crease; three horn buttons, tock tock tock; The dummy turns once round in the light. Hold: the finished suit on the stand, jacket, waistcoat, trousers, tie, large and in full light, the longest beat.",
+    "focus": "A SUIT: the whole outfit, jacket and trousers of the same cloth, as an elegant object.",
+    "avoid": "a person dressing (other cards), a dress, an iron, writing on labels, a ghostly mood."
+   },
+   {
+    "id": "w1601810",
+    "scene": "q-beard-with-birds",
+    "sentence": [
+     "祖父[そふ]のひげはとても長[なが]いです。",
+     "My grandfather's beard is very long."
+    ],
+    "brief": "[characters] Dry humour. A summer garden bench under an apple tree. On it sits a grandfather (toy, elder, bald on top, kind eyes, checked shirt, braces), large, facing us, with a BEARD: snow-white, thick, wavy, so long that it flows over his chest, over his lap, over his knees, down to the grass and along it. It is made of many soft wavy strands that move a little in the wind; a full moustache with turned-up tips above. A sparrow comes, looks, slips into it at chest height; a second with a straw in its beak follows; He lifts a strand carefully: a nest with three open beaks. The granddaughter (toy, child) comes, follows the beard from its end up to him, gives him a kiss on the cheek and fetches a pencil, a biscuit, his glasses out of it. Hold: him with the whole long beard spread before him, bird looking out of it, the longest beat.",
+    "focus": "BEARD and moustache: the biggest, brightest thing in the picture; it grows from his chin and cheeks and flows.",
+    "avoid": "Father Christmas (no red, no sack), a wizard, dirt or lice, shaving, a barber (another card)."
+   },
+   {
+    "id": "w1015220",
+    "scene": "q-magpie-jewels",
+    "sentence": [
+     "鳥[とり]がアクセサリーを集[あつ]めています。",
+     "The bird is collecting jewellery."
+    ],
+    "brief": "[real object] Dry humour. The crown of a bare old tree at dusk, violet sky, close up on a big untidy nest of dark twigs in the fork. A magpie, black and white with a long blue-green shining tail, lands with something glittering in its beak: a golden ring with a red stone. It lays it into the nest, steps back, tilts its head, moves it a little to the left. In the nest it sparkles already: a pearl necklace hung over a twig, drop earrings on two buds, a silver bracelet, a brooch like a beetle, a chain with a green pendant, a hair comb. It flies off, comes back with an earring, holds it to one side of its head and looks at itself in a hand mirror that leans there. Hold: the nest full of shining jewellery with the magpie beside it, wearing a necklace, the longest beat.",
+    "focus": "JEWELLERY, ACCESSORIES: several different pieces one can name: ring, necklace, earrings, bracelet, brooch; large and brilliant.",
+    "avoid": "a theft from a person, a treasure chest, a crown, flashes: the sparkle is soft."
+   }
+  ],
+  [
+   {
+    "id": "w1070280",
+    "scene": "q-sizzling-steak",
+    "sentence": [
+     "今夜[こんや]はステーキを焼[や]きます。",
+     "Tonight I'm cooking steak."
+    ],
+    "brief": "[real object] A dark kitchen, one warm light, blue gas flames under a heavy black cast-iron pan with ridges. A hand with tongs (realistic, dark rolled sleeve) lays a thick STEAK in: deep red, a white rim of fat, fine marbling, coarse salt and pepper on it: at once a hiss, small drops dance, steam rises. It lies; its edge turns from red to brown, the colour climbs up the side. The tongs turn it over: a brown crust with dark crossed stripes, glossy. A piece of butter slides over it and melts, a sprig of rosemary, two garlic cloves; a spoon pours the foaming butter over it again and again. Then it lies on a wooden board: a rest; a long knife cuts: three slices fall to the side, brown outside, rose-pink inside, juicy. Hold: the steak in the pan with crossed grill stripes, butter melting, steam, dog's nose at the edge, the longest beat.",
+    "focus": "STEAK: thick, crusted, juicy, sizzling; the biggest thing in the picture.",
+    "avoid": "raw blood, a cow, a breaded cutlet or curry (other cards), smoke that hides it, burnt meat."
+   },
+   {
+    "id": "w1057850",
+    "scene": "q-tossed-salad",
+    "sentence": [
+     "庭[にわ]の野菜[やさい]でサラダを作[つく]りました。",
+     "I made a salad from garden vegetables."
+    ],
+    "brief": "[real object] A garden table in fresh light, dark green background out of focus. In the middle a large wide bowl of olive wood with a lively grain. From above things fall in, slowed down, each with drops of water that fly off: light green curly lettuce, dark rocket, red radicchio, halved cherry tomatoes that show their seeds, cucumber slices, orange carrot ribbons, radish slices with pink rims, yellow pepper, olives, a few crumbs of white cheese. Two hands (realistic, white rolled sleeves) take wooden salad servers, reach under everything and lift: the whole SALAD goes up into the air, turns over like a coloured cloud, hangs there for a moment, glittering, and falls back into the bowl. A thread of golden oil, a squeeze of lemon, a turn of the pepper mill. Hold: the full bowl, everything visible on top, fresh, wet and bright, the longest beat.",
+    "focus": "SALAD: a bowl of mixed raw leaves and vegetables, crisp and colourful.",
+    "avoid": "a crate or garden with whole vegetables (other cards), a pot or steam, meat, plastic look."
+   },
+   {
+    "id": "w1593590",
+    "scene": "q-mouse-banquet",
+    "sentence": [
+     "テーブルの上[うえ]にごちそうが並[なら]んでいます。",
+     "A feast is laid out on the table."
+    ],
+    "brief": "[cinematic] Dry humour. By candlelight, close to the floor under a big armchair: There mice have laid a long TABLE (a ruler-long wooden plank on cotton reels, a checked handkerchief as the cloth), with birthday-candle stumps in thimbles. Course after course is carried in by mice in white aprons, each dish as big as two of them, and set down: a whole golden round cheese, a roast chestnut on a saucer, a strawberry like a roast on a silver button, a tower of peas, a pie, a cream puff, a slice of ham rolled up, grapes, a nut open like a chest. The host, an old mouse with a white moustache and a bow tie, lifts a hazelnut-shell cup. The guests along both sides gaze, whiskers trembling; Then all sniff together, paws folded, and begin. Hold: the whole laden table in the candle glow, mice along both sides, host with raised cup, the longest beat.",
+    "focus": "A TREAT, a feast laid on for guests: the table bends under many splendid dishes. Food large, bright and varied.",
+    "avoid": "a family meal (another card), dirt, a cat attacking, a mousetrap, a party with balloons."
+   }
+  ],
+  [
+   {
+    "id": "w1589110",
+    "scene": "q-futon-closet",
+    "sentence": [
+     "布団[ふとん]を押[お]し入[い]れに入[い]れました。",
+     "I put the futon away in the closet."
+    ],
+    "brief": "[characters] Dry humour. A Japanese room in the morning: straw mats, paper window with sun, and along the back wall, large, a built-in CLOSET with two wide sliding doors of cream paper with a fine bamboo pattern and round dark finger pulls. A mother (toy, adult, apron, ponytail) slides one door aside: inside, a deep cupboard with one shelf at half height: above blankets and pillows, below a fan, boxes, a rolled carpet. She folds the mattress in three, whoomp, lifts it, up; the quilt, up, presses it with her shoulder; The door slides open a crack from inside, a small hand comes out, takes the comic book from the floor and vanishes. She opens it with one pull: on the upper shelf on the fresh bedding lies her son (toy, child, pyjamas) with a torch and a cat, quite at home. Hold: the open closet with the two shelves, bedding above, she pushing the futon in, the longest beat.",
+    "focus": "THE CLOSET for bedding: sliding doors, deep, one shelf in the middle, futon inside.",
+    "avoid": "a wardrobe with hinged doors and clothes hangers, a bed, a small room, fear or being locked in."
+   },
+   {
+    "id": "w1519230",
+    "scene": "q-lost-property",
+    "sentence": [
+     "駅[えき]には忘[わす]れ物[もの]がたくさんあります。",
+     "The station has lots of lost property."
+    ],
+    "brief": "[real object] Dry humour. The lost-property office of a railway station: On the shelves, each with a small blank paper tag on a string, sit the THINGS LEFT BEHIND: at least nine umbrellas in a stand, single gloves in a row like birds, hats, a teddy bear, a violin case, a set of false teeth in a glass, a wooden leg of a table, a trombone, a cactus, a goldfish in a bowl that swims round. The clerk (toy, elder, peaked cap, sleeve protectors) brings in the newest on a trolley: a stuffed crocodile; A man rushes in from the right, points: his briefcase; it is handed over; he bows, hurries off: and on the counter lies his hat. The clerk looks at the hat, looks after him, sighs, ties a tag on it. Hold: the full shelves with all the odd tagged things, clerk with the hat in his hand, the longest beat.",
+    "focus": "THINGS LEFT BEHIND: many different forgotten objects, each tagged and waiting for its owner. The hat on the counter shows how it happens.",
+    "avoid": "writing on tags, a shop with prices, a thief, one single umbrella (the kanji's card)."
+   },
+   {
+    "id": "w1028580",
+    "scene": "q-escalator-dog",
+    "sentence": [
+     "犬[いぬ]がエスカレーターに乗[の]っています。",
+     "A dog is riding the escalator."
+    ],
+    "brief": "[real object] Dry humour. A department store or station in clear cool light: large in the picture an ESCALATOR seen exactly from the side, running up from the lower left to the upper right: silver ribbed steps that come out flat at the bottom, rise, become stairs, and flatten out at the top; black rubber handrail gliding along over a glass side with a steel edge; It runs evenly all the time. A small, very upright dachshund with a red lead (nobody at the other end) waits at the bottom, lets one step pass, lets another pass, hops on with a neat jump and sits down. It rides up through the picture, looks straight ahead like a business man. At the top it hops off just in time, turns round, trots to the other side, and is back at the bottom. Hold: the dog sitting on its step half way up, steps and handrail moving, the longest beat.",
+    "focus": "THE ESCALATOR: moving steps, handrail, slope, unmistakable, filling the picture.",
+    "avoid": "paws or lead caught, an ordinary staircase, a lift (another card), writing."
+   }
+  ],
+  [
+   {
+    "id": "w1441400",
+    "scene": "q-tree-lights-up",
+    "sentence": [
+     "ツリーの明[あ]かりが点[つ]きました。",
+     "The lights on the tree came on."
+    ],
+    "brief": "[cinematic] A snowy village square at deep blue dusk: dark houses with white roofs, a fountain under snow, in the middle a tall fir tree, black against the sky, with chains of small bulbs that one can only guess. A few people in winter coats stand round it, seen from behind, breath in small clouds, waiting. A cable runs through the snow to a wooden box with a big switch; a man in a cap (toy, adult) lays his hand on it. All hold their breath. Click: at the foot of the tree the first bulb lights up, warm; then the next; the light climbs in a spiral round and round the tree, gold, faster, to the very top, where a star comes on last. The whole square changes: snow turns golden, faces glow, windows mirror it, icicles sparkle. Hold: the tree shining with all its lights over the golden square, the longest beat.",
+    "focus": "TO COME ON, TO BE LIT: dark, then light, bulb after bulb by itself after one click. Dark and lit state are both clearly seen.",
+    "avoid": "a sudden white flash, fire on the tree, Father Christmas, a room lamp or television being switched on (other cards)."
+   },
+   {
+    "id": "w1269130",
+    "scene": "q-dog-gives-ball",
+    "sentence": [
+     "犬[いぬ]がボールをくれるので、投[な]げます。",
+     "The dog gives me the ball, so I throw it."
+    ],
+    "brief": "[hands] Dry humour. Seen through our own eyes: a wide beach at low tide, soft light, small waves. In front at the right, large, an open hand (realistic, palm up, jacket sleeve): MY hand. From the sea a wet, sandy dog (the toy dog, large) comes galloping straight towards us with a yellow ball in its mouth, ears flying, brakes, sits down before the hand, looks up into our eyes, and lays the ball very gently into the palm: there, for you. The hand closes, lifts, throws: the ball flies in a high arc back towards the waves; the dog is off. It comes back: this time with the ball and a star fish; lays both into the hand. Again: ball and an old boot. Again: the ball and a whole branch of driftwood as long as itself. Hold: the dog's face close, muzzle just letting go of the ball into my open palm, the longest beat.",
+    "focus": "TO GIVE TO ME: from the other to the viewer's own hand. The movement comes towards us, the receiving hand is ours.",
+    "avoid": "a goalkeeper dog (another card), teeth in skin, begging, a second person; the hand never throws anything at the dog."
+   },
+   {
+    "id": "w1207250",
+    "scene": "q-gamer-grandma",
+    "sentence": [
+     "祖母[そぼ]の楽[たの]しみは夜[よる]のゲームです。",
+     "Gaming at night is Grandma's joy."
+    ],
+    "brief": "[characters] Dry humour. A cosy old-fashioned living room at night: flowered wallpaper, a grandfather clock without figures, crocheted covers, a sleeping cat. In a wing chair, large, facing us half from the side, sits a grandmother (toy, elder, white bun, glasses, lilac cardigan, slippers) with a tea cup. The clock strikes: she puts down the cup, takes the knitting from her lap: underneath lies a game controller. She puts on a big headset with glowing cat ears over her bun, cracks her knuckles; the glow of a screen in front of her plays over her face in turquoise and violet, mirrored in her glasses: a small rocket shoots through asteroids. She leans into the bends, thumbs flying, tongue between her teeth, dodges, dodges, a soft shower of golden stars: won! She punches the air with one small fist, beaming. Hold: her blissful face in the coloured light, headset on, controller in her hands, the longest beat.",
+    "focus": "PLEASURE, what one looks forward to: her bliss at her very own hobby. Face large, lit and happy.",
+    "avoid": "known games, violence, writing or scores, a roller coaster (another card), flicker: the light changes softly."
+   }
+  ]
+ ]
+}

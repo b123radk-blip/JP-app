@@ -1,0 +1,22 @@
+{
+  "id": "w1106010",
+  "type": "word",
+  "word": "ビル",
+  "primaryReading": "ビル",
+  "furigana": [{ "text": "ビル" }],
+  "meaning": "multi-floor building",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "高", "reading": "たか" }, { "text": "いビルの" }, { "text": "窓", "reading": "まど" }, { "text": "を" }, { "text": "拭", "reading": "ふ" }, { "text": "いています。" } ],
+      "en": "He's cleaning a tall building's windows.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1106010, "jlpt": 4 }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w1426290",
+  "type": "word",
+  "word": "昼休み",
+  "primaryReading": "ひるやすみ",
+  "furigana": [{ "text": "昼", "reading": "ひる" }, { "text": "休", "reading": "やす" }, { "text": "み" }],
+  "meaning": "lunch break; noon recess",
+  "pos": ["n", "adv"],
+  "kanji": ["663c", "4f11"],
+  "builtFrom": [{ "k": "昼", "m": "daytime" }, { "k": "休", "m": "rest" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "昼休", "reading": "ひるやす" }, { "text": "みは" }, { "text": "機械", "reading": "きかい" }, { "text": "も" }, { "text": "休", "reading": "やす" }, { "text": "みます。" } ],
+      "en": "At lunch break even the machines rest.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1426290, "jlpt": 4 }
+}

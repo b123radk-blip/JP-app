@@ -1,0 +1,22 @@
+{
+  "id": "w1015220",
+  "type": "word",
+  "word": "アクセサリー",
+  "primaryReading": "アクセサリー",
+  "furigana": [{ "text": "アクセサリー" }],
+  "meaning": "accessory (fashion); jewelry",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "鳥", "reading": "とり" }, { "text": "がアクセサリーを" }, { "text": "集", "reading": "あつ" }, { "text": "めています。" } ],
+      "en": "The bird is collecting jewellery.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1015220, "jlpt": 4 }
+}

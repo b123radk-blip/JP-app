@@ -1,0 +1,22 @@
+{
+  "id": "w1207250",
+  "type": "word",
+  "word": "楽しみ",
+  "primaryReading": "たのしみ",
+  "furigana": [{ "text": "楽", "reading": "たの" }, { "text": "しみ" }],
+  "meaning": "enjoyment; pleasure",
+  "pos": ["n", "adj-na"],
+  "kanji": ["697d"],
+  "builtFrom": [{ "k": "楽", "m": "music" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "祖母", "reading": "そぼ" }, { "text": "の" }, { "text": "楽", "reading": "たの" }, { "text": "しみは" }, { "text": "夜", "reading": "よる" }, { "text": "のゲームです。" } ],
+      "en": "Gaming at night is Grandma's joy.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1207250, "jlpt": 4 }
+}

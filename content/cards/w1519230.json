@@ -1,0 +1,22 @@
+{
+  "id": "w1519230",
+  "type": "word",
+  "word": "忘れ物",
+  "primaryReading": "わすれもの",
+  "furigana": [{ "text": "忘", "reading": "わす" }, { "text": "れ" }, { "text": "物", "reading": "もの" }],
+  "meaning": "lost article; thing left behind",
+  "pos": ["n"],
+  "kanji": ["5fd8", "7269"],
+  "builtFrom": [{ "k": "忘", "m": "forget" }, { "k": "物", "m": "thing" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "駅", "reading": "えき" }, { "text": "には" }, { "text": "忘", "reading": "わす" }, { "text": "れ" }, { "text": "物", "reading": "もの" }, { "text": "がたくさんあります。" } ],
+      "en": "The station has lots of lost property.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 18" },
+  "source": { "jmdict": 1519230, "jlpt": 4 }
+}
