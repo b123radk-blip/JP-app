@@ -1,0 +1,22 @@
+{
+  "id": "w1228650",
+  "type": "word",
+  "word": "急ぐ",
+  "primaryReading": "いそぐ",
+  "furigana": [{ "text": "急", "reading": "いそ" }, { "text": "ぐ" }],
+  "meaning": "to hurry; to rush",
+  "pos": ["v5g", "vi", "vt"],
+  "kanji": ["6025"],
+  "builtFrom": [{ "k": "急", "m": "hurry" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "雨", "reading": "あめ" }, { "text": "が" }, { "text": "来", "reading": "く" }, { "text": "るので" }, { "text": "急", "reading": "いそ" }, { "text": "いでいます。" } ],
+      "en": "Rain is coming, so I'm hurrying.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1228650, "jlpt": 4 }
+}

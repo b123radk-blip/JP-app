@@ -1,0 +1,22 @@
+{
+  "id": "w1283510",
+  "type": "word",
+  "word": "高校生",
+  "primaryReading": "こうこうせい",
+  "furigana": [{ "text": "高", "reading": "こう" }, { "text": "校", "reading": "こう" }, { "text": "生", "reading": "せい" }],
+  "meaning": "senior high school student",
+  "pos": ["n"],
+  "kanji": ["9ad8", "6821", "751f"],
+  "builtFrom": [{ "k": "高", "m": "tall" }, { "k": "校", "m": "exam" }, { "k": "生", "m": "life" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "高校生", "reading": "こうこうせい" }, { "text": "が" }, { "text": "夕日", "reading": "ゆうひ" }, { "text": "を" }, { "text": "見", "reading": "み" }, { "text": "ています。" } ],
+      "en": "High school students watch the sunset.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1283510, "jlpt": 4 }
+}

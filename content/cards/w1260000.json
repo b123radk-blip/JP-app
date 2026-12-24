@@ -1,0 +1,22 @@
+{
+  "id": "w1260000",
+  "type": "word",
+  "word": "見物",
+  "primaryReading": "けんぶつ",
+  "furigana": [{ "text": "見", "reading": "けん" }, { "text": "物", "reading": "ぶつ" }],
+  "meaning": "sightseeing; watching",
+  "pos": ["n", "vs", "vt"],
+  "kanji": ["898b", "7269"],
+  "builtFrom": [{ "k": "見", "m": "see" }, { "k": "物", "m": "thing" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "バスで" }, { "text": "町", "reading": "まち" }, { "text": "を" }, { "text": "見物", "reading": "けんぶつ" }, { "text": "しました。" } ],
+      "en": "We went sightseeing in town by bus.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1260000, "jlpt": 4 }
+}

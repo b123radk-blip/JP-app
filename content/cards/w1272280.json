@@ -1,0 +1,22 @@
+{
+  "id": "w1272280",
+  "type": "word",
+  "word": "交通",
+  "primaryReading": "こうつう",
+  "furigana": [{ "text": "交", "reading": "こう" }, { "text": "通", "reading": "つう" }],
+  "meaning": "traffic; transportation",
+  "pos": ["n", "vs"],
+  "kanji": ["4ea4", "901a"],
+  "builtFrom": [{ "k": "交", "m": "mingle" }, { "k": "通", "m": "pass through" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "この" }, { "text": "町", "reading": "まち" }, { "text": "は" }, { "text": "交通", "reading": "こうつう" }, { "text": "が" }, { "text": "便利", "reading": "べんり" }, { "text": "です。" } ],
+      "en": "This town has good transport.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1272280, "jlpt": 4 }
+}

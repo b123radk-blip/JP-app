@@ -1,0 +1,22 @@
+{
+  "id": "w1535910",
+  "type": "word",
+  "word": "もらう",
+  "primaryReading": "もらう",
+  "furigana": [{ "text": "もらう" }],
+  "meaning": "to receive; to take",
+  "pos": ["v5u", "vt"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "アザラシは" }, { "text": "魚", "reading": "さかな" }, { "text": "をもらうまで" }, { "text": "待", "reading": "ま" }, { "text": "ちます。" } ],
+      "en": "The seal waits until it gets a fish.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1535910, "jlpt": 4 }
+}

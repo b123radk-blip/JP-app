@@ -1,0 +1,22 @@
+{
+  "id": "w1432850",
+  "type": "word",
+  "word": "通う",
+  "primaryReading": "かよう",
+  "furigana": [{ "text": "通", "reading": "かよ" }, { "text": "う" }],
+  "meaning": "to go to and from (a place)",
+  "pos": ["v5u", "vi"],
+  "kanji": ["901a"],
+  "builtFrom": [{ "k": "通", "m": "pass through" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "私", "reading": "わたし" }, { "text": "は" }, { "text": "船", "reading": "ふね" }, { "text": "で" }, { "text": "学校", "reading": "がっこう" }, { "text": "に" }, { "text": "通", "reading": "かよ" }, { "text": "っています。" } ],
+      "en": "I go to school by boat.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1432850, "jlpt": 4 }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w1333550",
+  "type": "word",
+  "word": "集まる",
+  "primaryReading": "あつまる",
+  "furigana": [{ "text": "集", "reading": "あつ" }, { "text": "まる" }],
+  "meaning": "to gather; to collect",
+  "pos": ["v5r", "vi"],
+  "kanji": ["96c6"],
+  "builtFrom": [{ "k": "集", "m": "gather" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "夜", "reading": "よる" }, { "text": "、" }, { "text": "公園", "reading": "こうえん" }, { "text": "に" }, { "text": "猫", "reading": "ねこ" }, { "text": "が" }, { "text": "集", "reading": "あつ" }, { "text": "まります。" } ],
+      "en": "Cats gather in the park at night.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1333550, "jlpt": 4 }
+}

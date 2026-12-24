@@ -1,0 +1,22 @@
+{
+  "id": "w1601650",
+  "type": "word",
+  "word": "引き出し",
+  "primaryReading": "ひきだし",
+  "furigana": [{ "text": "引", "reading": "ひ" }, { "text": "き" }, { "text": "出", "reading": "だ" }, { "text": "し" }],
+  "meaning": "drawer",
+  "pos": ["n"],
+  "kanji": ["5f15", "51fa"],
+  "builtFrom": [{ "k": "引", "m": "pull" }, { "k": "出", "m": "exit" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "引", "reading": "ひ" }, { "text": "き" }, { "text": "出", "reading": "だ" }, { "text": "しの" }, { "text": "中", "reading": "なか" }, { "text": "に" }, { "text": "小", "reading": "ちい" }, { "text": "さい" }, { "text": "町", "reading": "まち" }, { "text": "があります。" } ],
+      "en": "There is a tiny town in the drawer.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1601650, "jlpt": 4 }
+}

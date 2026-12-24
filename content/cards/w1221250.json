@@ -1,0 +1,22 @@
+{
+  "id": "w1221250",
+  "type": "word",
+  "word": "帰り",
+  "primaryReading": "かえり",
+  "furigana": [{ "text": "帰", "reading": "かえ" }, { "text": "り" }],
+  "meaning": "return; coming back",
+  "pos": ["n"],
+  "kanji": ["5e30"],
+  "builtFrom": [{ "k": "帰", "m": "homecoming" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "行", "reading": "い" }, { "text": "きは" }, { "text": "楽", "reading": "らく" }, { "text": "ですが、" }, { "text": "帰", "reading": "かえ" }, { "text": "りは" }, { "text": "大変", "reading": "たいへん" }, { "text": "です。" } ],
+      "en": "Going is easy; the way back is hard.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1221250, "jlpt": 4 }
+}

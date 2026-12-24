@@ -1,0 +1,22 @@
+{
+  "id": "w1217070",
+  "type": "word",
+  "word": "おもちゃ",
+  "primaryReading": "おもちゃ",
+  "furigana": [{ "text": "おもちゃ" }],
+  "meaning": "toy",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "夜", "reading": "よる" }, { "text": "、おもちゃが" }, { "text": "動", "reading": "うご" }, { "text": "き" }, { "text": "出", "reading": "だ" }, { "text": "しました。" } ],
+      "en": "At night, the toys began to move.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1217070, "jlpt": 4 }
+}

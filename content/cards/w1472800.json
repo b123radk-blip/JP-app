@@ -1,0 +1,22 @@
+{
+  "id": "w1472800",
+  "type": "word",
+  "word": "背中",
+  "primaryReading": "せなか",
+  "furigana": [{ "text": "背", "reading": "せ" }, { "text": "中", "reading": "なか" }],
+  "meaning": "back (of the body)",
+  "pos": ["n"],
+  "kanji": ["80cc", "4e2d"],
+  "builtFrom": [{ "k": "背", "m": "stature" }, { "k": "中", "m": "in" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "熊", "reading": "くま" }, { "text": "が" }, { "text": "木", "reading": "き" }, { "text": "で" }, { "text": "背中", "reading": "せなか" }, { "text": "をかいています。" } ],
+      "en": "A bear is scratching its back on a tree.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1472800, "jlpt": 4 }
+}

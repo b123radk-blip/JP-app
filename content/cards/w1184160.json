@@ -1,0 +1,22 @@
+{
+  "id": "w1184160",
+  "type": "word",
+  "word": "下がる",
+  "primaryReading": "さがる",
+  "furigana": [{ "text": "下", "reading": "さ" }, { "text": "がる" }],
+  "meaning": "to come down; to go down",
+  "pos": ["v5r", "vi"],
+  "kanji": ["4e0b"],
+  "builtFrom": [{ "k": "下", "m": "down" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "水面", "reading": "すいめん" }, { "text": "が" }, { "text": "下", "reading": "さ" }, { "text": "がると、" }, { "text": "船", "reading": "ふね" }, { "text": "も" }, { "text": "下", "reading": "さ" }, { "text": "がります。" } ],
+      "en": "When the water goes down, so does the boat.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1184160, "jlpt": 4 }
+}

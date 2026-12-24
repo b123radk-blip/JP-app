@@ -1,0 +1,22 @@
+{
+  "id": "w1106400",
+  "type": "word",
+  "word": "ピアノ",
+  "primaryReading": "ピアノ",
+  "furigana": [{ "text": "ピアノ" }],
+  "meaning": "piano (instrument)",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "誰", "reading": "だれ" }, { "text": "もいない" }, { "text": "部屋", "reading": "へや" }, { "text": "でピアノが" }, { "text": "鳴", "reading": "な" }, { "text": "りました。" } ],
+      "en": "In the empty room, the piano played.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1106400, "jlpt": 4 }
+}

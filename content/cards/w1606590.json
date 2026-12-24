@@ -1,0 +1,22 @@
+{
+  "id": "w1606590",
+  "type": "word",
+  "word": "別れる",
+  "primaryReading": "わかれる",
+  "furigana": [{ "text": "別", "reading": "わか" }, { "text": "れる" }],
+  "meaning": "to part; to part from",
+  "pos": ["v1", "vi"],
+  "kanji": ["5225"],
+  "builtFrom": [{ "k": "別", "m": "separate" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "駅", "reading": "えき" }, { "text": "のホームで" }, { "text": "友達", "reading": "ともだち" }, { "text": "と" }, { "text": "別", "reading": "わか" }, { "text": "れました。" } ],
+      "en": "I parted from my friend on the platform.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1606590, "jlpt": 4 }
+}

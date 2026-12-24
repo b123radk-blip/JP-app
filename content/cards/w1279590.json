@@ -1,0 +1,22 @@
+{
+  "id": "w1279590",
+  "type": "word",
+  "word": "校長",
+  "primaryReading": "こうちょう",
+  "furigana": [{ "text": "校", "reading": "こう" }, { "text": "長", "reading": "ちょう" }],
+  "meaning": "principal; head teacher",
+  "pos": ["n"],
+  "kanji": ["6821", "9577"],
+  "builtFrom": [{ "k": "校", "m": "exam" }, { "k": "長", "m": "long" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "校長", "reading": "こうちょう" }, { "text": "先生", "reading": "せんせい" }, { "text": "の" }, { "text": "話", "reading": "はなし" }, { "text": "は" }, { "text": "長", "reading": "なが" }, { "text": "いです。" } ],
+      "en": "The principal's speech is long.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1279590, "jlpt": 4 }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w1348530",
+  "type": "word",
+  "word": "小鳥",
+  "primaryReading": "ことり",
+  "furigana": [{ "text": "小", "reading": "こ" }, { "text": "鳥", "reading": "とり" }],
+  "meaning": "small bird; little bird",
+  "pos": ["n"],
+  "kanji": ["5c0f", "9ce5"],
+  "builtFrom": [{ "k": "小", "m": "little" }, { "k": "鳥", "m": "bird" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "小鳥", "reading": "ことり" }, { "text": "が" }, { "text": "手", "reading": "て" }, { "text": "に" }, { "text": "乗", "reading": "の" }, { "text": "りました。" } ],
+      "en": "A little bird landed on my hand.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1348530, "jlpt": 4 }
+}

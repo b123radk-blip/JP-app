@@ -1,0 +1,22 @@
+{
+  "id": "w1591430",
+  "type": "word",
+  "word": "気持ち",
+  "primaryReading": "きもち",
+  "furigana": [{ "text": "気", "reading": "き" }, { "text": "持", "reading": "も" }, { "text": "ち" }],
+  "meaning": "feeling; sensation",
+  "pos": ["n"],
+  "kanji": ["6c17", "6301"],
+  "builtFrom": [{ "k": "気", "m": "spirit" }, { "k": "持", "m": "hold" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "雪", "reading": "ゆき" }, { "text": "の" }, { "text": "中", "reading": "なか" }, { "text": "の" }, { "text": "温泉", "reading": "おんせん" }, { "text": "は" }, { "text": "気持", "reading": "きも" }, { "text": "ちがいいです。" } ],
+      "en": "A hot spring in the snow feels good.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1591430, "jlpt": 4 }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w1307550",
+  "type": "word",
+  "word": "始める",
+  "primaryReading": "はじめる",
+  "furigana": [{ "text": "始", "reading": "はじ" }, { "text": "める" }],
+  "meaning": "to start; to begin",
+  "pos": ["v1", "vt"],
+  "kanji": ["59cb"],
+  "builtFrom": [{ "k": "始", "m": "commence" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "指揮者", "reading": "しきしゃ" }, { "text": "が" }, { "text": "演奏", "reading": "えんそう" }, { "text": "を" }, { "text": "始", "reading": "はじ" }, { "text": "めました。" } ],
+      "en": "The conductor started the music.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1307550, "jlpt": 4 }
+}

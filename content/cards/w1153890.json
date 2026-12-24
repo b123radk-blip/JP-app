@@ -1,0 +1,22 @@
+{
+  "id": "w1153890",
+  "type": "word",
+  "word": "安心",
+  "primaryReading": "あんしん",
+  "furigana": [{ "text": "安", "reading": "あん" }, { "text": "心", "reading": "しん" }],
+  "meaning": "peace of mind; relief",
+  "pos": ["n", "adj-na", "vs", "vi"],
+  "kanji": ["5b89", "5fc3"],
+  "builtFrom": [{ "k": "安", "m": "relax" }, { "k": "心", "m": "heart" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "灯台", "reading": "とうだい" }, { "text": "の" }, { "text": "光", "reading": "ひかり" }, { "text": "を" }, { "text": "見", "reading": "み" }, { "text": "て" }, { "text": "安心", "reading": "あんしん" }, { "text": "しました。" } ],
+      "en": "I was relieved to see the lighthouse.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1153890, "jlpt": 4 }
+}

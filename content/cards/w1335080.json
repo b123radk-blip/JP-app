@@ -1,0 +1,22 @@
+{
+  "id": "w1335080",
+  "type": "word",
+  "word": "十分",
+  "primaryReading": "じゅうぶん",
+  "furigana": [{ "text": "十", "reading": "じゅう" }, { "text": "分", "reading": "ぶん" }],
+  "meaning": "enough; sufficient",
+  "pos": ["adj-na"],
+  "kanji": ["5341", "5206"],
+  "builtFrom": [{ "k": "十", "m": "ten" }, { "k": "分", "m": "part" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "この" }, { "text": "板", "reading": "いた" }, { "text": "の" }, { "text": "長", "reading": "なが" }, { "text": "さは" }, { "text": "十分", "reading": "じゅうぶん" }, { "text": "です。" } ],
+      "en": "This plank is long enough.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1335080, "jlpt": 4 }
+}

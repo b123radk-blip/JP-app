@@ -1,0 +1,22 @@
+{
+  "id": "w1413940",
+  "type": "word",
+  "word": "大事",
+  "primaryReading": "だいじ",
+  "furigana": [{ "text": "大", "reading": "だい" }, { "text": "事", "reading": "じ" }],
+  "meaning": "important; serious",
+  "pos": ["adj-na"],
+  "kanji": ["5927", "4e8b"],
+  "builtFrom": [{ "k": "大", "m": "large" }, { "k": "事", "m": "matter" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "大事", "reading": "だいじ" }, { "text": "な" }, { "text": "卵", "reading": "たまご" }, { "text": "を" }, { "text": "雨", "reading": "あめ" }, { "text": "から" }, { "text": "守", "reading": "まも" }, { "text": "ります。" } ],
+      "en": "It keeps its precious eggs safe from rain.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1413940, "jlpt": 4 }
+}

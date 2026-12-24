@@ -1,0 +1,22 @@
+{
+  "id": "w1554010",
+  "type": "word",
+  "word": "両方",
+  "primaryReading": "りょうほう",
+  "furigana": [{ "text": "両", "reading": "りょう" }, { "text": "方", "reading": "ほう" }],
+  "meaning": "both; both sides",
+  "pos": ["n", "adj-no"],
+  "kanji": ["4e21", "65b9"],
+  "builtFrom": [{ "k": "両", "m": "both" }, { "k": "方", "m": "direction" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "迷", "reading": "まよ" }, { "text": "いましたが、" }, { "text": "両方", "reading": "りょうほう" }, { "text": "買", "reading": "か" }, { "text": "いました。" } ],
+      "en": "I couldn't decide, so I bought both.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1554010, "jlpt": 4 }
+}

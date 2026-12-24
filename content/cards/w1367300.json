@@ -1,0 +1,22 @@
+{
+  "id": "w1367300",
+  "type": "word",
+  "word": "人口",
+  "primaryReading": "じんこう",
+  "furigana": [{ "text": "人", "reading": "じん" }, { "text": "口", "reading": "こう" }],
+  "meaning": "population",
+  "pos": ["n"],
+  "kanji": ["4eba", "53e3"],
+  "builtFrom": [{ "k": "人", "m": "person" }, { "k": "口", "m": "mouth" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "村", "reading": "むら" }, { "text": "の" }, { "text": "人口", "reading": "じんこう" }, { "text": "が" }, { "text": "一人", "reading": "ひとり" }, { "text": "増", "reading": "ふ" }, { "text": "えました。" } ],
+      "en": "The village's population grew by one.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1367300, "jlpt": 4 }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w1591150",
+  "type": "word",
+  "word": "聞こえる",
+  "primaryReading": "きこえる",
+  "furigana": [{ "text": "聞", "reading": "き" }, { "text": "こえる" }],
+  "meaning": "to be heard; to be audible",
+  "pos": ["v1", "vi"],
+  "kanji": ["805e"],
+  "builtFrom": [{ "k": "聞", "m": "hear" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "隣", "reading": "となり" }, { "text": "からバイオリンが" }, { "text": "聞", "reading": "き" }, { "text": "こえます。" } ],
+      "en": "I can hear a violin from next door.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1591150, "jlpt": 4 }
+}

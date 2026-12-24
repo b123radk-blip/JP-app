@@ -1,0 +1,22 @@
+{
+  "id": "w1477170",
+  "type": "word",
+  "word": "発音",
+  "primaryReading": "はつおん",
+  "furigana": [{ "text": "発", "reading": "はつ" }, { "text": "音", "reading": "おん" }],
+  "meaning": "pronunciation",
+  "pos": ["n", "vs", "vt"],
+  "kanji": ["767a", "97f3"],
+  "builtFrom": [{ "k": "発", "m": "departure" }, { "k": "音", "m": "sound" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "先生", "reading": "せんせい" }, { "text": "の" }, { "text": "発音", "reading": "はつおん" }, { "text": "をよく" }, { "text": "聞", "reading": "き" }, { "text": "きます。" } ],
+      "en": "I listen closely to the pronunciation.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1477170, "jlpt": 4 }
+}

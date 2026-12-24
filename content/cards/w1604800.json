@@ -1,0 +1,22 @@
+{
+  "id": "w1604800",
+  "type": "word",
+  "word": "向かう",
+  "primaryReading": "むかう",
+  "furigana": [{ "text": "向", "reading": "む" }, { "text": "かう" }],
+  "meaning": "to go towards; to head towards",
+  "pos": ["v5u", "vi"],
+  "kanji": ["5411"],
+  "builtFrom": [{ "k": "向", "m": "facing" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "ロケットは" }, { "text": "月", "reading": "つき" }, { "text": "に" }, { "text": "向", "reading": "む" }, { "text": "かっています。" } ],
+      "en": "The rocket is heading for the moon.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1604800, "jlpt": 4 }
+}

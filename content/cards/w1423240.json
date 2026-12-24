@@ -1,0 +1,22 @@
+{
+  "id": "w1423240",
+  "type": "word",
+  "word": "着物",
+  "primaryReading": "きもの",
+  "furigana": [{ "text": "着", "reading": "き" }, { "text": "物", "reading": "もの" }],
+  "meaning": "kimono",
+  "pos": ["n"],
+  "kanji": ["7740", "7269"],
+  "builtFrom": [{ "k": "着", "m": "wear" }, { "k": "物", "m": "thing" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "この" }, { "text": "着物", "reading": "きもの" }, { "text": "には" }, { "text": "鶴", "reading": "つる" }, { "text": "が" }, { "text": "飛", "reading": "と" }, { "text": "んでいます。" } ],
+      "en": "Cranes are flying across this kimono.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 15" },
+  "source": { "jmdict": 1423240, "jlpt": 4 }
+}
