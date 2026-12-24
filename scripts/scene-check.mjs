@@ -23,11 +23,12 @@ if (!id) { console.log(`no card uses the scene ${name}`); process.exit(2); }
 const scene = sceneOf(card(id)), file = `src/effects/vignettes/${scene}.js`, code = readFileSync(file, 'utf8').replace(/\r/g, '');
 const loop = Number(/LOOP\s*=\s*([\d.]+)/.exec(code)?.[1] ?? 8), problems = [];
 
+process.env.JP_ONLY = scene;                                            // this scene alone (inspect.mjs inherits it)
 const { base, server } = await serve(), browser = await launch();
 const page = await browser.newPage({ viewport: { width: 460, height: 430 } }), why = watchPage(page), errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 await page.goto(`${base}?preview=1&cards=${id}&card=${id}&t=0`);
-const ready = await page.waitForFunction((i) => window.__app?.ready === true && window.__app.info().player?.id === i, id, { timeout: 60000 }).then(() => true, (e) => { console.log(why(`the card never got ready: ${e.message.split('\n')[0]}`)); return false; });
+const ready = await page.waitForFunction((i) => window.__app?.ready === true && window.__app.info().player?.id === i, id, { timeout: 120000 }).then(() => true, (e) => { console.log(why(`the card never got ready: ${e.message.split('\n')[0]}`)); return false; });
 if (!ready) { await browser.close(); server?.close(); process.exit(1); }
 
 // the page as a camera: shot(seconds, view) -> a jpeg of just the scene, sharp at any zoom (a view offset, not a crop)
@@ -113,6 +114,7 @@ if (/Math\.random|Date\.now|performance\.now/.test(code)) problems.push(`${file}
 for (const f of [file, file.replace('.js', '-parts.js')]) if (existsSync(f) && readFileSync(f, 'utf8').split('\n').length > 300) problems.push(`${f} is over 300 lines`);
 
 if (has('--final')) {
+  delete process.env.JP_ONLY;
   const e = card(id).effect, glyphs = [...(card(id).word ?? card(id).kanji)], d = (c) => { const p = `data/kanji-${c.codePointAt(0).toString(16)}.json`; return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : null; };
   const parts = glyphs.map(d).filter(Boolean), built = await page.evaluate(() => window.__app.info().player.effect);
   const est = estimateCost(normalizeRecipe(e), parts.reduce((s, x) => s + x.strokes.length, 0), parts[0]?.components);

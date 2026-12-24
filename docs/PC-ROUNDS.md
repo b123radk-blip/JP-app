@@ -47,3 +47,7 @@ New cards go into the N4 deck, which stays switched off in the app (`content/dec
    Then `node scripts/round.mjs clean <n>`.
 8. **Report** in a few lines: the cards, minutes and tokens a card (`status <n>`), anything weak, and what only Brad can check (headset, voice, a native speaker).
    New sentences are silent until `node scripts/voicevox.mjs generate` has run with VOICEVOX open.
+
+## Measured on Brad's PC (round 13, 2026-12-24)
+Three builders: 12 cards in 25 minutes. The first speed test allowed only three because all its eight checks at once ran into a 30-second limit: every check
+opened all 700 scene files. A check now opens its own scene only, waits longer, and `speed` tries software and graphics card eight at a time and takes the better.
