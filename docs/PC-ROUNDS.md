@@ -43,7 +43,8 @@ New cards go into the N4 deck, which stays switched off in the app (`content/dec
 6. **Look.** For every finished group `node scripts/round.mjs look <n> <group>` and read the picture. Ask: does it say the word at once? Is anything floating,
    leaning, cut off, without a floor, hiding a face, or able to look rude? Fix small things yourself in that folder, check with
    `node scripts/scene-check.mjs <scene> --final` there, commit there. Send a builder back only when a scene says the wrong thing.
-7. **Finish.** `node scripts/round.mjs finish <n>`, read its picture. Then `npm run e2e` (it opens every enabled card: about 20 minutes in the cloud, less here).
+7. **Finish.** `node scripts/round.mjs finish <n>`, read its picture. Then `npm run e2e` with `JP_GL=swiftshader` (it opens every enabled card, so not N4 while that deck is off; 3 to 20 minutes). On the graphics card it fails on harmless
+   compiler notes (`warning X3557` and the like). Read its last line, `all checks passed`, BEFORE committing and pushing.
    Write a short entry in docs/SONNET.md (words, tokens, minutes a card, what was learned), commit. Push to the test branch only if Brad said so; never force.
    Then `node scripts/round.mjs clean <n>`.
 8. **Report** in a few lines: the cards, minutes and tokens a card (`status <n>`), anything weak, and what only Brad can check (headset, voice, a native speaker).

@@ -217,6 +217,7 @@ The full `npm run e2e` showed that 頼む still pointed at an empty stub (a plan
 - Little figures of people never hang from hooks, not even painted wooden ones (人口): they stand on a shelf now.
 - Fur or grass scattered with 0.618 for the height AND 2.4 for the angle falls into one spiral line, because both are the golden ratio: the bear (背中) was bare below the waist. Two independent steps: 0.7549 and 0.5698.
 - `sky:morning` and `sky:golden` are brown-orange round a scene that has its own blue sky: `day` for those (通う).
+- The end-to-end test failed on the graphics card and passed unchanged with software drawing: seven notes of the card's shader compiler counted as console warnings, no errors. The round had been pushed before the director had read that result; the page says now to read it first.
 
 ## To look at (Brad)
 Scenes the director was not fully happy with, one line each.
