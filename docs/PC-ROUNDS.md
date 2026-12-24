@@ -17,6 +17,7 @@ Every round: stop the local model servers if the graphics card was chosen, then
 claude --model opus
 /round 24
 ```
+Many rounds in a row: `/goal`, see "Round after round" below.
 Claude Code asks before it runs commands; with that many builders you will want auto mode (Shift+Tab until it says auto), which is your choice to make.
 When the usage limit stops the builders, leave the window open and write "continue" after the reset: finished work is saved and they go on.
 New cards go into the N4 deck, which stays switched off in the app (`content/decks/index.json`) until you want it.
@@ -48,7 +49,20 @@ New cards go into the N4 deck, which stays switched off in the app (`content/dec
 8. **Report** in a few lines: the cards, minutes and tokens a card (`status <n>`), anything weak, and what only Brad can check (headset, voice, a native speaker).
    New sentences are silent until `node scripts/voicevox.mjs generate` has run with VOICEVOX open.
 
+## Round after round, without Brad (his `/goal`)
+Everything above holds, and:
+- One round at a time, start to finish (step 1 to 8) and committed, before the next. Rounds of 30, or as many as there are good words left. Choose for clear scenes, not
+  for speed: nobody is looking until morning. After the conversation was summarized, read this page again.
+- **The usage limit.** Builders it stopped are not lost: after the reset look at `status <n>`, then send each unfinished builder a message ("the limit has reset, carry on
+  where you stopped") instead of starting a new one. Only when that is impossible start a new agent with the same prompt; it finds the finished cards committed.
+- **Push** each finished round to the test branch if his goal says so. Never another branch, never force, never the live app.
+- **Stop and say why**, instead of working around it, when: tests still fail after two real tries to fix them; two rounds in a row needed a rebuild of more than three scenes;
+  less than 15 GB are free on the drive; git shows changes you did not make; or fewer than 12 words are left that a scene can show (`words 60`; new kanji are Brad's decision).
+- No questions: take the careful choice and write it in the round's log entry. End every round with one line: round, cards, minutes, tokens, words left, weak scenes.
+- Leave a list for Brad in docs/SONNET.md under "To look at": every scene you were not fully happy with, one line each.
+
 ## Measured on Brad's PC (round 13, 2026-12-24)
 Three builders: 12 cards in 25 minutes. The speed test allowed too few: one of its eight scenes (a crowd) takes ten times as long as the others by itself, so
 "eight at once" measured that scene, not the PC. It now uses ordinary scenes, tries software and graphics card eight at a time and takes the better. A check
 opens its own scene only instead of all 700 scene files, and gives up the overlap check of a crowd after a minute.
+Round 14 with ten builders: 30 cards in 26 minutes from the start to the last commit, 1,608,000 tokens.
