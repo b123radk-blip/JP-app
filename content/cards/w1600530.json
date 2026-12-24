@@ -1,0 +1,22 @@
+{
+  "id": "w1600530",
+  "type": "word",
+  "word": "乗り物",
+  "primaryReading": "のりもの",
+  "furigana": [{ "text": "乗", "reading": "の" }, { "text": "り" }, { "text": "物", "reading": "もの" }],
+  "meaning": "vehicle; conveyance",
+  "pos": ["n"],
+  "kanji": ["4e57", "7269"],
+  "builtFrom": [{ "k": "乗", "m": "ride" }, { "k": "物", "m": "thing" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "色々", "reading": "いろいろ" }, { "text": "な" }, { "text": "乗", "reading": "の" }, { "text": "り" }, { "text": "物", "reading": "もの" }, { "text": "が" }, { "text": "走", "reading": "はし" }, { "text": "っています。" } ],
+      "en": "All sorts of vehicles are going by.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1600530, "jlpt": 4 }
+}

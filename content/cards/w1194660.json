@@ -1,0 +1,22 @@
+{
+  "id": "w1194660",
+  "type": "word",
+  "word": "花見",
+  "primaryReading": "はなみ",
+  "furigana": [{ "text": "花", "reading": "はな" }, { "text": "見", "reading": "み" }],
+  "meaning": "cherry blossom viewing",
+  "pos": ["n", "vs"],
+  "kanji": ["82b1", "898b"],
+  "builtFrom": [{ "k": "花", "m": "flower" }, { "k": "見", "m": "see" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "川", "reading": "かわ" }, { "text": "のそばで" }, { "text": "花見", "reading": "はなみ" }, { "text": "をしました。" } ],
+      "en": "We had a blossom picnic by the river.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1194660, "jlpt": 4 }
+}

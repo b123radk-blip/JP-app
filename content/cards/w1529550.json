@@ -1,0 +1,22 @@
+{
+  "id": "w1529550",
+  "type": "word",
+  "word": "無くなる",
+  "primaryReading": "なくなる",
+  "furigana": [{ "text": "無", "reading": "な" }, { "text": "くなる" }],
+  "meaning": "to be lost; to be missing",
+  "pos": ["v5r", "vi"],
+  "kanji": ["7121"],
+  "builtFrom": [{ "k": "無", "m": "nothingness" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "靴", "reading": "くつ" }, { "text": "が" }, { "text": "片方", "reading": "かたほう" }, { "text": "無", "reading": "な" }, { "text": "くなりました。" } ],
+      "en": "One of my shoes has gone missing.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1529550, "jlpt": 4 }
+}

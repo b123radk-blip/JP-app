@@ -1,0 +1,22 @@
+{
+  "id": "w1420410",
+  "type": "word",
+  "word": "知らせる",
+  "primaryReading": "しらせる",
+  "furigana": [{ "text": "知", "reading": "し" }, { "text": "らせる" }],
+  "meaning": "to notify; to let know",
+  "pos": ["v1", "vt"],
+  "kanji": ["77e5"],
+  "builtFrom": [{ "k": "知", "m": "know" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "鶏", "reading": "にわとり" }, { "text": "が" }, { "text": "村", "reading": "むら" }, { "text": "に" }, { "text": "朝", "reading": "あさ" }, { "text": "を" }, { "text": "知", "reading": "し" }, { "text": "らせます。" } ],
+      "en": "The rooster tells the village it's morning.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1420410, "jlpt": 4 }
+}

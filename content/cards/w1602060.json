@@ -1,0 +1,22 @@
+{
+  "id": "w1602060",
+  "type": "word",
+  "word": "ひどい",
+  "primaryReading": "ひどい",
+  "furigana": [{ "text": "ひどい" }],
+  "meaning": "terrible; awful",
+  "pos": ["adj-i"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "床屋", "reading": "とこや" }, { "text": "でひどい" }, { "text": "髪", "reading": "かみ" }, { "text": "になりました。" } ],
+      "en": "I got a terrible haircut.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1602060, "jlpt": 4 }
+}

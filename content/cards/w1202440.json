@@ -1,0 +1,22 @@
+{
+  "id": "w1202440",
+  "type": "word",
+  "word": "開く",
+  "primaryReading": "ひらく",
+  "furigana": [{ "text": "開", "reading": "ひら" }, { "text": "く" }],
+  "meaning": "to open; to undo",
+  "pos": ["v5k", "vi", "vt"],
+  "kanji": ["958b"],
+  "builtFrom": [{ "k": "開", "m": "open" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "手", "reading": "て" }, { "text": "を" }, { "text": "開", "reading": "ひら" }, { "text": "くと、" }, { "text": "蝶", "reading": "ちょう" }, { "text": "がいました。" } ],
+      "en": "I opened my hands to find a butterfly.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1202440, "jlpt": 4 }
+}

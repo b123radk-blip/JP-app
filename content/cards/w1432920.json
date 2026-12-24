@@ -1,0 +1,22 @@
+{
+  "id": "w1432920",
+  "type": "word",
+  "word": "通り",
+  "primaryReading": "とおり",
+  "furigana": [{ "text": "通", "reading": "とお" }, { "text": "り" }],
+  "meaning": "street; road",
+  "pos": ["n"],
+  "kanji": ["901a"],
+  "builtFrom": [{ "k": "通", "m": "pass through" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "この" }, { "text": "通", "reading": "とお" }, { "text": "りには" }, { "text": "大", "reading": "おお" }, { "text": "きい" }, { "text": "木", "reading": "き" }, { "text": "が" }, { "text": "並", "reading": "なら" }, { "text": "んでいます。" } ],
+      "en": "Big trees line this street.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1432920, "jlpt": 4 }
+}

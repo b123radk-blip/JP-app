@@ -1,0 +1,22 @@
+{
+  "id": "w1369900",
+  "type": "word",
+  "word": "ごみ",
+  "primaryReading": "ごみ",
+  "furigana": [{ "text": "ごみ" }],
+  "meaning": "rubbish; trash",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "ごみは" }, { "text": "分", "reading": "わ" }, { "text": "けて" }, { "text": "捨", "reading": "す" }, { "text": "ててください。" } ],
+      "en": "Please sort your rubbish.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1369900, "jlpt": 4 }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w1588320",
+  "type": "word",
+  "word": "写す",
+  "primaryReading": "うつす",
+  "furigana": [{ "text": "写", "reading": "うつ" }, { "text": "す" }],
+  "meaning": "to copy; to duplicate",
+  "pos": ["v5s", "vt"],
+  "kanji": ["5199"],
+  "builtFrom": [{ "k": "写", "m": "copy" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "窓", "reading": "まど" }, { "text": "に" }, { "text": "紙", "reading": "かみ" }, { "text": "を" }, { "text": "当", "reading": "あ" }, { "text": "てて" }, { "text": "絵", "reading": "え" }, { "text": "を" }, { "text": "写", "reading": "うつ" }, { "text": "しました。" } ],
+      "en": "I traced the picture at the window.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1588320, "jlpt": 4 }
+}

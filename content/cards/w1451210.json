@@ -1,0 +1,22 @@
+{
+  "id": "w1451210",
+  "type": "word",
+  "word": "動く",
+  "primaryReading": "うごく",
+  "furigana": [{ "text": "動", "reading": "うご" }, { "text": "く" }],
+  "meaning": "to move; to stir",
+  "pos": ["v5k", "vi"],
+  "kanji": ["52d5"],
+  "builtFrom": [{ "k": "動", "m": "move" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "昼寝", "reading": "ひるね" }, { "text": "の" }, { "text": "間", "reading": "あいだ" }, { "text": "に" }, { "text": "島", "reading": "しま" }, { "text": "が" }, { "text": "動", "reading": "うご" }, { "text": "きました。" } ],
+      "en": "The island moved while I was napping.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1451210, "jlpt": 4 }
+}

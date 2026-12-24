@@ -1,0 +1,22 @@
+{
+  "id": "w1364360",
+  "type": "word",
+  "word": "真面目",
+  "primaryReading": "まじめ",
+  "furigana": [{ "text": "真面目", "reading": "まじめ" }],
+  "meaning": "serious; earnest",
+  "pos": ["adj-na", "n"],
+  "kanji": ["771f", "9762", "76ee"],
+  "builtFrom": [{ "k": "真", "m": "true" }, { "k": "面", "m": "mask" }, { "k": "目", "m": "eye" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "この" }, { "text": "兵士", "reading": "へいし" }, { "text": "はとても" }, { "text": "真面目", "reading": "まじめ" }, { "text": "です。" } ],
+      "en": "This guard is very serious.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1364360, "jlpt": 4 }
+}

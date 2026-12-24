@@ -1,0 +1,22 @@
+{
+  "id": "w1594400",
+  "type": "word",
+  "word": "しっかり",
+  "primaryReading": "しっかり",
+  "furigana": [{ "text": "しっかり" }],
+  "meaning": "tightly; firmly",
+  "pos": ["adv", "adv-to", "vs"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "コアラの" }, { "text": "子", "reading": "こ" }, { "text": "がしっかりつかまっています。" } ],
+      "en": "The baby koala is holding on tight.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1594400, "jlpt": 4 }
+}

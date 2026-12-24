@@ -1,0 +1,22 @@
+{
+  "id": "w1177820",
+  "type": "word",
+  "word": "遠く",
+  "primaryReading": "とおく",
+  "furigana": [{ "text": "遠", "reading": "とお" }, { "text": "く" }],
+  "meaning": "far away; distant place",
+  "pos": ["n", "adv", "adj-no"],
+  "kanji": ["9060"],
+  "builtFrom": [{ "k": "遠", "m": "distant" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "遠", "reading": "とお" }, { "text": "くに" }, { "text": "小", "reading": "ちい" }, { "text": "さい" }, { "text": "船", "reading": "ふね" }, { "text": "が" }, { "text": "見", "reading": "み" }, { "text": "えます。" } ],
+      "en": "I can see a small ship far away.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1177820, "jlpt": 4 }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w1040250",
+  "type": "word",
+  "word": "ガソリン",
+  "primaryReading": "ガソリン",
+  "furigana": [{ "text": "ガソリン" }],
+  "meaning": "gasoline; petrol",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "古", "reading": "ふる" }, { "text": "い" }, { "text": "車", "reading": "くるま" }, { "text": "にガソリンを" }, { "text": "入", "reading": "い" }, { "text": "れました。" } ],
+      "en": "I put petrol in the old car.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1040250, "jlpt": 4 }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w1350080",
+  "type": "word",
+  "word": "消しゴム",
+  "primaryReading": "けしゴム",
+  "furigana": [{ "text": "消", "reading": "け" }, { "text": "しゴム" }],
+  "meaning": "eraser; rubber",
+  "pos": ["n"],
+  "kanji": ["6d88"],
+  "builtFrom": [{ "k": "消", "m": "extinguish" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "消", "reading": "け" }, { "text": "しゴムで" }, { "text": "猫", "reading": "ねこ" }, { "text": "のしっぽを" }, { "text": "消", "reading": "け" }, { "text": "しました。" } ],
+      "en": "I rubbed out the cat's tail.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1350080, "jlpt": 4 }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w1347870",
+  "type": "word",
+  "word": "小学校",
+  "primaryReading": "しょうがっこう",
+  "furigana": [{ "text": "小", "reading": "しょう" }, { "text": "学", "reading": "がっ" }, { "text": "校", "reading": "こう" }],
+  "meaning": "primary school; elementary school",
+  "pos": ["n"],
+  "kanji": ["5c0f", "5b66", "6821"],
+  "builtFrom": [{ "k": "小", "m": "little" }, { "k": "学", "m": "study" }, { "k": "校", "m": "exam" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "小学校", "reading": "しょうがっこう" }, { "text": "でうさぎを" }, { "text": "飼", "reading": "か" }, { "text": "っています。" } ],
+      "en": "We keep rabbits at our primary school.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1347870, "jlpt": 4 }
+}

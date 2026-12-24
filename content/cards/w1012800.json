@@ -1,0 +1,22 @@
+{
+  "id": "w1012800",
+  "type": "word",
+  "word": "やっと",
+  "primaryReading": "やっと",
+  "furigana": [{ "text": "やっと" }],
+  "meaning": "at last; finally",
+  "pos": ["adv"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "やっと" }, { "text": "山", "reading": "やま" }, { "text": "の" }, { "text": "上", "reading": "うえ" }, { "text": "に" }, { "text": "着", "reading": "つ" }, { "text": "きました。" } ],
+      "en": "At last I reached the mountain top.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1012800, "jlpt": 4 }
+}

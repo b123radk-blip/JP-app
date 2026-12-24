@@ -1,0 +1,22 @@
+{
+  "id": "w1051970",
+  "type": "word",
+  "word": "コンサート",
+  "primaryReading": "コンサート",
+  "furigana": [{ "text": "コンサート" }],
+  "meaning": "concert",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "夏", "reading": "なつ" }, { "text": "の" }, { "text": "夜", "reading": "よる" }, { "text": "のコンサートに" }, { "text": "行", "reading": "い" }, { "text": "きました。" } ],
+      "en": "I went to a concert on a summer night.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1051970, "jlpt": 4 }
+}

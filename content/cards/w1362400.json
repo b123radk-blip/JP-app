@@ -1,0 +1,22 @@
+{
+  "id": "w1362400",
+  "type": "word",
+  "word": "新聞社",
+  "primaryReading": "しんぶんしゃ",
+  "furigana": [{ "text": "新", "reading": "しん" }, { "text": "聞", "reading": "ぶん" }, { "text": "社", "reading": "しゃ" }],
+  "meaning": "newspaper company",
+  "pos": ["n"],
+  "kanji": ["65b0", "805e", "793e"],
+  "builtFrom": [{ "k": "新", "m": "new" }, { "k": "聞", "m": "hear" }, { "k": "社", "m": "company" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "新聞社", "reading": "しんぶんしゃ" }, { "text": "は" }, { "text": "夜", "reading": "よる" }, { "text": "も" }, { "text": "忙", "reading": "いそが" }, { "text": "しいです。" } ],
+      "en": "A newspaper office is busy at night too.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1362400, "jlpt": 4 }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w1553130",
+  "type": "word",
+  "word": "旅館",
+  "primaryReading": "りょかん",
+  "furigana": [{ "text": "旅", "reading": "りょ" }, { "text": "館", "reading": "かん" }],
+  "meaning": "ryokan; traditional Japanese inn",
+  "pos": ["n"],
+  "kanji": ["65c5", "9928"],
+  "builtFrom": [{ "k": "旅", "m": "trip" }, { "k": "館", "m": "building" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "山", "reading": "やま" }, { "text": "の" }, { "text": "中", "reading": "なか" }, { "text": "の" }, { "text": "古", "reading": "ふる" }, { "text": "い" }, { "text": "旅館", "reading": "りょかん" }, { "text": "に" }, { "text": "泊", "reading": "と" }, { "text": "まりました。" } ],
+      "en": "We stayed at an old inn in the hills.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1553130, "jlpt": 4 }
+}

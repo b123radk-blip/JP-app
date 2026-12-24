@@ -1,0 +1,22 @@
+{
+  "id": "w1310640",
+  "type": "word",
+  "word": "止む",
+  "primaryReading": "やむ",
+  "furigana": [{ "text": "止", "reading": "や" }, { "text": "む" }],
+  "meaning": "to cease; to stop",
+  "pos": ["v5m", "vi"],
+  "kanji": ["6b62"],
+  "builtFrom": [{ "k": "止", "m": "stop" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "朝", "reading": "あさ" }, { "text": "からの" }, { "text": "雨", "reading": "あめ" }, { "text": "がやっと" }, { "text": "止", "reading": "や" }, { "text": "みました。" } ],
+      "en": "The rain since morning finally stopped.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1310640, "jlpt": 4 }
+}

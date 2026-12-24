@@ -1,0 +1,22 @@
+{
+  "id": "w1404740",
+  "type": "word",
+  "word": "足りる",
+  "primaryReading": "たりる",
+  "furigana": [{ "text": "足", "reading": "た" }, { "text": "りる" }],
+  "meaning": "to be sufficient; to be enough",
+  "pos": ["v1", "vi"],
+  "kanji": ["8db3"],
+  "builtFrom": [{ "k": "足", "m": "leg" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "ペンキは" }, { "text": "最後", "reading": "さいご" }, { "text": "まで" }, { "text": "足", "reading": "た" }, { "text": "りました。" } ],
+      "en": "There was just enough paint.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1404740, "jlpt": 4 }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w1032030",
+  "type": "word",
+  "word": "オートバイ",
+  "primaryReading": "オートバイ",
+  "furigana": [{ "text": "オートバイ" }],
+  "meaning": "motorcycle; motorbike",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "オートバイで" }, { "text": "海", "reading": "うみ" }, { "text": "まで" }, { "text": "走", "reading": "はし" }, { "text": "りました。" } ],
+      "en": "I rode my motorbike to the sea.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1032030, "jlpt": 4 }
+}

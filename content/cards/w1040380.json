@@ -1,0 +1,22 @@
+{
+  "id": "w1040380",
+  "type": "word",
+  "word": "ガラス",
+  "primaryReading": "ガラス",
+  "furigana": [{ "text": "ガラス" }],
+  "meaning": "glass; pane",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "熱", "reading": "あつ" }, { "text": "いガラスで" }, { "text": "魚", "reading": "さかな" }, { "text": "を" }, { "text": "作", "reading": "つく" }, { "text": "りました。" } ],
+      "en": "I made a fish out of hot glass.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1040380, "jlpt": 4 }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "w1058580",
+  "type": "word",
+  "word": "サンドイッチ",
+  "primaryReading": "サンドイッチ",
+  "furigana": [{ "text": "サンドイッチ" }],
+  "meaning": "sandwich",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "サンドイッチが" }, { "text": "高", "reading": "たか" }, { "text": "くなりすぎました。" } ],
+      "en": "The sandwich got too tall.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1058580, "jlpt": 4 }
+}

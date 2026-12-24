@@ -1,0 +1,22 @@
+{
+  "id": "w1065680",
+  "type": "word",
+  "word": "ジャム",
+  "primaryReading": "ジャム",
+  "furigana": [{ "text": "ジャム" }],
+  "meaning": "jam",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "苺", "reading": "いちご" }, { "text": "でジャムを" }, { "text": "作", "reading": "つく" }, { "text": "りました。" } ],
+      "en": "I made jam from strawberries.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1065680, "jlpt": 4 }
+}

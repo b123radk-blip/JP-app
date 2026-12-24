@@ -1,0 +1,22 @@
+{
+  "id": "w1408220",
+  "type": "word",
+  "word": "太る",
+  "primaryReading": "ふとる",
+  "furigana": [{ "text": "太", "reading": "ふと" }, { "text": "る" }],
+  "meaning": "to put on weight; to gain weight",
+  "pos": ["v5r", "vi"],
+  "kanji": ["592a"],
+  "builtFrom": [{ "k": "太", "m": "plump" }],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "ハムスターが" }, { "text": "太", "reading": "ふと" }, { "text": "ってしまいました。" } ],
+      "en": "The hamster has got fat.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1408220, "jlpt": 4 }
+}

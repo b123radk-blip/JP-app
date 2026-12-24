@@ -1,0 +1,22 @@
+{
+  "id": "w1036290",
+  "type": "word",
+  "word": "カーテン",
+  "primaryReading": "カーテン",
+  "furigana": [{ "text": "カーテン" }],
+  "meaning": "curtain; curtains",
+  "pos": ["n"],
+  "kanji": [],
+  "builtFrom": [],
+  "effect": { "backdrop": "sky:day" },
+  "sentences": [
+    {
+      "segments": [ { "text": "カーテンの" }, { "text": "後", "reading": "うし" }, { "text": "ろに" }, { "text": "誰", "reading": "だれ" }, { "text": "かいます。" } ],
+      "en": "There's somebody behind the curtain.",
+      "verified": { "analysers": ["SudachiPy", "Open JTalk"], "date": "2026-12-24", "needsNativeReview": true },
+      "source": { "written": true, "scene": true }
+    }
+  ],
+  "review": { "recipe": "draft", "rule": "round 17" },
+  "source": { "jmdict": 1036290, "jlpt": 4 }
+}
