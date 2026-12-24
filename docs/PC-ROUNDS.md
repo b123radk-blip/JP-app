@@ -49,5 +49,6 @@ New cards go into the N4 deck, which stays switched off in the app (`content/dec
    New sentences are silent until `node scripts/voicevox.mjs generate` has run with VOICEVOX open.
 
 ## Measured on Brad's PC (round 13, 2026-12-24)
-Three builders: 12 cards in 25 minutes. The first speed test allowed only three because all its eight checks at once ran into a 30-second limit: every check
-opened all 700 scene files. A check now opens its own scene only, waits longer, and `speed` tries software and graphics card eight at a time and takes the better.
+Three builders: 12 cards in 25 minutes. The speed test allowed too few: one of its eight scenes (a crowd) takes ten times as long as the others by itself, so
+"eight at once" measured that scene, not the PC. It now uses ordinary scenes, tries software and graphics card eight at a time and takes the better. A check
+opens its own scene only instead of all 700 scene files, and gives up the overlap check of a crowd after a minute.

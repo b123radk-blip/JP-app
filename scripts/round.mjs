@@ -34,7 +34,8 @@ async function sheet(out, items, { cols = 1, width = 1100 } = {}) {
 
 // ---- once per PC ----
 async function speed() {
-  const SCENES = ['q-pork-cutlet', 'q-hello-phone', 'q-red-door', 'q-come-on', 'q-lively-pupils', 'q-why-wet', 'q-ask-the-way', 'q-hat-this'];
+  // scenes of ordinary weight: a crowd (q-lively-pupils) takes ten times as long by itself and would hide what is measured
+  const SCENES = ['q-pork-cutlet', 'q-hello-phone', 'q-red-door', 'q-come-on', 'q-thanks-glove', 'q-why-wet', 'q-ask-the-way', 'q-hat-this'];
   const one = (scene, gl) => new Promise((ok) => { const t = Date.now(), c = spawn(process.execPath, ['scripts/scene-check.mjs', scene, '--n', '8'], { env: { ...process.env, JP_GL: gl } }); let o = ''; c.stdout.on('data', (d) => { o += d; }); c.on('close', () => ok({ s: (Date.now() - t) / 1000, fine: /picture:/.test(o) })); });
   const pic = () => readFileSync(`.cache/scene/${SCENES[0]}.jpg`).toString('base64');
   const soft = await one(SCENES[0], 'swiftshader'); if (!soft.fine) die('the scene check does not run: node scripts/scene-check.mjs q-pork-cutlet');

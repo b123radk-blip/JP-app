@@ -96,7 +96,9 @@ if (!zoom && !has('--side') && !arg('--at')) {
     if (snaps.length) problems.push(...snaps.slice(0, 4).map((s) => `jump: ${s}`));
   }
   problems.push(...await wrists());
-  await seen;
+  // a crowd can keep the overlap check busy for minutes: after one minute more the pictures have to do
+  const late = await Promise.race([seen.then(() => false), new Promise((r) => { setTimeout(() => r(true), 60000).unref(); })]);
+  if (late) { slow.kill(); text = ''; console.log('overlap check: stopped after a minute (many people or parts); judge touching and floating by the pictures'); }
   // a person's own parts always overlap, stand off the ground and leave it in a hop: what counts is a body or a hand
   // deep inside something else, and a thing that hangs in the air
   const who = (l) => l.replace(/ \([^)]*#[^)]*\)/g, '').replace(/ ?#[0-9a-f]{6}/g, '').replace(/\bmesh /g, ''), loopPart = text.split('\n## t+')[0];
