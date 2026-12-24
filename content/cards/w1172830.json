@@ -8,7 +8,7 @@
   "pos": ["n", "vs", "vt", "vi"],
   "kanji": ["904b", "8ee2"],
   "builtFrom": [{ "k": "運", "m": "carry" }, { "k": "転", "m": "revolve" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-grandma-drives"}},
   "sentences": [
     {
       "segments": [ { "text": "祖母", "reading": "そぼ" }, { "text": "は" }, { "text": "速", "reading": "はや" }, { "text": "い" }, { "text": "車", "reading": "くるま" }, { "text": "を" }, { "text": "運転", "reading": "うんてん" }, { "text": "します。" } ],

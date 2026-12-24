@@ -8,7 +8,7 @@
   "pos": ["adj-i"],
   "kanji": ["7f8e"],
   "builtFrom": [{ "k": "美", "m": "beauty" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":{"type":"sky","preset":"lake","moon":false},"vignette":{"type":"q-peacock-fan"}},
   "sentences": [
     {
       "segments": [ { "text": "クジャクの" }, { "text": "羽", "reading": "はね" }, { "text": "は" }, { "text": "美", "reading": "うつく" }, { "text": "しいです。" } ],

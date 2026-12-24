@@ -190,3 +190,12 @@ The example sentence says what happens in the picture (また: 風で帽子が�
 
 ## After round 12: 頼む, and the check that found it
 The full `npm run e2e` showed that 頼む still pointed at an empty stub (a plan for the local models that was never built). It got q-please-mind-dog (106,000 tokens, built alone). `test/no-stubs.test.mjs` now fails when a deck card has no real scene. Run the e2e after every round, with nothing else running: it opens all 855 cards.
+
+## Round 13 (2026-12-24): the first 12 words of N4, on Brad's PC, in four groups
+見える 出発 運転 | 美しい 生きる 計画 | 試合 親切 変わる | 注意 意見 食事
+146,000-165,000 tokens a group, 620,000 in all, 52,000 a card; three builders at once, 25 minutes, 2.1 minutes a card. None was rebuilt.
+- Meanings set to the sense the scene and sentence use: 運転 "driving", 注意 "care; caution".
+- Animals carry a word without any people: the peacock (美しい), the tortoise that outlives everybody (生きる), the chameleon (変わる).
+- Many thin things in front of a big one hide it: thirty paper ribbons became sixteen, and the ship larger (出発).
+- A kanji with a dark look (発) needs a lighter sky than `golden`: `dawn`.
+- 富士山 is read differently by the two checkers; the sentence says 高い山.

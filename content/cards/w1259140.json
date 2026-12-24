@@ -8,7 +8,7 @@
   "pos": ["v1", "vi"],
   "kanji": ["898b"],
   "builtFrom": [{ "k": "見", "m": "see" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:dusk","vignette":{"type":"q-fuji-appears"}},
   "sentences": [
     {
       "segments": [ { "text": "窓", "reading": "まど" }, { "text": "から" }, { "text": "高", "reading": "たか" }, { "text": "い" }, { "text": "山", "reading": "やま" }, { "text": "が" }, { "text": "見", "reading": "み" }, { "text": "えます。" } ],

@@ -8,7 +8,7 @@
   "pos": ["adj-na", "n"],
   "kanji": ["89aa", "5207"],
   "builtFrom": [{ "k": "親", "m": "parent" }, { "k": "切", "m": "cut" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:golden","vignette":{"type":"q-train-seat"}},
   "sentences": [
     {
       "segments": [ { "text": "親切", "reading": "しんせつ" }, { "text": "な" }, { "text": "人", "reading": "ひと" }, { "text": "が" }, { "text": "席", "reading": "せき" }, { "text": "を" }, { "text": "譲", "reading": "ゆず" }, { "text": "りました。" } ],

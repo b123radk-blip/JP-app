@@ -8,7 +8,7 @@
   "pos": ["n", "vs", "vi"],
   "kanji": ["98df", "4e8b"],
   "builtFrom": [{ "k": "食", "m": "eat" }, { "k": "事", "m": "matter" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-family-meal"}},
   "sentences": [
     {
       "segments": [ { "text": "家族", "reading": "かぞく" }, { "text": "で" }, { "text": "食事", "reading": "しょくじ" }, { "text": "をしています。" } ],

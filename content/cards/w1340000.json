@@ -8,7 +8,7 @@
   "pos": ["n", "vs", "vi"],
   "kanji": ["51fa", "767a"],
   "builtFrom": [{ "k": "出", "m": "exit" }, { "k": "発", "m": "departure" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:dawn","vignette":{"type":"q-paper-ribbons"}},
   "sentences": [
     {
       "segments": [ { "text": "船", "reading": "ふね" }, { "text": "が" }, { "text": "港", "reading": "みなと" }, { "text": "を" }, { "text": "出発", "reading": "しゅっぱつ" }, { "text": "しました。" } ],

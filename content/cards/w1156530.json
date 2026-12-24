@@ -8,7 +8,7 @@
   "pos": ["n"],
   "kanji": ["610f", "898b"],
   "builtFrom": [{ "k": "意", "m": "idea" }, { "k": "見", "m": "see" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-odd-sculpture"}},
   "sentences": [
     {
       "segments": [ { "text": "みんなの" }, { "text": "意見", "reading": "いけん" }, { "text": "が" }, { "text": "違", "reading": "ちが" }, { "text": "います。" } ],

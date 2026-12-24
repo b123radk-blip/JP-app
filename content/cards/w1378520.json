@@ -8,7 +8,7 @@
   "pos": ["v1", "vi"],
   "kanji": ["751f"],
   "builtFrom": [{ "k": "生", "m": "life" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:day","vignette":{"type":"q-tortoise-century"}},
   "sentences": [
     {
       "segments": [ { "text": "カメは" }, { "text": "百年", "reading": "ひゃくねん" }, { "text": "以上", "reading": "いじょう" }, { "text": "生", "reading": "い" }, { "text": "きます。" } ],

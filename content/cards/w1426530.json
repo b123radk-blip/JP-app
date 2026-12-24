@@ -8,7 +8,7 @@
   "pos": ["n", "vs", "vi"],
   "kanji": ["6ce8", "610f"],
   "builtFrom": [{ "k": "注", "m": "pour" }, { "k": "意", "m": "idea" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-low-beam"}},
   "sentences": [
     {
       "segments": [ { "text": "頭", "reading": "あたま" }, { "text": "に" }, { "text": "注意", "reading": "ちゅうい" }, { "text": "してください。" } ],

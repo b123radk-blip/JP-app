@@ -8,7 +8,7 @@
   "pos": ["n", "vs", "vi"],
   "kanji": ["8a66", "5408"],
   "builtFrom": [{ "k": "試", "m": "test" }, { "k": "合", "m": "fit" }],
-  "effect": { "backdrop": "sky:day" },
+  "effect": {"backdrop":"sky:indoor","vignette":{"type":"q-kendo-match"}},
   "sentences": [
     {
       "segments": [ { "text": "剣道", "reading": "けんどう" }, { "text": "の" }, { "text": "試合", "reading": "しあい" }, { "text": "を" }, { "text": "見", "reading": "み" }, { "text": "ました。" } ],
