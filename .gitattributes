@@ -1,3 +1,10 @@
+# one kind of line ending on every machine: tools here cut and paste source text
+* text=auto eol=lf
+*.wav binary
+*.ttf binary
+*.glb binary
+*.png binary
+*.jpg binary
 src/effects/vcat-hb.js merge=union
 src/effects/vcat-qw.js merge=jpkeys
 src/effects/pieces/objects/library.json merge=jpkeys

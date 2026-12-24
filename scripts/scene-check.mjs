@@ -20,7 +20,7 @@ if (!name || name.startsWith('--')) { console.log(readFileSync(new URL(import.me
 const card = (id) => JSON.parse(readFileSync(`content/cards/${id}.json`, 'utf8')), sceneOf = (c) => c.effect?.vignette?.type ?? c.effect?.vignette;
 const id = existsSync(`content/cards/${name}.json`) ? name : readdirSync('content/cards').map((f) => f.slice(0, -5)).find((i) => sceneOf(card(i)) === name);
 if (!id) { console.log(`no card uses the scene ${name}`); process.exit(2); }
-const scene = sceneOf(card(id)), file = `src/effects/vignettes/${scene}.js`, code = readFileSync(file, 'utf8');
+const scene = sceneOf(card(id)), file = `src/effects/vignettes/${scene}.js`, code = readFileSync(file, 'utf8').replace(/\r/g, '');
 const loop = Number(/LOOP\s*=\s*([\d.]+)/.exec(code)?.[1] ?? 8), problems = [];
 
 const { base, server } = await serve(), browser = await launch();
